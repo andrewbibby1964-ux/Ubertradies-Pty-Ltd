@@ -44,7 +44,7 @@ jobs:
         run: |
           set -Eeuo pipefail
           if git ls-files \
-            | grep -Ev '^(.github/|scripts/check_ubertradies_dns\.py$|scripts/check_ubertradies_https\.py$|README[^/]*$|LICENSE[^/]*$|\.gitignore$|\.gitattributes$|\.editorconfig$)' \
+            | grep -Ev '^(.github/|scripts/check_ubertradies_dns\.py$|scripts/check_ubertradies_https\.py$|scripts/validate_deployment_secrets\.py$|README[^/]*$|LICENSE[^/]*$|\.gitignore$|\.gitattributes$|\.editorconfig$)' \
             | grep -q .; then
             echo "has_project=true" >> "$GITHUB_OUTPUT"
             echo "Project files found; continuing." >> "$GITHUB_STEP_SUMMARY"
@@ -65,17 +65,18 @@ jobs:
         with:
           node-version: 20
 
-      - name: Verify required Vercel secrets
+      - name: Validate required deployment and alert secrets
         if: steps.source.outputs.has_project == 'true'
-        shell: bash
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ALERT_FROM: ${{ secrets.ALERT_FROM }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
         run: |
-          set -Eeuo pipefail
-          for key in VERCEL_TOKEN VERCEL_ORG_ID VERCEL_PROJECT_ID; do
-            if [[ -z "${!key}" ]]; then
-              echo "::error::Missing required GitHub Actions secret: ${key}"
-              exit 1
-            fi
-          done
+          python3 scripts/validate_deployment_secrets.py
 
       - name: Verify smoke-test scripts are present
         if: steps.source.outputs.has_project == 'true'
