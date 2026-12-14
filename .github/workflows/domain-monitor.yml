@@ -1,0 +1,37 @@
+name: Monitor Ubertradies domain
+
+on:
+  schedule:
+    # GitHub Actions cron uses UTC. Runs every six hours at minute 17.
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ubertradies-domain-monitor
+  cancel-in-progress: true
+
+jobs:
+  monitor:
+    name: Check DNS, email authentication, HTTPS and TLS
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      # Optional repository secrets. Set these once the final Manus DNS values
+      # are known; blank values keep the corresponding check informational.
+      EXPECTED_WWW_CNAME: ${{ secrets.EXPECTED_WWW_CNAME }}
+      EXPECTED_ROOT_A: ${{ secrets.EXPECTED_ROOT_A }}
+      CERT_WARN_DAYS: "30"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run read-only domain monitor
+        run: python3 scripts/monitor_domain.py
