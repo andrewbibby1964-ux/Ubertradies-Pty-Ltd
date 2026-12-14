@@ -1,0 +1,100 @@
+from __future__ import annotations
+
+import contextlib
+import io
+import os
+import unittest
+from unittest.mock import patch
+
+from scripts import validate_deployment_secrets as validator
+
+
+VALID_ENV = {
+    "VERCEL_TOKEN": "fake-vercel-token",
+    "VERCEL_ORG_ID": "fake-vercel-org",
+    "VERCEL_PROJECT_ID": "fake-vercel-project",
+    "SLACK_WEBHOOK_URL": "https://example.invalid/fake-webhook",
+    "SMTP_HOST": "smtp.example.invalid",
+    "ALERT_FROM": "sender@example.invalid",
+    "ALERT_TO": "recipient@example.invalid",
+}
+
+
+class ValidateDeploymentSecretsTests(unittest.TestCase):
+    def run_validator(self, values: dict[str, str]) -> tuple[int, str, str]:
+        stdout = io.StringIO()
+        stderr = io.StringIO()
+        with patch.dict(os.environ, values, clear=True):
+            with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+                result = validator.main()
+        return result, stdout.getvalue(), stderr.getvalue()
+
+    def test_complete_configuration_passes_without_optional_smtp_settings(self) -> None:
+        result, stdout, stderr = self.run_validator(VALID_ENV)
+        self.assertEqual(result, 0)
+        self.assertIn("Preflight passed", stdout)
+        self.assertEqual(stderr, "")
+
+    def test_valid_smtp_port_boundaries_pass(self) -> None:
+        for port in ("1", "65535"):
+            with self.subTest(port=port):
+                result, _, stderr = self.run_validator({**VALID_ENV, "SMTP_PORT": port})
+                self.assertEqual(result, 0)
+                self.assertEqual(stderr, "")
+
+    def test_typical_smtp_port_passes(self) -> None:
+        result, _, stderr = self.run_validator({**VALID_ENV, "SMTP_PORT": "587"})
+        self.assertEqual(result, 0)
+        self.assertEqual(stderr, "")
+
+    def test_non_numeric_smtp_port_fails_without_echoing_value(self) -> None:
+        result, stdout, stderr = self.run_validator({**VALID_ENV, "SMTP_PORT": "not-a-port"})
+        self.assertEqual(result, 1)
+        self.assertIn("SMTP_PORT must be an integer", stderr)
+        self.assertNotIn("not-a-port", stdout + stderr)
+
+    def test_smtp_ports_outside_range_fail(self) -> None:
+        for port in ("0", "65536", "-1"):
+            with self.subTest(port=port):
+                result, _, stderr = self.run_validator({**VALID_ENV, "SMTP_PORT": port})
+                self.assertEqual(result, 1)
+                self.assertIn("SMTP_PORT must be an integer", stderr)
+
+    def test_missing_and_whitespace_only_secrets_fail_by_name_only(self) -> None:
+        values = {**VALID_ENV, "VERCEL_TOKEN": "   ", "ALERT_TO": ""}
+        result, stdout, stderr = self.run_validator(values)
+        self.assertEqual(result, 1)
+        self.assertIn("VERCEL_TOKEN", stderr)
+        self.assertIn("ALERT_TO", stderr)
+        self.assertNotIn("fake-", stdout + stderr)
+        self.assertNotIn("recipient@example.invalid", stdout + stderr)
+
+    def test_smtp_authentication_credentials_must_be_paired(self) -> None:
+        for values in (
+            {**VALID_ENV, "SMTP_USER": "fake-user"},
+            {**VALID_ENV, "SMTP_PASSWORD": "fake-password"},
+        ):
+            with self.subTest(keys=tuple(k for k in values if k.startswith("SMTP_"))):
+                result, stdout, stderr = self.run_validator(values)
+                self.assertEqual(result, 1)
+                self.assertIn("SMTP_USER and SMTP_PASSWORD", stderr)
+                self.assertNotIn("fake-", stdout + stderr)
+
+    def test_both_smtp_authentication_credentials_pass(self) -> None:
+        result, _, stderr = self.run_validator(
+            {**VALID_ENV, "SMTP_USER": "fake-user", "SMTP_PASSWORD": "fake-password"}
+        )
+        self.assertEqual(result, 0)
+        self.assertEqual(stderr, "")
+
+    def test_all_required_secrets_are_reported_when_absent(self) -> None:
+        result, stdout, stderr = self.run_validator({})
+        self.assertEqual(result, 1)
+        for name in validator.REQUIRED_SECRETS:
+            with self.subTest(name=name):
+                self.assertIn(name, stderr)
+        self.assertNotIn("fake-", stdout + stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

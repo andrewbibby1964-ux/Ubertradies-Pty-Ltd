@@ -1,0 +1,36 @@
+name: Test deployment secret validator
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/validate_deployment_secrets.py"
+      - "tests/**"
+      - ".github/workflows/test-validator-unit.yml"
+  pull_request:
+    paths:
+      - "scripts/validate_deployment_secrets.py"
+      - "tests/**"
+      - ".github/workflows/test-validator-unit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: Run validator unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
