@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 import sys
+from urllib.parse import urlsplit
 
 REQUIRED_SECRETS = (
     "VERCEL_TOKEN",
@@ -21,12 +22,36 @@ REQUIRED_SECRETS = (
 )
 
 
+def is_valid_webhook_url(value: str) -> bool:
+    """Return whether a webhook target is a well-formed HTTPS URL."""
+    try:
+        parsed = urlsplit(value)
+        return (
+            parsed.scheme.lower() == "https"
+            and bool(parsed.hostname)
+            and bool(parsed.path.strip("/"))
+            and parsed.username is None
+            and parsed.password is None
+            and parsed.port in (None, 443)
+            and not parsed.query
+            and not parsed.fragment
+        )
+    except ValueError:
+        return False
+
+
 def main() -> int:
     missing = [name for name in REQUIRED_SECRETS if not os.environ.get(name, "").strip()]
     errors: list[str] = []
 
     if missing:
         errors.append("Missing required GitHub Actions secrets: " + ", ".join(missing))
+
+    slack_webhook_url = os.environ.get("SLACK_WEBHOOK_URL", "").strip()
+    if slack_webhook_url and not is_valid_webhook_url(slack_webhook_url):
+        errors.append(
+            "SLACK_WEBHOOK_URL must be a valid HTTPS URL with a hostname and non-empty path."
+        )
 
     smtp_port = os.environ.get("SMTP_PORT", "").strip()
     if smtp_port:

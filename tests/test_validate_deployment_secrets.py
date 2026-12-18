@@ -35,6 +35,37 @@ class ValidateDeploymentSecretsTests(unittest.TestCase):
         self.assertIn("Preflight passed", stdout)
         self.assertEqual(stderr, "")
 
+    def test_valid_https_webhook_urls_pass(self) -> None:
+        for url in (
+            "https://example.invalid/fake-webhook",
+            "https://example.invalid:443/fake-webhook",
+        ):
+            with self.subTest(url=url):
+                result, _, stderr = self.run_validator({**VALID_ENV, "SLACK_WEBHOOK_URL": url})
+                self.assertEqual(result, 0)
+                self.assertEqual(stderr, "")
+
+    def test_malformed_webhook_urls_fail_without_echoing_values(self) -> None:
+        invalid_urls = (
+            "not-a-url",
+            "http://example.invalid/fake-webhook",
+            "https:///fake-webhook",
+            "https://example.invalid",
+            "https://user:password@example.invalid/fake-webhook",
+            "https://example.invalid:444/fake-webhook",
+            "https://example.invalid:not-a-port/fake-webhook",
+            "https://example.invalid/fake-webhook?token=fake-token",
+            "https://example.invalid/fake-webhook#fragment",
+        )
+        for url in invalid_urls:
+            with self.subTest(url=url):
+                result, stdout, stderr = self.run_validator(
+                    {**VALID_ENV, "SLACK_WEBHOOK_URL": url}
+                )
+                self.assertEqual(result, 1)
+                self.assertIn("SLACK_WEBHOOK_URL must be a valid HTTPS URL", stderr)
+                self.assertNotIn(url, stdout + stderr)
+
     def test_valid_smtp_port_boundaries_pass(self) -> None:
         for port in ("1", "65535"):
             with self.subTest(port=port):
