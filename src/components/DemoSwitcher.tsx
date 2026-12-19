@@ -1,0 +1,50 @@
+"use client";
+
+import { usePathname, useRouter } from "next/navigation";
+import { useState } from "react";
+
+const ROLES = [
+  { role: "customer", label: "Customer" },
+  { role: "tradie", label: "Tradie" },
+] as const;
+
+export function DemoSwitcher({ currentRole }: { currentRole?: string | null }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const [busy, setBusy] = useState<string | null>(null);
+  const stayHere = pathname === "/secretary" || pathname.startsWith("/jobs");
+
+  async function switchRole(role: string) {
+    setBusy(role);
+    try {
+      const res = await fetch("/api/auth/demo", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ role }),
+      });
+      if (!res.ok) throw new Error("Could not switch demo role");
+      window.dispatchEvent(new Event("ut-demo-switched"));
+      if (!stayHere) router.push("/dashboard");
+      router.refresh();
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <span className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-soft)]">Try a demo role</span>
+      {ROLES.map((item) => (
+        <button
+          key={item.role}
+          type="button"
+          className={`btn ${currentRole === item.role ? "btn-forest" : "btn-ghost"} !py-1.5 !px-3 text-sm`}
+          onClick={() => switchRole(item.role)}
+          disabled={busy !== null}
+        >
+          {busy === item.role ? "Switching…" : item.label}
+        </button>
+      ))}
+    </div>
+  );
+}

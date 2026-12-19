@@ -1,0 +1,140 @@
+import Link from "next/link";
+import { TradieCard } from "@/components/TradieCard";
+import { AU_LAUNCH_REGIONS, TRADES } from "@/lib/constants";
+import { OPERATOR, SAMPLE_DATA_NOTICE } from "@/lib/entity";
+import { listTradies, marketplaceCounts } from "@/lib/queries";
+
+export default async function HomePage() {
+  const [tradies, counts] = await Promise.all([
+    listTradies({ regions: [...AU_LAUNCH_REGIONS] }),
+    marketplaceCounts(),
+  ]);
+  const featured = tradies.slice(0, 6);
+
+  return (
+    <div>
+      <section className="shell pt-10 pb-8 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] items-center">
+        <div>
+          <p className="badge badge-warn mb-4">Australia-first · Sydney, Central Coast, Newcastle</p>
+          <h1 className="text-4xl md:text-6xl leading-[1.05]">
+            Uber Tradies — trades marketplace for NSW
+          </h1>
+          <p className="mt-5 text-lg muted max-w-2xl leading-8">
+            Browse synthetic sample listings and use the private trading workflow for Sydney, the Central Coast, and
+            Newcastle, on the website or as an installed app. Availability depends on the area and the job. Operated by{" "}
+            {OPERATOR.legalName}.
+          </p>
+          <form action="/tradies" className="card mt-6 p-4 grid gap-3 md:grid-cols-3">
+            <label className="field">
+              <span>Trade</span>
+              <select className="input" name="trade" defaultValue="">
+                <option value="">All trades</option>
+                {TRADES.map((trade) => (
+                  <option key={trade.slug} value={trade.slug}>
+                    {trade.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="field">
+              <span>Region</span>
+              <select className="input" name="region" defaultValue="Sydney">
+                <option value="">Sydney, Central Coast, Newcastle and wider NSW</option>
+                {AU_LAUNCH_REGIONS.map((region) => (
+                  <option key={region} value={region}>
+                    {region}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="flex items-end">
+              <button className="btn btn-primary w-full" type="submit">
+                Search sample listings
+              </button>
+            </div>
+          </form>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link href="/jobs/new" className="btn btn-forest">
+              Post a test job
+            </Link>
+            <Link href="/secretary" className="btn btn-ghost">
+              Ask the secretary
+            </Link>
+            <Link href="/payments" className="btn btn-ghost">
+              Payments
+            </Link>
+            <Link href="/pathways" className="btn btn-ghost">
+              NSW Pathways
+            </Link>
+          </div>
+        </div>
+        <div className="card panel-forest p-6">
+          <p className="text-sm uppercase tracking-wide opacity-80">Synthetic test snapshot</p>
+          <div className="mt-5 grid grid-cols-2 gap-4">
+            <Stat label="Sample tradies" value={counts.tradies} />
+            <Stat label="Sample open jobs" value={counts.openJobs} />
+            <Stat label="Sample quotes" value={counts.activeQuotes} />
+            <Stat label="Sample bookings" value={counts.bookings} />
+          </div>
+          <p className="mt-6 text-sm leading-6 opacity-90">
+            Counts include every synthetic record, including wider Australia and deferred international samples. Default
+            discovery shows NSW samples only. Verification statuses are operator document checks only.
+          </p>
+        </div>
+      </section>
+
+      <section className="shell py-8">
+        <div className="notice">
+          {SAMPLE_DATA_NOTICE} The Customer and Tradie buttons open those demos. Operator tools stay limited to the
+          signed-in administrator of {OPERATOR.legalName}.
+        </div>
+      </section>
+
+      <section className="shell py-6">
+        <div className="flex items-end justify-between gap-4 mb-5">
+          <div>
+            <h2 className="text-3xl">Browse by trade</h2>
+            <p className="muted mt-1">Electrical, plumbing, building, solar and more, starting in NSW.</p>
+          </div>
+          <Link href="/categories" className="btn btn-ghost">
+            Full directory
+          </Link>
+        </div>
+        <div className="grid-cards">
+          {TRADES.map((trade) => (
+            <Link key={trade.slug} href={`/tradies?trade=${trade.slug}`} className="card p-5 no-underline">
+              <h3 className="text-xl">{trade.name}</h3>
+              <p className="muted text-sm mt-2">{trade.blurb}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="shell py-8">
+        <div className="flex items-end justify-between gap-4 mb-5">
+          <div>
+            <h2 className="text-3xl">Featured synthetic sample tradies</h2>
+            <p className="muted mt-1">Sydney, Central Coast, Newcastle and wider NSW sample listings only.</p>
+          </div>
+          <Link href="/tradies" className="btn btn-ghost">
+            See NSW samples
+          </Link>
+        </div>
+        <div className="grid-cards">
+          {featured.map((tradie) => (
+            <TradieCard key={tradie.id} tradie={tradie} />
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function Stat({ label, value }: { label: string; value: number }) {
+  return (
+    <div>
+      <p className="text-3xl display">{value}</p>
+      <p className="text-sm opacity-80">{label}</p>
+    </div>
+  );
+}

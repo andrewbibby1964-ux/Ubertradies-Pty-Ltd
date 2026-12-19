@@ -1,0 +1,87 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { AvailabilityBadge, SampleBadge, VerificationBadge } from "@/components/Badges";
+import { tradeName } from "@/lib/constants";
+import { formatDate, money, rateRange, stars } from "@/lib/format";
+import { getTradieById, listReviewsForTradie } from "@/lib/queries";
+
+export default async function TradieProfilePage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const tradie = await getTradieById(id);
+  if (!tradie) notFound();
+  const reviews = await listReviewsForTradie(tradie.id);
+
+  return (
+    <div className="shell py-10 grid gap-6 lg:grid-cols-[1.3fr_0.7fr]">
+      <article className="card p-6">
+        <div className="flex flex-wrap gap-2">
+          <SampleBadge show={tradie.is_sample} />
+          <VerificationBadge status={tradie.verification_status} />
+          <AvailabilityBadge value={tradie.availability} />
+        </div>
+        <h1 className="text-4xl mt-4">{tradie.business_name}</h1>
+        <p className="muted mt-2">{tradie.trades.map(tradeName).join(" · ")}</p>
+        <p className="mt-5 leading-7">{tradie.bio}</p>
+        <dl className="mt-6 grid gap-3 sm:grid-cols-2 text-sm">
+          <div>
+            <dt className="muted">Service areas</dt>
+            <dd>{tradie.regions.join(", ")}</dd>
+          </div>
+          <div>
+            <dt className="muted">Rates</dt>
+            <dd>
+              {rateRange(tradie.hourly_rate_min, tradie.hourly_rate_max)}
+              {tradie.callout_fee ? ` · call-out ${money(tradie.callout_fee)}` : ""}
+            </dd>
+          </div>
+          <div>
+            <dt className="muted">Rating</dt>
+            <dd>
+              {stars(tradie.rating_avg)} · {tradie.review_count} reviews
+            </dd>
+          </div>
+          <div>
+            <dt className="muted">ABN / registration</dt>
+            <dd>{tradie.abn || "Not supplied"}</dd>
+          </div>
+        </dl>
+        {tradie.is_sample ? (
+          <p className="notice mt-6">
+            This is synthetic sample data for internal private/team testing. It does not represent a real business or a
+            government-checked provider.
+          </p>
+        ) : null}
+        <h2 className="text-2xl mt-8">Reviews</h2>
+        <div className="mt-3 grid gap-3">
+          {reviews.length === 0 ? <p className="muted">No reviews yet.</p> : null}
+          {reviews.map((review) => (
+            <div key={review.id} className="border border-[var(--line)] rounded-xl p-4">
+              <p className="font-semibold">
+                {review.rating} ★ · {review.customer_name}
+              </p>
+              <p className="muted text-sm mt-1">{review.comment}</p>
+              <p className="text-xs muted mt-2">{formatDate(review.created_at)}</p>
+            </div>
+          ))}
+        </div>
+      </article>
+      <aside className="card p-6 h-fit">
+        <h2 className="text-2xl">Compliance snapshot</h2>
+        <p className="muted text-sm mt-2 leading-6">
+          Statuses are operator document checks only. Compliance Checked is not automatic government verification.
+        </p>
+        <ul className="mt-4 text-sm grid gap-2">
+          <li>Licence: {tradie.licence_type || "Not supplied"} {tradie.licence_number ? `· ${tradie.licence_number}` : ""}</li>
+          <li>Insurance: {tradie.insurance_provider || "Not supplied"}</li>
+          <li>Policy: {tradie.insurance_policy || "Not supplied"}</li>
+        </ul>
+        <Link href="/jobs/new" className="btn btn-primary mt-6 w-full">
+          Post a job
+        </Link>
+        <Link href="/safety" className="btn btn-ghost mt-3 w-full">
+          Verification guide
+        </Link>
+      </aside>
+    </div>
+  );
+}

@@ -1,0 +1,257 @@
+import { sql, sqlOne } from "./db";
+import type { Job, Message, Quote, Review, TradieCard, TradieProfile } from "./types";
+
+const TRADIE_SELECT = `
+  p.id, p.user_id, p.business_name, p.bio, p.hourly_rate_min, p.hourly_rate_max, p.callout_fee,
+  p.verification_status, p.availability, p.rating_avg, p.review_count, p.is_sample, p.listing_status,
+  coalesce(array_agg(distinct t.trade_slug) filter (where t.trade_slug is not null), '{}') as trades,
+  coalesce(array_agg(distinct a.region) filter (where a.region is not null), '{}') as regions,
+  coalesce(array_agg(distinct a.suburb) filter (where a.suburb is not null), '{}') as suburbs
+`;
+
+function asStringArray(value: unknown): string[] {
+  if (Array.isArray(value)) return value.filter((v): v is string => typeof v === "string");
+  return [];
+}
+
+function mapTradie(row: TradieCard): TradieCard {
+  return {
+    ...row,
+    trades: asStringArray(row.trades),
+    regions: asStringArray(row.regions),
+    suburbs: asStringArray(row.suburbs),
+  };
+}
+
+export async function listTradies(filters: {
+  trade?: string;
+  region?: string;
+  regions?: string[];
+  availability?: string;
+  minRating?: number;
+  q?: string;
+  includeHidden?: boolean;
+}): Promise<TradieCard[]> {
+  const clauses = ["1=1"];
+  const params: unknown[] = [];
+  if (!filters.includeHidden) {
+    clauses.push("p.listing_status = 'active'");
+  }
+  if (filters.trade) {
+    params.push(filters.trade);
+    clauses.push(`exists (select 1 from tradie_trades tt where tt.tradie_id = p.id and tt.trade_slug = $${params.length})`);
+  }
+  if (filters.region) {
+    params.push(filters.region);
+    clauses.push(`exists (select 1 from tradie_service_areas aa where aa.tradie_id = p.id and aa.region = $${params.length})`);
+  } else if (filters.regions && filters.regions.length > 0) {
+    const placeholders = filters.regions.map((region) => {
+      params.push(region);
+      return `$${params.length}`;
+    });
+    clauses.push(
+      `exists (select 1 from tradie_service_areas aa where aa.tradie_id = p.id and aa.region in (${placeholders.join(", ")}))`,
+    );
+  }
+  if (filters.availability) {
+    params.push(filters.availability);
+    clauses.push(`p.availability = $${params.length}`);
+  }
+  if (filters.minRating && filters.minRating > 0) {
+    params.push(filters.minRating);
+    clauses.push(`p.rating_avg >= $${params.length}`);
+  }
+  if (filters.q) {
+    params.push(`%${filters.q}%`);
+    clauses.push(`(p.business_name ilike $${params.length} or p.bio ilike $${params.length})`);
+  }
+
+  const rows = await sql<TradieCard>(
+    `select ${TRADIE_SELECT}
+     from tradie_profiles p
+     left join tradie_trades t on t.tradie_id = p.id
+     left join tradie_service_areas a on a.tradie_id = p.id
+     where ${clauses.join(" and ")}
+     group by p.id
+     order by p.rating_avg desc, p.review_count desc, p.business_name asc
+     limit 80`,
+    params,
+  );
+  return rows.map(mapTradie);
+}
+
+export async function getTradieById(
+  id: string,
+  includeHidden = false,
+  includePrivate = false,
+): Promise<TradieProfile | null> {
+  const row = await sqlOne<TradieProfile>(
+    `select ${TRADIE_SELECT},
+            p.abn, p.licence_number, p.licence_type, p.insurance_provider, p.insurance_policy,
+            p.insurance_expiry::text as insurance_expiry, p.compliance_notes,
+            u.name as owner_name, ${includePrivate ? "u.email" : "''"} as owner_email
+     from tradie_profiles p
+     join users u on u.id = p.user_id
+     left join tradie_trades t on t.tradie_id = p.id
+     left join tradie_service_areas a on a.tradie_id = p.id
+     where p.id = $1 ${includeHidden ? "" : "and p.listing_status = 'active'"}
+     group by p.id, u.name, u.email`,
+    [id],
+  );
+  return row ? ({ ...mapTradie(row), ...row } as TradieProfile) : null;
+}
+
+export async function getTradieByUserId(userId: string): Promise<TradieProfile | null> {
+  const row = await sqlOne<{ id: string }>("select id from tradie_profiles where user_id = $1", [userId]);
+  if (!row) return null;
+  return getTradieById(row.id, true, true);
+}
+
+export async function getJob(id: string): Promise<Job | null> {
+  return sqlOne<Job>(
+    `select j.*, u.name as customer_name,
+            (select count(*)::int from quotes q where q.job_id = j.id) as quote_count
+     from jobs j
+     join users u on u.id = j.customer_id
+     where j.id = $1`,
+    [id],
+  );
+}
+
+export async function listJobsForCustomer(customerId: string): Promise<Job[]> {
+  return sql<Job>(
+    `select j.*, (select count(*)::int from quotes q where q.job_id = j.id) as quote_count
+     from jobs j where j.customer_id = $1
+     order by j.updated_at desc`,
+    [customerId],
+  );
+}
+
+export async function listOpenJobs(filters: { trade?: string; region?: string; matchingTradieId?: string }): Promise<Job[]> {
+  const clauses = ["j.status in ('Open', 'Quoted')"];
+  const params: unknown[] = [];
+  if (filters.trade) {
+    params.push(filters.trade);
+    clauses.push(`j.trade_slug = $${params.length}`);
+  }
+  if (filters.region) {
+    params.push(filters.region);
+    clauses.push(`j.region = $${params.length}`);
+  }
+  if (filters.matchingTradieId) {
+    params.push(filters.matchingTradieId);
+    clauses.push(`exists (select 1 from tradie_trades tt where tt.tradie_id = $${params.length} and tt.trade_slug = j.trade_slug)`);
+    clauses.push(`exists (select 1 from tradie_service_areas aa where aa.tradie_id = $${params.length} and aa.region = j.region)`);
+  }
+  return sql<Job>(
+    `select j.*, u.name as customer_name,
+            null::int as quote_count
+     from jobs j
+     join users u on u.id = j.customer_id
+     where ${clauses.join(" and ")}
+     order by case j.urgency when 'urgent' then 0 when 'this_week' then 1 else 2 end, j.created_at desc
+     limit 80`,
+    params,
+  );
+}
+
+export async function listJobsForTradie(tradieProfileId: string): Promise<Job[]> {
+  return sql<Job>(
+    `select distinct j.*, u.name as customer_name,
+            null::int as quote_count
+     from jobs j
+     join users u on u.id = j.customer_id
+     left join quotes q on q.job_id = j.id and q.tradie_id = $1
+     where q.id is not null
+        or j.booked_quote_id in (select id from quotes where tradie_id = $1)
+     order by j.updated_at desc`,
+    [tradieProfileId],
+  );
+}
+
+
+export async function listQuotesForJob(jobId: string): Promise<Quote[]> {
+  const rows = await sql<Quote>(
+    `select q.*, p.business_name, p.verification_status, p.rating_avg, p.user_id as tradie_user_id
+     from quotes q
+     join tradie_profiles p on p.id = q.tradie_id
+     where q.job_id = $1
+     order by q.price asc, q.created_at asc`,
+    [jobId],
+  );
+  return rows.map((row) => ({
+    ...row,
+    line_items: Array.isArray(row.line_items) ? row.line_items : [],
+  }));
+}
+
+export async function listMessages(jobId: string, tradieUserId: string): Promise<Message[]> {
+  return sql<Message>(
+    `select m.*, u.name as sender_name
+     from messages m
+     join users u on u.id = m.sender_id
+     where m.job_id = $1 and m.tradie_user_id = $2
+     order by m.created_at asc
+     limit 200`,
+    [jobId, tradieUserId],
+  );
+}
+
+export async function getReviewForJob(jobId: string): Promise<Review | null> {
+  return sqlOne<Review>(
+    `select r.*, u.name as customer_name from reviews r join users u on u.id = r.customer_id where r.job_id = $1`,
+    [jobId],
+  );
+}
+
+export async function listReviewsForTradie(tradieId: string): Promise<Review[]> {
+  return sql<Review>(
+    `select r.*, u.name as customer_name
+     from reviews r join users u on u.id = r.customer_id
+     where r.tradie_id = $1
+     order by r.created_at desc
+     limit 20`,
+    [tradieId],
+  );
+}
+
+export async function marketplaceCounts() {
+  const [tradies, jobs, quotes, bookings] = await Promise.all([
+    sqlOne<{ n: string }>("select count(*)::text as n from tradie_profiles where listing_status = 'active'"),
+    sqlOne<{ n: string }>("select count(*)::text as n from jobs where status in ('Open','Quoted')"),
+    sqlOne<{ n: string }>("select count(*)::text as n from quotes where status = 'submitted'"),
+    sqlOne<{ n: string }>("select count(*)::text as n from jobs where status in ('Booked','In Progress')"),
+  ]);
+  return {
+    tradies: Number(tradies?.n ?? 0),
+    openJobs: Number(jobs?.n ?? 0),
+    activeQuotes: Number(quotes?.n ?? 0),
+    bookings: Number(bookings?.n ?? 0),
+  };
+}
+
+export async function tradieMatchesJob(tradieProfileId: string, job: Job): Promise<boolean> {
+  const row = await sqlOne<{ ok: number }>(
+    `select 1 as ok
+     from tradie_profiles p
+     where p.id = $1
+       and p.listing_status = 'active'
+       and exists (select 1 from tradie_trades t where t.tradie_id = p.id and t.trade_slug = $2)
+       and exists (select 1 from tradie_service_areas a where a.tradie_id = p.id and a.region = $3)`,
+    [tradieProfileId, job.trade_slug, job.region],
+  );
+  return Boolean(row);
+}
+
+export async function canAccessJob(job: Job, userId: string, role: string, tradieProfileId?: string | null): Promise<boolean> {
+  if (role === "admin") return true;
+  if (job.customer_id === userId) return true;
+  if (role === "tradie" && tradieProfileId) {
+    const quote = await sqlOne("select id from quotes where job_id = $1 and tradie_id = $2", [job.id, tradieProfileId]);
+    if (quote) return true;
+    if ((job.status === "Open" || job.status === "Quoted") && (await tradieMatchesJob(tradieProfileId, job))) {
+      return true;
+    }
+  }
+  return false;
+}
