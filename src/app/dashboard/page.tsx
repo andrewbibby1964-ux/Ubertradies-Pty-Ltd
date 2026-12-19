@@ -45,7 +45,7 @@ export default async function DashboardPage() {
     return (
       <div className="shell py-10">
         <h1 className="text-4xl">Tradie dashboard</h1>
-        <p className="muted mt-2">Signed in as {user.name}. Jobs and quotes here are synthetic sample records for private/team testing.</p>
+        <p className="muted mt-2">Signed in as {user.name}. Sample jobs stay labelled. Live customer jobs can be quoted from this dashboard.</p>
         {!profile ? (
           <div className="notice mt-6">Create your tradie profile before quoting on jobs.</div>
         ) : (
@@ -72,10 +72,10 @@ export default async function DashboardPage() {
     <div className="shell py-10">
       <h1 className="text-4xl">Customer dashboard</h1>
       <p className="muted mt-2">
-        Signed in as {user.name}. Seeded jobs are synthetic samples and are never charged. Non-sample bookings use Stripe when the keys are connected.
+        Signed in as {user.name}. Seeded sample jobs are labelled and never charged. Live bookings are paid with Stripe Checkout.
       </p>
       <Link href="/jobs/new" className="btn btn-primary mt-5">
-        Post a test job
+        Post a job
       </Link>
       <JobList title="Your jobs" jobs={jobs} />
     </div>

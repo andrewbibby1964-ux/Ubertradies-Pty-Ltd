@@ -2,7 +2,7 @@ export const TRADES = [
   { slug: "electrical", name: "Electrical", blurb: "Switchboards, lighting, EV chargers, fault finding." },
   { slug: "plumbing", name: "Plumbing", blurb: "Leaks, hot water, drainage, bathroom fit-offs." },
   { slug: "carpentry", name: "Carpentry", blurb: "Decks, framing, doors, custom joinery." },
-  { slug: "landscaping-pools", name: "Structural Landscaping & Pools", blurb: "Retaining walls, pools, outdoor structures." },
+  { slug: "landscaping-pools", name: "Landscaping & Pools", blurb: "Retaining walls, pools, outdoor structures." },
   { slug: "building", name: "Building & Construction", blurb: "Renovations, extensions, project coordination." },
   { slug: "roofing", name: "Roofing", blurb: "Repairs, restorations, gutters, leak tracing." },
   { slug: "painting", name: "Painting", blurb: "Interior, exterior, heritage and commercial finishes." },

@@ -47,8 +47,7 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
         </dl>
         {tradie.is_sample ? (
           <p className="notice mt-6">
-            This is synthetic sample data for internal private/team testing. It does not represent a real business or a
-            government-checked provider.
+            This is synthetic sample data. It does not represent a real business or a government-checked provider.
           </p>
         ) : null}
         <h2 className="text-2xl mt-8">Reviews</h2>

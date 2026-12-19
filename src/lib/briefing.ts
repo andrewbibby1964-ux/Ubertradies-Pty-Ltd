@@ -26,27 +26,27 @@ export async function buildOperatorBriefing(): Promise<OperatorBriefing> {
 
   if (pendingCount > 0) {
     actions.push(
-      `${pendingCount} sample listing${pendingCount === 1 ? "" : "s"} ${pendingCount === 1 ? "is" : "are"} waiting for an operator document check.`,
+      `${pendingCount} listing${pendingCount === 1 ? "" : "s"} ${pendingCount === 1 ? "is" : "are"} waiting for an operator document check.`,
     );
   } else {
-    actions.push("No sample listings are waiting in Documents Submitted or Under Review.");
+    actions.push("No listings are waiting in Documents Submitted or Under Review.");
   }
 
   if (urgent > 0) {
-    actions.push(`${urgent} open sample job${urgent === 1 ? "" : "s"} marked urgent. Review the job thread before any later live matching.`);
+    actions.push(`${urgent} open job${urgent === 1 ? "" : "s"} marked urgent. Review the job thread.`);
   }
 
-  actions.push("Sample jobs are never charged. Non-sample bookings use Stripe when the keys are connected. Tradie payouts stay held.");
-  actions.push("The public internet listing and cross-border pathways stay closed. Terms and Privacy remain drafts.");
+  actions.push("Sample jobs are never charged. Live bookings use Stripe Checkout when STRIPE_SECRET_KEY is set. Tradie payouts stay held.");
+  actions.push("Cross-border pathways stay deferred. Terms of Use and the Privacy Policy are live.");
   actions.push("No phone line is connected. Website intake stays on the secretary page.");
 
   const jobLine =
     openJobs.length === 0
-      ? "There are no open sample jobs."
-      : `Open sample jobs include ${openJobs.map((job) => `${job.title} (${job.region})`).join("; ")}.`;
+      ? "There are no open jobs."
+      : `Open jobs include ${openJobs.map((job) => `${job.title} (${job.region})`).join("; ")}.`;
 
   return {
-    summary: `Automated operator briefing for UBERTRADIES PTY LTD. ${counts.tradies} sample tradies, ${counts.openJobs} open sample jobs, ${counts.activeQuotes} active sample quotes, and ${counts.bookings} sample bookings. ${jobLine}`,
+    summary: `Automated operator briefing for UBERTRADIES PTY LTD. ${counts.tradies} listed tradies, ${counts.openJobs} open jobs, ${counts.activeQuotes} active quotes, and ${counts.bookings} bookings. ${jobLine}`,
     actions,
   };
 }

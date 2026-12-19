@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { OPERATOR } from "@/lib/entity";
+import { MARKETPLACE_DISCLAIMER, OPERATOR } from "@/lib/entity";
 
 export function SiteFooter() {
   return (
@@ -11,7 +11,7 @@ export function SiteFooter() {
           <p className="muted mt-1 text-sm leading-6">{`ABN ${OPERATOR.abn}`}</p>
           <p className="muted text-sm leading-6">{`ACN ${OPERATOR.acn}`}</p>
           <p className="muted mt-2 text-sm leading-6">
-            Private trading website and app. Synthetic sample listings are labelled and are not real providers.
+            Live trades marketplace for New South Wales. Sample listings are labelled and are not real providers.
           </p>
         </div>
         <div className="text-sm grid gap-2">
@@ -22,17 +22,18 @@ export function SiteFooter() {
           <Link href="/pathways">NSW Pathways</Link>
           <Link href="/secretary">Secretary</Link>
           <Link href="/payments">Payments</Link>
+          <Link href="/launch-status">Launch status</Link>
         </div>
         <div className="text-sm grid gap-2">
-          <Link href="/privacy">Privacy Policy (draft)</Link>
-          <Link href="/terms">Terms of Use (draft)</Link>
+          <Link href="/privacy">Privacy Policy</Link>
+          <Link href="/terms">Terms of Use</Link>
           <p className="muted leading-6">
             Primary area: Sydney, Central Coast, and Newcastle, NSW. Cross-border and international pathways: Deferred —
             future phase.
           </p>
+          <p className="muted leading-6">{MARKETPLACE_DISCLAIMER}</p>
           <p className="muted leading-6">
-            {OPERATOR.legalName} is separate from the sole-trader record Uber Tradies / Andrew James Bibby (ABN 81 849
-            194 804) and from Structural Landscaping & Swimming Pool Builders Pty Ltd (ABN 59 633 765 992).
+            {OPERATOR.legalName} · ABN {OPERATOR.abn} · ACN {OPERATOR.acn}
           </p>
         </div>
       </div>

@@ -276,7 +276,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                     <p className="text-sm muted">
                       {stripeReady
                         ? "Stripe Checkout collects the quote amount for UBERTRADIES PTY LTD. Tradie payout stays held."
-                        : "Stripe is not connected yet. No charge will be taken until the Stripe keys are added."}
+                        : "STRIPE_SECRET_KEY is not set. No charge will be taken until the Stripe secret key is added."}
                     </p>
                   </div>
                 )

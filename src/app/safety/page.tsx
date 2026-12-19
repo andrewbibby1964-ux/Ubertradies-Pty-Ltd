@@ -34,9 +34,9 @@ export default function SafetyPage() {
       <div className="card p-6 mt-6 leading-7">
         <h2 className="text-2xl">Document readiness</h2>
         <p className="muted mt-2">
-          For this private/team pre-launch, tradies may prepare business, licence, and insurance details for operator
-          review. Cross-border onboarding is Deferred — future phase. Pending means the review is incomplete. Ready for
-          review is not approval.
+          Tradies can submit business, licence, and insurance details for operator review. Cross-border onboarding is
+          Deferred — future phase. Pending means the review is incomplete. Ready for review is not approval. Uber Tradies
+          does not claim automatic government licence verification.
         </p>
       </div>
       <EntityBoundary />

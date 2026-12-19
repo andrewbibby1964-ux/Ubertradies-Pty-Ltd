@@ -1,9 +1,14 @@
 import { confirmCheckoutSession } from "@/lib/payments";
-import { stripeConfigured, verifyStripeSignature } from "@/lib/stripe";
+import { stripeConfigured, stripeWebhookConfigured, verifyStripeSignature } from "@/lib/stripe";
 import { jsonError, jsonOk } from "@/lib/validate";
 
 export async function POST(request: Request) {
-  if (!stripeConfigured()) return jsonError("Stripe is not connected.", 503);
+  if (!stripeConfigured()) {
+    return jsonError("STRIPE_SECRET_KEY is not set. Stripe webhooks are disabled.", 503);
+  }
+  if (!stripeWebhookConfigured()) {
+    return jsonError("STRIPE_WEBHOOK_SECRET is not set. Stripe webhooks are disabled.", 503);
+  }
   const rawBody = await request.text();
   if (!verifyStripeSignature(rawBody, request.headers.get("stripe-signature"))) {
     return jsonError("Invalid Stripe signature.", 400);

@@ -24,7 +24,7 @@ export default async function AdminPage() {
   return (
     <div className="shell py-10">
       <h1 className="text-4xl">Marketplace overview</h1>
-      <p className="muted mt-2">Operator view for UBERTRADIES PTY LTD. Counts are synthetic sample records.</p>
+      <p className="muted mt-2">Operator view for UBERTRADIES PTY LTD. Sample records stay labelled separately from live marketplace activity.</p>
       <section className="card p-6 mt-6">
         <p className="badge badge-info">Automated briefing</p>
         <h2 className="text-2xl mt-3">What needs attention</h2>
