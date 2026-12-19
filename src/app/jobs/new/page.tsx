@@ -76,9 +76,8 @@ export default function NewJobPage() {
     <div className="shell py-10 max-w-2xl">
       <h1 className="text-4xl">Post a job</h1>
       <p className="muted mt-2 leading-7">
-        Private/team test only. Record a synthetic job for a listed NSW, Australian, or global catalogue market.
-        Sample jobs are never charged. A non-sample Australian booking is paid with Stripe when the keys are connected.
-        International checkout stays held.
+        Post a live job for Sydney, the Central Coast, Newcastle, or another Australian region. Sample demo jobs are
+        never charged. A live booking is paid with Stripe Checkout. Cross-border regions stay deferred.
       </p>
       {!ready && !error ? <p className="mt-6 muted">Checking your account…</p> : null}
       {error ? <p className="notice mt-6">{error}</p> : null}
@@ -86,7 +85,7 @@ export default function NewJobPage() {
         <form key={draft ? "draft" : "blank"} onSubmit={onSubmit} className="card p-6 mt-6 grid gap-4">
           {draft ? (
             <p className="notice">
-              The secretary filled this test job from your description. Check every field before you post it. Nothing is
+              The secretary filled this job from your description. Check every field before you post it. Nothing is
               sent to a tradie until you submit this form.
             </p>
           ) : null}

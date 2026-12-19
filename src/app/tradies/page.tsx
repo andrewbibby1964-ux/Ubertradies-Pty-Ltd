@@ -28,15 +28,15 @@ export default async function TradiesPage({
     <div className="shell py-10">
       <h1 className="text-4xl">Find a tradie</h1>
       <p className="muted mt-2 max-w-2xl leading-7">
-        Primary discovery is Sydney, Central Coast, and Newcastle, NSW. Filter synthetic sample listings by trade,
-        region, availability, and rating. Wider Australia and the global catalogue are available in the region list for
-        private/team testing.
+        Primary discovery is Sydney, Central Coast, and Newcastle, NSW. Filter listings by trade, region, availability,
+        and rating. Sample listings stay labelled. The global catalogue can be browsed from Markets. Cross-border live
+        pathways stay deferred.
       </p>
       {region && isInternationalRegion(region) ? (
         <p className="notice mt-4">
           {region}
-          {market ? ` (${market.country}, ${market.currency})` : ""} is in the global catalogue for private/team
-          testing. These listings are synthetic samples. Public cross-border launch stays held.
+          {market ? ` (${market.country}, ${market.currency})` : ""} is in the global sample catalogue. These listings
+          are labelled samples, not a live cross-border service.
         </p>
       ) : null}
       <form className="card mt-6 p-4 grid gap-3 md:grid-cols-5">

@@ -14,6 +14,9 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     const profile = await getTradieByUserId(user.id);
     if (!profile) return jsonError("Create your tradie profile before quoting.", 400);
     if (profile.listing_status !== "active") return jsonError("Your listing is hidden.", 403);
+    if (!job.is_sample && (user.is_demo || profile.is_sample)) {
+      return jsonError("Sample listings cannot quote live customer jobs.", 403);
+    }
     if (!(await tradieMatchesJob(profile.id, job))) {
       return jsonError("This job is outside your trade or service area.", 403);
     }
@@ -42,12 +45,13 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     const existing = await sqlOne("select id from quotes where job_id = $1 and tradie_id = $2", [job.id, profile.id]);
     if (existing) return jsonError("You have already quoted on this job.", 409);
 
+    const quoteIsSample = Boolean(job.is_sample || user.is_demo || profile.is_sample);
     const quote = await withTransaction(async (query) => {
       const rows = await query(
-        `insert into quotes (job_id, tradie_id, price, timeframe, scope_notes, line_items)
-         values ($1,$2,$3,$4,$5,$6::jsonb)
+        `insert into quotes (job_id, tradie_id, price, timeframe, scope_notes, line_items, is_sample)
+         values ($1,$2,$3,$4,$5,$6::jsonb,$7)
          returning *`,
-        [job.id, profile.id, price, timeframe, scopeNotes, JSON.stringify(lineItems)],
+        [job.id, profile.id, price, timeframe, scopeNotes, JSON.stringify(lineItems), quoteIsSample],
       );
       await query(`update jobs set status = 'Quoted', updated_at = now() where id = $1 and status = 'Open'`, [job.id]);
       return rows[0];

@@ -21,14 +21,14 @@ export function RegionOptions({
           </option>
         ))}
       </optgroup>
-      <optgroup label="Wider Australia — sample catalogue">
+      <optgroup label="Wider Australia">
         {WIDER_AUSTRALIA_REGIONS.map((region) => (
           <option key={region} value={region}>
             {region}
           </option>
         ))}
       </optgroup>
-      <optgroup label="Global catalogue — private/team test">
+      <optgroup label="Global sample catalogue">
         {INTERNATIONAL_REGIONS.map((region) => (
           <option key={region} value={region}>
             {region}
@@ -51,13 +51,6 @@ export function LaunchRegionOptions() {
       </optgroup>
       <optgroup label="Wider Australia">
         {WIDER_AUSTRALIA_REGIONS.map((region) => (
-          <option key={region} value={region}>
-            {region}
-          </option>
-        ))}
-      </optgroup>
-      <optgroup label="Global catalogue — private/team test">
-        {INTERNATIONAL_REGIONS.map((region) => (
           <option key={region} value={region}>
             {region}
           </option>

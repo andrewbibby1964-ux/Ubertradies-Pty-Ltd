@@ -17,7 +17,7 @@ export default async function TradieJobsPage() {
     <div className="shell py-10">
       <h1 className="text-4xl">Open job requests</h1>
       <p className="muted mt-2">
-        Private trading workflow. Sample jobs are synthetic and never charged. A non-sample booking is paid by the customer through Stripe when the keys are connected.
+        Matching live job requests for your trades and service areas. Sample jobs are synthetic and never charged. A live booking is paid by the customer through Stripe Checkout.
       </p>
       <div className="mt-4 flex gap-3">
         <Link href="/tradie/jobs" className="btn btn-forest">

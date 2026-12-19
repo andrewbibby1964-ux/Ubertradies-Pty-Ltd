@@ -2,7 +2,7 @@ export const TRADES = [
   { slug: "electrical", name: "Electrical", blurb: "Switchboards, lighting, EV chargers, fault finding." },
   { slug: "plumbing", name: "Plumbing", blurb: "Leaks, hot water, drainage, bathroom fit-offs." },
   { slug: "carpentry", name: "Carpentry", blurb: "Decks, framing, doors, custom joinery." },
-  { slug: "landscaping-pools", name: "Structural Landscaping & Pools", blurb: "Retaining walls, pools, outdoor structures." },
+  { slug: "landscaping-pools", name: "Landscaping & Pools", blurb: "Retaining walls, pools, outdoor structures." },
   { slug: "building", name: "Building & Construction", blurb: "Renovations, extensions, project coordination." },
   { slug: "roofing", name: "Roofing", blurb: "Repairs, restorations, gutters, leak tracing." },
   { slug: "painting", name: "Painting", blurb: "Interior, exterior, heritage and commercial finishes." },
@@ -32,7 +32,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-AU",
     timezone: "Australia/Sydney",
     phase: "launch",
-    blurb: "Primary launch area for the private trading workflow.",
+    blurb: "Primary live marketplace area for job requests, quotes, and bookings.",
   },
   {
     region: "Central Coast",
@@ -68,7 +68,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-AU",
     timezone: "Australia/Melbourne",
     phase: "australia",
-    blurb: "Wider Australia catalogue for private/team testing.",
+    blurb: "Wider Australia market for live Australian job requests.",
   },
   {
     region: "Brisbane",
@@ -77,7 +77,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-AU",
     timezone: "Australia/Brisbane",
     phase: "australia",
-    blurb: "Wider Australia catalogue for private/team testing.",
+    blurb: "Wider Australia market for live Australian job requests.",
   },
   {
     region: "Perth",
@@ -86,7 +86,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-AU",
     timezone: "Australia/Perth",
     phase: "australia",
-    blurb: "Wider Australia catalogue for private/team testing.",
+    blurb: "Wider Australia market for live Australian job requests.",
   },
   {
     region: "Adelaide",
@@ -95,7 +95,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-AU",
     timezone: "Australia/Adelaide",
     phase: "australia",
-    blurb: "Wider Australia catalogue for private/team testing.",
+    blurb: "Wider Australia market for live Australian job requests.",
   },
   {
     region: "Auckland",
@@ -104,7 +104,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-NZ",
     timezone: "Pacific/Auckland",
     phase: "global",
-    blurb: "Global catalogue market. Public cross-border launch stays held.",
+    blurb: "Global sample catalogue market. Cross-border live pathways stay deferred.",
   },
   {
     region: "Wellington",
@@ -113,7 +113,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-NZ",
     timezone: "Pacific/Auckland",
     phase: "global",
-    blurb: "Global catalogue market. Public cross-border launch stays held.",
+    blurb: "Global sample catalogue market. Cross-border live pathways stay deferred.",
   },
   {
     region: "London",
@@ -122,7 +122,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-GB",
     timezone: "Europe/London",
     phase: "global",
-    blurb: "Global catalogue market. Public cross-border launch stays held.",
+    blurb: "Global sample catalogue market. Cross-border live pathways stay deferred.",
   },
   {
     region: "Manchester",
@@ -131,7 +131,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-GB",
     timezone: "Europe/London",
     phase: "global",
-    blurb: "Global catalogue market. Public cross-border launch stays held.",
+    blurb: "Global sample catalogue market. Cross-border live pathways stay deferred.",
   },
   {
     region: "Singapore",
@@ -140,7 +140,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-SG",
     timezone: "Asia/Singapore",
     phase: "global",
-    blurb: "Global catalogue market. Public cross-border launch stays held.",
+    blurb: "Global sample catalogue market. Cross-border live pathways stay deferred.",
   },
   {
     region: "Dubai",
@@ -149,7 +149,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-AE",
     timezone: "Asia/Dubai",
     phase: "global",
-    blurb: "Global catalogue market. Public cross-border launch stays held.",
+    blurb: "Global sample catalogue market. Cross-border live pathways stay deferred.",
   },
 ] as const;
 
@@ -165,7 +165,7 @@ export const INTERNATIONAL_REGIONS = MARKETS.filter((market) => market.phase ===
 
 export const AUSTRALIAN_REGIONS = [...AU_LAUNCH_REGIONS, ...WIDER_AUSTRALIA_REGIONS] as const;
 
-export const ACTIVE_REGIONS = REGIONS;
+export const ACTIVE_REGIONS = AUSTRALIAN_REGIONS;
 
 /** @deprecated Use INTERNATIONAL_REGIONS. Kept so older copy and filters still resolve. */
 export const DEFERRED_REGIONS = INTERNATIONAL_REGIONS;
@@ -226,7 +226,7 @@ export function isAustralianRegion(value: string): boolean {
 }
 
 export function isActiveRegion(value: string): boolean {
-  return isRegion(value);
+  return isAustralianRegion(value);
 }
 
 export function currencyForRegion(region: string | null | undefined): CurrencyCode {

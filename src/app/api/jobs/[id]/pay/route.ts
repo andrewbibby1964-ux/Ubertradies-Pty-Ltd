@@ -10,6 +10,7 @@ import {
   confirmCheckoutSession,
 } from "@/lib/payments";
 import {
+  appOrigin,
   createCheckoutSession,
   expireCheckoutSession,
   retrieveCheckoutSession,
@@ -33,7 +34,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
       return jsonError("This job is already booked.");
     }
     if (!stripeConfigured()) {
-      return jsonError("Stripe is not connected yet. No charge was taken.", 503);
+      return jsonError("STRIPE_SECRET_KEY is not set. No charge was taken.", 503);
     }
 
     const body = await readJson(request);
@@ -96,6 +97,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
         quoteId: quote.id,
         title: `Uber Tradies booking: ${job.title}`,
         amountCents: cents,
+        origin: appOrigin(request),
       });
     } catch {
       return jsonError("Could not start Stripe checkout. No charge was taken.", 502);

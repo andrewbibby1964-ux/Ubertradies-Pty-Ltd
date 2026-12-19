@@ -1,4 +1,4 @@
--- Global catalogue expansion for private/team testing.
+-- Global sample catalogue expansion.
 -- All businesses, jobs, registrations and licence numbers remain fictional.
 
 insert into users (id, email, password_hash, name, role, phone, suburb, region, is_demo) values
@@ -58,5 +58,5 @@ insert into quotes (id, job_id, tradie_id, price, timeframe, scope_notes, line_i
 on conflict (id) do nothing;
 
 update tradie_profiles
-set bio = replace(bio, ' Cross-border and international pathways are Deferred — future phase.', ' Global catalogue listing for private/team testing. Public cross-border launch stays held.')
+set bio = replace(bio, ' Cross-border and international pathways are Deferred — future phase.', ' Global catalogue listing. Cross-border live pathways stay deferred.')
 where bio like '%Deferred — future phase%';

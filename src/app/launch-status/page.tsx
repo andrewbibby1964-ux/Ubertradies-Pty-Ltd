@@ -1,0 +1,42 @@
+import Link from "next/link";
+import { LIVE_MARKETPLACE_NOTICE, MARKETPLACE_DISCLAIMER, OPERATOR, SAMPLE_DATA_NOTICE } from "@/lib/entity";
+import { stripeConfigured, stripeWebhookConfigured } from "@/lib/stripe";
+
+export default function LaunchStatusPage() {
+  const checkoutReady = stripeConfigured();
+  const webhookReady = stripeWebhookConfigured();
+
+  return (
+    <div className="shell py-10 max-w-3xl">
+      <p className="badge badge-ok">Live public trading</p>
+      <h1 className="text-4xl mt-4">Launch status</h1>
+      <p className="muted mt-3 leading-7">
+        {OPERATOR.legalName}, ABN {OPERATOR.abn}, ACN {OPERATOR.acn}, operates Uber Tradies as a live NSW marketplace.
+      </p>
+      <div className="card p-6 mt-6 grid gap-4 leading-7">
+        <p>{LIVE_MARKETPLACE_NOTICE}</p>
+        <p>{SAMPLE_DATA_NOTICE}</p>
+        <p>{MARKETPLACE_DISCLAIMER}</p>
+        <p>
+          Stripe Checkout: {checkoutReady ? "connected" : "waiting for STRIPE_SECRET_KEY. No charge is taken until that key is set."}
+        </p>
+        <p>
+          Stripe webhooks: {webhookReady ? "connected" : "waiting for STRIPE_WEBHOOK_SECRET. Payment confirmation still uses the signed-in customer return path when Checkout is connected."}
+        </p>
+        <p>Tradie payouts stay held and are not sent automatically.</p>
+        <p>
+          The global catalogue lists labelled sample markets beyond Australia. Cross-border live pathways stay deferred.
+        </p>
+        <p>
+          <Link href="/jobs/new">Post a job</Link>
+          {" · "}
+          <Link href="/register?role=tradie">Join as a tradie</Link>
+          {" · "}
+          <Link href="/terms">Terms of Use</Link>
+          {" · "}
+          <Link href="/privacy">Privacy Policy</Link>
+        </p>
+      </div>
+    </div>
+  );
+}

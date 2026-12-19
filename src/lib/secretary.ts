@@ -18,12 +18,12 @@ export type SecretaryReply = {
 };
 
 const LINKS = {
-  tradies: { href: "/tradies", label: "Find sample tradies" },
-  job: { href: "/jobs/new", label: "Post a test job" },
+  tradies: { href: "/tradies", label: "Find tradies" },
+  job: { href: "/jobs/new", label: "Post a job" },
   pathways: { href: "/pathways", label: "NSW Pathways" },
   safety: { href: "/safety", label: "Safety and compliance" },
   how: { href: "/how-it-works", label: "How it works" },
-  privacy: { href: "/privacy", label: "Draft privacy policy" },
+  privacy: { href: "/privacy", label: "Privacy Policy" },
   secretary: { href: "/secretary", label: "Ask the secretary" },
 };
 
@@ -89,7 +89,7 @@ export function answerSecretary(question: string): SecretaryReply {
   const text = raw.toLowerCase();
   if (text.length < 3) {
     return {
-      answer: "Ask about posting a test job, finding a sample tradie, verification, NSW pathways, or what is still held.",
+      answer: "Ask about posting a job, finding a tradie, verification, NSW pathways, payments, or the live marketplace.",
       links: [LINKS.how, LINKS.tradies],
     };
   }
@@ -105,7 +105,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(pay|payment|payout|paid lead|fee|invoice)/.test(text)) {
     return {
       answer:
-        "Non-sample bookings can be paid with Stripe Checkout once the Stripe keys are connected. Sample jobs are never charged. Tradie payouts stay held. Terms and Privacy remain drafts pending formal legal review.",
+        "Live bookings are paid with Stripe Checkout to UBERTRADIES PTY LTD. Sample jobs are never charged. Tradie payouts stay held. See the Terms of Use and Privacy Policy for marketplace terms.",
       links: [LINKS.how, LINKS.privacy],
     };
   }
@@ -129,8 +129,8 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(privacy|terms|legal|abn|operator|company)/.test(text)) {
     return {
       answer:
-        "The operator named for this app is UBERTRADIES PTY LTD, ABN 72 702 459 256, ACN 702 459 256. Privacy Policy and Terms of Use are drafts pending formal legal review.",
-      links: [LINKS.privacy, { href: "/terms", label: "Draft terms" }],
+        "The operator named for this app is UBERTRADIES PTY LTD, ABN 72 702 459 256, ACN 702 459 256. Privacy Policy and Terms of Use are published for the live marketplace.",
+      links: [LINKS.privacy, { href: "/terms", label: "Terms of Use" }],
     };
   }
 
@@ -142,7 +142,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(international|overseas|auckland|wellington|london|manchester|singapore|dubai|global|cross-border|markets)/.test(text)) {
     return {
       answer:
-        "The primary launch area is Sydney, the Central Coast, and Newcastle. Wider Australia and the global catalogue — Auckland, Wellington, London, Manchester, Singapore, and Dubai — are open for private/team browsing and test jobs. Public cross-border launch and international checkout stay held.",
+        "Live jobs are open in New South Wales and wider Australia. The global catalogue — Auckland, Wellington, London, Manchester, Singapore, and Dubai — can be browsed as labelled sample listings. Cross-border live pathways and international checkout stay deferred.",
       links: [{ href: "/markets", label: "Browse markets" }, LINKS.tradies],
     };
   }
@@ -150,14 +150,14 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(tradie|plumber|electrician|find|search|quote)/.test(text)) {
     return {
       answer:
-        "Use Find tradies or Markets to browse synthetic sample listings for NSW, wider Australia, and the global catalogue. A tradie can quote only jobs that match their trade and service area. Availability depends on the area and the job.",
+        "Use Find tradies or Markets to browse listings for NSW, wider Australia, and the global sample catalogue. Sample listings stay labelled. A tradie can quote only jobs that match their trade and service area. Availability depends on the area and the job.",
       links: [LINKS.tradies, LINKS.job],
     };
   }
 
   return {
     answer:
-      "I am the automated Uber Tradies secretary. I can explain the private trading workflow, draft a test job from what you type, and point you to sample listings, verification, and NSW Pathways. I cannot approve work, verify a licence, take a payment, or place a phone call.",
+      "I am the automated Uber Tradies secretary. I can explain the live marketplace, draft a job from what you type, and point you to listings, verification, and NSW Pathways. I cannot approve work, verify a licence, take a payment, or place a phone call.",
     links: [LINKS.how, LINKS.safety, LINKS.pathways],
   };
 }
@@ -169,9 +169,9 @@ export function draftJob(question: string): JobDraft | null {
   const place = detectPlace(cleaned);
   const trade = detectTrade(cleaned);
   const urgency = detectUrgency(cleaned);
-  const deferred = false;
+  const deferred = place ? isInternationalRegion(place.region) : false;
   const where = place?.suburb || "the confirmed suburb";
-  const title = `${trade ? tradeName(trade) : "Test"} job in ${where}`.slice(0, 120);
+  const title = `${trade ? tradeName(trade) : "Trade"} job in ${where}`.slice(0, 120);
   const description = jobDescription(cleaned);
 
   return {
@@ -190,21 +190,17 @@ function jobReply(job: JobDraft): SecretaryReply {
     job.trade ? null : "trade",
     job.suburb ? null : "suburb",
   ].filter(Boolean);
-  const international = isInternationalRegion(job.region);
-
-  if (international) {
+  if (job.deferred) {
     return {
-      answer: missing.length
-        ? `I drafted a private/team test job for the global catalogue and still need you to confirm the ${missing.join(" and ")}. Public cross-border launch and international checkout stay held.`
-        : `I drafted a ${tradeName(job.trade)} test job for ${job.suburb}, ${job.region}. This is a global catalogue private/team test. Public cross-border launch and international checkout stay held. Check the draft, then post it yourself.`,
+      answer:
+        "That location is in the global sample catalogue. Live jobs stay in Australia, so this secretary will not prepare a live overseas job. You can still browse labelled sample listings for that market.",
       links: [
         {
-          href: `/tradies?region=${encodeURIComponent(job.region)}`,
+          href: `/tradies?region=${encodeURIComponent(job.region || job.suburb || "Auckland")}`,
           label: "See matching sample listings",
         },
-        LINKS.job,
+        { href: "/markets", label: "Browse markets" },
       ],
-      draft: job.description,
       job,
     };
   }
@@ -212,7 +208,7 @@ function jobReply(job: JobDraft): SecretaryReply {
   if (job.trade && job.region) {
     links.unshift({
       href: `/tradies?trade=${encodeURIComponent(job.trade)}&region=${encodeURIComponent(job.region)}`,
-      label: "See matching sample listings",
+      label: "See matching listings",
     });
   } else {
     links.unshift(LINKS.tradies);
@@ -220,8 +216,8 @@ function jobReply(job: JobDraft): SecretaryReply {
 
   return {
     answer: missing.length
-      ? `I drafted a test job brief and still need you to confirm the ${missing.join(" and ")}. Check the draft, then post it yourself. Live public matching remains held, and nothing is sent to a tradie until you submit the job form.`
-      : `I drafted a ${tradeName(job.trade)} test job for ${job.suburb}, ${job.region}. Check the draft, then post it yourself. Live public matching remains held, and nothing is sent to a tradie until you submit the job form.`,
+      ? `I drafted a job brief and still need you to confirm the ${missing.join(" and ")}. Check the draft, then post it yourself. Nothing is sent to a tradie until you submit the job form.`
+      : `I drafted a ${tradeName(job.trade)} job for ${job.suburb}, ${job.region}. Check the draft, then post it yourself. Nothing is sent to a tradie until you submit the job form.`,
     links,
     draft: job.description,
     job,

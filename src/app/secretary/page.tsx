@@ -109,7 +109,7 @@ export default function SecretaryPage() {
       <p className="badge badge-warn">Automated secretary</p>
       <h1 className="text-4xl mt-4">Secretary</h1>
       <p className="muted mt-3 leading-7">
-        This secretary answers from the Uber Tradies trading rules and can draft a test job from what you type. It is
+        This secretary answers from the Uber Tradies trading rules and can draft a job from what you type. It is
         not a person, not legal advice, and not a phone service. No phone line is connected. It does not post jobs,
         contact tradies, or take payments.
       </p>
@@ -130,7 +130,7 @@ export default function SecretaryPage() {
       </div>
       <form onSubmit={onSubmit} className="card p-6 mt-6 grid gap-3">
         <label className="field">
-          <span>Ask a question or describe a test job</span>
+          <span>Ask a question or describe a job</span>
           <textarea
             className="input min-h-28"
             name="question"

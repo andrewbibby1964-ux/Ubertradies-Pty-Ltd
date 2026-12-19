@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { TradieCard } from "@/components/TradieCard";
 import { AU_LAUNCH_REGIONS, MARKETS, TRADES } from "@/lib/constants";
-import { OPERATOR, SAMPLE_DATA_NOTICE } from "@/lib/entity";
+import { MARKETPLACE_DISCLAIMER, OPERATOR, SAMPLE_DATA_NOTICE } from "@/lib/entity";
 import { listTradies, marketplaceCounts } from "@/lib/queries";
 
 export default async function HomePage() {
@@ -16,13 +16,13 @@ export default async function HomePage() {
     <div>
       <section className="shell pt-10 pb-8 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] items-center">
         <div>
-          <p className="badge badge-warn mb-4">Global trades marketplace · NSW launch first</p>
+          <p className="badge badge-ok mb-4">Live NSW · global sample catalogue</p>
           <h1 className="text-4xl md:text-6xl leading-[1.05]">
             Uber Tradies — a global trades marketplace, launching first in NSW
           </h1>
           <p className="mt-5 text-lg muted max-w-2xl leading-8">
-            Browse synthetic sample listings and use the private trading workflow for Sydney, the Central Coast,
-            Newcastle, wider Australia, and the global catalogue, on the website or as an installed app. Availability
+            Post a job, compare quotes, and book a tradesperson for Sydney, the Central Coast, and Newcastle, on the
+            website or as an installed app. Browse the global sample catalogue for markets beyond Australia. Availability
             depends on the area and the job. Operated by {OPERATOR.legalName}.
           </p>
           <form action="/tradies" className="card mt-6 p-4 grid gap-3 md:grid-cols-3">
@@ -50,13 +50,16 @@ export default async function HomePage() {
             </label>
             <div className="flex items-end">
               <button className="btn btn-primary w-full" type="submit">
-                Search sample listings
+                Search tradies
               </button>
             </div>
           </form>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link href="/jobs/new" className="btn btn-forest">
-              Post a test job
+              Post a job
+            </Link>
+            <Link href="/register?role=tradie" className="btn btn-ghost">
+              Join as a tradie
             </Link>
             <Link href="/markets" className="btn btn-ghost">
               Browse markets
@@ -73,24 +76,24 @@ export default async function HomePage() {
           </div>
         </div>
         <div className="card panel-forest p-6">
-          <p className="text-sm uppercase tracking-wide opacity-80">Synthetic test snapshot</p>
+          <p className="text-sm uppercase tracking-wide opacity-80">Marketplace snapshot</p>
           <div className="mt-5 grid grid-cols-2 gap-4">
-            <Stat label="Sample tradies" value={counts.tradies} />
-            <Stat label="Sample open jobs" value={counts.openJobs} />
-            <Stat label="Sample quotes" value={counts.activeQuotes} />
-            <Stat label="Sample bookings" value={counts.bookings} />
+            <Stat label="Listed tradies" value={counts.tradies} />
+            <Stat label="Open jobs" value={counts.openJobs} />
+            <Stat label="Active quotes" value={counts.activeQuotes} />
+            <Stat label="Bookings" value={counts.bookings} />
           </div>
           <p className="mt-6 text-sm leading-6 opacity-90">
-            Counts include every synthetic record across NSW, wider Australia, and the global catalogue. Default
-            discovery shows NSW samples only. Verification statuses are operator document checks only.
+            Counts include labelled sample records and live marketplace activity, including the global catalogue.
+            Default discovery shows NSW listings. Verification statuses are operator document checks only.
           </p>
         </div>
       </section>
 
       <section className="shell py-8">
         <div className="notice">
-          {SAMPLE_DATA_NOTICE} The Customer and Tradie buttons open those demos. Operator tools stay limited to the
-          signed-in administrator of {OPERATOR.legalName}.
+          {SAMPLE_DATA_NOTICE} {MARKETPLACE_DISCLAIMER} The Customer and Tradie buttons open those demos. Operator tools
+          stay limited to the signed-in administrator of {OPERATOR.legalName}.
         </div>
       </section>
 
@@ -98,7 +101,7 @@ export default async function HomePage() {
         <div className="flex items-end justify-between gap-4 mb-5">
           <div>
             <h2 className="text-3xl">Global catalogue</h2>
-            <p className="muted mt-1">Private/team sample markets beyond Australia. Public cross-border launch stays held.</p>
+            <p className="muted mt-1">Labelled sample markets beyond Australia. Cross-border live pathways stay deferred.</p>
           </div>
           <Link href="/markets" className="btn btn-ghost">
             All markets
@@ -144,11 +147,11 @@ export default async function HomePage() {
       <section className="shell py-8">
         <div className="flex items-end justify-between gap-4 mb-5">
           <div>
-            <h2 className="text-3xl">Featured synthetic sample tradies</h2>
-            <p className="muted mt-1">Sydney, Central Coast, Newcastle and wider NSW sample listings only.</p>
+            <h2 className="text-3xl">Featured tradies</h2>
+            <p className="muted mt-1">Sydney, Central Coast, Newcastle and wider NSW. Sample listings are labelled.</p>
           </div>
           <Link href="/tradies" className="btn btn-ghost">
-            See NSW samples
+            See NSW tradies
           </Link>
         </div>
         <div className="grid-cards">

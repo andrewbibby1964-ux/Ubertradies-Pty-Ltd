@@ -3,31 +3,22 @@ export const OPERATOR = {
   abn: "72 702 459 256",
   acn: "702 459 256",
   brand: "Uber Tradies",
+  contactEmail: "ubertradies@gmail.com",
 } as const;
 
-export const SEPARATE_RECORDS = [
-  {
-    name: "Uber Tradies / Andrew James Bibby",
-    kind: "sole trader",
-    abn: "81 849 194 804",
-  },
-  {
-    name: "Structural Landscaping & Swimming Pool Builders Pty Ltd",
-    kind: "company",
-    abn: "59 633 765 992",
-  },
-] as const;
-
 export const ENTITY_BOUNDARY =
-  "UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256) is the corporate operator named for this marketplace. It is a separate record from the sole-trader business Uber Tradies / Andrew James Bibby (ABN 81 849 194 804) and from Structural Landscaping & Swimming Pool Builders Pty Ltd (ABN 59 633 765 992). Those names and ABNs are not the marketplace operator, contracting party, privacy contact, invoicing entity, or payment recipient for this app.";
+  "UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256) operates the Uber Tradies marketplace. It is the contracting party, privacy contact, invoicing entity, and payment recipient for this app.";
 
-export const PRELAUNCH_HOLD =
-  "Private trading workflow for UBERTRADIES PTY LTD. Browse the NSW launch area, wider Australia, and the global catalogue. Non-sample Australian bookings can be paid with Stripe once the Stripe keys are connected. Sample jobs are never charged. International checkout stays held. Tradie payouts stay held. Terms and Privacy remain drafts pending formal legal review. The public internet listing stays closed.";
+export const LIVE_MARKETPLACE_NOTICE =
+  "Uber Tradies is open for live customer job requests, tradie quotes, bookings, and Stripe Checkout in New South Wales. The global catalogue shows labelled sample listings. Cross-border live pathways stay deferred. Seeded sample listings stay labelled and are never charged.";
 
 export const SAMPLE_DATA_NOTICE =
-  "Seeded listings, quotes, and jobs are synthetic sample data for internal private/team testing. They are not real providers, customers, or live marketplace activity.";
+  "Seeded listings, quotes, and jobs marked Sample are synthetic demonstration records. They are not real providers, customers, or live marketplace activity, and they are never charged.";
+
+export const MARKETPLACE_DISCLAIMER =
+  "Uber Tradies is a marketplace platform. It does not perform trade work, employ tradies, or claim automatic government licence verification. Tradespeople remain responsible for holding the NSW and Australian licences and insurance required for their work.";
 
 export const PATHWAY_DISCLAIMER =
   "Information only — not legal, licensing, insurance, or financial advice; external links are not endorsements and do not guarantee Sydney/NSW availability or eligibility.";
 
-export const DRAFT_LEGAL_FLAG = "Draft — pending formal legal review";
+export const LEGAL_EFFECTIVE_DATE = "20 December 2026";

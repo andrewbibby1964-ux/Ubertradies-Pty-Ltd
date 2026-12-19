@@ -1,5 +1,5 @@
 import { withRole, readJson } from "@/lib/api";
-import { isRegion, isTradeSlug } from "@/lib/constants";
+import { isActiveRegion, isTradeSlug } from "@/lib/constants";
 import { withTransaction } from "@/lib/db";
 import { getTradieByUserId } from "@/lib/queries";
 import { cleanMultiline, cleanText, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
@@ -22,7 +22,7 @@ export async function PUT(request: Request) {
       ? [...new Set(body.trades.filter((t): t is string => typeof t === "string" && isTradeSlug(t)))]
       : [];
     const regions = Array.isArray(body.regions)
-      ? [...new Set(body.regions.filter((r): r is string => typeof r === "string" && isRegion(r)))]
+      ? [...new Set(body.regions.filter((r): r is string => typeof r === "string" && isActiveRegion(r)))]
       : [];
     const availability =
       body.availability === "limited" || body.availability === "booked" ? body.availability : "available";
