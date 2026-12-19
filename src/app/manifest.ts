@@ -1,0 +1,22 @@
+import type { MetadataRoute } from "next";
+
+export default function manifest(): MetadataRoute.Manifest {
+  return {
+    name: "Uber Tradies",
+    short_name: "Uber Tradies",
+    description: "Uber Tradies marketplace for UBERTRADIES PTY LTD. Website and installable app.",
+    start_url: "/",
+    display: "standalone",
+    background_color: "#f6f1e8",
+    theme_color: "#1b5e45",
+    lang: "en-AU",
+    icons: [
+      {
+        src: "/icon.svg",
+        sizes: "any",
+        type: "image/svg+xml",
+        purpose: "any",
+      },
+    ],
+  };
+}

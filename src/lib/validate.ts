@@ -1,0 +1,30 @@
+export function cleanText(value: unknown, max: number): string {
+  if (typeof value !== "string") return "";
+  return value.replace(/\s+/g, " ").trim().slice(0, max);
+}
+
+export function cleanMultiline(value: unknown, max: number): string {
+  if (typeof value !== "string") return "";
+  return value.replace(/\r\n/g, "\n").trim().slice(0, max);
+}
+
+export function cleanEmail(value: unknown): string {
+  const email = cleanText(value, 180).toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "";
+  return email;
+}
+
+export function optionalNumber(value: unknown): number | null {
+  if (value === null || value === undefined || value === "") return null;
+  const n = typeof value === "number" ? value : Number(value);
+  if (!Number.isFinite(n) || n < 0 || n > 10_000_000) return null;
+  return Math.round(n * 100) / 100;
+}
+
+export function jsonError(message: string, status = 400): Response {
+  return Response.json({ error: message }, { status, headers: { "cache-control": "no-store" } });
+}
+
+export function jsonOk(data: unknown, status = 200): Response {
+  return Response.json(data, { status, headers: { "cache-control": "private, no-store" } });
+}

@@ -1,0 +1,373 @@
+"use client";
+
+import Link from "next/link";
+import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
+import { SampleBadge, StatusBadge, VerificationBadge } from "@/components/Badges";
+import { tradeName } from "@/lib/constants";
+import { formatDateTime, money, moneyRange, stars } from "@/lib/format";
+import type { Job, Message, Quote, Review, TradieProfile } from "@/lib/types";
+
+type Me = { id: string; role: string; name: string; isDemo?: boolean };
+type Payment = { status: string; amount_cents: number; payout_status: string };
+
+export function JobWorkspace({ jobId }: { jobId: string }) {
+  const [me, setMe] = useState<Me | null>(null);
+  const [operator, setOperator] = useState(false);
+  const [job, setJob] = useState<Job | null>(null);
+  const [quotes, setQuotes] = useState<Quote[]>([]);
+  const [review, setReview] = useState<Review | null>(null);
+  const [profile, setProfile] = useState<TradieProfile | null>(null);
+  const [threadId, setThreadId] = useState<string>("");
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [payment, setPayment] = useState<Payment | null>(null);
+  const [stripeReady, setStripeReady] = useState(false);
+
+  const load = useCallback(async () => {
+    const meRes = await fetch("/api/auth/me");
+    const meData = await meRes.json();
+    if (!meData.user && !meData.operator) {
+      setError("Sign in to view this job.");
+      return;
+    }
+    setMe(meData.user);
+    setOperator(Boolean(meData.operator));
+    const res = await fetch(`/api/jobs/${jobId}`);
+    const data = await res.json();
+    if (!res.ok) {
+      setError(data.error || "Could not load job");
+      return;
+    }
+    setJob(data.job);
+    setQuotes(data.quotes || []);
+    setReview(data.review);
+    setProfile(data.profile);
+    setPayment(data.payment || null);
+    setStripeReady(Boolean(data.stripeReady));
+    const firstThread = data.quotes?.[0]?.tradie_user_id || (meData.user?.role === "tradie" ? meData.user.id : "");
+    setThreadId((current) => current || firstThread || "");
+  }, [jobId]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  useEffect(() => {
+    const sessionId = new URLSearchParams(window.location.search).get("session_id");
+    if (!sessionId) return;
+    fetch("/api/payments/confirm", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ sessionId }),
+    })
+      .then(async (res) => {
+        const data = await res.json();
+        if (!res.ok) setError(data.error || "Payment could not be confirmed.");
+        else {
+          setNotice("Payment received. Booking confirmed.");
+          await load();
+        }
+      })
+      .catch(() => setError("Payment could not be confirmed."));
+  }, [load]);
+
+  useEffect(() => {
+    if (!threadId || !job) return;
+    fetch(`/api/jobs/${job.id}/messages?tradieUserId=${threadId}`)
+      .then((res) => res.json())
+      .then((data) => setMessages(data.messages || []));
+  }, [threadId, job]);
+
+  const myQuote = useMemo(
+    () => quotes.find((quote) => quote.tradie_id === profile?.id),
+    [quotes, profile],
+  );
+
+  async function acceptQuote(quoteId: string) {
+    const res = await fetch(`/api/jobs/${jobId}/accept`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ quoteId }),
+    });
+    const data = await res.json();
+    if (!res.ok) setError(data.error || "Could not accept quote");
+    else {
+      setNotice("Quote accepted. Booking confirmed.");
+      await load();
+    }
+  }
+
+  async function payQuote(quoteId: string) {
+    setError("");
+    const res = await fetch(`/api/jobs/${jobId}/pay`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ quoteId }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      setError(data.error || "Could not start payment");
+      return;
+    }
+    window.location.href = data.url;
+  }
+
+  async function updateStatus(status: string) {
+    const res = await fetch(`/api/jobs/${jobId}`, {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ status }),
+    });
+    const data = await res.json();
+    if (!res.ok) setError(data.error || "Could not update status");
+    else await load();
+  }
+
+  async function sendMessage(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const formEl = event.currentTarget;
+    const form = new FormData(formEl);
+    const res = await fetch(`/api/jobs/${jobId}/messages`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ body: form.get("body"), tradieUserId: threadId }),
+    });
+    const data = await res.json();
+    if (!res.ok) setError(data.error || "Could not send message");
+    else {
+      formEl.reset();
+      const refreshed = await fetch(`/api/jobs/${jobId}/messages?tradieUserId=${threadId}`);
+      const payload = await refreshed.json();
+      setMessages(payload.messages || []);
+    }
+  }
+
+  async function submitQuote(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const res = await fetch(`/api/jobs/${jobId}/quotes`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        price: form.get("price"),
+        timeframe: form.get("timeframe"),
+        scopeNotes: form.get("scopeNotes"),
+        lineItems: [
+          { label: form.get("item1"), amount: form.get("amount1") },
+          { label: form.get("item2"), amount: form.get("amount2") },
+        ],
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) setError(data.error || "Could not submit quote");
+    else {
+      setNotice("Quote submitted.");
+      await load();
+    }
+  }
+
+  async function submitReview(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const res = await fetch(`/api/jobs/${jobId}/reviews`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ rating: Number(form.get("rating")), comment: form.get("comment") }),
+    });
+    const data = await res.json();
+    if (!res.ok) setError(data.error || "Could not save review");
+    else await load();
+  }
+
+  if (error && !job) {
+    return (
+      <div className="shell py-10">
+        <p className="notice">{error}</p>
+        <Link href="/login" className="btn btn-primary mt-4">
+          Sign in
+        </Link>
+      </div>
+    );
+  }
+  if (!job || (!me && !operator)) return <div className="shell py-10 muted">Loading job…</div>;
+
+  const isCustomer = me?.role === "customer" && job.customer_id === me.id;
+  const isTradie = me?.role === "tradie";
+  const sampleBooking = job.is_sample || Boolean(me?.isDemo);
+
+  return (
+    <div className="shell py-10 grid gap-6">
+      <div className="card p-6">
+        <div className="flex flex-wrap gap-2">
+          <SampleBadge show={job.is_sample} />
+          <StatusBadge status={job.status} />
+        </div>
+        <h1 className="text-4xl mt-3">{job.title}</h1>
+        <p className="muted mt-2">
+          {tradeName(job.trade_slug)} · {job.suburb}, {job.region} · {job.urgency.replace("_", " ")}
+        </p>
+        <p className="mt-4 leading-7">{job.description}</p>
+        <p className="mt-3 font-medium">{moneyRange(job.budget_min, job.budget_max)}</p>
+        <ol className="mt-5 flex flex-wrap gap-2 text-sm">
+          {["Open", "Quoted", "Booked", "In Progress", "Completed"].map((step) => (
+            <li
+              key={step}
+              className={`badge ${job.status === step ? "badge-ok" : "badge-muted"}`}
+            >
+              {step}
+            </li>
+          ))}
+        </ol>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {job.status === "Booked" ? (
+            <button className="btn btn-forest" type="button" onClick={() => updateStatus("In Progress")}>
+              Mark in progress
+            </button>
+          ) : null}
+          {job.status === "In Progress" ? (
+            <button className="btn btn-forest" type="button" onClick={() => updateStatus("Completed")}>
+              Mark completed
+            </button>
+          ) : null}
+        </div>
+        {payment ? (
+          <p className="notice mt-4">
+            Payment {payment.status}. Amount {(payment.amount_cents / 100).toFixed(2)} AUD. Tradie payout remains held.
+          </p>
+        ) : null}
+        {notice ? <p className="mt-3 text-sm text-[var(--forest)]">{notice}</p> : null}
+        {error ? <p className="mt-3 text-sm text-red-700">{error}</p> : null}
+      </div>
+
+      <section>
+        <h2 className="text-2xl mb-3">Quotes</h2>
+        {quotes.length === 0 ? <p className="muted">No quotes yet.</p> : null}
+        <div className="grid gap-4 md:grid-cols-2">
+          {quotes.map((quote) => (
+            <article key={quote.id} className="card p-5">
+              <div className="flex flex-wrap gap-2">
+                <SampleBadge show={quote.is_sample} />
+                {quote.verification_status ? <VerificationBadge status={quote.verification_status} /> : null}
+                <span className="badge badge-muted">{quote.status}</span>
+              </div>
+              <h3 className="text-xl mt-3">{quote.business_name}</h3>
+              <p className="text-2xl mt-2">{money(quote.price)}</p>
+              <p className="muted text-sm">{quote.timeframe} · {stars(quote.rating_avg || 0)}</p>
+              <p className="mt-3 text-sm leading-6">{quote.scope_notes}</p>
+              <ul className="mt-3 text-sm grid gap-1">
+                {(quote.line_items || []).map((item) => (
+                  <li key={item.label} className="flex justify-between gap-3">
+                    <span>{item.label}</span>
+                    <span>{money(item.amount)}</span>
+                  </li>
+                ))}
+              </ul>
+              {isCustomer && quote.status === "submitted" && (job.status === "Open" || job.status === "Quoted") ? (
+                sampleBooking ? (
+                  <button className="btn btn-primary mt-4" type="button" onClick={() => acceptQuote(quote.id)}>
+                    Accept quote & book
+                  </button>
+                ) : (
+                  <div className="mt-4 grid gap-2">
+                    <button className="btn btn-primary" type="button" onClick={() => payQuote(quote.id)}>
+                      Accept and pay with Stripe
+                    </button>
+                    <p className="text-sm muted">
+                      {stripeReady
+                        ? "Stripe Checkout collects the quote amount for UBERTRADIES PTY LTD. Tradie payout stays held."
+                        : "Stripe is not connected yet. No charge will be taken until the Stripe keys are added."}
+                    </p>
+                  </div>
+                )
+              ) : null}
+              {quote.tradie_user_id ? (
+                <button className="btn btn-ghost mt-3" type="button" onClick={() => setThreadId(quote.tradie_user_id || "")}>
+                  Message this tradie
+                </button>
+              ) : null}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {isTradie && !myQuote && (job.status === "Open" || job.status === "Quoted") ? (
+        <form onSubmit={submitQuote} className="card p-6 grid gap-3">
+          <h2 className="text-2xl">Submit an itemised quote</h2>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="field">
+              <span>Total price (AUD)</span>
+              <input className="input" name="price" type="number" min={1} required />
+            </label>
+            <label className="field">
+              <span>Estimated timeframe</span>
+              <input className="input" name="timeframe" required placeholder="e.g. 2 days" />
+            </label>
+          </div>
+          <label className="field">
+            <span>Scope notes</span>
+            <textarea className="input min-h-24" name="scopeNotes" />
+          </label>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <input className="input" name="item1" placeholder="Line item 1" />
+            <input className="input" name="amount1" type="number" placeholder="Amount" />
+            <input className="input" name="item2" placeholder="Line item 2" />
+            <input className="input" name="amount2" type="number" placeholder="Amount" />
+          </div>
+          <button className="btn btn-primary" type="submit">
+            Send quote
+          </button>
+        </form>
+      ) : null}
+
+      {threadId ? (
+        <section className="card p-6">
+          <h2 className="text-2xl">Job messages</h2>
+          <div className="mt-4 grid gap-3">
+            {messages.map((message) => (
+              <div key={message.id} className="border border-[var(--line)] rounded-xl p-3">
+                <p className="text-sm font-semibold">{message.sender_name}</p>
+                <p className="mt-1">{message.body}</p>
+                <p className="text-xs muted mt-1">{formatDateTime(message.created_at)}</p>
+              </div>
+            ))}
+          </div>
+          <form onSubmit={sendMessage} className="mt-4 grid gap-3">
+            <textarea className="input min-h-20" name="body" required placeholder="Write a message" />
+            <button className="btn btn-forest" type="submit">
+              Send message
+            </button>
+          </form>
+        </section>
+      ) : null}
+
+      {isCustomer && job.status === "Completed" && !review ? (
+        <form onSubmit={submitReview} className="card p-6 grid gap-3">
+          <h2 className="text-2xl">Leave a review</h2>
+          <label className="field">
+            <span>Rating</span>
+            <select className="input" name="rating" defaultValue="5">
+              {[5, 4, 3, 2, 1].map((n) => (
+                <option key={n} value={n}>
+                  {n} stars
+                </option>
+              ))}
+            </select>
+          </label>
+          <textarea className="input min-h-20" name="comment" placeholder="How did the job go?" />
+          <button className="btn btn-primary" type="submit">
+            Submit review
+          </button>
+        </form>
+      ) : null}
+      {review ? (
+        <div className="card p-6">
+          <h2 className="text-2xl">Review</h2>
+          <p className="mt-2">
+            {review.rating} ★ · {review.comment}
+          </p>
+        </div>
+      ) : null}
+    </div>
+  );
+}

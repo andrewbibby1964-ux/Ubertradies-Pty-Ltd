@@ -1,0 +1,46 @@
+import { withRole, readJson } from "@/lib/api";
+import { sqlOne, withTransaction } from "@/lib/db";
+import { getJob, getReviewForJob } from "@/lib/queries";
+import { cleanMultiline, jsonError, jsonOk } from "@/lib/validate";
+
+export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
+  return withRole(["customer"], async (user) => {
+    const { id } = await context.params;
+    const job = await getJob(id);
+    if (!job) return jsonError("Job not found", 404);
+    if (job.customer_id !== user.id) return jsonError("You cannot review this job", 403);
+    if (job.status !== "Completed" || !job.booked_quote_id) {
+      return jsonError("Reviews are available after the job is completed.");
+    }
+    if (await getReviewForJob(job.id)) return jsonError("This job already has a review.", 409);
+
+    const body = await readJson(request);
+    const rating = Number(body?.rating);
+    const comment = cleanMultiline(body?.comment, 1000);
+    if (!Number.isInteger(rating) || rating < 1 || rating > 5) return jsonError("Choose a rating from 1 to 5.");
+
+    const quote = await sqlOne<{ tradie_id: string }>("select tradie_id from quotes where id = $1", [job.booked_quote_id]);
+    if (!quote) return jsonError("Booked quote not found", 404);
+
+    const review = await withTransaction(async (query) => {
+      const rows = await query(
+        `insert into reviews (job_id, customer_id, tradie_id, rating, comment)
+         values ($1,$2,$3,$4,$5) returning *`,
+        [job.id, user.id, quote.tradie_id, rating, comment],
+      );
+      await query(
+        `update tradie_profiles set
+           review_count = review_count + 1,
+           rating_avg = (
+             select round(avg(rating)::numeric, 2) from reviews where tradie_id = $1
+           ),
+           updated_at = now()
+         where id = $1`,
+        [quote.tradie_id],
+      );
+      return rows[0];
+    });
+
+    return jsonOk({ review }, 201);
+  });
+}

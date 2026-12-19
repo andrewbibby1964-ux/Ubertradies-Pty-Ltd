@@ -1,0 +1,58 @@
+import { withRole, readJson } from "@/lib/api";
+import { sqlOne, withTransaction } from "@/lib/db";
+import { getJob, getTradieByUserId, tradieMatchesJob } from "@/lib/queries";
+import { cleanMultiline, cleanText, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
+
+export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
+  return withRole(["tradie"], async (user) => {
+    const { id } = await context.params;
+    const job = await getJob(id);
+    if (!job) return jsonError("Job not found", 404);
+    if (job.status !== "Open" && job.status !== "Quoted") {
+      return jsonError("This job is no longer accepting quotes.");
+    }
+    const profile = await getTradieByUserId(user.id);
+    if (!profile) return jsonError("Create your tradie profile before quoting.", 400);
+    if (profile.listing_status !== "active") return jsonError("Your listing is hidden.", 403);
+    if (!(await tradieMatchesJob(profile.id, job))) {
+      return jsonError("This job is outside your trade or service area.", 403);
+    }
+
+    const body = await readJson(request);
+    if (!body) return jsonError("Invalid request");
+    const price = optionalNumber(body.price);
+    const timeframe = cleanText(body.timeframe, 80);
+    const scopeNotes = cleanMultiline(body.scopeNotes, 2000);
+    const rawItems = Array.isArray(body.lineItems) ? body.lineItems.slice(0, 12) : [];
+    const lineItems = rawItems
+      .map((item) => {
+        if (!item || typeof item !== "object") return null;
+        const row = item as Record<string, unknown>;
+        const label = cleanText(row.label, 80);
+        const amount = optionalNumber(row.amount);
+        if (!label || amount == null) return null;
+        return { label, amount };
+      })
+      .filter((item): item is { label: string; amount: number } => item !== null);
+
+    if (price == null || price <= 0 || !timeframe) {
+      return jsonError("Price and estimated timeframe are required.");
+    }
+
+    const existing = await sqlOne("select id from quotes where job_id = $1 and tradie_id = $2", [job.id, profile.id]);
+    if (existing) return jsonError("You have already quoted on this job.", 409);
+
+    const quote = await withTransaction(async (query) => {
+      const rows = await query(
+        `insert into quotes (job_id, tradie_id, price, timeframe, scope_notes, line_items)
+         values ($1,$2,$3,$4,$5,$6::jsonb)
+         returning *`,
+        [job.id, profile.id, price, timeframe, scopeNotes, JSON.stringify(lineItems)],
+      );
+      await query(`update jobs set status = 'Quoted', updated_at = now() where id = $1 and status = 'Open'`, [job.id]);
+      return rows[0];
+    });
+
+    return jsonOk({ quote }, 201);
+  });
+}

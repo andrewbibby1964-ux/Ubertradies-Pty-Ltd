@@ -1,0 +1,85 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { isOperator } from "@/lib/operator";
+import { sql } from "@/lib/db";
+import { marketplaceCounts } from "@/lib/queries";
+import { buildOperatorBriefing } from "@/lib/briefing";
+
+export default async function AdminPage() {
+  if (!(await isOperator())) redirect("/");
+
+  const counts = await marketplaceCounts();
+  const briefing = await buildOperatorBriefing();
+  const byRegion = await sql<{ region: string; n: string }>(
+    `select a.region, count(distinct p.id)::text as n
+     from tradie_service_areas a
+     join tradie_profiles p on p.id = a.tradie_id
+     group by a.region
+     order by count(distinct p.id) desc, a.region`,
+  );
+  const jobs = await sql<{ id: string; title: string; status: string; region: string }>(
+    `select id, title, status, region from jobs order by updated_at desc limit 12`,
+  );
+
+  return (
+    <div className="shell py-10">
+      <h1 className="text-4xl">Marketplace overview</h1>
+      <p className="muted mt-2">Operator view for UBERTRADIES PTY LTD. Counts are synthetic sample records.</p>
+      <section className="card p-6 mt-6">
+        <p className="badge badge-info">Automated briefing</p>
+        <h2 className="text-2xl mt-3">What needs attention</h2>
+        <p className="muted mt-2 leading-7">{briefing.summary}</p>
+        <ul className="mt-4 grid gap-2">
+          {briefing.actions.map((action) => (
+            <li key={action} className="notice">
+              {action}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <div className="grid-cards mt-6">
+        <Metric label="Open jobs" value={counts.openJobs} />
+        <Metric label="Active quotes" value={counts.activeQuotes} />
+        <Metric label="Bookings" value={counts.bookings} />
+        <Metric label="Listed tradies" value={counts.tradies} />
+      </div>
+      <div className="mt-6 flex gap-3">
+        <Link href="/admin/tradies" className="btn btn-primary">
+          Review tradies
+        </Link>
+      </div>
+      <section className="card p-6 mt-8">
+        <h2 className="text-2xl">Tradies by region</h2>
+        <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+          {byRegion.map((row) => (
+            <li key={row.region} className="flex justify-between border-b border-[var(--line)] py-2">
+              <span>{row.region}</span>
+              <strong>{row.n}</strong>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="card p-6 mt-6">
+        <h2 className="text-2xl">Recent jobs</h2>
+        <ul className="mt-4 grid gap-2">
+          {jobs.map((job) => (
+            <li key={job.id}>
+              <Link href={`/jobs/${job.id}`}>
+                {job.title} · {job.status} · {job.region}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  );
+}
+
+function Metric({ label, value }: { label: string; value: number }) {
+  return (
+    <div className="card p-5">
+      <p className="text-3xl display">{value}</p>
+      <p className="muted text-sm">{label}</p>
+    </div>
+  );
+}
