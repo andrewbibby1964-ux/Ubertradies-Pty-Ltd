@@ -73,9 +73,9 @@ export default function TradieProfilePage() {
     <div className="shell py-10 max-w-3xl">
       <h1 className="text-4xl">Tradie profile</h1>
       <p className="muted mt-2">
-        Keep your business details current for the NSW pre-launch test. Verification stays an operator document check
-        and is never described as automatic government approval. Cross-border service areas are Deferred — future phase.
-        Do not send identity documents by ordinary email or social media.
+        Keep your business details current for live NSW jobs. Verification stays an operator document check and is never
+        described as automatic government approval. Cross-border service areas are Deferred — future phase. Do not send
+        identity documents by ordinary email or social media.
       </p>
       {profile ? (
         <p className="mt-3 text-sm">

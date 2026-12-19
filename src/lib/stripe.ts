@@ -14,7 +14,36 @@ export function stripeConfigured(): boolean {
   return stripeSecretKey().startsWith("sk_");
 }
 
-export function appOrigin(): string {
+export function stripeWebhookConfigured(): boolean {
+  return stripeWebhookSecret().length > 0;
+}
+
+function trimOrigin(value: string): string {
+  return value.replace(/\/$/, "");
+}
+
+export function appOrigin(request?: Request): string {
+  const explicit = process.env.NEXT_PUBLIC_APP_URL?.trim() || process.env.APP_URL?.trim();
+  if (explicit) return trimOrigin(explicit);
+
+  if (request) {
+    const forwardedHost = request.headers.get("x-forwarded-host")?.split(",")[0]?.trim();
+    const forwardedProto = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim();
+    if (forwardedHost) {
+      return `${forwardedProto || "https"}://${forwardedHost}`;
+    }
+    try {
+      return new URL(request.url).origin;
+    } catch {
+      // Fall through to environment defaults.
+    }
+  }
+
+  const vercelProduction = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercelProduction) return `https://${vercelProduction.replace(/^https?:\/\//, "")}`;
+  const vercelUrl = process.env.VERCEL_URL?.trim();
+  if (vercelUrl) return `https://${vercelUrl.replace(/^https?:\/\//, "")}`;
+
   if ((process.env.CURSOR_APP_ID?.trim() ?? "") !== "") {
     return "https://uber-tradies.apps.grok.bot";
   }
@@ -60,8 +89,9 @@ export async function createCheckoutSession(input: {
   quoteId: string;
   title: string;
   amountCents: number;
+  origin?: string;
 }): Promise<StripeSession> {
-  const origin = appOrigin();
+  const origin = input.origin || appOrigin();
   const body = new URLSearchParams();
   body.set("mode", "payment");
   body.set("success_url", `${origin}/jobs/${input.jobId}?session_id={CHECKOUT_SESSION_ID}`);

@@ -28,13 +28,13 @@ export default async function TradiesPage({
     <div className="shell py-10">
       <h1 className="text-4xl">Find a tradie</h1>
       <p className="muted mt-2 max-w-2xl leading-7">
-        Primary discovery is Sydney, Central Coast, and Newcastle, NSW. Filter synthetic sample listings by trade,
-        region, availability, and rating. Cross-border and international pathways are Deferred — future phase.
+        Primary discovery is Sydney, Central Coast, and Newcastle, NSW. Filter listings by trade, region, availability,
+        and rating. Sample listings stay labelled. Cross-border and international pathways are Deferred — future phase.
       </p>
       {deferred ? (
         <p className="notice mt-4">
-          {region} is Deferred — future phase. Any listing shown here is synthetic sample data for internal testing, not
-          a live cross-border service.
+          {region} is Deferred — future phase. Any listing shown here is labelled sample data, not a live cross-border
+          service.
         </p>
       ) : null}
       <form className="card mt-6 p-4 grid gap-3 md:grid-cols-5">
