@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check ubertradies.online's apex A records against Vercel's expected IP.
+"""Check ubertradies.site's apex A records against Vercel's expected IP.
 
 One-shot check:
     python3 check_ubertradies_dns.py
@@ -22,7 +22,7 @@ from urllib.error import URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-DOMAIN = "ubertradies.online"
+DOMAIN = "ubertradies.site"
 EXPECTED_A = {"76.76.21.21"}
 DNS_GOOGLE_URL = "https://dns.google/resolve"
 

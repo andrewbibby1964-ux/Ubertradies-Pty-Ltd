@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only monitoring for ubertradies.online.
+"""Read-only monitoring for ubertradies.site.
 
 Uses DNS-over-HTTPS and Python's standard library. Exit codes:
   0 = healthy
@@ -7,8 +7,8 @@ Uses DNS-over-HTTPS and Python's standard library. Exit codes:
   2 = errors (DNS/auth/HTTPS failure)
 
 Optional environment variables:
-  DOMAIN=ubertradies.online
-  WEB_HOSTS=ubertradies.online,www.ubertradies.online
+  DOMAIN=ubertradies.site
+  WEB_HOSTS=ubertradies.site,www.ubertradies.site
   EXPECTED_WWW_CNAME=the-exact-target-from-Manus
   EXPECTED_ROOT_A=1.2.3.4,5.6.7.8
   EXPECTED_MX=mx.zoho.com,mx2.zoho.com,mx3.zoho.com
@@ -28,7 +28,7 @@ import urllib.request
 from datetime import datetime, timezone
 from typing import Any
 
-DOMAIN = os.getenv("DOMAIN", "ubertradies.online").strip().lower().rstrip(".")
+DOMAIN = os.getenv("DOMAIN", "ubertradies.site").strip().lower().rstrip(".")
 WEB_HOSTS = [x.strip().lower().rstrip(".") for x in os.getenv(
     "WEB_HOSTS", f"{DOMAIN},www.{DOMAIN}"
 ).split(",") if x.strip()]

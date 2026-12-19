@@ -27,7 +27,7 @@ jobs:
     env:
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
       ALERT_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-      ALERT_DOMAIN: ubertradies.online
+      ALERT_DOMAIN: ubertradies.site
     steps:
       - name: Send Slack test alert
         shell: bash
@@ -62,7 +62,7 @@ jobs:
       ALERT_FROM: ${{ secrets.ALERT_FROM }}
       ALERT_TO: ${{ secrets.ALERT_TO }}
       ALERT_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-      ALERT_DOMAIN: ubertradies.online
+      ALERT_DOMAIN: ubertradies.site
     steps:
       - name: Send email test alert
         shell: bash

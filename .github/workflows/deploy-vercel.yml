@@ -19,10 +19,10 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  DEPLOY_DOMAIN: ubertradies.online
-  SITE_URL: https://ubertradies.online/
+  DEPLOY_DOMAIN: ubertradies.site
+  SITE_URL: https://ubertradies.site/
   # Set this repository variable if the application exposes a JSON health route.
-  # Example: https://ubertradies.online/api/health
+  # Example: https://ubertradies.site/api/health
   SITE_HEALTH_URL: ${{ vars.SITE_HEALTH_URL }}
   VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
   VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
@@ -155,7 +155,7 @@ jobs:
     env:
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
       ALERT_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-      ALERT_DOMAIN: ubertradies.online
+      ALERT_DOMAIN: ubertradies.site
     steps:
       - name: Send Slack alert if configured
         shell: bash
@@ -191,7 +191,7 @@ jobs:
       ALERT_FROM: ${{ secrets.ALERT_FROM }}
       ALERT_TO: ${{ secrets.ALERT_TO }}
       ALERT_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-      ALERT_DOMAIN: ubertradies.online
+      ALERT_DOMAIN: ubertradies.site
     steps:
       - name: Send email alert if configured
         shell: bash

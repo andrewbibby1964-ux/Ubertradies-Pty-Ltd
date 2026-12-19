@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Smoke-test ubertradies.online over HTTPS.
+"""Smoke-test ubertradies.site over HTTPS.
 
 One-shot homepage check:
     python3 check_ubertradies_https.py
 
 Homepage plus JSON health endpoint:
-    python3 check_ubertradies_https.py --health-url https://ubertradies.online/api/health
+    python3 check_ubertradies_https.py --health-url https://ubertradies.site/api/health
 
 Poll until the checks pass:
     python3 check_ubertradies_https.py --watch
@@ -26,12 +26,12 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
-DEFAULT_URL = "https://ubertradies.online/"
+DEFAULT_URL = "https://ubertradies.site/"
 # The custom domain currently redirects to this exact Manus deployment alias.
 # Keep this allowlist explicit; do not allow arbitrary *.manus.space hosts.
 DEFAULT_HOSTS = {
-    "ubertradies.online",
-    "www.ubertradies.online",
+    "ubertradies.site",
+    "www.ubertradies.site",
     "ubertradies-pcrm9hzf.manus.space",
 }
 USER_AGENT = "ubertradies-https-smoke-test/1.0"

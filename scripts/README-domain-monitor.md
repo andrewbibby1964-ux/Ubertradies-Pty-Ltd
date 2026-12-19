@@ -1,6 +1,6 @@
 # Ubertradies domain monitor
 
-`monitor_domain.py` is a read-only, dependency-free checker for `ubertradies.online`. It queries DNS over HTTPS and checks:
+`monitor_domain.py` is a read-only, dependency-free checker for `ubertradies.site`. It queries DNS over HTTPS and checks:
 
 - root A/AAAA records and the `www` CNAME
 - Zoho MX records
