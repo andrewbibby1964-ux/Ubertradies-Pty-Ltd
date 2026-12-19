@@ -10,7 +10,7 @@ export const ENTITY_BOUNDARY =
   "UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256) operates the Uber Tradies marketplace. It is the contracting party, privacy contact, invoicing entity, and payment recipient for this app.";
 
 export const LIVE_MARKETPLACE_NOTICE =
-  "Uber Tradies is open for live customer job requests, tradie quotes, bookings, and Stripe Checkout in New South Wales. Seeded sample listings stay labelled and are never charged.";
+  "Uber Tradies is open for live customer job requests, tradie quotes, bookings, and Stripe Checkout in New South Wales. The global catalogue shows labelled sample listings. Cross-border live pathways stay deferred. Seeded sample listings stay labelled and are never charged.";
 
 export const SAMPLE_DATA_NOTICE =
   "Seeded listings, quotes, and jobs marked Sample are synthetic demonstration records. They are not real providers, customers, or live marketplace activity, and they are never charged.";

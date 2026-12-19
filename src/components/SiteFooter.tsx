@@ -16,6 +16,7 @@ export function SiteFooter() {
         </div>
         <div className="text-sm grid gap-2">
           <Link href="/tradies">Find tradies</Link>
+          <Link href="/markets">Markets</Link>
           <Link href="/categories">Trade directory</Link>
           <Link href="/how-it-works">How it works</Link>
           <Link href="/safety">Safety & compliance</Link>
@@ -28,8 +29,8 @@ export function SiteFooter() {
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/terms">Terms of Use</Link>
           <p className="muted leading-6">
-            Primary area: Sydney, Central Coast, and Newcastle, NSW. Cross-border and international pathways: Deferred —
-            future phase.
+            Primary live area: Sydney, Central Coast, and Newcastle, NSW. Wider Australia is open for live Australian
+            jobs. The global catalogue shows labelled samples. Cross-border live pathways stay deferred.
           </p>
           <p className="muted leading-6">{MARKETPLACE_DISCLAIMER}</p>
           <p className="muted leading-6">

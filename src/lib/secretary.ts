@@ -1,4 +1,4 @@
-import { TRADES, isDeferredRegion, tradeName, type TradeSlug } from "./constants";
+import { TRADES, isInternationalRegion, tradeName, type TradeSlug } from "./constants";
 
 export type JobDraft = {
   title: string;
@@ -61,6 +61,14 @@ const SUBURBS: { suburb: string; region: string }[] = [
   { suburb: "Singapore", region: "Singapore" },
   { suburb: "Jumeirah", region: "Dubai" },
   { suburb: "Dubai", region: "Dubai" },
+  { suburb: "Te Aro", region: "Wellington" },
+  { suburb: "Wellington", region: "Wellington" },
+  { suburb: "Ancoats", region: "Manchester" },
+  { suburb: "Manchester", region: "Manchester" },
+  { suburb: "Grey Lynn", region: "Auckland" },
+  { suburb: "Peckham", region: "London" },
+  { suburb: "Katong", region: "Singapore" },
+  { suburb: "JLT", region: "Dubai" },
 ];
 
 const TRADE_HINTS: { trade: TradeSlug; pattern: RegExp }[] = [
@@ -131,18 +139,18 @@ export function answerSecretary(question: string): SecretaryReply {
     return jobReply(job);
   }
 
-  if (/(international|overseas|auckland|london|singapore|dubai|global|cross-border)/.test(text)) {
+  if (/(international|overseas|auckland|wellington|london|manchester|singapore|dubai|global|cross-border|markets)/.test(text)) {
     return {
       answer:
-        "This phase is Australia-first, starting with Sydney, the Central Coast, and Newcastle. Cross-border and international pathways are Deferred — future phase.",
-      links: [LINKS.tradies],
+        "Live jobs are open in New South Wales and wider Australia. The global catalogue — Auckland, Wellington, London, Manchester, Singapore, and Dubai — can be browsed as labelled sample listings. Cross-border live pathways and international checkout stay deferred.",
+      links: [{ href: "/markets", label: "Browse markets" }, LINKS.tradies],
     };
   }
 
   if (/(tradie|plumber|electrician|find|search|quote)/.test(text)) {
     return {
       answer:
-        "Use Find tradies to browse listings for Sydney, the Central Coast, and Newcastle. Sample listings stay labelled. A tradie can quote only jobs that match their trade and service area. Availability depends on the area and the job.",
+        "Use Find tradies or Markets to browse listings for NSW, wider Australia, and the global sample catalogue. Sample listings stay labelled. A tradie can quote only jobs that match their trade and service area. Availability depends on the area and the job.",
       links: [LINKS.tradies, LINKS.job],
     };
   }
@@ -161,7 +169,7 @@ export function draftJob(question: string): JobDraft | null {
   const place = detectPlace(cleaned);
   const trade = detectTrade(cleaned);
   const urgency = detectUrgency(cleaned);
-  const deferred = place ? isDeferredRegion(place.region) : false;
+  const deferred = place ? isInternationalRegion(place.region) : false;
   const where = place?.suburb || "the confirmed suburb";
   const title = `${trade ? tradeName(trade) : "Trade"} job in ${where}`.slice(0, 120);
   const description = jobDescription(cleaned);
@@ -170,7 +178,7 @@ export function draftJob(question: string): JobDraft | null {
     title,
     trade,
     suburb: place?.suburb ?? "",
-    region: deferred ? "" : (place?.region ?? "Sydney"),
+    region: place?.region ?? "Sydney",
     description: description.length >= 20 ? description : `${description} Add more detail before posting.`,
     urgency,
     deferred,
@@ -178,19 +186,24 @@ export function draftJob(question: string): JobDraft | null {
 }
 
 function jobReply(job: JobDraft): SecretaryReply {
-  if (job.deferred) {
-    return {
-      answer:
-        "That location is outside the current Australia-first phase. Cross-border and international pathways are Deferred — future phase, so this secretary will not prepare a live overseas job.",
-      links: [LINKS.tradies, LINKS.how],
-      job,
-    };
-  }
-
   const missing = [
     job.trade ? null : "trade",
     job.suburb ? null : "suburb",
   ].filter(Boolean);
+  if (job.deferred) {
+    return {
+      answer:
+        "That location is in the global sample catalogue. Live jobs stay in Australia, so this secretary will not prepare a live overseas job. You can still browse labelled sample listings for that market.",
+      links: [
+        {
+          href: `/tradies?region=${encodeURIComponent(job.region || job.suburb || "Auckland")}`,
+          label: "See matching sample listings",
+        },
+        { href: "/markets", label: "Browse markets" },
+      ],
+      job,
+    };
+  }
   const links = [LINKS.job];
   if (job.trade && job.region) {
     links.unshift({

@@ -1,5 +1,6 @@
 import { withRole, readJson } from "@/lib/api";
 import { sqlOne } from "@/lib/db";
+import { isInternationalRegion } from "@/lib/constants";
 import { getJob } from "@/lib/queries";
 import {
   amountCents,
@@ -25,6 +26,9 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     if (job.customer_id !== user.id) return jsonError("You cannot pay for this job", 403);
     if (job.is_sample || user.is_demo) {
       return jsonError("Sample jobs cannot be charged.", 400);
+    }
+    if (isInternationalRegion(job.region)) {
+      return jsonError("International checkout stays held. Multi-currency payments are not enabled.", 400);
     }
     if (job.status !== "Open" && job.status !== "Quoted") {
       return jsonError("This job is already booked.");

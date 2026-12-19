@@ -17,7 +17,10 @@ export default function PaymentsPage() {
             ? "Stripe is connected. A customer can pay an accepted quote from the job page."
             : "STRIPE_SECRET_KEY is not set. No charge is taken until the Stripe secret key is added."}
         </p>
-        <p>The quote amount is charged in Australian dollars. Tradie payouts stay held and are not sent automatically.</p>
+        <p>
+          Live Australian quote amounts are charged in Australian dollars. International checkout stays held. Tradie
+          payouts stay held and are not sent automatically.
+        </p>
         <p>
           {webhookReady
             ? "Stripe webhooks are connected. After Checkout, Stripe can confirm the booking, and the signed-in customer can also return to the job page to confirm payment."

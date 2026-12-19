@@ -32,8 +32,9 @@ export default function TermsPage() {
           Checked means an operator document check only. It is not automatic government verification.
         </p>
         <p>
-          Primary service area is Sydney, Central Coast, and Newcastle, New South Wales. Cross-border and international
-          pathways are Deferred — future phase.
+          Primary service area is Sydney, Central Coast, and Newcastle, New South Wales. Wider Australia is available for
+          live Australian jobs. The global catalogue shows labelled sample listings. Cross-border live pathways stay
+          deferred.
         </p>
         <p>
           Questions about these terms can be sent to {OPERATOR.contactEmail}.

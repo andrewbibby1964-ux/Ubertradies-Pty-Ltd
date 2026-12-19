@@ -73,8 +73,8 @@ export default function TradieProfilePage() {
     <div className="shell py-10 max-w-3xl">
       <h1 className="text-4xl">Tradie profile</h1>
       <p className="muted mt-2">
-        Keep your business details current for live NSW jobs. Verification stays an operator document check and is never
-        described as automatic government approval. Cross-border service areas are Deferred — future phase. Do not send
+        Keep your business details current for live Australian jobs. Verification stays an operator document check and
+        is never described as automatic government approval. Cross-border service areas stay deferred. Do not send
         identity documents by ordinary email or social media.
       </p>
       {profile ? (
@@ -114,7 +114,7 @@ export default function TradieProfilePage() {
             {DEFERRED_REGIONS.map((region) => (
               <label key={region} className="flex items-center gap-2 text-sm muted">
                 <input type="checkbox" disabled />
-                {region} — Deferred — future phase
+                {region} — catalogue only
               </label>
             ))}
           </div>

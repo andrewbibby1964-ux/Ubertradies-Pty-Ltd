@@ -8,9 +8,9 @@ export default function PathwaysPage() {
       <h1 className="text-4xl mt-4">NSW Pathways</h1>
       <p className="muted mt-3 max-w-3xl leading-7">
         Information index for the six domestic pathways researched for Sydney and New South Wales: work, workers,
-        training, insurance, licensing, and finance. Cross-border and international pathways are Deferred — future phase.
-        These sources are NSW-wide or national. They do not show that a job, course, insurer, licence outcome, or finance
-        program is currently available in Sydney.
+        training, insurance, licensing, and finance. The global catalogue is a labelled sample market list, not an
+        international licensing or visa pathway. These sources are NSW-wide or national. They do not show that a job,
+        course, insurer, licence outcome, or finance program is currently available in Sydney.
       </p>
       <div className="notice mt-6">
         <p className="font-semibold">Caveat</p>

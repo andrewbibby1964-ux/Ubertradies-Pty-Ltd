@@ -25,6 +25,9 @@ export default function LaunchStatusPage() {
         </p>
         <p>Tradie payouts stay held and are not sent automatically.</p>
         <p>
+          The global catalogue lists labelled sample markets beyond Australia. Cross-border live pathways stay deferred.
+        </p>
+        <p>
           <Link href="/jobs/new">Post a job</Link>
           {" · "}
           <Link href="/register?role=tradie">Join as a tradie</Link>

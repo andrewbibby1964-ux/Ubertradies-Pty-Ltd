@@ -8,11 +8,11 @@ export default function HowItWorksPage() {
     },
     {
       title: "Find a suitable tradie",
-      body: "Browse listed tradies by trade, region, availability, and rating. Sample listings stay labelled. Availability depends on the area and the job.",
+      body: "Browse listed tradies by trade, region, availability, and rating. Sample listings stay labelled, including the global catalogue. Availability depends on the area and the job.",
     },
     {
       title: "Talk through the work",
-      body: "Quote, licences, insurance, and timing are confirmed with the tradie. A live booking is paid with Stripe Checkout. Sample jobs are never charged. Tradie payouts stay held.",
+      body: "Quote, licences, insurance, and timing are confirmed with the tradie. A live Australian booking is paid with Stripe Checkout. Sample jobs are never charged. International checkout and tradie payouts stay held.",
     },
     {
       title: "Complete the job",
@@ -23,7 +23,8 @@ export default function HowItWorksPage() {
     <div className="shell py-10">
       <h1 className="text-4xl">How it works</h1>
       <p className="muted mt-2 max-w-2xl leading-7">
-        Live path for customers and tradespeople in NSW. Cross-border pathways are Deferred — future phase.
+        Live path for customers and tradespeople in NSW. The global catalogue is available to browse. Cross-border live
+        pathways stay deferred.
       </p>
       <div className="notice mt-6">{LIVE_MARKETPLACE_NOTICE}</div>
       <p className="muted mt-4 max-w-3xl leading-7">{MARKETPLACE_DISCLAIMER}</p>

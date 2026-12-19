@@ -1,10 +1,16 @@
 import {
   AU_LAUNCH_REGIONS,
-  DEFERRED_REGIONS,
+  INTERNATIONAL_REGIONS,
   WIDER_AUSTRALIA_REGIONS,
 } from "@/lib/constants";
 
-export function RegionOptions({ includeAll = false, allLabel = "Sydney, Central Coast, Newcastle and wider NSW" }: { includeAll?: boolean; allLabel?: string }) {
+export function RegionOptions({
+  includeAll = false,
+  allLabel = "Sydney, Central Coast, Newcastle and wider NSW",
+}: {
+  includeAll?: boolean;
+  allLabel?: string;
+}) {
   return (
     <>
       {includeAll ? <option value="">{allLabel}</option> : null}
@@ -15,17 +21,17 @@ export function RegionOptions({ includeAll = false, allLabel = "Sydney, Central 
           </option>
         ))}
       </optgroup>
-      <optgroup label="Wider Australia — sample catalogue">
+      <optgroup label="Wider Australia">
         {WIDER_AUSTRALIA_REGIONS.map((region) => (
           <option key={region} value={region}>
             {region}
           </option>
         ))}
       </optgroup>
-      <optgroup label="Deferred — future phase">
-        {DEFERRED_REGIONS.map((region) => (
+      <optgroup label="Global sample catalogue">
+        {INTERNATIONAL_REGIONS.map((region) => (
           <option key={region} value={region}>
-            {region} — Deferred — future phase
+            {region}
           </option>
         ))}
       </optgroup>

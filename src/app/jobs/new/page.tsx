@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import { LaunchRegionOptions } from "@/components/RegionOptions";
-import { TRADES, URGENCY } from "@/lib/constants";
+import { TRADES, URGENCY, currencyForRegion } from "@/lib/constants";
 
 type JobDraft = {
   title?: string;
@@ -19,6 +19,8 @@ export default function NewJobPage() {
   const [error, setError] = useState("");
   const [ready, setReady] = useState(false);
   const [draft, setDraft] = useState<JobDraft | null>(null);
+  const [region, setRegion] = useState("Sydney");
+  const currency = currencyForRegion(region);
 
   useEffect(() => {
     fetch("/api/auth/me")
@@ -37,6 +39,7 @@ export default function NewJobPage() {
     try {
       const parsed = JSON.parse(raw) as JobDraft;
       setDraft(parsed);
+      if (parsed.region) setRegion(parsed.region);
     } catch {
       sessionStorage.removeItem("ut_job_draft");
     }
@@ -74,7 +77,7 @@ export default function NewJobPage() {
       <h1 className="text-4xl">Post a job</h1>
       <p className="muted mt-2 leading-7">
         Post a live job for Sydney, the Central Coast, Newcastle, or another Australian region. Sample demo jobs are
-        never charged. A live booking is paid with Stripe Checkout. Cross-border regions are deferred.
+        never charged. A live booking is paid with Stripe Checkout. Cross-border regions stay deferred.
       </p>
       {!ready && !error ? <p className="mt-6 muted">Checking your account…</p> : null}
       {error ? <p className="notice mt-6">{error}</p> : null}
@@ -108,7 +111,12 @@ export default function NewJobPage() {
             </label>
             <label className="field">
               <span>Region</span>
-              <select className="input" name="region" defaultValue={draft?.region || "Sydney"}>
+              <select
+                className="input"
+                name="region"
+                defaultValue={draft?.region || "Sydney"}
+                onChange={(event) => setRegion(event.target.value)}
+              >
                 <LaunchRegionOptions />
               </select>
             </label>
@@ -125,11 +133,11 @@ export default function NewJobPage() {
           </label>
           <div className="grid gap-4 sm:grid-cols-3">
             <label className="field">
-              <span>Budget min (AUD)</span>
+              <span>Budget min ({currency})</span>
               <input className="input" name="budgetMin" type="number" min={0} />
             </label>
             <label className="field">
-              <span>Budget max (AUD)</span>
+              <span>Budget max ({currency})</span>
               <input className="input" name="budgetMax" type="number" min={0} />
             </label>
             <label className="field">

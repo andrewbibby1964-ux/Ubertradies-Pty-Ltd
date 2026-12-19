@@ -17,9 +17,9 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Uber Tradies — Australia-first trades marketplace",
+  title: "Uber Tradies — global trades marketplace",
   description:
-    "Uber Tradies marketplace for UBERTRADIES PTY LTD (ABN 72 702 459 256). Live job requests, quotes, bookings, and Stripe Checkout for Sydney, Central Coast and Newcastle, NSW.",
+    "Uber Tradies marketplace for UBERTRADIES PTY LTD (ABN 72 702 459 256). Live job requests, quotes, bookings, and Stripe Checkout for Sydney, Central Coast and Newcastle, NSW, plus a global sample catalogue.",
   applicationName: "Uber Tradies",
   appleWebApp: { capable: true, title: "Uber Tradies", statusBarStyle: "default" },
   icons: { icon: "/icon.svg", apple: "/icon.svg" },

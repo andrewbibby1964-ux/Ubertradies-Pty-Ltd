@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AvailabilityBadge, SampleBadge, VerificationBadge } from "@/components/Badges";
 import { tradeName } from "@/lib/constants";
-import { formatDate, money, rateRange, stars } from "@/lib/format";
+import { formatDate, moneyForRegion, rateRange, stars } from "@/lib/format";
 import { getTradieById, listReviewsForTradie } from "@/lib/queries";
 
 export default async function TradieProfilePage({ params }: { params: Promise<{ id: string }> }) {
@@ -30,8 +30,8 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
           <div>
             <dt className="muted">Rates</dt>
             <dd>
-              {rateRange(tradie.hourly_rate_min, tradie.hourly_rate_max)}
-              {tradie.callout_fee ? ` · call-out ${money(tradie.callout_fee)}` : ""}
+              {rateRange(tradie.hourly_rate_min, tradie.hourly_rate_max, tradie.regions[0])}
+              {tradie.callout_fee ? ` · call-out ${moneyForRegion(tradie.callout_fee, tradie.regions[0])}` : ""}
             </dd>
           </div>
           <div>

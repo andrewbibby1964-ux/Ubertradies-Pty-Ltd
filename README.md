@@ -1,10 +1,10 @@
 # Uber Tradies
 
-Live Australia-first trades marketplace for UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256).
+Live Australia-first trades marketplace for UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256), with a global sample catalogue.
 
-Primary service area: Sydney, Central Coast, and Newcastle, New South Wales. Cross-border and international pathways are deferred.
+Primary service area: Sydney, Central Coast, and Newcastle, New South Wales. Wider Australia is open for live Australian job requests. Auckland, Wellington, London, Manchester, Singapore, and Dubai are listed as a global sample catalogue. Cross-border live pathways stay deferred.
 
-The site is also an installable app. Customers can post jobs, tradies can quote, and live bookings can be paid with Stripe Checkout once `STRIPE_SECRET_KEY` is set. Sample jobs and sample quotes are never charged. Tradie payouts stay held.
+The site is also an installable app. Customers can post jobs, tradies can quote, and live Australian bookings can be paid with Stripe Checkout once `STRIPE_SECRET_KEY` is set. Sample jobs and sample quotes are never charged. International checkout stays held. Tradie payouts stay held.
 
 ## Local development
 
@@ -18,6 +18,8 @@ The app uses PGlite locally when `DATABASE_URL` is unset. Customer and tradie de
 The on-site secretary can answer marketplace questions and draft a job. It is not a phone service, and no public number is published.
 
 Seeded listings, quotes, and jobs marked Sample are synthetic demonstration records. They stay labelled and do not block real customers or tradies from signing up, posting jobs, quoting, booking, and paying.
+
+Health check: `GET /api/health` returns `{"status":"ok"}` with marketplace counts.
 
 ## Vercel deployment
 

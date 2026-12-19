@@ -112,7 +112,7 @@ function JobList({
               </div>
               <p className="font-semibold">{job.title}</p>
               <p className="muted text-sm">
-                {tradeName(job.trade_slug)} · {job.suburb}, {job.region} · {moneyRange(job.budget_min, job.budget_max)}
+                {tradeName(job.trade_slug)} · {job.suburb}, {job.region} · {moneyRange(job.budget_min, job.budget_max, job.region)}
               </p>
             </div>
             {job.quote_count == null ? null : <span className="text-sm muted">{job.quote_count} quotes</span>}

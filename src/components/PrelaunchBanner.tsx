@@ -8,8 +8,8 @@ export function PrelaunchBanner() {
         <p>{LIVE_MARKETPLACE_NOTICE}</p>
         <p className="mt-1 hidden sm:block">{SAMPLE_DATA_NOTICE}</p>
         <p className="mt-1">
-          Primary service area: Sydney, Central Coast, and Newcastle, NSW. Cross-border pathways: Deferred — future
-          phase.
+          Primary live area: Sydney, Central Coast, and Newcastle, NSW. Global catalogue: labelled samples. Cross-border
+          live pathways stay deferred.
         </p>
       </div>
     </div>

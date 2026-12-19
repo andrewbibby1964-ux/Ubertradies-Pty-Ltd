@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { SampleBadge, StatusBadge, VerificationBadge } from "@/components/Badges";
-import { tradeName } from "@/lib/constants";
-import { formatDateTime, money, moneyRange, stars } from "@/lib/format";
+import { currencyForRegion, isInternationalRegion, tradeName } from "@/lib/constants";
+import { formatDateTime, moneyForRegion, moneyRange, stars } from "@/lib/format";
 import type { Job, Message, Quote, Review, TradieProfile } from "@/lib/types";
 
 type Me = { id: string; role: string; name: string; isDemo?: boolean };
@@ -194,7 +194,9 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
 
   const isCustomer = me?.role === "customer" && job.customer_id === me.id;
   const isTradie = me?.role === "tradie";
-  const sampleBooking = job.is_sample || Boolean(me?.isDemo);
+  const currency = currencyForRegion(job.region);
+  const internationalHold = isInternationalRegion(job.region);
+  const sampleBooking = job.is_sample || Boolean(me?.isDemo) || internationalHold;
 
   return (
     <div className="shell py-10 grid gap-6">
@@ -208,7 +210,12 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           {tradeName(job.trade_slug)} · {job.suburb}, {job.region} · {job.urgency.replace("_", " ")}
         </p>
         <p className="mt-4 leading-7">{job.description}</p>
-        <p className="mt-3 font-medium">{moneyRange(job.budget_min, job.budget_max)}</p>
+        <p className="mt-3 font-medium">{moneyRange(job.budget_min, job.budget_max, job.region)}</p>
+        {internationalHold ? (
+          <p className="notice mt-4">
+            This job is in the global sample catalogue. International checkout and cross-border live pathways stay held.
+          </p>
+        ) : null}
         <ol className="mt-5 flex flex-wrap gap-2 text-sm">
           {["Open", "Quoted", "Booked", "In Progress", "Completed"].map((step) => (
             <li
@@ -252,14 +259,14 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                 <span className="badge badge-muted">{quote.status}</span>
               </div>
               <h3 className="text-xl mt-3">{quote.business_name}</h3>
-              <p className="text-2xl mt-2">{money(quote.price)}</p>
+              <p className="text-2xl mt-2">{moneyForRegion(quote.price, job.region)}</p>
               <p className="muted text-sm">{quote.timeframe} · {stars(quote.rating_avg || 0)}</p>
               <p className="mt-3 text-sm leading-6">{quote.scope_notes}</p>
               <ul className="mt-3 text-sm grid gap-1">
                 {(quote.line_items || []).map((item) => (
                   <li key={item.label} className="flex justify-between gap-3">
                     <span>{item.label}</span>
-                    <span>{money(item.amount)}</span>
+                    <span>{moneyForRegion(item.amount, job.region)}</span>
                   </li>
                 ))}
               </ul>
@@ -296,7 +303,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           <h2 className="text-2xl">Submit an itemised quote</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="field">
-              <span>Total price (AUD)</span>
+              <span>Total price ({currency})</span>
               <input className="input" name="price" type="number" min={1} required />
             </label>
             <label className="field">
