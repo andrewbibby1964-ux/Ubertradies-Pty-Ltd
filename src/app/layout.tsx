@@ -17,9 +17,9 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Uber Tradies — Australia-first trades marketplace",
+  title: "Uber Tradies — global trades marketplace",
   description:
-    "Uber Tradies website and app for UBERTRADIES PTY LTD. Primary service area: Sydney, Central Coast and Newcastle, NSW. Cross-border pathways deferred.",
+    "Uber Tradies website and app for UBERTRADIES PTY LTD. Primary launch area: Sydney, Central Coast and Newcastle, NSW. Wider Australia and a global catalogue are open for private/team testing.",
   applicationName: "Uber Tradies",
   appleWebApp: { capable: true, title: "Uber Tradies", statusBarStyle: "default" },
   icons: { icon: "/icon.svg", apple: "/icon.svg" },

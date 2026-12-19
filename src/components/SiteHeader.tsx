@@ -23,6 +23,7 @@ export async function SiteHeader() {
           </Link>
           <nav className="hidden md:flex items-center gap-4 text-sm font-medium">
             <Link href="/tradies">Find tradies</Link>
+            <Link href="/markets">Markets</Link>
             <Link href="/categories">Categories</Link>
             <Link href="/how-it-works">How it works</Link>
             <Link href="/safety">Safety</Link>
@@ -58,6 +59,7 @@ export async function SiteHeader() {
         <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
           <nav className="flex md:hidden flex-wrap gap-3 text-sm font-medium">
             <Link href="/tradies">Find tradies</Link>
+            <Link href="/markets">Markets</Link>
             <Link href="/categories">Categories</Link>
             <Link href="/how-it-works">How it works</Link>
             <Link href="/safety">Safety</Link>

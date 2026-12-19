@@ -35,8 +35,8 @@ export default function SafetyPage() {
         <h2 className="text-2xl">Document readiness</h2>
         <p className="muted mt-2">
           For this private/team pre-launch, tradies may prepare business, licence, and insurance details for operator
-          review. Cross-border onboarding is Deferred — future phase. Pending means the review is incomplete. Ready for
-          review is not approval.
+          review, including global catalogue service areas. A local licence in one country is not treated as approval in
+          another. Pending means the review is incomplete. Ready for review is not approval.
         </p>
       </div>
       <EntityBoundary />

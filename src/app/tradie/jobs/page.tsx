@@ -34,7 +34,7 @@ export default async function TradieJobsPage() {
             </div>
             <p className="font-semibold">{job.title}</p>
             <p className="muted text-sm">
-              {tradeName(job.trade_slug)} · {job.suburb}, {job.region} · {moneyRange(job.budget_min, job.budget_max)}
+              {tradeName(job.trade_slug)} · {job.suburb}, {job.region} · {moneyRange(job.budget_min, job.budget_max, job.region)}
             </p>
           </Link>
         ))}

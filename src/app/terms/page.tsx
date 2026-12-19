@@ -28,7 +28,7 @@ export default function TermsPage() {
           Verification statuses are Unverified, Documents Submitted, Under Review, and Compliance Checked. Compliance
           Checked means an operator document check only. It is not automatic government verification.
         </p>
-        <p>Primary service area for this phase is Sydney, Central Coast, and Newcastle, New South Wales. Cross-border and international pathways are Deferred — future phase.</p>
+        <p>Primary launch area for this phase is Sydney, Central Coast, and Newcastle, New South Wales. Wider Australia and the global catalogue are available for private/team testing. Public cross-border launch stays held.</p>
       </div>
       <EntityBoundary />
     </div>

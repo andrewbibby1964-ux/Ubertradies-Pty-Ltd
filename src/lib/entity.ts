@@ -22,7 +22,7 @@ export const ENTITY_BOUNDARY =
   "UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256) is the corporate operator named for this marketplace. It is a separate record from the sole-trader business Uber Tradies / Andrew James Bibby (ABN 81 849 194 804) and from Structural Landscaping & Swimming Pool Builders Pty Ltd (ABN 59 633 765 992). Those names and ABNs are not the marketplace operator, contracting party, privacy contact, invoicing entity, or payment recipient for this app.";
 
 export const PRELAUNCH_HOLD =
-  "Private trading workflow for UBERTRADIES PTY LTD. Non-sample bookings can be paid with Stripe once the Stripe keys are connected. Sample jobs are never charged. Tradie payouts stay held. Terms and Privacy remain drafts pending formal legal review. The public internet listing and cross-border pathways stay closed.";
+  "Private trading workflow for UBERTRADIES PTY LTD. Browse the NSW launch area, wider Australia, and the global catalogue. Non-sample Australian bookings can be paid with Stripe once the Stripe keys are connected. Sample jobs are never charged. International checkout stays held. Tradie payouts stay held. Terms and Privacy remain drafts pending formal legal review. The public internet listing stays closed.";
 
 export const SAMPLE_DATA_NOTICE =
   "Seeded listings, quotes, and jobs are synthetic sample data for internal private/team testing. They are not real providers, customers, or live marketplace activity.";

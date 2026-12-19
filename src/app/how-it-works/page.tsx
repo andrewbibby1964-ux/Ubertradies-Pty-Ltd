@@ -4,7 +4,7 @@ export default function HowItWorksPage() {
   const steps = [
     {
       title: "Tell us what you need",
-      body: "The automated secretary can draft a test job from a short description. A customer then checks the draft and records the job with trade, suburb, budget, and timeframe for Sydney, the Central Coast, or Newcastle. No phone line is connected.",
+      body: "The automated secretary can draft a test job from a short description. A customer then checks the draft and records the job with trade, suburb, budget, and timeframe for a listed NSW, Australian, or global catalogue market. No phone line is connected.",
     },
     {
       title: "Look for a suitable connection",
@@ -12,7 +12,7 @@ export default function HowItWorksPage() {
     },
     {
       title: "Talk through the work",
-      body: "Quote, licences, insurance, and timing are confirmed with the tradie. A non-sample booking can be paid with Stripe Checkout. Sample jobs are never charged. Tradie payouts stay held.",
+      body: "Quote, licences, insurance, and timing are confirmed with the tradie. A non-sample Australian booking can be paid with Stripe Checkout. Sample jobs are never charged. International checkout and tradie payouts stay held.",
     },
     {
       title: "Record the test outcome",
@@ -23,8 +23,8 @@ export default function HowItWorksPage() {
     <div className="shell py-10">
       <h1 className="text-4xl">How it works</h1>
       <p className="muted mt-2 max-w-2xl leading-7">
-        Intended path for a later NSW launch, shown here as a controlled private/team test. Cross-border pathways are
-        Deferred — future phase.
+        Intended path for a later public launch, shown here as a controlled private/team test. NSW is the primary
+        launch area. Wider Australia and the global catalogue can be tested here. Public cross-border launch stays held.
       </p>
       <div className="notice mt-6">{PRELAUNCH_HOLD}</div>
       <div className="grid gap-4 mt-8 md:grid-cols-2">

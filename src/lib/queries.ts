@@ -215,6 +215,18 @@ export async function listReviewsForTradie(tradieId: string): Promise<Review[]> 
   );
 }
 
+export async function tradieCountsByRegion(): Promise<{ region: string; n: number }[]> {
+  const rows = await sql<{ region: string; n: string }>(
+    `select a.region, count(distinct p.id)::text as n
+     from tradie_service_areas a
+     join tradie_profiles p on p.id = a.tradie_id
+     where p.listing_status = 'active'
+     group by a.region
+     order by count(distinct p.id) desc, a.region`,
+  );
+  return rows.map((row) => ({ region: row.region, n: Number(row.n) }));
+}
+
 export async function marketplaceCounts() {
   const [tradies, jobs, quotes, bookings] = await Promise.all([
     sqlOne<{ n: string }>("select count(*)::text as n from tradie_profiles where listing_status = 'active'"),

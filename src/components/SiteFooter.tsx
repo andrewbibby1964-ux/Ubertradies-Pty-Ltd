@@ -16,6 +16,7 @@ export function SiteFooter() {
         </div>
         <div className="text-sm grid gap-2">
           <Link href="/tradies">Find tradies</Link>
+          <Link href="/markets">Markets</Link>
           <Link href="/categories">Trade directory</Link>
           <Link href="/how-it-works">How it works</Link>
           <Link href="/safety">Safety & compliance</Link>
@@ -27,8 +28,8 @@ export function SiteFooter() {
           <Link href="/privacy">Privacy Policy (draft)</Link>
           <Link href="/terms">Terms of Use (draft)</Link>
           <p className="muted leading-6">
-            Primary area: Sydney, Central Coast, and Newcastle, NSW. Cross-border and international pathways: Deferred —
-            future phase.
+            Primary launch area: Sydney, Central Coast, and Newcastle, NSW. Wider Australia and the global catalogue are
+            open for private/team testing. Public cross-border launch stays held.
           </p>
           <p className="muted leading-6">
             {OPERATOR.legalName} is separate from the sole-trader record Uber Tradies / Andrew James Bibby (ABN 81 849

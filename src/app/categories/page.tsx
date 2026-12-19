@@ -6,9 +6,9 @@ export default function CategoriesPage() {
     <div className="shell py-10">
       <h1 className="text-4xl">Trade category directory</h1>
       <p className="muted mt-2 max-w-2xl leading-7">
-        Browse trade categories for the Australia-first pre-launch. Primary coverage is Sydney, Central Coast, and
-        Newcastle, New South Wales. Cross-border and international pathways are Deferred — future phase. Listings shown
-        from these categories are synthetic samples for private/team testing.
+        Browse trade categories for the private trading test. Primary coverage is Sydney, Central Coast, and Newcastle,
+        New South Wales. Wider Australia and the global catalogue use the same trades. Listings shown from these
+        categories are synthetic samples for private/team testing.
       </p>
       <div className="grid-cards mt-8">
         {TRADES.map((trade) => (
