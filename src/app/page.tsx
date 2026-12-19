@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { TradieCard } from "@/components/TradieCard";
-import { AU_LAUNCH_REGIONS, TRADES } from "@/lib/constants";
+import { AU_LAUNCH_REGIONS, MARKETS, TRADES } from "@/lib/constants";
 import { OPERATOR, SAMPLE_DATA_NOTICE } from "@/lib/entity";
 import { listTradies, marketplaceCounts } from "@/lib/queries";
 
@@ -10,19 +10,20 @@ export default async function HomePage() {
     marketplaceCounts(),
   ]);
   const featured = tradies.slice(0, 6);
+  const globalMarkets = MARKETS.filter((market) => market.phase === "global");
 
   return (
     <div>
       <section className="shell pt-10 pb-8 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] items-center">
         <div>
-          <p className="badge badge-warn mb-4">Australia-first · Sydney, Central Coast, Newcastle</p>
+          <p className="badge badge-warn mb-4">Global trades marketplace · NSW launch first</p>
           <h1 className="text-4xl md:text-6xl leading-[1.05]">
-            Uber Tradies — trades marketplace for NSW
+            Uber Tradies — a global trades marketplace, launching first in NSW
           </h1>
           <p className="mt-5 text-lg muted max-w-2xl leading-8">
-            Browse synthetic sample listings and use the private trading workflow for Sydney, the Central Coast, and
-            Newcastle, on the website or as an installed app. Availability depends on the area and the job. Operated by{" "}
-            {OPERATOR.legalName}.
+            Browse synthetic sample listings and use the private trading workflow for Sydney, the Central Coast,
+            Newcastle, wider Australia, and the global catalogue, on the website or as an installed app. Availability
+            depends on the area and the job. Operated by {OPERATOR.legalName}.
           </p>
           <form action="/tradies" className="card mt-6 p-4 grid gap-3 md:grid-cols-3">
             <label className="field">
@@ -57,6 +58,9 @@ export default async function HomePage() {
             <Link href="/jobs/new" className="btn btn-forest">
               Post a test job
             </Link>
+            <Link href="/markets" className="btn btn-ghost">
+              Browse markets
+            </Link>
             <Link href="/secretary" className="btn btn-ghost">
               Ask the secretary
             </Link>
@@ -77,7 +81,7 @@ export default async function HomePage() {
             <Stat label="Sample bookings" value={counts.bookings} />
           </div>
           <p className="mt-6 text-sm leading-6 opacity-90">
-            Counts include every synthetic record, including wider Australia and deferred international samples. Default
+            Counts include every synthetic record across NSW, wider Australia, and the global catalogue. Default
             discovery shows NSW samples only. Verification statuses are operator document checks only.
           </p>
         </div>
@@ -87,6 +91,33 @@ export default async function HomePage() {
         <div className="notice">
           {SAMPLE_DATA_NOTICE} The Customer and Tradie buttons open those demos. Operator tools stay limited to the
           signed-in administrator of {OPERATOR.legalName}.
+        </div>
+      </section>
+
+      <section className="shell py-6">
+        <div className="flex items-end justify-between gap-4 mb-5">
+          <div>
+            <h2 className="text-3xl">Global catalogue</h2>
+            <p className="muted mt-1">Private/team sample markets beyond Australia. Public cross-border launch stays held.</p>
+          </div>
+          <Link href="/markets" className="btn btn-ghost">
+            All markets
+          </Link>
+        </div>
+        <div className="grid-cards">
+          {globalMarkets.map((market) => (
+            <Link
+              key={market.region}
+              href={`/tradies?region=${encodeURIComponent(market.region)}`}
+              className="card p-5 no-underline"
+            >
+              <p className="text-sm font-semibold text-[var(--copper)]">
+                {market.country} · {market.currency}
+              </p>
+              <h3 className="text-xl mt-1">{market.region}</h3>
+              <p className="muted text-sm mt-2">{market.blurb}</p>
+            </Link>
+          ))}
         </div>
       </section>
 

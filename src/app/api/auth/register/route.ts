@@ -1,6 +1,6 @@
 import { createSession, findUserByEmail, hashPassword, publicUser, resolveSessionViewer } from "@/lib/auth";
 import { sqlOne } from "@/lib/db";
-import { isActiveRegion } from "@/lib/constants";
+import { isRegion } from "@/lib/constants";
 import { handleApiError, rateLimit, readJson } from "@/lib/api";
 import { cleanEmail, cleanText, jsonError, jsonOk } from "@/lib/validate";
 import type { User } from "@/lib/types";
@@ -19,7 +19,7 @@ export async function POST(request: Request) {
     const role = body.role === "tradie" ? "tradie" : body.role === "customer" ? "customer" : "";
     const phone = cleanText(body.phone, 30) || null;
     const suburb = cleanText(body.suburb, 80) || null;
-    const region = typeof body.region === "string" && isActiveRegion(body.region) ? body.region : null;
+    const region = typeof body.region === "string" && isRegion(body.region) ? body.region : null;
 
     if (!name || !email || password.length < 8 || !role) {
       return jsonError("Name, email, a password of at least 8 characters, and a role are required.");

@@ -13,7 +13,11 @@ export default function PaymentsPage() {
       </p>
       <div className="card p-6 mt-6 grid gap-4 leading-7">
         <p>{ready ? "Stripe is connected. A customer can pay an accepted quote from the job page." : "Stripe is not connected yet. No charge is taken until the Stripe secret key is added."}</p>
-        <p>The quote amount is charged in Australian dollars. Tradie payouts stay held and are not sent automatically.</p>
+        <p>
+          Australian quote amounts are charged in Australian dollars when Stripe is connected. International catalogue
+          jobs can be quoted and booked in local currency for private/team testing. International checkout stays held.
+          Tradie payouts stay held and are not sent automatically.
+        </p>
         <p>
           Stripe webhooks cannot reach this private app. After Checkout, the signed-in customer returns to the job page
           and the app confirms the payment with Stripe. Webhook delivery will work once the app is Public.

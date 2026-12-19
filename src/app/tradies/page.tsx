@@ -1,6 +1,6 @@
 import { RegionOptions } from "@/components/RegionOptions";
 import { TradieCard } from "@/components/TradieCard";
-import { AU_LAUNCH_REGIONS, AVAILABILITY, TRADES, isDeferredRegion } from "@/lib/constants";
+import { AU_LAUNCH_REGIONS, AVAILABILITY, TRADES, isInternationalRegion, marketForRegion } from "@/lib/constants";
 import { listTradies } from "@/lib/queries";
 
 export default async function TradiesPage({
@@ -14,7 +14,7 @@ export default async function TradiesPage({
   const availability = typeof params.availability === "string" ? params.availability : "";
   const minRating = typeof params.minRating === "string" ? Number(params.minRating) : 0;
   const q = typeof params.q === "string" ? params.q : "";
-  const deferred = region ? isDeferredRegion(region) : false;
+  const market = region ? marketForRegion(region) : undefined;
   const tradies = await listTradies({
     trade: trade || undefined,
     region: region || undefined,
@@ -29,12 +29,14 @@ export default async function TradiesPage({
       <h1 className="text-4xl">Find a tradie</h1>
       <p className="muted mt-2 max-w-2xl leading-7">
         Primary discovery is Sydney, Central Coast, and Newcastle, NSW. Filter synthetic sample listings by trade,
-        region, availability, and rating. Cross-border and international pathways are Deferred — future phase.
+        region, availability, and rating. Wider Australia and the global catalogue are available in the region list for
+        private/team testing.
       </p>
-      {deferred ? (
+      {region && isInternationalRegion(region) ? (
         <p className="notice mt-4">
-          {region} is Deferred — future phase. Any listing shown here is synthetic sample data for internal testing, not
-          a live cross-border service.
+          {region}
+          {market ? ` (${market.country}, ${market.currency})` : ""} is in the global catalogue for private/team
+          testing. These listings are synthetic samples. Public cross-border launch stays held.
         </p>
       ) : null}
       <form className="card mt-6 p-4 grid gap-3 md:grid-cols-5">

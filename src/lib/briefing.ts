@@ -37,7 +37,7 @@ export async function buildOperatorBriefing(): Promise<OperatorBriefing> {
   }
 
   actions.push("Sample jobs are never charged. Non-sample bookings use Stripe when the keys are connected. Tradie payouts stay held.");
-  actions.push("The public internet listing and cross-border pathways stay closed. Terms and Privacy remain drafts.");
+  actions.push("The public internet listing stays closed. The global catalogue is open for private/team testing only. Terms and Privacy remain drafts.");
   actions.push("No phone line is connected. Website intake stays on the secretary page.");
 
   const jobLine =

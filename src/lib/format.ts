@@ -1,34 +1,55 @@
-export function money(value: string | number | null | undefined): string {
+import { currencyForRegion, localeForRegion } from "./constants";
+
+export function money(
+  value: string | number | null | undefined,
+  currency = "AUD",
+  locale = "en-AU",
+): string {
   if (value === null || value === undefined || value === "") return "—";
   const n = typeof value === "number" ? value : Number(value);
   if (Number.isNaN(n)) return "—";
-  return new Intl.NumberFormat("en-AU", { style: "currency", currency: "AUD", maximumFractionDigits: 0 }).format(n);
+  return new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency,
+    currencyDisplay: currency === "AUD" ? "symbol" : "code",
+    maximumFractionDigits: 0,
+  }).format(n);
 }
 
-export function moneyRange(min: string | number | null, max: string | number | null): string {
+export function moneyForRegion(value: string | number | null | undefined, region?: string | null): string {
+  return money(value, currencyForRegion(region), localeForRegion(region));
+}
+
+export function moneyRange(
+  min: string | number | null,
+  max: string | number | null,
+  region?: string | null,
+): string {
   if (min == null && max == null) return "Budget on request";
-  if (min != null && max != null) return `${money(min)} – ${money(max)}`;
-  if (min != null) return `From ${money(min)}`;
-  return `Up to ${money(max)}`;
+  if (min != null && max != null) return `${moneyForRegion(min, region)} – ${moneyForRegion(max, region)}`;
+  if (min != null) return `From ${moneyForRegion(min, region)}`;
+  return `Up to ${moneyForRegion(max, region)}`;
 }
 
-export function rateRange(min: string | number | null, max: string | number | null): string {
+export function rateRange(
+  min: string | number | null,
+  max: string | number | null,
+  region?: string | null,
+): string {
   if (min == null && max == null) return "Rates on request";
-  if (min != null && max != null) return `${money(min)}–${money(max)}/hr`;
-  if (min != null) return `From ${money(min)}/hr`;
-  return `Up to ${money(max)}/hr`;
+  if (min != null && max != null) return `${moneyForRegion(min, region)}–${moneyForRegion(max, region)}/hr`;
+  if (min != null) return `From ${moneyForRegion(min, region)}/hr`;
+  return `Up to ${moneyForRegion(max, region)}/hr`;
 }
 
-const AU_TIME = { timeZone: "Australia/Sydney" } as const;
-
-export function formatDate(value: string | Date): string {
+export function formatDate(value: string | Date, timeZone = "Australia/Sydney"): string {
   const d = typeof value === "string" ? new Date(value) : value;
-  return new Intl.DateTimeFormat("en-AU", { dateStyle: "medium", ...AU_TIME }).format(d);
+  return new Intl.DateTimeFormat("en-AU", { dateStyle: "medium", timeZone }).format(d);
 }
 
-export function formatDateTime(value: string | Date): string {
+export function formatDateTime(value: string | Date, timeZone = "Australia/Sydney"): string {
   const d = typeof value === "string" ? new Date(value) : value;
-  return new Intl.DateTimeFormat("en-AU", { dateStyle: "medium", timeStyle: "short", ...AU_TIME }).format(d);
+  return new Intl.DateTimeFormat("en-AU", { dateStyle: "medium", timeStyle: "short", timeZone }).format(d);
 }
 
 export function stars(rating: string | number): string {
