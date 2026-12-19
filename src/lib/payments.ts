@@ -29,6 +29,50 @@ export async function getPaymentForJob(jobId: string): Promise<Payment | null> {
   );
 }
 
+export async function getPendingPaymentForJob(jobId: string): Promise<Payment | null> {
+  return sqlOne<Payment>(
+    `select * from payments where job_id = $1 and status = 'pending' order by created_at desc limit 1`,
+    [jobId],
+  );
+}
+
+export async function cancelPendingPayment(paymentId: string): Promise<void> {
+  await sqlOne(
+    `update payments set status = 'cancelled' where id = $1 and status = 'pending' returning id`,
+    [paymentId],
+  );
+}
+
+export async function claimPendingPayment(input: {
+  jobId: string;
+  quoteId: string;
+  customerId: string;
+  amountCents: number;
+}): Promise<Payment> {
+  return withTransaction(async (query) => {
+    await query(`select id from jobs where id = $1 for update`, [input.jobId]);
+    const existing = (
+      await query<Payment>(`select * from payments where job_id = $1 and status = 'pending' for update`, [input.jobId])
+    )[0];
+    if (existing) return existing;
+    const inserted = await query<Payment>(
+      `insert into payments (job_id, quote_id, customer_id, amount_cents)
+       values ($1, $2, $3, $4)
+       returning *`,
+      [input.jobId, input.quoteId, input.customerId, input.amountCents],
+    );
+    if (!inserted[0]) throw new Error("Could not start payment");
+    return inserted[0];
+  });
+}
+
+export async function attachCheckoutSession(paymentId: string, sessionId: string): Promise<void> {
+  await sqlOne(`update payments set stripe_session_id = $2 where id = $1 and status = 'pending' returning id`, [
+    paymentId,
+    sessionId,
+  ]);
+}
+
 export async function bookPaidQuote(paymentId: string, sessionId: string, paymentIntent: string | null): Promise<Payment | null> {
   return withTransaction(async (query) => {
     const payment = (

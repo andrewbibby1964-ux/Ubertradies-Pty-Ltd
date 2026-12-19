@@ -1,4 +1,4 @@
-import { createSession, findDemoUser, publicUser } from "@/lib/auth";
+import { createSession, findDemoUser, publicUser, requirePersonViewer } from "@/lib/auth";
 import { handleApiError, rateLimit, readJson } from "@/lib/api";
 import { jsonError, jsonOk } from "@/lib/validate";
 import type { Role } from "@/lib/constants";
@@ -13,9 +13,10 @@ export async function POST(request: Request) {
     if (role !== "customer" && role !== "tradie") {
       return jsonError("Choose a customer or tradie demo.", 403);
     }
+    await requirePersonViewer(request);
     const user = await findDemoUser(role as Role);
     if (!user) return jsonError("Demo account is not available.", 500);
-    await createSession(user.id);
+    await createSession(user.id, request);
     return jsonOk({ user: publicUser(user) });
   } catch (error) {
     return handleApiError(error);

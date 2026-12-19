@@ -33,7 +33,7 @@ type StripeSession = {
   currency?: string | null;
 };
 
-async function stripeRequest(path: string, body?: URLSearchParams): Promise<StripeSession> {
+async function stripeRequest(path: string, body?: URLSearchParams, idempotencyKey?: string): Promise<StripeSession> {
   const key = stripeSecretKey();
   if (!key.startsWith("sk_")) {
     throw new Error("Stripe is not connected.");
@@ -43,6 +43,7 @@ async function stripeRequest(path: string, body?: URLSearchParams): Promise<Stri
     headers: {
       Authorization: `Bearer ${key}`,
       ...(body ? { "content-type": "application/x-www-form-urlencoded" } : {}),
+      ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
     },
     body,
   });
@@ -73,7 +74,16 @@ export async function createCheckoutSession(input: {
   body.set("line_items[0][price_data][currency]", "aud");
   body.set("line_items[0][price_data][unit_amount]", String(input.amountCents));
   body.set("line_items[0][price_data][product_data][name]", input.title.slice(0, 120));
-  return stripeRequest("/checkout/sessions", body);
+  return stripeRequest("/checkout/sessions", body, `checkout-${input.paymentId}`);
+}
+
+export async function expireCheckoutSession(sessionId: string): Promise<void> {
+  if (!/^cs_[A-Za-z0-9_]+$/.test(sessionId)) return;
+  try {
+    await stripeRequest(`/checkout/sessions/${sessionId}/expire`, new URLSearchParams());
+  } catch {
+    // An already expired or completed session cannot be reused.
+  }
 }
 
 export async function retrieveCheckoutSession(sessionId: string): Promise<StripeSession> {

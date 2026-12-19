@@ -1,8 +1,19 @@
 import { withRole, readJson } from "@/lib/api";
 import { sqlOne } from "@/lib/db";
 import { getJob } from "@/lib/queries";
-import { amountCents, getPaymentForJob } from "@/lib/payments";
-import { createCheckoutSession, stripeConfigured } from "@/lib/stripe";
+import {
+  amountCents,
+  attachCheckoutSession,
+  cancelPendingPayment,
+  claimPendingPayment,
+  confirmCheckoutSession,
+} from "@/lib/payments";
+import {
+  createCheckoutSession,
+  expireCheckoutSession,
+  retrieveCheckoutSession,
+  stripeConfigured,
+} from "@/lib/stripe";
 import { jsonError, jsonOk } from "@/lib/validate";
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
@@ -39,14 +50,39 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     );
     if (existingPaid) return jsonError("This quote is already paid.", 409);
 
-    const payment =
-      (await sqlOne<{ id: string }>(
-        `insert into payments (job_id, quote_id, customer_id, amount_cents)
-         values ($1, $2, $3, $4)
-         returning id`,
-        [job.id, quote.id, user.id, cents],
-      )) ?? null;
-    if (!payment) return jsonError("Could not start payment", 500);
+    let payment = await claimPendingPayment({
+      jobId: job.id,
+      quoteId: quote.id,
+      customerId: user.id,
+      amountCents: cents,
+    });
+
+    if (payment.quote_id !== quote.id || payment.amount_cents !== cents) {
+      if (payment.stripe_session_id) await expireCheckoutSession(payment.stripe_session_id);
+      await cancelPendingPayment(payment.id);
+      payment = await claimPendingPayment({
+        jobId: job.id,
+        quoteId: quote.id,
+        customerId: user.id,
+        amountCents: cents,
+      });
+    }
+
+    if (payment.stripe_session_id) {
+      try {
+        const existing = await retrieveCheckoutSession(payment.stripe_session_id);
+        if (existing.payment_status === "paid") {
+          await confirmCheckoutSession(existing.id, user.id);
+          return jsonError("This quote is already paid.", 409);
+        }
+        if (existing.status === "open" && existing.url) {
+          return jsonOk({ url: existing.url, paymentId: payment.id, reused: true });
+        }
+      } catch {
+        // Fall through and replace a session Stripe can no longer open.
+      }
+      await expireCheckoutSession(payment.stripe_session_id);
+    }
 
     let session;
     try {
@@ -62,8 +98,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     }
     if (!session.url) return jsonError("Stripe did not return a checkout link.", 502);
 
-    await sqlOne(`update payments set stripe_session_id = $2 where id = $1 returning id`, [payment.id, session.id]);
-    const latest = await getPaymentForJob(job.id);
-    return jsonOk({ url: session.url, paymentId: latest?.id ?? payment.id });
+    await attachCheckoutSession(payment.id, session.id);
+    return jsonOk({ url: session.url, paymentId: payment.id, reused: false });
   });
 }

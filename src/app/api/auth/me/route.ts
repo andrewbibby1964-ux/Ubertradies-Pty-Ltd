@@ -5,7 +5,7 @@ import { jsonOk } from "@/lib/validate";
 
 export async function GET(request: Request) {
   try {
-    const user = await getCurrentUser();
+    const user = await getCurrentUser(request);
     return jsonOk({ user: user ? publicUser(user) : null, operator: await isOperator(request) });
   } catch (error) {
     return handleApiError(error);

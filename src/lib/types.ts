@@ -9,6 +9,7 @@ export type User = {
   suburb: string | null;
   region: string | null;
   is_demo: boolean;
+  identity_sub?: string | null;
 };
 
 export type TradieCard = {

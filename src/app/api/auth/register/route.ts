@@ -1,4 +1,4 @@
-import { createSession, findUserByEmail, hashPassword, publicUser } from "@/lib/auth";
+import { createSession, findUserByEmail, hashPassword, publicUser, requirePersonViewer } from "@/lib/auth";
 import { sqlOne } from "@/lib/db";
 import { isActiveRegion } from "@/lib/constants";
 import { handleApiError, rateLimit, readJson } from "@/lib/api";
@@ -29,15 +29,16 @@ export async function POST(request: Request) {
     }
     if (await findUserByEmail(email)) return jsonError("An account with that email already exists.", 409);
 
+    const viewer = await requirePersonViewer(request);
     const passwordHash = await hashPassword(password);
     const user = await sqlOne<User>(
-      `insert into users (email, password_hash, name, role, phone, suburb, region)
-       values ($1, $2, $3, $4, $5, $6, $7)
+      `insert into users (email, password_hash, name, role, phone, suburb, region, identity_sub)
+       values ($1, $2, $3, $4, $5, $6, $7, $8)
        returning id, email, name, role, phone, suburb, region, is_demo`,
-      [email, passwordHash, name, role, phone, suburb, region],
+      [email, passwordHash, name, role, phone, suburb, region, viewer.sub],
     );
     if (!user) return jsonError("Could not create account", 500);
-    await createSession(user.id);
+    await createSession(user.id, request);
     return jsonOk({ user: publicUser(user) }, 201);
   } catch (error) {
     return handleApiError(error);

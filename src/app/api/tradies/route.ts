@@ -6,7 +6,7 @@ import { jsonError, jsonOk } from "@/lib/validate";
 
 export async function GET(request: Request) {
   try {
-    const user = await getCurrentUser();
+    const user = await getCurrentUser(request);
     if (!user && !(await isOperator(request))) {
       return jsonError("Sign in to search tradie listings.", 401);
     }
