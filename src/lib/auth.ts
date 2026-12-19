@@ -17,12 +17,53 @@ export type ViewerPerson = {
   name: string;
 };
 
-export async function requirePersonViewer(source?: IdentityRequest): Promise<ViewerPerson> {
+function envSet(name: "CURSOR_APP_ID" | "VERCEL"): boolean {
+  return (process.env[name]?.trim() ?? "") !== "";
+}
+
+function grokBotRuntime(): boolean {
+  return envSet("CURSOR_APP_ID");
+}
+
+function vercelHost(): boolean {
+  return envSet("VERCEL");
+}
+
+function personFromIdentity(identity: Awaited<ReturnType<typeof getIdentity>>): ViewerPerson | null {
+  if (!identity.verified || identity.kind !== "person" || !identity.sub) return null;
+  return { sub: identity.sub, email: identity.email, name: identity.name };
+}
+
+export async function getOptionalPersonViewer(source?: IdentityRequest): Promise<ViewerPerson | null> {
   const identity = await getIdentity(source ?? (await headers()));
-  if (!identity.verified || identity.kind !== "person" || !identity.sub) {
+  return personFromIdentity(identity);
+}
+
+export async function requirePersonViewer(source?: IdentityRequest): Promise<ViewerPerson> {
+  const viewer = await getOptionalPersonViewer(source);
+  if (!viewer) {
     throw new AuthError("Sign in with your Grok Bot account first", 401);
   }
-  return { sub: identity.sub, email: identity.email, name: identity.name };
+  return viewer;
+}
+
+/**
+ * Viewer binding stays required in the Grok Bot runtime and whenever identity
+ * headers are present. On Vercel without those headers, marketplace sessions
+ * use the secure cookie alone.
+ */
+export async function resolveSessionViewer(source?: IdentityRequest): Promise<ViewerPerson | null> {
+  const request = source ?? (await headers());
+  const identity = await getIdentity(request);
+  const viewer = personFromIdentity(identity);
+  if (viewer) return viewer;
+
+  const missingHeader = !identity.verified && identity.reason === "missing_header";
+  if (missingHeader && vercelHost() && !grokBotRuntime()) {
+    return null;
+  }
+
+  throw new AuthError("Sign in with your Grok Bot account first", 401);
 }
 
 export async function hashPassword(password: string): Promise<string> {
@@ -34,21 +75,25 @@ export async function verifyPassword(password: string, hash: string): Promise<bo
   return bcrypt.compare(password, hash);
 }
 
+function sessionCookieSecure(): boolean {
+  return process.env.NODE_ENV === "production" || vercelHost();
+}
+
 export async function createSession(userId: string, source?: IdentityRequest): Promise<string> {
-  const viewer = await requirePersonViewer(source);
+  const viewer = await resolveSessionViewer(source);
   const id = randomBytes(32).toString("hex");
   const expires = new Date(Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000);
   await sql("insert into sessions (id, user_id, expires_at, identity_sub) values ($1, $2, $3, $4)", [
     id,
     userId,
     expires.toISOString(),
-    viewer.sub,
+    viewer?.sub ?? null,
   ]);
   const jar = await cookies();
   jar.set(COOKIE, id, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: sessionCookieSecure(),
     path: "/",
     expires,
   });
@@ -65,23 +110,31 @@ export async function destroySession(): Promise<void> {
 }
 
 export async function getCurrentUser(source?: IdentityRequest): Promise<User | null> {
-  let viewer: ViewerPerson;
+  let viewer: ViewerPerson | null;
   try {
-    viewer = await requirePersonViewer(source);
+    viewer = await resolveSessionViewer(source);
   } catch {
     return null;
   }
   const jar = await cookies();
   const token = jar.get(COOKIE)?.value;
   if (!token || token.length < 32) return null;
-  const row = await sqlOne<User>(
+  if (viewer) {
+    return sqlOne<User>(
+      `select u.id, u.email, u.name, u.role, u.phone, u.suburb, u.region, u.is_demo
+       from sessions s
+       join users u on u.id = s.user_id
+       where s.id = $1 and s.expires_at > now() and s.identity_sub = $2`,
+      [token, viewer.sub],
+    );
+  }
+  return sqlOne<User>(
     `select u.id, u.email, u.name, u.role, u.phone, u.suburb, u.region, u.is_demo
      from sessions s
      join users u on u.id = s.user_id
-     where s.id = $1 and s.expires_at > now() and s.identity_sub = $2`,
-    [token, viewer.sub],
+     where s.id = $1 and s.expires_at > now() and s.identity_sub is null`,
+    [token],
   );
-  return row;
 }
 
 export async function requireUser(): Promise<User> {
