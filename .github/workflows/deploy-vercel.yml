@@ -65,8 +65,30 @@ jobs:
         with:
           node-version: 20
 
-      - name: Validate required deployment and alert secrets
+      - name: Check whether Vercel deployment secrets are configured
         if: steps.source.outputs.has_project == 'true'
+        id: deploy_gate
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          missing=()
+          for name in VERCEL_TOKEN VERCEL_ORG_ID VERCEL_PROJECT_ID; do
+            if [[ -z "${!name:-}" ]]; then
+              missing+=("$name")
+            fi
+          done
+
+          if [[ ${#missing[@]} -gt 0 ]]; then
+            echo "::warning::Skipping deployment because required Vercel secrets are not configured: ${missing[*]}"
+            echo "deploy_enabled=false" >> "$GITHUB_OUTPUT"
+            echo "Deployment skipped: add repository secrets ${missing[*]} to enable Vercel deploys from this workflow." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          echo "deploy_enabled=true" >> "$GITHUB_OUTPUT"
+
+      - name: Validate deployment and optional alert secret configuration
+        if: steps.source.outputs.has_project == 'true' && steps.deploy_gate.outputs.deploy_enabled == 'true'
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
@@ -79,7 +101,7 @@ jobs:
           python3 scripts/validate_deployment_secrets.py
 
       - name: Verify smoke-test scripts are present
-        if: steps.source.outputs.has_project == 'true'
+        if: steps.source.outputs.has_project == 'true' && steps.deploy_gate.outputs.deploy_enabled == 'true'
         shell: bash
         run: |
           set -Eeuo pipefail
@@ -89,7 +111,7 @@ jobs:
             || { echo "::error::HTTPS smoke-test script is missing"; exit 1; }
 
       - name: Wait for exact DNS propagation
-        if: steps.source.outputs.has_project == 'true'
+        if: steps.source.outputs.has_project == 'true' && steps.deploy_gate.outputs.deploy_enabled == 'true'
         shell: bash
         run: |
           set -Eeuo pipefail
@@ -100,23 +122,23 @@ jobs:
             --request-timeout 10
 
       - name: Install Vercel CLI
-        if: steps.source.outputs.has_project == 'true'
+        if: steps.source.outputs.has_project == 'true' && steps.deploy_gate.outputs.deploy_enabled == 'true'
         run: npm install --global vercel@latest
 
       - name: Pull Vercel production settings
-        if: steps.source.outputs.has_project == 'true'
+        if: steps.source.outputs.has_project == 'true' && steps.deploy_gate.outputs.deploy_enabled == 'true'
         run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
 
       - name: Build for production
-        if: steps.source.outputs.has_project == 'true'
+        if: steps.source.outputs.has_project == 'true' && steps.deploy_gate.outputs.deploy_enabled == 'true'
         run: vercel build --prod --token="$VERCEL_TOKEN"
 
       - name: Deploy prebuilt output to Vercel production
-        if: steps.source.outputs.has_project == 'true'
+        if: steps.source.outputs.has_project == 'true' && steps.deploy_gate.outputs.deploy_enabled == 'true'
         run: vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
 
       - name: Smoke-test production HTTPS and site health
-        if: steps.source.outputs.has_project == 'true'
+        if: steps.source.outputs.has_project == 'true' && steps.deploy_gate.outputs.deploy_enabled == 'true'
         shell: bash
         env:
           HEALTH_URL_INPUT: ${{ inputs.health_url }}
