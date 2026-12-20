@@ -4,7 +4,7 @@ import { OPERATOR } from "@/lib/entity";
 const notices = [
   {
     title: "Short public notice",
-    body: "Uber Tradies is live across Australia and New Zealand at https://ubertradies.site. Australia covers NSW, VIC, QLD, WA, SA, TAS, ACT, and NT. New Zealand covers Auckland, Wellington, Christchurch, Hamilton, Tauranga, Queenstown, and Dunedin. People and businesses offering lawful work can register and list a skill, trade, profession, or business, including legal NDIS work in Australia. Customers can post a job and compare quotes. Operated by UBERTRADIES PTY LTD.",
+    body: "Uber Tradies is live worldwide at https://ubertradies.site. Job requests, quotes, and bookings are open across Australia, New Zealand, the United Kingdom, Canada, the United States, and listed world markets. People and businesses offering lawful work can register and list a skill, trade, profession, or business, including legal NDIS work in Australia. Customers can post a job and compare quotes. Operated by UBERTRADIES PTY LTD.",
   },
   {
     title: "For people looking for work",
@@ -49,8 +49,8 @@ export default function AdvertisePage() {
         ))}
       </div>
       <p className="muted mt-6 leading-7">
-        Sample listings stay labelled and are not real providers. Paid booking stays closed until Stripe Checkout is
-        connected. Only lawful work may be listed.
+        Sample listings stay labelled and are not real providers. Live bookings use Stripe Checkout in the job market
+        currency when Checkout is connected. Only lawful work may be listed.
       </p>
     </div>
   );

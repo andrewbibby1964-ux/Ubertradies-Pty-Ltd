@@ -17,7 +17,7 @@ export default function ReadinessPage() {
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
         <Link href="/tradies" className="btn btn-primary">
-          Browse live Australia and New Zealand listings
+          Browse live worldwide listings
         </Link>
         <Link href="/pathways" className="btn btn-ghost">
           Official source index
@@ -30,8 +30,8 @@ export default function ReadinessPage() {
       <section className="mt-10">
         <h2 className="text-3xl">Live trading roadmap</h2>
         <p className="muted mt-2 max-w-3xl leading-7">
-          Live now across Australia and New Zealand. The United Kingdom is next, then Global. Later markets stay
-          labelled and held until that phase opens.
+          Live now worldwide. Sample listings stay labelled. Providers remain responsible for licences in the job
+          location.
         </p>
         <div className="mt-5">
           <LaunchRoadmap />
@@ -69,7 +69,7 @@ export default function ReadinessPage() {
         <h2 className="text-3xl">Start broad. Get specific.</h2>
         <p className="muted mt-2 max-w-3xl leading-7">
           Category names vary by country and industry. A category is a discovery aid, not proof of permission to perform
-          regulated work. Browse the live Australia and New Zealand marketplace from these eight pillars.
+          regulated work. Browse the live worldwide marketplace from these eight pillars.
         </p>
         <div className="grid-cards mt-5">
           {READINESS_PILLARS.map((pillar, index) => (

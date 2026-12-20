@@ -9,8 +9,8 @@ export default function CategoriesPage() {
       <p className="muted mt-2 max-w-2xl leading-7">
         Browse every live marketplace category. Anyone offering lawful work can list a skill, trade, profession, or
         business, including nurses, doctors, engineers, insurance brokers, money brokers, lenders, NDIS providers,
-        trainers, teachers, and tradespeople. Legal NDIS work can be listed for Australia. Live coverage is Australia
-        and New Zealand. Sample listings stay labelled. Listings are not medical, legal,
+        trainers, teachers, and tradespeople. Legal NDIS work can be listed for Australia. Live coverage is worldwide.
+        Sample listings stay labelled. Listings are not medical, legal,
         insurance, credit, NDIS, or financial advice. A category is a discovery aid, not proof of permission to perform
         regulated work.
       </p>

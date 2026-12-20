@@ -245,7 +245,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(international|overseas|auckland|wellington|christchurch|hamilton|tauranga|queenstown|dunedin|new zealand|london|manchester|toronto|vancouver|new york|los angeles|singapore|dubai|hong kong|canada|united states|global|cross-border|markets)/.test(text)) {
     return {
       answer:
-        "Uber Tradies launched first in New South Wales and is now live across Australia and New Zealand. Next: United Kingdom. Then Global. Later markets stay held. Sample listings stay labelled. Australian quotes use AUD. New Zealand quotes use NZD. Tradie payouts stay held.",
+        "Uber Tradies launched first in New South Wales and is now live worldwide. Sample listings stay labelled. Quotes use the job market currency. Tradie payouts stay held.",
       links: [{ href: "/markets", label: "Browse markets" }, LINKS.tradies],
     };
   }
@@ -253,7 +253,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(tradie|trainer|teacher|educator|tutor|nurse|doctor|engineer|broker|lender|professional|business|plumber|electrician|find|search|quote|register)/.test(text)) {
     return {
       answer:
-        "Anyone offering lawful work can register and list a skill, trade, profession, or business. Use Find providers, or Markets, to browse Australia and New Zealand listings. Nurses, doctors, engineers, insurance brokers, money brokers, lenders, NDIS providers, trainers, teachers, and other providers can list here. Sample listings stay labelled. A provider can quote only jobs that match their category and service area. Availability depends on the area and the job.",
+        "Anyone offering lawful work can register and list a skill, trade, profession, or business. Use Find providers, or Markets, to browse worldwide listings. Nurses, doctors, engineers, insurance brokers, money brokers, lenders, NDIS providers, trainers, teachers, and other providers can list here. Sample listings stay labelled. A provider can quote only jobs that match their category and service area. Availability depends on the area and the job.",
       links: [LINKS.tradies, LINKS.job],
     };
   }

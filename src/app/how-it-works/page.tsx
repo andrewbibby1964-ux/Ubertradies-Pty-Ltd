@@ -4,7 +4,7 @@ export default function HowItWorksPage() {
   const steps = [
     {
       title: "Tell us what you need",
-      body: "A customer posts a request for lawful work with category, suburb, budget, and timeframe in an opened Australian or New Zealand market. The automated secretary can draft a job from a short description. No phone line is connected.",
+      body: "A customer posts a request for lawful work with category, suburb, budget, and timeframe in an opened worldwide market. The automated secretary can draft a job from a short description. No phone line is connected.",
     },
     {
       title: "Find a suitable provider",
@@ -24,7 +24,7 @@ export default function HowItWorksPage() {
       <h1 className="text-4xl">How it works</h1>
       <p className="muted mt-2 max-w-2xl leading-7">
         Live path for customers and providers offering lawful skills, trades, professions, and businesses, launched first
-        in NSW and now open across Australia and New Zealand. Next: United Kingdom. Then Global.
+        in NSW and now open worldwide. Quotes use the job market currency.
       </p>
       <div className="notice mt-6">{LIVE_MARKETPLACE_NOTICE}</div>
       <p className="muted mt-4 max-w-3xl leading-7">{MARKETPLACE_DISCLAIMER}</p>

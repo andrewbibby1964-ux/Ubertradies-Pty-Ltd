@@ -8,9 +8,8 @@ export function PrelaunchBanner() {
         <p>{LIVE_MARKETPLACE_NOTICE}</p>
         <p className="mt-1 hidden sm:block">{SAMPLE_DATA_NOTICE}</p>
         <p className="mt-1">
-          Live now: Australia and New Zealand. Australia covers NSW, VIC, QLD, WA, SA, TAS, ACT, and NT. New Zealand
-          covers Auckland, Wellington, Christchurch, Hamilton, Tauranga, Queenstown, and Dunedin. Next: United Kingdom.
-          Then Global.
+          Live now: worldwide. Job requests, quotes, and bookings are open across Australia, New Zealand, the United
+          Kingdom, Canada, the United States, and listed world markets. Quotes use the job market currency.
         </p>
       </div>
     </div>

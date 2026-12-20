@@ -12,8 +12,7 @@ export function SiteFooter() {
           <p className="muted text-sm leading-6">{`ACN ${OPERATOR.acn}`}</p>
           <p className="muted mt-2 text-sm leading-6">
             Live marketplace for lawful skills, trades, professions, and businesses. Launched first in New South Wales
-            and now live across Australia and New Zealand. Next: United Kingdom. Then Global. Sample listings are
-            labelled and are not real providers.
+            and now open worldwide. Sample listings are labelled and are not real providers.
           </p>
         </div>
         <div className="text-sm grid gap-2">
@@ -33,9 +32,7 @@ export function SiteFooter() {
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/terms">Terms of Use</Link>
           <p className="muted leading-6">
-            Live now: Australia & New Zealand. Australia covers NSW, VIC, QLD, WA, SA, TAS, ACT, and NT. New Zealand
-            covers Auckland, Wellington, Christchurch, Hamilton, Tauranga, Queenstown, and Dunedin. Next: United
-            Kingdom. Then Global. Sample listings stay labelled.
+            Live now: worldwide. Quotes use the job market currency. Sample listings stay labelled.
           </p>
           <p className="muted leading-6">{MARKETPLACE_DISCLAIMER}</p>
           <p className="muted leading-6">

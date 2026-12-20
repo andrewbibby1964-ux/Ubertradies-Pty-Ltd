@@ -8,13 +8,17 @@ import {
   AUSTRALIAN_STATES,
   CATEGORY_GROUPS,
   LIVE_REGIONS,
+  CANADA_REGIONS,
   NDIS_SLUGS,
   NEW_ZEALAND_REGIONS,
   TRADE_SLUGS,
   TRADES,
   TRAINING_SLUGS,
+  UNITED_KINGDOM_REGIONS,
+  UNITED_STATES_REGIONS,
   WIDER_AUSTRALIA_REGIONS,
   WIDER_PROVIDER_SLUGS,
+  WORLD_REGIONS,
   marketsForPhase,
 } from "@/lib/constants";
 import { LICENSING_CAVEAT, MARKETPLACE_DISCLAIMER, OPERATOR, SAMPLE_DATA_NOTICE } from "@/lib/entity";
@@ -23,20 +27,29 @@ import { listTradies, marketplaceCounts } from "@/lib/queries";
 import type { TradieCard as TradieCardData } from "@/lib/types";
 
 export default async function HomePage() {
-  const [nswTradies, trainers, ndisProviders, widerProviders, interstate, newZealand, counts] = await Promise.all([
-    listTradies({ regions: [...AU_LAUNCH_REGIONS], trades: [...TRADE_SLUGS] }),
-    listTradies({ regions: [...LIVE_REGIONS], trades: [...TRAINING_SLUGS] }),
-    listTradies({ regions: [...AUSTRALIAN_REGIONS], trades: [...NDIS_SLUGS] }),
-    listTradies({ regions: [...LIVE_REGIONS], trades: [...WIDER_PROVIDER_SLUGS] }),
-    listTradies({ regions: [...WIDER_AUSTRALIA_REGIONS] }),
-    listTradies({ regions: [...NEW_ZEALAND_REGIONS] }),
-    marketplaceCounts(),
-  ]);
+  const worldwideRegions = [
+    ...UNITED_KINGDOM_REGIONS,
+    ...CANADA_REGIONS,
+    ...UNITED_STATES_REGIONS,
+    ...WORLD_REGIONS,
+  ];
+  const [nswTradies, trainers, ndisProviders, widerProviders, interstate, newZealand, worldwide, counts] =
+    await Promise.all([
+      listTradies({ regions: [...AU_LAUNCH_REGIONS], trades: [...TRADE_SLUGS] }),
+      listTradies({ regions: [...LIVE_REGIONS], trades: [...TRAINING_SLUGS] }),
+      listTradies({ regions: [...AUSTRALIAN_REGIONS], trades: [...NDIS_SLUGS] }),
+      listTradies({ regions: [...LIVE_REGIONS], trades: [...WIDER_PROVIDER_SLUGS] }),
+      listTradies({ regions: [...WIDER_AUSTRALIA_REGIONS] }),
+      listTradies({ regions: [...NEW_ZEALAND_REGIONS] }),
+      listTradies({ regions: worldwideRegions }),
+      marketplaceCounts(),
+    ]);
   const featuredNsw = nswTradies.slice(0, 6);
   const featuredInterstate = representativeInterstate(interstate);
   const featuredNewZealand = representativeNewZealand(newZealand);
+  const featuredWorldwide = representativeWorldwide(worldwide);
   const shownAfterInterstate = new Set(
-    [...featuredNsw, ...featuredInterstate, ...featuredNewZealand].map((tradie) => tradie.id),
+    [...featuredNsw, ...featuredInterstate, ...featuredNewZealand, ...featuredWorldwide].map((tradie) => tradie.id),
   );
   const featuredTrainers = trainers.filter((tradie) => !shownAfterInterstate.has(tradie.id)).slice(0, 6);
   const shownAfterTrainers = new Set([...shownAfterInterstate, ...featuredTrainers.map((tradie) => tradie.id)]);
@@ -48,18 +61,18 @@ export default async function HomePage() {
     <div>
       <section className="shell pt-10 pb-8 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] items-center">
         <div>
-          <p className="badge badge-ok mb-4">Live now · Australia & New Zealand</p>
+          <p className="badge badge-ok mb-4">Live now · worldwide</p>
           <h1 className="text-4xl md:text-6xl leading-[1.05]">
-            Uber Tradies — lawful work, skills, and businesses across Australia and New Zealand
+            Uber Tradies — lawful work, skills, and businesses, open worldwide
           </h1>
           <p className="mt-5 text-lg muted max-w-2xl leading-8">
             Post a job, compare quotes, and book a provider on the website or as an installed app. Anyone with a lawful
             skill, trade, profession, or business can list their details here, including nurses, doctors, engineers,
             insurance brokers, money brokers, lenders, NDIS providers, trainers, teachers, and tradespeople. Legal NDIS
-            work can be listed for Australia. Live trading now covers Australia (NSW, VIC, QLD, WA, SA, TAS, ACT, and
-            NT) and New Zealand (Auckland, Wellington, Christchurch, Hamilton, Tauranga, Queenstown, and Dunedin), with
-            strong Sydney, Central Coast, and Newcastle representation. Australian quotes use AUD. New Zealand quotes
-            use NZD. Availability depends on the area and the job. Operated by {OPERATOR.legalName}.
+            work can be listed for Australia. Live trading started in New South Wales and now covers Australia, New
+            Zealand, the United Kingdom, Canada, the United States, Singapore, Dubai, Hong Kong, and a Worldwide region.
+            Quotes use the job market currency. Availability depends on the area and the job. Operated by{" "}
+            {OPERATOR.legalName}.
           </p>
           <form action="/tradies" className="card mt-6 p-4 grid gap-3 md:grid-cols-3">
             <label className="field">
@@ -71,7 +84,7 @@ export default async function HomePage() {
             <label className="field">
               <span>Region</span>
               <select className="input" name="region" defaultValue="">
-                <option value="">Australia and New Zealand</option>
+                <option value="">All live markets</option>
                 {LIVE_REGIONS.map((region) => (
                   <option key={region} value={region}>
                     {region}
@@ -115,9 +128,8 @@ export default async function HomePage() {
             <Stat label="Bookings" value={counts.bookings} />
           </div>
           <p className="mt-6 text-sm leading-6 opacity-90">
-            Counts include labelled sample records and live marketplace activity. Default discovery shows Australia and
-            New Zealand listings. Held later-market samples stay labelled and are not live trading. Verification statuses
-            are operator document checks only.
+            Counts include labelled sample records and live marketplace activity across opened markets. Default discovery
+            shows live worldwide listings. Verification statuses are operator document checks only.
           </p>
         </div>
       </section>
@@ -132,7 +144,8 @@ export default async function HomePage() {
       <section className="shell py-6">
         <h2 className="text-3xl">Expansion roadmap</h2>
         <p className="muted mt-1 mb-5">
-          Live now: Australia & New Zealand. Next: United Kingdom. Then Global.
+          Live now: worldwide. The marketplace launched first in New South Wales, then opened Australia, New Zealand,
+          the United Kingdom, and the listed world markets.
         </p>
         <LaunchRoadmap />
       </section>
@@ -144,7 +157,7 @@ export default async function HomePage() {
             <h2 className="text-3xl mt-1">Work is local. Capability is global.</h2>
             <p className="muted mt-2 leading-7">
               Clarify the exact task, scope, location or jurisdiction, and safety questions before you commit. Use the
-              private 8-point readiness snapshot, then browse live Australia and New Zealand listings.
+              private 8-point readiness snapshot, then browse live worldwide listings.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 lg:justify-end">
@@ -191,7 +204,7 @@ export default async function HomePage() {
             <h2 className="text-3xl">Browse by category</h2>
             <p className="muted mt-1">
               Trades, training, health, engineering, professional services, insurance, broking, lending, and other lawful
-              businesses across Australia and New Zealand.
+              businesses across the live worldwide marketplace.
             </p>
           </div>
           <Link href="/categories" className="btn btn-ghost">
@@ -307,6 +320,30 @@ export default async function HomePage() {
       <section className="shell py-8">
         <div className="flex items-end justify-between gap-4 mb-5">
           <div>
+            <h2 className="text-3xl">Worldwide starter coverage</h2>
+            <p className="muted mt-1">
+              London, Manchester, Birmingham, Toronto, Vancouver, New York, Los Angeles, Singapore, Dubai, Hong Kong, and
+              the Worldwide region. Sample listings are labelled. Providers remain responsible for licences in the job
+              location.
+            </p>
+          </div>
+          <Link href="/tradies?region=London" className="btn btn-ghost">
+            See London
+          </Link>
+        </div>
+        <div className="grid-cards">
+          {featuredWorldwide.length === 0 ? (
+            <p className="muted">No worldwide listings are showing yet. Providers can register and publish a profile.</p>
+          ) : null}
+          {featuredWorldwide.map((tradie) => (
+            <TradieCard key={tradie.id} tradie={tradie} />
+          ))}
+        </div>
+      </section>
+
+      <section className="shell py-8">
+        <div className="flex items-end justify-between gap-4 mb-5">
+          <div>
             <h2 className="text-3xl">Trainers and educators</h2>
             <p className="muted mt-1">
               Nurse educators, trade teachers, classroom teachers, English language teachers, tutors, and other trainers.
@@ -392,6 +429,31 @@ function representativeInterstate(tradies: TradieCardData[]) {
     }
   }
   return picked;
+}
+
+function representativeWorldwide(tradies: TradieCardData[]) {
+  const preferred = [
+    "London",
+    "Manchester",
+    "Birmingham",
+    "Toronto",
+    "Vancouver",
+    "New York",
+    "Los Angeles",
+    "Singapore",
+    "Dubai",
+    "Hong Kong",
+  ];
+  const picked: typeof tradies = [];
+  const seen = new Set<string>();
+  for (const region of preferred) {
+    const match = tradies.find((tradie) => tradie.regions.includes(region) && !seen.has(tradie.id));
+    if (match) {
+      picked.push(match);
+      seen.add(match.id);
+    }
+  }
+  return picked.slice(0, 8);
 }
 
 function representativeNewZealand(tradies: TradieCardData[]) {

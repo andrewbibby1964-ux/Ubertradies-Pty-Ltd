@@ -18,13 +18,12 @@ export default async function MarketsPage() {
 
   return (
     <div className="shell py-10">
-      <p className="badge badge-ok">Live now · Australia & New Zealand</p>
+      <p className="badge badge-ok">Live now · worldwide</p>
       <h1 className="text-4xl mt-4">Markets</h1>
       <p className="muted mt-3 max-w-3xl leading-7">
         Uber Tradies is operated by {OPERATOR.legalName}. The marketplace launched first in New South Wales and is now
-        live across Australia (NSW, VIC, QLD, WA, SA, TAS, ACT, and NT) and New Zealand. Sample listings stay labelled.
-        Tradie payouts stay held. Roadmap: {launchSequenceCopy()}. Australian bookings are charged in AUD. New Zealand
-        bookings are charged in NZD. {LICENSING_CAVEAT}
+        live worldwide. Sample listings stay labelled. Tradie payouts stay held. Roadmap: {launchSequenceCopy()}. Quotes
+        use the job market currency. {LICENSING_CAVEAT}
       </p>
       <div className="mt-6">
         <LaunchRoadmap />

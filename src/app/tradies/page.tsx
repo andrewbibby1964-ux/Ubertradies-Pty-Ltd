@@ -53,13 +53,12 @@ export default async function TradiesPage({
     <div className="shell py-10">
       <h1 className="text-4xl">Find a provider</h1>
       <p className="muted mt-2 max-w-2xl leading-7">
-        Default discovery covers live Australia and New Zealand listings. Australia includes NSW, VIC, QLD, WA, SA, TAS,
-        ACT, and NT, with strong Sydney, Central Coast, and Newcastle coverage. New Zealand includes Auckland,
-        Wellington, Christchurch, Hamilton, Tauranga, Queenstown, Dunedin, and wider New Zealand. Filter listings by
-        category, country, state, region, availability, and rating. Anyone offering lawful work can list a skill, trade,
-        profession, or business, including nurses, doctors, engineers, insurance brokers, money brokers, lenders, NDIS
-        providers, trainers, teachers, and tradespeople. Legal NDIS work can be listed for Australia. Sample listings
-        stay labelled. The United Kingdom and Global markets stay held until their phase opens.
+        Default discovery covers live worldwide listings. Australia includes NSW, VIC, QLD, WA, SA, TAS, ACT, and NT,
+        with strong Sydney, Central Coast, and Newcastle coverage. New Zealand, the United Kingdom, Canada, the United
+        States, and listed world markets are also open. Filter listings by category, country, state, region,
+        availability, and rating. Anyone offering lawful work can list a skill, trade, profession, or business,
+        including nurses, doctors, engineers, insurance brokers, money brokers, lenders, NDIS providers, trainers,
+        teachers, and tradespeople. Legal NDIS work can be listed for Australia. Sample listings stay labelled.
       </p>
       {region && market ? (
         <p className="notice mt-4">
@@ -95,7 +94,7 @@ export default async function TradiesPage({
         <label className="field">
           <span>Country</span>
           <select className="input" name="country" defaultValue={country}>
-            <option value="">Australia and New Zealand</option>
+            <option value="">All live markets</option>
             {LIVE_COUNTRIES.map((item) => (
               <option key={item} value={item}>
                 {item}

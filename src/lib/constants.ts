@@ -238,7 +238,7 @@ export const LAUNCH_SEQUENCE = [
 export type MarketPhase = (typeof LAUNCH_SEQUENCE)[number];
 
 /** Live trading is open through this phase of the published launch order. */
-export const CURRENT_LAUNCH_PHASE: MarketPhase = "new_zealand";
+export const CURRENT_LAUNCH_PHASE: MarketPhase = "world";
 
 export type AustralianStateCode = "NSW" | "VIC" | "QLD" | "WA" | "SA" | "TAS" | "ACT" | "NT";
 
@@ -268,13 +268,23 @@ export const PUBLIC_ROADMAP = [
   {
     id: "australia_new_zealand",
     status: "live" as const,
-    label: "Live now: Australia & New Zealand",
+    label: "Live: Australia & New Zealand",
   },
-  { id: "united_kingdom", status: "next" as const, label: "Next: United Kingdom" },
-  { id: "global", status: "later" as const, label: "Global" },
+  { id: "united_kingdom", status: "live" as const, label: "Live: United Kingdom" },
+  { id: "global", status: "live" as const, label: "Live now: worldwide" },
 ] as const;
 
-export const LIVE_COUNTRIES = ["Australia", "New Zealand"] as const;
+export const LIVE_COUNTRIES = [
+  "Australia",
+  "New Zealand",
+  "United Kingdom",
+  "Canada",
+  "United States",
+  "Singapore",
+  "United Arab Emirates",
+  "Hong Kong",
+  "Worldwide",
+] as const;
 export type LiveCountry = (typeof LIVE_COUNTRIES)[number];
 
 export const MARKETS: readonly Market[] = [
@@ -486,7 +496,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-GB",
     timezone: "Europe/London",
     phase: "united_kingdom",
-    blurb: "Held until the United Kingdom launch phase opens. Sample listings stay labelled.",
+    blurb: "Live United Kingdom market for job requests, quotes, and bookings.",
   },
   {
     region: "Manchester",
@@ -495,7 +505,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-GB",
     timezone: "Europe/London",
     phase: "united_kingdom",
-    blurb: "Held northern England market until the United Kingdom launch phase opens.",
+    blurb: "Live northern England market for job requests, quotes, and bookings.",
   },
   {
     region: "Birmingham",
@@ -504,7 +514,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-GB",
     timezone: "Europe/London",
     phase: "united_kingdom",
-    blurb: "Held Midlands market until the United Kingdom launch phase opens.",
+    blurb: "Live Midlands market for job requests, quotes, and bookings.",
   },
   {
     region: "Wider United Kingdom",
@@ -513,7 +523,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-GB",
     timezone: "Europe/London",
     phase: "united_kingdom",
-    blurb: "Held United Kingdom coverage beyond London, Manchester, and Birmingham.",
+    blurb: "United Kingdom coverage beyond London, Manchester, and Birmingham.",
   },
   {
     region: "Toronto",
@@ -522,7 +532,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-CA",
     timezone: "America/Toronto",
     phase: "canada",
-    blurb: "Held until the Global launch phase opens. Sample listings stay labelled.",
+    blurb: "Live Canadian market for job requests, quotes, and bookings.",
   },
   {
     region: "Vancouver",
@@ -531,7 +541,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-CA",
     timezone: "America/Vancouver",
     phase: "canada",
-    blurb: "Held British Columbia market until the Global launch phase opens.",
+    blurb: "Live British Columbia market for job requests, quotes, and bookings.",
   },
   {
     region: "Wider Canada",
@@ -540,7 +550,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-CA",
     timezone: "America/Toronto",
     phase: "canada",
-    blurb: "Held Canadian coverage beyond Toronto and Vancouver.",
+    blurb: "Canadian coverage beyond Toronto and Vancouver.",
   },
   {
     region: "New York",
@@ -549,7 +559,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-US",
     timezone: "America/New_York",
     phase: "united_states",
-    blurb: "Held until the Global launch phase opens. Sample listings stay labelled.",
+    blurb: "Live United States market for job requests, quotes, and bookings.",
   },
   {
     region: "Los Angeles",
@@ -558,7 +568,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-US",
     timezone: "America/Los_Angeles",
     phase: "united_states",
-    blurb: "Held West Coast market until the Global launch phase opens.",
+    blurb: "Live West Coast market for job requests, quotes, and bookings.",
   },
   {
     region: "Wider United States",
@@ -567,7 +577,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-US",
     timezone: "America/Chicago",
     phase: "united_states",
-    blurb: "Held United States coverage beyond New York and Los Angeles.",
+    blurb: "United States coverage beyond New York and Los Angeles.",
   },
   {
     region: "Singapore",
@@ -576,7 +586,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-SG",
     timezone: "Asia/Singapore",
     phase: "world",
-    blurb: "Held until the Global launch phase opens. Sample listings stay labelled.",
+    blurb: "Live Singapore market for job requests, quotes, and bookings.",
   },
   {
     region: "Dubai",
@@ -585,7 +595,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-AE",
     timezone: "Asia/Dubai",
     phase: "world",
-    blurb: "Held until the Global launch phase opens. Sample listings stay labelled.",
+    blurb: "Live Dubai market for job requests, quotes, and bookings.",
   },
   {
     region: "Hong Kong",
@@ -594,7 +604,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-HK",
     timezone: "Asia/Hong_Kong",
     phase: "world",
-    blurb: "Held until the Global launch phase opens. Sample listings stay labelled.",
+    blurb: "Live Hong Kong market for job requests, quotes, and bookings.",
   },
   {
     region: "Worldwide",
@@ -603,7 +613,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en",
     timezone: "UTC",
     phase: "world",
-    blurb: "Held global coverage for job requests outside the listed cities.",
+    blurb: "Live worldwide coverage for job requests outside the listed cities.",
   },
 ] as const;
 

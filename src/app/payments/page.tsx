@@ -18,8 +18,8 @@ export default function PaymentsPage() {
             : "Stripe Checkout is not connected yet. No charge is taken until Checkout is connected."}
         </p>
         <p>
-          Live quote amounts are charged in the job market currency. Australian bookings use AUD. New Zealand bookings
-          use NZD. Amounts are labelled with that currency. Tradie payouts stay held and are not sent automatically.
+          Live quote amounts are charged in the job market currency, including AUD, NZD, GBP, CAD, USD, SGD, AED, and
+          HKD. Amounts are labelled with that currency. Tradie payouts stay held and are not sent automatically.
         </p>
         <p>
           {webhookReady
