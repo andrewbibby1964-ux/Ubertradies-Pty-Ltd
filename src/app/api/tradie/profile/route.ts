@@ -1,5 +1,5 @@
 import { withRole, readJson } from "@/lib/api";
-import { isActiveRegion, isTradeSlug } from "@/lib/constants";
+import { hasSingleCurrency, isActiveRegion, isTradeSlug } from "@/lib/constants";
 import { withTransaction } from "@/lib/db";
 import { getTradieByUserId } from "@/lib/queries";
 import { cleanMultiline, cleanText, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
@@ -40,7 +40,12 @@ export async function PUT(request: Request) {
     const submitDocuments = body.submitDocuments === true;
 
     if (!businessName || trades.length === 0 || regions.length === 0) {
-      return jsonError("Business name, at least one trade, and at least one service region are required.");
+      return jsonError(
+        "Business name, at least one trade or training category, and at least one service region are required.",
+      );
+    }
+    if (!hasSingleCurrency(regions)) {
+      return jsonError("Service regions on one profile must use the same currency. Save a separate rate for each currency.");
     }
 
     const existing = await getTradieByUserId(user.id);

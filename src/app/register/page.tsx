@@ -8,7 +8,8 @@ import { LaunchRegionOptions } from "@/components/RegionOptions";
 function RegisterForm() {
   const router = useRouter();
   const params = useSearchParams();
-  const defaultRole = params.get("role") === "tradie" ? "tradie" : "customer";
+  const requestedRole = params.get("role");
+  const defaultRole = requestedRole && requestedRole !== "customer" ? "tradie" : "customer";
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -43,13 +44,17 @@ function RegisterForm() {
   return (
     <div className="shell py-10 max-w-lg">
       <h1 className="text-4xl">Create an account</h1>
-      <p className="muted mt-2">Join as a customer or a tradesperson.</p>
+      <p className="muted mt-2">
+        Join as a customer, or list a lawful skill, trade, profession, or business. Nurses, doctors, engineers, insurance
+        brokers, money brokers, lenders, NDIS providers, trainers, teachers, tradespeople, and other providers use the
+        provider account. Legal NDIS work can be listed for Australia.
+      </p>
       <form onSubmit={onSubmit} className="card p-6 mt-6 grid gap-4">
         <label className="field">
           <span>I am a</span>
           <select className="input" name="role" defaultValue={defaultRole}>
             <option value="customer">Customer</option>
-            <option value="tradie">Tradie</option>
+            <option value="tradie">Provider: skill, trade, profession or business</option>
           </select>
         </label>
         <label className="field">

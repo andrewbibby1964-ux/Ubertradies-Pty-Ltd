@@ -1,7 +1,7 @@
 import { withRole, withUser, readJson } from "@/lib/api";
 import { isActiveRegion, isTradeSlug } from "@/lib/constants";
 import { sql, sqlOne } from "@/lib/db";
-import { listJobsForCustomer, listOpenJobs } from "@/lib/queries";
+import { listJobsForCustomer, listJobsForTradie, listOpenJobs } from "@/lib/queries";
 import { getTradieByUserId } from "@/lib/queries";
 import { cleanMultiline, cleanText, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
 import type { Job } from "@/lib/types";
@@ -20,7 +20,7 @@ export async function GET(request: Request) {
         region: url.searchParams.get("region") || undefined,
         matchingTradieId: profile.id,
       });
-      return jsonOk({ jobs, profile });
+      return jsonOk({ jobs, quotedJobs: await listJobsForTradie(profile.id), profile });
     }
     const jobs = await sql<Job>(
       `select j.*, u.name as customer_name,
@@ -47,7 +47,7 @@ export async function POST(request: Request) {
 
     if (!title || !isTradeSlug(trade) || !suburb || !isActiveRegion(region) || description.length < 20) {
       return jsonError(
-        "Title, trade, suburb, an Australian region, and a description of at least 20 characters are required. Cross-border regions stay deferred.",
+        "Title, category, suburb, a live marketplace region, and a description of at least 20 characters are required.",
       );
     }
 

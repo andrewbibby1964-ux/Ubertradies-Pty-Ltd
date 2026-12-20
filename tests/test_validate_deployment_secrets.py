@@ -45,6 +45,19 @@ class ValidateDeploymentSecretsTests(unittest.TestCase):
         self.assertIn("optional alert channels configured: none", stdout)
         self.assertEqual(stderr, "")
 
+    def test_complete_configuration_with_optional_alert_settings_passes(self) -> None:
+        result, _, stderr = self.run_validator(
+            {
+                **VALID_ENV,
+                "SLACK_WEBHOOK_URL": "https://example.invalid/fake-webhook",
+                "SMTP_HOST": "smtp.example.invalid",
+                "ALERT_FROM": "sender@example.invalid",
+                "ALERT_TO": "recipient@example.invalid",
+            }
+        )
+        self.assertEqual(result, 0)
+        self.assertEqual(stderr, "")
+
     def test_valid_https_webhook_urls_pass(self) -> None:
         for url in (
             "https://example.invalid/fake-webhook",
@@ -193,6 +206,18 @@ class ValidateDeploymentSecretsTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertIn(name, stderr)
         self.assertNotIn("fake-", stdout + stderr)
+
+    def test_email_alert_fields_must_be_set_together_when_used(self) -> None:
+        for values in (
+            {**VALID_ENV, "SMTP_HOST": "smtp.example.invalid"},
+            {**VALID_ENV, "ALERT_FROM": "sender@example.invalid"},
+            {**VALID_ENV, "ALERT_TO": "recipient@example.invalid"},
+            {**VALID_ENV, "SMTP_HOST": "smtp.example.invalid", "ALERT_FROM": "sender@example.invalid"},
+        ):
+            with self.subTest(keys=tuple(k for k in values if k in {"SMTP_HOST", "ALERT_FROM", "ALERT_TO"})):
+                result, _, stderr = self.run_validator(values)
+                self.assertEqual(result, 1)
+                self.assertIn("SMTP_HOST, ALERT_FROM, and ALERT_TO must all be set together", stderr)
 
 
 if __name__ == "__main__":

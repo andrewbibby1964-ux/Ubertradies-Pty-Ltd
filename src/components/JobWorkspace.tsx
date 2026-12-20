@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { SampleBadge, StatusBadge, VerificationBadge } from "@/components/Badges";
-import { currencyForRegion, isInternationalRegion, tradeName } from "@/lib/constants";
+import { currencyForRegion, isActiveRegion, tradeName } from "@/lib/constants";
 import { formatDateTime, moneyForRegion, moneyRange, stars } from "@/lib/format";
 import type { Job, Message, Quote, Review, TradieProfile } from "@/lib/types";
 
 type Me = { id: string; role: string; name: string; isDemo?: boolean };
-type Payment = { status: string; amount_cents: number; payout_status: string };
+type Payment = { status: string; amount_cents: number; currency: string; payout_status: string };
 
 export function JobWorkspace({ jobId }: { jobId: string }) {
   const [me, setMe] = useState<Me | null>(null);
@@ -195,8 +195,8 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
   const isCustomer = me?.role === "customer" && job.customer_id === me.id;
   const isTradie = me?.role === "tradie";
   const currency = currencyForRegion(job.region);
-  const internationalHold = isInternationalRegion(job.region);
-  const sampleBooking = job.is_sample || Boolean(me?.isDemo) || internationalHold;
+  const heldMarket = !isActiveRegion(job.region);
+  const sampleBooking = job.is_sample || Boolean(me?.isDemo) || heldMarket;
 
   return (
     <div className="shell py-10 grid gap-6">
@@ -211,9 +211,9 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
         </p>
         <p className="mt-4 leading-7">{job.description}</p>
         <p className="mt-3 font-medium">{moneyRange(job.budget_min, job.budget_max, job.region)}</p>
-        {internationalHold ? (
+        {heldMarket ? (
           <p className="notice mt-4">
-            This job is in the global sample catalogue. International checkout and cross-border live pathways stay held.
+            This job is in a market that is not open for live trading yet. Checkout stays held.
           </p>
         ) : null}
         <ol className="mt-5 flex flex-wrap gap-2 text-sm">
@@ -240,7 +240,8 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
         </div>
         {payment ? (
           <p className="notice mt-4">
-            Payment {payment.status}. Amount {(payment.amount_cents / 100).toFixed(2)} AUD. Tradie payout remains held.
+            Payment {payment.status}. Amount {(payment.amount_cents / 100).toFixed(2)}{" "}
+            {(payment.currency || "aud").toUpperCase()}. Tradie payout remains held.
           </p>
         ) : null}
         {notice ? <p className="mt-3 text-sm text-[var(--forest)]">{notice}</p> : null}
@@ -283,7 +284,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                     <p className="text-sm muted">
                       {stripeReady
                         ? "Stripe Checkout collects the quote amount for UBERTRADIES PTY LTD. Tradie payout stays held."
-                        : "STRIPE_SECRET_KEY is not set. No charge will be taken until the Stripe secret key is added."}
+                        : "Stripe Checkout is not connected yet. No charge will be taken until Checkout is connected."}
                     </p>
                   </div>
                 )

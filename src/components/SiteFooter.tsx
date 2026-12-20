@@ -11,13 +11,16 @@ export function SiteFooter() {
           <p className="muted mt-1 text-sm leading-6">{`ABN ${OPERATOR.abn}`}</p>
           <p className="muted text-sm leading-6">{`ACN ${OPERATOR.acn}`}</p>
           <p className="muted mt-2 text-sm leading-6">
-            Live trades marketplace for New South Wales. Sample listings are labelled and are not real providers.
+            Live marketplace for lawful skills, trades, professions, and businesses. Launched first in New South Wales,
+            then Australia, New Zealand, the United Kingdom, Canada, the United States, and listed world markets. Sample
+            listings are labelled and are not real providers.
           </p>
         </div>
         <div className="text-sm grid gap-2">
-          <Link href="/tradies">Find tradies</Link>
+          <Link href="/tradies">Find providers</Link>
           <Link href="/markets">Markets</Link>
-          <Link href="/categories">Trade directory</Link>
+          <Link href="/categories">Skills and business directory</Link>
+          <Link href="/advertise">Advertise</Link>
           <Link href="/how-it-works">How it works</Link>
           <Link href="/safety">Safety & compliance</Link>
           <Link href="/pathways">NSW Pathways</Link>
@@ -29,8 +32,9 @@ export function SiteFooter() {
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/terms">Terms of Use</Link>
           <p className="muted leading-6">
-            Primary live area: Sydney, Central Coast, and Newcastle, NSW. Wider Australia is open for live Australian
-            jobs. The global catalogue shows labelled samples. Cross-border live pathways stay deferred.
+            Primary live area: Sydney, Central Coast, and Newcastle, NSW. Live jobs are also open across Australia, New
+            Zealand, the United Kingdom, Canada, the United States, and listed world markets. Sample listings stay
+            labelled.
           </p>
           <p className="muted leading-6">{MARKETPLACE_DISCLAIMER}</p>
           <p className="muted leading-6">

@@ -8,8 +8,8 @@ export function PrelaunchBanner() {
         <p>{LIVE_MARKETPLACE_NOTICE}</p>
         <p className="mt-1 hidden sm:block">{SAMPLE_DATA_NOTICE}</p>
         <p className="mt-1">
-          Primary live area: Sydney, Central Coast, and Newcastle, NSW. Global catalogue: labelled samples. Cross-border
-          live pathways stay deferred.
+          Primary live area: Sydney, Central Coast, and Newcastle, NSW. Live trading then opened across Australia, New
+          Zealand, the United Kingdom, Canada, the United States, and listed world markets.
         </p>
       </div>
     </div>

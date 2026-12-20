@@ -1,11 +1,11 @@
 import { withRole, readJson } from "@/lib/api";
 import { confirmCheckoutSession } from "@/lib/payments";
-import { stripeConfigured } from "@/lib/stripe";
+import { stripeConfigured, stripeUnavailableMessage } from "@/lib/stripe";
 import { jsonError, jsonOk } from "@/lib/validate";
 
 export async function POST(request: Request) {
   return withRole(["customer"], async (user) => {
-    if (!stripeConfigured()) return jsonError("STRIPE_SECRET_KEY is not set. No charge was taken.", 503);
+    if (!stripeConfigured()) return jsonError(stripeUnavailableMessage(), 503);
     const body = await readJson(request);
     const sessionId = typeof body?.sessionId === "string" ? body.sessionId : "";
     if (!sessionId) return jsonError("Checkout session is required.");

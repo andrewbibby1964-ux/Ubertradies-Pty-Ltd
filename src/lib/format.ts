@@ -36,10 +36,12 @@ export function rateRange(
   max: string | number | null,
   region?: string | null,
 ): string {
-  if (min == null && max == null) return "Rates on request";
-  if (min != null && max != null) return `${moneyForRegion(min, region)}–${moneyForRegion(max, region)}/hr`;
-  if (min != null) return `From ${moneyForRegion(min, region)}/hr`;
-  return `Up to ${moneyForRegion(max, region)}/hr`;
+  const minRate = min == null || min === "" ? null : Number(min);
+  const maxRate = max == null || max === "" ? null : Number(max);
+  if ((minRate == null || minRate === 0) && (maxRate == null || maxRate === 0)) return "Rates on request";
+  if (minRate != null && maxRate != null) return `${moneyForRegion(minRate, region)}–${moneyForRegion(maxRate, region)}/hr`;
+  if (minRate != null) return `From ${moneyForRegion(minRate, region)}/hr`;
+  return `Up to ${moneyForRegion(maxRate ?? 0, region)}/hr`;
 }
 
 export function formatDate(value: string | Date, timeZone = "Australia/Sydney"): string {

@@ -1,4 +1,4 @@
-import { TRADES, isInternationalRegion, tradeName, type TradeSlug } from "./constants";
+import { MARKETS, TRADES, isActiveRegion, isRegion, tradeName, type TradeSlug } from "./constants";
 
 export type JobDraft = {
   title: string;
@@ -18,7 +18,7 @@ export type SecretaryReply = {
 };
 
 const LINKS = {
-  tradies: { href: "/tradies", label: "Find tradies" },
+  tradies: { href: "/tradies", label: "Find providers" },
   job: { href: "/jobs/new", label: "Post a job" },
   pathways: { href: "/pathways", label: "NSW Pathways" },
   safety: { href: "/safety", label: "Safety and compliance" },
@@ -29,6 +29,8 @@ const LINKS = {
 
 const SUBURBS: { suburb: string; region: string }[] = [
   { suburb: "Surry Hills", region: "Sydney" },
+  { suburb: "Camperdown", region: "Sydney" },
+  { suburb: "Newtown", region: "Sydney" },
   { suburb: "Parramatta", region: "Sydney" },
   { suburb: "Marrickville", region: "Sydney" },
   { suburb: "Chatswood", region: "Sydney" },
@@ -69,9 +71,95 @@ const SUBURBS: { suburb: string; region: string }[] = [
   { suburb: "Peckham", region: "London" },
   { suburb: "Katong", region: "Singapore" },
   { suburb: "JLT", region: "Dubai" },
+  { suburb: "Southport", region: "Gold Coast" },
+  { suburb: "Gold Coast", region: "Gold Coast" },
+  { suburb: "Braddon", region: "Canberra" },
+  { suburb: "Canberra", region: "Canberra" },
+  { suburb: "Battery Point", region: "Hobart" },
+  { suburb: "Hobart", region: "Hobart" },
+  { suburb: "Stuart Park", region: "Darwin" },
+  { suburb: "Darwin", region: "Darwin" },
+  { suburb: "Riccarton", region: "Christchurch" },
+  { suburb: "Christchurch", region: "Christchurch" },
+  { suburb: "Digbeth", region: "Birmingham" },
+  { suburb: "Birmingham", region: "Birmingham" },
+  { suburb: "Queen West", region: "Toronto" },
+  { suburb: "Toronto", region: "Toronto" },
+  { suburb: "Kitsilano", region: "Vancouver" },
+  { suburb: "Vancouver", region: "Vancouver" },
+  { suburb: "Brooklyn", region: "New York" },
+  { suburb: "New York", region: "New York" },
+  { suburb: "Silver Lake", region: "Los Angeles" },
+  { suburb: "Los Angeles", region: "Los Angeles" },
+  { suburb: "Wan Chai", region: "Hong Kong" },
+  { suburb: "Hong Kong", region: "Hong Kong" },
 ];
 
 const TRADE_HINTS: { trade: TradeSlug; pattern: RegExp }[] = [
+  {
+    trade: "english-teaching",
+    pattern: /\b(english (?:language )?(?:teacher|teaching|tutor|tutoring)|esl|efl|tesol|teach(?:ing)? foreigners english)\b/i,
+  },
+  {
+    trade: "nurse-education",
+    pattern: /\b(nurse educator|nursing educator|clinical educator|nurse education|health educator)\b/i,
+  },
+  {
+    trade: "trade-education",
+    pattern: /\b(trade (?:teacher|educator|trainer|training)|vocational (?:teacher|trainer|training)|tafe|apprentice trainer)\b/i,
+  },
+  { trade: "tutoring", pattern: /\b(tutor(?:ing)?|homework help|exam prep(?:aration)?)\b/i },
+  { trade: "teaching", pattern: /\b(teacher|teaching|classroom|relief teach(?:er|ing)?)\b/i },
+  {
+    trade: "workplace-training",
+    pattern: /\b(workplace trainer|whs training|first aid (?:course|training)|professional development)\b/i,
+  },
+  { trade: "other-training", pattern: /\b(trainer|training course|educator|coach(?:ing)?)\b/i },
+  {
+    trade: "insurance-broking",
+    pattern: /\b(insurance broker|insurance broking|insurance brokerage)\b/i,
+  },
+  {
+    trade: "money-broking",
+    pattern: /\b(money broker|finance broker|mortgage broker|loan broker)\b/i,
+  },
+  { trade: "lending", pattern: /\b(lender|lending|loan provider|credit provider)\b/i },
+  { trade: "nursing", pattern: /\b(nurse|nursing|registered nurse|enrolled nurse)\b/i },
+  { trade: "medicine", pattern: /\b(doctor|gp|general practitioner|physician|medical practitioner)\b/i },
+  {
+    trade: "allied-health",
+    pattern: /\b(physio(?:therapist|therapy)?|psychologist|dentist|allied health|occupational therapist)\b/i,
+  },
+  {
+    trade: "ndis-plan-management",
+    pattern: /\b(ndis plan manag(?:er|ement)|plan manager)\b/i,
+  },
+  {
+    trade: "ndis-coordination",
+    pattern: /\b(ndis support coordination|support coordinator|support coordination)\b/i,
+  },
+  {
+    trade: "ndis-allied-health",
+    pattern: /\b(ndis (?:allied health|therap(?:y|ist)|occupational therap(?:y|ist)|speech therap(?:y|ist)))\b/i,
+  },
+  {
+    trade: "ndis-support",
+    pattern: /\b(ndis|ndis support|disability support worker|ndis worker)\b/i,
+  },
+  { trade: "care-support", pattern: /\b(aged care|disability support|care worker|support worker)\b/i },
+  { trade: "engineering", pattern: /\b(engineer|engineering)\b/i },
+  { trade: "architecture-design", pattern: /\b(architect|architecture|draftsperson|building designer)\b/i },
+  { trade: "surveying", pattern: /\b(surveyor|surveying)\b/i },
+  { trade: "legal-services", pattern: /\b(lawyer|solicitor|barrister|legal service|conveyancer)\b/i },
+  { trade: "accounting", pattern: /\b(accountant|accounting|bookkeep(?:er|ing)?|tax agent)\b/i },
+  { trade: "consulting", pattern: /\b(consultant|consulting)\b/i },
+  { trade: "it-technology", pattern: /\b(it support|software|developer|cyber ?security|technology service)\b/i },
+  { trade: "creative-media", pattern: /\b(photographer|graphic designer|copywriter|videographer)\b/i },
+  { trade: "cleaning", pattern: /\b(cleaner|cleaning)\b/i },
+  { trade: "hospitality", pattern: /\b(caterer|catering|hospitality)\b/i },
+  { trade: "transport-logistics", pattern: /\b(courier|removalist|freight|logistics)\b/i },
+  { trade: "other-business", pattern: /\b(business listing|my business)\b/i },
+  { trade: "other-skill", pattern: /\b(other skill|other profession)\b/i },
   { trade: "plumbing", pattern: /\b(plumb(?:er|ing)?|leak(?:ing)?|tap|mixer|toilet|drain(?:age)?|hot water|pipe|blocked)\b/i },
   { trade: "electrical", pattern: /\b(electric(?:al|ian)?|switchboard|power|wiring|light(?:ing)?|ev charger|circuit|rcd)\b/i },
   { trade: "carpentry", pattern: /\b(carpent(?:er|ry)|deck|door|timber|joinery|framing)\b/i },
@@ -102,6 +190,11 @@ export function answerSecretary(question: string): SecretaryReply {
     };
   }
 
+  const earlyJob = draftJob(raw);
+  if (earlyJob?.trade) {
+    return jobReply(earlyJob);
+  }
+
   if (/(pay|payment|payout|paid lead|fee|invoice)/.test(text)) {
     return {
       answer:
@@ -113,9 +206,14 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(verif|licence|license|insurance|compliance|checked)/.test(text)) {
     return {
       answer:
-        "Statuses are Unverified, Documents Submitted, Under Review, and Compliance Checked. Compliance Checked is an operator document check only. It is not an automatic check against a government register. Confirm licences and insurance with the tradie and the official NSW register.",
+        "Statuses are Unverified, Documents Submitted, Under Review, and Compliance Checked. Compliance Checked is an operator document check only. It is not an automatic check against a government register. Confirm licences and insurance with the tradie and the official local register.",
       links: [LINKS.safety, LINKS.pathways],
     };
+  }
+
+  const job = draftJob(raw);
+  if (job && (job.trade || job.suburb || /(job|post|book|repair|leak|install|need|fix|lesson|teach|tutor)/.test(text))) {
+    return jobReply(job);
   }
 
   if (/(pathway|apprentice|training|grant|workers compensation|vevo)/.test(text)) {
@@ -134,23 +232,18 @@ export function answerSecretary(question: string): SecretaryReply {
     };
   }
 
-  const job = draftJob(raw);
-  if (job && (job.trade || job.suburb || /(job|post|book|repair|leak|install|need|fix)/.test(text))) {
-    return jobReply(job);
-  }
-
-  if (/(international|overseas|auckland|wellington|london|manchester|singapore|dubai|global|cross-border|markets)/.test(text)) {
+  if (/(international|overseas|auckland|wellington|london|manchester|toronto|vancouver|new york|los angeles|singapore|dubai|hong kong|canada|united states|global|cross-border|markets)/.test(text)) {
     return {
       answer:
-        "Live jobs are open in New South Wales and wider Australia. The global catalogue — Auckland, Wellington, London, Manchester, Singapore, and Dubai — can be browsed as labelled sample listings. Cross-border live pathways and international checkout stay deferred.",
+        "Uber Tradies launched first in New South Wales. Live jobs are also open across Australia, New Zealand, the United Kingdom, Canada, the United States, and listed world markets. Sample listings stay labelled. Quotes use the market currency. Tradie payouts stay held.",
       links: [{ href: "/markets", label: "Browse markets" }, LINKS.tradies],
     };
   }
 
-  if (/(tradie|plumber|electrician|find|search|quote)/.test(text)) {
+  if (/(tradie|trainer|teacher|educator|tutor|nurse|doctor|engineer|broker|lender|professional|business|plumber|electrician|find|search|quote|register)/.test(text)) {
     return {
       answer:
-        "Use Find tradies or Markets to browse listings for NSW, wider Australia, and the global sample catalogue. Sample listings stay labelled. A tradie can quote only jobs that match their trade and service area. Availability depends on the area and the job.",
+        "Anyone offering lawful work can register and list a skill, trade, profession, or business. Use Find providers, or Markets, to browse listings for NSW and later launch markets. Nurses, doctors, engineers, insurance brokers, money brokers, lenders, NDIS providers, trainers, teachers, and other providers can list here. Sample listings stay labelled. A provider can quote only jobs that match their category and service area. Availability depends on the area and the job.",
       links: [LINKS.tradies, LINKS.job],
     };
   }
@@ -169,7 +262,7 @@ export function draftJob(question: string): JobDraft | null {
   const place = detectPlace(cleaned);
   const trade = detectTrade(cleaned);
   const urgency = detectUrgency(cleaned);
-  const deferred = place ? isInternationalRegion(place.region) : false;
+  const deferred = place ? isRegion(place.region) && !isActiveRegion(place.region) : false;
   const where = place?.suburb || "the confirmed suburb";
   const title = `${trade ? tradeName(trade) : "Trade"} job in ${where}`.slice(0, 120);
   const description = jobDescription(cleaned);
@@ -193,7 +286,7 @@ function jobReply(job: JobDraft): SecretaryReply {
   if (job.deferred) {
     return {
       answer:
-        "That location is in the global sample catalogue. Live jobs stay in Australia, so this secretary will not prepare a live overseas job. You can still browse labelled sample listings for that market.",
+        "That location is not open for live trading yet. This secretary will not prepare a live job there. You can still browse labelled sample listings for that market.",
       links: [
         {
           href: `/tradies?region=${encodeURIComponent(job.region || job.suburb || "Auckland")}`,
@@ -238,13 +331,33 @@ function detectTrade(text: string): TradeSlug | "" {
   return named?.slug ?? "";
 }
 
+function mentionsPlace(text: string, place: string): boolean {
+  const escaped = place.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`\\b${escaped}\\b`, "i").test(text);
+}
+
 function detectPlace(text: string): { suburb: string; region: string } | null {
-  const lower = text.toLowerCase();
-  const ranked = [...SUBURBS].sort((a, b) => b.suburb.length - a.suburb.length);
-  for (const place of ranked) {
-    if (lower.includes(place.suburb.toLowerCase())) return place;
+  const namedRegions = MARKETS.map((market) => market.region)
+    .filter((region) => mentionsPlace(text, region))
+    .sort((a, b) => b.length - a.length);
+  const suburbMatches = SUBURBS.filter((place) => mentionsPlace(text, place.suburb)).sort(
+    (a, b) => b.suburb.length - a.suburb.length,
+  );
+
+  if (namedRegions[0]) {
+    const region = namedRegions[0];
+    const localSuburb = suburbMatches.find((place) => place.region === region);
+    return { suburb: localSuburb?.suburb ?? region, region };
   }
-  return null;
+
+  if (/\b(nsw|new south wales)\b/i.test(text)) {
+    const nswMatch = suburbMatches.find((place) =>
+      ["Sydney", "Central Coast", "Newcastle", "Wider NSW"].includes(place.region),
+    );
+    return nswMatch ?? { suburb: "Sydney", region: "Sydney" };
+  }
+
+  return suburbMatches[0] ?? null;
 }
 
 function detectUrgency(text: string): JobDraft["urgency"] {

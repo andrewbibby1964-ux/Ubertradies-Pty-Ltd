@@ -1,6 +1,7 @@
+import { CategoryOptions } from "@/components/CategoryOptions";
 import { RegionOptions } from "@/components/RegionOptions";
 import { TradieCard } from "@/components/TradieCard";
-import { AU_LAUNCH_REGIONS, AVAILABILITY, TRADES, isInternationalRegion, marketForRegion } from "@/lib/constants";
+import { AU_LAUNCH_REGIONS, AVAILABILITY, isActiveRegion, marketForRegion } from "@/lib/constants";
 import { listTradies } from "@/lib/queries";
 
 export default async function TradiesPage({
@@ -26,17 +27,19 @@ export default async function TradiesPage({
 
   return (
     <div className="shell py-10">
-      <h1 className="text-4xl">Find a tradie</h1>
+      <h1 className="text-4xl">Find a provider</h1>
       <p className="muted mt-2 max-w-2xl leading-7">
-        Primary discovery is Sydney, Central Coast, and Newcastle, NSW. Filter listings by trade, region, availability,
-        and rating. Sample listings stay labelled. The global catalogue can be browsed from Markets. Cross-border live
-        pathways stay deferred.
+        Primary discovery is Sydney, Central Coast, and Newcastle, NSW. Filter listings by category, region,
+        availability, and rating. Anyone offering lawful work can list a skill, trade, profession, or business, including
+        nurses, doctors, engineers, insurance brokers, money brokers, lenders, NDIS providers, trainers, teachers, and
+        tradespeople. Legal NDIS work can be listed for Australia.
+        Sample listings stay labelled. Live trading is also open in later launch markets from Markets.
       </p>
-      {region && isInternationalRegion(region) ? (
+      {region && market ? (
         <p className="notice mt-4">
-          {region}
-          {market ? ` (${market.country}, ${market.currency})` : ""} is in the global sample catalogue. These listings
-          are labelled samples, not a live cross-border service.
+          {region} ({market.country}, {market.currency}) is{" "}
+          {isActiveRegion(region) ? "open for live job requests and quotes" : "held until its launch phase opens"}. Sample
+          listings stay labelled.
         </p>
       ) : null}
       <form className="card mt-6 p-4 grid gap-3 md:grid-cols-5">
@@ -45,14 +48,9 @@ export default async function TradiesPage({
           <input className="input" name="q" defaultValue={q} placeholder="Business or keyword" />
         </label>
         <label className="field">
-          <span>Trade</span>
+          <span>Category</span>
           <select className="input" name="trade" defaultValue={trade}>
-            <option value="">All trades</option>
-            {TRADES.map((item) => (
-              <option key={item.slug} value={item.slug}>
-                {item.name}
-              </option>
-            ))}
+            <CategoryOptions includeAll />
           </select>
         </label>
         <label className="field">
@@ -90,6 +88,12 @@ export default async function TradiesPage({
         {tradies.length} {tradies.length === 1 ? "listing" : "listings"}
       </p>
       <div className="grid-cards mt-4">
+        {tradies.length === 0 ? (
+          <p className="notice">
+            No listings match these filters. Anyone offering lawful work can register and publish a profile, and
+            customers can post a job request.
+          </p>
+        ) : null}
         {tradies.map((tradie) => (
           <TradieCard key={tradie.id} tradie={tradie} />
         ))}

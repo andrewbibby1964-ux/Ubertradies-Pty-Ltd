@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { tradeName } from "@/lib/constants";
+import { sharedCurrencyRegion, tradeName } from "@/lib/constants";
 import { rateRange, stars } from "@/lib/format";
 import type { TradieCard as TradieCardType } from "@/lib/types";
 import { AvailabilityBadge, SampleBadge, VerificationBadge } from "./Badges";
@@ -17,7 +17,11 @@ export function TradieCard({ tradie }: { tradie: TradieCardType }) {
       <p className="mt-3 text-sm font-medium">{tradie.trades.map(tradeName).join(" · ")}</p>
       <p className="muted text-sm mt-1">{tradie.regions.join(" · ")}</p>
       <div className="mt-4 flex items-center justify-between text-sm">
-        <span>{rateRange(tradie.hourly_rate_min, tradie.hourly_rate_max, tradie.regions[0])}</span>
+        <span>
+          {sharedCurrencyRegion(tradie.regions)
+            ? rateRange(tradie.hourly_rate_min, tradie.hourly_rate_max, sharedCurrencyRegion(tradie.regions))
+            : "Rates on request"}
+        </span>
         <span className="font-semibold">{stars(tradie.rating_avg)}</span>
       </div>
     </Link>

@@ -3,6 +3,7 @@
 
 The GitHub Actions workflow passes secrets through environment variables. This
 checker reports names and configuration errors only; it never prints values.
+Alerting secrets are optional, but validated when present.
 """
 
 from __future__ import annotations
@@ -62,6 +63,7 @@ def main() -> int:
         missing_email = [name for name, value in email_values.items() if not value]
         if missing_email:
             errors.append(
+                "SMTP_HOST, ALERT_FROM, and ALERT_TO must all be set together for email alerts. "
                 "Email alerts require all of these secrets when enabled: "
                 + ", ".join(OPTIONAL_EMAIL_ALERT_SECRETS)
                 + f". Missing: {', '.join(missing_email)}."

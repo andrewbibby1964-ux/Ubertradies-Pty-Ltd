@@ -1,6 +1,6 @@
 import { withRole, readJson } from "@/lib/api";
 import { sqlOne } from "@/lib/db";
-import { isInternationalRegion } from "@/lib/constants";
+import { isActiveRegion, stripeCurrencyForRegion } from "@/lib/constants";
 import { getJob } from "@/lib/queries";
 import {
   amountCents,
@@ -15,6 +15,7 @@ import {
   expireCheckoutSession,
   retrieveCheckoutSession,
   stripeConfigured,
+  stripeUnavailableMessage,
 } from "@/lib/stripe";
 import { jsonError, jsonOk } from "@/lib/validate";
 
@@ -27,14 +28,14 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     if (job.is_sample || user.is_demo) {
       return jsonError("Sample jobs cannot be charged.", 400);
     }
-    if (isInternationalRegion(job.region)) {
-      return jsonError("International checkout stays held. Multi-currency payments are not enabled.", 400);
+    if (!isActiveRegion(job.region)) {
+      return jsonError("Checkout stays held for markets that are not open for live trading.", 400);
     }
     if (job.status !== "Open" && job.status !== "Quoted") {
       return jsonError("This job is already booked.");
     }
     if (!stripeConfigured()) {
-      return jsonError("STRIPE_SECRET_KEY is not set. No charge was taken.", 503);
+      return jsonError(stripeUnavailableMessage(), 503);
     }
 
     const body = await readJson(request);
@@ -55,14 +56,16 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     );
     if (existingPaid) return jsonError("This quote is already paid.", 409);
 
+    const currency = stripeCurrencyForRegion(job.region);
     let payment = await claimPendingPayment({
       jobId: job.id,
       quoteId: quote.id,
       customerId: user.id,
       amountCents: cents,
+      currency,
     });
 
-    if (payment.quote_id !== quote.id || payment.amount_cents !== cents) {
+    if (payment.quote_id !== quote.id || payment.amount_cents !== cents || payment.currency !== currency) {
       if (payment.stripe_session_id) await expireCheckoutSession(payment.stripe_session_id);
       await cancelPendingPayment(payment.id);
       payment = await claimPendingPayment({
@@ -70,6 +73,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
         quoteId: quote.id,
         customerId: user.id,
         amountCents: cents,
+        currency,
       });
     }
 
@@ -97,6 +101,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
         quoteId: quote.id,
         title: `Uber Tradies booking: ${job.title}`,
         amountCents: cents,
+        currency,
         origin: appOrigin(request),
       });
     } catch {

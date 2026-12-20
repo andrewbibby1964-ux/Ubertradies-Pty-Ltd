@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AvailabilityBadge, SampleBadge, VerificationBadge } from "@/components/Badges";
-import { tradeName } from "@/lib/constants";
+import { sharedCurrencyRegion, tradeName } from "@/lib/constants";
 import { formatDate, moneyForRegion, rateRange, stars } from "@/lib/format";
 import { getTradieById, listReviewsForTradie } from "@/lib/queries";
 
@@ -10,6 +10,7 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
   const tradie = await getTradieById(id);
   if (!tradie) notFound();
   const reviews = await listReviewsForTradie(tradie.id);
+  const rateRegion = sharedCurrencyRegion(tradie.regions);
 
   return (
     <div className="shell py-10 grid gap-6 lg:grid-cols-[1.3fr_0.7fr]">
@@ -30,8 +31,11 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
           <div>
             <dt className="muted">Rates</dt>
             <dd>
-              {rateRange(tradie.hourly_rate_min, tradie.hourly_rate_max, tradie.regions[0])}
-              {tradie.callout_fee ? ` · call-out ${moneyForRegion(tradie.callout_fee, tradie.regions[0])}` : ""}
+              {rateRegion
+                ? `${rateRange(tradie.hourly_rate_min, tradie.hourly_rate_max, rateRegion)}${
+                    tradie.callout_fee ? ` · call-out or session ${moneyForRegion(tradie.callout_fee, rateRegion)}` : ""
+                  }`
+                : "Confirm rates with the provider. This listing covers more than one currency."}
             </dd>
           </div>
           <div>

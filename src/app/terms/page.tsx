@@ -13,18 +13,22 @@ export default function TermsPage() {
       <div className="card p-6 mt-6 grid gap-4 leading-7">
         <p>{MARKETPLACE_DISCLAIMER}</p>
         <p>
-          {OPERATOR.legalName} does not perform the trade work, employ tradies, set prices, supervise work, insure the
-          work, or guarantee availability, quality, timing, price, safety, legality, or outcome.
+          {OPERATOR.legalName} does not perform the work, employ providers, provide medical care, arrange insurance or
+          loans, set prices, supervise work, insure the work, or guarantee availability, quality, timing, price, safety,
+          legality, or outcome.
         </p>
         <p>
-          Customers can post job requests, tradies can quote, and a customer can book by paying an accepted quote through
-          Stripe Checkout to {OPERATOR.legalName}. Sample jobs and sample quotes are never charged. Tradie payouts are
-          not sent automatically.
+          Customers can post requests for lawful work, and providers offering a lawful skill, trade, profession, or
+          business can quote. A customer can book by paying an accepted quote through Stripe Checkout to{" "}
+          {OPERATOR.legalName}. Sample jobs and sample quotes are never charged. Provider payouts are not sent
+          automatically. Illegal work must not be listed or requested.
         </p>
         <p>
-          Tradies remain responsible for their licences, insurance, quotes, and workmanship. Customers remain responsible
-          for the accuracy of job requests. Confirm licences and insurance with the tradesperson and the relevant NSW or
-          Australian register before work starts.
+          Providers remain responsible for their licences, registrations, insurance, quotes, and work. Customers remain
+          responsible for the accuracy of job requests. Confirm licences, professional registration, and insurance with
+          the provider and the relevant local register before work starts. A licence or registration in one country is
+          not treated as approval in another. Health, NDIS, legal, insurance, lending, and other regulated listings are not
+          advice from {OPERATOR.legalName}.
         </p>
         <p>{SAMPLE_DATA_NOTICE}</p>
         <p>
@@ -32,9 +36,9 @@ export default function TermsPage() {
           Checked means an operator document check only. It is not automatic government verification.
         </p>
         <p>
-          Primary service area is Sydney, Central Coast, and Newcastle, New South Wales. Wider Australia is available for
-          live Australian jobs. The global catalogue shows labelled sample listings. Cross-border live pathways stay
-          deferred.
+          The marketplace launched first in Sydney, Central Coast, and Newcastle, New South Wales. Live jobs are also open
+          across Australia, New Zealand, the United Kingdom, Canada, the United States, and listed world markets. Quotes
+          use the market currency. Tradie payouts stay held.
         </p>
         <p>
           Questions about these terms can be sent to {OPERATOR.contactEmail}.

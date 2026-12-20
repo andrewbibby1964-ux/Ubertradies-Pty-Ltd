@@ -28,16 +28,15 @@ export default function SafetyPage() {
       <div className="notice mt-6 leading-7">
         A review does not guarantee licensing, registration, employment, insurance, work, immigration status, or
         international recognition. The regulator, issuing body, employer, or insurer makes the final decision. Confirm
-        licences, insurance, and identity directly with the tradesperson before work starts, and check the relevant NSW
+        licences, insurance, and identity directly with the tradesperson before work starts, and check the relevant local
         register yourself. Do not send identity documents through ordinary email or social media.
       </div>
       <div className="card p-6 mt-6 leading-7">
         <h2 className="text-2xl">Document readiness</h2>
         <p className="muted mt-2">
-          Tradies can submit business, licence, and insurance details for operator review. Cross-border onboarding stays
-          deferred. A local licence in one country is not treated as approval in another. Pending means the review is
-          incomplete. Ready for review is not approval. Uber Tradies does not claim automatic government licence
-          verification.
+          Tradies can submit business, licence, and insurance details for operator review. A local licence in one country
+          is not treated as approval in another. Pending means the review is incomplete. Ready for review is not
+          approval. Uber Tradies does not claim automatic government licence verification.
         </p>
       </div>
       <EntityBoundary />

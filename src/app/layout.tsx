@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Outfit } from "next/font/google";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { InstallApp } from "@/components/InstallApp";
 import { PrelaunchBanner } from "@/components/PrelaunchBanner";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -17,10 +18,20 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Uber Tradies — global trades marketplace",
+  metadataBase: new URL("https://ubertradies.site"),
+  title: "Uber Tradies — worldwide marketplace for lawful skills, trades, and professions",
   description:
-    "Uber Tradies marketplace for UBERTRADIES PTY LTD (ABN 72 702 459 256). Live job requests, quotes, bookings, and Stripe Checkout for Sydney, Central Coast and Newcastle, NSW, plus a global sample catalogue.",
+    "Uber Tradies marketplace for UBERTRADIES PTY LTD (ABN 72 702 459 256). Anyone offering lawful work can list a skill, trade, profession, or business, including legal NDIS work in Australia. Live job requests, quotes, and bookings launched first in NSW and then opened across Australia, New Zealand, the United Kingdom, Canada, the United States, and listed world markets. Stripe Checkout is used once payments are connected.",
+  openGraph: {
+    title: "Uber Tradies — lawful work marketplace",
+    description:
+      "List a lawful skill, trade, profession, or business, or post a job and compare quotes. Live at https://ubertradies.site.",
+    url: "https://ubertradies.site",
+    siteName: "Uber Tradies",
+    type: "website",
+  },
   applicationName: "Uber Tradies",
+  alternates: { canonical: "/" },
   appleWebApp: { capable: true, title: "Uber Tradies", statusBarStyle: "default" },
   icons: { icon: "/icon.svg", apple: "/icon.svg" },
 };
@@ -38,6 +49,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <PrelaunchBanner />
         <main>{children}</main>
         <SiteFooter />
+        <SpeedInsights />
       </body>
     </html>
   );

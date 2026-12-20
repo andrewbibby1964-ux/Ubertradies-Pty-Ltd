@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
 const STRIPE_API = "https://api.stripe.com/v1";
 
@@ -11,7 +11,12 @@ export function stripeWebhookSecret(): string {
 }
 
 export function stripeConfigured(): boolean {
-  return stripeSecretKey().startsWith("sk_");
+  const key = stripeSecretKey();
+  return key.startsWith("sk_") || key.startsWith("rk_");
+}
+
+export function stripeUnavailableMessage(): string {
+  return "Stripe Checkout is not connected yet. No charge was taken.";
 }
 
 export function stripeWebhookConfigured(): boolean {
@@ -47,6 +52,9 @@ export function appOrigin(request?: Request): string {
   if ((process.env.CURSOR_APP_ID?.trim() ?? "") !== "") {
     return "https://uber-tradies.apps.grok.bot";
   }
+  if (process.env.VERCEL_ENV === "production" || process.env.NODE_ENV === "production") {
+    return "https://ubertradies.site";
+  }
   return "http://127.0.0.1:3000";
 }
 
@@ -64,7 +72,7 @@ type StripeSession = {
 
 async function stripeRequest(path: string, body?: URLSearchParams, idempotencyKey?: string): Promise<StripeSession> {
   const key = stripeSecretKey();
-  if (!key.startsWith("sk_")) {
+  if (!key.startsWith("sk_") && !key.startsWith("rk_")) {
     throw new Error("Stripe is not connected.");
   }
   const response = await fetch(`${STRIPE_API}${path}`, {
@@ -89,9 +97,14 @@ export async function createCheckoutSession(input: {
   quoteId: string;
   title: string;
   amountCents: number;
+  currency: string;
   origin?: string;
 }): Promise<StripeSession> {
   const origin = input.origin || appOrigin();
+  const currency = input.currency.trim().toLowerCase();
+  if (!/^[a-z]{3}$/.test(currency)) {
+    throw new Error("Checkout currency is invalid.");
+  }
   const body = new URLSearchParams();
   body.set("mode", "payment");
   body.set("success_url", `${origin}/jobs/${input.jobId}?session_id={CHECKOUT_SESSION_ID}`);
@@ -101,10 +114,17 @@ export async function createCheckoutSession(input: {
   body.set("metadata[job_id]", input.jobId);
   body.set("metadata[quote_id]", input.quoteId);
   body.set("line_items[0][quantity]", "1");
-  body.set("line_items[0][price_data][currency]", "aud");
+  body.set("line_items[0][price_data][currency]", currency);
   body.set("line_items[0][price_data][unit_amount]", String(input.amountCents));
   body.set("line_items[0][price_data][product_data][name]", input.title.slice(0, 120));
+  body.set("integration_identifier", `ubertradies_checkout_${randomLetters(8)}`);
   return stripeRequest("/checkout/sessions", body, `checkout-${input.paymentId}`);
+}
+
+function randomLetters(length: number): string {
+  const alphabet = "abcdefghijklmnopqrstuvwxyz";
+  const bytes = randomBytes(length);
+  return Array.from(bytes, (byte) => alphabet[byte % alphabet.length]).join("");
 }
 
 export async function expireCheckoutSession(sessionId: string): Promise<void> {

@@ -1,0 +1,57 @@
+import Link from "next/link";
+import { OPERATOR } from "@/lib/entity";
+
+const notices = [
+  {
+    title: "Short public notice",
+    body: "Uber Tradies is live at https://ubertradies.site. People and businesses offering lawful work can register and list a skill, trade, profession, or business, including legal NDIS work in Australia. Customers can post a job and compare quotes. Operated by UBERTRADIES PTY LTD.",
+  },
+  {
+    title: "For people looking for work",
+    body: "If you have a lawful skill, trade, profession, or business, list it on Uber Tradies: https://ubertradies.site/register?role=provider. Nurses, doctors, engineers, brokers, lenders, NDIS providers, trainers, teachers, tradespeople, and other providers can publish their details.",
+  },
+  {
+    title: "For customers and businesses",
+    body: "Need lawful work done? Post a job on Uber Tradies and compare provider quotes: https://ubertradies.site/jobs/new. Browse listings at https://ubertradies.site/tradies.",
+  },
+  {
+    title: "For free directories and community boards",
+    body: "Uber Tradies — live marketplace for lawful skills, trades, professions, and businesses. Public site: https://ubertradies.site. Categories: https://ubertradies.site/categories. Markets: https://ubertradies.site/markets.",
+  },
+];
+
+export default function AdvertisePage() {
+  return (
+    <div className="shell py-10 max-w-3xl">
+      <h1 className="text-4xl">Advertise Uber Tradies</h1>
+      <p className="muted mt-3 leading-7">
+        The live trading site is public at https://ubertradies.site. Use these notices on free directories, community
+        boards, business networks, and other free advertising channels. {OPERATOR.legalName} does not send unsolicited
+        messages to government departments, businesses, or the public from this page.
+      </p>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <Link href="/register?role=provider" className="btn btn-primary">
+          List a skill or business
+        </Link>
+        <Link href="/jobs/new" className="btn btn-ghost">
+          Post a job
+        </Link>
+        <Link href="/categories" className="btn btn-ghost">
+          Browse categories
+        </Link>
+      </div>
+      <div className="grid gap-4 mt-8">
+        {notices.map((notice) => (
+          <article key={notice.title} className="card p-6">
+            <h2 className="text-2xl">{notice.title}</h2>
+            <p className="mt-3 leading-7">{notice.body}</p>
+          </article>
+        ))}
+      </div>
+      <p className="muted mt-6 leading-7">
+        Sample listings stay labelled and are not real providers. Paid booking stays closed until Stripe Checkout is
+        connected. Only lawful work may be listed.
+      </p>
+    </div>
+  );
+}

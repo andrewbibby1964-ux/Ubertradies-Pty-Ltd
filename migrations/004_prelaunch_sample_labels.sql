@@ -9,6 +9,6 @@ where id in (
 and bio not like '%Deferred — future phase%';
 
 update tradie_profiles
-set bio = bio || ' Synthetic sample for internal private/team testing.'
+set bio = bio || ' Labelled sample listing. Not a real provider.'
 where is_sample = true
   and bio not like '%Synthetic sample%';

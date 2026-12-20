@@ -1,12 +1,44 @@
+"use client";
+
 import Link from "next/link";
-import { getCurrentUser } from "@/lib/auth";
-import { isOperator } from "@/lib/operator";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { DemoSwitcher } from "./DemoSwitcher";
 import { LogoutButton } from "./LogoutButton";
 
-export async function SiteHeader() {
-  const user = await getCurrentUser();
-  const operator = await isOperator();
+type HeaderUser = {
+  role: string;
+  isDemo?: boolean;
+};
+
+export function SiteHeader() {
+  const pathname = usePathname();
+  const [user, setUser] = useState<HeaderUser | null>(null);
+  const [operator, setOperator] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function load() {
+      try {
+        const res = await fetch("/api/auth/me");
+        const data = await res.json();
+        if (cancelled) return;
+        setUser(data.user ?? null);
+        setOperator(Boolean(data.operator));
+      } catch {
+        if (!cancelled) {
+          setUser(null);
+          setOperator(false);
+        }
+      }
+    }
+    load();
+    window.addEventListener("ut-demo-switched", load);
+    return () => {
+      cancelled = true;
+      window.removeEventListener("ut-demo-switched", load);
+    };
+  }, [pathname]);
 
   return (
     <header className="border-b border-[var(--line)] bg-[rgba(255,253,249,0.92)] backdrop-blur sticky top-0 z-30">
@@ -22,7 +54,7 @@ export async function SiteHeader() {
             </span>
           </Link>
           <nav className="hidden md:flex items-center gap-4 text-sm font-medium">
-            <Link href="/tradies">Find tradies</Link>
+            <Link href="/tradies">Find providers</Link>
             <Link href="/markets">Markets</Link>
             <Link href="/categories">Categories</Link>
             <Link href="/how-it-works">How it works</Link>
@@ -58,7 +90,7 @@ export async function SiteHeader() {
         </div>
         <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
           <nav className="flex md:hidden flex-wrap gap-3 text-sm font-medium">
-            <Link href="/tradies">Find tradies</Link>
+            <Link href="/tradies">Find providers</Link>
             <Link href="/markets">Markets</Link>
             <Link href="/categories">Categories</Link>
             <Link href="/how-it-works">How it works</Link>
@@ -67,7 +99,7 @@ export async function SiteHeader() {
             <Link href="/secretary">Secretary</Link>
             <Link href="/payments">Payments</Link>
           </nav>
-          {!user || user.is_demo ? <DemoSwitcher currentRole={user?.role} /> : null}
+          {!user || user.isDemo ? <DemoSwitcher currentRole={user?.role} /> : null}
         </div>
       </div>
     </header>
