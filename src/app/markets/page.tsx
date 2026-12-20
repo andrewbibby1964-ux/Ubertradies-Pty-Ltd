@@ -11,6 +11,14 @@ import {
 } from "@/lib/constants";
 import { LICENSING_CAVEAT, OPERATOR } from "@/lib/entity";
 import { tradieCountsByRegion } from "@/lib/queries";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Markets",
+  description:
+    "See live Uber Tradies markets across Australia, New Zealand, the United Kingdom, Canada, the United States, and worldwide regions. Quotes use the job market currency.",
+  path: "/markets",
+});
 
 export default async function MarketsPage() {
   const counts = await tradieCountsByRegion();

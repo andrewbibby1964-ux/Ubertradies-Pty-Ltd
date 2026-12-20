@@ -6,6 +6,14 @@ import {
   OPERATOR,
   SAMPLE_DATA_NOTICE,
 } from "@/lib/entity";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Terms of Use",
+  description:
+    "Terms of Use for the Uber Tradies marketplace operated by UBERTRADIES PTY LTD, ABN 72 702 459 256, ACN 702 459 256.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

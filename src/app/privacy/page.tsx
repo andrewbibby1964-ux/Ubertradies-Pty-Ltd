@@ -1,5 +1,13 @@
 import { EntityBoundary } from "@/components/EntityBoundary";
 import { LEGAL_EFFECTIVE_DATE, OPERATOR } from "@/lib/entity";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Privacy Policy",
+  description:
+    "How UBERTRADIES PTY LTD handles personal information on the Uber Tradies marketplace. Privacy questions: ubertradies@gmail.com.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

@@ -3,6 +3,14 @@ import { LaunchRoadmap } from "@/components/LaunchRoadmap";
 import { ReadinessSnapshot } from "@/components/ReadinessSnapshot";
 import { LICENSING_CAVEAT, MARKETPLACE_DISCLAIMER, OFF_PLATFORM_SETTLEMENT_NOTICE, OPERATOR } from "@/lib/entity";
 import { CLARITY_CARDS, READINESS_PILLARS } from "@/lib/readiness";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Readiness and pathways",
+  description:
+    "Clarify the task, location, scope, and safety questions before anyone commits. Uber Tradies explains what to check without acting as a regulator or licensing authority.",
+  path: "/readiness",
+});
 
 export default function ReadinessPage() {
   return (

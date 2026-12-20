@@ -1,6 +1,14 @@
 import { CreditsHub } from "@/components/CreditsHub";
 import { OPERATOR } from "@/lib/entity";
 import { stripeConfigured, stripeWebhookConfigured } from "@/lib/stripe";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Credits and platform fees",
+  description:
+    "Buy Uber Tradies platform credits and pay platform fees to UBERTRADIES PTY LTD through Stripe Checkout. Job and service settlements stay off-platform.",
+  path: "/payments",
+});
 
 export default function PaymentsPage() {
   const ready = stripeConfigured();

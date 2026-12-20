@@ -3,8 +3,16 @@ import { CURRENT_LAUNCH_PHASE, launchSequenceCopy, phaseLabel } from "@/lib/cons
 import { storageMode } from "@/lib/db";
 import { LIVE_MARKETPLACE_NOTICE, MARKETPLACE_DISCLAIMER, OPERATOR, SAMPLE_DATA_NOTICE } from "@/lib/entity";
 import { stripeConfigured, stripeWebhookConfigured } from "@/lib/stripe";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export const metadata = pageMetadata({
+  title: "Launch status",
+  description:
+    "Operational status for the Uber Tradies marketplace operated by UBERTRADIES PTY LTD, including live trading and Checkout connectivity.",
+  path: "/launch-status",
+});
 
 export default function LaunchStatusPage() {
   const checkoutReady = stripeConfigured();

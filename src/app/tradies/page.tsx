@@ -9,12 +9,39 @@ import {
   isActiveRegion,
   isAustralianStateCode,
   isLiveCountry,
+  isTradeSlug,
   marketForRegion,
   regionsForCountry,
   regionsForState,
   stateName,
+  tradeName,
 } from "@/lib/constants";
 import { listTradies } from "@/lib/queries";
+import { pageMetadata } from "@/lib/seo";
+import type { Metadata } from "next";
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}): Promise<Metadata> {
+  const params = await searchParams;
+  const trade = typeof params.trade === "string" && isTradeSlug(params.trade) ? params.trade : "";
+  if (trade) {
+    const name = tradeName(trade);
+    return pageMetadata({
+      title: `${name} providers`,
+      description: `Browse ${name} listings on Uber Tradies. Compare lawful providers, availability, and ratings across live worldwide markets.`,
+      path: `/tradies?trade=${trade}`,
+    });
+  }
+  return pageMetadata({
+    title: "Find a provider",
+    description:
+      "Search Uber Tradies listings by category, country, state, region, availability, and rating. Lawful skills, trades, professions, and businesses are listed worldwide.",
+    path: "/tradies",
+  });
+}
 
 export default async function TradiesPage({
   searchParams,

@@ -1,4 +1,12 @@
 import { LIVE_MARKETPLACE_NOTICE, MARKETPLACE_DISCLAIMER } from "@/lib/entity";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "How it works",
+  description:
+    "Post a job, compare provider quotes, confirm licences and timing, then settle the work directly. Uber Tradies launched first in NSW and is now open worldwide.",
+  path: "/how-it-works",
+});
 
 export default function HowItWorksPage() {
   const steps = [
