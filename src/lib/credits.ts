@@ -1,0 +1,155 @@
+const TRAINING_SLUGS = [
+  "nurse-education",
+  "trade-education",
+  "teaching",
+  "english-teaching",
+  "tutoring",
+  "workplace-training",
+  "other-training",
+] as const;
+
+export const CREDIT_CURRENCIES = ["AUD", "NZD"] as const;
+export type CreditCurrency = (typeof CREDIT_CURRENCIES)[number];
+
+export const CREDIT_PACKS = [
+  { id: "starter", name: "Starter", credits: 1, amount: 5, perCredit: 5 },
+  { id: "value", name: "Value", credits: 5, amount: 20, perCredit: 4 },
+  { id: "pro", name: "Pro", credits: 20, amount: 70, perCredit: 3.5 },
+  { id: "business", name: "Business", credits: 50, amount: 150, perCredit: 3 },
+  { id: "enterprise", name: "Enterprise / Institutional", credits: 200, amount: 500, perCredit: 2.5 },
+] as const;
+
+export type CreditPackId = (typeof CREDIT_PACKS)[number]["id"];
+export type CreditPack = (typeof CREDIT_PACKS)[number];
+
+export const LISTING_KINDS = ["job", "training", "tender"] as const;
+export type ListingKind = (typeof LISTING_KINDS)[number];
+
+export const FEE_TIERS = [
+  {
+    id: "customer",
+    label: "Customers / Job Posters",
+    credits: 1,
+    unitAmount: 5,
+    action: "Post a live job",
+  },
+  {
+    id: "tradie",
+    label: "Tradies & Skilled Workers",
+    credits: 2,
+    unitAmount: 10,
+    action: "Lead unlock / quote submission on a live job",
+  },
+  {
+    id: "professional",
+    label: "Licensed Professionals & Specialists",
+    credits: 4,
+    unitAmount: 20,
+    action: "Lead unlock / connection, including doctors and medical, legal, engineering, and accounting",
+  },
+  {
+    id: "educator",
+    label: "Educators, Trainers & RTOs",
+    credits: 6,
+    unitAmount: 30,
+    action: "Course or pathway listing, or a training inquiry lead",
+  },
+  {
+    id: "organisation",
+    label: "Corporations, Institutions & Government Organisations",
+    credits: 10,
+    unitAmount: 50,
+    action: "Tender, institutional posting, or bulk workforce listing",
+  },
+] as const;
+
+export type FeeTierId = (typeof FEE_TIERS)[number]["id"];
+
+const PROFESSIONAL_SLUGS = new Set<string>([
+  "nursing",
+  "medicine",
+  "allied-health",
+  "engineering",
+  "architecture-design",
+  "surveying",
+  "legal-services",
+  "accounting",
+  "consulting",
+  "insurance-broking",
+  "money-broking",
+  "lending",
+  "financial-services",
+  "ndis-coordination",
+  "ndis-plan-management",
+  "ndis-allied-health",
+]);
+
+const TRAINING_SLUG_SET = new Set<string>(TRAINING_SLUGS);
+
+export function isCreditCurrency(value: string): value is CreditCurrency {
+  return (CREDIT_CURRENCIES as readonly string[]).includes(value);
+}
+
+export function isCreditPackId(value: string): value is CreditPackId {
+  return CREDIT_PACKS.some((pack) => pack.id === value);
+}
+
+export function isListingKind(value: string): value is ListingKind {
+  return (LISTING_KINDS as readonly string[]).includes(value);
+}
+
+export function creditPack(id: string): CreditPack | undefined {
+  return CREDIT_PACKS.find((pack) => pack.id === id);
+}
+
+export function packAmountCents(pack: CreditPack): number {
+  return Math.round(pack.amount * 100);
+}
+
+export function stripeCurrency(currency: CreditCurrency): string {
+  return currency.toLowerCase();
+}
+
+export function formatCreditMoney(amount: number, currency: CreditCurrency = "AUD"): string {
+  return new Intl.NumberFormat(currency === "NZD" ? "en-NZ" : "en-AU", {
+    style: "currency",
+    currency,
+    currencyDisplay: currency === "AUD" ? "symbol" : "code",
+    maximumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+  }).format(amount);
+}
+
+export function listingKindForTrade(trade: string, requested?: string | null): ListingKind {
+  if (requested && isListingKind(requested)) {
+    if (requested === "tender") return "tender";
+    if (requested === "training" || TRAINING_SLUG_SET.has(trade)) return "training";
+    return requested;
+  }
+  if (TRAINING_SLUG_SET.has(trade)) return "training";
+  return "job";
+}
+
+export function jobPostCredits(listingKind: ListingKind): number {
+  if (listingKind === "tender") return 10;
+  if (listingKind === "training") return 6;
+  return 1;
+}
+
+export function providerFeeTier(trades: readonly string[]): FeeTierId {
+  if (trades.some((trade) => TRAINING_SLUG_SET.has(trade))) return "educator";
+  if (trades.some((trade) => PROFESSIONAL_SLUGS.has(trade))) return "professional";
+  return "tradie";
+}
+
+export function leadUnlockCredits(trades: readonly string[]): number {
+  const tier = providerFeeTier(trades);
+  return FEE_TIERS.find((item) => item.id === tier)?.credits ?? 2;
+}
+
+export function feeTierLabel(tier: FeeTierId): string {
+  return FEE_TIERS.find((item) => item.id === tier)?.label ?? tier;
+}
+
+export function isTrainingTrade(slug: string): boolean {
+  return TRAINING_SLUG_SET.has(slug);
+}

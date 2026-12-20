@@ -1,10 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import { LaunchRegionOptions } from "@/components/RegionOptions";
 import { CategoryOptions } from "@/components/CategoryOptions";
 import { TRADES, URGENCY, currencyForRegion, isActiveRegion } from "@/lib/constants";
+import { jobPostCredits, listingKindForTrade, type ListingKind } from "@/lib/credits";
 
 type JobDraft = {
   title?: string;
@@ -18,11 +20,18 @@ type JobDraft = {
 export default function NewJobPage() {
   const router = useRouter();
   const [error, setError] = useState("");
+  const [needsCredits, setNeedsCredits] = useState(false);
   const [ready, setReady] = useState(false);
   const [draft, setDraft] = useState<JobDraft | null>(null);
   const [region, setRegion] = useState("Sydney");
   const [accountRegion, setAccountRegion] = useState("Sydney");
+  const [trade, setTrade] = useState<string>(TRADES[0].slug);
+  const [listingKind, setListingKind] = useState<ListingKind>("job");
+  const [creditBalance, setCreditBalance] = useState<number | null>(null);
+  const [demo, setDemo] = useState(false);
   const currency = currencyForRegion(region);
+  const resolvedKind = listingKindForTrade(trade, listingKind);
+  const creditsRequired = demo ? 0 : jobPostCredits(resolvedKind);
 
   useEffect(() => {
     fetch("/api/auth/me")
@@ -35,7 +44,14 @@ export default function NewJobPage() {
             setAccountRegion(data.user.region);
             setRegion(data.user.region);
           }
+          setDemo(Boolean(data.user.isDemo));
           setReady(true);
+          fetch("/api/credits")
+            .then((res) => res.json())
+            .then((credits) => {
+              if (typeof credits.balance === "number") setCreditBalance(credits.balance);
+            })
+            .catch(() => undefined);
         }
       });
   }, [router]);
@@ -48,6 +64,7 @@ export default function NewJobPage() {
       const parsed = JSON.parse(raw) as JobDraft;
       setDraft(parsed);
       if (parsed.region) setRegion(parsed.region);
+      if (parsed.trade) setTrade(parsed.trade);
     } catch {
       sessionStorage.removeItem("ut_job_draft");
     }
@@ -56,6 +73,7 @@ export default function NewJobPage() {
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
+    setNeedsCredits(false);
     const form = new FormData(event.currentTarget);
     const res = await fetch("/api/jobs", {
       method: "POST",
@@ -69,11 +87,13 @@ export default function NewJobPage() {
         budgetMin: form.get("budgetMin"),
         budgetMax: form.get("budgetMax"),
         urgency: form.get("urgency"),
+        listingKind: resolvedKind,
       }),
     });
     const data = await res.json();
     if (!res.ok) {
       setError(data.error || "Could not post job");
+      setNeedsCredits(Boolean(data.buyCreditsUrl));
       return;
     }
     sessionStorage.removeItem("ut_job_draft");
@@ -87,10 +107,19 @@ export default function NewJobPage() {
         Post a live job request for lawful work in an opened marketplace region worldwide, including Australia, New
         Zealand, the United Kingdom, Canada, the United States, and listed world markets. Customers can ask for a
         tradesperson, trainer, nurse, doctor, engineer, broker, lender, NDIS provider, or another provider. Sample demo
-        jobs are never charged. A live booking is paid with Stripe Checkout in the job market currency.
+        jobs are never charged. A live job uses platform credits. Job payments are settled directly with the provider.
       </p>
       {!ready && !error ? <p className="mt-6 muted">Checking your account…</p> : null}
-      {error ? <p className="notice mt-6">{error}</p> : null}
+      {error ? (
+        <p className="notice mt-6">
+          {error}{" "}
+          {needsCredits ? (
+            <Link href="/payments" className="font-semibold">
+              Buy credits
+            </Link>
+          ) : null}
+        </p>
+      ) : null}
       {ready ? (
         <form key={`${draft ? "draft" : "blank"}-${accountRegion}`} onSubmit={onSubmit} className="card p-6 mt-6 grid gap-4">
           {draft ? (
@@ -105,11 +134,36 @@ export default function NewJobPage() {
           </label>
           <label className="field">
             <span>Category</span>
-            <select className="input" name="trade" required defaultValue={draft ? draft.trade || "" : TRADES[0].slug}>
+            <select
+              className="input"
+              name="trade"
+              required
+              defaultValue={draft ? draft.trade || "" : TRADES[0].slug}
+              onChange={(event) => setTrade(event.target.value)}
+            >
               {draft && !draft.trade ? <option value="">Confirm category</option> : null}
               <CategoryOptions />
             </select>
           </label>
+          <label className="field">
+            <span>Listing type</span>
+            <select
+              className="input"
+              name="listingKind"
+              value={resolvedKind}
+              onChange={(event) => setListingKind(event.target.value as ListingKind)}
+            >
+              <option value="job">Customer job — 1 credit</option>
+              <option value="training">Training inquiry or course pathway — 6 credits</option>
+              <option value="tender">Tender, institution, or bulk workforce listing — 10 credits</option>
+            </select>
+          </label>
+          <p className="muted text-sm">
+            {demo
+              ? "Demo accounts can post sample jobs without spending credits."
+              : `This live listing uses ${creditsRequired} credit${creditsRequired === 1 ? "" : "s"}. Balance: ${creditBalance ?? 0}.`}{" "}
+            <Link href="/payments">Buy credits</Link> if the balance is low.
+          </p>
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="field">
               <span>Suburb</span>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { LaunchRoadmap } from "@/components/LaunchRoadmap";
 import { ReadinessSnapshot } from "@/components/ReadinessSnapshot";
-import { LICENSING_CAVEAT, MARKETPLACE_DISCLAIMER, OPERATOR } from "@/lib/entity";
+import { LICENSING_CAVEAT, MARKETPLACE_DISCLAIMER, OFF_PLATFORM_SETTLEMENT_NOTICE, OPERATOR } from "@/lib/entity";
 import { CLARITY_CARDS, READINESS_PILLARS } from "@/lib/readiness";
 
 export default function ReadinessPage() {
@@ -173,7 +173,7 @@ export default function ReadinessPage() {
       </section>
 
       <div className="notice mt-10 leading-7">
-        {LICENSING_CAVEAT} {MARKETPLACE_DISCLAIMER}
+        {LICENSING_CAVEAT} {MARKETPLACE_DISCLAIMER} {OFF_PLATFORM_SETTLEMENT_NOTICE}
       </div>
     </div>
   );

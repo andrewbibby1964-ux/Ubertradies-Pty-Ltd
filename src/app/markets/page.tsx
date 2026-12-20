@@ -22,7 +22,7 @@ export default async function MarketsPage() {
       <h1 className="text-4xl mt-4">Markets</h1>
       <p className="muted mt-3 max-w-3xl leading-7">
         Uber Tradies is operated by {OPERATOR.legalName}. The marketplace launched first in New South Wales and is now
-        live worldwide. Sample listings stay labelled. Tradie payouts stay held. Roadmap: {launchSequenceCopy()}. Quotes
+        live worldwide. Sample listings stay labelled. Job settlements stay off-platform. Roadmap: {launchSequenceCopy()}. Quotes
         use the job market currency. {LICENSING_CAVEAT}
       </p>
       <div className="mt-6">

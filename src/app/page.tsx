@@ -71,7 +71,8 @@ export default async function HomePage() {
             insurance brokers, money brokers, lenders, NDIS providers, trainers, teachers, and tradespeople. Legal NDIS
             work can be listed for Australia. Live trading started in New South Wales and now covers Australia, New
             Zealand, the United Kingdom, Canada, the United States, Singapore, Dubai, Hong Kong, and a Worldwide region.
-            Quotes use the job market currency. Availability depends on the area and the job. Operated by{" "}
+            Quotes use the job market currency. Platform credits are paid to {OPERATOR.legalName}. Job payments are
+            settled directly between the parties. Availability depends on the area and the job. Operated by{" "}
             {OPERATOR.legalName}.
           </p>
           <form action="/tradies" className="card mt-6 p-4 grid gap-3 md:grid-cols-3">
@@ -115,7 +116,7 @@ export default async function HomePage() {
               Ask the secretary
             </Link>
             <Link href="/payments" className="btn btn-ghost">
-              Payments
+              Credits
             </Link>
           </div>
         </div>

@@ -24,6 +24,7 @@ const LINKS = {
   readiness: { href: "/readiness", label: "Readiness & Pathways" },
   safety: { href: "/safety", label: "Safety and compliance" },
   how: { href: "/how-it-works", label: "How it works" },
+  credits: { href: "/payments", label: "Credits & Platform Fees" },
   privacy: { href: "/privacy", label: "Privacy Policy" },
   secretary: { href: "/secretary", label: "Ask the secretary" },
 };
@@ -208,8 +209,8 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(pay|payment|payout|paid lead|fee|invoice)/.test(text)) {
     return {
       answer:
-        "Live bookings are paid with Stripe Checkout to UBERTRADIES PTY LTD. Sample jobs are never charged. Tradie payouts stay held. See the Terms of Use and Privacy Policy for marketplace terms.",
-      links: [LINKS.how, LINKS.privacy],
+        "Platform credits and fees are paid with Stripe Checkout to UBERTRADIES PTY LTD. Sample jobs are never charged. Job payments are settled directly between the parties. See the Credits page, Terms of Use, and Privacy Policy.",
+      links: [LINKS.credits, LINKS.how, LINKS.privacy],
     };
   }
 
@@ -245,7 +246,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(international|overseas|auckland|wellington|christchurch|hamilton|tauranga|queenstown|dunedin|new zealand|london|manchester|toronto|vancouver|new york|los angeles|singapore|dubai|hong kong|canada|united states|global|cross-border|markets)/.test(text)) {
     return {
       answer:
-        "Uber Tradies launched first in New South Wales and is now live worldwide. Sample listings stay labelled. Quotes use the job market currency. Tradie payouts stay held.",
+        "Uber Tradies launched first in New South Wales and is now live worldwide. Sample listings stay labelled. Quotes use the job market currency. Job settlements stay off-platform.",
       links: [{ href: "/markets", label: "Browse markets" }, LINKS.tradies],
     };
   }

@@ -62,7 +62,7 @@ export function SiteHeader() {
             <Link href="/readiness">Readiness</Link>
             <Link href="/pathways">Pathways</Link>
             <Link href="/secretary">Secretary</Link>
-            <Link href="/payments">Payments</Link>
+            <Link href="/payments">Credits</Link>
           </nav>
           <div className="flex items-center gap-2">
             {operator ? (
@@ -99,7 +99,7 @@ export function SiteHeader() {
             <Link href="/readiness">Readiness</Link>
             <Link href="/pathways">Pathways</Link>
             <Link href="/secretary">Secretary</Link>
-            <Link href="/payments">Payments</Link>
+            <Link href="/payments">Credits</Link>
           </nav>
           {!user || user.isDemo ? <DemoSwitcher currentRole={user?.role} /> : null}
         </div>

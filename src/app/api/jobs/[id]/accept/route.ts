@@ -1,7 +1,7 @@
 import { withRole, readJson } from "@/lib/api";
-import { sqlOne, withTransaction } from "@/lib/db";
-import { isActiveRegion } from "@/lib/constants";
+import { withTransaction } from "@/lib/db";
 import { getJob } from "@/lib/queries";
+import { sqlOne } from "@/lib/db";
 import { jsonError, jsonOk } from "@/lib/validate";
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
@@ -12,9 +12,6 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     if (job.customer_id !== user.id) return jsonError("You cannot book this job", 403);
     if (job.status !== "Open" && job.status !== "Quoted") {
       return jsonError("This job is already booked.");
-    }
-    if (!job.is_sample && !user.is_demo && isActiveRegion(job.region)) {
-      return jsonError("Pay this quote with Stripe to book the job.", 402);
     }
     const body = await readJson(request);
     const quoteId = typeof body?.quoteId === "string" ? body.quoteId : "";
@@ -36,6 +33,6 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
       );
     });
 
-    return jsonOk({ ok: true });
+    return jsonOk({ ok: true, settlement: "off_platform" });
   });
 }

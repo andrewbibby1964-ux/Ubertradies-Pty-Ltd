@@ -19,8 +19,9 @@ export default function PrivacyPage() {
           Readiness Snapshot checklist stays in the browser session and is not sent to {OPERATOR.legalName}.
         </p>
         <p>
-          Card payments are processed by Stripe. Uber Tradies stores payment status with the booking. Tradie payouts stay
-          held and are not sent automatically.
+          Card payments for platform fees and credit packs are processed by Stripe for {OPERATOR.legalName}. Uber Tradies
+          stores credit purchase status and the credit ledger. Job and service payments are settled directly between the
+          parties and are not collected by Uber Tradies.
         </p>
         <p>
           Uber Tradies does not sell personal information. Access is limited to people who need it to operate the

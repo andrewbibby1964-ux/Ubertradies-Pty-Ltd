@@ -12,11 +12,11 @@ export default function HowItWorksPage() {
     },
     {
       title: "Talk through the work",
-      body: "Quote, licences, registrations, insurance, and timing are confirmed with the provider. A live booking is paid with Stripe Checkout in the market currency. Sample jobs are never charged. Provider payouts stay held.",
+      body: "Quote, licences, registrations, insurance, and timing are confirmed with the provider. Live users spend platform credits to post a job or unlock a lead. Sample jobs are never charged. Job payments are settled directly between the parties.",
     },
     {
       title: "Complete the job",
-      body: "A booked job can move through In Progress and Completed, then record a review. Collected booking payments stay with UBERTRADIES PTY LTD while tradie payouts remain held.",
+      body: "An accepted connection can move through In Progress and Completed, then record a review. Uber Tradies does not collect the job payment or hold provider payouts.",
     },
   ];
   return (

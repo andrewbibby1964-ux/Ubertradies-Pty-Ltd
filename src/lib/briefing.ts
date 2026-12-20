@@ -36,7 +36,7 @@ export async function buildOperatorBriefing(): Promise<OperatorBriefing> {
     actions.push(`${urgent} open job${urgent === 1 ? "" : "s"} marked urgent. Review the job thread.`);
   }
 
-  actions.push("Sample jobs are never charged. Live bookings use Stripe Checkout in the market currency when payments are connected. Tradie payouts stay held.");
+  actions.push("Sample jobs are never charged. Live users spend platform credits to post jobs and unlock leads. Job settlements stay off-platform.");
   actions.push("Live trading launched first in NSW and is now open worldwide. Terms of Use and the Privacy Policy are live.");
   actions.push("No phone line is connected. Website intake stays on the secretary page.");
 
