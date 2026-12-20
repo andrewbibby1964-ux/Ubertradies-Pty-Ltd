@@ -33,6 +33,10 @@ describe("Worldwide launch", () => {
     assert.equal(isActiveRegion("Queenstown"), true);
     assert.equal(isActiveRegion("Dunedin"), true);
     assert.equal(isActiveRegion("London"), true);
+    assert.equal(isActiveRegion("Edinburgh"), true);
+    assert.equal(isActiveRegion("Glasgow"), true);
+    assert.equal(isActiveRegion("Cardiff"), true);
+    assert.equal(isActiveRegion("Belfast"), true);
     assert.equal(isActiveRegion("Toronto"), true);
     assert.equal(isActiveRegion("New York"), true);
     assert.equal(isActiveRegion("Singapore"), true);
@@ -71,6 +75,8 @@ describe("Worldwide launch", () => {
     assert.equal(regionsForCountry("New Zealand").includes("Auckland"), true);
     assert.equal(regionsForCountry("Australia").includes("Sydney"), true);
     assert.equal(regionsForCountry("United Kingdom").includes("London"), true);
+    assert.equal(regionsForCountry("United Kingdom").includes("Edinburgh"), true);
+    assert.equal(regionsForCountry("United Kingdom").includes("Belfast"), true);
   });
 
   it("publishes the worldwide roadmap", () => {
@@ -112,7 +118,12 @@ describe("Readiness hub", () => {
     assert.match(labels, /Electrical Workers Registration Board/);
     assert.match(labels, /Plumbers, Gasfitters and Drainlayers Board/);
     assert.match(labels, /WorkSafe New Zealand/);
+    assert.match(labels, /Gas Safe Register/);
+    assert.match(labels, /competent person/i);
+    assert.match(labels, /Health and Safety Executive/);
+    assert.match(labels, /CSCS/);
     assert.match(LICENSING_CAVEAT, /Licensed Building Practitioners/);
+    assert.match(LICENSING_CAVEAT, /Gas Safe Register/);
     assert.match(LICENSING_CAVEAT, /not a regulator, insurer, employer, or licensing authority/);
   });
 });

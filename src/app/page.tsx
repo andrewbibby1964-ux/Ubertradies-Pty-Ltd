@@ -322,9 +322,9 @@ export default async function HomePage() {
           <div>
             <h2 className="text-3xl">Worldwide starter coverage</h2>
             <p className="muted mt-1">
-              London, Manchester, Birmingham, Toronto, Vancouver, New York, Los Angeles, Singapore, Dubai, Hong Kong, and
-              the Worldwide region. Sample listings are labelled. Providers remain responsible for licences in the job
-              location.
+              London, Manchester, Birmingham, Edinburgh, Glasgow, Cardiff, Belfast, Toronto, Vancouver, New York, Los
+              Angeles, Singapore, Dubai, Hong Kong, and the Worldwide region. Sample listings are labelled. Providers
+              remain responsible for licences in the job location.
             </p>
           </div>
           <Link href="/tradies?region=London" className="btn btn-ghost">
@@ -436,6 +436,10 @@ function representativeWorldwide(tradies: TradieCardData[]) {
     "London",
     "Manchester",
     "Birmingham",
+    "Edinburgh",
+    "Glasgow",
+    "Cardiff",
+    "Belfast",
     "Toronto",
     "Vancouver",
     "New York",

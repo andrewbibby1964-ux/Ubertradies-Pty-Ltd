@@ -153,6 +153,67 @@ export default function ReadinessPage() {
       </section>
 
       <section className="mt-10">
+        <h2 className="text-3xl">United Kingdom licensing checks</h2>
+        <p className="muted mt-2 max-w-3xl leading-7">
+          United Kingdom regulated work stays with the responsible authority. Confirm the current registration or scheme
+          yourself before work starts. Uber Tradies does not run those government checks and is not a regulator,
+          insurer, employer, or licensing authority.
+        </p>
+        <div className="grid-cards mt-5">
+          <article className="card p-5">
+            <h3 className="text-xl">Gas Safe Register</h3>
+            <p className="muted text-sm mt-2 leading-6">
+              Gas work needs a currently registered engineer. Search Gas Safe Register before gas work starts.
+            </p>
+            <p className="mt-3 text-sm">
+              <a href="https://www.gassaferegister.co.uk/" target="_blank" rel="noopener noreferrer">
+                gassaferegister.co.uk
+              </a>
+            </p>
+          </article>
+          <article className="card p-5">
+            <h3 className="text-xl">Competent person schemes</h3>
+            <p className="muted text-sm mt-2 leading-6">
+              Some electrical, plumbing, and building work uses an authorised competent person scheme. Check the current
+              GOV.UK scheme list and the provider’s membership yourself.
+            </p>
+            <p className="mt-3 text-sm">
+              <a
+                href="https://www.gov.uk/guidance/competent-person-scheme-current-schemes-and-how-schemes-are-authorised"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GOV.UK competent person schemes
+              </a>
+            </p>
+          </article>
+          <article className="card p-5">
+            <h3 className="text-xl">Health and Safety Executive</h3>
+            <p className="muted text-sm mt-2 leading-6">
+              Workplace health and safety duties in Great Britain sit with the Health and Safety Executive. Northern
+              Ireland uses separate workplace safety arrangements.
+            </p>
+            <p className="mt-3 text-sm">
+              <a href="https://www.hse.gov.uk/" target="_blank" rel="noopener noreferrer">
+                hse.gov.uk
+              </a>
+            </p>
+          </article>
+          <article className="card p-5">
+            <h3 className="text-xl">CSCS</h3>
+            <p className="muted text-sm mt-2 leading-6">
+              Some sites ask for a CSCS card. A card is not a trade licence. Confirm the site requirement yourself.
+            </p>
+            <p className="mt-3 text-sm">
+              <a href="https://www.cscs.uk.com/" target="_blank" rel="noopener noreferrer">
+                cscs.uk.com
+              </a>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section className="mt-10">
         <ReadinessSnapshot />
       </section>
 

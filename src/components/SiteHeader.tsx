@@ -53,7 +53,7 @@ export function SiteHeader() {
               <span className="text-xs muted">UBERTRADIES PTY LTD</span>
             </span>
           </Link>
-          <nav className="hidden md:flex items-center gap-4 text-sm font-medium">
+          <nav className="hidden lg:flex items-center gap-4 text-sm font-medium">
             <Link href="/tradies">Find providers</Link>
             <Link href="/markets">Markets</Link>
             <Link href="/categories">Categories</Link>
@@ -89,8 +89,8 @@ export function SiteHeader() {
             )}
           </div>
         </div>
-        <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
-          <nav className="flex md:hidden flex-wrap gap-3 text-sm font-medium">
+        <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
+          <nav className="flex lg:hidden flex-wrap gap-3 text-sm font-medium">
             <Link href="/tradies">Find providers</Link>
             <Link href="/markets">Markets</Link>
             <Link href="/categories">Categories</Link>
