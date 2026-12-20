@@ -1,4 +1,4 @@
-import { TRADES, isActiveRegion, isRegion, tradeName, type TradeSlug } from "./constants";
+import { MARKETS, TRADES, isActiveRegion, isRegion, tradeName, type TradeSlug } from "./constants";
 
 export type JobDraft = {
   title: string;
@@ -260,13 +260,33 @@ function detectTrade(text: string): TradeSlug | "" {
   return named?.slug ?? "";
 }
 
+function mentionsPlace(text: string, place: string): boolean {
+  const escaped = place.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`\\b${escaped}\\b`, "i").test(text);
+}
+
 function detectPlace(text: string): { suburb: string; region: string } | null {
-  const lower = text.toLowerCase();
-  const ranked = [...SUBURBS].sort((a, b) => b.suburb.length - a.suburb.length);
-  for (const place of ranked) {
-    if (lower.includes(place.suburb.toLowerCase())) return place;
+  const namedRegions = MARKETS.map((market) => market.region)
+    .filter((region) => mentionsPlace(text, region))
+    .sort((a, b) => b.length - a.length);
+  const suburbMatches = SUBURBS.filter((place) => mentionsPlace(text, place.suburb)).sort(
+    (a, b) => b.suburb.length - a.suburb.length,
+  );
+
+  if (namedRegions[0]) {
+    const region = namedRegions[0];
+    const localSuburb = suburbMatches.find((place) => place.region === region);
+    return { suburb: localSuburb?.suburb ?? region, region };
   }
-  return null;
+
+  if (/\b(nsw|new south wales)\b/i.test(text)) {
+    const nswMatch = suburbMatches.find((place) =>
+      ["Sydney", "Central Coast", "Newcastle", "Wider NSW"].includes(place.region),
+    );
+    return nswMatch ?? { suburb: "Sydney", region: "Sydney" };
+  }
+
+  return suburbMatches[0] ?? null;
 }
 
 function detectUrgency(text: string): JobDraft["urgency"] {

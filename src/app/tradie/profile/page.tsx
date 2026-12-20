@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ACTIVE_REGIONS, AVAILABILITY, HELD_REGIONS, TRADES } from "@/lib/constants";
+import { ACTIVE_REGIONS, AVAILABILITY, HELD_REGIONS, TRADES, hasSingleCurrency } from "@/lib/constants";
 import type { TradieProfile } from "@/lib/types";
 
 export default function TradieProfilePage() {
@@ -36,6 +36,11 @@ export default function TradieProfilePage() {
     setError("");
     setNotice("");
     const form = new FormData(event.currentTarget);
+    const regions = form.getAll("regions").filter((region): region is string => typeof region === "string");
+    if (!hasSingleCurrency(regions)) {
+      setError("Service regions on one profile must use the same currency.");
+      return;
+    }
     const res = await fetch("/api/tradie/profile", {
       method: "PUT",
       headers: { "content-type": "application/json" },
@@ -43,7 +48,7 @@ export default function TradieProfilePage() {
         businessName: form.get("businessName"),
         bio: form.get("bio"),
         trades: form.getAll("trades"),
-        regions: form.getAll("regions"),
+        regions,
         availability: form.get("availability"),
         hourlyRateMin: form.get("hourlyRateMin"),
         hourlyRateMax: form.get("hourlyRateMax"),
@@ -73,9 +78,10 @@ export default function TradieProfilePage() {
     <div className="shell py-10 max-w-3xl">
       <h1 className="text-4xl">Tradie profile</h1>
       <p className="muted mt-2">
-        Keep your business details current for live jobs in opened markets. Verification stays an operator document check
-        and is never described as automatic government approval. A licence in one country is not treated as approval in
-        another. Do not send identity documents by ordinary email or social media.
+        Keep your business details current for live jobs in opened markets. Service regions on one profile must use the
+        same currency, because rates are stored once. Verification stays an operator document check and is never described
+        as automatic government approval. A licence in one country is not treated as approval in another. Do not send
+        identity documents by ordinary email or social media.
       </p>
       {profile ? (
         <p className="mt-3 text-sm">

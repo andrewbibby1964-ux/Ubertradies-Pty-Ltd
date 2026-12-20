@@ -430,6 +430,19 @@ export function currencyForRegion(region: string | null | undefined): CurrencyCo
   return marketForRegion(region ?? "")?.currency ?? "AUD";
 }
 
+export function currenciesForRegions(regions: readonly string[]): CurrencyCode[] {
+  return [...new Set(regions.map((region) => currencyForRegion(region)))];
+}
+
+export function hasSingleCurrency(regions: readonly string[]): boolean {
+  return currenciesForRegions(regions).length <= 1;
+}
+
+export function sharedCurrencyRegion(regions: readonly string[]): string | undefined {
+  if (regions.length === 0 || !hasSingleCurrency(regions)) return undefined;
+  return regions[0];
+}
+
 export function stripeCurrencyForRegion(region: string | null | undefined): string {
   return currencyForRegion(region).toLowerCase();
 }
