@@ -8,6 +8,8 @@ The site is also an installable app. Customers can post jobs, tradies can quote,
 
 Production host: `https://ubertradies.site`.
 
+Alias domains can redirect to that host after DNS points at Vercel: `ubertradies.shop`, `ubertradies.store`, `ubertradies.us`, `ubertradies.company`, and `ubertradies.net`. `ubertradies.org` and `ubertradies.online` are already on the Vercel account, but they still need to be moved onto the live project and pointed at Vercel DNS.
+
 ## Local development
 
 ```bash
@@ -33,7 +35,7 @@ This repository is the Next.js 15 marketplace export for Vercel. Use:
 
 `DATABASE_URL` is required for a live trading site. When it is unset, the app uses local PGlite, which does not share records across Vercel instances. Copy `.env.example` for placeholder names only. Do not commit `.env` files or API keys. The runtime also accepts `POSTGRES_URL` when a hosted Postgres integration injects that name instead.
 
-The production host `https://ubertradies.site` must be attached to the Vercel project that has the persistent Postgres database. If the domain is served by a different Vercel project, copy `DATABASE_URL` and `DATABASE_URL_UNPOOLED` onto that project or move the domain, then redeploy. If the database password rotates, update those values on the Vercel project that serves the domain, then redeploy. Production `GET /api/health` returns HTTP 503 while storage is still ephemeral.
+The production host `https://ubertradies.site` must be attached to the Vercel project that has the persistent Postgres database. Alias domains should 308-redirect to `ubertradies.site`. At GoDaddy or SiteGround, point each alias apex to Vercel with A records `216.150.1.1` and `216.150.16.1`, and point `www` with CNAME `cname.vercel-dns.com`. If the domain is served by a different Vercel project, copy `DATABASE_URL` and `DATABASE_URL_UNPOOLED` onto that project or move the domain, then redeploy. If the database password rotates, update those values on the Vercel project that serves the domain, then redeploy. Production `GET /api/health` returns HTTP 503 while storage is still ephemeral.
 
 Set `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` in Vercel for Checkout and webhook confirmation. Use live restricted keys that start with `rk_live_` for real charges. Test keys stay off the live trading host. Restricted keys that start with `rk_` are accepted. If either value is missing, the matching Stripe route fails safely and no charge is taken. Point the Stripe webhook at `https://ubertradies.site/api/stripe/webhook` and enable `checkout.session.completed` and `checkout.session.async_payment_succeeded`.
 
