@@ -18,12 +18,17 @@ export const PATHWAYS: Pathway[] = [
     title: "Work",
     audience: "Job seekers, apprentices and trainees",
     summary:
-      "Starting points for people looking for work or exploring an apprenticeship or traineeship in NSW. Search results are not a vacancy, placement, or hiring decision.",
+      "Starting points for people looking for work or exploring an apprenticeship or traineeship in Australia. NSW links remain from the first launch. Search results are not a vacancy, placement, or hiring decision.",
     links: [
       {
         label: "Find a job — Workforce Australia",
         href: "https://www.workforceaustralia.gov.au/individuals/jobs/search",
-        note: "Australian Government job search. Results can be filtered by location, including Sydney. A listing is not a guarantee of a vacancy, suitability, or hiring.",
+        note: "Australian Government job search. Results can be filtered by location across states and territories. A listing is not a guarantee of a vacancy, suitability, or hiring.",
+      },
+      {
+        label: "Australian Apprenticeships",
+        href: "https://www.apprenticeships.gov.au/",
+        note: "National starting point for apprenticeships and traineeships. It is not a vacancy, placement, or hiring decision, and state rules still apply.",
       },
       {
         label: "Apprentices and trainees — NSW Government",
@@ -86,7 +91,7 @@ export const PATHWAYS: Pathway[] = [
     title: "Training",
     audience: "Vocational education and apprenticeships",
     summary:
-      "NSW and national training indexes. A course or provider listing does not mean a place is offered in Sydney, that fees or funding apply, or that the course meets every licence or employer requirement.",
+      "National and NSW training indexes. A course or provider listing does not mean a place is offered in a particular city, that fees or funding apply, or that the course meets every licence or employer requirement.",
     links: [
       {
         label: "Skills NSW — NSW Department of Education",
@@ -147,9 +152,9 @@ export const PATHWAYS: Pathway[] = [
   {
     id: "licensing",
     title: "Licensing",
-    audience: "NSW trade and activity discovery",
+    audience: "Australian trade and activity discovery",
     summary:
-      "Official NSW building and trade licence discovery. These sources do not cover every profession, and a search is not a licence application or an eligibility decision.",
+      "Official licence discovery, starting with national ABLIS and NSW registers from the first launch. Each state and territory has its own regulator. These sources do not cover every profession, and a search is not a licence application or an eligibility decision.",
     links: [
       {
         label: "Building, trade and specialist licences and registrations — NSW Government",
@@ -169,7 +174,42 @@ export const PATHWAYS: Pathway[] = [
       {
         label: "Australian Business Licence and Information Service",
         href: "https://ablis.business.gov.au/",
-        note: "National discovery service for licences, approvals, and council requirements, including NSW context. Confirm with the responsible NSW regulator or local council.",
+        note: "National discovery service for licences, approvals, and council requirements across Australian states and territories. Confirm with the responsible state, territory, or local authority.",
+      },
+      {
+        label: "Building and Plumbing Commission — Victoria",
+        href: "https://www.vba.vic.gov.au/",
+        note: "Victorian starting point for building and plumbing practitioner information. The Victorian Building Authority now trades as the Building and Plumbing Commission. A search is not a licence decision.",
+      },
+      {
+        label: "Queensland Building and Construction Commission",
+        href: "https://www.qbcc.qld.gov.au/",
+        note: "Queensland starting point for building and trade licence information. Confirm current requirements with QBCC.",
+      },
+      {
+        label: "Building and Energy licence search — Western Australia",
+        href: "https://www.wa.gov.au/organisation/building-and-energy/building-and-energy-licence-and-registration-search",
+        note: "Western Australian starting point for building and energy licensing information. It is not an Uber Tradies verification.",
+      },
+      {
+        label: "Consumer and Business Services — South Australia",
+        href: "https://www.cbs.sa.gov.au/",
+        note: "South Australian starting point for occupational licensing information. Confirm the responsible register before work starts.",
+      },
+      {
+        label: "Consumer, Building and Occupational Services — Tasmania",
+        href: "https://www.cbos.tas.gov.au/",
+        note: "Tasmanian starting point for occupational licensing information. A listing is not a licence check.",
+      },
+      {
+        label: "Access Canberra",
+        href: "https://www.accesscanberra.act.gov.au/",
+        note: "ACT starting point for construction and occupational licence information. Confirm with the responsible ACT authority.",
+      },
+      {
+        label: "Building Practitioners Board — Northern Territory",
+        href: "https://bpb.nt.gov.au/",
+        note: "Northern Territory starting point for building practitioner registration. It is not a national licence and not an Uber Tradies check.",
       },
     ],
   },

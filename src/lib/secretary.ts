@@ -20,7 +20,8 @@ export type SecretaryReply = {
 const LINKS = {
   tradies: { href: "/tradies", label: "Find providers" },
   job: { href: "/jobs/new", label: "Post a job" },
-  pathways: { href: "/pathways", label: "NSW Pathways" },
+  pathways: { href: "/pathways", label: "Pathways" },
+  readiness: { href: "/readiness", label: "Readiness & Pathways" },
   safety: { href: "/safety", label: "Safety and compliance" },
   how: { href: "/how-it-works", label: "How it works" },
   privacy: { href: "/privacy", label: "Privacy Policy" },
@@ -177,7 +178,7 @@ export function answerSecretary(question: string): SecretaryReply {
   const text = raw.toLowerCase();
   if (text.length < 3) {
     return {
-      answer: "Ask about posting a job, finding a tradie, verification, NSW pathways, payments, or the live marketplace.",
+      answer: "Ask about posting a job, finding a tradie, verification, readiness, pathways, payments, or the live marketplace.",
       links: [LINKS.how, LINKS.tradies],
     };
   }
@@ -207,7 +208,7 @@ export function answerSecretary(question: string): SecretaryReply {
     return {
       answer:
         "Statuses are Unverified, Documents Submitted, Under Review, and Compliance Checked. Compliance Checked is an operator document check only. It is not an automatic check against a government register. Confirm licences and insurance with the tradie and the official local register.",
-      links: [LINKS.safety, LINKS.pathways],
+      links: [LINKS.safety, LINKS.readiness, LINKS.pathways],
     };
   }
 
@@ -216,11 +217,11 @@ export function answerSecretary(question: string): SecretaryReply {
     return jobReply(job);
   }
 
-  if (/(pathway|apprentice|training|grant|workers compensation|vevo)/.test(text)) {
+  if (/(readiness|pathway|apprentice|training|grant|workers compensation|vevo)/.test(text)) {
     return {
       answer:
-        "NSW Pathways is an information index for work, workers, training, insurance, licensing, and finance. It is not legal, licensing, insurance, or financial advice, and the external links are not endorsements.",
-      links: [LINKS.pathways],
+        "Readiness & Pathways helps you clarify the task, location, scope, and evidence before you commit. The official source index covers work, workers, training, insurance, licensing, and finance. It is not legal, licensing, insurance, or financial advice, and the external links are not endorsements. Uber Tradies is not a regulator, insurer, employer, or licensing authority.",
+      links: [LINKS.readiness, LINKS.pathways],
     };
   }
 
@@ -235,7 +236,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(international|overseas|auckland|wellington|london|manchester|toronto|vancouver|new york|los angeles|singapore|dubai|hong kong|canada|united states|global|cross-border|markets)/.test(text)) {
     return {
       answer:
-        "Uber Tradies launched first in New South Wales. Live jobs are also open across Australia, New Zealand, the United Kingdom, Canada, the United States, and listed world markets. Sample listings stay labelled. Quotes use the market currency. Tradie payouts stay held.",
+        "Uber Tradies launched first in New South Wales and is now live Australia-wide across NSW, VIC, QLD, WA, SA, TAS, ACT, and NT. Next: New Zealand. Then: United Kingdom. Then Global. Later markets stay held. Sample listings stay labelled. Quotes use Australian dollars. Tradie payouts stay held.",
       links: [{ href: "/markets", label: "Browse markets" }, LINKS.tradies],
     };
   }
@@ -243,15 +244,15 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(tradie|trainer|teacher|educator|tutor|nurse|doctor|engineer|broker|lender|professional|business|plumber|electrician|find|search|quote|register)/.test(text)) {
     return {
       answer:
-        "Anyone offering lawful work can register and list a skill, trade, profession, or business. Use Find providers, or Markets, to browse listings for NSW and later launch markets. Nurses, doctors, engineers, insurance brokers, money brokers, lenders, NDIS providers, trainers, teachers, and other providers can list here. Sample listings stay labelled. A provider can quote only jobs that match their category and service area. Availability depends on the area and the job.",
+        "Anyone offering lawful work can register and list a skill, trade, profession, or business. Use Find providers, or Markets, to browse Australia-wide listings. Nurses, doctors, engineers, insurance brokers, money brokers, lenders, NDIS providers, trainers, teachers, and other providers can list here. Sample listings stay labelled. A provider can quote only jobs that match their category and service area. Availability depends on the area and the job.",
       links: [LINKS.tradies, LINKS.job],
     };
   }
 
   return {
     answer:
-      "I am the automated Uber Tradies secretary. I can explain the live marketplace, draft a job from what you type, and point you to listings, verification, and NSW Pathways. I cannot approve work, verify a licence, take a payment, or place a phone call.",
-    links: [LINKS.how, LINKS.safety, LINKS.pathways],
+      "I am the automated Uber Tradies secretary. I can explain the live marketplace, draft a job from what you type, and point you to listings, verification, and Readiness & Pathways. I cannot approve work, verify a licence, take a payment, or place a phone call.",
+    links: [LINKS.how, LINKS.safety, LINKS.readiness],
   };
 }
 

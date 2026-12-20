@@ -4,7 +4,7 @@ import { OPERATOR } from "@/lib/entity";
 const notices = [
   {
     title: "Short public notice",
-    body: "Uber Tradies is live at https://ubertradies.site. People and businesses offering lawful work can register and list a skill, trade, profession, or business, including legal NDIS work in Australia. Customers can post a job and compare quotes. Operated by UBERTRADIES PTY LTD.",
+    body: "Uber Tradies is live Australia-wide at https://ubertradies.site across NSW, VIC, QLD, WA, SA, TAS, ACT, and NT. People and businesses offering lawful work can register and list a skill, trade, profession, or business, including legal NDIS work in Australia. Customers can post a job and compare quotes. Operated by UBERTRADIES PTY LTD.",
   },
   {
     title: "For people looking for work",

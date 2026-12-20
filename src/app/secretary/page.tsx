@@ -26,6 +26,7 @@ const PROMPTS = [
   "Need a leaking kitchen mixer fixed in Bondi this week",
   "Can I call you about a payment?",
   "Is a tradie government verified?",
+  "Need an electrician in Melbourne this week",
   "Can you take a job in Auckland?",
 ];
 

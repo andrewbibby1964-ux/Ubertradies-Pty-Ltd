@@ -14,7 +14,8 @@ export default function PrivacyPage() {
         <p>
           The operator is {OPERATOR.legalName}. Account details, job requests, quotes, messages, and compliance details
           entered in this app are used to run the marketplace, match jobs, process bookings, and complete operator
-          document review. The marketplace launched first in New South Wales and is also used in later launch markets.
+          document review. The marketplace launched first in New South Wales and is now live Australia-wide. The
+          Readiness Snapshot checklist stays in the browser session and is not sent to {OPERATOR.legalName}.
         </p>
         <p>
           Card payments are processed by Stripe. Uber Tradies stores payment status with the booking. Tradie payouts stay

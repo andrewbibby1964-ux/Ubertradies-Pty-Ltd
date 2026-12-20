@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { EntityBoundary } from "@/components/EntityBoundary";
-import { OPERATOR } from "@/lib/entity";
+import { LICENSING_CAVEAT, OPERATOR } from "@/lib/entity";
 
 export default function SafetyPage() {
   return (
@@ -29,7 +30,8 @@ export default function SafetyPage() {
         A review does not guarantee licensing, registration, employment, insurance, work, immigration status, or
         international recognition. The regulator, issuing body, employer, or insurer makes the final decision. Confirm
         licences, insurance, and identity directly with the tradesperson before work starts, and check the relevant local
-        register yourself. Do not send identity documents through ordinary email or social media.
+        register yourself. Do not send identity documents through ordinary email or social media. {LICENSING_CAVEAT}{" "}
+        <Link href="/readiness">Use the Readiness Snapshot</Link> before you commit.
       </div>
       <div className="card p-6 mt-6 leading-7">
         <h2 className="text-2xl">Document readiness</h2>

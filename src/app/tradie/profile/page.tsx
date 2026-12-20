@@ -78,7 +78,7 @@ export default function TradieProfilePage() {
     <div className="shell py-10 max-w-3xl">
       <h1 className="text-4xl">Provider profile</h1>
       <p className="muted mt-2">
-        Keep your details current for live jobs in opened markets. Anyone offering lawful work can list a skill, trade,
+        Keep your details current for live jobs in opened Australian markets. Anyone offering lawful work can list a skill, trade,
         profession, or business here, including nursing, medicine, engineering, insurance broking, money broking,
         lending, legal NDIS work, training, teaching, and the trades. Service regions on one profile must use the same currency, because
         rates are stored once. Verification stays an operator document check and is never described as automatic
