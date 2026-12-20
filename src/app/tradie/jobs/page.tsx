@@ -1,17 +1,55 @@
+"use client";
+
 import Link from "next/link";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { SampleBadge, StatusBadge } from "@/components/Badges";
-import { getCurrentUser } from "@/lib/auth";
 import { tradeName } from "@/lib/constants";
 import { moneyRange } from "@/lib/format";
-import { getTradieByUserId, listOpenJobs } from "@/lib/queries";
+import type { Job, TradieProfile } from "@/lib/types";
 
-export default async function TradieJobsPage() {
-  const user = await getCurrentUser();
-  if (!user) redirect("/login");
-  if (user.role !== "tradie") redirect("/dashboard");
-  const profile = await getTradieByUserId(user.id);
-  const jobs = profile ? await listOpenJobs({ matchingTradieId: profile.id }) : [];
+export default function TradieJobsPage() {
+  const router = useRouter();
+  const [jobs, setJobs] = useState<Job[]>([]);
+  const [profile, setProfile] = useState<TradieProfile | null>(null);
+  const [error, setError] = useState("");
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function load() {
+      const meRes = await fetch("/api/auth/me");
+      const meData = await meRes.json();
+      if (cancelled) return;
+      if (!meData.user) {
+        router.push("/login");
+        return;
+      }
+      if (meData.user.role !== "tradie") {
+        router.push("/dashboard");
+        return;
+      }
+      const jobsRes = await fetch("/api/jobs");
+      const jobsData = await jobsRes.json();
+      if (!jobsRes.ok) {
+        setError(jobsData.error || "Could not load matching jobs.");
+        setReady(true);
+        return;
+      }
+      setJobs(jobsData.jobs || []);
+      setProfile(jobsData.profile || null);
+      setReady(true);
+    }
+    load().catch(() => {
+      if (!cancelled) {
+        setError("Could not load matching jobs.");
+        setReady(true);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [router]);
 
   return (
     <div className="shell py-10">
@@ -24,7 +62,8 @@ export default async function TradieJobsPage() {
           Matching jobs
         </Link>
       </div>
-      {!profile ? <p className="notice mt-6">Create your profile so matching can use your trades and regions.</p> : null}
+      {error ? <p className="notice mt-6">{error}</p> : null}
+      {ready && !profile ? <p className="notice mt-6">Create your profile so matching can use your trades and regions.</p> : null}
       <div className="grid gap-3 mt-6">
         {jobs.map((job) => (
           <Link key={job.id} href={`/jobs/${job.id}`} className="card p-4 no-underline">
