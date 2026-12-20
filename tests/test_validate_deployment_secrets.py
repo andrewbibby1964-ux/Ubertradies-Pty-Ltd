@@ -26,9 +26,23 @@ class ValidateDeploymentSecretsTests(unittest.TestCase):
         return result, stdout.getvalue(), stderr.getvalue()
 
     def test_complete_configuration_passes_without_optional_smtp_settings(self) -> None:
-        result, stdout, stderr = self.run_validator(VALID_ENV)
+        result, stdout, stderr = self.run_validator(
+            {
+                **VALID_ENV,
+                "SLACK_WEBHOOK_URL": "https://example.invalid/fake-webhook",
+                "SMTP_HOST": "smtp.example.invalid",
+                "ALERT_FROM": "sender@example.invalid",
+                "ALERT_TO": "recipient@example.invalid",
+            }
+        )
         self.assertEqual(result, 0)
         self.assertIn("Preflight passed", stdout)
+        self.assertEqual(stderr, "")
+
+    def test_deploy_only_configuration_passes(self) -> None:
+        result, stdout, stderr = self.run_validator(VALID_ENV)
+        self.assertEqual(result, 0)
+        self.assertIn("optional alert channels configured: none", stdout)
         self.assertEqual(stderr, "")
 
     def test_complete_configuration_with_optional_alert_settings_passes(self) -> None:
@@ -78,17 +92,41 @@ class ValidateDeploymentSecretsTests(unittest.TestCase):
     def test_valid_smtp_port_boundaries_pass(self) -> None:
         for port in ("1", "65535"):
             with self.subTest(port=port):
-                result, _, stderr = self.run_validator({**VALID_ENV, "SMTP_PORT": port})
+                result, _, stderr = self.run_validator(
+                    {
+                        **VALID_ENV,
+                        "SMTP_HOST": "smtp.example.invalid",
+                        "ALERT_FROM": "sender@example.invalid",
+                        "ALERT_TO": "recipient@example.invalid",
+                        "SMTP_PORT": port,
+                    }
+                )
                 self.assertEqual(result, 0)
                 self.assertEqual(stderr, "")
 
     def test_typical_smtp_port_passes(self) -> None:
-        result, _, stderr = self.run_validator({**VALID_ENV, "SMTP_PORT": "587"})
+        result, _, stderr = self.run_validator(
+            {
+                **VALID_ENV,
+                "SMTP_HOST": "smtp.example.invalid",
+                "ALERT_FROM": "sender@example.invalid",
+                "ALERT_TO": "recipient@example.invalid",
+                "SMTP_PORT": "587",
+            }
+        )
         self.assertEqual(result, 0)
         self.assertEqual(stderr, "")
 
     def test_non_numeric_smtp_port_fails_without_echoing_value(self) -> None:
-        result, stdout, stderr = self.run_validator({**VALID_ENV, "SMTP_PORT": "not-a-port"})
+        result, stdout, stderr = self.run_validator(
+            {
+                **VALID_ENV,
+                "SMTP_HOST": "smtp.example.invalid",
+                "ALERT_FROM": "sender@example.invalid",
+                "ALERT_TO": "recipient@example.invalid",
+                "SMTP_PORT": "not-a-port",
+            }
+        )
         self.assertEqual(result, 1)
         self.assertIn("SMTP_PORT must be an integer", stderr)
         self.assertNotIn("not-a-port", stdout + stderr)
@@ -96,7 +134,15 @@ class ValidateDeploymentSecretsTests(unittest.TestCase):
     def test_smtp_ports_outside_range_fail(self) -> None:
         for port in ("0", "65536", "-1"):
             with self.subTest(port=port):
-                result, _, stderr = self.run_validator({**VALID_ENV, "SMTP_PORT": port})
+                result, _, stderr = self.run_validator(
+                    {
+                        **VALID_ENV,
+                        "SMTP_HOST": "smtp.example.invalid",
+                        "ALERT_FROM": "sender@example.invalid",
+                        "ALERT_TO": "recipient@example.invalid",
+                        "SMTP_PORT": port,
+                    }
+                )
                 self.assertEqual(result, 1)
                 self.assertIn("SMTP_PORT must be an integer", stderr)
 
@@ -106,11 +152,24 @@ class ValidateDeploymentSecretsTests(unittest.TestCase):
         self.assertEqual(result, 1)
         self.assertIn("VERCEL_TOKEN", stderr)
         self.assertNotIn("fake-", stdout + stderr)
+        self.assertNotIn("example.invalid", stdout + stderr)
 
     def test_smtp_authentication_credentials_must_be_paired(self) -> None:
         for values in (
-            {**VALID_ENV, "SMTP_USER": "fake-user"},
-            {**VALID_ENV, "SMTP_PASSWORD": "fake-password"},
+            {
+                **VALID_ENV,
+                "SMTP_HOST": "smtp.example.invalid",
+                "ALERT_FROM": "sender@example.invalid",
+                "ALERT_TO": "recipient@example.invalid",
+                "SMTP_USER": "fake-user",
+            },
+            {
+                **VALID_ENV,
+                "SMTP_HOST": "smtp.example.invalid",
+                "ALERT_FROM": "sender@example.invalid",
+                "ALERT_TO": "recipient@example.invalid",
+                "SMTP_PASSWORD": "fake-password",
+            },
         ):
             with self.subTest(keys=tuple(k for k in values if k.startswith("SMTP_"))):
                 result, stdout, stderr = self.run_validator(values)
@@ -120,15 +179,30 @@ class ValidateDeploymentSecretsTests(unittest.TestCase):
 
     def test_both_smtp_authentication_credentials_pass(self) -> None:
         result, _, stderr = self.run_validator(
-            {**VALID_ENV, "SMTP_USER": "fake-user", "SMTP_PASSWORD": "fake-password"}
+            {
+                **VALID_ENV,
+                "SMTP_HOST": "smtp.example.invalid",
+                "ALERT_FROM": "sender@example.invalid",
+                "ALERT_TO": "recipient@example.invalid",
+                "SMTP_USER": "fake-user",
+                "SMTP_PASSWORD": "fake-password",
+            }
         )
         self.assertEqual(result, 0)
         self.assertEqual(stderr, "")
 
-    def test_all_required_secrets_are_reported_when_absent(self) -> None:
+    def test_partial_email_alert_configuration_fails(self) -> None:
+        result, _, stderr = self.run_validator(
+            {**VALID_ENV, "ALERT_FROM": "sender@example.invalid", "ALERT_TO": "recipient@example.invalid"}
+        )
+        self.assertEqual(result, 1)
+        self.assertIn("Email alerts require all of these secrets", stderr)
+        self.assertIn("SMTP_HOST", stderr)
+
+    def test_all_required_deploy_secrets_are_reported_when_absent(self) -> None:
         result, stdout, stderr = self.run_validator({})
         self.assertEqual(result, 1)
-        for name in validator.REQUIRED_SECRETS:
+        for name in validator.REQUIRED_DEPLOYMENT_SECRETS:
             with self.subTest(name=name):
                 self.assertIn(name, stderr)
         self.assertNotIn("fake-", stdout + stderr)
