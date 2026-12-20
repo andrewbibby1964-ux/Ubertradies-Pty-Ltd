@@ -33,6 +33,8 @@ This repository is the Next.js 15 marketplace export for Vercel. Use:
 
 `DATABASE_URL` is required for a live trading site. When it is unset, the app uses local PGlite, which does not share records across Vercel instances. Copy `.env.example` for placeholder names only. Do not commit `.env` files or API keys.
 
-Set `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` in Vercel for Checkout and webhook confirmation. Restricted keys that start with `rk_` are accepted. If either value is missing, the matching Stripe route fails safely and no charge is taken. Point the Stripe webhook at `https://ubertradies.site/api/stripe/webhook` and enable `checkout.session.completed` and `checkout.session.async_payment_succeeded`.
+The production host `https://ubertradies.site` must use the same persistent Postgres database as the Vercel project. If the database password rotates, update `DATABASE_URL` and `DATABASE_URL_UNPOOLED` on the Vercel project that serves the domain, then redeploy.
+
+Set `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` in Vercel for Checkout and webhook confirmation. Use live restricted keys that start with `rk_live_` for real charges. Test keys stay off the live trading host. Restricted keys that start with `rk_` are accepted. If either value is missing, the matching Stripe route fails safely and no charge is taken. Point the Stripe webhook at `https://ubertradies.site/api/stripe/webhook` and enable `checkout.session.completed` and `checkout.session.async_payment_succeeded`.
 
 Existing `.github/workflows` files for DNS, HTTPS, secret preflight, and domain monitoring are preserved in this repository.
