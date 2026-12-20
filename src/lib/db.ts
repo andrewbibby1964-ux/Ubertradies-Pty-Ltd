@@ -2,11 +2,29 @@ import { readdir, readFile } from "node:fs/promises";
 import { PGlite } from "@electric-sql/pglite";
 import pg from "pg";
 
-const databaseUrl = process.env.DATABASE_URL?.trim() ?? "";
+function firstEnv(names: string[]): string {
+  for (const name of names) {
+    const value = process.env[name]?.trim() ?? "";
+    if (value !== "") return value;
+  }
+  return "";
+}
+
+const databaseUrl = firstEnv([
+  "DATABASE_URL",
+  "POSTGRES_URL",
+  "DATABASE_URL_UNPOOLED",
+  "POSTGRES_URL_NON_POOLING",
+  "POSTGRES_PRISMA_URL",
+]);
 const published = (process.env.CURSOR_APP_ID?.trim() ?? "") !== "";
 
 export function storageMode(): "postgres" | "local" {
   return databaseUrl !== "" ? "postgres" : "local";
+}
+
+export function productionStorageRequired(): boolean {
+  return process.env.VERCEL_ENV === "production" || published;
 }
 
 type Queryable = {

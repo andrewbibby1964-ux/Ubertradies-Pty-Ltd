@@ -21,7 +21,7 @@ The on-site secretary can answer marketplace questions and draft a job. It is no
 
 Seeded listings, quotes, and jobs marked Sample are synthetic demonstration records. They stay labelled and do not block real customers or tradies from signing up, posting jobs, quoting, booking, and paying.
 
-Health check: `GET /api/health` returns `{"status":"ok"}` with marketplace counts.
+Health check: `GET /api/health` returns `{"status":"ok"}` with marketplace counts. On Vercel production, the same route returns HTTP 503 while marketplace storage is still ephemeral.
 
 ## Vercel deployment
 
@@ -31,9 +31,9 @@ This repository is the Next.js 15 marketplace export for Vercel. Use:
 - Build: `npm run build`
 - Start: `npm start`
 
-`DATABASE_URL` is required for a live trading site. When it is unset, the app uses local PGlite, which does not share records across Vercel instances. Copy `.env.example` for placeholder names only. Do not commit `.env` files or API keys.
+`DATABASE_URL` is required for a live trading site. When it is unset, the app uses local PGlite, which does not share records across Vercel instances. Copy `.env.example` for placeholder names only. Do not commit `.env` files or API keys. The runtime also accepts `POSTGRES_URL` when a hosted Postgres integration injects that name instead.
 
-The production host `https://ubertradies.site` must use the same persistent Postgres database as the Vercel project. If the database password rotates, update `DATABASE_URL` and `DATABASE_URL_UNPOOLED` on the Vercel project that serves the domain, then redeploy.
+The production host `https://ubertradies.site` must be attached to the Vercel project that has the persistent Postgres database. If the domain is served by a different Vercel project, copy `DATABASE_URL` and `DATABASE_URL_UNPOOLED` onto that project or move the domain, then redeploy. If the database password rotates, update those values on the Vercel project that serves the domain, then redeploy. Production `GET /api/health` returns HTTP 503 while storage is still ephemeral.
 
 Set `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` in Vercel for Checkout and webhook confirmation. Use live restricted keys that start with `rk_live_` for real charges. Test keys stay off the live trading host. Restricted keys that start with `rk_` are accepted. If either value is missing, the matching Stripe route fails safely and no charge is taken. Point the Stripe webhook at `https://ubertradies.site/api/stripe/webhook` and enable `checkout.session.completed` and `checkout.session.async_payment_succeeded`.
 

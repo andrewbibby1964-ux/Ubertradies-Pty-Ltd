@@ -1,19 +1,97 @@
+"use client";
+
 import Link from "next/link";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { SampleBadge, StatusBadge } from "@/components/Badges";
-import { getCurrentUser } from "@/lib/auth";
-import { isOperator } from "@/lib/operator";
 import { tradeName } from "@/lib/constants";
 import { moneyRange } from "@/lib/format";
-import { getTradieByUserId, listJobsForCustomer, listJobsForTradie, listOpenJobs, marketplaceCounts } from "@/lib/queries";
+import type { Job, TradieProfile } from "@/lib/types";
 
-export default async function DashboardPage() {
-  const user = await getCurrentUser();
-  const operator = await isOperator();
-  if (!user && !operator) redirect("/login");
+type Me = { id: string; role: string; name: string };
+type Counts = { tradies: number; openJobs: number; activeQuotes: number; bookings: number };
 
-  if (operator && (!user || user.role === "admin")) {
-    const counts = await marketplaceCounts();
+export default function DashboardPage() {
+  const router = useRouter();
+  const [me, setMe] = useState<Me | null>(null);
+  const [operator, setOperator] = useState(false);
+  const [counts, setCounts] = useState<Counts | null>(null);
+  const [jobs, setJobs] = useState<Job[]>([]);
+  const [quotedJobs, setQuotedJobs] = useState<Job[]>([]);
+  const [profile, setProfile] = useState<TradieProfile | null>(null);
+  const [error, setError] = useState("");
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function load() {
+      const meRes = await fetch("/api/auth/me");
+      const meData = await meRes.json();
+      if (cancelled) return;
+      if (!meData.user && !meData.operator) {
+        router.push("/login");
+        return;
+      }
+      setOperator(Boolean(meData.operator));
+      setMe(meData.user ?? null);
+      if (meData.operator && (!meData.user || meData.user.role === "admin")) {
+        const metricsRes = await fetch("/api/admin/metrics");
+        const metrics = await metricsRes.json();
+        if (!metricsRes.ok) {
+          setError(metrics.error || "Could not load operator metrics.");
+          setReady(true);
+          return;
+        }
+        setCounts(metrics.counts);
+        setReady(true);
+        return;
+      }
+      if (!meData.user) {
+        router.push("/login");
+        return;
+      }
+      const jobsRes = await fetch("/api/jobs");
+      const jobsData = await jobsRes.json();
+      if (!jobsRes.ok) {
+        setError(jobsData.error || "Could not load jobs.");
+        setReady(true);
+        return;
+      }
+      setJobs(jobsData.jobs || []);
+      setQuotedJobs(jobsData.quotedJobs || []);
+      setProfile(jobsData.profile || null);
+      setReady(true);
+    }
+    load().catch(() => {
+      if (!cancelled) {
+        setError("Could not load the dashboard.");
+        setReady(true);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [router]);
+
+  if (!ready) {
+    return (
+      <div className="shell py-10">
+        <h1 className="text-4xl">Dashboard</h1>
+        <p className="muted mt-2">Loading your marketplace records…</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="shell py-10">
+        <h1 className="text-4xl">Dashboard</h1>
+        <p className="notice mt-6">{error}</p>
+      </div>
+    );
+  }
+
+  if (operator && (!me || me.role === "admin") && counts) {
     return (
       <div className="shell py-10">
         <h1 className="text-4xl">Operator dashboard</h1>
@@ -36,16 +114,13 @@ export default async function DashboardPage() {
     );
   }
 
-  if (!user) redirect("/login");
+  if (!me) return null;
 
-  if (user.role === "tradie") {
-    const profile = await getTradieByUserId(user.id);
-    const matching = profile ? await listOpenJobs({ matchingTradieId: profile.id }) : [];
-    const mine = profile ? await listJobsForTradie(profile.id) : [];
+  if (me.role === "tradie") {
     return (
       <div className="shell py-10">
         <h1 className="text-4xl">Tradie dashboard</h1>
-        <p className="muted mt-2">Signed in as {user.name}. Sample jobs stay labelled. Live customer jobs can be quoted from this dashboard.</p>
+        <p className="muted mt-2">Signed in as {me.name}. Sample jobs stay labelled. Live customer jobs can be quoted from this dashboard.</p>
         {!profile ? (
           <div className="notice mt-6">Create your tradie profile before quoting on jobs.</div>
         ) : (
@@ -61,18 +136,17 @@ export default async function DashboardPage() {
             Browse matching jobs
           </Link>
         </div>
-        <JobList title="Matching open jobs" jobs={matching} />
-        <JobList title="Your quoted and booked jobs" jobs={mine} />
+        <JobList title="Matching open jobs" jobs={jobs} />
+        <JobList title="Your quoted and booked jobs" jobs={quotedJobs} />
       </div>
     );
   }
 
-  const jobs = await listJobsForCustomer(user.id);
   return (
     <div className="shell py-10">
       <h1 className="text-4xl">Customer dashboard</h1>
       <p className="muted mt-2">
-        Signed in as {user.name}. Seeded sample jobs are labelled and never charged. Live bookings are paid with Stripe Checkout.
+        Signed in as {me.name}. Seeded sample jobs are labelled and never charged. Live bookings are paid with Stripe Checkout.
       </p>
       <Link href="/jobs/new" className="btn btn-primary mt-5">
         Post a job
@@ -91,13 +165,7 @@ function Metric({ label, value }: { label: string; value: number }) {
   );
 }
 
-function JobList({
-  title,
-  jobs,
-}: {
-  title: string;
-  jobs: { id: string; title: string; trade_slug: string; suburb: string; region: string; status: string; budget_min: string | null; budget_max: string | null; is_sample: boolean; quote_count?: number }[];
-}) {
+function JobList({ title, jobs }: { title: string; jobs: Job[] }) {
   return (
     <section className="mt-8">
       <h2 className="text-2xl">{title}</h2>
