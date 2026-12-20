@@ -31,17 +31,17 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="shell py-10 max-w-lg">
-      <h1 className="text-4xl">Sign in</h1>
+    <div className="shell py-5 sm:py-10 max-w-lg">
+      <h1 className="text-3xl sm:text-4xl">Sign in</h1>
       <p className="muted mt-2">Use your marketplace account, or jump into a demo role.</p>
-      <form onSubmit={onSubmit} className="card p-6 mt-6 grid gap-4">
+      <form method="post" onSubmit={onSubmit} className="auth-form card p-4 sm:p-6 mt-4 grid gap-3 sm:gap-4">
         <label className="field">
           <span>Email</span>
-          <input className="input" name="email" type="email" required />
+          <input className="input" name="email" type="email" autoComplete="email" required />
         </label>
         <label className="field">
           <span>Password</span>
-          <input className="input" name="password" type="password" required />
+          <input className="input" name="password" type="password" autoComplete="current-password" required />
         </label>
         {error ? <p className="text-sm text-red-700">{error}</p> : null}
         <button className="btn btn-primary" disabled={busy} type="submit">

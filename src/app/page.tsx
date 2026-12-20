@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CategoryOptions } from "@/components/CategoryOptions";
 import { JsonLd } from "@/components/JsonLd";
 import { LaunchRoadmap } from "@/components/LaunchRoadmap";
+import { PrelaunchBanner } from "@/components/PrelaunchBanner";
 import { TradieCard } from "@/components/TradieCard";
 import {
   AU_LAUNCH_REGIONS,
@@ -69,6 +70,7 @@ export default async function HomePage() {
   return (
     <div>
       <JsonLd data={homepageJsonLd()} />
+      <PrelaunchBanner />
       <section className="shell pt-10 pb-8 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] items-center">
         <div>
           <p className="badge badge-ok mb-4">Live now · worldwide</p>

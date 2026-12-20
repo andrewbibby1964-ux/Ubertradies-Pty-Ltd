@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Outfit } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { InstallApp } from "@/components/InstallApp";
-import { PrelaunchBanner } from "@/components/PrelaunchBanner";
+import { InstallAppBar } from "@/components/InstallAppBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { HOME_DESCRIPTION, HOME_TITLE, SITE_NAME, SITE_URL } from "@/lib/seo";
@@ -51,10 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en-AU">
       <body className={`${outfit.variable} ${fraunces.variable} antialiased`}>
         <SiteHeader />
-        <div className="shell pt-3">
-          <InstallApp />
-        </div>
-        <PrelaunchBanner />
+        <InstallAppBar />
         <main>{children}</main>
         <SiteFooter />
         <SpeedInsights />
