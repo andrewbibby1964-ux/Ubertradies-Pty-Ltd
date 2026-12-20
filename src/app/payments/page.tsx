@@ -18,8 +18,8 @@ export default function PaymentsPage() {
             : "Stripe Checkout is not connected yet. No charge is taken until Checkout is connected."}
         </p>
         <p>
-          Live Australian quote amounts are charged in Australian dollars. International checkout stays held. Tradie
-          payouts stay held and are not sent automatically.
+          Live quote amounts are charged in the job market currency. Tradie payouts stay held and are not sent
+          automatically.
         </p>
         <p>
           {webhookReady

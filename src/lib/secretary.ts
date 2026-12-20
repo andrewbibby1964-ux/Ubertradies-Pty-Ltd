@@ -1,4 +1,4 @@
-import { TRADES, isInternationalRegion, tradeName, type TradeSlug } from "./constants";
+import { TRADES, isActiveRegion, isRegion, tradeName, type TradeSlug } from "./constants";
 
 export type JobDraft = {
   title: string;
@@ -69,6 +69,28 @@ const SUBURBS: { suburb: string; region: string }[] = [
   { suburb: "Peckham", region: "London" },
   { suburb: "Katong", region: "Singapore" },
   { suburb: "JLT", region: "Dubai" },
+  { suburb: "Southport", region: "Gold Coast" },
+  { suburb: "Gold Coast", region: "Gold Coast" },
+  { suburb: "Braddon", region: "Canberra" },
+  { suburb: "Canberra", region: "Canberra" },
+  { suburb: "Battery Point", region: "Hobart" },
+  { suburb: "Hobart", region: "Hobart" },
+  { suburb: "Stuart Park", region: "Darwin" },
+  { suburb: "Darwin", region: "Darwin" },
+  { suburb: "Riccarton", region: "Christchurch" },
+  { suburb: "Christchurch", region: "Christchurch" },
+  { suburb: "Digbeth", region: "Birmingham" },
+  { suburb: "Birmingham", region: "Birmingham" },
+  { suburb: "Queen West", region: "Toronto" },
+  { suburb: "Toronto", region: "Toronto" },
+  { suburb: "Kitsilano", region: "Vancouver" },
+  { suburb: "Vancouver", region: "Vancouver" },
+  { suburb: "Brooklyn", region: "New York" },
+  { suburb: "New York", region: "New York" },
+  { suburb: "Silver Lake", region: "Los Angeles" },
+  { suburb: "Los Angeles", region: "Los Angeles" },
+  { suburb: "Wan Chai", region: "Hong Kong" },
+  { suburb: "Hong Kong", region: "Hong Kong" },
 ];
 
 const TRADE_HINTS: { trade: TradeSlug; pattern: RegExp }[] = [
@@ -113,7 +135,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(verif|licence|license|insurance|compliance|checked)/.test(text)) {
     return {
       answer:
-        "Statuses are Unverified, Documents Submitted, Under Review, and Compliance Checked. Compliance Checked is an operator document check only. It is not an automatic check against a government register. Confirm licences and insurance with the tradie and the official NSW register.",
+        "Statuses are Unverified, Documents Submitted, Under Review, and Compliance Checked. Compliance Checked is an operator document check only. It is not an automatic check against a government register. Confirm licences and insurance with the tradie and the official local register.",
       links: [LINKS.safety, LINKS.pathways],
     };
   }
@@ -139,10 +161,10 @@ export function answerSecretary(question: string): SecretaryReply {
     return jobReply(job);
   }
 
-  if (/(international|overseas|auckland|wellington|london|manchester|singapore|dubai|global|cross-border|markets)/.test(text)) {
+  if (/(international|overseas|auckland|wellington|london|manchester|toronto|vancouver|new york|los angeles|singapore|dubai|hong kong|canada|united states|global|cross-border|markets)/.test(text)) {
     return {
       answer:
-        "Live jobs are open in New South Wales and wider Australia. The global catalogue — Auckland, Wellington, London, Manchester, Singapore, and Dubai — can be browsed as labelled sample listings. Cross-border live pathways and international checkout stay deferred.",
+        "Uber Tradies launched first in New South Wales. Live jobs are also open across Australia, New Zealand, the United Kingdom, Canada, the United States, and listed world markets. Sample listings stay labelled. Quotes use the market currency. Tradie payouts stay held.",
       links: [{ href: "/markets", label: "Browse markets" }, LINKS.tradies],
     };
   }
@@ -150,7 +172,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(tradie|plumber|electrician|find|search|quote)/.test(text)) {
     return {
       answer:
-        "Use Find tradies or Markets to browse listings for NSW, wider Australia, and the global sample catalogue. Sample listings stay labelled. A tradie can quote only jobs that match their trade and service area. Availability depends on the area and the job.",
+        "Use Find tradies or Markets to browse listings for NSW and later launch markets. Sample listings stay labelled. A tradie can quote only jobs that match their trade and service area. Availability depends on the area and the job.",
       links: [LINKS.tradies, LINKS.job],
     };
   }
@@ -169,7 +191,7 @@ export function draftJob(question: string): JobDraft | null {
   const place = detectPlace(cleaned);
   const trade = detectTrade(cleaned);
   const urgency = detectUrgency(cleaned);
-  const deferred = place ? isInternationalRegion(place.region) : false;
+  const deferred = place ? isRegion(place.region) && !isActiveRegion(place.region) : false;
   const where = place?.suburb || "the confirmed suburb";
   const title = `${trade ? tradeName(trade) : "Trade"} job in ${where}`.slice(0, 120);
   const description = jobDescription(cleaned);
@@ -193,7 +215,7 @@ function jobReply(job: JobDraft): SecretaryReply {
   if (job.deferred) {
     return {
       answer:
-        "That location is in the global sample catalogue. Live jobs stay in Australia, so this secretary will not prepare a live overseas job. You can still browse labelled sample listings for that market.",
+        "That location is not open for live trading yet. This secretary will not prepare a live job there. You can still browse labelled sample listings for that market.",
       links: [
         {
           href: `/tradies?region=${encodeURIComponent(job.region || job.suburb || "Auckland")}`,

@@ -1,10 +1,10 @@
 # Uber Tradies
 
-Live Australia-first trades marketplace for UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256), with a global sample catalogue.
+Live trades marketplace for UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256).
 
-Primary service area: Sydney, Central Coast, and Newcastle, New South Wales. Wider Australia is open for live Australian job requests. Auckland, Wellington, London, Manchester, Singapore, and Dubai are listed as a global sample catalogue. Cross-border live pathways stay deferred.
+Launch order: New South Wales first, then all of Australia, then New Zealand, then the United Kingdom, then Canada, then the United States, then listed world markets. Default discovery stays Sydney, Central Coast, and Newcastle. Live jobs, quotes, and bookings are open in the launched markets. Quotes use the market currency.
 
-The site is also an installable app. Customers can post jobs, tradies can quote, and live Australian bookings can be paid with Stripe Checkout once payments are connected. Sample jobs and sample quotes are never charged. International checkout stays held. Tradie payouts stay held.
+The site is also an installable app. Customers can post jobs, tradies can quote, and live bookings can be paid with Stripe Checkout once payments are connected. Sample jobs and sample quotes are never charged. Tradie payouts stay held.
 
 Production host: `https://ubertradies.site`.
 

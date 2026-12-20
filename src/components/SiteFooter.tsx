@@ -11,7 +11,8 @@ export function SiteFooter() {
           <p className="muted mt-1 text-sm leading-6">{`ABN ${OPERATOR.abn}`}</p>
           <p className="muted text-sm leading-6">{`ACN ${OPERATOR.acn}`}</p>
           <p className="muted mt-2 text-sm leading-6">
-            Live trades marketplace for New South Wales. Sample listings are labelled and are not real providers.
+            Live trades marketplace launched first in New South Wales, then Australia, New Zealand, the United Kingdom,
+            Canada, the United States, and listed world markets. Sample listings are labelled and are not real providers.
           </p>
         </div>
         <div className="text-sm grid gap-2">
@@ -29,8 +30,9 @@ export function SiteFooter() {
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/terms">Terms of Use</Link>
           <p className="muted leading-6">
-            Primary live area: Sydney, Central Coast, and Newcastle, NSW. Wider Australia is open for live Australian
-            jobs. The global catalogue shows labelled samples. Cross-border live pathways stay deferred.
+            Primary live area: Sydney, Central Coast, and Newcastle, NSW. Live jobs are also open across Australia, New
+            Zealand, the United Kingdom, Canada, the United States, and listed world markets. Sample listings stay
+            labelled.
           </p>
           <p className="muted leading-6">{MARKETPLACE_DISCLAIMER}</p>
           <p className="muted leading-6">

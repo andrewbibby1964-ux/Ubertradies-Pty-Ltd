@@ -1,6 +1,6 @@
 import { RegionOptions } from "@/components/RegionOptions";
 import { TradieCard } from "@/components/TradieCard";
-import { AU_LAUNCH_REGIONS, AVAILABILITY, TRADES, isInternationalRegion, marketForRegion } from "@/lib/constants";
+import { AU_LAUNCH_REGIONS, AVAILABILITY, TRADES, isActiveRegion, marketForRegion } from "@/lib/constants";
 import { listTradies } from "@/lib/queries";
 
 export default async function TradiesPage({
@@ -29,14 +29,13 @@ export default async function TradiesPage({
       <h1 className="text-4xl">Find a tradie</h1>
       <p className="muted mt-2 max-w-2xl leading-7">
         Primary discovery is Sydney, Central Coast, and Newcastle, NSW. Filter listings by trade, region, availability,
-        and rating. Sample listings stay labelled. The global catalogue can be browsed from Markets. Cross-border live
-        pathways stay deferred.
+        and rating. Sample listings stay labelled. Live trading is also open in later launch markets from Markets.
       </p>
-      {region && isInternationalRegion(region) ? (
+      {region && market ? (
         <p className="notice mt-4">
-          {region}
-          {market ? ` (${market.country}, ${market.currency})` : ""} is in the global sample catalogue. These listings
-          are labelled samples, not a live cross-border service.
+          {region} ({market.country}, {market.currency}) is{" "}
+          {isActiveRegion(region) ? "open for live job requests and quotes" : "held until its launch phase opens"}. Sample
+          listings stay labelled.
         </p>
       ) : null}
       <form className="card mt-6 p-4 grid gap-3 md:grid-cols-5">

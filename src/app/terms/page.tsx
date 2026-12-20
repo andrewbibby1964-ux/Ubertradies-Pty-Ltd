@@ -23,8 +23,8 @@ export default function TermsPage() {
         </p>
         <p>
           Tradies remain responsible for their licences, insurance, quotes, and workmanship. Customers remain responsible
-          for the accuracy of job requests. Confirm licences and insurance with the tradesperson and the relevant NSW or
-          Australian register before work starts.
+          for the accuracy of job requests. Confirm licences and insurance with the tradesperson and the relevant local
+          register before work starts. A licence in one country is not treated as approval in another.
         </p>
         <p>{SAMPLE_DATA_NOTICE}</p>
         <p>
@@ -32,9 +32,9 @@ export default function TermsPage() {
           Checked means an operator document check only. It is not automatic government verification.
         </p>
         <p>
-          Primary service area is Sydney, Central Coast, and Newcastle, New South Wales. Wider Australia is available for
-          live Australian jobs. The global catalogue shows labelled sample listings. Cross-border live pathways stay
-          deferred.
+          The marketplace launched first in Sydney, Central Coast, and Newcastle, New South Wales. Live jobs are also open
+          across Australia, New Zealand, the United Kingdom, Canada, the United States, and listed world markets. Quotes
+          use the market currency. Tradie payouts stay held.
         </p>
         <p>
           Questions about these terms can be sent to {OPERATOR.contactEmail}.

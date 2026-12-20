@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import { LaunchRegionOptions } from "@/components/RegionOptions";
-import { TRADES, URGENCY, currencyForRegion } from "@/lib/constants";
+import { TRADES, URGENCY, currencyForRegion, isActiveRegion } from "@/lib/constants";
 
 type JobDraft = {
   title?: string;
@@ -20,6 +20,7 @@ export default function NewJobPage() {
   const [ready, setReady] = useState(false);
   const [draft, setDraft] = useState<JobDraft | null>(null);
   const [region, setRegion] = useState("Sydney");
+  const [accountRegion, setAccountRegion] = useState("Sydney");
   const currency = currencyForRegion(region);
 
   useEffect(() => {
@@ -28,7 +29,13 @@ export default function NewJobPage() {
       .then((data) => {
         if (!data.user) router.push("/login");
         else if (data.user.role !== "customer") setError("Switch to a customer account to post a job.");
-        else setReady(true);
+        else {
+          if (typeof data.user.region === "string" && isActiveRegion(data.user.region)) {
+            setAccountRegion(data.user.region);
+            setRegion(data.user.region);
+          }
+          setReady(true);
+        }
       });
   }, [router]);
 
@@ -76,13 +83,14 @@ export default function NewJobPage() {
     <div className="shell py-10 max-w-2xl">
       <h1 className="text-4xl">Post a job</h1>
       <p className="muted mt-2 leading-7">
-        Post a live job for Sydney, the Central Coast, Newcastle, or another Australian region. Sample demo jobs are
-        never charged. A live booking is paid with Stripe Checkout. Cross-border regions stay deferred.
+        Post a live job in an opened marketplace region, starting with New South Wales and then Australia, New Zealand,
+        the United Kingdom, Canada, the United States, and listed world markets. Sample demo jobs are never charged. A
+        live booking is paid with Stripe Checkout in the market currency.
       </p>
       {!ready && !error ? <p className="mt-6 muted">Checking your account…</p> : null}
       {error ? <p className="notice mt-6">{error}</p> : null}
       {ready ? (
-        <form key={draft ? "draft" : "blank"} onSubmit={onSubmit} className="card p-6 mt-6 grid gap-4">
+        <form key={`${draft ? "draft" : "blank"}-${accountRegion}`} onSubmit={onSubmit} className="card p-6 mt-6 grid gap-4">
           {draft ? (
             <p className="notice">
               The secretary filled this job from your description. Check every field before you post it. Nothing is
@@ -114,7 +122,7 @@ export default function NewJobPage() {
               <select
                 className="input"
                 name="region"
-                defaultValue={draft?.region || "Sydney"}
+                defaultValue={draft?.region || accountRegion}
                 onChange={(event) => setRegion(event.target.value)}
               >
                 <LaunchRegionOptions />

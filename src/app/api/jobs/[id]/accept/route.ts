@@ -1,6 +1,6 @@
 import { withRole, readJson } from "@/lib/api";
 import { sqlOne, withTransaction } from "@/lib/db";
-import { isInternationalRegion } from "@/lib/constants";
+import { isActiveRegion } from "@/lib/constants";
 import { getJob } from "@/lib/queries";
 import { jsonError, jsonOk } from "@/lib/validate";
 
@@ -13,7 +13,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     if (job.status !== "Open" && job.status !== "Quoted") {
       return jsonError("This job is already booked.");
     }
-    if (!job.is_sample && !user.is_demo && !isInternationalRegion(job.region)) {
+    if (!job.is_sample && !user.is_demo && isActiveRegion(job.region)) {
       return jsonError("Pay this quote with Stripe to book the job.", 402);
     }
     const body = await readJson(request);
