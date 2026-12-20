@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import {
   AUSTRALIAN_REGIONS,
@@ -134,5 +135,12 @@ describe("Public operator copy", () => {
     assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /once payments are connected/);
     assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /payouts stay held/);
     assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /booking payments/);
+  });
+
+  it("gates operator tools to the Uber Tradies contact email", () => {
+    const operatorSource = readFileSync(new URL("./operator.ts", import.meta.url), "utf8");
+    assert.match(operatorSource, /OPERATOR\.contactEmail/);
+    assert.doesNotMatch(operatorSource, /structural1964@gmail\.com/);
+    assert.equal(OPERATOR.contactEmail, "ubertradies@gmail.com");
   });
 });
