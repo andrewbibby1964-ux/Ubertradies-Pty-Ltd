@@ -5,6 +5,10 @@ import pg from "pg";
 const databaseUrl = process.env.DATABASE_URL?.trim() ?? "";
 const published = (process.env.CURSOR_APP_ID?.trim() ?? "") !== "";
 
+export function storageMode(): "postgres" | "local" {
+  return databaseUrl !== "" ? "postgres" : "local";
+}
+
 type Queryable = {
   query: <T>(text: string, params?: unknown[]) => Promise<{ rows: T[] }>;
 };

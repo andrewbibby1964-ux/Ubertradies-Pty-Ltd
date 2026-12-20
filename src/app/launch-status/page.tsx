@@ -18,10 +18,10 @@ export default function LaunchStatusPage() {
         <p>{SAMPLE_DATA_NOTICE}</p>
         <p>{MARKETPLACE_DISCLAIMER}</p>
         <p>
-          Stripe Checkout: {checkoutReady ? "connected" : "waiting for STRIPE_SECRET_KEY. No charge is taken until that key is set."}
+          Stripe Checkout: {checkoutReady ? "connected. Customers can pay an accepted Australian quote from the job page." : "not connected yet. No charge is taken until Checkout is connected."}
         </p>
         <p>
-          Stripe webhooks: {webhookReady ? "connected" : "waiting for STRIPE_WEBHOOK_SECRET. Payment confirmation still uses the signed-in customer return path when Checkout is connected."}
+          Stripe webhooks: {webhookReady ? "connected. Stripe confirms the booking after Checkout." : "not connected yet. After Checkout, the signed-in customer returns to the job page so the booking can be confirmed."}
         </p>
         <p>Tradie payouts stay held and are not sent automatically.</p>
         <p>

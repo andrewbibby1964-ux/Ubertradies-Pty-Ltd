@@ -15,6 +15,7 @@ import {
   expireCheckoutSession,
   retrieveCheckoutSession,
   stripeConfigured,
+  stripeUnavailableMessage,
 } from "@/lib/stripe";
 import { jsonError, jsonOk } from "@/lib/validate";
 
@@ -34,7 +35,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
       return jsonError("This job is already booked.");
     }
     if (!stripeConfigured()) {
-      return jsonError("STRIPE_SECRET_KEY is not set. No charge was taken.", 503);
+      return jsonError(stripeUnavailableMessage(), 503);
     }
 
     const body = await readJson(request);

@@ -4,7 +4,9 @@ Live Australia-first trades marketplace for UBERTRADIES PTY LTD (ABN 72 702 459 
 
 Primary service area: Sydney, Central Coast, and Newcastle, New South Wales. Wider Australia is open for live Australian job requests. Auckland, Wellington, London, Manchester, Singapore, and Dubai are listed as a global sample catalogue. Cross-border live pathways stay deferred.
 
-The site is also an installable app. Customers can post jobs, tradies can quote, and live Australian bookings can be paid with Stripe Checkout once `STRIPE_SECRET_KEY` is set. Sample jobs and sample quotes are never charged. International checkout stays held. Tradie payouts stay held.
+The site is also an installable app. Customers can post jobs, tradies can quote, and live Australian bookings can be paid with Stripe Checkout once payments are connected. Sample jobs and sample quotes are never charged. International checkout stays held. Tradie payouts stay held.
+
+Production host: `https://ubertradies.site`.
 
 ## Local development
 
@@ -29,8 +31,8 @@ This repository is the Next.js 15 marketplace export for Vercel. Use:
 - Build: `npm run build`
 - Start: `npm start`
 
-`DATABASE_URL` is optional for a first Vercel preview: when it is unset, the app uses local PGlite. Copy `.env.example` for placeholder names only. Do not commit `.env` files or API keys.
+`DATABASE_URL` is required for a live trading site. When it is unset, the app uses local PGlite, which does not share records across Vercel instances. Copy `.env.example` for placeholder names only. Do not commit `.env` files or API keys.
 
-Set `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` in Vercel for live Checkout and webhook confirmation. If either key is missing, the matching Stripe route fails safely with a clear message and no charge is taken. Point the Stripe webhook at `/api/stripe/webhook`.
+Set `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` in Vercel for Checkout and webhook confirmation. Restricted keys that start with `rk_` are accepted. If either value is missing, the matching Stripe route fails safely and no charge is taken. Point the Stripe webhook at `https://ubertradies.site/api/stripe/webhook` and enable `checkout.session.completed` and `checkout.session.async_payment_succeeded`.
 
 Existing `.github/workflows` files for DNS, HTTPS, secret preflight, and domain monitoring are preserved in this repository.

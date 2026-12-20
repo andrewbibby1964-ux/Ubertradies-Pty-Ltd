@@ -15,7 +15,7 @@ export default function PaymentsPage() {
         <p>
           {ready
             ? "Stripe is connected. A customer can pay an accepted quote from the job page."
-            : "STRIPE_SECRET_KEY is not set. No charge is taken until the Stripe secret key is added."}
+            : "Stripe Checkout is not connected yet. No charge is taken until Checkout is connected."}
         </p>
         <p>
           Live Australian quote amounts are charged in Australian dollars. International checkout stays held. Tradie
@@ -24,7 +24,7 @@ export default function PaymentsPage() {
         <p>
           {webhookReady
             ? "Stripe webhooks are connected. After Checkout, Stripe can confirm the booking, and the signed-in customer can also return to the job page to confirm payment."
-            : "STRIPE_WEBHOOK_SECRET is not set. After Checkout, the signed-in customer returns to the job page and the app confirms the payment with Stripe."}
+            : "Webhook confirmation is not connected yet. After Checkout, the signed-in customer returns to the job page and the app confirms the payment with Stripe."}
         </p>
         <p>
           See the <a href="/terms">Terms of Use</a> and <a href="/privacy">Privacy Policy</a> for marketplace and payment
