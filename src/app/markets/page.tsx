@@ -16,7 +16,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Markets",
   description:
-    "See live Uber Tradies markets across Australia, New Zealand, the United Kingdom, Canada, the United States, and worldwide regions. Quotes use the job market currency.",
+    "See live Uber Tradies markets worldwide, including Australia, New Zealand, and every other country. Quotes use the job currency.",
   path: "/markets",
 });
 
@@ -29,9 +29,9 @@ export default async function MarketsPage() {
       <p className="badge badge-ok">Live now · worldwide</p>
       <h1 className="text-4xl mt-4">Markets</h1>
       <p className="muted mt-3 max-w-3xl leading-7">
-        Uber Tradies is operated by {OPERATOR.legalName}. The marketplace launched first in New South Wales and is now
-        live worldwide. Sample listings stay labelled. Job settlements stay off-platform. Roadmap: {launchSequenceCopy()}. Quotes
-        use the job market currency. {LICENSING_CAVEAT}
+        Uber Tradies is operated by {OPERATOR.legalName}. Worldwide live trading is open, including Australia, New
+        Zealand, and every other country, plus Remote, Cross-Border, and International. Sample listings stay labelled.
+        Job settlements stay off-platform. {launchSequenceCopy()} Quotes use the job currency. {LICENSING_CAVEAT}
       </p>
       <div className="mt-6">
         <LaunchRoadmap />

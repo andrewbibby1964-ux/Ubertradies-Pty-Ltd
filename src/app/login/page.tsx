@@ -4,9 +4,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { DemoSwitcher } from "@/components/DemoSwitcher";
+import { useI18n } from "@/components/I18nProvider";
 
 export default function LoginPage() {
   const router = useRouter();
+  const { t } = useI18n();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -32,20 +34,20 @@ export default function LoginPage() {
 
   return (
     <div className="shell py-5 sm:py-10 max-w-lg">
-      <h1 className="text-3xl sm:text-4xl">Sign in</h1>
-      <p className="muted mt-2">Use your marketplace account, or jump into a demo role.</p>
+      <h1 className="text-3xl sm:text-4xl">{t("signInTitle")}</h1>
+      <p className="muted mt-2">{t("loginLead")}</p>
       <form method="post" onSubmit={onSubmit} className="auth-form card p-4 sm:p-6 mt-4 grid gap-3 sm:gap-4">
         <label className="field">
-          <span>Email</span>
+          <span>{t("formEmail")}</span>
           <input className="input" name="email" type="email" autoComplete="email" required />
         </label>
         <label className="field">
-          <span>Password</span>
+          <span>{t("formPassword")}</span>
           <input className="input" name="password" type="password" autoComplete="current-password" required />
         </label>
         {error ? <p className="text-sm text-red-700">{error}</p> : null}
         <button className="btn btn-primary" disabled={busy} type="submit">
-          {busy ? "Signing in…" : "Sign in"}
+          {busy ? "…" : t("formSignIn")}
         </button>
       </form>
       <div className="card p-5 mt-4">

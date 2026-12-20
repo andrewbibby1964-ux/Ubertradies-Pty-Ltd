@@ -24,8 +24,8 @@ export default function LaunchStatusPage() {
       <p className="badge badge-ok">Live public trading</p>
       <h1 className="text-4xl mt-4">Launch status</h1>
       <p className="muted mt-3 leading-7">
-        {OPERATOR.legalName}, ABN {OPERATOR.abn}, ACN {OPERATOR.acn}, operates Uber Tradies as a live marketplace that
-        launched first in New South Wales and is now live worldwide.
+        {OPERATOR.legalName}, ABN {OPERATOR.abn}, ACN {OPERATOR.acn}, operates Uber Tradies as a worldwide live
+        marketplace for labour, skills, trades, training, and professional services.
       </p>
       <div className="card p-6 mt-6 grid gap-4 leading-7">
         <p>{LIVE_MARKETPLACE_NOTICE}</p>
@@ -44,7 +44,7 @@ export default function LaunchStatusPage() {
           Stripe webhooks: {webhookReady ? "connected. Stripe confirms credit pack purchases after Checkout." : "not connected yet. After Checkout, the signed-in buyer returns to the Credits page so the pack can be confirmed."}
         </p>
         <p>Uber Tradies does not collect job payments or hold provider payouts. Work settlements stay off-platform.</p>
-        <p>Roadmap: {launchSequenceCopy()}.</p>
+        <p>{launchSequenceCopy()}</p>
         <p>
           Current live phase: {phaseLabel(CURRENT_LAUNCH_PHASE)}. Quotes use the job market currency. Platform credits
           are sold in AUD and NZD.

@@ -2,7 +2,9 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ACTIVE_REGIONS, AVAILABILITY, CATEGORY_GROUPS, HELD_REGIONS, TRADES, hasSingleCurrency } from "@/lib/constants";
+import { ACTIVE_REGIONS, AVAILABILITY, CATEGORY_GROUPS, TRADES } from "@/lib/constants";
+import { COUNTRIES, SPECIAL_LOCATIONS, WORK_MODES } from "@/lib/geo";
+import { LOCALES } from "@/lib/i18n/locales";
 import type { TradieProfile } from "@/lib/types";
 
 export default function TradieProfilePage() {
@@ -37,10 +39,6 @@ export default function TradieProfilePage() {
     setNotice("");
     const form = new FormData(event.currentTarget);
     const regions = form.getAll("regions").filter((region): region is string => typeof region === "string");
-    if (!hasSingleCurrency(regions)) {
-      setError("Service regions on one profile must use the same currency.");
-      return;
-    }
     const res = await fetch("/api/tradie/profile", {
       method: "PUT",
       headers: { "content-type": "application/json" },
@@ -49,6 +47,11 @@ export default function TradieProfilePage() {
         bio: form.get("bio"),
         trades: form.getAll("trades"),
         regions,
+        country: form.get("country"),
+        city: form.get("city"),
+        languages: form.getAll("languages"),
+        workModes: form.getAll("workModes"),
+        rateCurrency: form.get("rateCurrency"),
         availability: form.get("availability"),
         hourlyRateMin: form.get("hourlyRateMin"),
         hourlyRateMax: form.get("hourlyRateMax"),
@@ -78,12 +81,12 @@ export default function TradieProfilePage() {
     <div className="shell py-10 max-w-3xl">
       <h1 className="text-4xl">Provider profile</h1>
       <p className="muted mt-2">
-        Keep your details current for live jobs in opened worldwide markets. Anyone offering lawful work can list a skill, trade,
-        profession, or business here, including nursing, medicine, engineering, insurance broking, money broking,
-        lending, legal NDIS work, training, teaching, and the trades. Service regions on one profile must use the same currency, because
-        rates are stored once. Verification stays an operator document check and is never described as automatic
-        government approval. A licence or registration in one country is not treated as approval in another. Do not send
-        identity documents by ordinary email or social media.
+        Keep your details current for worldwide live jobs. Anyone offering lawful work can list a trade, labourer or
+        apprentice role, licensed profession, training service, or business. You can serve more than one country and
+        offer remote or cross-border work. Rates are stored once, so choose the currency you quote in. Verification stays
+        an operator document check and is never described as automatic government approval. A licence or registration in
+        one country is not treated as approval in another. Do not send identity documents by ordinary email or social
+        media.
       </p>
       {profile ? (
         <p className="mt-3 text-sm">
@@ -122,19 +125,70 @@ export default function TradieProfilePage() {
             ))}
           </div>
         </fieldset>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label className="field">
+            <span>Primary country</span>
+            <select className="input" name="country" defaultValue={profile?.country || "Australia"}>
+              {COUNTRIES.map((item) => (
+                <option key={item.code} value={item.name}>
+                  {item.name}
+                </option>
+              ))}
+              {SPECIAL_LOCATIONS.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="field">
+            <span>Additional city or region</span>
+            <input className="input" name="city" placeholder="Any city worldwide" />
+          </label>
+        </div>
+        <label className="field">
+          <span>Rate currency</span>
+          <input className="input" name="rateCurrency" defaultValue={profile?.rate_currency || "AUD"} maxLength={8} />
+        </label>
         <fieldset>
-          <legend className="label mb-2">Service regions</legend>
+          <legend className="label mb-2">Languages</legend>
+          <div className="grid gap-2 sm:grid-cols-3">
+            {LOCALES.map((locale) => (
+              <label key={locale.code} className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  name="languages"
+                  value={locale.label}
+                  defaultChecked={profile?.languages?.includes(locale.label)}
+                />
+                {locale.label}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend className="label mb-2">Work modes</legend>
+          <div className="grid gap-2 sm:grid-cols-3">
+            {WORK_MODES.map((mode) => (
+              <label key={mode.value} className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  name="workModes"
+                  value={mode.value}
+                  defaultChecked={profile?.work_modes?.includes(mode.value)}
+                />
+                {mode.label}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend className="label mb-2">Featured service regions</legend>
           <div className="grid gap-2 sm:grid-cols-3">
             {ACTIVE_REGIONS.map((region) => (
               <label key={region} className="flex items-center gap-2 text-sm">
                 <input type="checkbox" name="regions" value={region} defaultChecked={profile?.regions.includes(region)} />
                 {region}
-              </label>
-            ))}
-            {HELD_REGIONS.map((region) => (
-              <label key={region} className="flex items-center gap-2 text-sm muted">
-                <input type="checkbox" disabled />
-                {region} — held
               </label>
             ))}
           </div>

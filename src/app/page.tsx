@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CategoryOptions } from "@/components/CategoryOptions";
+import { HomeHeroCopy } from "@/components/HomeHeroCopy";
 import { JsonLd } from "@/components/JsonLd";
 import { LaunchRoadmap } from "@/components/LaunchRoadmap";
 import { PrelaunchBanner } from "@/components/PrelaunchBanner";
@@ -72,66 +72,7 @@ export default async function HomePage() {
       <JsonLd data={homepageJsonLd()} />
       <PrelaunchBanner />
       <section className="shell pt-10 pb-8 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] items-center">
-        <div>
-          <p className="badge badge-ok mb-4">Live now · worldwide</p>
-          <h1 className="text-4xl md:text-6xl leading-[1.05]">
-            Uber Tradies — lawful work, skills, and businesses, open worldwide
-          </h1>
-          <p className="mt-5 text-lg muted max-w-2xl leading-8">
-            Post a job, compare quotes, and book a provider on the website or as an installed app. Anyone with a lawful
-            skill, trade, profession, or business can list their details here, including nurses, doctors, engineers,
-            insurance brokers, money brokers, lenders, NDIS providers, trainers, teachers, and tradespeople. Legal NDIS
-            work can be listed for Australia. Live trading started in New South Wales and now covers Australia, New
-            Zealand, the United Kingdom, Canada, the United States, Singapore, Dubai, Hong Kong, and a Worldwide region.
-            Quotes use the job market currency. Platform credits are paid to {OPERATOR.legalName}. Job payments are
-            settled directly between the parties. Availability depends on the area and the job. Operated by{" "}
-            {OPERATOR.legalName}.
-          </p>
-          <form action="/tradies" className="card mt-6 p-4 grid gap-3 md:grid-cols-3">
-            <label className="field">
-              <span>Category</span>
-              <select className="input" name="trade" defaultValue="">
-                <CategoryOptions includeAll />
-              </select>
-            </label>
-            <label className="field">
-              <span>Region</span>
-              <select className="input" name="region" defaultValue="">
-                <option value="">All live markets</option>
-                {LIVE_REGIONS.map((region) => (
-                  <option key={region} value={region}>
-                    {region}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <div className="flex items-end">
-              <button className="btn btn-primary w-full" type="submit">
-                Search listings
-              </button>
-            </div>
-          </form>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Link href="/jobs/new" className="btn btn-forest">
-              Post a job
-            </Link>
-            <Link href="/register?role=provider" className="btn btn-ghost">
-              List your skill or business
-            </Link>
-            <Link href="/readiness" className="btn btn-ghost">
-              Readiness & Pathways
-            </Link>
-            <Link href="/markets" className="btn btn-ghost">
-              Browse markets
-            </Link>
-            <Link href="/secretary" className="btn btn-ghost">
-              Ask the secretary
-            </Link>
-            <Link href="/payments" className="btn btn-ghost">
-              Credits
-            </Link>
-          </div>
-        </div>
+        <HomeHeroCopy />
         <div className="card panel-forest p-6">
           <p className="text-sm uppercase tracking-wide opacity-80">Marketplace snapshot</p>
           <div className="mt-5 grid grid-cols-2 gap-4">
@@ -155,10 +96,11 @@ export default async function HomePage() {
       </section>
 
       <section className="shell py-6">
-        <h2 className="text-3xl">Expansion roadmap</h2>
+        <h2 className="text-3xl">Worldwide live trading</h2>
         <p className="muted mt-1 mb-5">
-          Live now: worldwide. The marketplace launched first in New South Wales, then opened Australia, New Zealand,
-          the United Kingdom, and the listed world markets.
+          Live trading is open worldwide, including Australia, New Zealand, the United Kingdom, the United States,
+          Canada, Europe, Asia, the Middle East, Africa, Latin America, and the Pacific. Remote, cross-border, and
+          international requests are supported.
         </p>
         <LaunchRoadmap />
       </section>

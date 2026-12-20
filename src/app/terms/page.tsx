@@ -50,8 +50,8 @@ export default function TermsPage() {
           Checked means an operator document check only. It is not automatic government verification.
         </p>
         <p>
-          The marketplace launched first in Sydney, Central Coast, and Newcastle, New South Wales, and is now live
-          worldwide. Quotes use the job market currency. Platform credits are sold in AUD and NZD. Licensing and registration remain
+          The marketplace is in worldwide live trading. Anyone in any country can post a request, and providers in any
+          other country can quote. Quotes use the job currency. Platform credits are sold in AUD and NZD. Licensing and registration remain
           with the responsible authority in the job location, including New Zealand bodies such as Licensed Building
           Practitioners, the Electrical Workers Registration Board, the Plumbers, Gasfitters and Drainlayers Board, and
           WorkSafe New Zealand.

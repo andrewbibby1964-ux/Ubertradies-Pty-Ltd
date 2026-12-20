@@ -9,7 +9,7 @@ import type { User } from "./types";
 const COOKIE = "ut_session";
 const SESSION_DAYS = 14;
 
-const USER_FIELDS = "id, email, name, role, phone, suburb, region, is_demo, identity_sub";
+const USER_FIELDS = "id, email, name, role, phone, suburb, region, country, timezone, locale, client_type, is_demo, identity_sub";
 
 export type ViewerPerson = {
   sub: string;
@@ -121,7 +121,7 @@ export async function getCurrentUser(source?: IdentityRequest): Promise<User | n
   if (!token || token.length < 32) return null;
   if (viewer) {
     return sqlOne<User>(
-      `select u.id, u.email, u.name, u.role, u.phone, u.suburb, u.region, u.is_demo
+      `select u.id, u.email, u.name, u.role, u.phone, u.suburb, u.region, u.country, u.timezone, u.locale, u.client_type, u.is_demo
        from sessions s
        join users u on u.id = s.user_id
        where s.id = $1 and s.expires_at > now() and s.identity_sub = $2`,
@@ -129,7 +129,7 @@ export async function getCurrentUser(source?: IdentityRequest): Promise<User | n
     );
   }
   return sqlOne<User>(
-    `select u.id, u.email, u.name, u.role, u.phone, u.suburb, u.region, u.is_demo
+    `select u.id, u.email, u.name, u.role, u.phone, u.suburb, u.region, u.country, u.timezone, u.locale, u.client_type, u.is_demo
      from sessions s
      join users u on u.id = s.user_id
      where s.id = $1 and s.expires_at > now() and s.identity_sub is null`,
@@ -195,6 +195,10 @@ export function publicUser(user: User) {
     phone: user.phone,
     suburb: user.suburb,
     region: user.region,
+    country: user.country ?? null,
+    timezone: user.timezone ?? null,
+    locale: user.locale ?? null,
+    clientType: user.client_type ?? null,
     isDemo: user.is_demo,
   };
 }

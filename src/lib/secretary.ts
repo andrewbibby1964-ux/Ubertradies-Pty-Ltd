@@ -246,7 +246,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(international|overseas|auckland|wellington|christchurch|hamilton|tauranga|queenstown|dunedin|new zealand|london|manchester|toronto|vancouver|new york|los angeles|singapore|dubai|hong kong|canada|united states|global|cross-border|markets)/.test(text)) {
     return {
       answer:
-        "Uber Tradies launched first in New South Wales and is now live worldwide. Sample listings stay labelled. Quotes use the job market currency. Job settlements stay off-platform.",
+        "Uber Tradies is in worldwide live trading. Anyone in any country can post a job, and providers in any other country can quote. Sample listings stay labelled. Quotes use the job currency. Job settlements stay off-platform.",
       links: [{ href: "/markets", label: "Browse markets" }, LINKS.tradies],
     };
   }

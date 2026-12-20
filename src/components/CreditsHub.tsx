@@ -118,7 +118,9 @@ export function CreditsHub({
             : "Webhook confirmation is not connected yet. After Checkout, the signed-in buyer returns to this page and the app confirms the credit pack with Stripe."}
         </p>
         <p>
-          Credit packs can be purchased in AUD or NZD. Sample jobs, sample quotes, and demo accounts are never charged.
+          Credit packs are billed in AUD or NZD through Stripe Checkout, including for buyers outside Australia and New
+          Zealand. The selected billing currency is shown on every pack before Checkout. Sample jobs, sample quotes, and
+          demo accounts are never charged.
         </p>
       </div>
 

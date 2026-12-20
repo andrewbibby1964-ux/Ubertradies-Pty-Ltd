@@ -15,6 +15,9 @@ export async function GET(request: Request) {
     const tradies = await listTradies({
       trade: url.searchParams.get("trade") || undefined,
       region: url.searchParams.get("region") || undefined,
+      country: url.searchParams.get("country") || undefined,
+      language: url.searchParams.get("language") || undefined,
+      workMode: url.searchParams.get("workMode") || undefined,
       availability: url.searchParams.get("availability") || undefined,
       minRating: Number.isFinite(minRating) ? minRating : 0,
       q: url.searchParams.get("q") || undefined,

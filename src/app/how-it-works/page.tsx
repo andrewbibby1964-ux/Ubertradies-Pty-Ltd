@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "How it works",
   description:
-    "Post a job, compare provider quotes, confirm licences and timing, then settle the work directly. Uber Tradies launched first in NSW and is now open worldwide.",
+    "Post a job from any country, compare provider quotes worldwide, confirm licences and timing, then settle the work directly. Uber Tradies is in worldwide live trading.",
   path: "/how-it-works",
 });
 
@@ -31,8 +31,8 @@ export default function HowItWorksPage() {
     <div className="shell py-10">
       <h1 className="text-4xl">How it works</h1>
       <p className="muted mt-2 max-w-2xl leading-7">
-        Live path for customers and providers offering lawful skills, trades, professions, and businesses, launched first
-        in NSW and now open worldwide. Quotes use the job market currency.
+        Live path for clients and providers offering lawful labour, skills, trades, training, and professional services.
+        Worldwide live trading is open. Quotes use the job currency.
       </p>
       <div className="notice mt-6">{LIVE_MARKETPLACE_NOTICE}</div>
       <p className="muted mt-4 max-w-3xl leading-7">{MARKETPLACE_DISCLAIMER}</p>

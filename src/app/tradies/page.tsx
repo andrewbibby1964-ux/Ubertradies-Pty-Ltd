@@ -5,13 +5,11 @@ import {
   AUSTRALIAN_STATES,
   AVAILABILITY,
   LIVE_COUNTRIES,
-  LIVE_REGIONS,
   isActiveRegion,
   isAustralianStateCode,
   isLiveCountry,
   isTradeSlug,
   marketForRegion,
-  regionsForCountry,
   regionsForState,
   stateName,
   tradeName,
@@ -56,21 +54,17 @@ export default async function TradiesPage({
   const availability = typeof params.availability === "string" ? params.availability : "";
   const minRating = typeof params.minRating === "string" ? Number(params.minRating) : 0;
   const q = typeof params.q === "string" ? params.q : "";
+  const language = typeof params.language === "string" ? params.language : "";
+  const workMode = typeof params.workMode === "string" ? params.workMode : "";
   const market = region ? marketForRegion(region) : undefined;
   const stateRegions = state ? regionsForState(state) : [];
-  const countryRegions = country ? regionsForCountry(country) : [];
-  const defaultRegions =
-    country === "New Zealand"
-      ? countryRegions
-      : stateRegions.length > 0
-        ? stateRegions
-        : countryRegions.length > 0
-          ? countryRegions
-          : [...LIVE_REGIONS];
   const tradies = await listTradies({
     trade: trade || undefined,
     region: region || undefined,
-    regions: region ? undefined : defaultRegions,
+    regions: region || country ? undefined : stateRegions.length > 0 ? stateRegions : undefined,
+    country: country || undefined,
+    language: language || undefined,
+    workMode: workMode || undefined,
     availability: availability || undefined,
     minRating: Number.isFinite(minRating) ? minRating : 0,
     q: q || undefined,
@@ -80,12 +74,10 @@ export default async function TradiesPage({
     <div className="shell py-10">
       <h1 className="text-4xl">Find a provider</h1>
       <p className="muted mt-2 max-w-2xl leading-7">
-        Default discovery covers live worldwide listings. Australia includes NSW, VIC, QLD, WA, SA, TAS, ACT, and NT,
-        with strong Sydney, Central Coast, and Newcastle coverage. New Zealand, the United Kingdom, Canada, the United
-        States, and listed world markets are also open. Filter listings by category, country, state, region,
-        availability, and rating. Anyone offering lawful work can list a skill, trade, profession, or business,
-        including nurses, doctors, engineers, insurance brokers, money brokers, lenders, NDIS providers, trainers,
-        teachers, and tradespeople. Legal NDIS work can be listed for Australia. Sample listings stay labelled.
+        Default discovery covers live worldwide listings. Filter by country, city or region, remote or cross-border
+        work, category, language, availability, and rating. Australia and New Zealand remain fully supported, and every
+        other country can list and search. Anyone offering lawful work can list a trade, labourer or apprentice role,
+        licensed profession, training service, or business. Sample listings stay labelled.
       </p>
       {region && market ? (
         <p className="notice mt-4">
@@ -121,7 +113,7 @@ export default async function TradiesPage({
         <label className="field">
           <span>Country</span>
           <select className="input" name="country" defaultValue={country}>
-            <option value="">All live markets</option>
+            <option value="">All countries</option>
             {LIVE_COUNTRIES.map((item) => (
               <option key={item} value={item}>
                 {item}
@@ -129,17 +121,19 @@ export default async function TradiesPage({
             ))}
           </select>
         </label>
-        <label className="field">
-          <span>State or territory</span>
-          <select className="input" name="state" defaultValue={state}>
-            <option value="">Australian states only</option>
-            {AUSTRALIAN_STATES.map((item) => (
-              <option key={item.code} value={item.code}>
-                {item.code} · {item.name}
-              </option>
-            ))}
-          </select>
-        </label>
+        {!country || country === "Australia" ? (
+          <label className="field">
+            <span>Australian state or territory</span>
+            <select className="input" name="state" defaultValue={state}>
+              <option value="">All Australian states</option>
+              {AUSTRALIAN_STATES.map((item) => (
+                <option key={item.code} value={item.code}>
+                  {item.code} · {item.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
         <label className="field">
           <span>Region</span>
           <select className="input" name="region" defaultValue={region}>
@@ -155,6 +149,21 @@ export default async function TradiesPage({
                 {item.label}
               </option>
             ))}
+          </select>
+        </label>
+        <label className="field">
+          <span>Language</span>
+          <input className="input" name="language" defaultValue={language} placeholder="e.g. English, Spanish" />
+        </label>
+        <label className="field">
+          <span>Work mode</span>
+          <select className="input" name="workMode" defaultValue={workMode}>
+            <option value="">Any</option>
+            <option value="onsite">On-site</option>
+            <option value="remote">Remote</option>
+            <option value="hybrid">Hybrid</option>
+            <option value="cross_border">Cross-border</option>
+            <option value="international">International</option>
           </select>
         </label>
         <label className="field">

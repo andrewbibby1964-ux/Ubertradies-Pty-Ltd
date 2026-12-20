@@ -1,8 +1,8 @@
 # Uber Tradies
 
-Live marketplace for lawful skills, trades, professions, and businesses, operated by UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256). Anyone offering lawful work can register and list their details, including nurses, doctors, engineers, insurance brokers, money brokers, lenders, NDIS providers, trainers, teachers, and tradespeople. Legal NDIS work can be listed for Australia.
+Uber Tradies is the global labour, skills, trades, training and professional services marketplace, operated by UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256). Anyone in any country can post a job or service request, and providers in any other country can view and quote. Remote, Cross-Border, and International locations are supported. Australia and New Zealand remain fully covered.
 
-Launch order: New South Wales first, then Australia-wide, then New Zealand, then the United Kingdom, then worldwide. Live now: worldwide. Default discovery covers live worldwide listings, with strong Sydney, Central Coast, and Newcastle coverage. Live jobs, quotes, and bookings are open in the listed markets. Quotes use the job market currency. Readiness & Pathways is at `/readiness`.
+Worldwide live trading is open. Quotes use the job currency. Platform credit packs are billed in AUD or NZD through Stripe Checkout. Providers self-declare credentials; clients and government buyers must verify licences independently. Readiness, trust, and procurement notes are at `/readiness`.
 
 The site is also an installable app. Customers can post requests for lawful work, providers can quote, and live users spend platform credits purchased with Stripe Checkout. Sample jobs and sample quotes are never charged. Job and service settlements stay off-platform. Public advertising notices are on `/advertise`.
 

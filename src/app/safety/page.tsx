@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { EntityBoundary } from "@/components/EntityBoundary";
-import { LICENSING_CAVEAT, OPERATOR } from "@/lib/entity";
+import { LICENSING_CAVEAT, OPERATOR, TRUST_READINESS_NOTICE } from "@/lib/entity";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -14,6 +14,7 @@ export default function SafetyPage() {
   return (
     <div className="shell py-10 max-w-3xl">
       <h1 className="text-4xl">Safety & compliance / verification guide</h1>
+      <p className="muted mt-3 leading-7">{TRUST_READINESS_NOTICE}</p>
       <p className="muted mt-3 leading-7">
         {OPERATOR.legalName} uses operator document-check statuses only. A listing is never described as checked by a
         government register. Automated checks against government registers are not enabled. A status applies only to the

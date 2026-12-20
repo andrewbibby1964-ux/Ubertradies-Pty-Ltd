@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 const notices = [
   {
     title: "Short public notice",
-    body: "Uber Tradies is live worldwide at https://ubertradies.site. Job requests, quotes, and bookings are open across Australia, New Zealand, the United Kingdom, Canada, the United States, and listed world markets. People and businesses offering lawful work can register and list a skill, trade, profession, or business, including legal NDIS work in Australia. Customers can post a job and compare quotes. Operated by UBERTRADIES PTY LTD.",
+    body: "Uber Tradies is in worldwide live trading at https://ubertradies.site. Anyone in any country can post a job or service request, and providers in any other country can view and quote. People offering lawful labour, skills, trades, training, or professional services can register and list their details. Operated by UBERTRADIES PTY LTD.",
   },
   {
     title: "For people looking for work",

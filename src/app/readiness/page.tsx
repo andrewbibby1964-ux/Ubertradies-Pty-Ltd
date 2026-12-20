@@ -1,7 +1,13 @@
 import Link from "next/link";
 import { LaunchRoadmap } from "@/components/LaunchRoadmap";
 import { ReadinessSnapshot } from "@/components/ReadinessSnapshot";
-import { LICENSING_CAVEAT, MARKETPLACE_DISCLAIMER, OFF_PLATFORM_SETTLEMENT_NOTICE, OPERATOR } from "@/lib/entity";
+import {
+  LICENSING_CAVEAT,
+  MARKETPLACE_DISCLAIMER,
+  OFF_PLATFORM_SETTLEMENT_NOTICE,
+  OPERATOR,
+  TRUST_READINESS_NOTICE,
+} from "@/lib/entity";
 import { CLARITY_CARDS, READINESS_PILLARS } from "@/lib/readiness";
 import { pageMetadata } from "@/lib/seo";
 
@@ -35,11 +41,41 @@ export default function ReadinessPage() {
         </Link>
       </div>
 
+      <section className="mt-10" id="trust">
+        <h2 className="text-3xl">Trust, safety and government procurement readiness</h2>
+        <p className="muted mt-2 max-w-3xl leading-7">{TRUST_READINESS_NOTICE}</p>
+        <div className="grid-cards mt-5">
+          <article className="card p-5">
+            <h3 className="text-xl">Entity and billing</h3>
+            <p className="muted text-sm mt-2 leading-6">
+              {OPERATOR.legalName}, ABN {OPERATOR.abn}, ACN {OPERATOR.acn}, receives tiered connection-credit payments
+              through Stripe Checkout. Credit packs are billed in AUD or NZD. Work, contracts, and invoices are settled
+              directly off-platform.
+            </p>
+          </article>
+          <article className="card p-5">
+            <h3 className="text-xl">Security posture</h3>
+            <p className="muted text-sm mt-2 leading-6">
+              The live site uses HTTPS, HSTS, a content security policy compatible with Next.js and Stripe Checkout,
+              frame protections, and signed-in sessions. Persistent marketplace records are stored in Postgres.
+            </p>
+          </article>
+          <article className="card p-5">
+            <h3 className="text-xl">Credentials and compliance</h3>
+            <p className="muted text-sm mt-2 leading-6">
+              Providers self-declare licences, registrations, insurance, and qualifications. Clients and government
+              buyers must independently verify those credentials and local regulatory compliance before engaging. Uber
+              Tradies does not claim automatic government, medical, legal, or credential verification.
+            </p>
+          </article>
+        </div>
+      </section>
+
       <section className="mt-10">
-        <h2 className="text-3xl">Live trading roadmap</h2>
+        <h2 className="text-3xl">Worldwide live trading</h2>
         <p className="muted mt-2 max-w-3xl leading-7">
-          Live now worldwide. Sample listings stay labelled. Providers remain responsible for licences in the job
-          location.
+          Live trading is open worldwide. Sample listings stay labelled. Providers remain responsible for licences in the
+          job location.
         </p>
         <div className="mt-5">
           <LaunchRoadmap />

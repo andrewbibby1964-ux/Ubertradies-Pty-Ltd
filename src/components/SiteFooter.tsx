@@ -1,7 +1,11 @@
+"use client";
+
 import Link from "next/link";
 import { MARKETPLACE_DISCLAIMER, OPERATOR } from "@/lib/entity";
+import { useI18n } from "./I18nProvider";
 
 export function SiteFooter() {
+  const { t } = useI18n();
   return (
     <footer className="mt-16 border-t border-[var(--line)] bg-[#efe6d6]">
       <div className="shell py-10 grid gap-8 md:grid-cols-3">
@@ -10,30 +14,26 @@ export function SiteFooter() {
           <p className="mt-2 text-sm font-semibold">{OPERATOR.legalName}</p>
           <p className="muted mt-1 text-sm leading-6">{`ABN ${OPERATOR.abn}`}</p>
           <p className="muted text-sm leading-6">{`ACN ${OPERATOR.acn}`}</p>
-          <p className="muted mt-2 text-sm leading-6">
-            Live marketplace for lawful skills, trades, professions, and businesses. Launched first in New South Wales
-            and now open worldwide. Sample listings are labelled and are not real providers.
-          </p>
+          <p className="muted mt-2 text-sm leading-6">{t("footerTagline")}</p>
         </div>
+        <nav className="text-sm grid gap-2" aria-label="Footer">
+          <Link href="/tradies">{t("navFindProviders")}</Link>
+          <Link href="/markets">{t("navMarkets")}</Link>
+          <Link href="/categories">{t("footerDirectory")}</Link>
+          <Link href="/advertise">{t("footerAdvertise")}</Link>
+          <Link href="/how-it-works">{t("navHowItWorks")}</Link>
+          <Link href="/safety">{t("footerSafety")}</Link>
+          <Link href="/readiness">{t("trustTitle")}</Link>
+          <Link href="/pathways">{t("navPathways")}</Link>
+          <Link href="/secretary">{t("navSecretary")}</Link>
+          <Link href="/payments">{t("navCredits")}</Link>
+          <Link href="/launch-status">{t("footerLaunch")}</Link>
+        </nav>
         <div className="text-sm grid gap-2">
-          <Link href="/tradies">Find providers</Link>
-          <Link href="/markets">Markets</Link>
-          <Link href="/categories">Skills and business directory</Link>
-          <Link href="/advertise">Advertise</Link>
-          <Link href="/how-it-works">How it works</Link>
-          <Link href="/safety">Safety & compliance</Link>
-          <Link href="/readiness">Readiness & Pathways</Link>
-          <Link href="/pathways">Official pathways</Link>
-          <Link href="/secretary">Secretary</Link>
-          <Link href="/payments">Credits</Link>
-          <Link href="/launch-status">Launch status</Link>
-        </div>
-        <div className="text-sm grid gap-2">
-          <Link href="/privacy">Privacy Policy</Link>
-          <Link href="/terms">Terms of Use</Link>
-          <p className="muted leading-6">
-            Live now: worldwide. Quotes use the job market currency. Sample listings stay labelled.
-          </p>
+          <Link href="/privacy">{t("footerPrivacy")}</Link>
+          <Link href="/terms">{t("footerTerms")}</Link>
+          <p className="muted leading-6">{t("footerLive")}</p>
+          <p className="muted leading-6">{t("licensingNotice")}</p>
           <p className="muted leading-6">{MARKETPLACE_DISCLAIMER}</p>
           <p className="muted leading-6">
             {OPERATOR.legalName} · ABN {OPERATOR.abn} · ACN {OPERATOR.acn}
