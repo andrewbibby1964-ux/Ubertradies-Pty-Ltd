@@ -60,6 +60,19 @@ const SUBURBS: { suburb: string; region: string }[] = [
   { suburb: "Auckland", region: "Auckland" },
   { suburb: "Hackney", region: "London" },
   { suburb: "London", region: "London" },
+  { suburb: "Shoreditch", region: "London" },
+  { suburb: "Ancoats", region: "Manchester" },
+  { suburb: "Manchester", region: "Manchester" },
+  { suburb: "Digbeth", region: "Birmingham" },
+  { suburb: "Birmingham", region: "Birmingham" },
+  { suburb: "Leith", region: "Edinburgh" },
+  { suburb: "Edinburgh", region: "Edinburgh" },
+  { suburb: "Finnieston", region: "Glasgow" },
+  { suburb: "Glasgow", region: "Glasgow" },
+  { suburb: "Canton", region: "Cardiff" },
+  { suburb: "Cardiff", region: "Cardiff" },
+  { suburb: "Titanic Quarter", region: "Belfast" },
+  { suburb: "Belfast", region: "Belfast" },
   { suburb: "Tiong Bahru", region: "Singapore" },
   { suburb: "Singapore", region: "Singapore" },
   { suburb: "Jumeirah", region: "Dubai" },
@@ -216,7 +229,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(verif|licence|license|insurance|compliance|checked)/.test(text)) {
     return {
       answer:
-        "Statuses are Unverified, Documents Submitted, Under Review, and Compliance Checked. Compliance Checked is an operator document check only. It is not an automatic check against a government register. Confirm licences and insurance with the tradie and the official local register. In New Zealand that can include LBP, EWRB, PGDB, and WorkSafe New Zealand.",
+        "Statuses are Unverified, Documents Submitted, Under Review, and Compliance Checked. Compliance Checked is an operator document check only. It is not an automatic check against a government register. Confirm licences and insurance with the tradie and the official local register. In New Zealand that can include LBP, EWRB, PGDB, and WorkSafe New Zealand. In the United Kingdom that can include Gas Safe Register, a competent person scheme, HSE, and CSCS.",
       links: [LINKS.safety, LINKS.readiness, LINKS.pathways],
     };
   }
@@ -229,7 +242,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(readiness|pathway|apprentice|training|grant|workers compensation|vevo)/.test(text)) {
     return {
       answer:
-        "Readiness & Pathways helps you clarify the task, location, scope, and evidence before you commit. The official source index covers work, workers, training, insurance, licensing, and finance for Australia and New Zealand. It is not legal, licensing, insurance, or financial advice, and the external links are not endorsements. Uber Tradies is not a regulator, insurer, employer, or licensing authority.",
+        "Readiness & Pathways helps you clarify the task, location, scope, and evidence before you commit. The official source index covers work, workers, training, insurance, licensing, and finance for Australia, New Zealand, and the United Kingdom. It is not legal, licensing, insurance, or financial advice, and the external links are not endorsements. Uber Tradies is not a regulator, insurer, employer, or licensing authority.",
       links: [LINKS.readiness, LINKS.pathways],
     };
   }
@@ -242,10 +255,10 @@ export function answerSecretary(question: string): SecretaryReply {
     };
   }
 
-  if (/(international|overseas|auckland|wellington|christchurch|hamilton|tauranga|queenstown|dunedin|new zealand|london|manchester|toronto|vancouver|new york|los angeles|singapore|dubai|hong kong|canada|united states|global|cross-border|markets)/.test(text)) {
+  if (/(international|overseas|auckland|wellington|christchurch|hamilton|tauranga|queenstown|dunedin|new zealand|london|manchester|birmingham|edinburgh|glasgow|cardiff|belfast|united kingdom|toronto|vancouver|new york|los angeles|singapore|dubai|hong kong|canada|united states|global|cross-border|markets)/.test(text)) {
     return {
       answer:
-        "Uber Tradies launched first in New South Wales and is now live across Australia and New Zealand. Next: United Kingdom. Then Global. Later markets stay held. Sample listings stay labelled. Australian quotes use AUD. New Zealand quotes use NZD. Tradie payouts stay held.",
+        "Uber Tradies launched first in New South Wales and is now live across Australia, New Zealand, and the United Kingdom. Next: Global. Later markets stay held. Sample listings stay labelled. Australian quotes use AUD. New Zealand quotes use NZD. United Kingdom quotes use GBP. Tradie payouts stay held.",
       links: [{ href: "/markets", label: "Browse markets" }, LINKS.tradies],
     };
   }
@@ -253,7 +266,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(tradie|trainer|teacher|educator|tutor|nurse|doctor|engineer|broker|lender|professional|business|plumber|electrician|find|search|quote|register)/.test(text)) {
     return {
       answer:
-        "Anyone offering lawful work can register and list a skill, trade, profession, or business. Use Find providers, or Markets, to browse Australia and New Zealand listings. Nurses, doctors, engineers, insurance brokers, money brokers, lenders, NDIS providers, trainers, teachers, and other providers can list here. Sample listings stay labelled. A provider can quote only jobs that match their category and service area. Availability depends on the area and the job.",
+        "Anyone offering lawful work can register and list a skill, trade, profession, or business. Use Find providers, or Markets, to browse Australia, New Zealand, and United Kingdom listings. Nurses, doctors, engineers, insurance brokers, money brokers, lenders, NDIS providers, trainers, teachers, and other providers can list here. Sample listings stay labelled. A provider can quote only jobs that match their category and service area. Availability depends on the area and the job.",
       links: [LINKS.tradies, LINKS.job],
     };
   }
@@ -382,6 +395,19 @@ function detectPlace(text: string): { suburb: string; region: string } | null {
 
   if (/\b(new zealand|\bnz\b)\b/i.test(text)) {
     return { suburb: "Auckland", region: "Auckland" };
+  }
+
+  if (/\b(united kingdom|\buk\b|great britain|england)\b/i.test(text)) {
+    return { suburb: "London", region: "London" };
+  }
+  if (/\bscotland\b/i.test(text)) {
+    return { suburb: "Edinburgh", region: "Edinburgh" };
+  }
+  if (/\bwales\b/i.test(text)) {
+    return { suburb: "Cardiff", region: "Cardiff" };
+  }
+  if (/\b(northern ireland)\b/i.test(text)) {
+    return { suburb: "Belfast", region: "Belfast" };
   }
 
   return suburbMatches[0] ?? null;

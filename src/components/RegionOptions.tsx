@@ -6,6 +6,7 @@ import {
   UNITED_KINGDOM_REGIONS,
   UNITED_STATES_REGIONS,
   WORLD_REGIONS,
+  isHeldRegion,
   isLivePhase,
   regionsForState,
 } from "@/lib/constants";
@@ -26,7 +27,7 @@ const GROUPS = [
 
 export function RegionOptions({
   includeAll = false,
-  allLabel = "Australia and New Zealand",
+  allLabel = "Australia, New Zealand, and the United Kingdom",
 }: {
   includeAll?: boolean;
   allLabel?: string;
@@ -38,7 +39,7 @@ export function RegionOptions({
         <optgroup key={group.label} label={isLivePhase(group.phase) ? group.label : `${group.label} — held`}>
           {group.regions.map((region) => (
             <option key={region} value={region}>
-              {region}
+              {isHeldRegion(region) ? `${region} — held` : region}
             </option>
           ))}
         </optgroup>
@@ -47,7 +48,7 @@ export function RegionOptions({
         ? null
         : HELD_REGIONS.filter((region) => !GROUPS.some((group) => group.regions.includes(region))).map((region) => (
             <option key={region} value={region}>
-              {region}
+              {isHeldRegion(region) ? `${region} — held` : region}
             </option>
           ))}
     </>
@@ -61,7 +62,7 @@ export function LaunchRegionOptions() {
         <optgroup key={group.label} label={group.label}>
           {group.regions.map((region) => (
             <option key={region} value={region}>
-              {region}
+              {isHeldRegion(region) ? `${region} — held` : region}
             </option>
           ))}
         </optgroup>

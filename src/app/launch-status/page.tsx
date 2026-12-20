@@ -17,7 +17,7 @@ export default function LaunchStatusPage() {
       <h1 className="text-4xl mt-4">Launch status</h1>
       <p className="muted mt-3 leading-7">
         {OPERATOR.legalName}, ABN {OPERATOR.abn}, ACN {OPERATOR.acn}, operates Uber Tradies as a live marketplace that
-        launched first in New South Wales and is now live across Australia and New Zealand.
+        launched first in New South Wales and is now live across Australia, New Zealand, and the United Kingdom.
       </p>
       <div className="card p-6 mt-6 grid gap-4 leading-7">
         <p>{LIVE_MARKETPLACE_NOTICE}</p>

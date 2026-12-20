@@ -2,7 +2,7 @@
 
 Live marketplace for lawful skills, trades, professions, and businesses, operated by UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256). Anyone offering lawful work can register and list their details, including nurses, doctors, engineers, insurance brokers, money brokers, lenders, NDIS providers, trainers, teachers, and tradespeople. Legal NDIS work can be listed for Australia.
 
-Launch order: New South Wales first, then Australia-wide across NSW, VIC, QLD, WA, SA, TAS, ACT, and NT, then New Zealand. Live now: Australia & New Zealand. Next: United Kingdom. Then Global. Default discovery covers Australia and New Zealand, with strong Sydney, Central Coast, and Newcastle coverage. Live jobs, quotes, and bookings are open in Australian and New Zealand markets. Australian quotes use AUD. New Zealand quotes use NZD. Readiness & Pathways is at `/readiness`.
+Launch order: New South Wales first, then Australia-wide across NSW, VIC, QLD, WA, SA, TAS, ACT, and NT, then New Zealand, then the United Kingdom. Live now: Australia, New Zealand, and the United Kingdom. Next: Global. Default discovery covers Australia, New Zealand, and the United Kingdom, with strong Sydney, Central Coast, and Newcastle coverage. Live jobs, quotes, and bookings are open in Australian, New Zealand, and United Kingdom markets. Australian quotes use AUD. New Zealand quotes use NZD. United Kingdom quotes use GBP. Readiness & Pathways is at `/readiness`.
 
 The site is also an installable app. Customers can post requests for lawful work, providers can quote, and live bookings can be paid with Stripe Checkout once payments are connected. Sample jobs and sample quotes are never charged. Provider payouts stay held. Public advertising notices are on `/advertise`.
 

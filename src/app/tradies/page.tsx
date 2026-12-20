@@ -33,7 +33,7 @@ export default async function TradiesPage({
   const stateRegions = state ? regionsForState(state) : [];
   const countryRegions = country ? regionsForCountry(country) : [];
   const defaultRegions =
-    country === "New Zealand"
+    country && country !== "Australia"
       ? countryRegions
       : stateRegions.length > 0
         ? stateRegions
@@ -53,13 +53,15 @@ export default async function TradiesPage({
     <div className="shell py-10">
       <h1 className="text-4xl">Find a provider</h1>
       <p className="muted mt-2 max-w-2xl leading-7">
-        Default discovery covers live Australia and New Zealand listings. Australia includes NSW, VIC, QLD, WA, SA, TAS,
-        ACT, and NT, with strong Sydney, Central Coast, and Newcastle coverage. New Zealand includes Auckland,
-        Wellington, Christchurch, Hamilton, Tauranga, Queenstown, Dunedin, and wider New Zealand. Filter listings by
-        category, country, state, region, availability, and rating. Anyone offering lawful work can list a skill, trade,
-        profession, or business, including nurses, doctors, engineers, insurance brokers, money brokers, lenders, NDIS
-        providers, trainers, teachers, and tradespeople. Legal NDIS work can be listed for Australia. Sample listings
-        stay labelled. The United Kingdom and Global markets stay held until their phase opens.
+        Default discovery covers live Australia, New Zealand, and United Kingdom listings. Australia includes NSW, VIC,
+        QLD, WA, SA, TAS, ACT, and NT, with strong Sydney, Central Coast, and Newcastle coverage. New Zealand includes
+        Auckland, Wellington, Christchurch, Hamilton, Tauranga, Queenstown, Dunedin, and wider New Zealand. The United
+        Kingdom includes London, Manchester, Birmingham, Edinburgh, Glasgow, Cardiff, Belfast, and wider United Kingdom.
+        Filter listings by category, country, state, region, availability, and rating. Anyone offering lawful work can
+        list a skill, trade, profession, or business, including nurses, doctors, engineers, insurance brokers, money
+        brokers, lenders, NDIS providers, trainers, teachers, and tradespeople. Legal NDIS work can be listed for
+        Australia. Sample listings stay labelled. Canada, the United States, and other Global markets stay held until
+        that phase opens.
       </p>
       {region && market ? (
         <p className="notice mt-4">
@@ -74,9 +76,12 @@ export default async function TradiesPage({
           {country === "New Zealand"
             ? " Confirm New Zealand licences with LBP, EWRB, PGDB, or WorkSafe New Zealand as the work requires."
             : ""}
+          {country === "United Kingdom"
+            ? " Confirm United Kingdom requirements with Gas Safe Register, a competent person scheme, HSE, or CSCS as the work requires."
+            : ""}
         </p>
       ) : null}
-      {!region && country !== "New Zealand" && state ? (
+      {!region && (!country || country === "Australia") && state ? (
         <p className="notice mt-4">
           Showing live listings for {stateName(state)} ({state}). Sample listings stay labelled.
         </p>
@@ -95,7 +100,7 @@ export default async function TradiesPage({
         <label className="field">
           <span>Country</span>
           <select className="input" name="country" defaultValue={country}>
-            <option value="">Australia and New Zealand</option>
+            <option value="">Australia, New Zealand, and the United Kingdom</option>
             {LIVE_COUNTRIES.map((item) => (
               <option key={item} value={item}>
                 {item}

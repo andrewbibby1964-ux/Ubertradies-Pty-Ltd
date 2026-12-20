@@ -85,10 +85,11 @@ export default function NewJobPage() {
       <h1 className="text-4xl">Post a job</h1>
       <p className="muted mt-2 leading-7">
         Post a live job request for lawful work in an opened marketplace region across Australia (NSW, VIC, QLD, WA, SA,
-        TAS, ACT, and NT) and New Zealand. Customers can ask for a tradesperson, trainer, nurse, doctor, engineer, broker,
-        lender, NDIS provider, or another provider. Sample demo jobs are never charged. A live booking is paid with
-        Stripe Checkout in the job currency: AUD for Australian jobs and NZD for New Zealand jobs. The United Kingdom and
-        Global markets stay held until those phases open.
+        TAS, ACT, and NT), New Zealand, and the United Kingdom. Customers can ask for a tradesperson, trainer, nurse,
+        doctor, engineer, broker, lender, NDIS provider, or another provider. Sample demo jobs are never charged. A live
+        booking is paid with Stripe Checkout in the job currency: AUD for Australian jobs, NZD for New Zealand jobs, and
+        GBP for United Kingdom jobs. Canada, the United States, and other Global markets stay held until that phase
+        opens.
       </p>
       {!ready && !error ? <p className="mt-6 muted">Checking your account…</p> : null}
       {error ? <p className="notice mt-6">{error}</p> : null}

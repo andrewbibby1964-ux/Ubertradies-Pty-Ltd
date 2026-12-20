@@ -19,7 +19,8 @@ export default function PaymentsPage() {
         </p>
         <p>
           Live quote amounts are charged in the job market currency. Australian bookings use AUD. New Zealand bookings
-          use NZD. Amounts are labelled with that currency. Tradie payouts stay held and are not sent automatically.
+          use NZD. United Kingdom bookings use GBP. Amounts are labelled with that currency. Tradie payouts stay held
+          and are not sent automatically.
         </p>
         <p>
           {webhookReady

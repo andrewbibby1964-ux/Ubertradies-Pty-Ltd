@@ -17,7 +17,7 @@ export default function ReadinessPage() {
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
         <Link href="/tradies" className="btn btn-primary">
-          Browse live Australia and New Zealand listings
+          Browse live Australia, New Zealand, and United Kingdom listings
         </Link>
         <Link href="/pathways" className="btn btn-ghost">
           Official source index
@@ -30,7 +30,7 @@ export default function ReadinessPage() {
       <section className="mt-10">
         <h2 className="text-3xl">Live trading roadmap</h2>
         <p className="muted mt-2 max-w-3xl leading-7">
-          Live now across Australia and New Zealand. The United Kingdom is next, then Global. Later markets stay
+          Live now across Australia, New Zealand, and the United Kingdom. Global markets are next. Later markets stay
           labelled and held until that phase opens.
         </p>
         <div className="mt-5">
@@ -52,8 +52,8 @@ export default function ReadinessPage() {
           <article className="card p-5">
             <h3 className="text-xl">Location and jurisdiction</h3>
             <p className="muted text-sm mt-2 leading-6">
-              Separate where someone lives from where the work happens, including the Australian state or territory, or
-              the New Zealand region.
+              Separate where someone lives from where the work happens, including the Australian state or territory, the
+              New Zealand region, or the United Kingdom city.
             </p>
           </article>
           <article className="card p-5">
@@ -69,7 +69,8 @@ export default function ReadinessPage() {
         <h2 className="text-3xl">Start broad. Get specific.</h2>
         <p className="muted mt-2 max-w-3xl leading-7">
           Category names vary by country and industry. A category is a discovery aid, not proof of permission to perform
-          regulated work. Browse the live Australia and New Zealand marketplace from these eight pillars.
+          regulated work. Browse the live Australia, New Zealand, and United Kingdom marketplace from these eight
+          pillars.
         </p>
         <div className="grid-cards mt-5">
           {READINESS_PILLARS.map((pillar, index) => (
@@ -146,6 +147,67 @@ export default function ReadinessPage() {
             <p className="mt-3 text-sm">
               <a href="https://www.worksafe.govt.nz/" target="_blank" rel="noopener noreferrer">
                 worksafe.govt.nz
+              </a>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="text-3xl">United Kingdom licensing checks</h2>
+        <p className="muted mt-2 max-w-3xl leading-7">
+          United Kingdom regulated work stays with the responsible authority. Confirm the current registration or scheme
+          yourself before work starts. Uber Tradies does not run those government checks and is not a regulator,
+          insurer, employer, or licensing authority.
+        </p>
+        <div className="grid-cards mt-5">
+          <article className="card p-5">
+            <h3 className="text-xl">Gas Safe Register</h3>
+            <p className="muted text-sm mt-2 leading-6">
+              Gas work needs a currently registered engineer. Search Gas Safe Register before gas work starts.
+            </p>
+            <p className="mt-3 text-sm">
+              <a href="https://www.gassaferegister.co.uk/" target="_blank" rel="noopener noreferrer">
+                gassaferegister.co.uk
+              </a>
+            </p>
+          </article>
+          <article className="card p-5">
+            <h3 className="text-xl">Competent person schemes</h3>
+            <p className="muted text-sm mt-2 leading-6">
+              Some electrical, plumbing, and building work uses an authorised competent person scheme. Check the current
+              GOV.UK scheme list and the provider’s membership yourself.
+            </p>
+            <p className="mt-3 text-sm">
+              <a
+                href="https://www.gov.uk/guidance/competent-person-scheme-current-schemes-and-how-schemes-are-authorised"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GOV.UK competent person schemes
+              </a>
+            </p>
+          </article>
+          <article className="card p-5">
+            <h3 className="text-xl">Health and Safety Executive</h3>
+            <p className="muted text-sm mt-2 leading-6">
+              Workplace health and safety duties in Great Britain sit with the Health and Safety Executive. Northern
+              Ireland uses separate workplace safety arrangements.
+            </p>
+            <p className="mt-3 text-sm">
+              <a href="https://www.hse.gov.uk/" target="_blank" rel="noopener noreferrer">
+                hse.gov.uk
+              </a>
+            </p>
+          </article>
+          <article className="card p-5">
+            <h3 className="text-xl">CSCS</h3>
+            <p className="muted text-sm mt-2 leading-6">
+              Some sites ask for a CSCS card. A card is not a trade licence. Confirm the site requirement yourself.
+            </p>
+            <p className="mt-3 text-sm">
+              <a href="https://www.cscs.uk.com/" target="_blank" rel="noopener noreferrer">
+                cscs.uk.com
               </a>
             </p>
           </article>

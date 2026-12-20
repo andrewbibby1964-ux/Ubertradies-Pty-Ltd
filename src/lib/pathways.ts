@@ -52,7 +52,7 @@ export const PATHWAYS: Pathway[] = [
     title: "Workers",
     audience: "Clients and employers hiring workers",
     summary:
-      "Employer-side starting points for workplace duties and, where relevant, visa work rights. Australian sources do not create a New Zealand hiring pathway. New Zealand workplace duties sit with WorkSafe New Zealand and the relevant occupational registers.",
+      "Employer-side starting points for workplace duties and, where relevant, visa work rights. Australian sources do not create a New Zealand or United Kingdom hiring pathway. New Zealand workplace duties sit with WorkSafe New Zealand and the relevant occupational registers. Great Britain workplace health and safety duties sit with the Health and Safety Executive.",
     links: [
       {
         label: "SafeWork NSW",
@@ -88,6 +88,11 @@ export const PATHWAYS: Pathway[] = [
         label: "WorkSafe New Zealand",
         href: "https://www.worksafe.govt.nz/",
         note: "New Zealand starting point for workplace health and safety duties. It is not an assessment of a specific worksite and not an Uber Tradies employment decision.",
+      },
+      {
+        label: "Health and Safety Executive",
+        href: "https://www.hse.gov.uk/",
+        note: "Great Britain starting point for workplace health and safety duties. Northern Ireland uses separate arrangements. It is not an assessment of a specific worksite and not an Uber Tradies employment decision.",
       },
     ],
   },
@@ -157,9 +162,9 @@ export const PATHWAYS: Pathway[] = [
   {
     id: "licensing",
     title: "Licensing",
-    audience: "Australian and New Zealand trade and activity discovery",
+    audience: "Australian, New Zealand, and United Kingdom trade and activity discovery",
     summary:
-      "Official licence discovery for Australia and New Zealand. Australian sources start with national ABLIS and NSW registers from the first launch, then each state and territory regulator. New Zealand sources include Licensed Building Practitioners, the Electrical Workers Registration Board, the Plumbers, Gasfitters and Drainlayers Board, and WorkSafe New Zealand. These sources do not cover every profession, and a search is not a licence application, an eligibility decision, or an Uber Tradies verification.",
+      "Official licence discovery for Australia, New Zealand, and the United Kingdom. Australian sources start with national ABLIS and NSW registers from the first launch, then each state and territory regulator. New Zealand sources include Licensed Building Practitioners, the Electrical Workers Registration Board, the Plumbers, Gasfitters and Drainlayers Board, and WorkSafe New Zealand. United Kingdom sources include Gas Safe Register, GOV.UK competent person schemes, the Health and Safety Executive, and CSCS. These sources do not cover every profession, and a search is not a licence application, an eligibility decision, or an Uber Tradies verification.",
     links: [
       {
         label: "Building, trade and specialist licences and registrations — NSW Government",
@@ -250,6 +255,26 @@ export const PATHWAYS: Pathway[] = [
         label: "WorkSafe New Zealand",
         href: "https://www.worksafe.govt.nz/",
         note: "New Zealand workplace health and safety starting point, including energy safety guidance. It does not replace LBP, EWRB, or PGDB registration checks.",
+      },
+      {
+        label: "Gas Safe Register",
+        href: "https://www.gassaferegister.co.uk/",
+        note: "United Kingdom starting point for gas work registration. Confirm the engineer's current Gas Safe registration before gas work starts. A search is not an Uber Tradies verification.",
+      },
+      {
+        label: "Competent person scheme — GOV.UK",
+        href: "https://www.gov.uk/guidance/competent-person-scheme-current-schemes-and-how-schemes-are-authorised",
+        note: "United Kingdom starting point for authorised competent person schemes used for some electrical, plumbing, and building work. Membership of a named scheme is not automatic government approval of every job.",
+      },
+      {
+        label: "Health and Safety Executive",
+        href: "https://www.hse.gov.uk/",
+        note: "Great Britain starting point for workplace health and safety duties. Northern Ireland uses separate workplace safety arrangements. It is not an assessment of a specific worksite.",
+      },
+      {
+        label: "CSCS",
+        href: "https://www.cscs.uk.com/",
+        note: "Construction Skills Certification Scheme starting point for site competence cards. A card is not a trade licence and not an Uber Tradies check.",
       },
     ],
   },

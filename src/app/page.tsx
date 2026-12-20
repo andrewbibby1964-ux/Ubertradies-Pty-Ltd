@@ -10,6 +10,7 @@ import {
   LIVE_REGIONS,
   NDIS_SLUGS,
   NEW_ZEALAND_REGIONS,
+  UNITED_KINGDOM_REGIONS,
   TRADE_SLUGS,
   TRADES,
   TRAINING_SLUGS,
@@ -23,20 +24,23 @@ import { listTradies, marketplaceCounts } from "@/lib/queries";
 import type { TradieCard as TradieCardData } from "@/lib/types";
 
 export default async function HomePage() {
-  const [nswTradies, trainers, ndisProviders, widerProviders, interstate, newZealand, counts] = await Promise.all([
-    listTradies({ regions: [...AU_LAUNCH_REGIONS], trades: [...TRADE_SLUGS] }),
-    listTradies({ regions: [...LIVE_REGIONS], trades: [...TRAINING_SLUGS] }),
-    listTradies({ regions: [...AUSTRALIAN_REGIONS], trades: [...NDIS_SLUGS] }),
-    listTradies({ regions: [...LIVE_REGIONS], trades: [...WIDER_PROVIDER_SLUGS] }),
-    listTradies({ regions: [...WIDER_AUSTRALIA_REGIONS] }),
-    listTradies({ regions: [...NEW_ZEALAND_REGIONS] }),
-    marketplaceCounts(),
-  ]);
+  const [nswTradies, trainers, ndisProviders, widerProviders, interstate, newZealand, unitedKingdom, counts] =
+    await Promise.all([
+      listTradies({ regions: [...AU_LAUNCH_REGIONS], trades: [...TRADE_SLUGS] }),
+      listTradies({ regions: [...LIVE_REGIONS], trades: [...TRAINING_SLUGS] }),
+      listTradies({ regions: [...AUSTRALIAN_REGIONS], trades: [...NDIS_SLUGS] }),
+      listTradies({ regions: [...LIVE_REGIONS], trades: [...WIDER_PROVIDER_SLUGS] }),
+      listTradies({ regions: [...WIDER_AUSTRALIA_REGIONS] }),
+      listTradies({ regions: [...NEW_ZEALAND_REGIONS] }),
+      listTradies({ regions: [...UNITED_KINGDOM_REGIONS] }),
+      marketplaceCounts(),
+    ]);
   const featuredNsw = nswTradies.slice(0, 6);
   const featuredInterstate = representativeInterstate(interstate);
   const featuredNewZealand = representativeNewZealand(newZealand);
+  const featuredUnitedKingdom = representativeUnitedKingdom(unitedKingdom);
   const shownAfterInterstate = new Set(
-    [...featuredNsw, ...featuredInterstate, ...featuredNewZealand].map((tradie) => tradie.id),
+    [...featuredNsw, ...featuredInterstate, ...featuredNewZealand, ...featuredUnitedKingdom].map((tradie) => tradie.id),
   );
   const featuredTrainers = trainers.filter((tradie) => !shownAfterInterstate.has(tradie.id)).slice(0, 6);
   const shownAfterTrainers = new Set([...shownAfterInterstate, ...featuredTrainers.map((tradie) => tradie.id)]);
@@ -48,18 +52,19 @@ export default async function HomePage() {
     <div>
       <section className="shell pt-10 pb-8 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] items-center">
         <div>
-          <p className="badge badge-ok mb-4">Live now · Australia & New Zealand</p>
+          <p className="badge badge-ok mb-4">Live now · Australia, New Zealand & United Kingdom</p>
           <h1 className="text-4xl md:text-6xl leading-[1.05]">
-            Uber Tradies — lawful work, skills, and businesses across Australia and New Zealand
+            Uber Tradies — lawful work, skills, and businesses across Australia, New Zealand, and the United Kingdom
           </h1>
           <p className="mt-5 text-lg muted max-w-2xl leading-8">
             Post a job, compare quotes, and book a provider on the website or as an installed app. Anyone with a lawful
             skill, trade, profession, or business can list their details here, including nurses, doctors, engineers,
             insurance brokers, money brokers, lenders, NDIS providers, trainers, teachers, and tradespeople. Legal NDIS
             work can be listed for Australia. Live trading now covers Australia (NSW, VIC, QLD, WA, SA, TAS, ACT, and
-            NT) and New Zealand (Auckland, Wellington, Christchurch, Hamilton, Tauranga, Queenstown, and Dunedin), with
-            strong Sydney, Central Coast, and Newcastle representation. Australian quotes use AUD. New Zealand quotes
-            use NZD. Availability depends on the area and the job. Operated by {OPERATOR.legalName}.
+            NT), New Zealand (Auckland, Wellington, Christchurch, Hamilton, Tauranga, Queenstown, and Dunedin), and the
+            United Kingdom (London, Manchester, Birmingham, Edinburgh, Glasgow, Cardiff, and Belfast), with strong
+            Sydney, Central Coast, and Newcastle representation. Australian quotes use AUD. New Zealand quotes use NZD.
+            United Kingdom quotes use GBP. Availability depends on the area and the job. Operated by {OPERATOR.legalName}.
           </p>
           <form action="/tradies" className="card mt-6 p-4 grid gap-3 md:grid-cols-3">
             <label className="field">
@@ -71,7 +76,7 @@ export default async function HomePage() {
             <label className="field">
               <span>Region</span>
               <select className="input" name="region" defaultValue="">
-                <option value="">Australia and New Zealand</option>
+                <option value="">Australia, New Zealand, and the United Kingdom</option>
                 {LIVE_REGIONS.map((region) => (
                   <option key={region} value={region}>
                     {region}
@@ -115,9 +120,9 @@ export default async function HomePage() {
             <Stat label="Bookings" value={counts.bookings} />
           </div>
           <p className="mt-6 text-sm leading-6 opacity-90">
-            Counts include labelled sample records and live marketplace activity. Default discovery shows Australia and
-            New Zealand listings. Held later-market samples stay labelled and are not live trading. Verification statuses
-            are operator document checks only.
+            Counts include labelled sample records and live marketplace activity. Default discovery shows Australia, New
+            Zealand, and United Kingdom listings. Held later-market samples stay labelled and are not live trading.
+            Verification statuses are operator document checks only.
           </p>
         </div>
       </section>
@@ -132,7 +137,7 @@ export default async function HomePage() {
       <section className="shell py-6">
         <h2 className="text-3xl">Expansion roadmap</h2>
         <p className="muted mt-1 mb-5">
-          Live now: Australia & New Zealand. Next: United Kingdom. Then Global.
+          Live now: Australia & New Zealand. Live now: United Kingdom. Next: Global.
         </p>
         <LaunchRoadmap />
       </section>
@@ -144,7 +149,7 @@ export default async function HomePage() {
             <h2 className="text-3xl mt-1">Work is local. Capability is global.</h2>
             <p className="muted mt-2 leading-7">
               Clarify the exact task, scope, location or jurisdiction, and safety questions before you commit. Use the
-              private 8-point readiness snapshot, then browse live Australia and New Zealand listings.
+              private 8-point readiness snapshot, then browse live Australia, New Zealand, and United Kingdom listings.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 lg:justify-end">
@@ -191,7 +196,7 @@ export default async function HomePage() {
             <h2 className="text-3xl">Browse by category</h2>
             <p className="muted mt-1">
               Trades, training, health, engineering, professional services, insurance, broking, lending, and other lawful
-              businesses across Australia and New Zealand.
+              businesses across Australia, New Zealand, and the United Kingdom.
             </p>
           </div>
           <Link href="/categories" className="btn btn-ghost">
@@ -307,6 +312,51 @@ export default async function HomePage() {
       <section className="shell py-8">
         <div className="flex items-end justify-between gap-4 mb-5">
           <div>
+            <h2 className="text-3xl">United Kingdom starter coverage</h2>
+            <p className="muted mt-1">
+              London, Manchester, Birmingham, Edinburgh, Glasgow, Cardiff, Belfast, and wider United Kingdom. Sample
+              listings are labelled. Confirm Gas Safe, competent person scheme, HSE, and CSCS requirements yourself.
+            </p>
+          </div>
+          <Link href="/tradies?country=United%20Kingdom" className="btn btn-ghost">
+            See United Kingdom
+          </Link>
+        </div>
+        <div className="grid-cards">
+          {featuredUnitedKingdom.map((tradie) => (
+            <TradieCard key={tradie.id} tradie={tradie} />
+          ))}
+        </div>
+      </section>
+
+      <section className="shell py-6">
+        <div className="flex items-end justify-between gap-4 mb-5">
+          <div>
+            <h2 className="text-3xl">United Kingdom markets</h2>
+            <p className="muted mt-1">Live job requests, quotes, and bookings. Quotes use GBP.</p>
+          </div>
+          <Link href="/markets" className="btn btn-ghost">
+            All markets
+          </Link>
+        </div>
+        <div className="grid-cards">
+          {marketsForPhase("united_kingdom").map((market) => (
+            <Link
+              key={market.region}
+              href={`/tradies?region=${encodeURIComponent(market.region)}`}
+              className="card p-5 no-underline"
+            >
+              <p className="text-sm font-semibold text-[var(--copper)]">UK · GBP</p>
+              <h3 className="text-xl mt-1">{market.region}</h3>
+              <p className="muted text-sm mt-2">{market.blurb}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="shell py-8">
+        <div className="flex items-end justify-between gap-4 mb-5">
+          <div>
             <h2 className="text-3xl">Trainers and educators</h2>
             <p className="muted mt-1">
               Nurse educators, trade teachers, classroom teachers, English language teachers, tutors, and other trainers.
@@ -396,6 +446,20 @@ function representativeInterstate(tradies: TradieCardData[]) {
 
 function representativeNewZealand(tradies: TradieCardData[]) {
   const preferred = ["Auckland", "Wellington", "Christchurch", "Hamilton", "Tauranga", "Queenstown", "Dunedin"];
+  const picked: typeof tradies = [];
+  const seen = new Set<string>();
+  for (const region of preferred) {
+    const match = tradies.find((tradie) => tradie.regions.includes(region) && !seen.has(tradie.id));
+    if (match) {
+      picked.push(match);
+      seen.add(match.id);
+    }
+  }
+  return picked;
+}
+
+function representativeUnitedKingdom(tradies: TradieCardData[]) {
+  const preferred = ["London", "Manchester", "Birmingham", "Edinburgh", "Glasgow", "Cardiff", "Belfast"];
   const picked: typeof tradies = [];
   const seen = new Set<string>();
   for (const region of preferred) {

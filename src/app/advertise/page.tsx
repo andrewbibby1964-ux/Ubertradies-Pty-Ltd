@@ -4,7 +4,7 @@ import { OPERATOR } from "@/lib/entity";
 const notices = [
   {
     title: "Short public notice",
-    body: "Uber Tradies is live across Australia and New Zealand at https://ubertradies.site. Australia covers NSW, VIC, QLD, WA, SA, TAS, ACT, and NT. New Zealand covers Auckland, Wellington, Christchurch, Hamilton, Tauranga, Queenstown, and Dunedin. People and businesses offering lawful work can register and list a skill, trade, profession, or business, including legal NDIS work in Australia. Customers can post a job and compare quotes. Operated by UBERTRADIES PTY LTD.",
+    body: "Uber Tradies is live across Australia, New Zealand, and the United Kingdom at https://ubertradies.site. Australia covers NSW, VIC, QLD, WA, SA, TAS, ACT, and NT. New Zealand covers Auckland, Wellington, Christchurch, Hamilton, Tauranga, Queenstown, and Dunedin. The United Kingdom covers London, Manchester, Birmingham, Edinburgh, Glasgow, Cardiff, and Belfast. People and businesses offering lawful work can register and list a skill, trade, profession, or business, including legal NDIS work in Australia. Customers can post a job and compare quotes. Operated by UBERTRADIES PTY LTD.",
   },
   {
     title: "For people looking for work",

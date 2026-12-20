@@ -18,13 +18,14 @@ export default async function MarketsPage() {
 
   return (
     <div className="shell py-10">
-      <p className="badge badge-ok">Live now · Australia & New Zealand</p>
+      <p className="badge badge-ok">Live now · Australia, New Zealand & United Kingdom</p>
       <h1 className="text-4xl mt-4">Markets</h1>
       <p className="muted mt-3 max-w-3xl leading-7">
         Uber Tradies is operated by {OPERATOR.legalName}. The marketplace launched first in New South Wales and is now
-        live across Australia (NSW, VIC, QLD, WA, SA, TAS, ACT, and NT) and New Zealand. Sample listings stay labelled.
-        Tradie payouts stay held. Roadmap: {launchSequenceCopy()}. Australian bookings are charged in AUD. New Zealand
-        bookings are charged in NZD. {LICENSING_CAVEAT}
+        live across Australia (NSW, VIC, QLD, WA, SA, TAS, ACT, and NT), New Zealand, and the United Kingdom. Sample
+        listings stay labelled. Tradie payouts stay held. Roadmap: {launchSequenceCopy()}. Australian bookings are
+        charged in AUD. New Zealand bookings are charged in NZD. United Kingdom bookings are charged in GBP.{" "}
+        {LICENSING_CAVEAT}
       </p>
       <div className="mt-6">
         <LaunchRoadmap />
@@ -46,6 +47,13 @@ export default async function MarketsPage() {
                 New Zealand licensing stays with the responsible authority. Check Licensed Building Practitioners, the
                 Electrical Workers Registration Board, the Plumbers, Gasfitters and Drainlayers Board, and WorkSafe New
                 Zealand yourself. Uber Tradies does not verify those registers automatically.
+              </p>
+            ) : null}
+            {phase === "united_kingdom" && live ? (
+              <p className="notice mt-4 leading-7">
+                United Kingdom licensing stays with the responsible authority. Check Gas Safe Register, a GOV.UK
+                competent person scheme, the Health and Safety Executive, and CSCS yourself where the work requires it.
+                Uber Tradies does not verify those registers automatically.
               </p>
             ) : null}
             <div className="grid-cards mt-5">

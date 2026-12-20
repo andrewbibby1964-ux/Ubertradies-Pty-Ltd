@@ -8,9 +8,10 @@ export function PrelaunchBanner() {
         <p>{LIVE_MARKETPLACE_NOTICE}</p>
         <p className="mt-1 hidden sm:block">{SAMPLE_DATA_NOTICE}</p>
         <p className="mt-1">
-          Live now: Australia and New Zealand. Australia covers NSW, VIC, QLD, WA, SA, TAS, ACT, and NT. New Zealand
-          covers Auckland, Wellington, Christchurch, Hamilton, Tauranga, Queenstown, and Dunedin. Next: United Kingdom.
-          Then Global.
+          Live now: Australia, New Zealand, and the United Kingdom. Australia covers NSW, VIC, QLD, WA, SA, TAS, ACT,
+          and NT. New Zealand covers Auckland, Wellington, Christchurch, Hamilton, Tauranga, Queenstown, and Dunedin.
+          The United Kingdom covers London, Manchester, Birmingham, Edinburgh, Glasgow, Cardiff, and Belfast. Next:
+          Global.
         </p>
       </div>
     </div>

@@ -238,7 +238,7 @@ export const LAUNCH_SEQUENCE = [
 export type MarketPhase = (typeof LAUNCH_SEQUENCE)[number];
 
 /** Live trading is open through this phase of the published launch order. */
-export const CURRENT_LAUNCH_PHASE: MarketPhase = "new_zealand";
+export const CURRENT_LAUNCH_PHASE: MarketPhase = "united_kingdom";
 
 export type AustralianStateCode = "NSW" | "VIC" | "QLD" | "WA" | "SA" | "TAS" | "ACT" | "NT";
 
@@ -270,11 +270,11 @@ export const PUBLIC_ROADMAP = [
     status: "live" as const,
     label: "Live now: Australia & New Zealand",
   },
-  { id: "united_kingdom", status: "next" as const, label: "Next: United Kingdom" },
-  { id: "global", status: "later" as const, label: "Global" },
+  { id: "united_kingdom", status: "live" as const, label: "Live now: United Kingdom" },
+  { id: "global", status: "next" as const, label: "Next: Global" },
 ] as const;
 
-export const LIVE_COUNTRIES = ["Australia", "New Zealand"] as const;
+export const LIVE_COUNTRIES = ["Australia", "New Zealand", "United Kingdom"] as const;
 export type LiveCountry = (typeof LIVE_COUNTRIES)[number];
 
 export const MARKETS: readonly Market[] = [
@@ -486,7 +486,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-GB",
     timezone: "Europe/London",
     phase: "united_kingdom",
-    blurb: "Held until the United Kingdom launch phase opens. Sample listings stay labelled.",
+    blurb: "Live London market for job requests, quotes, and bookings.",
   },
   {
     region: "Manchester",
@@ -495,7 +495,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-GB",
     timezone: "Europe/London",
     phase: "united_kingdom",
-    blurb: "Held northern England market until the United Kingdom launch phase opens.",
+    blurb: "Live northern England market covering Manchester and nearby suburbs.",
   },
   {
     region: "Birmingham",
@@ -504,7 +504,43 @@ export const MARKETS: readonly Market[] = [
     locale: "en-GB",
     timezone: "Europe/London",
     phase: "united_kingdom",
-    blurb: "Held Midlands market until the United Kingdom launch phase opens.",
+    blurb: "Live Midlands market covering Birmingham and nearby suburbs.",
+  },
+  {
+    region: "Edinburgh",
+    country: "United Kingdom",
+    currency: "GBP",
+    locale: "en-GB",
+    timezone: "Europe/London",
+    phase: "united_kingdom",
+    blurb: "Live Scottish capital market covering Edinburgh and nearby towns.",
+  },
+  {
+    region: "Glasgow",
+    country: "United Kingdom",
+    currency: "GBP",
+    locale: "en-GB",
+    timezone: "Europe/London",
+    phase: "united_kingdom",
+    blurb: "Live Scottish market covering Glasgow and nearby suburbs.",
+  },
+  {
+    region: "Cardiff",
+    country: "United Kingdom",
+    currency: "GBP",
+    locale: "en-GB",
+    timezone: "Europe/London",
+    phase: "united_kingdom",
+    blurb: "Live Welsh capital market covering Cardiff and nearby towns.",
+  },
+  {
+    region: "Belfast",
+    country: "United Kingdom",
+    currency: "GBP",
+    locale: "en-GB",
+    timezone: "Europe/London",
+    phase: "united_kingdom",
+    blurb: "Live Northern Ireland market covering Belfast and nearby towns.",
   },
   {
     region: "Wider United Kingdom",
@@ -513,7 +549,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-GB",
     timezone: "Europe/London",
     phase: "united_kingdom",
-    blurb: "Held United Kingdom coverage beyond London, Manchester, and Birmingham.",
+    blurb: "United Kingdom coverage beyond the listed cities, including regional towns.",
   },
   {
     region: "Toronto",
@@ -713,6 +749,10 @@ export function isNewZealandRegion(value: string): boolean {
   return NEW_ZEALAND_REGIONS.includes(value);
 }
 
+export function isUnitedKingdomRegion(value: string): boolean {
+  return UNITED_KINGDOM_REGIONS.includes(value);
+}
+
 export function isLiveCountry(value: string): value is LiveCountry {
   return (LIVE_COUNTRIES as readonly string[]).includes(value);
 }
@@ -764,6 +804,7 @@ export function phaseLabel(phase: MarketPhase): string {
 
 export function quoteCurrencyCopy(phase: MarketPhase): string {
   if (phase === "new_zealand") return "Quotes use New Zealand dollars (NZD).";
+  if (phase === "united_kingdom") return "Quotes use pounds sterling (GBP).";
   if (phase === "nsw" || phase === "australia") return "Quotes use Australian dollars (AUD).";
   return "Quotes use the local currency for this market.";
 }
