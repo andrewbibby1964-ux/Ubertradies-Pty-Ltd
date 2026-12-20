@@ -251,6 +251,26 @@ export const PATHWAYS: Pathway[] = [
         href: "https://www.worksafe.govt.nz/",
         note: "New Zealand workplace health and safety starting point, including energy safety guidance. It does not replace LBP, EWRB, or PGDB registration checks.",
       },
+      {
+        label: "Gas Safe Register",
+        href: "https://www.gassaferegister.co.uk/",
+        note: "United Kingdom starting point for gas work registration. Confirm the engineer's current Gas Safe registration before gas work starts. A search is not an Uber Tradies verification.",
+      },
+      {
+        label: "Competent person scheme — GOV.UK",
+        href: "https://www.gov.uk/guidance/competent-person-scheme-current-schemes-and-how-schemes-are-authorised",
+        note: "United Kingdom starting point for authorised competent person schemes used for some electrical, plumbing, and building work. Membership of a named scheme is not automatic government approval of every job.",
+      },
+      {
+        label: "Health and Safety Executive",
+        href: "https://www.hse.gov.uk/",
+        note: "Great Britain starting point for workplace health and safety duties. Northern Ireland uses separate workplace safety arrangements. It is not an assessment of a specific worksite.",
+      },
+      {
+        label: "CSCS",
+        href: "https://www.cscs.uk.com/",
+        note: "Construction Skills Certification Scheme starting point for site competence cards. A card is not a trade licence and not an Uber Tradies check.",
+      },
     ],
   },
   {

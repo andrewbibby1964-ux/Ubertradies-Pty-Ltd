@@ -148,7 +148,7 @@ export const CLARITY_CARDS = [
   },
   {
     title: "Check the place",
-    body: "Separate country, region, state, province and municipality. In Australia, check the state or territory regulator. In New Zealand, check the relevant body such as LBP, EWRB, PGDB, or WorkSafe New Zealand.",
+    body: "Separate country, region, state, province and municipality. In Australia, check the state or territory regulator. In New Zealand, check the relevant body such as LBP, EWRB, PGDB, or WorkSafe New Zealand. In the United Kingdom, check Gas Safe Register, a competent person scheme, HSE, or CSCS where the work requires it.",
   },
   {
     title: "Check the evidence",

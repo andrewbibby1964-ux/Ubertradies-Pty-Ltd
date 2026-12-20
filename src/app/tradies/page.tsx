@@ -33,7 +33,7 @@ export default async function TradiesPage({
   const stateRegions = state ? regionsForState(state) : [];
   const countryRegions = country ? regionsForCountry(country) : [];
   const defaultRegions =
-    country === "New Zealand"
+    country && country !== "Australia"
       ? countryRegions
       : stateRegions.length > 0
         ? stateRegions
@@ -73,9 +73,12 @@ export default async function TradiesPage({
           {country === "New Zealand"
             ? " Confirm New Zealand licences with LBP, EWRB, PGDB, or WorkSafe New Zealand as the work requires."
             : ""}
+          {country === "United Kingdom"
+            ? " Confirm United Kingdom requirements with Gas Safe Register, a competent person scheme, HSE, or CSCS as the work requires."
+            : ""}
         </p>
       ) : null}
-      {!region && country !== "New Zealand" && state ? (
+      {!region && (!country || country === "Australia") && state ? (
         <p className="notice mt-4">
           Showing live listings for {stateName(state)} ({state}). Sample listings stay labelled.
         </p>
