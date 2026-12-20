@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://ubertradies.site"),
   title: "Uber Tradies — NSW trades marketplace",
   description:
-    "Uber Tradies marketplace for UBERTRADIES PTY LTD (ABN 72 702 459 256). Live job requests, quotes, bookings, and Stripe Checkout for Sydney, Central Coast and Newcastle, NSW, plus a global sample catalogue.",
+    "Uber Tradies marketplace for UBERTRADIES PTY LTD (ABN 72 702 459 256). Live job requests, quotes, and bookings for Sydney, Central Coast and Newcastle, NSW. Stripe Checkout is used once payments are connected. A global sample catalogue is also listed.",
   applicationName: "Uber Tradies",
   alternates: { canonical: "/" },
   appleWebApp: { capable: true, title: "Uber Tradies", statusBarStyle: "default" },
