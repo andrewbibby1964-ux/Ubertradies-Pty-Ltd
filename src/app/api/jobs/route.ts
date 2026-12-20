@@ -1,5 +1,12 @@
 import { withRole, withUser, readJson } from "@/lib/api";
-import { isActiveRegion, isTradeSlug } from "@/lib/constants";
+import {
+  countryForRegion,
+  currencyForRegion,
+  isTradeSlug,
+  isValidJobLocation,
+  timezoneForRegion,
+} from "@/lib/constants";
+import { isWorkMode, normalizeCountry } from "@/lib/geo";
 import { InsufficientCreditsError, spendCredits } from "@/lib/credit-ledger";
 import { jobPostCredits, listingKindForTrade } from "@/lib/credits";
 import { sql, withTransaction } from "@/lib/db";
@@ -41,16 +48,28 @@ export async function POST(request: Request) {
     const title = cleanText(body.title, 120);
     const trade = typeof body.trade === "string" ? body.trade : "";
     const suburb = cleanText(body.suburb, 80);
-    const region = typeof body.region === "string" ? body.region : "";
+    const region = cleanText(body.region, 80);
+    const country = normalizeCountry(typeof body.country === "string" ? body.country : "") || countryForRegion(region);
+    const workMode = isWorkMode(typeof body.workMode === "string" ? body.workMode : "")
+      ? body.workMode
+      : country === "Remote"
+        ? "remote"
+        : country === "Cross-Border"
+          ? "cross_border"
+          : country === "International" || country === "Worldwide"
+            ? "international"
+            : "onsite";
+    const timezone = cleanText(body.timezone, 80) || timezoneForRegion(region, country);
+    const currency = currencyForRegion(region, country);
     const description = cleanMultiline(body.description, 4000);
     const urgency = body.urgency === "urgent" || body.urgency === "this_week" ? body.urgency : "flexible";
     const budgetMin = optionalNumber(body.budgetMin);
     const budgetMax = optionalNumber(body.budgetMax);
     const listingKind = listingKindForTrade(trade, typeof body.listingKind === "string" ? body.listingKind : null);
 
-    if (!title || !isTradeSlug(trade) || !suburb || !isActiveRegion(region) || description.length < 20) {
+    if (!title || !isTradeSlug(trade) || !suburb || !isValidJobLocation(region, country) || description.length < 20) {
       return jsonError(
-        "Title, category, suburb, a live marketplace region, and a description of at least 20 characters are required.",
+        "Title, category, city or suburb, country or remote/cross-border location, and a description of at least 20 characters are required.",
       );
     }
 
@@ -60,10 +79,25 @@ export async function POST(request: Request) {
     try {
       const job = await withTransaction(async (query) => {
         const inserted = await query<Job>(
-          `insert into jobs (customer_id, title, trade_slug, suburb, region, description, budget_min, budget_max, urgency, is_sample)
-           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
+          `insert into jobs (customer_id, title, trade_slug, suburb, region, country, timezone, work_mode, currency, description, budget_min, budget_max, urgency, is_sample)
+           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)
            returning *`,
-          [user.id, title, trade, suburb, region, description, budgetMin, budgetMax, urgency, sampleJob],
+          [
+            user.id,
+            title,
+            trade,
+            suburb,
+            region,
+            country || null,
+            timezone,
+            workMode,
+            currency,
+            description,
+            budgetMin,
+            budgetMax,
+            urgency,
+            sampleJob,
+          ],
         );
         const created = inserted[0];
         if (!created) throw new Error("Could not post job");

@@ -1,6 +1,7 @@
 import { createSession, findUserByEmail, hashPassword, publicUser, resolveSessionViewer } from "@/lib/auth";
 import { sqlOne } from "@/lib/db";
-import { isActiveRegion } from "@/lib/constants";
+import { countryForRegion, isValidJobLocation, timezoneForRegion } from "@/lib/constants";
+import { normalizeCountry } from "@/lib/geo";
 import { handleApiError, rateLimit, readJson } from "@/lib/api";
 import { cleanEmail, cleanText, jsonError, jsonOk } from "@/lib/validate";
 import type { User } from "@/lib/types";
@@ -19,7 +20,13 @@ export async function POST(request: Request) {
     const role = body.role === "tradie" ? "tradie" : body.role === "customer" ? "customer" : "";
     const phone = cleanText(body.phone, 30) || null;
     const suburb = cleanText(body.suburb, 80) || null;
-    const region = typeof body.region === "string" && isActiveRegion(body.region) ? body.region : null;
+    const regionRaw = cleanText(body.region, 80);
+    const country =
+      normalizeCountry(typeof body.country === "string" ? body.country : "") || countryForRegion(regionRaw) || null;
+    const region = regionRaw && isValidJobLocation(regionRaw, country) ? regionRaw : null;
+    const timezone = cleanText(body.timezone, 80) || (region ? timezoneForRegion(region, country) : null);
+    const locale = cleanText(body.locale, 20) || null;
+    const clientType = cleanText(body.clientType, 40) || null;
 
     if (!name || !email || password.length < 8 || !role) {
       return jsonError("Name, email, a password of at least 8 characters, and a role are required.");
@@ -32,10 +39,10 @@ export async function POST(request: Request) {
     const viewer = await resolveSessionViewer(request);
     const passwordHash = await hashPassword(password);
     const user = await sqlOne<User>(
-      `insert into users (email, password_hash, name, role, phone, suburb, region, identity_sub)
-       values ($1, $2, $3, $4, $5, $6, $7, $8)
-       returning id, email, name, role, phone, suburb, region, is_demo`,
-      [email, passwordHash, name, role, phone, suburb, region, viewer?.sub ?? null],
+      `insert into users (email, password_hash, name, role, phone, suburb, region, country, timezone, locale, client_type, identity_sub)
+       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+       returning id, email, name, role, phone, suburb, region, country, timezone, locale, client_type, is_demo`,
+      [email, passwordHash, name, role, phone, suburb, region, country, timezone, locale, clientType, viewer?.sub ?? null],
     );
     if (!user) return jsonError("Could not create account", 500);
     await createSession(user.id, request);

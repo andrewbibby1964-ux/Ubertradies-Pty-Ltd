@@ -180,7 +180,10 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
         </div>
         <h1 className="text-4xl mt-3">{job.title}</h1>
         <p className="muted mt-2">
-          {tradeName(job.trade_slug)} · {job.suburb}, {job.region} · {job.urgency.replace("_", " ")}
+          {tradeName(job.trade_slug)} · {job.suburb}, {job.region}
+          {job.country ? `, ${job.country}` : ""}
+          {job.work_mode && job.work_mode !== "onsite" ? ` · ${job.work_mode.replace("_", " ")}` : ""}
+          {job.timezone ? ` · ${job.timezone}` : ""} · {job.urgency.replace("_", " ")}
         </p>
         <p className="mt-4 leading-7">{job.description}</p>
         <p className="mt-3 font-medium">{moneyRange(job.budget_min, job.budget_max, job.region)}</p>

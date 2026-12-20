@@ -1,4 +1,5 @@
 import { currencyForRegion, localeForRegion } from "./constants";
+import { localeForCountry } from "./geo";
 
 export function money(
   value: string | number | null | undefined,
@@ -16,8 +17,13 @@ export function money(
   }).format(n);
 }
 
-export function moneyForRegion(value: string | number | null | undefined, region?: string | null): string {
-  return money(value, currencyForRegion(region), localeForRegion(region));
+export function moneyForRegion(
+  value: string | number | null | undefined,
+  region?: string | null,
+  country?: string | null,
+  locale?: string | null,
+): string {
+  return money(value, currencyForRegion(region, country), locale || localeForRegion(region, country));
 }
 
 export function moneyRange(
@@ -44,14 +50,22 @@ export function rateRange(
   return `Up to ${moneyForRegion(maxRate ?? 0, region)}/hr`;
 }
 
-export function formatDate(value: string | Date, timeZone = "Australia/Sydney"): string {
+export function formatDate(value: string | Date, timeZone = "Australia/Sydney", locale = "en-AU"): string {
   const d = typeof value === "string" ? new Date(value) : value;
-  return new Intl.DateTimeFormat("en-AU", { dateStyle: "medium", timeZone }).format(d);
+  return new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone }).format(d);
 }
 
-export function formatDateTime(value: string | Date, timeZone = "Australia/Sydney"): string {
+export function formatDateTime(value: string | Date, timeZone = "Australia/Sydney", locale = "en-AU"): string {
   const d = typeof value === "string" ? new Date(value) : value;
-  return new Intl.DateTimeFormat("en-AU", { dateStyle: "medium", timeStyle: "short", timeZone }).format(d);
+  return new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short", timeZone }).format(d);
+}
+
+export function formatNumber(value: number, locale = "en"): string {
+  return new Intl.NumberFormat(locale).format(value);
+}
+
+export function localeFromCountry(country?: string | null): string {
+  return localeForCountry(country);
 }
 
 export function stars(rating: string | number): string {

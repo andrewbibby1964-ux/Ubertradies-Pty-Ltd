@@ -74,9 +74,9 @@ describe("Worldwide launch", () => {
   });
 
   it("publishes the worldwide roadmap", () => {
-    assert.match(launchSequenceCopy(), /Live: Australia & New Zealand/);
-    assert.match(launchSequenceCopy(), /Live: United Kingdom/);
-    assert.match(launchSequenceCopy(), /Live now: worldwide/);
+    assert.match(launchSequenceCopy(), /Worldwide live trading/);
+    assert.match(launchSequenceCopy(), /any country/);
+    assert.doesNotMatch(launchSequenceCopy(), /UK next/);
     assert.equal(PUBLIC_ROADMAP.every((step) => step.status === "live"), true);
     assert.doesNotMatch(launchSequenceCopy(), /Next: United Kingdom/);
   });
@@ -127,8 +127,8 @@ describe("Public operator copy", () => {
     assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /59 633 765 992/);
     assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /structural1964@gmail.com/);
     assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /Structural Landscaping/);
-    assert.match(LIVE_MARKETPLACE_NOTICE, /worldwide/);
-    assert.match(LIVE_MARKETPLACE_NOTICE, /United Kingdom/);
+    assert.match(LIVE_MARKETPLACE_NOTICE, /worldwide live trading/);
+    assert.match(LIVE_MARKETPLACE_NOTICE, /any country/);
     assert.match(LIVE_MARKETPLACE_NOTICE, /AUD or NZD/);
     assert.match(LIVE_MARKETPLACE_NOTICE, /directly between the parties/);
     assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /once payments are connected/);

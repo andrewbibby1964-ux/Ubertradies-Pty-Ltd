@@ -23,7 +23,7 @@ describe("SEO metadata helpers", () => {
     assert.match(seoSource, /\/tradies\?q=\{search_term_string\}/);
     assert.match(seoSource, /OPERATOR\.legalName/);
     assert.match(seoSource, /OPERATOR\.contactEmail/);
-    assert.match(seoSource, /"Australia", "New Zealand"/);
+    assert.match(seoSource, /Worldwide/);
   });
 
   it("keeps utility pages out of the public sitemap and adds lastmod", () => {
@@ -32,7 +32,9 @@ describe("SEO metadata helpers", () => {
     assert.match(seoSource, /"\/tradies"/);
     assert.match(seoSource, /"\/markets"/);
     assert.match(seoSource, /"\/categories"/);
-    for (const path of ["/login", "/register", "/readiness", "/launch-status", "/secretary"]) {
+    assert.match(seoSource, /"\/readiness"/);
+    assert.match(seoSource, /"\/launch-status"/);
+    for (const path of ["/login", "/register", "/secretary"]) {
       assert.match(seoSource, new RegExp(`"${path}"`));
       assert.doesNotMatch(
         seoSource.slice(seoSource.indexOf("PUBLIC_SITEMAP_PATHS"), seoSource.indexOf("EXCLUDED_SITEMAP_PATHS")),

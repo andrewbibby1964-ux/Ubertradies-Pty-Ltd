@@ -4,7 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { DemoSwitcher } from "./DemoSwitcher";
+import { LanguageSelector } from "./LanguageSelector";
 import { LogoutButton } from "./LogoutButton";
+import { useI18n } from "./I18nProvider";
 
 type HeaderUser = {
   role: string;
@@ -13,6 +15,7 @@ type HeaderUser = {
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const { t } = useI18n();
   const authPage = pathname === "/login" || pathname === "/register";
   const [user, setUser] = useState<HeaderUser | null>(null);
   const [operator, setOperator] = useState(false);
@@ -41,40 +44,49 @@ export function SiteHeader() {
     };
   }, [pathname]);
 
+  const links = [
+    { href: "/tradies", label: t("navFindProviders") },
+    { href: "/markets", label: t("navMarkets") },
+    { href: "/categories", label: t("navCategories") },
+    { href: "/how-it-works", label: t("navHowItWorks") },
+    { href: "/safety", label: t("navSafety") },
+    { href: "/readiness", label: t("navReadiness") },
+    { href: "/pathways", label: t("navPathways") },
+    { href: "/secretary", label: t("navSecretary") },
+    { href: "/payments", label: t("navCredits") },
+  ];
+
   return (
     <header className="border-b border-[var(--line)] bg-[rgba(255,253,249,0.92)] backdrop-blur sticky top-0 z-30">
       <div className={`shell flex flex-col ${authPage ? "py-2 gap-2" : "py-3 gap-3"}`}>
-        <div className="flex items-center justify-between gap-3">
-          <Link href="/" className="flex items-center gap-2 no-underline">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--forest)] text-white font-bold">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Link href="/" className="flex min-w-0 items-center gap-2 no-underline">
+            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--forest)] text-white font-bold">
               UT
             </span>
-            <span>
+            <span className="min-w-0">
               <span className="display block text-lg leading-none">Uber Tradies</span>
-              <span className="text-xs muted">UBERTRADIES PTY LTD</span>
+              <span className="hidden text-xs muted sm:inline">UBERTRADIES PTY LTD</span>
             </span>
           </Link>
-          <nav className="hidden md:flex items-center gap-4 text-sm font-medium">
-            <Link href="/tradies">Find providers</Link>
-            <Link href="/markets">Markets</Link>
-            <Link href="/categories">Categories</Link>
-            <Link href="/how-it-works">How it works</Link>
-            <Link href="/safety">Safety</Link>
-            <Link href="/readiness">Readiness</Link>
-            <Link href="/pathways">Pathways</Link>
-            <Link href="/secretary">Secretary</Link>
-            <Link href="/payments">Credits</Link>
+          <nav className="hidden xl:flex items-center gap-3 text-sm font-medium" aria-label="Primary">
+            {links.map((link) => (
+              <Link key={link.href} href={link.href} className="whitespace-nowrap">
+                {link.label}
+              </Link>
+            ))}
           </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <LanguageSelector />
             {operator ? (
-              <Link href="/admin" className="btn btn-primary !py-2 !px-3 text-sm">
-                Operator
+              <Link href="/admin" className="btn btn-primary !py-2 !px-3 text-sm whitespace-nowrap">
+                {t("navOperator")}
               </Link>
             ) : null}
             {user ? (
               <>
-                <Link href="/dashboard" className="btn btn-forest !py-2 !px-3 text-sm">
-                  Dashboard
+                <Link href="/dashboard" className="btn btn-forest !py-2 !px-3 text-sm whitespace-nowrap">
+                  {t("navDashboard")}
                 </Link>
                 <LogoutButton />
               </>
@@ -82,33 +94,29 @@ export function SiteHeader() {
               <>
                 <Link
                   href="/login"
-                  className={`btn btn-ghost !py-2 !px-3 text-sm${pathname === "/login" ? " is-active" : ""}`}
+                  className={`btn btn-ghost !py-2 !px-2.5 sm:!px-3 text-sm whitespace-nowrap${pathname === "/login" ? " is-active" : ""}`}
                   aria-current={pathname === "/login" ? "page" : undefined}
                 >
-                  Sign in
+                  {t("navSignIn")}
                 </Link>
                 <Link
                   href="/register"
-                  className={`btn btn-primary !py-2 !px-3 text-sm${pathname === "/register" ? " is-active" : ""}`}
+                  className={`btn btn-primary !py-2 !px-2.5 sm:!px-3 text-sm whitespace-nowrap${pathname === "/register" ? " is-active" : ""}`}
                   aria-current={pathname === "/register" ? "page" : undefined}
                 >
-                  Join
+                  {t("navJoin")}
                 </Link>
               </>
             )}
           </div>
         </div>
         <div className={`flex flex-col gap-2 md:flex-row md:items-center md:justify-between${authPage ? " md:hidden" : ""}`}>
-          <nav className="flex md:hidden flex-wrap gap-3 text-sm font-medium">
-            <Link href="/tradies">Find providers</Link>
-            <Link href="/markets">Markets</Link>
-            <Link href="/categories">Categories</Link>
-            <Link href="/how-it-works">How it works</Link>
-            <Link href="/safety">Safety</Link>
-            <Link href="/readiness">Readiness</Link>
-            <Link href="/pathways">Pathways</Link>
-            <Link href="/secretary">Secretary</Link>
-            <Link href="/payments">Credits</Link>
+          <nav className="flex xl:hidden flex-wrap gap-3 text-sm font-medium" aria-label="Primary mobile">
+            {links.map((link) => (
+              <Link key={link.href} href={link.href}>
+                {link.label}
+              </Link>
+            ))}
           </nav>
           {(!user || user.isDemo) && !authPage ? <DemoSwitcher currentRole={user?.role} /> : null}
         </div>

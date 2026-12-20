@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
-import { LaunchRegionOptions } from "@/components/RegionOptions";
+import { LocationFields } from "@/components/LocationFields";
 import { CategoryOptions } from "@/components/CategoryOptions";
-import { TRADES, URGENCY, currencyForRegion, isActiveRegion } from "@/lib/constants";
+import { TRADES, URGENCY, countryForRegion, currencyForRegion, isActiveRegion } from "@/lib/constants";
 import { jobPostCredits, listingKindForTrade, type ListingKind } from "@/lib/credits";
 
 type JobDraft = {
@@ -83,6 +83,9 @@ export default function NewJobPage() {
         trade: form.get("trade"),
         suburb: form.get("suburb"),
         region: form.get("region"),
+        country: form.get("country"),
+        timezone: form.get("timezone"),
+        workMode: form.get("workMode"),
         description: form.get("description"),
         budgetMin: form.get("budgetMin"),
         budgetMax: form.get("budgetMax"),
@@ -104,10 +107,11 @@ export default function NewJobPage() {
     <div className="shell py-10 max-w-2xl">
       <h1 className="text-4xl">Post a job</h1>
       <p className="muted mt-2 leading-7">
-        Post a live job request for lawful work in an opened marketplace region worldwide, including Australia, New
-        Zealand, the United Kingdom, Canada, the United States, and listed world markets. Customers can ask for a
-        tradesperson, trainer, nurse, doctor, engineer, broker, lender, NDIS provider, or another provider. Sample demo
-        jobs are never charged. A live job uses platform credits. Job payments are settled directly with the provider.
+        Post a live job or service request from any country, including remote, cross-border, and international work.
+        Homeowners, businesses, institutions, and government procurement teams can ask for a tradesperson, labourer,
+        apprentice, trainer, nurse, doctor, lawyer, engineer, or another provider. Providers in any other country can
+        view and quote. Sample demo jobs are never charged. A live job uses platform credits. Job payments are settled
+        directly with the provider.
       </p>
       {!ready && !error ? <p className="mt-6 muted">Checking your account…</p> : null}
       {error ? (
@@ -164,23 +168,15 @@ export default function NewJobPage() {
               : `This live listing uses ${creditsRequired} credit${creditsRequired === 1 ? "" : "s"}. Balance: ${creditBalance ?? 0}.`}{" "}
             <Link href="/payments">Buy credits</Link> if the balance is low.
           </p>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <label className="field">
-              <span>Suburb</span>
-              <input className="input" name="suburb" required defaultValue={draft?.suburb ?? ""} />
-            </label>
-            <label className="field">
-              <span>Region</span>
-              <select
-                className="input"
-                name="region"
-                defaultValue={draft?.region || accountRegion}
-                onChange={(event) => setRegion(event.target.value)}
-              >
-                <LaunchRegionOptions />
-              </select>
-            </label>
-          </div>
+          <label className="field">
+            <span>Suburb, site, or street area</span>
+            <input className="input" name="suburb" required defaultValue={draft?.suburb ?? ""} />
+          </label>
+          <LocationFields
+            defaultCountry={countryForRegion(draft?.region || accountRegion) || "Australia"}
+            defaultRegion={draft?.region || accountRegion}
+            onRegionChange={(nextRegion) => setRegion(nextRegion)}
+          />
           <label className="field">
             <span>Description</span>
             <textarea

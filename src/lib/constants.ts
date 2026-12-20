@@ -1,10 +1,21 @@
+import {
+  MARKETPLACE_COUNTRIES,
+  currencyForCountry,
+  isSpecialLocation,
+  isSupportedCountry,
+  localeForCountry,
+  normalizeCountry,
+  timezoneForCountry,
+} from "./geo";
+
 export const CATEGORY_GROUPS = [
-  { id: "trade", label: "Trades" },
-  { id: "training", label: "Training and education" },
+  { id: "trade", label: "Trades and construction" },
+  { id: "labour", label: "Labourers and apprentices" },
+  { id: "training", label: "Educators, trainers, and RTOs" },
   { id: "health", label: "Health and care" },
   { id: "ndis", label: "NDIS and disability support" },
   { id: "engineering", label: "Engineering and design" },
-  { id: "professional", label: "Professional services" },
+  { id: "professional", label: "Licensed professionals and specialists" },
   { id: "finance", label: "Insurance, broking, and lending" },
   { id: "business", label: "Business and other skills" },
 ] as const;
@@ -22,6 +33,20 @@ export const TRADES = [
   { slug: "hvac", name: "HVAC", blurb: "Split systems, ducted air, servicing and replacement.", group: "trade" },
   { slug: "solar", name: "Solar & Energy", blurb: "Solar PV, batteries, switchboard upgrades.", group: "trade" },
   { slug: "civil", name: "Civil & Earthworks", blurb: "Excavation, drainage, site cuts, driveways.", group: "trade" },
+  { slug: "mechanics", name: "Mechanics", blurb: "Vehicle, plant, and equipment servicing and repair.", group: "trade" },
+  { slug: "welding", name: "Welding & Fabrication", blurb: "Structural welding, metal fabrication, and site repairs.", group: "trade" },
+  {
+    slug: "general-labour",
+    name: "General Labourers",
+    blurb: "General labour, site hands, and trade assistants for lawful site work.",
+    group: "labour",
+  },
+  {
+    slug: "apprentices",
+    name: "Apprentices & Trainees",
+    blurb: "Apprentices, trainees, and people seeking supervised trade experience.",
+    group: "labour",
+  },
   {
     slug: "nurse-education",
     name: "Nurse & Health Education",
@@ -216,14 +241,15 @@ export const TRADES = [
   },
 ] as const;
 
-export const TRADE_SLUGS = TRADES.filter((item) => item.group === "trade").map((item) => item.slug);
+export const TRADE_SLUGS = TRADES.filter((item) => item.group === "trade" || item.group === "labour").map((item) => item.slug);
+export const LABOUR_SLUGS = TRADES.filter((item) => item.group === "labour").map((item) => item.slug);
 export const TRAINING_SLUGS = TRADES.filter((item) => item.group === "training").map((item) => item.slug);
 export const NDIS_SLUGS = TRADES.filter((item) => item.group === "ndis").map((item) => item.slug);
 export const WIDER_PROVIDER_SLUGS = TRADES.filter(
-  (item) => item.group !== "trade" && item.group !== "training" && item.group !== "ndis",
+  (item) => item.group !== "trade" && item.group !== "labour" && item.group !== "training" && item.group !== "ndis",
 ).map((item) => item.slug);
 
-export type CurrencyCode = "AUD" | "NZD" | "GBP" | "CAD" | "USD" | "SGD" | "AED" | "HKD";
+export type CurrencyCode = string;
 
 export const LAUNCH_SEQUENCE = [
   "nsw",
@@ -266,26 +292,16 @@ export const AUSTRALIAN_STATES: readonly { code: AustralianStateCode; name: stri
 
 export const PUBLIC_ROADMAP = [
   {
-    id: "australia_new_zealand",
+    id: "worldwide_live",
     status: "live" as const,
-    label: "Live: Australia & New Zealand",
+    label: "Worldwide live trading",
   },
-  { id: "united_kingdom", status: "live" as const, label: "Live: United Kingdom" },
-  { id: "global", status: "live" as const, label: "Live now: worldwide" },
+  { id: "cross_border", status: "live" as const, label: "Cross-border jobs and quotes" },
+  { id: "multilingual", status: "live" as const, label: "Multilingual marketplace access" },
 ] as const;
 
-export const LIVE_COUNTRIES = [
-  "Australia",
-  "New Zealand",
-  "United Kingdom",
-  "Canada",
-  "United States",
-  "Singapore",
-  "United Arab Emirates",
-  "Hong Kong",
-  "Worldwide",
-] as const;
-export type LiveCountry = (typeof LIVE_COUNTRIES)[number];
+export const LIVE_COUNTRIES = MARKETPLACE_COUNTRIES;
+export type LiveCountry = string;
 
 export const MARKETS: readonly Market[] = [
   {
@@ -607,6 +623,96 @@ export const MARKETS: readonly Market[] = [
     blurb: "Live Hong Kong market for job requests, quotes, and bookings.",
   },
   {
+    region: "Paris",
+    country: "France",
+    currency: "EUR",
+    locale: "fr-FR",
+    timezone: "Europe/Paris",
+    phase: "world",
+    blurb: "Live France market for job requests, quotes, and bookings.",
+  },
+  {
+    region: "Berlin",
+    country: "Germany",
+    currency: "EUR",
+    locale: "de-DE",
+    timezone: "Europe/Berlin",
+    phase: "world",
+    blurb: "Live Germany market for job requests, quotes, and bookings.",
+  },
+  {
+    region: "Madrid",
+    country: "Spain",
+    currency: "EUR",
+    locale: "es-ES",
+    timezone: "Europe/Madrid",
+    phase: "world",
+    blurb: "Live Spain market for job requests, quotes, and bookings.",
+  },
+  {
+    region: "Mumbai",
+    country: "India",
+    currency: "INR",
+    locale: "en-IN",
+    timezone: "Asia/Kolkata",
+    phase: "world",
+    blurb: "Live India market for job requests, quotes, and bookings.",
+  },
+  {
+    region: "Tokyo",
+    country: "Japan",
+    currency: "JPY",
+    locale: "ja-JP",
+    timezone: "Asia/Tokyo",
+    phase: "world",
+    blurb: "Live Japan market for job requests, quotes, and bookings.",
+  },
+  {
+    region: "Johannesburg",
+    country: "South Africa",
+    currency: "ZAR",
+    locale: "en-ZA",
+    timezone: "Africa/Johannesburg",
+    phase: "world",
+    blurb: "Live South Africa market for job requests, quotes, and bookings.",
+  },
+  {
+    region: "São Paulo",
+    country: "Brazil",
+    currency: "BRL",
+    locale: "pt-BR",
+    timezone: "America/Sao_Paulo",
+    phase: "world",
+    blurb: "Live Brazil market for job requests, quotes, and bookings.",
+  },
+  {
+    region: "Remote",
+    country: "Remote",
+    currency: "USD",
+    locale: "en",
+    timezone: "UTC",
+    phase: "world",
+    blurb: "Remote work that can be delivered across locations and time zones.",
+  },
+  {
+    region: "Cross-Border",
+    country: "Cross-Border",
+    currency: "USD",
+    locale: "en",
+    timezone: "UTC",
+    phase: "world",
+    blurb: "Cross-border requests that can be viewed and quoted from another country.",
+  },
+  {
+    region: "International",
+    country: "International",
+    currency: "USD",
+    locale: "en",
+    timezone: "UTC",
+    phase: "world",
+    blurb: "International requests open to providers in any country.",
+  },
+  {
     region: "Worldwide",
     country: "Worldwide",
     currency: "USD",
@@ -724,21 +830,53 @@ export function isNewZealandRegion(value: string): boolean {
 }
 
 export function isLiveCountry(value: string): value is LiveCountry {
-  return (LIVE_COUNTRIES as readonly string[]).includes(value);
+  return isSupportedCountry(value) || (LIVE_COUNTRIES as readonly string[]).includes(value);
 }
 
 export function regionsForCountry(country: string): string[] {
-  return MARKETS.filter((market) => market.country === country && isLivePhase(market.phase)).map(
+  const normalized = normalizeCountry(country) || country;
+  return MARKETS.filter((market) => market.country === normalized && isLivePhase(market.phase)).map(
     (market) => market.region,
   );
 }
 
 export function isActiveRegion(value: string): boolean {
-  return LIVE_REGIONS.includes(value);
+  const region = value.trim();
+  if (!region) return false;
+  if (LIVE_REGIONS.includes(region) || isSpecialLocation(region) || isSupportedCountry(region)) return true;
+  return region.length >= 2 && region.length <= 80;
 }
 
-export function currencyForRegion(region: string | null | undefined): CurrencyCode {
-  return marketForRegion(region ?? "")?.currency ?? "AUD";
+export function isValidJobLocation(region: string, country?: string | null): boolean {
+  const city = region.trim();
+  const nation = normalizeCountry(country) || (country ?? "").trim();
+  if (!city) return false;
+  if (isSpecialLocation(city) || isSpecialLocation(nation)) return true;
+  if (nation && isSupportedCountry(nation) && city.length >= 2 && city.length <= 80) return true;
+  return isActiveRegion(city);
+}
+
+export function countryForRegion(region: string | null | undefined, country?: string | null): string {
+  const explicit = normalizeCountry(country);
+  if (explicit) return explicit;
+  const market = marketForRegion(region ?? "");
+  if (market) return market.country;
+  if (isSupportedCountry(region)) return normalizeCountry(region);
+  return "";
+}
+
+export function currencyForRegion(region: string | null | undefined, country?: string | null): CurrencyCode {
+  const market = marketForRegion(region ?? "");
+  if (market) return market.currency;
+  const nation = countryForRegion(region, country);
+  if (nation) return currencyForCountry(nation);
+  return "USD";
+}
+
+export function timezoneForRegion(region: string | null | undefined, country?: string | null): string {
+  const market = marketForRegion(region ?? "");
+  if (market) return market.timezone;
+  return timezoneForCountry(countryForRegion(region, country) || country);
 }
 
 export function currenciesForRegions(regions: readonly string[]): CurrencyCode[] {
@@ -758,8 +896,10 @@ export function stripeCurrencyForRegion(region: string | null | undefined): stri
   return currencyForRegion(region).toLowerCase();
 }
 
-export function localeForRegion(region: string | null | undefined): string {
-  return marketForRegion(region ?? "")?.locale ?? "en-AU";
+export function localeForRegion(region: string | null | undefined, country?: string | null): string {
+  const market = marketForRegion(region ?? "");
+  if (market) return market.locale;
+  return localeForCountry(countryForRegion(region, country) || country);
 }
 
 export function phaseLabel(phase: MarketPhase): string {
@@ -779,7 +919,7 @@ export function quoteCurrencyCopy(phase: MarketPhase): string {
 }
 
 export function launchSequenceCopy(): string {
-  return PUBLIC_ROADMAP.map((step) => step.label).join(" → ");
+  return "Worldwide live trading. Anyone in any country can post a job or service request, and providers in any other country can view and quote.";
 }
 
 export function stateName(code: AustralianStateCode): string {

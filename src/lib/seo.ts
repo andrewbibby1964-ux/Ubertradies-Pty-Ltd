@@ -6,9 +6,9 @@ export const SITE_NAME = "Uber Tradies";
 export const SITE_LAST_MODIFIED = "2026-12-20";
 
 export const HOME_TITLE =
-  "Uber Tradies — worldwide marketplace for lawful skills, trades, and professions";
+  "Uber Tradies — global labour, skills, trades, training and professional services marketplace";
 export const HOME_DESCRIPTION =
-  "Uber Tradies marketplace for UBERTRADIES PTY LTD (ABN 72 702 459 256). Anyone offering lawful work can list a skill, trade, profession, or business, including legal NDIS work in Australia. Live job requests, quotes, and bookings launched first in NSW and are now open worldwide. Stripe Checkout collects platform credits and fees. Job settlements stay off-platform.";
+  "Uber Tradies is the global labour, skills, trades, training and professional services marketplace operated by UBERTRADIES PTY LTD (ABN 72 702 459 256). Anyone in any country can post a job or list lawful work. Providers self-declare credentials. Stripe Checkout collects platform credits. Job settlements stay off-platform.";
 
 export const PUBLIC_SITEMAP_PATHS = [
   "/",
@@ -21,6 +21,8 @@ export const PUBLIC_SITEMAP_PATHS = [
   "/payments",
   "/pathways",
   "/safety",
+  "/readiness",
+  "/launch-status",
   "/terms",
   "/privacy",
 ] as const;
@@ -28,9 +30,9 @@ export const PUBLIC_SITEMAP_PATHS = [
 export const EXCLUDED_SITEMAP_PATHS = [
   "/login",
   "/register",
-  "/readiness",
-  "/launch-status",
   "/secretary",
+  "/dashboard",
+  "/admin",
 ] as const;
 
 type PageMetadataInput = {
@@ -86,7 +88,7 @@ export function homepageJsonLd() {
         legalName: OPERATOR.legalName,
         url: SITE_URL,
         email: OPERATOR.contactEmail,
-        areaServed: ["Australia", "New Zealand"],
+        areaServed: "Worldwide",
         identifier: [
           { "@type": "PropertyValue", "name": "ABN", value: OPERATOR.abn },
           { "@type": "PropertyValue", "name": "ACN", value: OPERATOR.acn },
@@ -98,6 +100,7 @@ export function homepageJsonLd() {
         name: SITE_NAME,
         url: SITE_URL,
         publisher: { "@id": `${SITE_URL}/#organization` },
+        inLanguage: ["en", "es", "fr", "de", "pt", "ar", "zh-Hans", "hi", "ja"],
         potentialAction: {
           "@type": "SearchAction",
           target: {
@@ -106,6 +109,25 @@ export function homepageJsonLd() {
           },
           "query-input": "required name=search_term_string",
         },
+      },
+      {
+        "@type": "Service",
+        "@id": `${SITE_URL}/#service`,
+        name: "Uber Tradies marketplace",
+        serviceType: "Labour, skills, trades, training and professional services marketplace",
+        provider: { "@id": `${SITE_URL}/#organization` },
+        areaServed: "Worldwide",
+        url: SITE_URL,
+        description: HOME_DESCRIPTION,
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${SITE_URL}/#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Find providers", item: `${SITE_URL}/tradies` },
+          { "@type": "ListItem", position: 3, name: "Markets", item: `${SITE_URL}/markets` },
+        ],
       },
     ],
   };

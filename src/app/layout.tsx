@@ -1,20 +1,24 @@
 import type { Metadata } from "next";
 import { Fraunces, Outfit } from "next/font/google";
+import { cookies } from "next/headers";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { I18nProvider } from "@/components/I18nProvider";
 import { InstallAppBar } from "@/components/InstallAppBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SkipLink } from "@/components/SkipLink";
+import { LOCALE_COOKIE, localeMeta, normalizeLocale } from "@/lib/i18n/locales";
 import { HOME_DESCRIPTION, HOME_TITLE, SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const outfit = Outfit({
   variable: "--font-outfit",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
 });
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
 });
 
 export const metadata: Metadata = {
@@ -27,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: HOME_TITLE,
     description:
-      "List a lawful skill, trade, profession, or business, or post a job and compare quotes. Live at https://ubertradies.site.",
+      "The global labour, skills, trades, training and professional services marketplace. Live at https://ubertradies.site.",
     siteName: SITE_NAME,
     type: "website",
     locale: "en_AU",
@@ -36,7 +40,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: HOME_TITLE,
     description:
-      "List a lawful skill, trade, profession, or business, or post a job and compare quotes. Live at https://ubertradies.site.",
+      "The global labour, skills, trades, training and professional services marketplace. Live at https://ubertradies.site.",
   },
   applicationName: SITE_NAME,
   appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "default" },
@@ -45,15 +49,22 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const jar = await cookies();
+  const locale = normalizeLocale(jar.get(LOCALE_COOKIE)?.value);
+  const meta = localeMeta(locale);
+
   return (
-    <html lang="en-AU">
+    <html lang={meta.htmlLang} dir={meta.dir}>
       <body className={`${outfit.variable} ${fraunces.variable} antialiased`}>
-        <SiteHeader />
-        <InstallAppBar />
-        <main>{children}</main>
-        <SiteFooter />
-        <SpeedInsights />
+        <I18nProvider initialLocale={locale}>
+          <SkipLink />
+          <SiteHeader />
+          <InstallAppBar />
+          <main id="main-content">{children}</main>
+          <SiteFooter />
+          <SpeedInsights />
+        </I18nProvider>
       </body>
     </html>
   );

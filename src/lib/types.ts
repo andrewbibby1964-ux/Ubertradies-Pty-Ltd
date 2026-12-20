@@ -8,6 +8,10 @@ export type User = {
   phone: string | null;
   suburb: string | null;
   region: string | null;
+  country?: string | null;
+  timezone?: string | null;
+  locale?: string | null;
+  client_type?: string | null;
   is_demo: boolean;
   identity_sub?: string | null;
 };
@@ -29,6 +33,10 @@ export type TradieCard = {
   trades: string[];
   regions: string[];
   suburbs: string[];
+  country?: string | null;
+  languages?: string[];
+  work_modes?: string[];
+  rate_currency?: string | null;
 };
 
 export type TradieProfile = TradieCard & {
@@ -50,6 +58,10 @@ export type Job = {
   trade_slug: string;
   suburb: string;
   region: string;
+  country?: string | null;
+  timezone?: string | null;
+  work_mode?: string | null;
+  currency?: string | null;
   description: string;
   budget_min: string | null;
   budget_max: string | null;

@@ -4,6 +4,7 @@ import type { Job, Message, Quote, Review, TradieCard, TradieProfile } from "./t
 const TRADIE_SELECT = `
   p.id, p.user_id, p.business_name, p.bio, p.hourly_rate_min, p.hourly_rate_max, p.callout_fee,
   p.verification_status, p.availability, p.rating_avg, p.review_count, p.is_sample, p.listing_status,
+  p.country, p.languages, p.work_modes, p.rate_currency,
   coalesce(array_agg(distinct t.trade_slug) filter (where t.trade_slug is not null), '{}') as trades,
   coalesce(array_agg(distinct a.region) filter (where a.region is not null), '{}') as regions,
   coalesce(array_agg(distinct a.suburb) filter (where a.suburb is not null), '{}') as suburbs
@@ -20,6 +21,8 @@ function mapTradie(row: TradieCard): TradieCard {
     trades: asStringArray(row.trades),
     regions: asStringArray(row.regions),
     suburbs: asStringArray(row.suburbs),
+    languages: asStringArray(row.languages),
+    work_modes: asStringArray(row.work_modes),
   };
 }
 
@@ -28,6 +31,9 @@ export async function listTradies(filters: {
   trades?: string[];
   region?: string;
   regions?: string[];
+  country?: string;
+  language?: string;
+  workMode?: string;
   availability?: string;
   minRating?: number;
   q?: string;
@@ -64,7 +70,9 @@ export async function listTradies(filters: {
   }
   if (filters.region) {
     params.push(filters.region);
-    clauses.push(`exists (select 1 from tradie_service_areas aa where aa.tradie_id = p.id and aa.region = $${params.length})`);
+    clauses.push(
+      `exists (select 1 from tradie_service_areas aa where aa.tradie_id = p.id and (aa.region = $${params.length} or aa.country = $${params.length}))`,
+    );
   } else if (filters.regions && filters.regions.length > 0) {
     const placeholders = filters.regions.map((region) => {
       params.push(region);
@@ -73,6 +81,33 @@ export async function listTradies(filters: {
     clauses.push(
       `exists (select 1 from tradie_service_areas aa where aa.tradie_id = p.id and aa.region in (${placeholders.join(", ")}))`,
     );
+  }
+  if (filters.country) {
+    params.push(filters.country);
+    clauses.push(`(
+      p.country = $${params.length}
+      or exists (
+        select 1 from tradie_service_areas aa
+        where aa.tradie_id = p.id
+          and (aa.country = $${params.length} or aa.region = $${params.length})
+      )
+      or exists (
+        select 1 from tradie_service_areas aa
+        where aa.tradie_id = p.id
+          and aa.region in ('Remote', 'Cross-Border', 'International', 'Worldwide')
+      )
+    )`);
+  }
+  if (filters.language) {
+    params.push(filters.language);
+    clauses.push(`$${params.length} = any(p.languages)`);
+  }
+  if (filters.workMode) {
+    params.push(filters.workMode);
+    clauses.push(`(
+      $${params.length} = any(p.work_modes)
+      or exists (select 1 from tradie_service_areas aa where aa.tradie_id = p.id and aa.work_mode = $${params.length})
+    )`);
   }
   if (filters.availability) {
     params.push(filters.availability);
@@ -148,7 +183,12 @@ export async function listJobsForCustomer(customerId: string): Promise<Job[]> {
   );
 }
 
-export async function listOpenJobs(filters: { trade?: string; region?: string; matchingTradieId?: string }): Promise<Job[]> {
+export async function listOpenJobs(filters: {
+  trade?: string;
+  region?: string;
+  country?: string;
+  matchingTradieId?: string;
+}): Promise<Job[]> {
   const clauses = ["j.status in ('Open', 'Quoted')"];
   const params: unknown[] = [];
   if (filters.trade) {
@@ -159,10 +199,13 @@ export async function listOpenJobs(filters: { trade?: string; region?: string; m
     params.push(filters.region);
     clauses.push(`j.region = $${params.length}`);
   }
+  if (filters.country) {
+    params.push(filters.country);
+    clauses.push(`(j.country = $${params.length} or j.region = $${params.length})`);
+  }
   if (filters.matchingTradieId) {
     params.push(filters.matchingTradieId);
     clauses.push(`exists (select 1 from tradie_trades tt where tt.tradie_id = $${params.length} and tt.trade_slug = j.trade_slug)`);
-    clauses.push(`exists (select 1 from tradie_service_areas aa where aa.tradie_id = $${params.length} and aa.region = j.region)`);
   }
   return sql<Job>(
     `select j.*, u.name as customer_name,
@@ -269,9 +312,8 @@ export async function tradieMatchesJob(tradieProfileId: string, job: Job): Promi
      from tradie_profiles p
      where p.id = $1
        and p.listing_status = 'active'
-       and exists (select 1 from tradie_trades t where t.tradie_id = p.id and t.trade_slug = $2)
-       and exists (select 1 from tradie_service_areas a where a.tradie_id = p.id and a.region = $3)`,
-    [tradieProfileId, job.trade_slug, job.region],
+       and exists (select 1 from tradie_trades t where t.tradie_id = p.id and t.trade_slug = $2)`,
+    [tradieProfileId, job.trade_slug],
   );
   return Boolean(row);
 }

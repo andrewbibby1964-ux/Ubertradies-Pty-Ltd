@@ -15,7 +15,9 @@ export function TradieCard({ tradie }: { tradie: TradieCardType }) {
       <h3 className="text-xl leading-tight">{tradie.business_name}</h3>
       <p className="muted text-sm mt-2 line-clamp-3">{tradie.bio}</p>
       <p className="mt-3 text-sm font-medium">{tradie.trades.map(tradeName).join(" · ")}</p>
-      <p className="muted text-sm mt-1">{tradie.regions.join(" · ")}</p>
+      <p className="muted text-sm mt-1">
+        {[tradie.country, tradie.regions.join(" · "), tradie.languages?.slice(0, 3).join(", ")].filter(Boolean).join(" · ")}
+      </p>
       <div className="mt-4 flex items-center justify-between text-sm">
         <span>
           {sharedCurrencyRegion(tradie.regions)
