@@ -11,6 +11,7 @@ const paths = [
   "/jobs/new",
   "/payments",
   "/pathways",
+  "/readiness",
   "/safety",
   "/secretary",
   "/launch-status",

@@ -238,7 +238,9 @@ export const LAUNCH_SEQUENCE = [
 export type MarketPhase = (typeof LAUNCH_SEQUENCE)[number];
 
 /** Live trading is open through this phase of the published launch order. */
-export const CURRENT_LAUNCH_PHASE: MarketPhase = "world";
+export const CURRENT_LAUNCH_PHASE: MarketPhase = "australia";
+
+export type AustralianStateCode = "NSW" | "VIC" | "QLD" | "WA" | "SA" | "TAS" | "ACT" | "NT";
 
 export type Market = {
   region: string;
@@ -248,7 +250,30 @@ export type Market = {
   timezone: string;
   phase: MarketPhase;
   blurb: string;
+  state?: AustralianStateCode;
 };
+
+export const AUSTRALIAN_STATES: readonly { code: AustralianStateCode; name: string }[] = [
+  { code: "NSW", name: "New South Wales" },
+  { code: "VIC", name: "Victoria" },
+  { code: "QLD", name: "Queensland" },
+  { code: "WA", name: "Western Australia" },
+  { code: "SA", name: "South Australia" },
+  { code: "TAS", name: "Tasmania" },
+  { code: "ACT", name: "Australian Capital Territory" },
+  { code: "NT", name: "Northern Territory" },
+] as const;
+
+export const PUBLIC_ROADMAP = [
+  {
+    id: "australia",
+    status: "live" as const,
+    label: "Live now: Australia-wide (NSW, VIC, QLD, WA, SA, TAS, ACT, NT)",
+  },
+  { id: "new_zealand", status: "next" as const, label: "Next: New Zealand" },
+  { id: "united_kingdom", status: "later" as const, label: "Then: United Kingdom" },
+  { id: "global", status: "later" as const, label: "Global" },
+] as const;
 
 export const MARKETS: readonly Market[] = [
   {
@@ -258,6 +283,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-AU",
     timezone: "Australia/Sydney",
     phase: "nsw",
+    state: "NSW",
     blurb: "Primary live marketplace area for job requests, quotes, and bookings.",
   },
   {
@@ -267,6 +293,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-AU",
     timezone: "Australia/Sydney",
     phase: "nsw",
+    state: "NSW",
     blurb: "NSW coastal launch area covering Gosford, Terrigal, and Wyong samples.",
   },
   {
@@ -276,6 +303,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-AU",
     timezone: "Australia/Sydney",
     phase: "nsw",
+    state: "NSW",
     blurb: "Hunter launch area covering Newcastle and Lake Macquarie samples.",
   },
   {
@@ -285,6 +313,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-AU",
     timezone: "Australia/Sydney",
     phase: "nsw",
+    state: "NSW",
     blurb: "NSW coverage beyond the three primary cities, including Illawarra samples.",
   },
   {
@@ -294,7 +323,8 @@ export const MARKETS: readonly Market[] = [
     locale: "en-AU",
     timezone: "Australia/Melbourne",
     phase: "australia",
-    blurb: "Live Australian market for job requests, quotes, and bookings.",
+    state: "VIC",
+    blurb: "Live Victorian market for job requests, quotes, and bookings.",
   },
   {
     region: "Brisbane",
@@ -303,7 +333,8 @@ export const MARKETS: readonly Market[] = [
     locale: "en-AU",
     timezone: "Australia/Brisbane",
     phase: "australia",
-    blurb: "Live Australian market for job requests, quotes, and bookings.",
+    state: "QLD",
+    blurb: "Live Queensland market for job requests, quotes, and bookings.",
   },
   {
     region: "Gold Coast",
@@ -312,7 +343,8 @@ export const MARKETS: readonly Market[] = [
     locale: "en-AU",
     timezone: "Australia/Brisbane",
     phase: "australia",
-    blurb: "Live Australian market covering the Gold Coast and nearby suburbs.",
+    state: "QLD",
+    blurb: "Live Queensland market covering the Gold Coast and nearby suburbs.",
   },
   {
     region: "Perth",
@@ -321,7 +353,8 @@ export const MARKETS: readonly Market[] = [
     locale: "en-AU",
     timezone: "Australia/Perth",
     phase: "australia",
-    blurb: "Live Australian market for job requests, quotes, and bookings.",
+    state: "WA",
+    blurb: "Live Western Australian market for job requests, quotes, and bookings.",
   },
   {
     region: "Adelaide",
@@ -330,7 +363,8 @@ export const MARKETS: readonly Market[] = [
     locale: "en-AU",
     timezone: "Australia/Adelaide",
     phase: "australia",
-    blurb: "Live Australian market for job requests, quotes, and bookings.",
+    state: "SA",
+    blurb: "Live South Australian market for job requests, quotes, and bookings.",
   },
   {
     region: "Canberra",
@@ -339,7 +373,8 @@ export const MARKETS: readonly Market[] = [
     locale: "en-AU",
     timezone: "Australia/Sydney",
     phase: "australia",
-    blurb: "Live Australian Capital Territory market for job requests and bookings.",
+    state: "ACT",
+    blurb: "Live Australian Capital Territory market for job requests, quotes, and bookings.",
   },
   {
     region: "Hobart",
@@ -348,6 +383,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-AU",
     timezone: "Australia/Hobart",
     phase: "australia",
+    state: "TAS",
     blurb: "Live Tasmanian market for job requests, quotes, and bookings.",
   },
   {
@@ -357,6 +393,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-AU",
     timezone: "Australia/Darwin",
     phase: "australia",
+    state: "NT",
     blurb: "Live Northern Territory market for job requests, quotes, and bookings.",
   },
   {
@@ -375,7 +412,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-NZ",
     timezone: "Pacific/Auckland",
     phase: "new_zealand",
-    blurb: "Live New Zealand market for job requests, quotes, and bookings.",
+    blurb: "Held until the New Zealand launch phase opens. Sample listings stay labelled.",
   },
   {
     region: "Wellington",
@@ -384,7 +421,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-NZ",
     timezone: "Pacific/Auckland",
     phase: "new_zealand",
-    blurb: "Live New Zealand capital market for job requests, quotes, and bookings.",
+    blurb: "Held New Zealand capital market until that launch phase opens.",
   },
   {
     region: "Christchurch",
@@ -393,7 +430,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-NZ",
     timezone: "Pacific/Auckland",
     phase: "new_zealand",
-    blurb: "Live South Island market for job requests, quotes, and bookings.",
+    blurb: "Held South Island market until the New Zealand launch phase opens.",
   },
   {
     region: "Wider New Zealand",
@@ -402,7 +439,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-NZ",
     timezone: "Pacific/Auckland",
     phase: "new_zealand",
-    blurb: "New Zealand coverage beyond Auckland, Wellington, and Christchurch.",
+    blurb: "Held New Zealand coverage beyond Auckland, Wellington, and Christchurch.",
   },
   {
     region: "London",
@@ -411,7 +448,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-GB",
     timezone: "Europe/London",
     phase: "united_kingdom",
-    blurb: "Live United Kingdom market for job requests, quotes, and bookings.",
+    blurb: "Held until the United Kingdom launch phase opens. Sample listings stay labelled.",
   },
   {
     region: "Manchester",
@@ -420,7 +457,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-GB",
     timezone: "Europe/London",
     phase: "united_kingdom",
-    blurb: "Live northern England market for job requests, quotes, and bookings.",
+    blurb: "Held northern England market until the United Kingdom launch phase opens.",
   },
   {
     region: "Birmingham",
@@ -429,7 +466,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-GB",
     timezone: "Europe/London",
     phase: "united_kingdom",
-    blurb: "Live Midlands market for job requests, quotes, and bookings.",
+    blurb: "Held Midlands market until the United Kingdom launch phase opens.",
   },
   {
     region: "Wider United Kingdom",
@@ -438,7 +475,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-GB",
     timezone: "Europe/London",
     phase: "united_kingdom",
-    blurb: "United Kingdom coverage beyond London, Manchester, and Birmingham.",
+    blurb: "Held United Kingdom coverage beyond London, Manchester, and Birmingham.",
   },
   {
     region: "Toronto",
@@ -447,7 +484,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-CA",
     timezone: "America/Toronto",
     phase: "canada",
-    blurb: "Live Canadian market for job requests, quotes, and bookings.",
+    blurb: "Held until the Global launch phase opens. Sample listings stay labelled.",
   },
   {
     region: "Vancouver",
@@ -456,7 +493,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-CA",
     timezone: "America/Vancouver",
     phase: "canada",
-    blurb: "Live British Columbia market for job requests, quotes, and bookings.",
+    blurb: "Held British Columbia market until the Global launch phase opens.",
   },
   {
     region: "Wider Canada",
@@ -465,7 +502,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-CA",
     timezone: "America/Toronto",
     phase: "canada",
-    blurb: "Canadian coverage beyond Toronto and Vancouver.",
+    blurb: "Held Canadian coverage beyond Toronto and Vancouver.",
   },
   {
     region: "New York",
@@ -474,7 +511,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-US",
     timezone: "America/New_York",
     phase: "united_states",
-    blurb: "Live United States market for job requests, quotes, and bookings.",
+    blurb: "Held until the Global launch phase opens. Sample listings stay labelled.",
   },
   {
     region: "Los Angeles",
@@ -483,7 +520,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-US",
     timezone: "America/Los_Angeles",
     phase: "united_states",
-    blurb: "Live West Coast market for job requests, quotes, and bookings.",
+    blurb: "Held West Coast market until the Global launch phase opens.",
   },
   {
     region: "Wider United States",
@@ -492,7 +529,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-US",
     timezone: "America/Chicago",
     phase: "united_states",
-    blurb: "United States coverage beyond New York and Los Angeles.",
+    blurb: "Held United States coverage beyond New York and Los Angeles.",
   },
   {
     region: "Singapore",
@@ -501,7 +538,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-SG",
     timezone: "Asia/Singapore",
     phase: "world",
-    blurb: "Live global market for job requests, quotes, and bookings.",
+    blurb: "Held until the Global launch phase opens. Sample listings stay labelled.",
   },
   {
     region: "Dubai",
@@ -510,7 +547,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-AE",
     timezone: "Asia/Dubai",
     phase: "world",
-    blurb: "Live global market for job requests, quotes, and bookings.",
+    blurb: "Held until the Global launch phase opens. Sample listings stay labelled.",
   },
   {
     region: "Hong Kong",
@@ -519,7 +556,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-HK",
     timezone: "Asia/Hong_Kong",
     phase: "world",
-    blurb: "Live global market for job requests, quotes, and bookings.",
+    blurb: "Held until the Global launch phase opens. Sample listings stay labelled.",
   },
   {
     region: "Worldwide",
@@ -528,7 +565,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en",
     timezone: "UTC",
     phase: "world",
-    blurb: "Live global coverage for job requests outside the listed cities.",
+    blurb: "Held global coverage for job requests outside the listed cities.",
   },
 ] as const;
 
@@ -665,14 +702,30 @@ export function localeForRegion(region: string | null | undefined): string {
 
 export function phaseLabel(phase: MarketPhase): string {
   if (phase === "nsw") return "NSW launch";
-  if (phase === "australia") return "All of Australia";
+  if (phase === "australia") return "Australia-wide";
   if (phase === "new_zealand") return "New Zealand";
   if (phase === "united_kingdom") return "United Kingdom";
   if (phase === "canada") return "Canada";
   if (phase === "united_states") return "United States";
-  return "Rest of the world";
+  return "Global";
 }
 
 export function launchSequenceCopy(): string {
-  return LAUNCH_SEQUENCE.map((phase, index) => `${index + 1}. ${phaseLabel(phase)}`).join(" · ");
+  return PUBLIC_ROADMAP.map((step) => step.label).join(" → ");
+}
+
+export function stateName(code: AustralianStateCode): string {
+  return AUSTRALIAN_STATES.find((state) => state.code === code)?.name ?? code;
+}
+
+export function regionsForState(code: AustralianStateCode): string[] {
+  return MARKETS.filter((market) => market.state === code).map((market) => market.region);
+}
+
+export function isAustralianStateCode(value: string): value is AustralianStateCode {
+  return AUSTRALIAN_STATES.some((state) => state.code === value);
+}
+
+export function primaryRegionForState(code: AustralianStateCode): string {
+  return regionsForState(code)[0] ?? "Sydney";
 }

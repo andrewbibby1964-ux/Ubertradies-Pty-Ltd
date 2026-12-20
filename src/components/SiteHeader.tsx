@@ -59,7 +59,8 @@ export function SiteHeader() {
             <Link href="/categories">Categories</Link>
             <Link href="/how-it-works">How it works</Link>
             <Link href="/safety">Safety</Link>
-            <Link href="/pathways">NSW Pathways</Link>
+            <Link href="/readiness">Readiness</Link>
+            <Link href="/pathways">Pathways</Link>
             <Link href="/secretary">Secretary</Link>
             <Link href="/payments">Payments</Link>
           </nav>
@@ -95,7 +96,8 @@ export function SiteHeader() {
             <Link href="/categories">Categories</Link>
             <Link href="/how-it-works">How it works</Link>
             <Link href="/safety">Safety</Link>
-            <Link href="/pathways">NSW Pathways</Link>
+            <Link href="/readiness">Readiness</Link>
+            <Link href="/pathways">Pathways</Link>
             <Link href="/secretary">Secretary</Link>
             <Link href="/payments">Payments</Link>
           </nav>

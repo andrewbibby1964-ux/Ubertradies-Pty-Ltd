@@ -1,48 +1,56 @@
 import Link from "next/link";
 import { TradieCard } from "@/components/TradieCard";
 import { CategoryOptions } from "@/components/CategoryOptions";
+import { LaunchRoadmap } from "@/components/LaunchRoadmap";
 import {
   AU_LAUNCH_REGIONS,
+  AUSTRALIAN_REGIONS,
+  AUSTRALIAN_STATES,
   CATEGORY_GROUPS,
-  MARKETS,
   NDIS_SLUGS,
   TRADE_SLUGS,
   TRADES,
   TRAINING_SLUGS,
+  WIDER_AUSTRALIA_REGIONS,
   WIDER_PROVIDER_SLUGS,
 } from "@/lib/constants";
-import { MARKETPLACE_DISCLAIMER, OPERATOR, SAMPLE_DATA_NOTICE } from "@/lib/entity";
+import { LICENSING_CAVEAT, MARKETPLACE_DISCLAIMER, OPERATOR, SAMPLE_DATA_NOTICE } from "@/lib/entity";
+import { READINESS_PILLARS } from "@/lib/readiness";
 import { listTradies, marketplaceCounts } from "@/lib/queries";
+import type { TradieCard as TradieCardData } from "@/lib/types";
 
 export default async function HomePage() {
-  const [tradies, trainers, ndisProviders, widerProviders, counts] = await Promise.all([
+  const [nswTradies, trainers, ndisProviders, widerProviders, interstate, counts] = await Promise.all([
     listTradies({ regions: [...AU_LAUNCH_REGIONS], trades: [...TRADE_SLUGS] }),
-    listTradies({ regions: [...AU_LAUNCH_REGIONS], trades: [...TRAINING_SLUGS] }),
-    listTradies({ regions: [...AU_LAUNCH_REGIONS], trades: [...NDIS_SLUGS] }),
-    listTradies({ regions: [...AU_LAUNCH_REGIONS], trades: [...WIDER_PROVIDER_SLUGS] }),
+    listTradies({ regions: [...AUSTRALIAN_REGIONS], trades: [...TRAINING_SLUGS] }),
+    listTradies({ regions: [...AUSTRALIAN_REGIONS], trades: [...NDIS_SLUGS] }),
+    listTradies({ regions: [...AUSTRALIAN_REGIONS], trades: [...WIDER_PROVIDER_SLUGS] }),
+    listTradies({ regions: [...WIDER_AUSTRALIA_REGIONS] }),
     marketplaceCounts(),
   ]);
-  const featured = tradies.slice(0, 6);
-  const featuredTrainers = trainers.slice(0, 6);
-  const featuredNdis = ndisProviders.slice(0, 6);
-  const featuredWider = widerProviders.slice(0, 8);
-  const laterMarkets = MARKETS.filter((market) => market.phase !== "nsw");
+  const featuredNsw = nswTradies.slice(0, 6);
+  const featuredInterstate = representativeInterstate(interstate);
+  const shownAfterInterstate = new Set([...featuredNsw, ...featuredInterstate].map((tradie) => tradie.id));
+  const featuredTrainers = trainers.filter((tradie) => !shownAfterInterstate.has(tradie.id)).slice(0, 6);
+  const shownAfterTrainers = new Set([...shownAfterInterstate, ...featuredTrainers.map((tradie) => tradie.id)]);
+  const featuredNdis = ndisProviders.filter((tradie) => !shownAfterTrainers.has(tradie.id)).slice(0, 6);
+  const shownAfterNdis = new Set([...shownAfterTrainers, ...featuredNdis.map((tradie) => tradie.id)]);
+  const featuredWider = widerProviders.filter((tradie) => !shownAfterNdis.has(tradie.id)).slice(0, 8);
 
   return (
     <div>
       <section className="shell pt-10 pb-8 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] items-center">
         <div>
-          <p className="badge badge-ok mb-4">Live global marketplace · NSW first</p>
+          <p className="badge badge-ok mb-4">Live now · Australia-wide</p>
           <h1 className="text-4xl md:text-6xl leading-[1.05]">
-            Uber Tradies — lawful work, skills, and businesses, launched first in NSW
+            Uber Tradies — lawful work, skills, and businesses across Australia
           </h1>
           <p className="mt-5 text-lg muted max-w-2xl leading-8">
             Post a job, compare quotes, and book a provider on the website or as an installed app. Anyone with a lawful
             skill, trade, profession, or business can list their details here, including nurses, doctors, engineers,
             insurance brokers, money brokers, lenders, NDIS providers, trainers, teachers, and tradespeople. Legal NDIS
-            work can be listed for Australia. Default discovery stays
-            Sydney, the Central Coast, and Newcastle. Live trading is also open across Australia, New Zealand, the United
-            Kingdom, Canada, the United States, and listed world markets. Availability depends on the area and the job.
+            work can be listed for Australia. Live trading now covers NSW, VIC, QLD, WA, SA, TAS, ACT, and NT, with
+            strong Sydney, Central Coast, and Newcastle representation. Availability depends on the area and the job.
             Operated by {OPERATOR.legalName}.
           </p>
           <form action="/tradies" className="card mt-6 p-4 grid gap-3 md:grid-cols-3">
@@ -55,8 +63,8 @@ export default async function HomePage() {
             <label className="field">
               <span>Region</span>
               <select className="input" name="region" defaultValue="">
-                <option value="">Sydney, Central Coast, Newcastle and wider NSW</option>
-                {AU_LAUNCH_REGIONS.map((region) => (
+                <option value="">Australia-wide</option>
+                {AUSTRALIAN_REGIONS.map((region) => (
                   <option key={region} value={region}>
                     {region}
                   </option>
@@ -76,6 +84,9 @@ export default async function HomePage() {
             <Link href="/register?role=provider" className="btn btn-ghost">
               List your skill or business
             </Link>
+            <Link href="/readiness" className="btn btn-ghost">
+              Readiness & Pathways
+            </Link>
             <Link href="/markets" className="btn btn-ghost">
               Browse markets
             </Link>
@@ -84,9 +95,6 @@ export default async function HomePage() {
             </Link>
             <Link href="/payments" className="btn btn-ghost">
               Payments
-            </Link>
-            <Link href="/pathways" className="btn btn-ghost">
-              NSW Pathways
             </Link>
           </div>
         </div>
@@ -99,25 +107,55 @@ export default async function HomePage() {
             <Stat label="Bookings" value={counts.bookings} />
           </div>
           <p className="mt-6 text-sm leading-6 opacity-90">
-            Counts include labelled sample records and live marketplace activity across opened markets. Default discovery
-            shows NSW listings. Verification statuses are operator document checks only.
+            Counts include labelled sample records and live marketplace activity. Default discovery shows Australia-wide
+            listings. Held later-market samples stay labelled and are not live trading. Verification statuses are
+            operator document checks only.
           </p>
         </div>
       </section>
 
       <section className="shell py-8">
         <div className="notice">
-          {SAMPLE_DATA_NOTICE} {MARKETPLACE_DISCLAIMER} The Customer and Tradie buttons open those demos. Operator tools
-          stay limited to the signed-in administrator of {OPERATOR.legalName}.
+          {SAMPLE_DATA_NOTICE} {MARKETPLACE_DISCLAIMER} {LICENSING_CAVEAT} The Customer and Tradie buttons open those
+          demos. Operator tools stay limited to the signed-in administrator of {OPERATOR.legalName}.
+        </div>
+      </section>
+
+      <section className="shell py-6">
+        <h2 className="text-3xl">Expansion roadmap</h2>
+        <p className="muted mt-1 mb-5">
+          Live now: Australia-wide. Next: New Zealand. Then: United Kingdom. Then Global.
+        </p>
+        <LaunchRoadmap />
+      </section>
+
+      <section className="shell py-6">
+        <div className="card p-6 grid gap-4 lg:grid-cols-[1.2fr_0.8fr] items-center">
+          <div>
+            <p className="text-sm font-semibold text-[var(--copper)]">Readiness & Pathways</p>
+            <h2 className="text-3xl mt-1">Work is local. Capability is global.</h2>
+            <p className="muted mt-2 leading-7">
+              Clarify the exact task, scope, location or jurisdiction, and safety questions before you commit. Use the
+              private 8-point readiness snapshot, then browse live Australian listings.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 lg:justify-end">
+            <Link href="/readiness" className="btn btn-primary">
+              Open Readiness & Pathways
+            </Link>
+            <Link href="/pathways" className="btn btn-ghost">
+              Official sources
+            </Link>
+          </div>
         </div>
       </section>
 
       <section className="shell py-6">
         <div className="flex items-end justify-between gap-4 mb-5">
           <div>
-            <h2 className="text-3xl">Opened after NSW</h2>
+            <h2 className="text-3xl">Australia-wide markets</h2>
             <p className="muted mt-1">
-              Australia, New Zealand, the United Kingdom, Canada, the United States, and listed world markets.
+              Live job requests, quotes, and bookings across all eight states and territories.
             </p>
           </div>
           <Link href="/markets" className="btn btn-ghost">
@@ -125,17 +163,15 @@ export default async function HomePage() {
           </Link>
         </div>
         <div className="grid-cards">
-          {laterMarkets.map((market) => (
+          {AUSTRALIAN_STATES.map((state) => (
             <Link
-              key={market.region}
-              href={`/tradies?region=${encodeURIComponent(market.region)}`}
+              key={state.code}
+              href={`/tradies?state=${encodeURIComponent(state.code)}`}
               className="card p-5 no-underline"
             >
-              <p className="text-sm font-semibold text-[var(--copper)]">
-                {market.country} · {market.currency}
-              </p>
-              <h3 className="text-xl mt-1">{market.region}</h3>
-              <p className="muted text-sm mt-2">{market.blurb}</p>
+              <p className="text-sm font-semibold text-[var(--copper)]">{state.code} · AUD</p>
+              <h3 className="text-xl mt-1">{state.name}</h3>
+              <p className="muted text-sm mt-2">Live Australian market for job requests, quotes, and bookings.</p>
             </Link>
           ))}
         </div>
@@ -147,7 +183,7 @@ export default async function HomePage() {
             <h2 className="text-3xl">Browse by category</h2>
             <p className="muted mt-1">
               Trades, training, health, engineering, professional services, insurance, broking, lending, and other lawful
-              businesses, starting in NSW.
+              businesses across Australia.
             </p>
           </div>
           <Link href="/categories" className="btn btn-ghost">
@@ -168,20 +204,48 @@ export default async function HomePage() {
             </Link>
           ))}
         </div>
+        <div className="grid-cards mt-4">
+          {READINESS_PILLARS.map((pillar) => (
+            <Link key={pillar.id} href={`/readiness`} className="card p-5 no-underline">
+              <h3 className="text-xl">{pillar.title}</h3>
+              <p className="muted text-sm mt-2">{pillar.summary}</p>
+            </Link>
+          ))}
+        </div>
       </section>
 
       <section className="shell py-8">
         <div className="flex items-end justify-between gap-4 mb-5">
           <div>
-            <h2 className="text-3xl">Featured tradies</h2>
+            <h2 className="text-3xl">NSW tradies</h2>
             <p className="muted mt-1">Sydney, Central Coast, Newcastle and wider NSW. Sample listings are labelled.</p>
           </div>
-          <Link href="/tradies" className="btn btn-ghost">
+          <Link href="/tradies?state=NSW" className="btn btn-ghost">
             See NSW tradies
           </Link>
         </div>
         <div className="grid-cards">
-          {featured.map((tradie) => (
+          {featuredNsw.map((tradie) => (
+            <TradieCard key={tradie.id} tradie={tradie} />
+          ))}
+        </div>
+      </section>
+
+      <section className="shell py-8">
+        <div className="flex items-end justify-between gap-4 mb-5">
+          <div>
+            <h2 className="text-3xl">Interstate starter coverage</h2>
+            <p className="muted mt-1">
+              Melbourne, Brisbane, Perth, Adelaide, Hobart, Canberra, Darwin, and wider Australia. Sample listings are
+              labelled.
+            </p>
+          </div>
+          <Link href="/tradies?region=Melbourne" className="btn btn-ghost">
+            See Melbourne
+          </Link>
+        </div>
+        <div className="grid-cards">
+          {featuredInterstate.map((tradie) => (
             <TradieCard key={tradie.id} tradie={tradie} />
           ))}
         </div>
@@ -202,7 +266,9 @@ export default async function HomePage() {
         </div>
         <div className="grid-cards">
           {featuredTrainers.length === 0 ? (
-            <p className="muted">No trainer or educator listings are showing for NSW yet. Providers can register and publish a profile.</p>
+            <p className="muted">
+              No trainer or educator listings are showing yet. Providers can register and publish a profile.
+            </p>
           ) : null}
           {featuredTrainers.map((tradie) => (
             <TradieCard key={tradie.id} tradie={tradie} />
@@ -225,7 +291,7 @@ export default async function HomePage() {
         </div>
         <div className="grid-cards">
           {featuredNdis.length === 0 ? (
-            <p className="muted">No NDIS listings are showing for NSW yet. Providers can register and publish a profile.</p>
+            <p className="muted">No NDIS listings are showing yet. Providers can register and publish a profile.</p>
           ) : null}
           {featuredNdis.map((tradie) => (
             <TradieCard key={tradie.id} tradie={tradie} />
@@ -248,7 +314,9 @@ export default async function HomePage() {
         </div>
         <div className="grid-cards">
           {featuredWider.length === 0 ? (
-            <p className="muted">No wider profession or business listings are showing for NSW yet. Providers can register and publish a profile.</p>
+            <p className="muted">
+              No wider profession or business listings are showing yet. Providers can register and publish a profile.
+            </p>
           ) : null}
           {featuredWider.map((tradie) => (
             <TradieCard key={tradie.id} tradie={tradie} />
@@ -257,6 +325,20 @@ export default async function HomePage() {
       </section>
     </div>
   );
+}
+
+function representativeInterstate(tradies: TradieCardData[]) {
+  const preferred = ["Melbourne", "Brisbane", "Perth", "Adelaide", "Hobart", "Canberra", "Darwin", "Gold Coast"];
+  const picked: typeof tradies = [];
+  const seen = new Set<string>();
+  for (const region of preferred) {
+    const match = tradies.find((tradie) => tradie.regions.includes(region) && !seen.has(tradie.id));
+    if (match) {
+      picked.push(match);
+      seen.add(match.id);
+    }
+  }
+  return picked;
 }
 
 function Stat({ label, value }: { label: string; value: number }) {

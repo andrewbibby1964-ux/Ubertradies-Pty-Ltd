@@ -83,7 +83,7 @@ export async function listTradies(filters: {
      where ${clauses.join(" and ")}
      group by p.id
      order by p.rating_avg desc, p.review_count desc, p.business_name asc
-     limit 80`,
+     limit 200`,
     params,
   );
   return rows.map(mapTradie);

@@ -84,11 +84,10 @@ export default function NewJobPage() {
     <div className="shell py-10 max-w-2xl">
       <h1 className="text-4xl">Post a job</h1>
       <p className="muted mt-2 leading-7">
-        Post a live job request for lawful work in an opened marketplace region, starting with New South Wales and then
-        Australia, New Zealand, the United Kingdom, Canada, the United States, and listed world markets. Customers can
-        ask for a tradesperson, trainer, nurse, doctor, engineer, broker, lender, NDIS provider, or another provider.
-        Sample demo jobs
-        are never charged. A live booking is paid with Stripe Checkout in the market currency.
+        Post a live job request for lawful work in an opened Australian marketplace region across NSW, VIC, QLD, WA, SA,
+        TAS, ACT, and NT. Customers can ask for a tradesperson, trainer, nurse, doctor, engineer, broker, lender, NDIS
+        provider, or another provider. Sample demo jobs are never charged. A live booking is paid with Stripe Checkout
+        in Australian dollars. New Zealand, the United Kingdom, and Global markets stay held until those phases open.
       </p>
       {!ready && !error ? <p className="mt-6 muted">Checking your account…</p> : null}
       {error ? <p className="notice mt-6">{error}</p> : null}

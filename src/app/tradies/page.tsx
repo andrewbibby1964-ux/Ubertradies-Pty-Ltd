@@ -1,7 +1,16 @@
 import { CategoryOptions } from "@/components/CategoryOptions";
 import { RegionOptions } from "@/components/RegionOptions";
 import { TradieCard } from "@/components/TradieCard";
-import { AU_LAUNCH_REGIONS, AVAILABILITY, isActiveRegion, marketForRegion } from "@/lib/constants";
+import {
+  AUSTRALIAN_REGIONS,
+  AUSTRALIAN_STATES,
+  AVAILABILITY,
+  isActiveRegion,
+  isAustralianStateCode,
+  marketForRegion,
+  regionsForState,
+  stateName,
+} from "@/lib/constants";
 import { listTradies } from "@/lib/queries";
 
 export default async function TradiesPage({
@@ -12,14 +21,16 @@ export default async function TradiesPage({
   const params = await searchParams;
   const trade = typeof params.trade === "string" ? params.trade : "";
   const region = typeof params.region === "string" ? params.region : "";
+  const state = typeof params.state === "string" && isAustralianStateCode(params.state) ? params.state : "";
   const availability = typeof params.availability === "string" ? params.availability : "";
   const minRating = typeof params.minRating === "string" ? Number(params.minRating) : 0;
   const q = typeof params.q === "string" ? params.q : "";
   const market = region ? marketForRegion(region) : undefined;
+  const stateRegions = state ? regionsForState(state) : [];
   const tradies = await listTradies({
     trade: trade || undefined,
     region: region || undefined,
-    regions: region ? undefined : [...AU_LAUNCH_REGIONS],
+    regions: region ? undefined : stateRegions.length > 0 ? stateRegions : [...AUSTRALIAN_REGIONS],
     availability: availability || undefined,
     minRating: Number.isFinite(minRating) ? minRating : 0,
     q: q || undefined,
@@ -29,11 +40,11 @@ export default async function TradiesPage({
     <div className="shell py-10">
       <h1 className="text-4xl">Find a provider</h1>
       <p className="muted mt-2 max-w-2xl leading-7">
-        Primary discovery is Sydney, Central Coast, and Newcastle, NSW. Filter listings by category, region,
-        availability, and rating. Anyone offering lawful work can list a skill, trade, profession, or business, including
-        nurses, doctors, engineers, insurance brokers, money brokers, lenders, NDIS providers, trainers, teachers, and
-        tradespeople. Legal NDIS work can be listed for Australia.
-        Sample listings stay labelled. Live trading is also open in later launch markets from Markets.
+        Default discovery is Australia-wide across NSW, VIC, QLD, WA, SA, TAS, ACT, and NT, with strong Sydney, Central
+        Coast, and Newcastle coverage. Filter listings by category, region, availability, and rating. Anyone offering
+        lawful work can list a skill, trade, profession, or business, including nurses, doctors, engineers, insurance
+        brokers, money brokers, lenders, NDIS providers, trainers, teachers, and tradespeople. Legal NDIS work can be
+        listed for Australia. Sample listings stay labelled. Later launch markets stay held until their phase opens.
       </p>
       {region && market ? (
         <p className="notice mt-4">
@@ -42,7 +53,12 @@ export default async function TradiesPage({
           listings stay labelled.
         </p>
       ) : null}
-      <form className="card mt-6 p-4 grid gap-3 md:grid-cols-5">
+      {!region && state ? (
+        <p className="notice mt-4">
+          Showing live listings for {stateName(state)} ({state}). Sample listings stay labelled.
+        </p>
+      ) : null}
+      <form className="card mt-6 p-4 grid gap-3 md:grid-cols-3 lg:grid-cols-6">
         <label className="field">
           <span>Search</span>
           <input className="input" name="q" defaultValue={q} placeholder="Business or keyword" />
@@ -51,6 +67,17 @@ export default async function TradiesPage({
           <span>Category</span>
           <select className="input" name="trade" defaultValue={trade}>
             <CategoryOptions includeAll />
+          </select>
+        </label>
+        <label className="field">
+          <span>State or territory</span>
+          <select className="input" name="state" defaultValue={state}>
+            <option value="">Australia-wide</option>
+            {AUSTRALIAN_STATES.map((item) => (
+              <option key={item.code} value={item.code}>
+                {item.code} · {item.name}
+              </option>
+            ))}
           </select>
         </label>
         <label className="field">
@@ -78,7 +105,7 @@ export default async function TradiesPage({
             <option value="4.5">4.5+</option>
           </select>
         </label>
-        <div className="md:col-span-5">
+        <div className="md:col-span-3 lg:col-span-6">
           <button className="btn btn-primary" type="submit">
             Apply filters
           </button>

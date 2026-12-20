@@ -1,20 +1,27 @@
-import { PATHWAY_DISCLAIMER } from "@/lib/entity";
+import Link from "next/link";
+import { LICENSING_CAVEAT, PATHWAY_DISCLAIMER } from "@/lib/entity";
 import { PATHWAYS } from "@/lib/pathways";
 
 export default function PathwaysPage() {
   return (
     <div className="shell py-10">
-      <p className="badge badge-warn">Sydney / NSW domestic pathways</p>
-      <h1 className="text-4xl mt-4">NSW Pathways</h1>
+      <p className="badge badge-warn">Australia-wide official sources</p>
+      <h1 className="text-4xl mt-4">Pathways</h1>
       <p className="muted mt-3 max-w-3xl leading-7">
-        Information index for the six domestic pathways researched for Sydney and New South Wales: work, workers,
-        training, insurance, licensing, and finance. These sources are NSW-wide or national. They are not a licensing or
-        visa pathway for later launch markets. They do not show that a job, course, insurer, licence outcome, or finance
-        program is currently available in Sydney.
+        Information index for work, workers, training, insurance, licensing, and finance. National sources sit beside
+        NSW starting points from the original launch. Licensing, registration, and worker screening stay with the
+        responsible state or territory authority. These links are not a licensing or visa pathway for later launch
+        markets, and they do not show that a job, course, insurer, licence outcome, or finance program is currently
+        available.
+      </p>
+      <p className="mt-3">
+        <Link href="/readiness">Open Readiness & Pathways</Link>
       </p>
       <div className="notice mt-6">
         <p className="font-semibold">Caveat</p>
-        <p className="mt-1 leading-6">{PATHWAY_DISCLAIMER}</p>
+        <p className="mt-1 leading-6">
+          {PATHWAY_DISCLAIMER} {LICENSING_CAVEAT}
+        </p>
       </div>
       <nav className="mt-6 flex flex-wrap gap-2 text-sm" aria-label="Pathway sections">
         {PATHWAYS.map((pathway) => (

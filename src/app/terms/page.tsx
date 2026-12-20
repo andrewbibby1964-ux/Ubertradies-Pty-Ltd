@@ -36,9 +36,10 @@ export default function TermsPage() {
           Checked means an operator document check only. It is not automatic government verification.
         </p>
         <p>
-          The marketplace launched first in Sydney, Central Coast, and Newcastle, New South Wales. Live jobs are also open
-          across Australia, New Zealand, the United Kingdom, Canada, the United States, and listed world markets. Quotes
-          use the market currency. Tradie payouts stay held.
+          The marketplace launched first in Sydney, Central Coast, and Newcastle, New South Wales, and is now live
+          Australia-wide across NSW, VIC, QLD, WA, SA, TAS, ACT, and NT. Next: New Zealand. Then: United Kingdom. Then
+          Global. Quotes use Australian dollars while those later phases stay held. Tradie payouts stay held. Licensing
+          and registration remain with the responsible state, territory, or national authority.
         </p>
         <p>
           Questions about these terms can be sent to {OPERATOR.contactEmail}.

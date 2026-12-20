@@ -11,9 +11,9 @@ export function SiteFooter() {
           <p className="muted mt-1 text-sm leading-6">{`ABN ${OPERATOR.abn}`}</p>
           <p className="muted text-sm leading-6">{`ACN ${OPERATOR.acn}`}</p>
           <p className="muted mt-2 text-sm leading-6">
-            Live marketplace for lawful skills, trades, professions, and businesses. Launched first in New South Wales,
-            then Australia, New Zealand, the United Kingdom, Canada, the United States, and listed world markets. Sample
-            listings are labelled and are not real providers.
+            Live marketplace for lawful skills, trades, professions, and businesses. Launched first in New South Wales
+            and now live Australia-wide. Next: New Zealand. Then: United Kingdom. Then Global. Sample listings are
+            labelled and are not real providers.
           </p>
         </div>
         <div className="text-sm grid gap-2">
@@ -23,7 +23,8 @@ export function SiteFooter() {
           <Link href="/advertise">Advertise</Link>
           <Link href="/how-it-works">How it works</Link>
           <Link href="/safety">Safety & compliance</Link>
-          <Link href="/pathways">NSW Pathways</Link>
+          <Link href="/readiness">Readiness & Pathways</Link>
+          <Link href="/pathways">Official pathways</Link>
           <Link href="/secretary">Secretary</Link>
           <Link href="/payments">Payments</Link>
           <Link href="/launch-status">Launch status</Link>
@@ -32,8 +33,8 @@ export function SiteFooter() {
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/terms">Terms of Use</Link>
           <p className="muted leading-6">
-            Primary live area: Sydney, Central Coast, and Newcastle, NSW. Live jobs are also open across Australia, New
-            Zealand, the United Kingdom, Canada, the United States, and listed world markets. Sample listings stay
+            Live now: Australia-wide (NSW, VIC, QLD, WA, SA, TAS, ACT, NT), with Sydney, Central Coast, and Newcastle
+            remaining core NSW areas. Next: New Zealand. Then: United Kingdom. Then Global. Sample listings stay
             labelled.
           </p>
           <p className="muted leading-6">{MARKETPLACE_DISCLAIMER}</p>
