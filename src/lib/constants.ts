@@ -1,6 +1,11 @@
 export const CATEGORY_GROUPS = [
   { id: "trade", label: "Trades" },
   { id: "training", label: "Training and education" },
+  { id: "health", label: "Health and care" },
+  { id: "engineering", label: "Engineering and design" },
+  { id: "professional", label: "Professional services" },
+  { id: "finance", label: "Insurance, broking, and lending" },
+  { id: "business", label: "Business and other skills" },
 ] as const;
 
 export type CategoryGroup = (typeof CATEGORY_GROUPS)[number]["id"];
@@ -58,10 +63,139 @@ export const TRADES = [
     blurb: "Other trainers, coaches, and educators listing their teaching work.",
     group: "training",
   },
+  {
+    slug: "nursing",
+    name: "Nursing",
+    blurb: "Registered nurses, enrolled nurses, and nursing care providers.",
+    group: "health",
+  },
+  {
+    slug: "medicine",
+    name: "Medicine & Doctors",
+    blurb: "Doctors and medical practitioners listing lawful clinical services.",
+    group: "health",
+  },
+  {
+    slug: "allied-health",
+    name: "Allied Health",
+    blurb: "Physiotherapists, psychologists, dentists, and other allied health practitioners.",
+    group: "health",
+  },
+  {
+    slug: "care-support",
+    name: "Care & Support",
+    blurb: "Aged care, disability support, and community care workers.",
+    group: "health",
+  },
+  {
+    slug: "engineering",
+    name: "Engineering",
+    blurb: "Civil, mechanical, electrical, structural, and other engineers.",
+    group: "engineering",
+  },
+  {
+    slug: "architecture-design",
+    name: "Architecture & Design",
+    blurb: "Architects, designers, and drafting professionals.",
+    group: "engineering",
+  },
+  {
+    slug: "surveying",
+    name: "Surveying",
+    blurb: "Land surveyors and building surveyors.",
+    group: "engineering",
+  },
+  {
+    slug: "legal-services",
+    name: "Legal Services",
+    blurb: "Lawyers and legal practitioners offering lawful legal work.",
+    group: "professional",
+  },
+  {
+    slug: "accounting",
+    name: "Accounting & Bookkeeping",
+    blurb: "Accountants, bookkeepers, and tax practitioners.",
+    group: "professional",
+  },
+  {
+    slug: "consulting",
+    name: "Consulting",
+    blurb: "Business, management, and specialist consultants.",
+    group: "professional",
+  },
+  {
+    slug: "it-technology",
+    name: "IT & Technology",
+    blurb: "Software, IT support, cybersecurity, and technology services.",
+    group: "professional",
+  },
+  {
+    slug: "creative-media",
+    name: "Creative & Media",
+    blurb: "Designers, writers, photographers, and media professionals.",
+    group: "professional",
+  },
+  {
+    slug: "insurance-broking",
+    name: "Insurance Broking",
+    blurb: "Insurance brokers arranging cover for people and businesses.",
+    group: "finance",
+  },
+  {
+    slug: "money-broking",
+    name: "Money Broking",
+    blurb: "Money brokers and finance brokers arranging lawful finance.",
+    group: "finance",
+  },
+  {
+    slug: "lending",
+    name: "Lending",
+    blurb: "Lenders and credit providers offering lawful lending services.",
+    group: "finance",
+  },
+  {
+    slug: "financial-services",
+    name: "Other Financial Services",
+    blurb: "Other lawful financial service providers.",
+    group: "finance",
+  },
+  {
+    slug: "cleaning",
+    name: "Cleaning",
+    blurb: "Domestic, commercial, and specialist cleaning businesses.",
+    group: "business",
+  },
+  {
+    slug: "hospitality",
+    name: "Hospitality",
+    blurb: "Cafes, catering, events, and hospitality businesses.",
+    group: "business",
+  },
+  {
+    slug: "transport-logistics",
+    name: "Transport & Logistics",
+    blurb: "Couriers, removals, freight, and transport operators.",
+    group: "business",
+  },
+  {
+    slug: "other-skill",
+    name: "Other Skills",
+    blurb: "Any other lawful skill or profession not listed above.",
+    group: "business",
+  },
+  {
+    slug: "other-business",
+    name: "Other Businesses",
+    blurb: "Any other lawful business offering goods or services.",
+    group: "business",
+  },
 ] as const;
 
 export const TRADE_SLUGS = TRADES.filter((item) => item.group === "trade").map((item) => item.slug);
 export const TRAINING_SLUGS = TRADES.filter((item) => item.group === "training").map((item) => item.slug);
+export const WIDER_PROVIDER_SLUGS = TRADES.filter((item) => item.group !== "trade" && item.group !== "training").map(
+  (item) => item.slug,
+);
 
 export type CurrencyCode = "AUD" | "NZD" | "GBP" | "CAD" | "USD" | "SGD" | "AED" | "HKD";
 

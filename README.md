@@ -1,10 +1,10 @@
 # Uber Tradies
 
-Live trades and training marketplace for UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256). Trainers and educators, including nurse educators, trade teachers, classroom teachers, and English language teachers, can list their details alongside tradespeople.
+Live marketplace for lawful skills, trades, professions, and businesses, operated by UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256). Anyone offering lawful work can register and list their details, including nurses, doctors, engineers, insurance brokers, money brokers, lenders, trainers, teachers, and tradespeople.
 
 Launch order: New South Wales first, then all of Australia, then New Zealand, then the United Kingdom, then Canada, then the United States, then listed world markets. Default discovery stays Sydney, Central Coast, and Newcastle. Live jobs, quotes, and bookings are open in the launched markets. Quotes use the market currency.
 
-The site is also an installable app. Customers can post jobs and training requests, tradies, trainers, and educators can quote, and live bookings can be paid with Stripe Checkout once payments are connected. Sample jobs and sample quotes are never charged. Provider payouts stay held.
+The site is also an installable app. Customers can post requests for lawful work, providers can quote, and live bookings can be paid with Stripe Checkout once payments are connected. Sample jobs and sample quotes are never charged. Provider payouts stay held. Public advertising notices are on `/advertise`.
 
 Production host: `https://ubertradies.site`.
 

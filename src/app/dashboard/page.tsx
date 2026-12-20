@@ -121,8 +121,8 @@ export default function DashboardPage() {
       <div className="shell py-10">
         <h1 className="text-4xl">Provider dashboard</h1>
         <p className="muted mt-2">
-          Signed in as {me.name}. Tradies, trainers, and educators can quote matching live jobs from this dashboard.
-          Sample jobs stay labelled.
+          Signed in as {me.name}. Providers offering a lawful skill, trade, profession, or business can quote matching
+          live jobs from this dashboard. Sample jobs stay labelled.
         </p>
         {!profile ? (
           <div className="notice mt-6">Create your provider profile before quoting on jobs.</div>

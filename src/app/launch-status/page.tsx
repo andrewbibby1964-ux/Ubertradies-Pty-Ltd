@@ -44,7 +44,7 @@ export default function LaunchStatusPage() {
         <p>
           <Link href="/jobs/new">Post a job</Link>
           {" · "}
-          <Link href="/register?role=trainer">Join as a tradie or trainer</Link>
+          <Link href="/register?role=provider">List a skill or business</Link>
           {" · "}
           <Link href="/terms">Terms of Use</Link>
           {" · "}

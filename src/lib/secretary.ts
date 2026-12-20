@@ -18,7 +18,7 @@ export type SecretaryReply = {
 };
 
 const LINKS = {
-  tradies: { href: "/tradies", label: "Find tradies and trainers" },
+  tradies: { href: "/tradies", label: "Find providers" },
   job: { href: "/jobs/new", label: "Post a job" },
   pathways: { href: "/pathways", label: "NSW Pathways" },
   safety: { href: "/safety", label: "Safety and compliance" },
@@ -29,6 +29,8 @@ const LINKS = {
 
 const SUBURBS: { suburb: string; region: string }[] = [
   { suburb: "Surry Hills", region: "Sydney" },
+  { suburb: "Camperdown", region: "Sydney" },
+  { suburb: "Newtown", region: "Sydney" },
   { suburb: "Parramatta", region: "Sydney" },
   { suburb: "Marrickville", region: "Sydney" },
   { suburb: "Chatswood", region: "Sydney" },
@@ -113,6 +115,35 @@ const TRADE_HINTS: { trade: TradeSlug; pattern: RegExp }[] = [
     pattern: /\b(workplace trainer|whs training|first aid (?:course|training)|professional development)\b/i,
   },
   { trade: "other-training", pattern: /\b(trainer|training course|educator|coach(?:ing)?)\b/i },
+  {
+    trade: "insurance-broking",
+    pattern: /\b(insurance broker|insurance broking|insurance brokerage)\b/i,
+  },
+  {
+    trade: "money-broking",
+    pattern: /\b(money broker|finance broker|mortgage broker|loan broker)\b/i,
+  },
+  { trade: "lending", pattern: /\b(lender|lending|loan provider|credit provider)\b/i },
+  { trade: "nursing", pattern: /\b(nurse|nursing|registered nurse|enrolled nurse)\b/i },
+  { trade: "medicine", pattern: /\b(doctor|gp|general practitioner|physician|medical practitioner)\b/i },
+  {
+    trade: "allied-health",
+    pattern: /\b(physio(?:therapist|therapy)?|psychologist|dentist|allied health|occupational therapist)\b/i,
+  },
+  { trade: "care-support", pattern: /\b(aged care|disability support|care worker|support worker)\b/i },
+  { trade: "engineering", pattern: /\b(engineer|engineering)\b/i },
+  { trade: "architecture-design", pattern: /\b(architect|architecture|draftsperson|building designer)\b/i },
+  { trade: "surveying", pattern: /\b(surveyor|surveying)\b/i },
+  { trade: "legal-services", pattern: /\b(lawyer|solicitor|barrister|legal service|conveyancer)\b/i },
+  { trade: "accounting", pattern: /\b(accountant|accounting|bookkeep(?:er|ing)?|tax agent)\b/i },
+  { trade: "consulting", pattern: /\b(consultant|consulting)\b/i },
+  { trade: "it-technology", pattern: /\b(it support|software|developer|cyber ?security|technology service)\b/i },
+  { trade: "creative-media", pattern: /\b(photographer|graphic designer|copywriter|videographer)\b/i },
+  { trade: "cleaning", pattern: /\b(cleaner|cleaning)\b/i },
+  { trade: "hospitality", pattern: /\b(caterer|catering|hospitality)\b/i },
+  { trade: "transport-logistics", pattern: /\b(courier|removalist|freight|logistics)\b/i },
+  { trade: "other-business", pattern: /\b(business listing|my business)\b/i },
+  { trade: "other-skill", pattern: /\b(other skill|other profession)\b/i },
   { trade: "plumbing", pattern: /\b(plumb(?:er|ing)?|leak(?:ing)?|tap|mixer|toilet|drain(?:age)?|hot water|pipe|blocked)\b/i },
   { trade: "electrical", pattern: /\b(electric(?:al|ian)?|switchboard|power|wiring|light(?:ing)?|ev charger|circuit|rcd)\b/i },
   { trade: "carpentry", pattern: /\b(carpent(?:er|ry)|deck|door|timber|joinery|framing)\b/i },
@@ -141,6 +172,11 @@ export function answerSecretary(question: string): SecretaryReply {
         "No phone line or SMS service is connected, and no public number is published. This secretary answers on the website and app only. It cannot place calls or speak for a tradie.",
       links: [LINKS.how],
     };
+  }
+
+  const earlyJob = draftJob(raw);
+  if (earlyJob?.trade) {
+    return jobReply(earlyJob);
   }
 
   if (/(pay|payment|payout|paid lead|fee|invoice)/.test(text)) {
@@ -188,10 +224,10 @@ export function answerSecretary(question: string): SecretaryReply {
     };
   }
 
-  if (/(tradie|trainer|teacher|educator|tutor|plumber|electrician|find|search|quote)/.test(text)) {
+  if (/(tradie|trainer|teacher|educator|tutor|nurse|doctor|engineer|broker|lender|professional|business|plumber|electrician|find|search|quote|register)/.test(text)) {
     return {
       answer:
-        "Use Find tradies and trainers, or Markets, to browse listings for NSW and later launch markets. Trainers and educators can list nurse education, trade training, teaching, English language teaching, tutoring, and other training. Sample listings stay labelled. A provider can quote only jobs that match their category and service area. Availability depends on the area and the job.",
+        "Anyone offering lawful work can register and list a skill, trade, profession, or business. Use Find providers, or Markets, to browse listings for NSW and later launch markets. Nurses, doctors, engineers, insurance brokers, money brokers, lenders, trainers, teachers, and other providers can list here. Sample listings stay labelled. A provider can quote only jobs that match their category and service area. Availability depends on the area and the job.",
       links: [LINKS.tradies, LINKS.job],
     };
   }

@@ -11,15 +11,16 @@ export function SiteFooter() {
           <p className="muted mt-1 text-sm leading-6">{`ABN ${OPERATOR.abn}`}</p>
           <p className="muted text-sm leading-6">{`ACN ${OPERATOR.acn}`}</p>
           <p className="muted mt-2 text-sm leading-6">
-            Live trades and training marketplace launched first in New South Wales, then Australia, New Zealand, the
-            United Kingdom, Canada, the United States, and listed world markets. Sample listings are labelled and are not
-            real providers.
+            Live marketplace for lawful skills, trades, professions, and businesses. Launched first in New South Wales,
+            then Australia, New Zealand, the United Kingdom, Canada, the United States, and listed world markets. Sample
+            listings are labelled and are not real providers.
           </p>
         </div>
         <div className="text-sm grid gap-2">
-          <Link href="/tradies">Find tradies & trainers</Link>
+          <Link href="/tradies">Find providers</Link>
           <Link href="/markets">Markets</Link>
-          <Link href="/categories">Trade and training directory</Link>
+          <Link href="/categories">Skills and business directory</Link>
+          <Link href="/advertise">Advertise</Link>
           <Link href="/how-it-works">How it works</Link>
           <Link href="/safety">Safety & compliance</Link>
           <Link href="/pathways">NSW Pathways</Link>

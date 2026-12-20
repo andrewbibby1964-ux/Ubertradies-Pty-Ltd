@@ -13,20 +13,22 @@ export default function TermsPage() {
       <div className="card p-6 mt-6 grid gap-4 leading-7">
         <p>{MARKETPLACE_DISCLAIMER}</p>
         <p>
-          {OPERATOR.legalName} does not perform the trade or teaching work, employ tradies, trainers, or educators, set
-          prices, supervise work, insure the work, or guarantee availability, quality, timing, price, safety, legality,
-          or outcome.
+          {OPERATOR.legalName} does not perform the work, employ providers, provide medical care, arrange insurance or
+          loans, set prices, supervise work, insure the work, or guarantee availability, quality, timing, price, safety,
+          legality, or outcome.
         </p>
         <p>
-          Customers can post job and training requests, tradies, trainers, and educators can quote, and a customer can
-          book by paying an accepted quote through Stripe Checkout to {OPERATOR.legalName}. Sample jobs and sample quotes
-          are never charged. Provider payouts are not sent automatically.
+          Customers can post requests for lawful work, and providers offering a lawful skill, trade, profession, or
+          business can quote. A customer can book by paying an accepted quote through Stripe Checkout to{" "}
+          {OPERATOR.legalName}. Sample jobs and sample quotes are never charged. Provider payouts are not sent
+          automatically. Illegal work must not be listed or requested.
         </p>
         <p>
-          Tradies, trainers, and educators remain responsible for their licences, registrations, insurance, quotes, and
-          work. Customers remain responsible for the accuracy of job requests. Confirm licences, teacher registration,
-          and insurance with the provider and the relevant local register before work starts. A licence or registration
-          in one country is not treated as approval in another.
+          Providers remain responsible for their licences, registrations, insurance, quotes, and work. Customers remain
+          responsible for the accuracy of job requests. Confirm licences, professional registration, and insurance with
+          the provider and the relevant local register before work starts. A licence or registration in one country is
+          not treated as approval in another. Health, legal, insurance, lending, and other regulated listings are not
+          advice from {OPERATOR.legalName}.
         </p>
         <p>{SAMPLE_DATA_NOTICE}</p>
         <p>

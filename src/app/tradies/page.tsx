@@ -27,12 +27,12 @@ export default async function TradiesPage({
 
   return (
     <div className="shell py-10">
-      <h1 className="text-4xl">Find a tradie or trainer</h1>
+      <h1 className="text-4xl">Find a provider</h1>
       <p className="muted mt-2 max-w-2xl leading-7">
-        Primary discovery is Sydney, Central Coast, and Newcastle, NSW. Filter listings by trade or training category,
-        region, availability, and rating. Nurse educators, trade teachers, classroom teachers, English language teachers,
-        and other trainers can list here. Sample listings stay labelled. Live trading is also open in later launch
-        markets from Markets.
+        Primary discovery is Sydney, Central Coast, and Newcastle, NSW. Filter listings by category, region,
+        availability, and rating. Anyone offering lawful work can list a skill, trade, profession, or business, including
+        nurses, doctors, engineers, insurance brokers, money brokers, lenders, trainers, teachers, and tradespeople.
+        Sample listings stay labelled. Live trading is also open in later launch markets from Markets.
       </p>
       {region && market ? (
         <p className="notice mt-4">
@@ -47,7 +47,7 @@ export default async function TradiesPage({
           <input className="input" name="q" defaultValue={q} placeholder="Business or keyword" />
         </label>
         <label className="field">
-          <span>Trade or training</span>
+          <span>Category</span>
           <select className="input" name="trade" defaultValue={trade}>
             <CategoryOptions includeAll />
           </select>
@@ -89,8 +89,8 @@ export default async function TradiesPage({
       <div className="grid-cards mt-4">
         {tradies.length === 0 ? (
           <p className="notice">
-            No listings match these filters. Trainers and educators can register and publish a profile, and customers can
-            post a job or training request.
+            No listings match these filters. Anyone offering lawful work can register and publish a profile, and
+            customers can post a job request.
           </p>
         ) : null}
         {tradies.map((tradie) => (
