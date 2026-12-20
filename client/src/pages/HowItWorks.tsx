@@ -27,9 +27,18 @@ export default function HowItWorks() {
       <section className="relationship-section section-pad">
         <div><p className="eyebrow light">Different relationships need different rules</p><h2>A quote is not a vacancy. An apprenticeship is not an independent contract.</h2></div>
         <div className="relationship-table" role="table" aria-label="Future relationship types">
-          {["Business service quote", "Employee vacancy", "Apprenticeship or traineeship", "Professional introduction", "Project team invitation"].map((item, index) => (
-            <div role="row" key={item}><span>0{index + 1}</span><strong>{item}</strong><p>Separate authority, information, safety and accountability checks required.</p></div>
-          ))}
+          <div role="rowgroup">
+            <div className="sr-only" role="row">
+              <span role="columnheader">Number</span>
+              <strong role="columnheader">Relationship type</strong>
+              <span role="columnheader">Required checks</span>
+            </div>
+          </div>
+          <div role="rowgroup">
+            {["Business service quote", "Employee vacancy", "Apprenticeship or traineeship", "Professional introduction", "Project team invitation"].map((item, index) => (
+              <div role="row" key={item}><span role="cell">0{index + 1}</span><strong role="rowheader">{item}</strong><p role="cell">Separate authority, information, safety and accountability checks required.</p></div>
+            ))}
+          </div>
         </div>
       </section>
       <section className="info-callout section-pad"><div><strong>What this website does not do</strong><p>It does not verify providers, assess qualifications, make introductions, collect work requests, accept applications or form an agreement between parties.</p></div><Link href="/safety" className="button signal">Open the safety guide <ArrowRight /></Link></section>

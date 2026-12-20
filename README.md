@@ -6,7 +6,7 @@ Built with React 19, TypeScript, Vite and Tailwind CSS 4. It is a static single-
 
 ## Local development
 
-Requires Node.js 20+ and pnpm 10.4.1 (via Corepack).
+Requires Node.js ^20.19.0 or >=22.12.0 and pnpm 10.4.1 (via Corepack).
 
 ```sh
 corepack enable

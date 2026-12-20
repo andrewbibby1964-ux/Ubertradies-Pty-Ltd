@@ -5,6 +5,21 @@ import { ArrowUpRight, Mail, Menu, ShieldCheck, X } from "lucide-react";
 import ConsentBanner from "./ConsentBanner";
 
 const LOGO_URL = "/images/ubertradies-mark.webp";
+const CANONICAL_ORIGIN = "https://ubertradies.online";
+const CANONICAL_PATHS = new Set([
+  "/",
+  "/how-it-works",
+  "/professions",
+  "/work-readiness",
+  "/project-teams",
+  "/safety",
+  "/launch-status",
+  "/app",
+  "/feedback",
+  "/privacy",
+  "/terms",
+  "/accessibility",
+]);
 
 const navItems = [
   ["How it works", "/how-it-works"],
@@ -16,7 +31,7 @@ const navItems = [
 
 function ScrollToTop() {
   const [location] = useLocation();
-  useEffect(() => window.scrollTo({ top: 0, behavior: "instant" }), [location]);
+  useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, [location]);
   return null;
 }
 
@@ -25,6 +40,24 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => setMenuOpen(false), [location]);
+
+  useEffect(() => {
+    const path = location.split(/[?#]/, 1)[0].replace(/\/+$/, "") || "/";
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+
+    if (!CANONICAL_PATHS.has(path)) {
+      canonical?.remove();
+      return;
+    }
+
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.append(canonical);
+    }
+
+    canonical.href = `${CANONICAL_ORIGIN}${path}`;
+  }, [location]);
 
   return (
     <div className="site-shell">

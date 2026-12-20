@@ -124,7 +124,7 @@
   .hero { position: relative; min-height: min(810px, calc(100vh - 128px)); background: var(--forest-dark); display: grid; align-items: center; overflow: hidden; }
   .hero-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, oklch(0.19 0.05 158 / .98) 0%, oklch(0.21 0.05 158 / .88) 38%, oklch(0.21 0.05 158 / .28) 68%, transparent 100%); }
-  .hero-copy { position: relative; z-index: 2; width: min(700px, 56vw); padding: clamp(4rem, 8vw, 8rem) max(1.25rem, calc((100vw - 1240px)/2)); color: var(--paper); }
+  .hero-copy { position: relative; z-index: 2; width: min(700px, 56vw); margin-left: max(1.25rem, calc((100vw - 1240px)/2)); padding: clamp(4rem, 8vw, 8rem) 1.25rem clamp(4rem, 8vw, 8rem) 0; color: var(--paper); }
   .hero-copy h1 { font-size: clamp(3.6rem, 7.6vw, 7.8rem); line-height: .88; letter-spacing: -.055em; margin: 0 0 2rem; max-width: 850px; }
   .hero-copy > p:not(.eyebrow):not(.hero-footnote) { max-width: 640px; font-size: clamp(1rem, 1.35vw, 1.25rem); color: oklch(0.94 0.02 88 / .86); }
   .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
@@ -202,7 +202,7 @@
   .relationship-section { background: var(--paper-deep); display: grid; grid-template-columns: .75fr 1.25fr; gap: 5rem; }
   .relationship-section h2 { font-size: clamp(2.5rem, 4vw, 4.5rem); line-height: .98; }
   .relationship-table { border-top: 1px solid var(--forest); }
-  .relationship-table > div { display: grid; grid-template-columns: 40px .7fr 1fr; gap: 1rem; padding: 1.2rem 0; border-bottom: 1px solid var(--forest); }
+  .relationship-table [role="row"] { display: grid; grid-template-columns: 40px .7fr 1fr; gap: 1rem; padding: 1.2rem 0; border-bottom: 1px solid var(--forest); }
   .relationship-table span { font: 600 .58rem "IBM Plex Mono", monospace; }
   .relationship-table p { margin: 0; font-size: .82rem; }
   .info-callout { background: var(--signal); display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; }
@@ -221,6 +221,7 @@
   .index-toolbar { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 3rem; }
   .index-toolbar h2 { font-size: 3.2rem; margin: 0; }
   .search-box { width: min(440px, 100%); min-height: 54px; border-bottom: 2px solid var(--forest); display: flex; align-items: center; gap: .8rem; }
+  .search-box:focus-within { border-bottom-color: var(--ring); outline: 3px solid var(--ring); outline-offset: 4px; }
   .search-box input { width: 100%; border: 0; background: transparent; outline: 0; font: 600 1rem "Manrope", sans-serif; }
   .family-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--forest); border-left: 1px solid var(--forest); }
   .family-grid article { min-height: 390px; padding: 1.6rem; border-right: 1px solid var(--forest); border-bottom: 1px solid var(--forest); display: flex; flex-direction: column; }
@@ -231,7 +232,7 @@
   .family-grid .checks { margin-top: auto; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: .82rem; }
   .empty-state { grid-column: 1 / -1; padding: 4rem; text-align: center; }
 
-  .readiness-timeline { max-width: 1000px; margin: auto; }
+  .readiness-timeline { max-width: 1000px; width: 100%; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3.5rem); }
   .readiness-timeline article { display: grid; grid-template-columns: 150px 1fr; gap: 3rem; min-height: 210px; }
   .timeline-marker { border-right: 1px solid var(--forest); display: flex; flex-direction: column; align-items: center; gap: 1rem; position: relative; }
   .timeline-marker span { font: 600 .65rem "IBM Plex Mono", monospace; background: var(--signal); padding: .4rem; }
@@ -278,7 +279,7 @@
   .support-strip { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.5rem; }
   .support-strip > svg { width: 48px; height: 48px; }
 
-  .policy-content { max-width: 900px; margin: auto; }
+  .policy-content { max-width: 900px; width: 100%; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3.5rem); }
   .policy-content h2 { font-size: 2.2rem; margin: 3rem 0 .8rem; }
   .policy-content p, .policy-content li { font-size: 1.05rem; }
   .policy-content a { font-weight: 800; text-underline-offset: 4px; }
@@ -344,7 +345,7 @@
   .hero { min-height: 740px; align-items: end; }
   .hero-art { object-position: 63% center; }
   .hero-overlay { background: linear-gradient(0deg, oklch(0.18 0.05 158 / .99) 0%, oklch(0.18 0.05 158 / .9) 58%, oklch(0.18 0.05 158 / .25) 100%); }
-  .hero-copy { width: auto; padding: 9rem 1.25rem 3rem; }
+  .hero-copy { width: auto; margin-left: 0; padding: 9rem 1.25rem 3rem; }
   .hero-copy h1 { font-size: clamp(3.25rem, 15vw, 5rem); }
   .hero-stamp { display: none; }
   .intro-ledger, .pathway-cards, .gate-section, .page-intro, .profession-visual, .readiness-note, .safety-visual, .project-rule { grid-template-columns: 1fr; gap: 2.5rem; }
@@ -354,7 +355,7 @@
   .principle-grid, .process-rail, .family-grid, .stop-grid, .footer-grid { grid-template-columns: 1fr; }
   .principle-grid article, .process-step, .family-grid article { min-height: auto; }
   .closing-band { align-items: start; }
-  .relationship-table > div { grid-template-columns: 32px 1fr; }
+  .relationship-table [role="row"] { grid-template-columns: 32px 1fr; }
   .relationship-table p { grid-column: 2; }
   .info-callout, .support-strip, .feedback-panel { grid-template-columns: 1fr; }
   .index-toolbar { align-items: stretch; flex-direction: column; }
