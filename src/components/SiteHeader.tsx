@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { fetchSession } from "@/lib/session-client";
 import { DemoSwitcher } from "./DemoSwitcher";
 import { LogoutButton } from "./LogoutButton";
 
@@ -20,8 +21,7 @@ export function SiteHeader() {
     let cancelled = false;
     async function load() {
       try {
-        const res = await fetch("/api/auth/me");
-        const data = await res.json();
+        const data = await fetchSession();
         if (cancelled) return;
         setUser(data.user ?? null);
         setOperator(Boolean(data.operator));

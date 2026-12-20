@@ -28,6 +28,13 @@ export default function LaunchStatusPage() {
             : "temporary storage only. New accounts, jobs, and quotes may disappear after a restart."}
         </p>
         <p>
+          Persistent trading host:{" "}
+          <a href="https://app.ubertradies.site">https://app.ubertradies.site</a>
+          {persistentStorage
+            ? ". This host keeps accounts, jobs, quotes, and bookings in the shared database."
+            : ". ubertradies.site sends live trading here while this deployment is still on temporary storage."}
+        </p>
+        <p>
           Stripe Checkout: {checkoutReady ? "connected. Customers can pay an accepted Australian quote from the job page." : "not connected yet. No charge is taken until Checkout is connected."}
         </p>
         <p>

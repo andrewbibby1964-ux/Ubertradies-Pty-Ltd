@@ -5,6 +5,7 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { SampleBadge, StatusBadge, VerificationBadge } from "@/components/Badges";
 import { currencyForRegion, isInternationalRegion, tradeName } from "@/lib/constants";
 import { formatDateTime, moneyForRegion, moneyRange, stars } from "@/lib/format";
+import { fetchSession } from "@/lib/session-client";
 import type { Job, Message, Quote, Review, TradieProfile } from "@/lib/types";
 
 type Me = { id: string; role: string; name: string; isDemo?: boolean };
@@ -25,8 +26,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
   const [stripeReady, setStripeReady] = useState(false);
 
   const load = useCallback(async () => {
-    const meRes = await fetch("/api/auth/me");
-    const meData = await meRes.json();
+    const meData = await fetchSession();
     if (!meData.user && !meData.operator) {
       setError("Sign in to view this job.");
       return;

@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import { LaunchRegionOptions } from "@/components/RegionOptions";
 import { TRADES, URGENCY, currencyForRegion } from "@/lib/constants";
+import { fetchSession } from "@/lib/session-client";
 
 type JobDraft = {
   title?: string;
@@ -23,8 +24,7 @@ export default function NewJobPage() {
   const currency = currencyForRegion(region);
 
   useEffect(() => {
-    fetch("/api/auth/me")
-      .then((res) => res.json())
+    fetchSession()
       .then((data) => {
         if (!data.user) router.push("/login");
         else if (data.user.role !== "customer") setError("Switch to a customer account to post a job.");

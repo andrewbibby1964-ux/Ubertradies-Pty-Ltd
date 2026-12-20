@@ -28,9 +28,6 @@ function trimOrigin(value: string): string {
 }
 
 export function appOrigin(request?: Request): string {
-  const explicit = process.env.NEXT_PUBLIC_APP_URL?.trim() || process.env.APP_URL?.trim();
-  if (explicit) return trimOrigin(explicit);
-
   if (request) {
     const forwardedHost = request.headers.get("x-forwarded-host")?.split(",")[0]?.trim();
     const forwardedProto = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim();
@@ -44,6 +41,9 @@ export function appOrigin(request?: Request): string {
     }
   }
 
+  const explicit = process.env.NEXT_PUBLIC_APP_URL?.trim() || process.env.APP_URL?.trim();
+  if (explicit) return trimOrigin(explicit);
+
   const vercelProduction = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
   if (vercelProduction) return `https://${vercelProduction.replace(/^https?:\/\//, "")}`;
   const vercelUrl = process.env.VERCEL_URL?.trim();
@@ -53,7 +53,7 @@ export function appOrigin(request?: Request): string {
     return "https://uber-tradies.apps.grok.bot";
   }
   if (process.env.VERCEL_ENV === "production" || process.env.NODE_ENV === "production") {
-    return "https://ubertradies.site";
+    return "https://app.ubertradies.site";
   }
   return "http://127.0.0.1:3000";
 }
