@@ -1,7 +1,21 @@
 import { readdir, readFile } from "node:fs/promises";
 import pg from "pg";
 
-const url = process.env.DATABASE_URL?.trim() ?? "";
+function firstEnv(names) {
+  for (const name of names) {
+    const value = process.env[name]?.trim() ?? "";
+    if (value !== "") return value;
+  }
+  return "";
+}
+
+const url = firstEnv([
+  "DATABASE_URL_UNPOOLED",
+  "POSTGRES_URL_NON_POOLING",
+  "DATABASE_URL",
+  "POSTGRES_URL",
+  "POSTGRES_PRISMA_URL",
+]);
 const files = (await readdir("migrations").catch(() => []))
   .filter((f) => f.endsWith(".sql"))
   .sort();
@@ -9,7 +23,7 @@ if (url === "" || files.length === 0) {
   console.log("migrate: nothing to do");
   process.exit(0);
 }
-const client = new pg.Client({ connectionString: process.env.DATABASE_URL_UNPOOLED?.trim() || url });
+const client = new pg.Client({ connectionString: url });
 await client.connect();
 try {
   await client.query("set lock_timeout = '60s'");

@@ -1,10 +1,14 @@
 import Link from "next/link";
+import { storageMode } from "@/lib/db";
 import { LIVE_MARKETPLACE_NOTICE, MARKETPLACE_DISCLAIMER, OPERATOR, SAMPLE_DATA_NOTICE } from "@/lib/entity";
 import { stripeConfigured, stripeWebhookConfigured } from "@/lib/stripe";
+
+export const dynamic = "force-dynamic";
 
 export default function LaunchStatusPage() {
   const checkoutReady = stripeConfigured();
   const webhookReady = stripeWebhookConfigured();
+  const persistentStorage = storageMode() === "postgres";
 
   return (
     <div className="shell py-10 max-w-3xl">
@@ -17,6 +21,12 @@ export default function LaunchStatusPage() {
         <p>{LIVE_MARKETPLACE_NOTICE}</p>
         <p>{SAMPLE_DATA_NOTICE}</p>
         <p>{MARKETPLACE_DISCLAIMER}</p>
+        <p>
+          Marketplace records:{" "}
+          {persistentStorage
+            ? "stored in the persistent database."
+            : "temporary storage only. New accounts, jobs, and quotes may disappear after a restart."}
+        </p>
         <p>
           Stripe Checkout: {checkoutReady ? "connected. Customers can pay an accepted Australian quote from the job page." : "not connected yet. No charge is taken until Checkout is connected."}
         </p>
