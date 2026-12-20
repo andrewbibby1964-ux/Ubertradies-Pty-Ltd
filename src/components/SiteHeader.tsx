@@ -13,6 +13,7 @@ type HeaderUser = {
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const authPage = pathname === "/login" || pathname === "/register";
   const [user, setUser] = useState<HeaderUser | null>(null);
   const [operator, setOperator] = useState(false);
 
@@ -42,7 +43,7 @@ export function SiteHeader() {
 
   return (
     <header className="border-b border-[var(--line)] bg-[rgba(255,253,249,0.92)] backdrop-blur sticky top-0 z-30">
-      <div className="shell py-3 flex flex-col gap-3">
+      <div className={`shell flex flex-col ${authPage ? "py-2 gap-2" : "py-3 gap-3"}`}>
         <div className="flex items-center justify-between gap-3">
           <Link href="/" className="flex items-center gap-2 no-underline">
             <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--forest)] text-white font-bold">
@@ -79,17 +80,25 @@ export function SiteHeader() {
               </>
             ) : (
               <>
-                <Link href="/login" className="btn btn-ghost !py-2 !px-3 text-sm">
+                <Link
+                  href="/login"
+                  className={`btn btn-ghost !py-2 !px-3 text-sm${pathname === "/login" ? " is-active" : ""}`}
+                  aria-current={pathname === "/login" ? "page" : undefined}
+                >
                   Sign in
                 </Link>
-                <Link href="/register" className="btn btn-primary !py-2 !px-3 text-sm">
+                <Link
+                  href="/register"
+                  className={`btn btn-primary !py-2 !px-3 text-sm${pathname === "/register" ? " is-active" : ""}`}
+                  aria-current={pathname === "/register" ? "page" : undefined}
+                >
                   Join
                 </Link>
               </>
             )}
           </div>
         </div>
-        <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+        <div className={`flex flex-col gap-2 md:flex-row md:items-center md:justify-between${authPage ? " md:hidden" : ""}`}>
           <nav className="flex md:hidden flex-wrap gap-3 text-sm font-medium">
             <Link href="/tradies">Find providers</Link>
             <Link href="/markets">Markets</Link>
@@ -101,7 +110,7 @@ export function SiteHeader() {
             <Link href="/secretary">Secretary</Link>
             <Link href="/payments">Credits</Link>
           </nav>
-          {!user || user.isDemo ? <DemoSwitcher currentRole={user?.role} /> : null}
+          {(!user || user.isDemo) && !authPage ? <DemoSwitcher currentRole={user?.role} /> : null}
         </div>
       </div>
     </header>

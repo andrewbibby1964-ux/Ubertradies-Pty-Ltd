@@ -85,6 +85,14 @@ a { color: inherit; }
 .btn-forest:hover { background: var(--forest-deep); }
 .btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
 .btn-ghost:hover { background: white; }
+.btn-ghost.is-active {
+  background: var(--sand);
+  border-color: var(--forest);
+  color: var(--forest-deep);
+}
+.btn-primary.is-active {
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--forest);
+}
 
 .field {
   display: flex;
@@ -106,6 +114,13 @@ a { color: inherit; }
   padding: 0.7rem 0.85rem;
   color: var(--ink);
   font: inherit;
+}
+
+@media (max-width: 639px) {
+  .auth-form .input,
+  .auth-form select.input {
+    padding: 0.55rem 0.7rem;
+  }
 }
 
 .input:focus, textarea.input:focus, select.input:focus {
