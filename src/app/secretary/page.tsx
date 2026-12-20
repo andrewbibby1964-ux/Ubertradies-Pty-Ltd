@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import { tradeName } from "@/lib/constants";
+import { fetchSession } from "@/lib/session-client";
 
 type JobDraft = {
   title: string;
@@ -84,7 +85,7 @@ export default function SecretaryPage() {
     if (!reply?.job || reply.job.deferred) return;
     setError("");
     sessionStorage.setItem("ut_job_draft", JSON.stringify(reply.job));
-    const me = await fetch("/api/auth/me").then((res) => res.json());
+    const me = await fetchSession();
     if (me.user?.role === "tradie" || me.user?.role === "admin") {
       setError("Switch to a customer account to post this draft.");
       return;

@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ACTIVE_REGIONS, AVAILABILITY, DEFERRED_REGIONS, TRADES } from "@/lib/constants";
+import { fetchSession } from "@/lib/session-client";
 import type { TradieProfile } from "@/lib/types";
 
 export default function TradieProfilePage() {
@@ -13,8 +14,7 @@ export default function TradieProfilePage() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    fetch("/api/auth/me")
-      .then((res) => res.json())
+    fetchSession()
       .then(async (data) => {
         if (!data.user) {
           router.push("/login");
@@ -27,6 +27,10 @@ export default function TradieProfilePage() {
         const res = await fetch("/api/tradie/profile");
         const payload = await res.json();
         setProfile(payload.profile);
+        setReady(true);
+      })
+      .catch(() => {
+        setError("Could not load the tradie profile.");
         setReady(true);
       });
   }, [router]);

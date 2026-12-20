@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { SampleBadge, StatusBadge } from "@/components/Badges";
 import { tradeName } from "@/lib/constants";
 import { moneyRange } from "@/lib/format";
+import { fetchSession } from "@/lib/session-client";
 import type { Job, TradieProfile } from "@/lib/types";
 
 export default function TradieJobsPage() {
@@ -18,8 +19,7 @@ export default function TradieJobsPage() {
   useEffect(() => {
     let cancelled = false;
     async function load() {
-      const meRes = await fetch("/api/auth/me");
-      const meData = await meRes.json();
+      const meData = await fetchSession();
       if (cancelled) return;
       if (!meData.user) {
         router.push("/login");

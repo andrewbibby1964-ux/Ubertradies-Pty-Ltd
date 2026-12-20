@@ -32,6 +32,7 @@ DEFAULT_URL = "https://ubertradies.site/"
 DEFAULT_HOSTS = {
     "ubertradies.site",
     "www.ubertradies.site",
+    "app.ubertradies.site",
     "ubertradies-pcrm9hzf.manus.space",
 }
 USER_AGENT = "ubertradies-https-smoke-test/1.0"
