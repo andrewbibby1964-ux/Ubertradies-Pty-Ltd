@@ -5,6 +5,7 @@ import {
   AU_LAUNCH_REGIONS,
   CATEGORY_GROUPS,
   MARKETS,
+  NDIS_SLUGS,
   TRADE_SLUGS,
   TRADES,
   TRAINING_SLUGS,
@@ -14,14 +15,16 @@ import { MARKETPLACE_DISCLAIMER, OPERATOR, SAMPLE_DATA_NOTICE } from "@/lib/enti
 import { listTradies, marketplaceCounts } from "@/lib/queries";
 
 export default async function HomePage() {
-  const [tradies, trainers, widerProviders, counts] = await Promise.all([
+  const [tradies, trainers, ndisProviders, widerProviders, counts] = await Promise.all([
     listTradies({ regions: [...AU_LAUNCH_REGIONS], trades: [...TRADE_SLUGS] }),
     listTradies({ regions: [...AU_LAUNCH_REGIONS], trades: [...TRAINING_SLUGS] }),
+    listTradies({ regions: [...AU_LAUNCH_REGIONS], trades: [...NDIS_SLUGS] }),
     listTradies({ regions: [...AU_LAUNCH_REGIONS], trades: [...WIDER_PROVIDER_SLUGS] }),
     marketplaceCounts(),
   ]);
   const featured = tradies.slice(0, 6);
   const featuredTrainers = trainers.slice(0, 6);
+  const featuredNdis = ndisProviders.slice(0, 6);
   const featuredWider = widerProviders.slice(0, 8);
   const laterMarkets = MARKETS.filter((market) => market.phase !== "nsw");
 
@@ -36,7 +39,8 @@ export default async function HomePage() {
           <p className="mt-5 text-lg muted max-w-2xl leading-8">
             Post a job, compare quotes, and book a provider on the website or as an installed app. Anyone with a lawful
             skill, trade, profession, or business can list their details here, including nurses, doctors, engineers,
-            insurance brokers, money brokers, lenders, trainers, teachers, and tradespeople. Default discovery stays
+            insurance brokers, money brokers, lenders, NDIS providers, trainers, teachers, and tradespeople. Legal NDIS
+            work can be listed for Australia. Default discovery stays
             Sydney, the Central Coast, and Newcastle. Live trading is also open across Australia, New Zealand, the United
             Kingdom, Canada, the United States, and listed world markets. Availability depends on the area and the job.
             Operated by {OPERATOR.legalName}.
@@ -201,6 +205,29 @@ export default async function HomePage() {
             <p className="muted">No trainer or educator listings are showing for NSW yet. Providers can register and publish a profile.</p>
           ) : null}
           {featuredTrainers.map((tradie) => (
+            <TradieCard key={tradie.id} tradie={tradie} />
+          ))}
+        </div>
+      </section>
+
+      <section className="shell py-8">
+        <div className="flex items-end justify-between gap-4 mb-5">
+          <div>
+            <h2 className="text-3xl">NDIS and disability support</h2>
+            <p className="muted mt-1">
+              Legal NDIS support work, support coordination, plan management, and NDIS allied health. Sample listings are
+              labelled. Providers remain responsible for NDIS registration and worker screening where those are required.
+            </p>
+          </div>
+          <Link href="/tradies?trade=ndis-support" className="btn btn-ghost">
+            See NDIS support
+          </Link>
+        </div>
+        <div className="grid-cards">
+          {featuredNdis.length === 0 ? (
+            <p className="muted">No NDIS listings are showing for NSW yet. Providers can register and publish a profile.</p>
+          ) : null}
+          {featuredNdis.map((tradie) => (
             <TradieCard key={tradie.id} tradie={tradie} />
           ))}
         </div>

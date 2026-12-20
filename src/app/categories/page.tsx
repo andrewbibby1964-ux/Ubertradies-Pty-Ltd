@@ -7,10 +7,10 @@ export default function CategoriesPage() {
       <h1 className="text-4xl">Skills, professions, and business directory</h1>
       <p className="muted mt-2 max-w-2xl leading-7">
         Browse every live marketplace category. Anyone offering lawful work can list a skill, trade, profession, or
-        business, including nurses, doctors, engineers, insurance brokers, money brokers, lenders, trainers, teachers,
-        and tradespeople. Primary coverage is Sydney, Central Coast, and Newcastle, New South Wales. Later launch markets
-        use the same categories. Sample listings stay labelled. Listings are not medical, legal, insurance, credit, or
-        financial advice.
+        business, including nurses, doctors, engineers, insurance brokers, money brokers, lenders, NDIS providers,
+        trainers, teachers, and tradespeople. Legal NDIS work can be listed for Australia. Primary coverage is Sydney,
+        Central Coast, and Newcastle, New South Wales. Later launch markets use the same categories. Sample listings stay
+        labelled. Listings are not medical, legal, insurance, credit, NDIS, or financial advice.
       </p>
       {CATEGORY_GROUPS.map((group) => (
         <section key={group.id} id={group.id} className="mt-8">

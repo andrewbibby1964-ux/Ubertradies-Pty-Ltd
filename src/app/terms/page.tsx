@@ -27,7 +27,7 @@ export default function TermsPage() {
           Providers remain responsible for their licences, registrations, insurance, quotes, and work. Customers remain
           responsible for the accuracy of job requests. Confirm licences, professional registration, and insurance with
           the provider and the relevant local register before work starts. A licence or registration in one country is
-          not treated as approval in another. Health, legal, insurance, lending, and other regulated listings are not
+          not treated as approval in another. Health, NDIS, legal, insurance, lending, and other regulated listings are not
           advice from {OPERATOR.legalName}.
         </p>
         <p>{SAMPLE_DATA_NOTICE}</p>

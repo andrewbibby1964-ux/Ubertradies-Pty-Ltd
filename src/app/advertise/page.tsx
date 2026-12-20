@@ -4,11 +4,11 @@ import { OPERATOR } from "@/lib/entity";
 const notices = [
   {
     title: "Short public notice",
-    body: "Uber Tradies is live at https://ubertradies.site. People and businesses offering lawful work can register and list a skill, trade, profession, or business. Customers can post a job and compare quotes. Operated by UBERTRADIES PTY LTD.",
+    body: "Uber Tradies is live at https://ubertradies.site. People and businesses offering lawful work can register and list a skill, trade, profession, or business, including legal NDIS work in Australia. Customers can post a job and compare quotes. Operated by UBERTRADIES PTY LTD.",
   },
   {
     title: "For people looking for work",
-    body: "If you have a lawful skill, trade, profession, or business, list it on Uber Tradies: https://ubertradies.site/register?role=provider. Nurses, doctors, engineers, brokers, lenders, trainers, teachers, tradespeople, and other providers can publish their details.",
+    body: "If you have a lawful skill, trade, profession, or business, list it on Uber Tradies: https://ubertradies.site/register?role=provider. Nurses, doctors, engineers, brokers, lenders, NDIS providers, trainers, teachers, tradespeople, and other providers can publish their details.",
   },
   {
     title: "For customers and businesses",

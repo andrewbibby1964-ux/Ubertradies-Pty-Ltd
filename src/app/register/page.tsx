@@ -46,7 +46,8 @@ function RegisterForm() {
       <h1 className="text-4xl">Create an account</h1>
       <p className="muted mt-2">
         Join as a customer, or list a lawful skill, trade, profession, or business. Nurses, doctors, engineers, insurance
-        brokers, money brokers, lenders, trainers, teachers, tradespeople, and other providers use the provider account.
+        brokers, money brokers, lenders, NDIS providers, trainers, teachers, tradespeople, and other providers use the
+        provider account. Legal NDIS work can be listed for Australia.
       </p>
       <form onSubmit={onSubmit} className="card p-6 mt-6 grid gap-4">
         <label className="field">

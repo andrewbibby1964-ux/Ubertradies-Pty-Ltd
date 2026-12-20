@@ -2,6 +2,7 @@ export const CATEGORY_GROUPS = [
   { id: "trade", label: "Trades" },
   { id: "training", label: "Training and education" },
   { id: "health", label: "Health and care" },
+  { id: "ndis", label: "NDIS and disability support" },
   { id: "engineering", label: "Engineering and design" },
   { id: "professional", label: "Professional services" },
   { id: "finance", label: "Insurance, broking, and lending" },
@@ -86,6 +87,30 @@ export const TRADES = [
     name: "Care & Support",
     blurb: "Aged care, disability support, and community care workers.",
     group: "health",
+  },
+  {
+    slug: "ndis-support",
+    name: "NDIS Support Work",
+    blurb: "Lawful NDIS support work, disability support, and daily living assistance.",
+    group: "ndis",
+  },
+  {
+    slug: "ndis-coordination",
+    name: "NDIS Support Coordination",
+    blurb: "Support coordination that helps participants use their NDIS plan.",
+    group: "ndis",
+  },
+  {
+    slug: "ndis-plan-management",
+    name: "NDIS Plan Management",
+    blurb: "Plan management for lawful NDIS invoices and provider payments.",
+    group: "ndis",
+  },
+  {
+    slug: "ndis-allied-health",
+    name: "NDIS Allied Health",
+    blurb: "Allied health supports delivered as lawful NDIS work.",
+    group: "ndis",
   },
   {
     slug: "engineering",
@@ -193,9 +218,10 @@ export const TRADES = [
 
 export const TRADE_SLUGS = TRADES.filter((item) => item.group === "trade").map((item) => item.slug);
 export const TRAINING_SLUGS = TRADES.filter((item) => item.group === "training").map((item) => item.slug);
-export const WIDER_PROVIDER_SLUGS = TRADES.filter((item) => item.group !== "trade" && item.group !== "training").map(
-  (item) => item.slug,
-);
+export const NDIS_SLUGS = TRADES.filter((item) => item.group === "ndis").map((item) => item.slug);
+export const WIDER_PROVIDER_SLUGS = TRADES.filter(
+  (item) => item.group !== "trade" && item.group !== "training" && item.group !== "ndis",
+).map((item) => item.slug);
 
 export type CurrencyCode = "AUD" | "NZD" | "GBP" | "CAD" | "USD" | "SGD" | "AED" | "HKD";
 

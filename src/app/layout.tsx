@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://ubertradies.site"),
   title: "Uber Tradies — worldwide marketplace for lawful skills, trades, and professions",
   description:
-    "Uber Tradies marketplace for UBERTRADIES PTY LTD (ABN 72 702 459 256). Anyone offering lawful work can list a skill, trade, profession, or business. Live job requests, quotes, and bookings launched first in NSW and then opened across Australia, New Zealand, the United Kingdom, Canada, the United States, and listed world markets. Stripe Checkout is used once payments are connected.",
+    "Uber Tradies marketplace for UBERTRADIES PTY LTD (ABN 72 702 459 256). Anyone offering lawful work can list a skill, trade, profession, or business, including legal NDIS work in Australia. Live job requests, quotes, and bookings launched first in NSW and then opened across Australia, New Zealand, the United Kingdom, Canada, the United States, and listed world markets. Stripe Checkout is used once payments are connected.",
   openGraph: {
     title: "Uber Tradies — lawful work marketplace",
     description:

@@ -86,7 +86,8 @@ export default function NewJobPage() {
       <p className="muted mt-2 leading-7">
         Post a live job request for lawful work in an opened marketplace region, starting with New South Wales and then
         Australia, New Zealand, the United Kingdom, Canada, the United States, and listed world markets. Customers can
-        ask for a tradesperson, trainer, nurse, doctor, engineer, broker, lender, or another provider. Sample demo jobs
+        ask for a tradesperson, trainer, nurse, doctor, engineer, broker, lender, NDIS provider, or another provider.
+        Sample demo jobs
         are never charged. A live booking is paid with Stripe Checkout in the market currency.
       </p>
       {!ready && !error ? <p className="mt-6 muted">Checking your account…</p> : null}

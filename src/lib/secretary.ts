@@ -130,6 +130,22 @@ const TRADE_HINTS: { trade: TradeSlug; pattern: RegExp }[] = [
     trade: "allied-health",
     pattern: /\b(physio(?:therapist|therapy)?|psychologist|dentist|allied health|occupational therapist)\b/i,
   },
+  {
+    trade: "ndis-plan-management",
+    pattern: /\b(ndis plan manag(?:er|ement)|plan manager)\b/i,
+  },
+  {
+    trade: "ndis-coordination",
+    pattern: /\b(ndis support coordination|support coordinator|support coordination)\b/i,
+  },
+  {
+    trade: "ndis-allied-health",
+    pattern: /\b(ndis (?:allied health|therap(?:y|ist)|occupational therap(?:y|ist)|speech therap(?:y|ist)))\b/i,
+  },
+  {
+    trade: "ndis-support",
+    pattern: /\b(ndis|ndis support|disability support worker|ndis worker)\b/i,
+  },
   { trade: "care-support", pattern: /\b(aged care|disability support|care worker|support worker)\b/i },
   { trade: "engineering", pattern: /\b(engineer|engineering)\b/i },
   { trade: "architecture-design", pattern: /\b(architect|architecture|draftsperson|building designer)\b/i },
@@ -227,7 +243,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(tradie|trainer|teacher|educator|tutor|nurse|doctor|engineer|broker|lender|professional|business|plumber|electrician|find|search|quote|register)/.test(text)) {
     return {
       answer:
-        "Anyone offering lawful work can register and list a skill, trade, profession, or business. Use Find providers, or Markets, to browse listings for NSW and later launch markets. Nurses, doctors, engineers, insurance brokers, money brokers, lenders, trainers, teachers, and other providers can list here. Sample listings stay labelled. A provider can quote only jobs that match their category and service area. Availability depends on the area and the job.",
+        "Anyone offering lawful work can register and list a skill, trade, profession, or business. Use Find providers, or Markets, to browse listings for NSW and later launch markets. Nurses, doctors, engineers, insurance brokers, money brokers, lenders, NDIS providers, trainers, teachers, and other providers can list here. Sample listings stay labelled. A provider can quote only jobs that match their category and service area. Availability depends on the area and the job.",
       links: [LINKS.tradies, LINKS.job],
     };
   }

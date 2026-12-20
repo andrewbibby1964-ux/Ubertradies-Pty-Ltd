@@ -1,6 +1,6 @@
 # Uber Tradies
 
-Live marketplace for lawful skills, trades, professions, and businesses, operated by UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256). Anyone offering lawful work can register and list their details, including nurses, doctors, engineers, insurance brokers, money brokers, lenders, trainers, teachers, and tradespeople.
+Live marketplace for lawful skills, trades, professions, and businesses, operated by UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256). Anyone offering lawful work can register and list their details, including nurses, doctors, engineers, insurance brokers, money brokers, lenders, NDIS providers, trainers, teachers, and tradespeople. Legal NDIS work can be listed for Australia.
 
 Launch order: New South Wales first, then all of Australia, then New Zealand, then the United Kingdom, then Canada, then the United States, then listed world markets. Default discovery stays Sydney, Central Coast, and Newcastle. Live jobs, quotes, and bookings are open in the launched markets. Quotes use the market currency.
 

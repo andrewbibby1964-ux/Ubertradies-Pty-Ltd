@@ -31,7 +31,8 @@ export default async function TradiesPage({
       <p className="muted mt-2 max-w-2xl leading-7">
         Primary discovery is Sydney, Central Coast, and Newcastle, NSW. Filter listings by category, region,
         availability, and rating. Anyone offering lawful work can list a skill, trade, profession, or business, including
-        nurses, doctors, engineers, insurance brokers, money brokers, lenders, trainers, teachers, and tradespeople.
+        nurses, doctors, engineers, insurance brokers, money brokers, lenders, NDIS providers, trainers, teachers, and
+        tradespeople. Legal NDIS work can be listed for Australia.
         Sample listings stay labelled. Live trading is also open in later launch markets from Markets.
       </p>
       {region && market ? (

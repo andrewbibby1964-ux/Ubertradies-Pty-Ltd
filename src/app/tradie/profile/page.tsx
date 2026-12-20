@@ -80,7 +80,7 @@ export default function TradieProfilePage() {
       <p className="muted mt-2">
         Keep your details current for live jobs in opened markets. Anyone offering lawful work can list a skill, trade,
         profession, or business here, including nursing, medicine, engineering, insurance broking, money broking,
-        lending, training, teaching, and the trades. Service regions on one profile must use the same currency, because
+        lending, legal NDIS work, training, teaching, and the trades. Service regions on one profile must use the same currency, because
         rates are stored once. Verification stays an operator document check and is never described as automatic
         government approval. A licence or registration in one country is not treated as approval in another. Do not send
         identity documents by ordinary email or social media.
