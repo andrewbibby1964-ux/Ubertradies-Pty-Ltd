@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import { LaunchRegionOptions } from "@/components/RegionOptions";
+import { CategoryOptions } from "@/components/CategoryOptions";
 import { TRADES, URGENCY, currencyForRegion, isActiveRegion } from "@/lib/constants";
 
 type JobDraft = {
@@ -83,9 +84,10 @@ export default function NewJobPage() {
     <div className="shell py-10 max-w-2xl">
       <h1 className="text-4xl">Post a job</h1>
       <p className="muted mt-2 leading-7">
-        Post a live job in an opened marketplace region, starting with New South Wales and then Australia, New Zealand,
-        the United Kingdom, Canada, the United States, and listed world markets. Sample demo jobs are never charged. A
-        live booking is paid with Stripe Checkout in the market currency.
+        Post a live job or training request in an opened marketplace region, starting with New South Wales and then
+        Australia, New Zealand, the United Kingdom, Canada, the United States, and listed world markets. Customers can
+        ask for a tradesperson, trainer, teacher, or English language teacher. Sample demo jobs are never charged. A live
+        booking is paid with Stripe Checkout in the market currency.
       </p>
       {!ready && !error ? <p className="mt-6 muted">Checking your account…</p> : null}
       {error ? <p className="notice mt-6">{error}</p> : null}
@@ -102,14 +104,10 @@ export default function NewJobPage() {
             <input className="input" name="title" required maxLength={120} defaultValue={draft?.title ?? ""} />
           </label>
           <label className="field">
-            <span>Trade category</span>
+            <span>Trade or training category</span>
             <select className="input" name="trade" required defaultValue={draft ? draft.trade || "" : TRADES[0].slug}>
-              {draft && !draft.trade ? <option value="">Confirm trade</option> : null}
-              {TRADES.map((trade) => (
-                <option key={trade.slug} value={trade.slug}>
-                  {trade.name}
-                </option>
-              ))}
+              {draft && !draft.trade ? <option value="">Confirm category</option> : null}
+              <CategoryOptions />
             </select>
           </label>
           <div className="grid gap-4 sm:grid-cols-2">

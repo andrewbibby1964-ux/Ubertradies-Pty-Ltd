@@ -13,18 +13,20 @@ export default function TermsPage() {
       <div className="card p-6 mt-6 grid gap-4 leading-7">
         <p>{MARKETPLACE_DISCLAIMER}</p>
         <p>
-          {OPERATOR.legalName} does not perform the trade work, employ tradies, set prices, supervise work, insure the
-          work, or guarantee availability, quality, timing, price, safety, legality, or outcome.
+          {OPERATOR.legalName} does not perform the trade or teaching work, employ tradies, trainers, or educators, set
+          prices, supervise work, insure the work, or guarantee availability, quality, timing, price, safety, legality,
+          or outcome.
         </p>
         <p>
-          Customers can post job requests, tradies can quote, and a customer can book by paying an accepted quote through
-          Stripe Checkout to {OPERATOR.legalName}. Sample jobs and sample quotes are never charged. Tradie payouts are
-          not sent automatically.
+          Customers can post job and training requests, tradies, trainers, and educators can quote, and a customer can
+          book by paying an accepted quote through Stripe Checkout to {OPERATOR.legalName}. Sample jobs and sample quotes
+          are never charged. Provider payouts are not sent automatically.
         </p>
         <p>
-          Tradies remain responsible for their licences, insurance, quotes, and workmanship. Customers remain responsible
-          for the accuracy of job requests. Confirm licences and insurance with the tradesperson and the relevant local
-          register before work starts. A licence in one country is not treated as approval in another.
+          Tradies, trainers, and educators remain responsible for their licences, registrations, insurance, quotes, and
+          work. Customers remain responsible for the accuracy of job requests. Confirm licences, teacher registration,
+          and insurance with the provider and the relevant local register before work starts. A licence or registration
+          in one country is not treated as approval in another.
         </p>
         <p>{SAMPLE_DATA_NOTICE}</p>
         <p>

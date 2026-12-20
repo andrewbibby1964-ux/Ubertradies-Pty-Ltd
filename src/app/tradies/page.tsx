@@ -1,6 +1,7 @@
+import { CategoryOptions } from "@/components/CategoryOptions";
 import { RegionOptions } from "@/components/RegionOptions";
 import { TradieCard } from "@/components/TradieCard";
-import { AU_LAUNCH_REGIONS, AVAILABILITY, TRADES, isActiveRegion, marketForRegion } from "@/lib/constants";
+import { AU_LAUNCH_REGIONS, AVAILABILITY, isActiveRegion, marketForRegion } from "@/lib/constants";
 import { listTradies } from "@/lib/queries";
 
 export default async function TradiesPage({
@@ -26,10 +27,12 @@ export default async function TradiesPage({
 
   return (
     <div className="shell py-10">
-      <h1 className="text-4xl">Find a tradie</h1>
+      <h1 className="text-4xl">Find a tradie or trainer</h1>
       <p className="muted mt-2 max-w-2xl leading-7">
-        Primary discovery is Sydney, Central Coast, and Newcastle, NSW. Filter listings by trade, region, availability,
-        and rating. Sample listings stay labelled. Live trading is also open in later launch markets from Markets.
+        Primary discovery is Sydney, Central Coast, and Newcastle, NSW. Filter listings by trade or training category,
+        region, availability, and rating. Nurse educators, trade teachers, classroom teachers, English language teachers,
+        and other trainers can list here. Sample listings stay labelled. Live trading is also open in later launch
+        markets from Markets.
       </p>
       {region && market ? (
         <p className="notice mt-4">
@@ -44,14 +47,9 @@ export default async function TradiesPage({
           <input className="input" name="q" defaultValue={q} placeholder="Business or keyword" />
         </label>
         <label className="field">
-          <span>Trade</span>
+          <span>Trade or training</span>
           <select className="input" name="trade" defaultValue={trade}>
-            <option value="">All trades</option>
-            {TRADES.map((item) => (
-              <option key={item.slug} value={item.slug}>
-                {item.name}
-              </option>
-            ))}
+            <CategoryOptions includeAll />
           </select>
         </label>
         <label className="field">
@@ -89,6 +87,12 @@ export default async function TradiesPage({
         {tradies.length} {tradies.length === 1 ? "listing" : "listings"}
       </p>
       <div className="grid-cards mt-4">
+        {tradies.length === 0 ? (
+          <p className="notice">
+            No listings match these filters. Trainers and educators can register and publish a profile, and customers can
+            post a job or training request.
+          </p>
+        ) : null}
         {tradies.map((tradie) => (
           <TradieCard key={tradie.id} tradie={tradie} />
         ))}

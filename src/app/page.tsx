@@ -1,15 +1,18 @@
 import Link from "next/link";
 import { TradieCard } from "@/components/TradieCard";
-import { AU_LAUNCH_REGIONS, MARKETS, TRADES } from "@/lib/constants";
+import { CategoryOptions } from "@/components/CategoryOptions";
+import { AU_LAUNCH_REGIONS, MARKETS, TRADE_SLUGS, TRADES, TRAINING_SLUGS } from "@/lib/constants";
 import { MARKETPLACE_DISCLAIMER, OPERATOR, SAMPLE_DATA_NOTICE } from "@/lib/entity";
 import { listTradies, marketplaceCounts } from "@/lib/queries";
 
 export default async function HomePage() {
-  const [tradies, counts] = await Promise.all([
-    listTradies({ regions: [...AU_LAUNCH_REGIONS] }),
+  const [tradies, trainers, counts] = await Promise.all([
+    listTradies({ regions: [...AU_LAUNCH_REGIONS], trades: [...TRADE_SLUGS] }),
+    listTradies({ regions: [...AU_LAUNCH_REGIONS], trades: [...TRAINING_SLUGS] }),
     marketplaceCounts(),
   ]);
   const featured = tradies.slice(0, 6);
+  const featuredTrainers = trainers.slice(0, 6);
   const laterMarkets = MARKETS.filter((market) => market.phase !== "nsw");
 
   return (
@@ -18,29 +21,25 @@ export default async function HomePage() {
         <div>
           <p className="badge badge-ok mb-4">Live global marketplace · NSW first</p>
           <h1 className="text-4xl md:text-6xl leading-[1.05]">
-            Uber Tradies — a global trades marketplace, launched first in NSW
+            Uber Tradies — trades, trainers, and educators, launched first in NSW
           </h1>
           <p className="mt-5 text-lg muted max-w-2xl leading-8">
-            Post a job, compare quotes, and book a tradesperson on the website or as an installed app. Default discovery
-            stays Sydney, the Central Coast, and Newcastle. Live trading is also open across Australia, New Zealand, the
-            United Kingdom, Canada, the United States, and listed world markets. Availability depends on the area and the
-            job. Operated by {OPERATOR.legalName}.
+            Post a job, compare quotes, and book a tradesperson, trainer, or educator on the website or as an installed
+            app. Nurse educators, trade teachers, classroom teachers, English language teachers, and other trainers can
+            list their details here. Default discovery stays Sydney, the Central Coast, and Newcastle. Live trading is
+            also open across Australia, New Zealand, the United Kingdom, Canada, the United States, and listed world
+            markets. Availability depends on the area and the job. Operated by {OPERATOR.legalName}.
           </p>
           <form action="/tradies" className="card mt-6 p-4 grid gap-3 md:grid-cols-3">
             <label className="field">
-              <span>Trade</span>
+              <span>Trade or training</span>
               <select className="input" name="trade" defaultValue="">
-                <option value="">All trades</option>
-                {TRADES.map((trade) => (
-                  <option key={trade.slug} value={trade.slug}>
-                    {trade.name}
-                  </option>
-                ))}
+                <CategoryOptions includeAll />
               </select>
             </label>
             <label className="field">
               <span>Region</span>
-              <select className="input" name="region" defaultValue="Sydney">
+              <select className="input" name="region" defaultValue="">
                 <option value="">Sydney, Central Coast, Newcastle and wider NSW</option>
                 {AU_LAUNCH_REGIONS.map((region) => (
                   <option key={region} value={region}>
@@ -51,7 +50,7 @@ export default async function HomePage() {
             </label>
             <div className="flex items-end">
               <button className="btn btn-primary w-full" type="submit">
-                Search tradies
+                Search listings
               </button>
             </div>
           </form>
@@ -60,7 +59,7 @@ export default async function HomePage() {
               Post a job
             </Link>
             <Link href="/register?role=tradie" className="btn btn-ghost">
-              Join as a tradie
+              Join as a tradie or trainer
             </Link>
             <Link href="/markets" className="btn btn-ghost">
               Browse markets
@@ -79,7 +78,7 @@ export default async function HomePage() {
         <div className="card panel-forest p-6">
           <p className="text-sm uppercase tracking-wide opacity-80">Marketplace snapshot</p>
           <div className="mt-5 grid grid-cols-2 gap-4">
-            <Stat label="Listed tradies" value={counts.tradies} />
+            <Stat label="Listed providers" value={counts.tradies} />
             <Stat label="Open jobs" value={counts.openJobs} />
             <Stat label="Active quotes" value={counts.activeQuotes} />
             <Stat label="Bookings" value={counts.bookings} />
@@ -130,8 +129,11 @@ export default async function HomePage() {
       <section className="shell py-6">
         <div className="flex items-end justify-between gap-4 mb-5">
           <div>
-            <h2 className="text-3xl">Browse by trade</h2>
-            <p className="muted mt-1">Electrical, plumbing, building, solar and more, starting in NSW.</p>
+            <h2 className="text-3xl">Browse by trade or training</h2>
+            <p className="muted mt-1">
+              Electrical, plumbing, building, nurse education, trade training, teaching, English language teaching, and
+              more, starting in NSW.
+            </p>
           </div>
           <Link href="/categories" className="btn btn-ghost">
             Full directory
@@ -159,6 +161,29 @@ export default async function HomePage() {
         </div>
         <div className="grid-cards">
           {featured.map((tradie) => (
+            <TradieCard key={tradie.id} tradie={tradie} />
+          ))}
+        </div>
+      </section>
+
+      <section className="shell py-8">
+        <div className="flex items-end justify-between gap-4 mb-5">
+          <div>
+            <h2 className="text-3xl">Trainers and educators</h2>
+            <p className="muted mt-1">
+              Nurse educators, trade teachers, classroom teachers, English language teachers, tutors, and other trainers.
+              Sample listings are labelled.
+            </p>
+          </div>
+          <Link href="/tradies?trade=english-teaching" className="btn btn-ghost">
+            See English teachers
+          </Link>
+        </div>
+        <div className="grid-cards">
+          {featuredTrainers.length === 0 ? (
+            <p className="muted">No trainer or educator listings are showing for NSW yet. Providers can register and publish a profile.</p>
+          ) : null}
+          {featuredTrainers.map((tradie) => (
             <TradieCard key={tradie.id} tradie={tradie} />
           ))}
         </div>

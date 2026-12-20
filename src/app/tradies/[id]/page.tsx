@@ -33,9 +33,9 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
             <dd>
               {rateRegion
                 ? `${rateRange(tradie.hourly_rate_min, tradie.hourly_rate_max, rateRegion)}${
-                    tradie.callout_fee ? ` · call-out ${moneyForRegion(tradie.callout_fee, rateRegion)}` : ""
+                    tradie.callout_fee ? ` · call-out or session ${moneyForRegion(tradie.callout_fee, rateRegion)}` : ""
                   }`
-                : "Confirm rates with the tradie. This listing covers more than one currency."}
+                : "Confirm rates with the provider. This listing covers more than one currency."}
             </dd>
           </div>
           <div>

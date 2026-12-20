@@ -9,10 +9,11 @@ export default async function AdminTradiesPage() {
 
   return (
     <div className="shell py-10">
-      <h1 className="text-4xl">Tradie onboarding & compliance</h1>
+      <h1 className="text-4xl">Provider onboarding & compliance</h1>
       <p className="muted mt-2 max-w-2xl">
-        Update verification statuses after reviewing submitted documents. Compliance Checked means an operator document
-        check only. It is not automatic government verification.
+        Review tradie, trainer, and educator listings. Update verification statuses after reviewing submitted documents.
+        Compliance Checked means an operator document check only. It is not automatic government or teacher-registration
+        verification.
       </p>
       <AdminTradieReview tradies={tradies} />
     </div>

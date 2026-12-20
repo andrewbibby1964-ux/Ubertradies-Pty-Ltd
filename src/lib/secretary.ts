@@ -18,7 +18,7 @@ export type SecretaryReply = {
 };
 
 const LINKS = {
-  tradies: { href: "/tradies", label: "Find tradies" },
+  tradies: { href: "/tradies", label: "Find tradies and trainers" },
   job: { href: "/jobs/new", label: "Post a job" },
   pathways: { href: "/pathways", label: "NSW Pathways" },
   safety: { href: "/safety", label: "Safety and compliance" },
@@ -94,6 +94,25 @@ const SUBURBS: { suburb: string; region: string }[] = [
 ];
 
 const TRADE_HINTS: { trade: TradeSlug; pattern: RegExp }[] = [
+  {
+    trade: "english-teaching",
+    pattern: /\b(english (?:language )?(?:teacher|teaching|tutor|tutoring)|esl|efl|tesol|teach(?:ing)? foreigners english)\b/i,
+  },
+  {
+    trade: "nurse-education",
+    pattern: /\b(nurse educator|nursing educator|clinical educator|nurse education|health educator)\b/i,
+  },
+  {
+    trade: "trade-education",
+    pattern: /\b(trade (?:teacher|educator|trainer|training)|vocational (?:teacher|trainer|training)|tafe|apprentice trainer)\b/i,
+  },
+  { trade: "tutoring", pattern: /\b(tutor(?:ing)?|homework help|exam prep(?:aration)?)\b/i },
+  { trade: "teaching", pattern: /\b(teacher|teaching|classroom|relief teach(?:er|ing)?)\b/i },
+  {
+    trade: "workplace-training",
+    pattern: /\b(workplace trainer|whs training|first aid (?:course|training)|professional development)\b/i,
+  },
+  { trade: "other-training", pattern: /\b(trainer|training course|educator|coach(?:ing)?)\b/i },
   { trade: "plumbing", pattern: /\b(plumb(?:er|ing)?|leak(?:ing)?|tap|mixer|toilet|drain(?:age)?|hot water|pipe|blocked)\b/i },
   { trade: "electrical", pattern: /\b(electric(?:al|ian)?|switchboard|power|wiring|light(?:ing)?|ev charger|circuit|rcd)\b/i },
   { trade: "carpentry", pattern: /\b(carpent(?:er|ry)|deck|door|timber|joinery|framing)\b/i },
@@ -140,6 +159,11 @@ export function answerSecretary(question: string): SecretaryReply {
     };
   }
 
+  const job = draftJob(raw);
+  if (job && (job.trade || job.suburb || /(job|post|book|repair|leak|install|need|fix|lesson|teach|tutor)/.test(text))) {
+    return jobReply(job);
+  }
+
   if (/(pathway|apprentice|training|grant|workers compensation|vevo)/.test(text)) {
     return {
       answer:
@@ -156,11 +180,6 @@ export function answerSecretary(question: string): SecretaryReply {
     };
   }
 
-  const job = draftJob(raw);
-  if (job && (job.trade || job.suburb || /(job|post|book|repair|leak|install|need|fix)/.test(text))) {
-    return jobReply(job);
-  }
-
   if (/(international|overseas|auckland|wellington|london|manchester|toronto|vancouver|new york|los angeles|singapore|dubai|hong kong|canada|united states|global|cross-border|markets)/.test(text)) {
     return {
       answer:
@@ -169,10 +188,10 @@ export function answerSecretary(question: string): SecretaryReply {
     };
   }
 
-  if (/(tradie|plumber|electrician|find|search|quote)/.test(text)) {
+  if (/(tradie|trainer|teacher|educator|tutor|plumber|electrician|find|search|quote)/.test(text)) {
     return {
       answer:
-        "Use Find tradies or Markets to browse listings for NSW and later launch markets. Sample listings stay labelled. A tradie can quote only jobs that match their trade and service area. Availability depends on the area and the job.",
+        "Use Find tradies and trainers, or Markets, to browse listings for NSW and later launch markets. Trainers and educators can list nurse education, trade training, teaching, English language teaching, tutoring, and other training. Sample listings stay labelled. A provider can quote only jobs that match their category and service area. Availability depends on the area and the job.",
       links: [LINKS.tradies, LINKS.job],
     };
   }

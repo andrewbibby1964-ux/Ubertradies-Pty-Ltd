@@ -25,6 +25,7 @@ function mapTradie(row: TradieCard): TradieCard {
 
 export async function listTradies(filters: {
   trade?: string;
+  trades?: string[];
   region?: string;
   regions?: string[];
   availability?: string;
@@ -40,6 +41,14 @@ export async function listTradies(filters: {
   if (filters.trade) {
     params.push(filters.trade);
     clauses.push(`exists (select 1 from tradie_trades tt where tt.tradie_id = p.id and tt.trade_slug = $${params.length})`);
+  } else if (filters.trades && filters.trades.length > 0) {
+    const placeholders = filters.trades.map((trade) => {
+      params.push(trade);
+      return `$${params.length}`;
+    });
+    clauses.push(
+      `exists (select 1 from tradie_trades tt where tt.tradie_id = p.id and tt.trade_slug in (${placeholders.join(", ")}))`,
+    );
   }
   if (filters.region) {
     params.push(filters.region);

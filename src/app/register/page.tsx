@@ -8,7 +8,11 @@ import { LaunchRegionOptions } from "@/components/RegionOptions";
 function RegisterForm() {
   const router = useRouter();
   const params = useSearchParams();
-  const defaultRole = params.get("role") === "tradie" ? "tradie" : "customer";
+  const requestedRole = params.get("role");
+  const defaultRole =
+    requestedRole === "tradie" || requestedRole === "trainer" || requestedRole === "educator" || requestedRole === "teacher"
+      ? "tradie"
+      : "customer";
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -43,13 +47,16 @@ function RegisterForm() {
   return (
     <div className="shell py-10 max-w-lg">
       <h1 className="text-4xl">Create an account</h1>
-      <p className="muted mt-2">Join as a customer or a tradesperson.</p>
+      <p className="muted mt-2">
+        Join as a customer, or as a tradesperson, trainer, or educator. Nurse educators, trade teachers, classroom
+        teachers, English language teachers, and other trainers use the provider account.
+      </p>
       <form onSubmit={onSubmit} className="card p-6 mt-6 grid gap-4">
         <label className="field">
           <span>I am a</span>
           <select className="input" name="role" defaultValue={defaultRole}>
             <option value="customer">Customer</option>
-            <option value="tradie">Tradie</option>
+            <option value="tradie">Tradie, trainer or educator</option>
           </select>
         </label>
         <label className="field">

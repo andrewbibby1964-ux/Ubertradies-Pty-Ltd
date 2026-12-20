@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ACTIVE_REGIONS, AVAILABILITY, HELD_REGIONS, TRADES, hasSingleCurrency } from "@/lib/constants";
+import { ACTIVE_REGIONS, AVAILABILITY, CATEGORY_GROUPS, HELD_REGIONS, TRADES, hasSingleCurrency } from "@/lib/constants";
 import type { TradieProfile } from "@/lib/types";
 
 export default function TradieProfilePage() {
@@ -21,7 +21,7 @@ export default function TradieProfilePage() {
           return;
         }
         if (data.user.role !== "tradie") {
-          setError("Switch to a tradie account to edit a profile.");
+          setError("Switch to a tradie, trainer, or educator account to edit a profile.");
           return;
         }
         const res = await fetch("/api/tradie/profile");
@@ -76,12 +76,14 @@ export default function TradieProfilePage() {
 
   return (
     <div className="shell py-10 max-w-3xl">
-      <h1 className="text-4xl">Tradie profile</h1>
+      <h1 className="text-4xl">Provider profile</h1>
       <p className="muted mt-2">
-        Keep your business details current for live jobs in opened markets. Service regions on one profile must use the
-        same currency, because rates are stored once. Verification stays an operator document check and is never described
-        as automatic government approval. A licence in one country is not treated as approval in another. Do not send
-        identity documents by ordinary email or social media.
+        Keep your details current for live jobs in opened markets. Tradies, trainers, and educators can list their
+        categories here, including nurse education, trade teaching, classroom teaching, English language teaching, and
+        other training. Service regions on one profile must use the same currency, because rates are stored once.
+        Verification stays an operator document check and is never described as automatic government approval. A licence
+        or teacher registration in one country is not treated as approval in another. Do not send identity documents by
+        ordinary email or social media.
       </p>
       {profile ? (
         <p className="mt-3 text-sm">
@@ -98,13 +100,25 @@ export default function TradieProfilePage() {
           <textarea className="input min-h-28" name="bio" defaultValue={profile?.bio || ""} />
         </label>
         <fieldset>
-          <legend className="label mb-2">Trades</legend>
-          <div className="grid gap-2 sm:grid-cols-2">
-            {TRADES.map((trade) => (
-              <label key={trade.slug} className="flex items-center gap-2 text-sm">
-                <input type="checkbox" name="trades" value={trade.slug} defaultChecked={profile?.trades.includes(trade.slug)} />
-                {trade.name}
-              </label>
+          <legend className="label mb-2">Trades and training</legend>
+          <div className="grid gap-4">
+            {CATEGORY_GROUPS.map((group) => (
+              <div key={group.id}>
+                <p className="text-sm font-semibold mb-2">{group.label}</p>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {TRADES.filter((trade) => trade.group === group.id).map((trade) => (
+                    <label key={trade.slug} className="flex items-center gap-2 text-sm">
+                      <input
+                        type="checkbox"
+                        name="trades"
+                        value={trade.slug}
+                        defaultChecked={profile?.trades.includes(trade.slug)}
+                      />
+                      {trade.name}
+                    </label>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </fieldset>
@@ -135,7 +149,7 @@ export default function TradieProfilePage() {
             <input className="input" name="hourlyRateMax" type="number" defaultValue={profile?.hourly_rate_max || ""} />
           </label>
           <label className="field">
-            <span>Call-out fee</span>
+            <span>Call-out or session fee</span>
             <input className="input" name="calloutFee" type="number" defaultValue={profile?.callout_fee || ""} />
           </label>
         </div>
@@ -155,7 +169,7 @@ export default function TradieProfilePage() {
         </label>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="field">
-            <span>Licence type</span>
+            <span>Licence or registration type</span>
             <input className="input" name="licenceType" defaultValue={profile?.licence_type || ""} />
           </label>
           <label className="field">

@@ -100,7 +100,7 @@ export default function DashboardPage() {
           <Metric label="Open jobs" value={counts.openJobs} />
           <Metric label="Active quotes" value={counts.activeQuotes} />
           <Metric label="Bookings" value={counts.bookings} />
-          <Metric label="Listed tradies" value={counts.tradies} />
+          <Metric label="Listed providers" value={counts.tradies} />
         </div>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link href="/admin" className="btn btn-primary">
@@ -119,10 +119,13 @@ export default function DashboardPage() {
   if (me.role === "tradie") {
     return (
       <div className="shell py-10">
-        <h1 className="text-4xl">Tradie dashboard</h1>
-        <p className="muted mt-2">Signed in as {me.name}. Sample jobs stay labelled. Live customer jobs can be quoted from this dashboard.</p>
+        <h1 className="text-4xl">Provider dashboard</h1>
+        <p className="muted mt-2">
+          Signed in as {me.name}. Tradies, trainers, and educators can quote matching live jobs from this dashboard.
+          Sample jobs stay labelled.
+        </p>
         {!profile ? (
-          <div className="notice mt-6">Create your tradie profile before quoting on jobs.</div>
+          <div className="notice mt-6">Create your provider profile before quoting on jobs.</div>
         ) : (
           <p className="mt-3">
             {profile.business_name} · {profile.verification_status}

@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Uber Tradies",
     short_name: "Uber Tradies",
-    description: "Uber Tradies marketplace for UBERTRADIES PTY LTD. Website and installable app.",
+    description: "Uber Tradies marketplace for trades, trainers, and educators. Operated by UBERTRADIES PTY LTD.",
     start_url: "/",
     display: "standalone",
     background_color: "#f6f1e8",

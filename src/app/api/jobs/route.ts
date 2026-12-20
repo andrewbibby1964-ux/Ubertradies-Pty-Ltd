@@ -47,7 +47,7 @@ export async function POST(request: Request) {
 
     if (!title || !isTradeSlug(trade) || !suburb || !isActiveRegion(region) || description.length < 20) {
       return jsonError(
-        "Title, trade, suburb, a live marketplace region, and a description of at least 20 characters are required.",
+        "Title, category, suburb, a live marketplace region, and a description of at least 20 characters are required.",
       );
     }
 

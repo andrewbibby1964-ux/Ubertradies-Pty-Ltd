@@ -1,15 +1,67 @@
-export const TRADES = [
-  { slug: "electrical", name: "Electrical", blurb: "Switchboards, lighting, EV chargers, fault finding." },
-  { slug: "plumbing", name: "Plumbing", blurb: "Leaks, hot water, drainage, bathroom fit-offs." },
-  { slug: "carpentry", name: "Carpentry", blurb: "Decks, framing, doors, custom joinery." },
-  { slug: "landscaping-pools", name: "Landscaping & Pools", blurb: "Retaining walls, pools, outdoor structures." },
-  { slug: "building", name: "Building & Construction", blurb: "Renovations, extensions, project coordination." },
-  { slug: "roofing", name: "Roofing", blurb: "Repairs, restorations, gutters, leak tracing." },
-  { slug: "painting", name: "Painting", blurb: "Interior, exterior, heritage and commercial finishes." },
-  { slug: "hvac", name: "HVAC", blurb: "Split systems, ducted air, servicing and replacement." },
-  { slug: "solar", name: "Solar & Energy", blurb: "Solar PV, batteries, switchboard upgrades." },
-  { slug: "civil", name: "Civil & Earthworks", blurb: "Excavation, drainage, site cuts, driveways." },
+export const CATEGORY_GROUPS = [
+  { id: "trade", label: "Trades" },
+  { id: "training", label: "Training and education" },
 ] as const;
+
+export type CategoryGroup = (typeof CATEGORY_GROUPS)[number]["id"];
+
+export const TRADES = [
+  { slug: "electrical", name: "Electrical", blurb: "Switchboards, lighting, EV chargers, fault finding.", group: "trade" },
+  { slug: "plumbing", name: "Plumbing", blurb: "Leaks, hot water, drainage, bathroom fit-offs.", group: "trade" },
+  { slug: "carpentry", name: "Carpentry", blurb: "Decks, framing, doors, custom joinery.", group: "trade" },
+  { slug: "landscaping-pools", name: "Landscaping & Pools", blurb: "Retaining walls, pools, outdoor structures.", group: "trade" },
+  { slug: "building", name: "Building & Construction", blurb: "Renovations, extensions, project coordination.", group: "trade" },
+  { slug: "roofing", name: "Roofing", blurb: "Repairs, restorations, gutters, leak tracing.", group: "trade" },
+  { slug: "painting", name: "Painting", blurb: "Interior, exterior, heritage and commercial finishes.", group: "trade" },
+  { slug: "hvac", name: "HVAC", blurb: "Split systems, ducted air, servicing and replacement.", group: "trade" },
+  { slug: "solar", name: "Solar & Energy", blurb: "Solar PV, batteries, switchboard upgrades.", group: "trade" },
+  { slug: "civil", name: "Civil & Earthworks", blurb: "Excavation, drainage, site cuts, driveways.", group: "trade" },
+  {
+    slug: "nurse-education",
+    name: "Nurse & Health Education",
+    blurb: "Nurse educators, clinical trainers, and health-skills teaching.",
+    group: "training",
+  },
+  {
+    slug: "trade-education",
+    name: "Trade & Vocational Training",
+    blurb: "Trade teachers, apprenticeships support, and vocational trainers.",
+    group: "training",
+  },
+  {
+    slug: "teaching",
+    name: "Teaching",
+    blurb: "Classroom teachers, relief teaching, and subject teaching.",
+    group: "training",
+  },
+  {
+    slug: "english-teaching",
+    name: "English Language Teaching",
+    blurb: "English teachers for migrants, international students, and workplace English.",
+    group: "training",
+  },
+  {
+    slug: "tutoring",
+    name: "Tutoring",
+    blurb: "School tutoring, exam preparation, and one-to-one academic support.",
+    group: "training",
+  },
+  {
+    slug: "workplace-training",
+    name: "Workplace & Safety Training",
+    blurb: "Workplace trainers, first aid, WHS, and professional short courses.",
+    group: "training",
+  },
+  {
+    slug: "other-training",
+    name: "Other Training & Education",
+    blurb: "Other trainers, coaches, and educators listing their teaching work.",
+    group: "training",
+  },
+] as const;
+
+export const TRADE_SLUGS = TRADES.filter((item) => item.group === "trade").map((item) => item.slug);
+export const TRAINING_SLUGS = TRADES.filter((item) => item.group === "training").map((item) => item.slug);
 
 export type CurrencyCode = "AUD" | "NZD" | "GBP" | "CAD" | "USD" | "SGD" | "AED" | "HKD";
 

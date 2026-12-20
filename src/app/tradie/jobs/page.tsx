@@ -55,7 +55,7 @@ export default function TradieJobsPage() {
     <div className="shell py-10">
       <h1 className="text-4xl">Open job requests</h1>
       <p className="muted mt-2">
-        Matching live job requests for your trades and service areas. Sample jobs are synthetic and never charged. A live booking is paid by the customer through Stripe Checkout.
+        Matching live job and training requests for your categories and service areas. Sample jobs are synthetic and never charged. A live booking is paid by the customer through Stripe Checkout.
       </p>
       <div className="mt-4 flex gap-3">
         <Link href="/tradie/jobs" className="btn btn-forest">
@@ -63,7 +63,7 @@ export default function TradieJobsPage() {
         </Link>
       </div>
       {error ? <p className="notice mt-6">{error}</p> : null}
-      {ready && !profile ? <p className="notice mt-6">Create your profile so matching can use your trades and regions.</p> : null}
+      {ready && !profile ? <p className="notice mt-6">Create your profile so matching can use your categories and regions.</p> : null}
       <div className="grid gap-3 mt-6">
         {jobs.map((job) => (
           <Link key={job.id} href={`/jobs/${job.id}`} className="card p-4 no-underline">
