@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { OPERATOR } from "@/lib/entity";
+import { pageMetadata } from "@/lib/seo";
 
 const notices = [
   {
@@ -19,6 +20,13 @@ const notices = [
     body: "Uber Tradies — live marketplace for lawful skills, trades, professions, and businesses. Public site: https://ubertradies.site. Categories: https://ubertradies.site/categories. Markets: https://ubertradies.site/markets.",
   },
 ];
+
+export const metadata = pageMetadata({
+  title: "Advertise Uber Tradies",
+  description:
+    "Public notices for listing Uber Tradies on free directories, community boards, and business networks. Operated by UBERTRADIES PTY LTD.",
+  path: "/advertise",
+});
 
 export default function AdvertisePage() {
   return (

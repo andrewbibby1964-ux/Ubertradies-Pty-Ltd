@@ -1,6 +1,14 @@
 import Link from "next/link";
 import { EntityBoundary } from "@/components/EntityBoundary";
 import { LICENSING_CAVEAT, OPERATOR } from "@/lib/entity";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Safety and compliance",
+  description:
+    "How Uber Tradies records operator document checks. Compliance Checked is not automatic government verification. Confirm licences and insurance before work starts.",
+  path: "/safety",
+});
 
 export default function SafetyPage() {
   return (

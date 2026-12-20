@@ -1,6 +1,14 @@
 import Link from "next/link";
 import { CATEGORY_GROUPS, TRADES, tradeName } from "@/lib/constants";
 import { READINESS_PILLARS } from "@/lib/readiness";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Skills, professions, and business directory",
+  description:
+    "Browse every live Uber Tradies category, including trades, training, health, NDIS, engineering, professional services, finance, and other lawful businesses.",
+  path: "/categories",
+});
 
 export default function CategoriesPage() {
   return (

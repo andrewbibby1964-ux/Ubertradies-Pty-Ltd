@@ -5,6 +5,7 @@ import { InstallApp } from "@/components/InstallApp";
 import { PrelaunchBanner } from "@/components/PrelaunchBanner";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { HOME_DESCRIPTION, HOME_TITLE, SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -18,21 +19,28 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ubertradies.site"),
-  title: "Uber Tradies — worldwide marketplace for lawful skills, trades, and professions",
-  description:
-    "Uber Tradies marketplace for UBERTRADIES PTY LTD (ABN 72 702 459 256). Anyone offering lawful work can list a skill, trade, profession, or business, including legal NDIS work in Australia. Live job requests, quotes, and bookings launched first in NSW and are now open worldwide. Stripe Checkout collects platform credits and fees. Job settlements stay off-platform.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: HOME_TITLE,
+    template: "%s | Uber Tradies",
+  },
+  description: HOME_DESCRIPTION,
   openGraph: {
-    title: "Uber Tradies — lawful work marketplace",
+    title: HOME_TITLE,
     description:
       "List a lawful skill, trade, profession, or business, or post a job and compare quotes. Live at https://ubertradies.site.",
-    url: "https://ubertradies.site",
-    siteName: "Uber Tradies",
+    siteName: SITE_NAME,
     type: "website",
+    locale: "en_AU",
   },
-  applicationName: "Uber Tradies",
-  alternates: { canonical: "/" },
-  appleWebApp: { capable: true, title: "Uber Tradies", statusBarStyle: "default" },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME_TITLE,
+    description:
+      "List a lawful skill, trade, profession, or business, or post a job and compare quotes. Live at https://ubertradies.site.",
+  },
+  applicationName: SITE_NAME,
+  appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "default" },
   icons: { icon: "/icon.svg", apple: "/icon.svg" },
 };
 

@@ -2,6 +2,14 @@ import Link from "next/link";
 import { LaunchRoadmap } from "@/components/LaunchRoadmap";
 import { LICENSING_CAVEAT, PATHWAY_DISCLAIMER } from "@/lib/entity";
 import { PATHWAYS } from "@/lib/pathways";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Pathways",
+  description:
+    "Official work, training, insurance, licensing, and finance sources for Australia and New Zealand, plus guidance to check the register for any other job location.",
+  path: "/pathways",
+});
 
 export default function PathwaysPage() {
   return (

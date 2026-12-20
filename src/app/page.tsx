@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { TradieCard } from "@/components/TradieCard";
 import { CategoryOptions } from "@/components/CategoryOptions";
+import { JsonLd } from "@/components/JsonLd";
 import { LaunchRoadmap } from "@/components/LaunchRoadmap";
+import { TradieCard } from "@/components/TradieCard";
 import {
   AU_LAUNCH_REGIONS,
   AUSTRALIAN_REGIONS,
@@ -24,7 +25,15 @@ import {
 import { LICENSING_CAVEAT, MARKETPLACE_DISCLAIMER, OPERATOR, SAMPLE_DATA_NOTICE } from "@/lib/entity";
 import { READINESS_PILLARS } from "@/lib/readiness";
 import { listTradies, marketplaceCounts } from "@/lib/queries";
+import { HOME_DESCRIPTION, HOME_TITLE, homepageJsonLd, pageMetadata } from "@/lib/seo";
 import type { TradieCard as TradieCardData } from "@/lib/types";
+
+export const metadata = pageMetadata({
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  path: "/",
+  absoluteTitle: true,
+});
 
 export default async function HomePage() {
   const worldwideRegions = [
@@ -59,6 +68,7 @@ export default async function HomePage() {
 
   return (
     <div>
+      <JsonLd data={homepageJsonLd()} />
       <section className="shell pt-10 pb-8 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] items-center">
         <div>
           <p className="badge badge-ok mb-4">Live now · worldwide</p>

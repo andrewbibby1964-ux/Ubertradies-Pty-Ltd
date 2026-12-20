@@ -1,9 +1,33 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AvailabilityBadge, SampleBadge, VerificationBadge } from "@/components/Badges";
 import { sharedCurrencyRegion, tradeName } from "@/lib/constants";
 import { formatDate, moneyForRegion, rateRange, stars } from "@/lib/format";
 import { getTradieById, listReviewsForTradie } from "@/lib/queries";
+import { pageMetadata, truncateDescription } from "@/lib/seo";
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params;
+  const tradie = await getTradieById(id);
+  if (!tradie) {
+    return pageMetadata({
+      title: "Provider not found",
+      description: "That Uber Tradies listing is not available.",
+      path: `/tradies/${id}`,
+      index: false,
+    });
+  }
+  const trades = tradie.trades.map(tradeName).join(", ");
+  const regions = tradie.regions.slice(0, 3).join(", ");
+  return pageMetadata({
+    title: tradie.business_name,
+    description: truncateDescription(
+      `${tradie.business_name} offers ${trades || "lawful work"} in ${regions || "listed markets"} on Uber Tradies. ${tradie.bio}`,
+    ),
+    path: `/tradies/${tradie.id}`,
+  });
+}
 
 export default async function TradieProfilePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
