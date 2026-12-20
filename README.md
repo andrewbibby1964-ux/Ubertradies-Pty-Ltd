@@ -4,7 +4,7 @@ Live marketplace for lawful skills, trades, professions, and businesses, operate
 
 Launch order: New South Wales first, then Australia-wide, then New Zealand, then the United Kingdom, then worldwide. Live now: worldwide. Default discovery covers live worldwide listings, with strong Sydney, Central Coast, and Newcastle coverage. Live jobs, quotes, and bookings are open in the listed markets. Quotes use the job market currency. Readiness & Pathways is at `/readiness`.
 
-The site is also an installable app. Customers can post requests for lawful work, providers can quote, and live bookings can be paid with Stripe Checkout once payments are connected. Sample jobs and sample quotes are never charged. Provider payouts stay held. Public advertising notices are on `/advertise`.
+The site is also an installable app. Customers can post requests for lawful work, providers can quote, and live bookings can be paid with Stripe Checkout in the job market currency. Sample jobs and sample quotes are never charged. Provider payouts stay held. Public advertising notices are on `/advertise`.
 
 Production host: `https://ubertradies.site`.
 

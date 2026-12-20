@@ -130,5 +130,6 @@ describe("Public operator copy", () => {
     assert.match(LIVE_MARKETPLACE_NOTICE, /worldwide/);
     assert.match(LIVE_MARKETPLACE_NOTICE, /United Kingdom/);
     assert.match(LIVE_MARKETPLACE_NOTICE, /market currency/);
+    assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /once payments are connected/);
   });
 });
