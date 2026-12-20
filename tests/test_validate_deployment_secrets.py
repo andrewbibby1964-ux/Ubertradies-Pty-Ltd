@@ -13,10 +13,6 @@ VALID_ENV = {
     "VERCEL_TOKEN": "fake-vercel-token",
     "VERCEL_ORG_ID": "fake-vercel-org",
     "VERCEL_PROJECT_ID": "fake-vercel-project",
-    "SLACK_WEBHOOK_URL": "https://example.invalid/fake-webhook",
-    "SMTP_HOST": "smtp.example.invalid",
-    "ALERT_FROM": "sender@example.invalid",
-    "ALERT_TO": "recipient@example.invalid",
 }
 
 
@@ -33,6 +29,19 @@ class ValidateDeploymentSecretsTests(unittest.TestCase):
         result, stdout, stderr = self.run_validator(VALID_ENV)
         self.assertEqual(result, 0)
         self.assertIn("Preflight passed", stdout)
+        self.assertEqual(stderr, "")
+
+    def test_complete_configuration_with_optional_alert_settings_passes(self) -> None:
+        result, _, stderr = self.run_validator(
+            {
+                **VALID_ENV,
+                "SLACK_WEBHOOK_URL": "https://example.invalid/fake-webhook",
+                "SMTP_HOST": "smtp.example.invalid",
+                "ALERT_FROM": "sender@example.invalid",
+                "ALERT_TO": "recipient@example.invalid",
+            }
+        )
+        self.assertEqual(result, 0)
         self.assertEqual(stderr, "")
 
     def test_valid_https_webhook_urls_pass(self) -> None:
@@ -92,13 +101,11 @@ class ValidateDeploymentSecretsTests(unittest.TestCase):
                 self.assertIn("SMTP_PORT must be an integer", stderr)
 
     def test_missing_and_whitespace_only_secrets_fail_by_name_only(self) -> None:
-        values = {**VALID_ENV, "VERCEL_TOKEN": "   ", "ALERT_TO": ""}
+        values = {**VALID_ENV, "VERCEL_TOKEN": "   "}
         result, stdout, stderr = self.run_validator(values)
         self.assertEqual(result, 1)
         self.assertIn("VERCEL_TOKEN", stderr)
-        self.assertIn("ALERT_TO", stderr)
         self.assertNotIn("fake-", stdout + stderr)
-        self.assertNotIn("recipient@example.invalid", stdout + stderr)
 
     def test_smtp_authentication_credentials_must_be_paired(self) -> None:
         for values in (
@@ -125,6 +132,18 @@ class ValidateDeploymentSecretsTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertIn(name, stderr)
         self.assertNotIn("fake-", stdout + stderr)
+
+    def test_email_alert_fields_must_be_set_together_when_used(self) -> None:
+        for values in (
+            {**VALID_ENV, "SMTP_HOST": "smtp.example.invalid"},
+            {**VALID_ENV, "ALERT_FROM": "sender@example.invalid"},
+            {**VALID_ENV, "ALERT_TO": "recipient@example.invalid"},
+            {**VALID_ENV, "SMTP_HOST": "smtp.example.invalid", "ALERT_FROM": "sender@example.invalid"},
+        ):
+            with self.subTest(keys=tuple(k for k in values if k in {"SMTP_HOST", "ALERT_FROM", "ALERT_TO"})):
+                result, _, stderr = self.run_validator(values)
+                self.assertEqual(result, 1)
+                self.assertIn("SMTP_HOST, ALERT_FROM, and ALERT_TO must all be set together", stderr)
 
 
 if __name__ == "__main__":

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Fail fast when required production deployment or alert secrets are absent.
+"""Fail fast when required production deployment secrets are absent.
 
 The GitHub Actions workflow passes secrets through environment variables. This
 checker reports names and configuration errors only; it never prints values.
+Alerting secrets are optional, but validated when present.
 """
 
 from __future__ import annotations
@@ -15,10 +16,6 @@ REQUIRED_SECRETS = (
     "VERCEL_TOKEN",
     "VERCEL_ORG_ID",
     "VERCEL_PROJECT_ID",
-    "SLACK_WEBHOOK_URL",
-    "SMTP_HOST",
-    "ALERT_FROM",
-    "ALERT_TO",
 )
 
 
@@ -68,14 +65,20 @@ def main() -> int:
     if smtp_user != smtp_password:
         errors.append("SMTP_USER and SMTP_PASSWORD must either both be set or both be omitted.")
 
+    smtp_host = bool(os.environ.get("SMTP_HOST", "").strip())
+    alert_from = bool(os.environ.get("ALERT_FROM", "").strip())
+    alert_to = bool(os.environ.get("ALERT_TO", "").strip())
+    if any((smtp_host, alert_from, alert_to)) and not all((smtp_host, alert_from, alert_to)):
+        errors.append("SMTP_HOST, ALERT_FROM, and ALERT_TO must all be set together for email alerts.")
+
     if errors:
         for error in errors:
             print(f"::error::{error}", file=sys.stderr)
         return 1
 
     print(
-        "Preflight passed: required Vercel, Slack, and email settings are present. "
-        "Secret values were not displayed."
+        "Preflight passed: required Vercel settings are present. Optional Slack/email "
+        "settings are valid when configured. Secret values were not displayed."
     )
     return 0
 

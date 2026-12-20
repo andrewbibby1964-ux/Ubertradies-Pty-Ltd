@@ -65,7 +65,7 @@ jobs:
         with:
           node-version: 20
 
-      - name: Validate required deployment and alert secrets
+      - name: Validate required deployment secrets and optional alert settings
         if: steps.source.outputs.has_project == 'true'
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
