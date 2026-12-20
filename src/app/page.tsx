@@ -10,20 +10,21 @@ export default async function HomePage() {
     marketplaceCounts(),
   ]);
   const featured = tradies.slice(0, 6);
-  const globalMarkets = MARKETS.filter((market) => market.phase === "global");
+  const laterMarkets = MARKETS.filter((market) => market.phase !== "nsw");
 
   return (
     <div>
       <section className="shell pt-10 pb-8 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] items-center">
         <div>
-          <p className="badge badge-ok mb-4">Live NSW · global sample catalogue</p>
+          <p className="badge badge-ok mb-4">Live global marketplace · NSW first</p>
           <h1 className="text-4xl md:text-6xl leading-[1.05]">
-            Uber Tradies — a global trades marketplace, launching first in NSW
+            Uber Tradies — a global trades marketplace, launched first in NSW
           </h1>
           <p className="mt-5 text-lg muted max-w-2xl leading-8">
-            Post a job, compare quotes, and book a tradesperson for Sydney, the Central Coast, and Newcastle, on the
-            website or as an installed app. Browse the global sample catalogue for markets beyond Australia. Availability
-            depends on the area and the job. Operated by {OPERATOR.legalName}.
+            Post a job, compare quotes, and book a tradesperson on the website or as an installed app. Default discovery
+            stays Sydney, the Central Coast, and Newcastle. Live trading is also open across Australia, New Zealand, the
+            United Kingdom, Canada, the United States, and listed world markets. Availability depends on the area and the
+            job. Operated by {OPERATOR.legalName}.
           </p>
           <form action="/tradies" className="card mt-6 p-4 grid gap-3 md:grid-cols-3">
             <label className="field">
@@ -84,8 +85,8 @@ export default async function HomePage() {
             <Stat label="Bookings" value={counts.bookings} />
           </div>
           <p className="mt-6 text-sm leading-6 opacity-90">
-            Counts include labelled sample records and live marketplace activity, including the global catalogue.
-            Default discovery shows NSW listings. Verification statuses are operator document checks only.
+            Counts include labelled sample records and live marketplace activity across opened markets. Default discovery
+            shows NSW listings. Verification statuses are operator document checks only.
           </p>
         </div>
       </section>
@@ -100,15 +101,17 @@ export default async function HomePage() {
       <section className="shell py-6">
         <div className="flex items-end justify-between gap-4 mb-5">
           <div>
-            <h2 className="text-3xl">Global catalogue</h2>
-            <p className="muted mt-1">Labelled sample markets beyond Australia. Cross-border live pathways stay deferred.</p>
+            <h2 className="text-3xl">Opened after NSW</h2>
+            <p className="muted mt-1">
+              Australia, New Zealand, the United Kingdom, Canada, the United States, and listed world markets.
+            </p>
           </div>
           <Link href="/markets" className="btn btn-ghost">
             All markets
           </Link>
         </div>
         <div className="grid-cards">
-          {globalMarkets.map((market) => (
+          {laterMarkets.map((market) => (
             <Link
               key={market.region}
               href={`/tradies?region=${encodeURIComponent(market.region)}`}

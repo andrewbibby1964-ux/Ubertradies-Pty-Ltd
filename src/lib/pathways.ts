@@ -47,7 +47,7 @@ export const PATHWAYS: Pathway[] = [
     title: "Workers",
     audience: "Clients and employers hiring workers",
     summary:
-      "Employer-side starting points for workplace duties and, where relevant, visa work rights. Global catalogue listings are synthetic samples and do not create a cross-border hiring pathway.",
+      "Employer-side starting points for workplace duties and, where relevant, visa work rights. These Australian sources do not create a hiring pathway in another country.",
     links: [
       {
         label: "SafeWork NSW",

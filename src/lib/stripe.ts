@@ -97,9 +97,14 @@ export async function createCheckoutSession(input: {
   quoteId: string;
   title: string;
   amountCents: number;
+  currency: string;
   origin?: string;
 }): Promise<StripeSession> {
   const origin = input.origin || appOrigin();
+  const currency = input.currency.trim().toLowerCase();
+  if (!/^[a-z]{3}$/.test(currency)) {
+    throw new Error("Checkout currency is invalid.");
+  }
   const body = new URLSearchParams();
   body.set("mode", "payment");
   body.set("success_url", `${origin}/jobs/${input.jobId}?session_id={CHECKOUT_SESSION_ID}`);
@@ -109,7 +114,7 @@ export async function createCheckoutSession(input: {
   body.set("metadata[job_id]", input.jobId);
   body.set("metadata[quote_id]", input.quoteId);
   body.set("line_items[0][quantity]", "1");
-  body.set("line_items[0][price_data][currency]", "aud");
+  body.set("line_items[0][price_data][currency]", currency);
   body.set("line_items[0][price_data][unit_amount]", String(input.amountCents));
   body.set("line_items[0][price_data][product_data][name]", input.title.slice(0, 120));
   body.set("integration_identifier", `ubertradies_checkout_${randomLetters(8)}`);

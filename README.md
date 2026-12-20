@@ -1,12 +1,14 @@
 # Uber Tradies
 
-Live Australia-first trades marketplace for UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256), with a global sample catalogue.
+Live trades marketplace for UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256).
 
-Primary service area: Sydney, Central Coast, and Newcastle, New South Wales. Wider Australia is open for live Australian job requests. Auckland, Wellington, London, Manchester, Singapore, and Dubai are listed as a global sample catalogue. Cross-border live pathways stay deferred.
+Launch order: New South Wales first, then all of Australia, then New Zealand, then the United Kingdom, then Canada, then the United States, then listed world markets. Default discovery stays Sydney, Central Coast, and Newcastle. Live jobs, quotes, and bookings are open in the launched markets. Quotes use the market currency.
 
-The site is also an installable app. Customers can post jobs, tradies can quote, and live Australian bookings can be paid with Stripe Checkout once payments are connected. Sample jobs and sample quotes are never charged. International checkout stays held. Tradie payouts stay held.
+The site is also an installable app. Customers can post jobs, tradies can quote, and live bookings can be paid with Stripe Checkout once payments are connected. Sample jobs and sample quotes are never charged. Tradie payouts stay held.
 
 Production host: `https://ubertradies.site`.
+
+Alias domains can redirect to that host after DNS points at Vercel: `ubertradies.shop`, `ubertradies.store`, `ubertradies.us`, `ubertradies.company`, and `ubertradies.net`. `ubertradies.org` and `ubertradies.online` are already on the Vercel account, but they still need to be moved onto the live project and pointed at Vercel DNS.
 
 ## Local development
 
@@ -33,7 +35,7 @@ This repository is the Next.js 15 marketplace export for Vercel. Use:
 
 `DATABASE_URL` is required for a live trading site. When it is unset, the app uses local PGlite, which does not share records across Vercel instances. Copy `.env.example` for placeholder names only. Do not commit `.env` files or API keys. The runtime also accepts `POSTGRES_URL` when a hosted Postgres integration injects that name instead.
 
-The production host `https://ubertradies.site` must be attached to the Vercel project that has the persistent Postgres database. If the domain is served by a different Vercel project, copy `DATABASE_URL` and `DATABASE_URL_UNPOOLED` onto that project or move the domain, then redeploy. If the database password rotates, update those values on the Vercel project that serves the domain, then redeploy. Production `GET /api/health` returns HTTP 503 while storage is still ephemeral.
+The production host `https://ubertradies.site` must be attached to the Vercel project that has the persistent Postgres database. Alias domains should 308-redirect to `ubertradies.site`. At GoDaddy or SiteGround, point each alias apex to Vercel with A records `216.150.1.1` and `216.150.16.1`, and point `www` with CNAME `cname.vercel-dns.com`. If the domain is served by a different Vercel project, copy `DATABASE_URL` and `DATABASE_URL_UNPOOLED` onto that project or move the domain, then redeploy. If the database password rotates, update those values on the Vercel project that serves the domain, then redeploy. Production `GET /api/health` returns HTTP 503 while storage is still ephemeral.
 
 Set `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` in Vercel for Checkout and webhook confirmation. Use live restricted keys that start with `rk_live_` for real charges. Test keys stay off the live trading host. Restricted keys that start with `rk_` are accepted. If either value is missing, the matching Stripe route fails safely and no charge is taken. Point the Stripe webhook at `https://ubertradies.site/api/stripe/webhook` and enable `checkout.session.completed` and `checkout.session.async_payment_succeeded`.
 

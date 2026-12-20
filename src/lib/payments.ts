@@ -48,6 +48,7 @@ export async function claimPendingPayment(input: {
   quoteId: string;
   customerId: string;
   amountCents: number;
+  currency: string;
 }): Promise<Payment> {
   return withTransaction(async (query) => {
     await query(`select id from jobs where id = $1 for update`, [input.jobId]);
@@ -56,10 +57,10 @@ export async function claimPendingPayment(input: {
     )[0];
     if (existing) return existing;
     const inserted = await query<Payment>(
-      `insert into payments (job_id, quote_id, customer_id, amount_cents)
-       values ($1, $2, $3, $4)
+      `insert into payments (job_id, quote_id, customer_id, amount_cents, currency)
+       values ($1, $2, $3, $4, $5)
        returning *`,
-      [input.jobId, input.quoteId, input.customerId, input.amountCents],
+      [input.jobId, input.quoteId, input.customerId, input.amountCents, input.currency],
     );
     if (!inserted[0]) throw new Error("Could not start payment");
     return inserted[0];
