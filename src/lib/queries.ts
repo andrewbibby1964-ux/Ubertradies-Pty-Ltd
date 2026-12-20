@@ -37,6 +37,18 @@ export async function listTradies(filters: {
   const params: unknown[] = [];
   if (!filters.includeHidden) {
     clauses.push("p.listing_status = 'active'");
+    clauses.push(`(
+      p.is_sample = true
+      or (
+        p.business_name not ilike '%browser plumbing%'
+        and p.business_name not ilike '%durable plumbing%'
+        and p.business_name not ilike '%flow plumbing%'
+        and p.business_name not ilike '%launch check%'
+        and p.business_name not ilike '%public check%'
+        and p.business_name not ilike '%status check%'
+        and p.business_name not ilike '%worldwide check%'
+      )
+    )`);
   }
   if (filters.trade) {
     params.push(filters.trade);
