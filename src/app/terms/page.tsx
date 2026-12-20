@@ -37,9 +37,11 @@ export default function TermsPage() {
         </p>
         <p>
           The marketplace launched first in Sydney, Central Coast, and Newcastle, New South Wales, and is now live
-          Australia-wide across NSW, VIC, QLD, WA, SA, TAS, ACT, and NT. Next: New Zealand. Then: United Kingdom. Then
-          Global. Quotes use Australian dollars while those later phases stay held. Tradie payouts stay held. Licensing
-          and registration remain with the responsible state, territory, or national authority.
+          across Australia (NSW, VIC, QLD, WA, SA, TAS, ACT, and NT) and New Zealand. Next: United Kingdom. Then
+          Global. Australian quotes use AUD. New Zealand quotes use NZD. Tradie payouts stay held. Licensing
+          and registration remain with the responsible state, territory, or national authority, including New Zealand
+          bodies such as Licensed Building Practitioners, the Electrical Workers Registration Board, the Plumbers,
+          Gasfitters and Drainlayers Board, and WorkSafe New Zealand.
         </p>
         <p>
           Questions about these terms can be sent to {OPERATOR.contactEmail}.

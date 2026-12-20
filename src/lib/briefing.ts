@@ -37,7 +37,7 @@ export async function buildOperatorBriefing(): Promise<OperatorBriefing> {
   }
 
   actions.push("Sample jobs are never charged. Live bookings use Stripe Checkout in the market currency when payments are connected. Tradie payouts stay held.");
-  actions.push("Live trading launched first in NSW and is now Australia-wide. Next: New Zealand. Then: United Kingdom. Then Global. Terms of Use and the Privacy Policy are live.");
+  actions.push("Live trading launched first in NSW and is now open across Australia and New Zealand. Next: United Kingdom. Then Global. Terms of Use and the Privacy Policy are live.");
   actions.push("No phone line is connected. Website intake stays on the secretary page.");
 
   const jobLine =

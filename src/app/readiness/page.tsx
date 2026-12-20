@@ -17,7 +17,7 @@ export default function ReadinessPage() {
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
         <Link href="/tradies" className="btn btn-primary">
-          Browse live Australian listings
+          Browse live Australia and New Zealand listings
         </Link>
         <Link href="/pathways" className="btn btn-ghost">
           Official source index
@@ -30,7 +30,7 @@ export default function ReadinessPage() {
       <section className="mt-10">
         <h2 className="text-3xl">Live trading roadmap</h2>
         <p className="muted mt-2 max-w-3xl leading-7">
-          Live now across Australia. New Zealand is next, then the United Kingdom, then Global. Later markets stay
+          Live now across Australia and New Zealand. The United Kingdom is next, then Global. Later markets stay
           labelled and held until that phase opens.
         </p>
         <div className="mt-5">
@@ -52,7 +52,8 @@ export default function ReadinessPage() {
           <article className="card p-5">
             <h3 className="text-xl">Location and jurisdiction</h3>
             <p className="muted text-sm mt-2 leading-6">
-              Separate where someone lives from where the work happens, including the Australian state or territory.
+              Separate where someone lives from where the work happens, including the Australian state or territory, or
+              the New Zealand region.
             </p>
           </article>
           <article className="card p-5">
@@ -68,7 +69,7 @@ export default function ReadinessPage() {
         <h2 className="text-3xl">Start broad. Get specific.</h2>
         <p className="muted mt-2 max-w-3xl leading-7">
           Category names vary by country and industry. A category is a discovery aid, not proof of permission to perform
-          regulated work. Browse the live Australian marketplace from these eight pillars.
+          regulated work. Browse the live Australia and New Zealand marketplace from these eight pillars.
         </p>
         <div className="grid-cards mt-5">
           {READINESS_PILLARS.map((pillar, index) => (
@@ -89,6 +90,65 @@ export default function ReadinessPage() {
               </div>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="text-3xl">New Zealand licensing checks</h2>
+        <p className="muted mt-2 max-w-3xl leading-7">
+          New Zealand regulated work stays with the responsible authority. Confirm the current licence or registration
+          yourself before work starts. Uber Tradies does not run those government checks and is not a regulator,
+          insurer, employer, or licensing authority.
+        </p>
+        <div className="grid-cards mt-5">
+          <article className="card p-5">
+            <h3 className="text-xl">Licensed Building Practitioners</h3>
+            <p className="muted text-sm mt-2 leading-6">
+              Restricted building work may need an LBP. Search the official register and confirm the licence class for
+              the work.
+            </p>
+            <p className="mt-3 text-sm">
+              <a href="https://www.lbp.govt.nz/" target="_blank" rel="noopener noreferrer">
+                lbp.govt.nz
+              </a>
+            </p>
+          </article>
+          <article className="card p-5">
+            <h3 className="text-xl">Electrical Workers Registration Board</h3>
+            <p className="muted text-sm mt-2 leading-6">
+              Prescribed electrical work needs a current practising licence. Check the EWRB public register before work
+              starts.
+            </p>
+            <p className="mt-3 text-sm">
+              <a href="https://www.ewrb.govt.nz/" target="_blank" rel="noopener noreferrer">
+                ewrb.govt.nz
+              </a>
+            </p>
+          </article>
+          <article className="card p-5">
+            <h3 className="text-xl">Plumbers, Gasfitters and Drainlayers Board</h3>
+            <p className="muted text-sm mt-2 leading-6">
+              Plumbing, gasfitting, and drainlaying have their own practising licences. Search the PGDB register for the
+              person doing the work.
+            </p>
+            <p className="mt-3 text-sm">
+              <a href="https://www.pgdb.co.nz/" target="_blank" rel="noopener noreferrer">
+                pgdb.co.nz
+              </a>
+            </p>
+          </article>
+          <article className="card p-5">
+            <h3 className="text-xl">WorkSafe New Zealand</h3>
+            <p className="muted text-sm mt-2 leading-6">
+              Workplace health and safety duties sit with WorkSafe New Zealand. That guidance does not replace trade
+              registration checks.
+            </p>
+            <p className="mt-3 text-sm">
+              <a href="https://www.worksafe.govt.nz/" target="_blank" rel="noopener noreferrer">
+                worksafe.govt.nz
+              </a>
+            </p>
+          </article>
         </div>
       </section>
 

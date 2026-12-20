@@ -26,7 +26,7 @@ const GROUPS = [
 
 export function RegionOptions({
   includeAll = false,
-  allLabel = "Australia-wide",
+  allLabel = "Australia and New Zealand",
 }: {
   includeAll?: boolean;
   allLabel?: string;

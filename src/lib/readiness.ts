@@ -148,7 +148,7 @@ export const CLARITY_CARDS = [
   },
   {
     title: "Check the place",
-    body: "Separate country, region, state, province and municipality. Ask which regulator or professional body makes the decision.",
+    body: "Separate country, region, state, province and municipality. In Australia, check the state or territory regulator. In New Zealand, check the relevant body such as LBP, EWRB, PGDB, or WorkSafe New Zealand.",
   },
   {
     title: "Check the evidence",
