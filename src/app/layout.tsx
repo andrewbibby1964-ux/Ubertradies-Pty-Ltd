@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Outfit } from "next/font/google";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { InstallApp } from "@/components/InstallApp";
 import { PrelaunchBanner } from "@/components/PrelaunchBanner";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <PrelaunchBanner />
         <main>{children}</main>
         <SiteFooter />
+        <SpeedInsights />
       </body>
     </html>
   );
