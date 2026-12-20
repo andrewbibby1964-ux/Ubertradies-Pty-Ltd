@@ -2,7 +2,7 @@
 
 Public, information-only website for Uber Tradies. It has no accounts, job requests, matching, bookings or payments.
 
-Built with React 19, TypeScript, Vite and Tailwind CSS 4. It is a static single-page site; `vercel.json` sends every page address to `index.html` so links such as `/app` and `/safety` work when opened directly.
+Built with React 19, TypeScript, Vite and Tailwind CSS 4. It is a static single-page site; `vercel.json` serves route-specific HTML for sitemap pages so links such as `/app` and `/safety` work when opened directly.
 
 ## Local development
 

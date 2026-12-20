@@ -1,4 +1,5 @@
 import express from "express";
+import { existsSync } from "fs";
 import { createServer } from "http";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -18,9 +19,11 @@ async function startServer() {
 
   app.use(express.static(staticPath));
 
-  // Handle client-side routing - serve index.html for all routes
-  app.get("*", (_req, res) => {
-    res.sendFile(path.join(staticPath, "index.html"));
+  // Serve route-specific metadata where available, with an SPA fallback.
+  app.get("*", (req, res) => {
+    const page = req.path.match(/^\/([a-z0-9-]+)\/?$/)?.[1];
+    const routeHtml = page && path.join(staticPath, `${page}.html`);
+    res.sendFile(routeHtml && existsSync(routeHtml) ? routeHtml : path.join(staticPath, "index.html"));
   });
 
   const port = process.env.PORT || 3000;

@@ -21,6 +21,10 @@
   ],
   "rewrites": [
     {
+      "source": "/:page(how-it-works|professions|work-readiness|project-teams|safety|launch-status|app|feedback|privacy|terms|accessibility)",
+      "destination": "/:page.html"
+    },
+    {
       "source": "/((?!assets/|images/|favicon\\.png|apple-touch-icon\\.png|robots\\.txt|sitemap\\.xml|.*\\.[^/]+$).*)",
       "destination": "/index.html"
     }
