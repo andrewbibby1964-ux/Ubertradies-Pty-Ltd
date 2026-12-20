@@ -49,8 +49,8 @@ export default function AdvertisePage() {
         ))}
       </div>
       <p className="muted mt-6 leading-7">
-        Sample listings stay labelled and are not real providers. Live bookings use Stripe Checkout in the job market
-        currency when Checkout is connected. Only lawful work may be listed.
+        Sample listings stay labelled and are not real providers. Platform credits are purchased with Stripe Checkout.
+        Job payments are settled directly between the parties. Only lawful work may be listed.
       </p>
     </div>
   );

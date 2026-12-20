@@ -129,7 +129,10 @@ describe("Public operator copy", () => {
     assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /Structural Landscaping/);
     assert.match(LIVE_MARKETPLACE_NOTICE, /worldwide/);
     assert.match(LIVE_MARKETPLACE_NOTICE, /United Kingdom/);
-    assert.match(LIVE_MARKETPLACE_NOTICE, /market currency/);
+    assert.match(LIVE_MARKETPLACE_NOTICE, /AUD or NZD/);
+    assert.match(LIVE_MARKETPLACE_NOTICE, /directly between the parties/);
     assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /once payments are connected/);
+    assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /payouts stay held/);
+    assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /booking payments/);
   });
 });

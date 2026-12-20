@@ -1,4 +1,6 @@
 import { withRole, readJson } from "@/lib/api";
+import { InsufficientCreditsError, recordLeadUnlock, spendCredits } from "@/lib/credit-ledger";
+import { leadUnlockCredits } from "@/lib/credits";
 import { sqlOne, withTransaction } from "@/lib/db";
 import { getJob, getTradieByUserId, tradieMatchesJob } from "@/lib/queries";
 import { cleanMultiline, cleanText, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
@@ -46,17 +48,50 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     if (existing) return jsonError("You have already quoted on this job.", 409);
 
     const quoteIsSample = Boolean(job.is_sample || user.is_demo || profile.is_sample);
-    const quote = await withTransaction(async (query) => {
-      const rows = await query(
-        `insert into quotes (job_id, tradie_id, price, timeframe, scope_notes, line_items, is_sample)
-         values ($1,$2,$3,$4,$5,$6::jsonb,$7)
-         returning *`,
-        [job.id, profile.id, price, timeframe, scopeNotes, JSON.stringify(lineItems), quoteIsSample],
-      );
-      await query(`update jobs set status = 'Quoted', updated_at = now() where id = $1 and status = 'Open'`, [job.id]);
-      return rows[0];
-    });
+    const creditsRequired = quoteIsSample ? 0 : leadUnlockCredits(profile.trades);
 
-    return jsonOk({ quote }, 201);
+    try {
+      const quote = await withTransaction(async (query) => {
+        if (creditsRequired > 0) {
+          const unlocked = await recordLeadUnlock(query, {
+            jobId: job.id,
+            userId: user.id,
+            credits: creditsRequired,
+          });
+          if (unlocked) {
+            await spendCredits(query, {
+              userId: user.id,
+              credits: creditsRequired,
+              reason: "lead_unlock",
+              referenceType: "lead_unlock",
+              referenceId: `${job.id}:${user.id}`,
+            });
+          }
+        }
+        const rows = await query(
+          `insert into quotes (job_id, tradie_id, price, timeframe, scope_notes, line_items, is_sample)
+           values ($1,$2,$3,$4,$5,$6::jsonb,$7)
+           returning *`,
+          [job.id, profile.id, price, timeframe, scopeNotes, JSON.stringify(lineItems), quoteIsSample],
+        );
+        await query(`update jobs set status = 'Quoted', updated_at = now() where id = $1 and status = 'Open'`, [job.id]);
+        return rows[0];
+      });
+
+      return jsonOk({ quote, creditsSpent: creditsRequired }, 201);
+    } catch (error) {
+      if (error instanceof InsufficientCreditsError) {
+        return Response.json(
+          {
+            error: error.message,
+            buyCreditsUrl: "/payments",
+            balance: error.balance,
+            required: error.required,
+          },
+          { status: 402, headers: { "cache-control": "no-store" } },
+        );
+      }
+      throw error;
+    }
   });
 }

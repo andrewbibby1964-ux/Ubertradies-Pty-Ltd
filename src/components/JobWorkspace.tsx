@@ -22,7 +22,9 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [payment, setPayment] = useState<Payment | null>(null);
-  const [stripeReady, setStripeReady] = useState(false);
+  const [creditBalance, setCreditBalance] = useState<number | null>(null);
+  const [unlockCredits, setUnlockCredits] = useState(0);
+  const [leadUnlocked, setLeadUnlocked] = useState(false);
 
   const load = useCallback(async () => {
     const meRes = await fetch("/api/auth/me");
@@ -44,32 +46,15 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
     setReview(data.review);
     setProfile(data.profile);
     setPayment(data.payment || null);
-    setStripeReady(Boolean(data.stripeReady));
+    setCreditBalance(typeof data.creditBalance === "number" ? data.creditBalance : null);
+    setUnlockCredits(typeof data.unlockCredits === "number" ? data.unlockCredits : 0);
+    setLeadUnlocked(Boolean(data.leadUnlocked));
     const firstThread = data.quotes?.[0]?.tradie_user_id || (meData.user?.role === "tradie" ? meData.user.id : "");
     setThreadId((current) => current || firstThread || "");
   }, [jobId]);
 
   useEffect(() => {
     load();
-  }, [load]);
-
-  useEffect(() => {
-    const sessionId = new URLSearchParams(window.location.search).get("session_id");
-    if (!sessionId) return;
-    fetch("/api/payments/confirm", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ sessionId }),
-    })
-      .then(async (res) => {
-        const data = await res.json();
-        if (!res.ok) setError(data.error || "Payment could not be confirmed.");
-        else {
-          setNotice("Payment received. Booking confirmed.");
-          await load();
-        }
-      })
-      .catch(() => setError("Payment could not be confirmed."));
   }, [load]);
 
   useEffect(() => {
@@ -93,24 +78,9 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
     const data = await res.json();
     if (!res.ok) setError(data.error || "Could not accept quote");
     else {
-      setNotice("Quote accepted. Booking confirmed.");
+      setNotice("Connection accepted. Settle scope, invoicing, and payment directly with the provider.");
       await load();
     }
-  }
-
-  async function payQuote(quoteId: string) {
-    setError("");
-    const res = await fetch(`/api/jobs/${jobId}/pay`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ quoteId }),
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      setError(data.error || "Could not start payment");
-      return;
-    }
-    window.location.href = data.url;
   }
 
   async function updateStatus(status: string) {
@@ -160,9 +130,11 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
       }),
     });
     const data = await res.json();
-    if (!res.ok) setError(data.error || "Could not submit quote");
-    else {
-      setNotice("Quote submitted.");
+    if (!res.ok) {
+      setError(data.error || "Could not submit quote");
+      if (data.buyCreditsUrl) setNotice("Buy credits, then submit the quote again.");
+    } else {
+      setNotice("Quote submitted. Job settlement stays between you and the customer.");
       await load();
     }
   }
@@ -197,6 +169,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
   const currency = currencyForRegion(job.region);
   const heldMarket = !isActiveRegion(job.region);
   const sampleBooking = job.is_sample || Boolean(me?.isDemo) || heldMarket;
+  const accepted = job.status === "Booked" || job.status === "In Progress" || job.status === "Completed";
 
   return (
     <div className="shell py-10 grid gap-6">
@@ -213,9 +186,14 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
         <p className="mt-3 font-medium">{moneyRange(job.budget_min, job.budget_max, job.region)}</p>
         {heldMarket ? (
           <p className="notice mt-4">
-            This job is in a market that is not open for live trading yet. Checkout stays held.
+            This job is in a market that is not open for live trading yet.
           </p>
-        ) : null}
+        ) : (
+          <p className="notice mt-4">
+            Uber Tradies does not collect the job payment. After you accept a quote, agree scope, invoicing, and payment
+            directly with the provider.
+          </p>
+        )}
         <ol className="mt-5 flex flex-wrap gap-2 text-sm">
           {["Open", "Quoted", "Booked", "In Progress", "Completed"].map((step) => (
             <li
@@ -238,14 +216,30 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
             </button>
           ) : null}
         </div>
-        {payment ? (
+        {accepted ? (
           <p className="notice mt-4">
-            Payment {payment.status}. Amount {(payment.amount_cents / 100).toFixed(2)}{" "}
-            {(payment.currency || "aud").toUpperCase()}. Tradie payout remains held.
+            Connection accepted. Work, invoicing, and payment are settled directly between the customer and the provider.
+            Uber Tradies is not a party to that contract.
+          </p>
+        ) : null}
+        {payment ? (
+          <p className="muted mt-3 text-sm">
+            A historical platform payment record exists for this job ({payment.status},{" "}
+            {(payment.amount_cents / 100).toFixed(2)} {(payment.currency || "aud").toUpperCase()}). New job settlements
+            are handled off-platform.
           </p>
         ) : null}
         {notice ? <p className="mt-3 text-sm text-[var(--forest)]">{notice}</p> : null}
-        {error ? <p className="mt-3 text-sm text-red-700">{error}</p> : null}
+        {error ? (
+          <p className="mt-3 text-sm text-red-700">
+            {error}{" "}
+            {notice.includes("Buy credits") ? (
+              <Link href="/payments" className="font-semibold">
+                Buy credits
+              </Link>
+            ) : null}
+          </p>
+        ) : null}
       </div>
 
       <section>
@@ -272,22 +266,16 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                 ))}
               </ul>
               {isCustomer && quote.status === "submitted" && (job.status === "Open" || job.status === "Quoted") ? (
-                sampleBooking ? (
-                  <button className="btn btn-primary mt-4" type="button" onClick={() => acceptQuote(quote.id)}>
-                    Accept quote & book
+                <div className="mt-4 grid gap-2">
+                  <button className="btn btn-primary" type="button" onClick={() => acceptQuote(quote.id)}>
+                    Accept quote and connect
                   </button>
-                ) : (
-                  <div className="mt-4 grid gap-2">
-                    <button className="btn btn-primary" type="button" onClick={() => payQuote(quote.id)}>
-                      Accept and pay with Stripe
-                    </button>
-                    <p className="text-sm muted">
-                      {stripeReady
-                        ? "Stripe Checkout collects the quote amount for UBERTRADIES PTY LTD. Tradie payout stays held."
-                        : "Stripe Checkout is not connected yet. No charge will be taken until Checkout is connected."}
-                    </p>
-                  </div>
-                )
+                  <p className="text-sm muted">
+                    {sampleBooking
+                      ? "Sample and demo bookings are never charged."
+                      : "Accepting records the connection. Pay the provider directly. Uber Tradies does not collect the quote amount."}
+                  </p>
+                </div>
               ) : null}
               {quote.tradie_user_id ? (
                 <button className="btn btn-ghost mt-3" type="button" onClick={() => setThreadId(quote.tradie_user_id || "")}>
@@ -302,6 +290,16 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
       {isTradie && !myQuote && (job.status === "Open" || job.status === "Quoted") ? (
         <form onSubmit={submitQuote} className="card p-6 grid gap-3">
           <h2 className="text-2xl">Submit an itemised quote</h2>
+          {sampleBooking ? (
+            <p className="muted text-sm">Sample jobs are never charged.</p>
+          ) : (
+            <p className="muted text-sm">
+              Unlocking this live lead uses {unlockCredits} credit{unlockCredits === 1 ? "" : "s"}
+              {leadUnlocked ? " and this lead is already unlocked" : ""}. Balance: {creditBalance ?? 0}.{" "}
+              <Link href="/payments">Buy credits</Link> if the balance is low. Quote amounts are settled directly with
+              the customer.
+            </p>
+          )}
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="field">
               <span>Total price ({currency})</span>

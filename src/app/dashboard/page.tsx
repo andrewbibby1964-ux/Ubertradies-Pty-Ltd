@@ -149,7 +149,7 @@ export default function DashboardPage() {
     <div className="shell py-10">
       <h1 className="text-4xl">Customer dashboard</h1>
       <p className="muted mt-2">
-        Signed in as {me.name}. Seeded sample jobs are labelled and never charged. Live bookings are paid with Stripe Checkout.
+        Signed in as {me.name}. Seeded sample jobs are labelled and never charged. Live jobs use platform credits. Job payments are settled directly with the provider.
       </p>
       <Link href="/jobs/new" className="btn btn-primary mt-5">
         Post a job

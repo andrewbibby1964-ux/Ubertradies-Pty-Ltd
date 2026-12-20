@@ -1,6 +1,8 @@
 import { withRole, withUser, readJson } from "@/lib/api";
 import { isActiveRegion, isTradeSlug } from "@/lib/constants";
-import { sql, sqlOne } from "@/lib/db";
+import { InsufficientCreditsError, spendCredits } from "@/lib/credit-ledger";
+import { jobPostCredits, listingKindForTrade } from "@/lib/credits";
+import { sql, withTransaction } from "@/lib/db";
 import { listJobsForCustomer, listJobsForTradie, listOpenJobs } from "@/lib/queries";
 import { getTradieByUserId } from "@/lib/queries";
 import { cleanMultiline, cleanText, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
@@ -44,6 +46,7 @@ export async function POST(request: Request) {
     const urgency = body.urgency === "urgent" || body.urgency === "this_week" ? body.urgency : "flexible";
     const budgetMin = optionalNumber(body.budgetMin);
     const budgetMax = optionalNumber(body.budgetMax);
+    const listingKind = listingKindForTrade(trade, typeof body.listingKind === "string" ? body.listingKind : null);
 
     if (!title || !isTradeSlug(trade) || !suburb || !isActiveRegion(region) || description.length < 20) {
       return jsonError(
@@ -51,12 +54,44 @@ export async function POST(request: Request) {
       );
     }
 
-    const job = await sqlOne<Job>(
-      `insert into jobs (customer_id, title, trade_slug, suburb, region, description, budget_min, budget_max, urgency, is_sample)
-       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
-       returning *`,
-      [user.id, title, trade, suburb, region, description, budgetMin, budgetMax, urgency, user.is_demo],
-    );
-    return jsonOk({ job }, 201);
+    const sampleJob = Boolean(user.is_demo);
+    const creditsRequired = sampleJob ? 0 : jobPostCredits(listingKind);
+
+    try {
+      const job = await withTransaction(async (query) => {
+        const inserted = await query<Job>(
+          `insert into jobs (customer_id, title, trade_slug, suburb, region, description, budget_min, budget_max, urgency, is_sample)
+           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
+           returning *`,
+          [user.id, title, trade, suburb, region, description, budgetMin, budgetMax, urgency, sampleJob],
+        );
+        const created = inserted[0];
+        if (!created) throw new Error("Could not post job");
+        if (creditsRequired > 0) {
+          await spendCredits(query, {
+            userId: user.id,
+            credits: creditsRequired,
+            reason: listingKind === "tender" ? "tender_post" : listingKind === "training" ? "training_inquiry" : "job_post",
+            referenceType: "job",
+            referenceId: created.id,
+          });
+        }
+        return created;
+      });
+      return jsonOk({ job, creditsSpent: creditsRequired }, 201);
+    } catch (error) {
+      if (error instanceof InsufficientCreditsError) {
+        return Response.json(
+          {
+            error: error.message,
+            buyCreditsUrl: "/payments",
+            balance: error.balance,
+            required: error.required,
+          },
+          { status: 402, headers: { "cache-control": "no-store" } },
+        );
+      }
+      throw error;
+    }
   });
 }

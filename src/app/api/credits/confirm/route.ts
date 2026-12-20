@@ -1,0 +1,18 @@
+import { withUser, readJson } from "@/lib/api";
+import { confirmCreditCheckoutSession } from "@/lib/credit-ledger";
+import { stripeConfigured, stripeUnavailableMessage } from "@/lib/stripe";
+import { jsonError, jsonOk } from "@/lib/validate";
+
+export async function POST(request: Request) {
+  return withUser(async (user) => {
+    if (user.is_demo) return jsonError("Sample and demo accounts are never charged.", 400);
+    if (!stripeConfigured()) return jsonError(stripeUnavailableMessage(), 503);
+    const body = await readJson(request);
+    const sessionId = typeof body?.sessionId === "string" ? body.sessionId : "";
+    if (!sessionId) return jsonError("Checkout session is required.");
+    const purchase = await confirmCreditCheckoutSession(sessionId, user.id);
+    if (!purchase) return jsonError("Credit purchase could not be confirmed.", 400);
+    if (purchase.status !== "paid") return jsonError("Payment is not complete yet.", 402);
+    return jsonOk({ purchase });
+  });
+}

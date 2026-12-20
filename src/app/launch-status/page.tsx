@@ -30,16 +30,16 @@ export default function LaunchStatusPage() {
             : "temporary storage only. New accounts, jobs, and quotes may disappear after a restart."}
         </p>
         <p>
-          Stripe Checkout: {checkoutReady ? "connected. Customers can pay an accepted live quote from the job page in the market currency." : "not connected yet. No charge is taken until Checkout is connected."}
+          Stripe Checkout: {checkoutReady ? "connected. Signed-in users can buy credit packs on the Credits & Platform Fees page in AUD or NZD." : "not connected yet. No charge is taken until Checkout is connected."}
         </p>
         <p>
-          Stripe webhooks: {webhookReady ? "connected. Stripe confirms the booking after Checkout." : "not connected yet. After Checkout, the signed-in customer returns to the job page so the booking can be confirmed."}
+          Stripe webhooks: {webhookReady ? "connected. Stripe confirms credit pack purchases after Checkout." : "not connected yet. After Checkout, the signed-in buyer returns to the Credits page so the pack can be confirmed."}
         </p>
-        <p>Tradie payouts stay held and are not sent automatically.</p>
+        <p>Uber Tradies does not collect job payments or hold provider payouts. Work settlements stay off-platform.</p>
         <p>Roadmap: {launchSequenceCopy()}.</p>
         <p>
-          Current live phase: {phaseLabel(CURRENT_LAUNCH_PHASE)}. Quotes are charged in the job market currency. Tradie
-          payouts stay held.
+          Current live phase: {phaseLabel(CURRENT_LAUNCH_PHASE)}. Quotes use the job market currency. Platform credits
+          are sold in AUD and NZD.
         </p>
         <p>
           <Link href="/jobs/new">Post a job</Link>

@@ -1,5 +1,11 @@
 import { EntityBoundary } from "@/components/EntityBoundary";
-import { LEGAL_EFFECTIVE_DATE, MARKETPLACE_DISCLAIMER, OPERATOR, SAMPLE_DATA_NOTICE } from "@/lib/entity";
+import {
+  LEGAL_EFFECTIVE_DATE,
+  MARKETPLACE_DISCLAIMER,
+  OFF_PLATFORM_SETTLEMENT_NOTICE,
+  OPERATOR,
+  SAMPLE_DATA_NOTICE,
+} from "@/lib/entity";
 
 export default function TermsPage() {
   return (
@@ -19,9 +25,9 @@ export default function TermsPage() {
         </p>
         <p>
           Customers can post requests for lawful work, and providers offering a lawful skill, trade, profession, or
-          business can quote. A customer can book by paying an accepted quote through Stripe Checkout to{" "}
-          {OPERATOR.legalName}. Sample jobs and sample quotes are never charged. Provider payouts are not sent
-          automatically. Illegal work must not be listed or requested.
+          business can quote. Every user group is a client of {OPERATOR.legalName} and pays tiered platform fees and
+          credits through Stripe Checkout. {OFF_PLATFORM_SETTLEMENT_NOTICE} Sample jobs and sample quotes are never
+          charged. Illegal work must not be listed or requested.
         </p>
         <p>
           Providers remain responsible for their licences, registrations, insurance, quotes, and work. Customers remain
@@ -37,7 +43,7 @@ export default function TermsPage() {
         </p>
         <p>
           The marketplace launched first in Sydney, Central Coast, and Newcastle, New South Wales, and is now live
-          worldwide. Quotes use the job market currency. Tradie payouts stay held. Licensing and registration remain
+          worldwide. Quotes use the job market currency. Platform credits are sold in AUD and NZD. Licensing and registration remain
           with the responsible authority in the job location, including New Zealand bodies such as Licensed Building
           Practitioners, the Electrical Workers Registration Board, the Plumbers, Gasfitters and Drainlayers Board, and
           WorkSafe New Zealand.

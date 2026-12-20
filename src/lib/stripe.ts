@@ -91,6 +91,39 @@ async function stripeRequest(path: string, body?: URLSearchParams, idempotencyKe
   return data;
 }
 
+export async function createCreditCheckoutSession(input: {
+  purchaseId: string;
+  packId: string;
+  packName: string;
+  credits: number;
+  amountCents: number;
+  currency: string;
+  origin?: string;
+}): Promise<StripeSession> {
+  const origin = input.origin || appOrigin();
+  const currency = input.currency.trim().toLowerCase();
+  if (!/^[a-z]{3}$/.test(currency)) {
+    throw new Error("Checkout currency is invalid.");
+  }
+  const body = new URLSearchParams();
+  body.set("mode", "payment");
+  body.set("success_url", `${origin}/payments?session_id={CHECKOUT_SESSION_ID}`);
+  body.set("cancel_url", `${origin}/payments?checkout=cancelled`);
+  body.set("client_reference_id", input.purchaseId);
+  body.set("metadata[kind]", "credit_pack");
+  body.set("metadata[purchase_id]", input.purchaseId);
+  body.set("metadata[pack_id]", input.packId);
+  body.set("line_items[0][quantity]", "1");
+  body.set("line_items[0][price_data][currency]", currency);
+  body.set("line_items[0][price_data][unit_amount]", String(input.amountCents));
+  body.set(
+    "line_items[0][price_data][product_data][name]",
+    `Uber Tradies ${input.packName} credit pack (${input.credits} credit${input.credits === 1 ? "" : "s"})`.slice(0, 120),
+  );
+  body.set("integration_identifier", `ubertradies_credits_${randomLetters(8)}`);
+  return stripeRequest("/checkout/sessions", body, `credits-${input.purchaseId}`);
+}
+
 export async function createCheckoutSession(input: {
   paymentId: string;
   jobId: string;

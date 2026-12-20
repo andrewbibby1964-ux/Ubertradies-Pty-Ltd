@@ -1,6 +1,8 @@
 import { withUser, readJson } from "@/lib/api";
 import { sqlOne } from "@/lib/db";
 import { isOperator } from "@/lib/operator";
+import { getCreditBalance, hasLeadUnlock } from "@/lib/credit-ledger";
+import { leadUnlockCredits } from "@/lib/credits";
 import { getPaymentForJob } from "@/lib/payments";
 import { stripeConfigured } from "@/lib/stripe";
 import { canAccessJob, getJob, getReviewForJob, getTradieByUserId, listQuotesForJob } from "@/lib/queries";
@@ -40,6 +42,10 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
     if (tradieView) job.quote_count = undefined;
     const review = await getReviewForJob(job.id);
     const payment = isOwnerPayment(user.id, job.customer_id) || user.role === "admin" ? await getPaymentForJob(job.id) : null;
+    const quoteIsSample = Boolean(job.is_sample || user.is_demo || profile?.is_sample);
+    const unlockCredits = profile && !quoteIsSample ? leadUnlockCredits(profile.trades) : 0;
+    const leadUnlocked = profile ? await hasLeadUnlock(job.id, user.id) : false;
+    const creditBalance = user.is_demo ? null : await getCreditBalance(user.id);
     return jsonOk({
       job,
       quotes: visibleQuotes,
@@ -47,6 +53,9 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
       profile,
       payment,
       stripeReady: stripeConfigured(),
+      creditBalance,
+      unlockCredits,
+      leadUnlocked,
     });
   });
 }

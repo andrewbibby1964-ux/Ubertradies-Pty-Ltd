@@ -1,5 +1,12 @@
+import { confirmCreditCheckoutSession } from "@/lib/credit-ledger";
 import { confirmCheckoutSession } from "@/lib/payments";
-import { stripeConfigured, stripeUnavailableMessage, stripeWebhookConfigured, verifyStripeSignature } from "@/lib/stripe";
+import {
+  retrieveCheckoutSession,
+  stripeConfigured,
+  stripeUnavailableMessage,
+  stripeWebhookConfigured,
+  verifyStripeSignature,
+} from "@/lib/stripe";
 import { jsonError, jsonOk } from "@/lib/validate";
 
 const FULFILLMENT_EVENTS = new Set(["checkout.session.completed", "checkout.session.async_payment_succeeded"]);
@@ -26,7 +33,12 @@ export async function POST(request: Request) {
   const sessionId = event.data?.object?.id;
   if (event.type && FULFILLMENT_EVENTS.has(event.type) && sessionId) {
     if (event.data?.object?.payment_status !== "unpaid") {
-      await confirmCheckoutSession(sessionId);
+      const session = await retrieveCheckoutSession(sessionId);
+      if (session.metadata?.kind === "credit_pack") {
+        await confirmCreditCheckoutSession(sessionId);
+      } else {
+        await confirmCheckoutSession(sessionId);
+      }
     }
   }
   return jsonOk({ received: true });

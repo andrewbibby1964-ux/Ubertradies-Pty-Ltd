@@ -25,7 +25,7 @@ export function SiteFooter() {
           <Link href="/readiness">Readiness & Pathways</Link>
           <Link href="/pathways">Official pathways</Link>
           <Link href="/secretary">Secretary</Link>
-          <Link href="/payments">Payments</Link>
+          <Link href="/payments">Credits</Link>
           <Link href="/launch-status">Launch status</Link>
         </div>
         <div className="text-sm grid gap-2">
