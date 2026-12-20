@@ -82,6 +82,15 @@ const SUBURBS: { suburb: string; region: string }[] = [
   { suburb: "Darwin", region: "Darwin" },
   { suburb: "Riccarton", region: "Christchurch" },
   { suburb: "Christchurch", region: "Christchurch" },
+  { suburb: "Hamilton East", region: "Hamilton" },
+  { suburb: "Frankton", region: "Hamilton" },
+  { suburb: "Mount Maunganui", region: "Tauranga" },
+  { suburb: "Tauranga", region: "Tauranga" },
+  { suburb: "Frankton Queenstown", region: "Queenstown" },
+  { suburb: "Queenstown", region: "Queenstown" },
+  { suburb: "North Dunedin", region: "Dunedin" },
+  { suburb: "Dunedin", region: "Dunedin" },
+  { suburb: "Waikato", region: "Hamilton" },
   { suburb: "Digbeth", region: "Birmingham" },
   { suburb: "Birmingham", region: "Birmingham" },
   { suburb: "Queen West", region: "Toronto" },
@@ -207,7 +216,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(verif|licence|license|insurance|compliance|checked)/.test(text)) {
     return {
       answer:
-        "Statuses are Unverified, Documents Submitted, Under Review, and Compliance Checked. Compliance Checked is an operator document check only. It is not an automatic check against a government register. Confirm licences and insurance with the tradie and the official local register.",
+        "Statuses are Unverified, Documents Submitted, Under Review, and Compliance Checked. Compliance Checked is an operator document check only. It is not an automatic check against a government register. Confirm licences and insurance with the tradie and the official local register. In New Zealand that can include LBP, EWRB, PGDB, and WorkSafe New Zealand.",
       links: [LINKS.safety, LINKS.readiness, LINKS.pathways],
     };
   }
@@ -220,7 +229,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(readiness|pathway|apprentice|training|grant|workers compensation|vevo)/.test(text)) {
     return {
       answer:
-        "Readiness & Pathways helps you clarify the task, location, scope, and evidence before you commit. The official source index covers work, workers, training, insurance, licensing, and finance. It is not legal, licensing, insurance, or financial advice, and the external links are not endorsements. Uber Tradies is not a regulator, insurer, employer, or licensing authority.",
+        "Readiness & Pathways helps you clarify the task, location, scope, and evidence before you commit. The official source index covers work, workers, training, insurance, licensing, and finance for Australia and New Zealand. It is not legal, licensing, insurance, or financial advice, and the external links are not endorsements. Uber Tradies is not a regulator, insurer, employer, or licensing authority.",
       links: [LINKS.readiness, LINKS.pathways],
     };
   }
@@ -233,10 +242,10 @@ export function answerSecretary(question: string): SecretaryReply {
     };
   }
 
-  if (/(international|overseas|auckland|wellington|london|manchester|toronto|vancouver|new york|los angeles|singapore|dubai|hong kong|canada|united states|global|cross-border|markets)/.test(text)) {
+  if (/(international|overseas|auckland|wellington|christchurch|hamilton|tauranga|queenstown|dunedin|new zealand|london|manchester|toronto|vancouver|new york|los angeles|singapore|dubai|hong kong|canada|united states|global|cross-border|markets)/.test(text)) {
     return {
       answer:
-        "Uber Tradies launched first in New South Wales and is now live Australia-wide across NSW, VIC, QLD, WA, SA, TAS, ACT, and NT. Next: New Zealand. Then: United Kingdom. Then Global. Later markets stay held. Sample listings stay labelled. Quotes use Australian dollars. Tradie payouts stay held.",
+        "Uber Tradies launched first in New South Wales and is now live across Australia and New Zealand. Next: United Kingdom. Then Global. Later markets stay held. Sample listings stay labelled. Australian quotes use AUD. New Zealand quotes use NZD. Tradie payouts stay held.",
       links: [{ href: "/markets", label: "Browse markets" }, LINKS.tradies],
     };
   }
@@ -244,7 +253,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(tradie|trainer|teacher|educator|tutor|nurse|doctor|engineer|broker|lender|professional|business|plumber|electrician|find|search|quote|register)/.test(text)) {
     return {
       answer:
-        "Anyone offering lawful work can register and list a skill, trade, profession, or business. Use Find providers, or Markets, to browse Australia-wide listings. Nurses, doctors, engineers, insurance brokers, money brokers, lenders, NDIS providers, trainers, teachers, and other providers can list here. Sample listings stay labelled. A provider can quote only jobs that match their category and service area. Availability depends on the area and the job.",
+        "Anyone offering lawful work can register and list a skill, trade, profession, or business. Use Find providers, or Markets, to browse Australia and New Zealand listings. Nurses, doctors, engineers, insurance brokers, money brokers, lenders, NDIS providers, trainers, teachers, and other providers can list here. Sample listings stay labelled. A provider can quote only jobs that match their category and service area. Availability depends on the area and the job.",
       links: [LINKS.tradies, LINKS.job],
     };
   }
@@ -345,6 +354,19 @@ function detectPlace(text: string): { suburb: string; region: string } | null {
     (a, b) => b.suburb.length - a.suburb.length,
   );
 
+  if (mentionsPlace(text, "Hamilton")) {
+    const nzHint = /\b(waikato|new zealand|\bnz\b)\b/i.test(text);
+    const nswHint = /\b(newcastle|nsw|new south wales|charlestown|mayfield)\b/i.test(text);
+    if (nzHint && !nswHint) {
+      return { suburb: mentionsPlace(text, "Hamilton East") ? "Hamilton East" : "Hamilton", region: "Hamilton" };
+    }
+    return { suburb: "Hamilton", region: "Newcastle" };
+  }
+
+  if (/\bwaikato\b/i.test(text)) {
+    return { suburb: "Hamilton", region: "Hamilton" };
+  }
+
   if (namedRegions[0]) {
     const region = namedRegions[0];
     const localSuburb = suburbMatches.find((place) => place.region === region);
@@ -356,6 +378,10 @@ function detectPlace(text: string): { suburb: string; region: string } | null {
       ["Sydney", "Central Coast", "Newcastle", "Wider NSW"].includes(place.region),
     );
     return nswMatch ?? { suburb: "Sydney", region: "Sydney" };
+  }
+
+  if (/\b(new zealand|\bnz\b)\b/i.test(text)) {
+    return { suburb: "Auckland", region: "Auckland" };
   }
 
   return suburbMatches[0] ?? null;

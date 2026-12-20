@@ -52,7 +52,7 @@ export const PATHWAYS: Pathway[] = [
     title: "Workers",
     audience: "Clients and employers hiring workers",
     summary:
-      "Employer-side starting points for workplace duties and, where relevant, visa work rights. These Australian sources do not create a hiring pathway in another country.",
+      "Employer-side starting points for workplace duties and, where relevant, visa work rights. Australian sources do not create a New Zealand hiring pathway. New Zealand workplace duties sit with WorkSafe New Zealand and the relevant occupational registers.",
     links: [
       {
         label: "SafeWork NSW",
@@ -83,6 +83,11 @@ export const PATHWAYS: Pathway[] = [
         label: "Safe Work Australia",
         href: "https://www.safeworkaustralia.gov.au/",
         note: "National work health and safety starting point. State duties in NSW are administered with SafeWork NSW.",
+      },
+      {
+        label: "WorkSafe New Zealand",
+        href: "https://www.worksafe.govt.nz/",
+        note: "New Zealand starting point for workplace health and safety duties. It is not an assessment of a specific worksite and not an Uber Tradies employment decision.",
       },
     ],
   },
@@ -152,9 +157,9 @@ export const PATHWAYS: Pathway[] = [
   {
     id: "licensing",
     title: "Licensing",
-    audience: "Australian trade and activity discovery",
+    audience: "Australian and New Zealand trade and activity discovery",
     summary:
-      "Official licence discovery, starting with national ABLIS and NSW registers from the first launch. Each state and territory has its own regulator. These sources do not cover every profession, and a search is not a licence application or an eligibility decision.",
+      "Official licence discovery for Australia and New Zealand. Australian sources start with national ABLIS and NSW registers from the first launch, then each state and territory regulator. New Zealand sources include Licensed Building Practitioners, the Electrical Workers Registration Board, the Plumbers, Gasfitters and Drainlayers Board, and WorkSafe New Zealand. These sources do not cover every profession, and a search is not a licence application, an eligibility decision, or an Uber Tradies verification.",
     links: [
       {
         label: "Building, trade and specialist licences and registrations — NSW Government",
@@ -210,6 +215,41 @@ export const PATHWAYS: Pathway[] = [
         label: "Building Practitioners Board — Northern Territory",
         href: "https://bpb.nt.gov.au/",
         note: "Northern Territory starting point for building practitioner registration. It is not a national licence and not an Uber Tradies check.",
+      },
+      {
+        label: "Licensed Building Practitioners — New Zealand",
+        href: "https://www.lbp.govt.nz/",
+        note: "New Zealand starting point for Licensed Building Practitioners. Restricted building work may need an LBP. A search is not a licence decision and not an Uber Tradies verification.",
+      },
+      {
+        label: "Find an LBP — public register",
+        href: "https://www.lbp.govt.nz/for-homeowners/find-an-lbp/",
+        note: "Consumer route to search the New Zealand LBP register. Confirm the licence class for the work. Electrical workers and many plumbers, gasfitters, and drainlayers use separate registers.",
+      },
+      {
+        label: "Electrical Workers Registration Board",
+        href: "https://www.ewrb.govt.nz/",
+        note: "New Zealand starting point for electrical worker registration and practising licences. Confirm the worker’s current licence on the official register before prescribed electrical work starts.",
+      },
+      {
+        label: "Electrical workers public register",
+        href: "https://kete.mbie.govt.nz/ew/ewprsearch/",
+        note: "Official search for New Zealand electrical worker registration and licence history. It is not an Uber Tradies check.",
+      },
+      {
+        label: "Plumbers, Gasfitters and Drainlayers Board",
+        href: "https://www.pgdb.co.nz/",
+        note: "New Zealand starting point for plumbing, gasfitting, and drainlaying registration. Confirm a current practising licence before restricted work begins.",
+      },
+      {
+        label: "Search the PGDB register",
+        href: "https://www.pgdb.co.nz/for-consumers/search-the-register",
+        note: "Official New Zealand register search for plumbers, gasfitters, and drainlayers. A listing is not a licence check by Uber Tradies.",
+      },
+      {
+        label: "WorkSafe New Zealand",
+        href: "https://www.worksafe.govt.nz/",
+        note: "New Zealand workplace health and safety starting point, including energy safety guidance. It does not replace LBP, EWRB, or PGDB registration checks.",
       },
     ],
   },

@@ -238,7 +238,7 @@ export const LAUNCH_SEQUENCE = [
 export type MarketPhase = (typeof LAUNCH_SEQUENCE)[number];
 
 /** Live trading is open through this phase of the published launch order. */
-export const CURRENT_LAUNCH_PHASE: MarketPhase = "australia";
+export const CURRENT_LAUNCH_PHASE: MarketPhase = "new_zealand";
 
 export type AustralianStateCode = "NSW" | "VIC" | "QLD" | "WA" | "SA" | "TAS" | "ACT" | "NT";
 
@@ -266,14 +266,16 @@ export const AUSTRALIAN_STATES: readonly { code: AustralianStateCode; name: stri
 
 export const PUBLIC_ROADMAP = [
   {
-    id: "australia",
+    id: "australia_new_zealand",
     status: "live" as const,
-    label: "Live now: Australia-wide (NSW, VIC, QLD, WA, SA, TAS, ACT, NT)",
+    label: "Live now: Australia & New Zealand",
   },
-  { id: "new_zealand", status: "next" as const, label: "Next: New Zealand" },
-  { id: "united_kingdom", status: "later" as const, label: "Then: United Kingdom" },
+  { id: "united_kingdom", status: "next" as const, label: "Next: United Kingdom" },
   { id: "global", status: "later" as const, label: "Global" },
 ] as const;
+
+export const LIVE_COUNTRIES = ["Australia", "New Zealand"] as const;
+export type LiveCountry = (typeof LIVE_COUNTRIES)[number];
 
 export const MARKETS: readonly Market[] = [
   {
@@ -412,7 +414,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-NZ",
     timezone: "Pacific/Auckland",
     phase: "new_zealand",
-    blurb: "Held until the New Zealand launch phase opens. Sample listings stay labelled.",
+    blurb: "Live Auckland market for job requests, quotes, and bookings.",
   },
   {
     region: "Wellington",
@@ -421,7 +423,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-NZ",
     timezone: "Pacific/Auckland",
     phase: "new_zealand",
-    blurb: "Held New Zealand capital market until that launch phase opens.",
+    blurb: "Live New Zealand capital market for job requests, quotes, and bookings.",
   },
   {
     region: "Christchurch",
@@ -430,7 +432,43 @@ export const MARKETS: readonly Market[] = [
     locale: "en-NZ",
     timezone: "Pacific/Auckland",
     phase: "new_zealand",
-    blurb: "Held South Island market until the New Zealand launch phase opens.",
+    blurb: "Live Canterbury market covering Christchurch and nearby suburbs.",
+  },
+  {
+    region: "Hamilton",
+    country: "New Zealand",
+    currency: "NZD",
+    locale: "en-NZ",
+    timezone: "Pacific/Auckland",
+    phase: "new_zealand",
+    blurb: "Live Waikato market covering Hamilton and nearby towns.",
+  },
+  {
+    region: "Tauranga",
+    country: "New Zealand",
+    currency: "NZD",
+    locale: "en-NZ",
+    timezone: "Pacific/Auckland",
+    phase: "new_zealand",
+    blurb: "Live Bay of Plenty market covering Tauranga and nearby suburbs.",
+  },
+  {
+    region: "Queenstown",
+    country: "New Zealand",
+    currency: "NZD",
+    locale: "en-NZ",
+    timezone: "Pacific/Auckland",
+    phase: "new_zealand",
+    blurb: "Live Otago market covering Queenstown and nearby towns.",
+  },
+  {
+    region: "Dunedin",
+    country: "New Zealand",
+    currency: "NZD",
+    locale: "en-NZ",
+    timezone: "Pacific/Auckland",
+    phase: "new_zealand",
+    blurb: "Live Otago market covering Dunedin and nearby suburbs.",
   },
   {
     region: "Wider New Zealand",
@@ -439,7 +477,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-NZ",
     timezone: "Pacific/Auckland",
     phase: "new_zealand",
-    blurb: "Held New Zealand coverage beyond Auckland, Wellington, and Christchurch.",
+    blurb: "New Zealand coverage beyond the listed cities, including regional towns.",
   },
   {
     region: "London",
@@ -671,6 +709,20 @@ export function isAustralianRegion(value: string): boolean {
   return (AUSTRALIAN_REGIONS as readonly string[]).includes(value);
 }
 
+export function isNewZealandRegion(value: string): boolean {
+  return NEW_ZEALAND_REGIONS.includes(value);
+}
+
+export function isLiveCountry(value: string): value is LiveCountry {
+  return (LIVE_COUNTRIES as readonly string[]).includes(value);
+}
+
+export function regionsForCountry(country: string): string[] {
+  return MARKETS.filter((market) => market.country === country && isLivePhase(market.phase)).map(
+    (market) => market.region,
+  );
+}
+
 export function isActiveRegion(value: string): boolean {
   return LIVE_REGIONS.includes(value);
 }
@@ -708,6 +760,12 @@ export function phaseLabel(phase: MarketPhase): string {
   if (phase === "canada") return "Canada";
   if (phase === "united_states") return "United States";
   return "Global";
+}
+
+export function quoteCurrencyCopy(phase: MarketPhase): string {
+  if (phase === "new_zealand") return "Quotes use New Zealand dollars (NZD).";
+  if (phase === "nsw" || phase === "australia") return "Quotes use Australian dollars (AUD).";
+  return "Quotes use the local currency for this market.";
 }
 
 export function launchSequenceCopy(): string {
