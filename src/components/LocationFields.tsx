@@ -1,12 +1,16 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { LIVE_REGIONS, marketForRegion } from "@/lib/constants";
-import { COUNTRIES, SPECIAL_LOCATIONS, WORK_MODES, timezoneForCountry } from "@/lib/geo";
+import { LIVE_REGIONS } from "@/lib/constants";
+import { AUSTRALIA_PILOT } from "@/lib/pilot";
+import { WORK_MODES, timezoneForCountry } from "@/lib/geo";
+
+const PILOT_COUNTRY = AUSTRALIA_PILOT.country;
+const PILOT_REGIONS = [...AUSTRALIA_PILOT.regions];
 
 export function LocationFields({
-  defaultCountry = "Australia",
-  defaultRegion = "Sydney",
+  defaultCountry = PILOT_COUNTRY,
+  defaultRegion = PILOT_REGIONS[0],
   defaultWorkMode = "onsite",
   regionName = "region",
   countryName = "country",
@@ -19,100 +23,47 @@ export function LocationFields({
   countryName?: string;
   onRegionChange?: (region: string, country: string) => void;
 }) {
-  const initialCountry = marketForRegion(defaultRegion)?.country || defaultCountry;
-  const presetForDefault = LIVE_REGIONS.some((region) => region === defaultRegion);
-  const [country, setCountry] = useState(initialCountry);
-  const [preset, setPreset] = useState(presetForDefault ? defaultRegion : "__custom__");
-  const [customCity, setCustomCity] = useState(presetForDefault ? "" : defaultRegion);
-  const timezone = useMemo(() => timezoneForCountry(country), [country]);
-  const presetRegions = LIVE_REGIONS.filter((item) => marketForRegion(item)?.country === country);
-  const submittedRegion = preset === "__custom__" || presetRegions.length === 0 ? customCity || country : preset;
+  const initialRegion = LIVE_REGIONS.some((region) => region === defaultRegion)
+    ? defaultRegion
+    : PILOT_REGIONS[0];
+  const [region, setRegion] = useState(initialRegion);
+  const timezone = useMemo(() => timezoneForCountry(PILOT_COUNTRY), []);
 
-  function notify(nextRegion: string, nextCountry: string) {
-    onRegionChange?.(nextRegion, nextCountry);
+  function notify(nextRegion: string) {
+    onRegionChange?.(nextRegion, PILOT_COUNTRY);
   }
 
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       <label className="field">
         <span>Country</span>
-        <select
-          className="input"
-          name={countryName}
-          value={country}
-          onChange={(event) => {
-            const next = event.target.value;
-            setCountry(next);
-            const firstPreset = LIVE_REGIONS.find((item) => marketForRegion(item)?.country === next);
-            if (firstPreset) {
-              setPreset(firstPreset);
-              setCustomCity("");
-              notify(firstPreset, next);
-            } else {
-              setPreset("__custom__");
-              setCustomCity("");
-              notify(next, next);
-            }
-          }}
-        >
-          <optgroup label="Countries and territories">
-            {COUNTRIES.map((item) => (
-              <option key={item.code} value={item.name}>
-                {item.name}
-              </option>
-            ))}
-          </optgroup>
-          <optgroup label="Remote and cross-border">
-            {SPECIAL_LOCATIONS.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </optgroup>
-        </select>
+        <input className="input" value={PILOT_COUNTRY} readOnly aria-describedby="pilot-location-note" />
+        <input type="hidden" name={countryName} value={PILOT_COUNTRY} />
+        <p id="pilot-location-note" className="muted text-xs">
+          Australia pilot preview
+        </p>
       </label>
       <label className="field">
         <span>City or region</span>
-        {presetRegions.length > 0 ? (
-          <select
-            className="input"
-            value={preset}
-            onChange={(event) => {
-              const next = event.target.value;
-              setPreset(next);
-              notify(next === "__custom__" ? customCity || country : next, country);
-            }}
-          >
-            {presetRegions.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-            <option value="__custom__">Other city or region</option>
-          </select>
-        ) : (
-          <input
-            className="input"
-            value={customCity}
-            onChange={(event) => setCustomCity(event.target.value)}
-            placeholder="City, town, or region"
-            required
-          />
-        )}
+        <select
+          className="input"
+          name={regionName}
+          value={region}
+          onChange={(event) => {
+            const nextRegion = event.target.value;
+            setRegion(nextRegion);
+            notify(nextRegion);
+          }}
+          required
+        >
+          {PILOT_REGIONS.map((item) => (
+            <option key={item} value={item}>
+              {item}
+            </option>
+          ))}
+        </select>
+        <p className="muted text-xs">Sydney, Newcastle and Central Coast only.</p>
       </label>
-      {preset === "__custom__" && presetRegions.length > 0 ? (
-        <label className="field sm:col-span-2">
-          <span>Other city or region</span>
-          <input
-            className="input"
-            value={customCity}
-            onChange={(event) => setCustomCity(event.target.value)}
-            placeholder="Enter the city or region"
-            required
-          />
-        </label>
-      ) : null}
-      <input type="hidden" name={regionName} value={submittedRegion} />
       <label className="field">
         <span>Time zone</span>
         <input className="input" name="timezone" value={timezone} readOnly />
