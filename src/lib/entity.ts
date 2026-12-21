@@ -10,7 +10,7 @@ export const ENTITY_BOUNDARY =
   "UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256) operates the Uber Tradies marketplace. It is the privacy contact and the payment recipient for platform fees and credits. It is not a party to any work contract, and it does not collect or hold job or service payments.";
 
 export const LIVE_MARKETPLACE_NOTICE =
-  "Uber Tradies is the global labour, skills, trades, training and professional services marketplace, now in worldwide live trading. Anyone in any country can post a job or service request, and providers in any other country can view and quote. Remote, cross-border, and international work can be listed with country, city or region, time zone, and currency. Platform credits and fees are paid to UBERTRADIES PTY LTD through Stripe Checkout in AUD or NZD. Job and service settlements happen directly between the parties. The Credits page shows whether Checkout is connected. Seeded sample listings stay labelled and are never charged.";
+  "This Australia-first preview is limited to Sydney, Newcastle and the Central Coast. Registered users may explore categories and prepare draft requests with synthetic test data. Live matching, bookings, payments, payouts, provider verification, document uploads and job settlement are not enabled in this preview.";
 
 export const OFF_PLATFORM_SETTLEMENT_NOTICE =
   "Uber Tradies does not collect or hold full job or service payments, does not hold provider payouts, and is not a party to any work contract. Customers, tradies, professionals, educators, institutions, corporations, and government organisations agree on scope, invoicing, and payment directly between themselves.";
@@ -28,7 +28,7 @@ export const READINESS_PRIVACY_NOTE =
   "This checklist stays in this browser session only. Nothing is sent to Uber Tradies, no public document uploads are collected, and completing it does not guarantee licensing, approval, employment, or insurance.";
 
 export const LICENSING_CAVEAT =
-  "Licensing, registration, and worker screening stay with the responsible authority in the job location. In New Zealand that includes Licensed Building Practitioners, the Electrical Workers Registration Board, the Plumbers, Gasfitters and Drainlayers Board, and WorkSafe New Zealand. In every other country, check the official register for that jurisdiction before work starts. Uber Tradies does not claim automatic government licence, medical, legal, or credential verification and is not a regulator, insurer, employer, or licensing authority. Providers self-declare credentials. Clients and government buyers must independently verify licences, registrations, insurance, and local regulatory compliance.";
+  "Licensing, registration, insurance and worker-screening requirements stay with the responsible NSW or Australian authority for the exact service. This preview does not claim automatic government, licence, medical, legal, NDIS or credential verification. Providers remain responsible for lawful scope and clients must independently verify suitability before any future engagement.";
 
 export const TRUST_READINESS_NOTICE =
   "UBERTRADIES PTY LTD operates Uber Tradies with HTTPS, security headers, session sign-in, a Postgres credit ledger, and Stripe Checkout for platform credit packs. The platform is ready for government and institutional buyers to discover providers and post tenders, but it does not replace each agency's own procurement, probity, insurance, and credential checks.";

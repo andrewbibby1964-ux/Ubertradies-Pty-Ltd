@@ -20,26 +20,20 @@ import { LICENSING_CAVEAT, LIVE_MARKETPLACE_NOTICE, OPERATOR } from "./entity.ts
 import { PATHWAYS } from "./pathways.ts";
 import { CLARITY_CARDS, READINESS_CHECKS, READINESS_PILLARS, completedReadinessCount, emptyReadinessState } from "./readiness.ts";
 
-describe("Worldwide launch", () => {
-  it("opens live trading through the worldwide phase", () => {
-    assert.equal(CURRENT_LAUNCH_PHASE, "world");
+describe("Australia pilot launch", () => {
+  it("opens only the three NSW pilot regions", () => {
+    assert.equal(CURRENT_LAUNCH_PHASE, "nsw");
     assert.equal(isActiveRegion("Sydney"), true);
-    assert.equal(isActiveRegion("Melbourne"), true);
-    assert.equal(isActiveRegion("Darwin"), true);
-    assert.equal(isActiveRegion("Auckland"), true);
-    assert.equal(isActiveRegion("Wellington"), true);
-    assert.equal(isActiveRegion("Christchurch"), true);
-    assert.equal(isActiveRegion("Hamilton"), true);
-    assert.equal(isActiveRegion("Tauranga"), true);
-    assert.equal(isActiveRegion("Queenstown"), true);
-    assert.equal(isActiveRegion("Dunedin"), true);
-    assert.equal(isActiveRegion("London"), true);
-    assert.equal(isActiveRegion("Toronto"), true);
-    assert.equal(isActiveRegion("New York"), true);
-    assert.equal(isActiveRegion("Singapore"), true);
-    assert.equal(isHeldRegion("London"), false);
-    assert.equal(isHeldRegion("Singapore"), false);
-    assert.equal(LIVE_REGIONS.includes("Worldwide"), true);
+    assert.equal(isActiveRegion("Newcastle"), true);
+    assert.equal(isActiveRegion("Central Coast"), true);
+    assert.equal(isActiveRegion("Melbourne"), false);
+    assert.equal(isActiveRegion("Auckland"), false);
+    assert.equal(isActiveRegion("London"), false);
+    assert.equal(isHeldRegion("London"), true);
+    assert.equal(LIVE_REGIONS.includes("Sydney"), true);
+    assert.equal(LIVE_REGIONS.includes("Newcastle"), true);
+    assert.equal(LIVE_REGIONS.includes("Central Coast"), true);
+    assert.equal(LIVE_REGIONS.includes("Worldwide"), false);
   });
 
   it("covers all eight Australian states and territories", () => {
@@ -52,7 +46,7 @@ describe("Worldwide launch", () => {
     }
   });
 
-  it("covers the major New Zealand regions", () => {
+  it("keeps wider market data held outside the pilot", () => {
     for (const region of [
       "Auckland",
       "Wellington",
@@ -64,21 +58,22 @@ describe("Worldwide launch", () => {
       "Wider New Zealand",
     ]) {
       assert.equal(NEW_ZEALAND_REGIONS.includes(region), true);
-      assert.equal(LIVE_REGIONS.includes(region), true);
+      assert.equal(LIVE_REGIONS.includes(region), false);
     }
     assert.equal(LIVE_COUNTRIES.includes("Australia"), true);
-    assert.equal(LIVE_COUNTRIES.includes("United Kingdom"), true);
-    assert.equal(LIVE_COUNTRIES.includes("Worldwide"), true);
-    assert.equal(regionsForCountry("New Zealand").includes("Auckland"), true);
+    assert.equal(LIVE_COUNTRIES.includes("United Kingdom"), false);
+    assert.equal(LIVE_COUNTRIES.includes("Worldwide"), false);
+    assert.equal(regionsForCountry("New Zealand").includes("Auckland"), false);
     assert.equal(regionsForCountry("Australia").includes("Sydney"), true);
-    assert.equal(regionsForCountry("United Kingdom").includes("London"), true);
+    assert.equal(regionsForCountry("United Kingdom").includes("London"), false);
   });
 
-  it("publishes the worldwide roadmap", () => {
-    assert.match(launchSequenceCopy(), /Worldwide live trading/);
-    assert.match(launchSequenceCopy(), /any country/);
-    assert.doesNotMatch(launchSequenceCopy(), /UK next/);
-    assert.equal(PUBLIC_ROADMAP.every((step) => step.status === "live"), true);
+  it("publishes the Australia pilot roadmap", () => {
+    assert.match(launchSequenceCopy(), /Australia-first preview/);
+    assert.match(launchSequenceCopy(), /Sydney, Newcastle and the Central Coast/);
+    assert.match(launchSequenceCopy(), /remain disabled/);
+    assert.equal(PUBLIC_ROADMAP[0]?.status, "live");
+    assert.equal(PUBLIC_ROADMAP.slice(1).every((step) => step.status === "next"), true);
     assert.doesNotMatch(launchSequenceCopy(), /Next: United Kingdom/);
   });
 
@@ -113,8 +108,8 @@ describe("Readiness hub", () => {
     assert.match(labels, /Electrical Workers Registration Board/);
     assert.match(labels, /Plumbers, Gasfitters and Drainlayers Board/);
     assert.match(labels, /WorkSafe New Zealand/);
-    assert.match(LICENSING_CAVEAT, /Licensed Building Practitioners/);
-    assert.match(LICENSING_CAVEAT, /not a regulator, insurer, employer, or licensing authority/);
+    assert.match(LICENSING_CAVEAT, /responsible NSW or Australian authority/);
+    assert.match(LICENSING_CAVEAT, /does not claim automatic government/);
   });
 });
 
@@ -128,13 +123,10 @@ describe("Public operator copy", () => {
     assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /59 633 765 992/);
     assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /structural1964@gmail.com/);
     assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /Structural Landscaping/);
-    assert.match(LIVE_MARKETPLACE_NOTICE, /worldwide live trading/);
-    assert.match(LIVE_MARKETPLACE_NOTICE, /any country/);
-    assert.match(LIVE_MARKETPLACE_NOTICE, /AUD or NZD/);
-    assert.match(LIVE_MARKETPLACE_NOTICE, /directly between the parties/);
-    assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /once payments are connected/);
-    assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /payouts stay held/);
-    assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /booking payments/);
+    assert.match(LIVE_MARKETPLACE_NOTICE, /Australia-first preview/);
+    assert.match(LIVE_MARKETPLACE_NOTICE, /Sydney, Newcastle and the Central Coast/);
+    assert.match(LIVE_MARKETPLACE_NOTICE, /payments, payouts/);
+    assert.match(LIVE_MARKETPLACE_NOTICE, /not enabled/);
   });
 
   it("gates operator tools to the Uber Tradies contact email", () => {

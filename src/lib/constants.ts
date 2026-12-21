@@ -1,12 +1,11 @@
 import {
-  MARKETPLACE_COUNTRIES,
   currencyForCountry,
-  isSpecialLocation,
   isSupportedCountry,
   localeForCountry,
   normalizeCountry,
   timezoneForCountry,
 } from "./geo";
+import { AUSTRALIA_PILOT, isAustraliaPilotRegion } from "./pilot";
 
 export const CATEGORY_GROUPS = [
   { id: "trade", label: "Trades and construction" },
@@ -264,7 +263,7 @@ export const LAUNCH_SEQUENCE = [
 export type MarketPhase = (typeof LAUNCH_SEQUENCE)[number];
 
 /** Live trading is open through this phase of the published launch order. */
-export const CURRENT_LAUNCH_PHASE: MarketPhase = "world";
+export const CURRENT_LAUNCH_PHASE: MarketPhase = "nsw";
 
 export type AustralianStateCode = "NSW" | "VIC" | "QLD" | "WA" | "SA" | "TAS" | "ACT" | "NT";
 
@@ -292,15 +291,15 @@ export const AUSTRALIAN_STATES: readonly { code: AustralianStateCode; name: stri
 
 export const PUBLIC_ROADMAP = [
   {
-    id: "worldwide_live",
+    id: "australia_pilot",
     status: "live" as const,
-    label: "Worldwide live trading",
+    label: "Australia pilot preview",
   },
-  { id: "cross_border", status: "live" as const, label: "Cross-border jobs and quotes" },
-  { id: "multilingual", status: "live" as const, label: "Multilingual marketplace access" },
+  { id: "provider_review", status: "next" as const, label: "Provider review and verification" },
+  { id: "live_transactions", status: "next" as const, label: "Live jobs, bookings, and payments" },
 ] as const;
 
-export const LIVE_COUNTRIES = MARKETPLACE_COUNTRIES;
+export const LIVE_COUNTRIES = [AUSTRALIA_PILOT.country] as const;
 export type LiveCountry = string;
 
 export const MARKETS: readonly Market[] = [
@@ -737,7 +736,7 @@ export function marketsForPhase(phase: MarketPhase): Market[] {
   return MARKETS.filter((market) => market.phase === phase);
 }
 
-export const AU_LAUNCH_REGIONS = marketsForPhase("nsw").map((market) => market.region);
+export const AU_LAUNCH_REGIONS = [...AUSTRALIA_PILOT.regions];
 
 export const WIDER_AUSTRALIA_REGIONS = marketsForPhase("australia").map((market) => market.region);
 
@@ -753,7 +752,7 @@ export const WORLD_REGIONS = marketsForPhase("world").map((market) => market.reg
 
 export const AUSTRALIAN_REGIONS = [...AU_LAUNCH_REGIONS, ...WIDER_AUSTRALIA_REGIONS] as const;
 
-export const LIVE_REGIONS = MARKETS.filter((market) => isLivePhase(market.phase)).map((market) => market.region);
+export const LIVE_REGIONS = [...AUSTRALIA_PILOT.regions];
 
 export const ACTIVE_REGIONS = LIVE_REGIONS;
 
@@ -830,7 +829,7 @@ export function isNewZealandRegion(value: string): boolean {
 }
 
 export function isLiveCountry(value: string): value is LiveCountry {
-  return isSupportedCountry(value) || (LIVE_COUNTRIES as readonly string[]).includes(value);
+  return (LIVE_COUNTRIES as readonly string[]).includes(normalizeCountry(value) || value.trim());
 }
 
 export function regionsForCountry(country: string): string[] {
@@ -843,17 +842,16 @@ export function regionsForCountry(country: string): string[] {
 export function isActiveRegion(value: string): boolean {
   const region = value.trim();
   if (!region) return false;
-  if (LIVE_REGIONS.includes(region) || isSpecialLocation(region) || isSupportedCountry(region)) return true;
-  return region.length >= 2 && region.length <= 80;
+  if (isAustraliaPilotRegion(region)) return true;
+  return false;
 }
 
 export function isValidJobLocation(region: string, country?: string | null): boolean {
   const city = region.trim();
   const nation = normalizeCountry(country) || (country ?? "").trim();
   if (!city) return false;
-  if (isSpecialLocation(city) || isSpecialLocation(nation)) return true;
-  if (nation && isSupportedCountry(nation) && city.length >= 2 && city.length <= 80) return true;
-  return isActiveRegion(city);
+  if (isAustraliaPilotRegion(city)) return nation === "" || nation === AUSTRALIA_PILOT.country;
+  return false;
 }
 
 export function countryForRegion(region: string | null | undefined, country?: string | null): string {
@@ -919,7 +917,7 @@ export function quoteCurrencyCopy(phase: MarketPhase): string {
 }
 
 export function launchSequenceCopy(): string {
-  return "Worldwide live trading. Anyone in any country can post a job or service request, and providers in any other country can view and quote.";
+  return "Australia-first preview for Sydney, Newcastle and the Central Coast. Accounts and draft requests can be prepared with synthetic test data; live jobs, matching, bookings, payments, payouts, verification and document uploads remain disabled.";
 }
 
 export function stateName(code: AustralianStateCode): string {

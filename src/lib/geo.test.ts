@@ -5,16 +5,20 @@ import { COUNTRIES, currencyForCountry, normalizeCountry, timezoneForCountry } f
 import { LOCALES, normalizeLocale } from "./i18n/locales.ts";
 import { getDictionary } from "./i18n/dictionaries.ts";
 
-describe("Worldwide geography", () => {
-  it("lists ISO countries and special cross-border locations", () => {
+describe("Australia pilot geography", () => {
+  it("keeps the global country catalogue but accepts only pilot work locations", () => {
     assert.ok(COUNTRIES.length >= 190);
     assert.equal(normalizeCountry("Kenya"), "Kenya");
     assert.equal(normalizeCountry("UK"), "United Kingdom");
-    assert.equal(isLiveCountry("Brazil"), true);
-    assert.equal(isLiveCountry("Remote"), true);
-    assert.equal(isValidJobLocation("Nairobi", "Kenya"), true);
-    assert.equal(isValidJobLocation("Remote", "Remote"), true);
-    assert.equal(isActiveRegion("Cross-Border"), true);
+    assert.equal(isLiveCountry("Brazil"), false);
+    assert.equal(isLiveCountry("Australia"), true);
+    assert.equal(isLiveCountry("Remote"), false);
+    assert.equal(isValidJobLocation("Nairobi", "Kenya"), false);
+    assert.equal(isValidJobLocation("Remote", "Remote"), false);
+    assert.equal(isActiveRegion("Cross-Border"), false);
+    assert.equal(isValidJobLocation("Sydney", "Australia"), true);
+    assert.equal(isValidJobLocation("Newcastle", "Australia"), true);
+    assert.equal(isValidJobLocation("Central Coast", "Australia"), true);
     assert.equal(currencyForCountry("Japan"), "JPY");
     assert.equal(currencyForRegion("Nairobi", "Kenya"), "KES");
     assert.equal(timezoneForCountry("India"), "Asia/Kolkata");

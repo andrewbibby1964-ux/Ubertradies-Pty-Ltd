@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: HOME_TITLE,
     description:
-      "The global labour, skills, trades, training and professional services marketplace. Live at https://ubertradies.site.",
+      "Australia-first Uber Tradies pilot preview for Sydney, Newcastle and the Central Coast.",
     siteName: SITE_NAME,
     type: "website",
     locale: "en_AU",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: HOME_TITLE,
     description:
-      "The global labour, skills, trades, training and professional services marketplace. Live at https://ubertradies.site.",
+      "Australia-first Uber Tradies pilot preview for Sydney, Newcastle and the Central Coast.",
   },
   applicationName: SITE_NAME,
   appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "default" },

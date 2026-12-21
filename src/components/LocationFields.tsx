@@ -20,7 +20,7 @@ export function LocationFields({
   onRegionChange?: (region: string, country: string) => void;
 }) {
   const initialCountry = marketForRegion(defaultRegion)?.country || defaultCountry;
-  const presetForDefault = LIVE_REGIONS.includes(defaultRegion);
+  const presetForDefault = LIVE_REGIONS.some((region) => region === defaultRegion);
   const [country, setCountry] = useState(initialCountry);
   const [preset, setPreset] = useState(presetForDefault ? defaultRegion : "__custom__");
   const [customCity, setCustomCity] = useState(presetForDefault ? "" : defaultRegion);

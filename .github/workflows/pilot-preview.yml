@@ -1,0 +1,66 @@
+name: Australia pilot preview
+
+on:
+  push:
+    branches:
+      - pilot/australia-sydney-newcastle-central-coast
+  pull_request:
+    branches:
+      - pilot/australia-sydney-newcastle-central-coast
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ubertradies-australia-pilot-preview
+  cancel-in-progress: true
+
+env:
+  PILOT_SCOPE: australia-nsw-sydney-newcastle-central-coast
+  PILOT_REGIONS: Sydney,Newcastle,Central Coast
+  PILOT_LIVE_TRANSACTIONS: "false"
+  PILOT_PAYMENTS: "false"
+  PILOT_PROVIDER_VERIFICATION: "false"
+  PILOT_DOCUMENT_UPLOADS: "false"
+
+jobs:
+  validate:
+    name: Validate Australia pilot preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out pilot branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify pilot guardrails
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          grep -q 'Sydney' src/lib/pilot.ts
+          grep -q 'Newcastle' src/lib/pilot.ts
+          grep -q 'Central Coast' src/lib/pilot.ts
+          grep -q 'liveTransactions: false' src/lib/pilot.ts
+          grep -q 'payments: false' src/lib/pilot.ts
+          grep -q 'providerVerification: false' src/lib/pilot.ts
+          grep -q 'documentUploads: false' src/lib/pilot.ts
+          echo "Pilot scope: ${PILOT_SCOPE}"
+          echo "Pilot regions: ${PILOT_REGIONS}"
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Run application tests
+        run: npm test
+
+      - name: Build preview artifact
+        run: npm run build
