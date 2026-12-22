@@ -66,15 +66,21 @@ export default function TradieJobsPage() {
           : "Matching leads for tradies, tradesmen, and builders in your categories and service areas. Review the job, then accept the lead and quote. Each lead can be accepted by up to 3 businesses unless the client asks for more."}{" "}
         {advertising
           ? " Business advertising covers unlimited leads."
-          : ` Responding to a live ${listingModel === "directory" ? "enquiry" : "lead"} uses ${leadCredits} credit${leadCredits === 1 ? "" : "s"}, paid per lead or from a credit pack.`}{" "}
+          : listingModel === "directory"
+            ? ` Responding to a live enquiry uses ${leadCredits} credit${leadCredits === 1 ? "" : "s"}, paid as a connection fee or from a credit pack.`
+            : ` Accepting a live lead uses ${leadCredits} credit${leadCredits === 1 ? "" : "s"}, paid per lead or from a credit pack.`}{" "}
         Uber Tradies does not take a commission on the job. Sample jobs are never charged.
       </p>
       <p className="mt-3 text-sm">
-        <Link href="/payments">Membership, advertising, pay per lead, or credit packs</Link>
+        <Link href="/payments">
+          {listingModel === "directory"
+            ? "Directory listing, advertising, connection fees, or credit packs"
+            : "Membership, advertising, pay per lead, or credit packs"}
+        </Link>
       </p>
       <div className="mt-4 flex gap-3">
         <Link href="/tradie/jobs" className="btn btn-forest">
-          Matching jobs
+          {listingModel === "directory" ? "Matching enquiries" : "Matching jobs"}
         </Link>
       </div>
       {error ? <p className="notice mt-6">{error}</p> : null}
@@ -95,8 +101,10 @@ export default function TradieJobsPage() {
               {typeof job.quote_count === "number" ? ` · ${job.quote_count} received` : ""}
               {typeof job.lead_credits === "number"
                 ? job.lead_credits === 0
-                  ? " · Lead included"
-                  : ` · ${job.lead_credits} credit${job.lead_credits === 1 ? "" : "s"} to accept`
+                  ? listingModel === "directory"
+                    ? " · Enquiry included"
+                    : " · Lead included"
+                  : ` · ${job.lead_credits} credit${job.lead_credits === 1 ? "" : "s"} to ${listingModel === "directory" ? "respond" : "accept"}`
                 : ""}
             </p>
           </Link>

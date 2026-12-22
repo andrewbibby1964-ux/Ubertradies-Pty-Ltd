@@ -417,12 +417,22 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           ) : (
             <p className="muted text-sm">
               {advertising
-                ? "Business advertising covers unlimited quotes and leads on live jobs."
-                : `Unlocking this live lead uses ${unlockCredits} credit${unlockCredits === 1 ? "" : "s"}${
-                    leadUnlocked ? " and this lead is already unlocked" : ""
-                  }. Balance: ${creditBalance ?? 0}.`}{" "}
-              <Link href="/payments">Advertise, pay per lead, or buy a credit pack</Link> if needed. Quote amounts are
-              settled directly with the customer. Uber Tradies does not take a commission.
+                ? listingModel === "directory"
+                  ? "Business advertising covers unlimited directory enquiries."
+                  : "Business advertising covers unlimited quotes and leads on live jobs."
+                : listingModel === "directory"
+                  ? `Responding to this live enquiry uses ${unlockCredits} credit${unlockCredits === 1 ? "" : "s"}${
+                      leadUnlocked ? " and this enquiry is already unlocked" : ""
+                    }. Balance: ${creditBalance ?? 0}.`
+                  : `Unlocking this live lead uses ${unlockCredits} credit${unlockCredits === 1 ? "" : "s"}${
+                      leadUnlocked ? " and this lead is already unlocked" : ""
+                    }. Balance: ${creditBalance ?? 0}.`}{" "}
+              <Link href="/payments">
+                {listingModel === "directory"
+                  ? "Advertise, pay the connection fee, or buy a credit pack"
+                  : "Advertise, pay per lead, or buy a credit pack"}
+              </Link>{" "}
+              if needed. Quote amounts are settled directly with the customer. Uber Tradies does not take a commission.
             </p>
           )}
           <div className="grid gap-3 sm:grid-cols-2">
