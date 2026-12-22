@@ -94,7 +94,7 @@ function RegisterForm() {
         <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
           <label className="field">
             <span>Phone</span>
-            <input className="input" name="phone" autoComplete="tel" />
+            <input className="input" name="phone" autoComplete="tel" required />
           </label>
           <label className="field">
             <span>City, suburb, or area</span>

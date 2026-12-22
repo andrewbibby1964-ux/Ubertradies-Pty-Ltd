@@ -8,6 +8,7 @@ import {
 } from "@/lib/constants";
 import { isWorkMode, normalizeCountry } from "@/lib/geo";
 import { InsufficientCreditsError, spendCredits } from "@/lib/credit-ledger";
+import { normalizeMaxQuotes } from "@/lib/contact";
 import { customerIntentFromSearch, jobPostCredits, listingKindForTrade } from "@/lib/credits";
 import { hasPaidCreditPack } from "@/lib/credit-ledger";
 import { sql, withTransaction } from "@/lib/db";
@@ -68,6 +69,8 @@ export async function POST(request: Request) {
     const budgetMax = optionalNumber(body.budgetMax);
     const listingKind = listingKindForTrade(trade, typeof body.listingKind === "string" ? body.listingKind : null);
     const intent = customerIntentFromSearch(typeof body.intent === "string" ? body.intent : null);
+    const allowMoreQuotes = body.allowMoreQuotes === true;
+    const maxQuotes = normalizeMaxQuotes(allowMoreQuotes, optionalNumber(body.maxQuotes));
 
     if (!title || !isTradeSlug(trade) || !suburb || !isValidJobLocation(region, country) || description.length < 20) {
       return jsonError(
@@ -76,6 +79,9 @@ export async function POST(request: Request) {
     }
 
     const sampleJob = Boolean(user.is_demo);
+    if (!user.phone) {
+      return jsonError("Add your contact phone number before posting a job.");
+    }
     if (intent === "contact" && !sampleJob && !(await hasPaidCreditPack(user.id))) {
       return Response.json(
         {
@@ -90,8 +96,8 @@ export async function POST(request: Request) {
     try {
       const job = await withTransaction(async (query) => {
         const inserted = await query<Job>(
-          `insert into jobs (customer_id, title, trade_slug, suburb, region, country, timezone, work_mode, currency, description, budget_min, budget_max, urgency, is_sample)
-           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)
+          `insert into jobs (customer_id, title, trade_slug, suburb, region, country, timezone, work_mode, currency, description, budget_min, budget_max, urgency, is_sample, max_quotes, allow_more_quotes)
+           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)
            returning *`,
           [
             user.id,
@@ -108,6 +114,8 @@ export async function POST(request: Request) {
             budgetMax,
             urgency,
             sampleJob,
+            maxQuotes,
+            allowMoreQuotes,
           ],
         );
         const created = inserted[0];

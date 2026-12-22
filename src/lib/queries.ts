@@ -180,7 +180,7 @@ export async function getTradieByUserId(userId: string): Promise<TradieProfile |
 export async function getJob(id: string): Promise<Job | null> {
   if (!isUuid(id)) return null;
   return sqlOne<Job>(
-    `select j.*, u.name as customer_name,
+    `select j.*, u.name as customer_name, u.email as customer_email, u.phone as customer_phone,
             (select count(*)::int from quotes q where q.job_id = j.id) as quote_count
      from jobs j
      join users u on u.id = j.customer_id
@@ -224,7 +224,7 @@ export async function listOpenJobs(filters: {
   }
   return sql<Job>(
     `select j.*, u.name as customer_name,
-            null::int as quote_count
+            (select count(*)::int from quotes q where q.job_id = j.id) as quote_count
      from jobs j
      join users u on u.id = j.customer_id
      where ${clauses.join(" and ")}
@@ -260,9 +260,11 @@ export async function listQuotesForJob(jobId: string): Promise<Quote[]> {
             p.white_card_number, p.arc_licence_number, p.practising_certificate_number, p.tpb_registration_number,
             p.afsl_number, p.credit_licence_number, p.rto_number, p.trainer_credential_name,
             p.trainer_credential_number, p.training_scope, p.food_registration_number,
-            p.workers_comp_insurer, p.workers_comp_policy
+            p.workers_comp_insurer, p.workers_comp_policy,
+            u.email as contact_email, u.phone as contact_phone
      from quotes q
      join tradie_profiles p on p.id = q.tradie_id
+     join users u on u.id = p.user_id
      where q.job_id = $1
      order by q.price asc, q.created_at asc`,
     [jobId],

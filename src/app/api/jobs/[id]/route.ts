@@ -1,7 +1,8 @@
 import { withUser, readJson } from "@/lib/api";
 import { sqlOne } from "@/lib/db";
 import { isOperator } from "@/lib/operator";
-import { getCreditBalance, hasLeadUnlock } from "@/lib/credit-ledger";
+import { getCreditBalance, hasLeadUnlock, hasPaidCreditPack } from "@/lib/credit-ledger";
+import { DEFAULT_MAX_QUOTES, quoteLimitCopy } from "@/lib/contact";
 import { leadUnlockCredits } from "@/lib/credits";
 import { getPaymentForJob } from "@/lib/payments";
 import { stripeConfigured } from "@/lib/stripe";
@@ -39,13 +40,29 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
     const quotes = await listQuotesForJob(job.id);
     const tradieView = user.role === "tradie" && job.customer_id !== user.id;
     const visibleQuotes = tradieView ? quotes.filter((quote) => quote.tradie_id === profile?.id) : quotes;
-    if (tradieView) job.quote_count = undefined;
+    if (tradieView && job.quote_count == null) job.quote_count = 0;
     const review = await getReviewForJob(job.id);
     const payment = isOwnerPayment(user.id, job.customer_id) || user.role === "admin" ? await getPaymentForJob(job.id) : null;
     const quoteIsSample = Boolean(job.is_sample || user.is_demo || profile?.is_sample);
     const unlockCredits = profile && !quoteIsSample ? leadUnlockCredits(profile.trades) : 0;
     const leadUnlocked = profile ? await hasLeadUnlock(job.id, user.id) : false;
     const creditBalance = user.is_demo ? null : await getCreditBalance(user.id);
+    const paidPack = user.is_demo ? true : await hasPaidCreditPack(user.id);
+    const bookedParty =
+      job.status === "Booked" || job.status === "In Progress" || job.status === "Completed"
+        ? job.customer_id === user.id ||
+          Boolean(profile && job.booked_quote_id && visibleQuotes.some((quote) => quote.id === job.booked_quote_id))
+        : false;
+    const contactUnlocked = Boolean(user.is_demo || paidPack || leadUnlocked || bookedParty);
+    if (!contactUnlocked) {
+      job.customer_email = null;
+      job.customer_phone = null;
+      for (const quote of visibleQuotes) {
+        quote.contact_email = null;
+        quote.contact_phone = null;
+      }
+    }
+    const maxQuotes = job.max_quotes ?? DEFAULT_MAX_QUOTES;
     return jsonOk({
       job,
       quotes: visibleQuotes,
@@ -56,6 +73,8 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
       creditBalance,
       unlockCredits,
       leadUnlocked,
+      contactUnlocked,
+      quoteLimitCopy: quoteLimitCopy(maxQuotes, job.quote_count),
     });
   });
 }

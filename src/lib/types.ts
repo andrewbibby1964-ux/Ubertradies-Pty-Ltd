@@ -106,7 +106,11 @@ export type Job = {
   created_at: string;
   updated_at: string;
   customer_name?: string;
+  customer_email?: string | null;
+  customer_phone?: string | null;
   quote_count?: number;
+  max_quotes?: number;
+  allow_more_quotes?: boolean;
 };
 
 export type Quote = {
@@ -157,6 +161,8 @@ export type Quote = {
   food_registration_number?: string | null;
   workers_comp_insurer?: string | null;
   workers_comp_policy?: string | null;
+  contact_email?: string | null;
+  contact_phone?: string | null;
 };
 
 export type Message = {

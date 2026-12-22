@@ -25,6 +25,8 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
   const [creditBalance, setCreditBalance] = useState<number | null>(null);
   const [unlockCredits, setUnlockCredits] = useState(0);
   const [leadUnlocked, setLeadUnlocked] = useState(false);
+  const [contactUnlocked, setContactUnlocked] = useState(false);
+  const [quoteLimitCopy, setQuoteLimitCopy] = useState("");
 
   const load = useCallback(async () => {
     const meRes = await fetch("/api/auth/me");
@@ -49,6 +51,8 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
     setCreditBalance(typeof data.creditBalance === "number" ? data.creditBalance : null);
     setUnlockCredits(typeof data.unlockCredits === "number" ? data.unlockCredits : 0);
     setLeadUnlocked(Boolean(data.leadUnlocked));
+    setContactUnlocked(Boolean(data.contactUnlocked));
+    setQuoteLimitCopy(typeof data.quoteLimitCopy === "string" ? data.quoteLimitCopy : "");
     const firstThread = data.quotes?.[0]?.tradie_user_id || (meData.user?.role === "tradie" ? meData.user.id : "");
     setThreadId((current) => current || firstThread || "");
   }, [jobId]);
@@ -187,6 +191,30 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
         </p>
         <p className="mt-4 leading-7">{job.description}</p>
         <p className="mt-3 font-medium">{moneyRange(job.budget_min, job.budget_max, job.region)}</p>
+        {quoteLimitCopy ? <p className="notice mt-4">{quoteLimitCopy}</p> : null}
+        {isCustomer || isTradie ? (
+          <div className="mt-4 text-sm leading-6">
+            {contactUnlocked ? (
+              <>
+                <p className="font-semibold">Contact details</p>
+                {isCustomer ? (
+                  <p className="muted">Provider phone and email appear on each quote after payment.</p>
+                ) : (
+                  <p>
+                    Customer: {job.customer_name || "Client"}
+                    {job.customer_phone ? ` · ${job.customer_phone}` : ""}
+                    {job.customer_email ? ` · ${job.customer_email}` : ""}
+                  </p>
+                )}
+              </>
+            ) : (
+              <p className="notice">
+                Phone numbers and email addresses unlock after a platform fee, credit, or credit pack is paid.{" "}
+                <Link href="/payments">Buy credits</Link>
+              </p>
+            )}
+          </div>
+        ) : null}
         {heldMarket ? (
           <p className="notice mt-4">
             This job is in a market that is not open for live trading yet.
@@ -257,6 +285,14 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                 <span className="badge badge-muted">{quote.status}</span>
               </div>
               <h3 className="text-xl mt-3">{quote.business_name}</h3>
+              {contactUnlocked ? (
+                <p className="text-sm mt-2">
+                  {quote.contact_phone || "Phone not supplied"}
+                  {quote.contact_email ? ` · ${quote.contact_email}` : ""}
+                </p>
+              ) : (
+                <p className="muted text-sm mt-2">Phone and email unlock after payment.</p>
+              )}
               <p className="text-2xl mt-2">{moneyForRegion(quote.price, job.region)}</p>
               <p className="muted text-sm">{quote.timeframe} · {stars(quote.rating_avg || 0)}</p>
               <ul className="mt-3 text-sm grid gap-1">
@@ -352,6 +388,9 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
       {isTradie && !myQuote && (job.status === "Open" || job.status === "Quoted") ? (
         <form onSubmit={submitQuote} className="card p-6 grid gap-3">
           <h2 className="text-2xl">Submit an itemised quote</h2>
+          <p className="notice text-sm leading-6">
+            {quoteLimitCopy || "This job accepts up to 3 quotes unless the client asks for more."}
+          </p>
           {sampleBooking ? (
             <p className="muted text-sm">Sample jobs are never charged.</p>
           ) : (

@@ -35,6 +35,7 @@ function NewJobForm() {
   const [accountRegion, setAccountRegion] = useState("Sydney");
   const [trade, setTrade] = useState<string>(TRADES[0].slug);
   const [budgetMax, setBudgetMax] = useState("");
+  const [allowMoreQuotes, setAllowMoreQuotes] = useState(false);
   const [listingKind, setListingKind] = useState<ListingKind>(intent === "service" ? "service" : "job");
   const [creditBalance, setCreditBalance] = useState<number | null>(null);
   const [demo, setDemo] = useState(false);
@@ -106,6 +107,8 @@ function NewJobForm() {
         urgency: form.get("urgency"),
         listingKind: resolvedKind,
         intent,
+        allowMoreQuotes: form.get("allowMoreQuotes") === "on",
+        maxQuotes: form.get("maxQuotes"),
       }),
     });
     const data = await res.json();
@@ -257,6 +260,26 @@ function NewJobForm() {
               </select>
             </label>
           </div>
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              name="allowMoreQuotes"
+              checked={allowMoreQuotes}
+              onChange={(event) => setAllowMoreQuotes(event.target.checked)}
+            />
+            I want more than 3 quotes
+          </label>
+          {allowMoreQuotes ? (
+            <label className="field">
+              <span>Maximum quotes</span>
+              <input className="input" name="maxQuotes" type="number" min={4} max={10} defaultValue={5} />
+            </label>
+          ) : (
+            <input type="hidden" name="maxQuotes" value="3" />
+          )}
+          <p className="muted text-sm leading-6">
+            Each job accepts up to 3 quotes unless you ask for more. Providers are told about this limit.
+          </p>
           {jobNeedsHbcf(trade, null, budgetMax ? Number(budgetMax) : null) ? (
             <p className="notice text-sm leading-6">
               Residential building jobs over $20,000 need Home Building Compensation Fund cover. Check that the provider

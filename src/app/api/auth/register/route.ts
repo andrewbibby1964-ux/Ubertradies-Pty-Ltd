@@ -28,8 +28,8 @@ export async function POST(request: Request) {
     const locale = cleanText(body.locale, 20) || null;
     const clientType = cleanText(body.clientType, 40) || null;
 
-    if (!name || !email || password.length < 8 || !role) {
-      return jsonError("Name, email, a password of at least 8 characters, and a role are required.");
+    if (!name || !email || !phone || password.length < 8 || !role) {
+      return jsonError("Name, email, phone number, a password of at least 8 characters, and a role are required.");
     }
     if (email.endsWith("@ubertradies.example")) {
       return jsonError("That email domain is reserved for sample accounts.");

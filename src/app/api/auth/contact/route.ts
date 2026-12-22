@@ -1,0 +1,19 @@
+import { withUser, readJson } from "@/lib/api";
+import { sqlOne } from "@/lib/db";
+import { cleanText, jsonError, jsonOk } from "@/lib/validate";
+import type { User } from "@/lib/types";
+
+export async function PATCH(request: Request) {
+  return withUser(async (user) => {
+    const body = await readJson(request);
+    if (!body) return jsonError("Invalid request");
+    const phone = cleanText(body.phone, 30);
+    if (!phone) return jsonError("A contact phone number is required.");
+    const updated = await sqlOne<User>(
+      `update users set phone = $2 where id = $1
+       returning id, email, name, role, phone, suburb, region, country, timezone, locale, client_type, is_demo`,
+      [user.id, phone],
+    );
+    return jsonOk({ user: updated });
+  });
+}

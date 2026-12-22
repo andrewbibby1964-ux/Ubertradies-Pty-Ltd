@@ -15,6 +15,8 @@ export default function TradieProfilePage() {
   const [notice, setNotice] = useState("");
   const [ready, setReady] = useState(false);
   const [selectedTrades, setSelectedTrades] = useState<string[]>([]);
+  const [contactPhone, setContactPhone] = useState("");
+  const [contactEmail, setContactEmail] = useState("");
 
   useEffect(() => {
     fetch("/api/auth/me")
@@ -28,6 +30,8 @@ export default function TradieProfilePage() {
           setError("Switch to a provider account to edit a profile.");
           return;
         }
+        setContactPhone(data.user.phone || "");
+        setContactEmail(data.user.email || "");
         const res = await fetch("/api/tradie/profile");
         const payload = await res.json();
         setProfile(payload.profile);
@@ -42,6 +46,17 @@ export default function TradieProfilePage() {
     setNotice("");
     const form = new FormData(event.currentTarget);
     const regions = form.getAll("regions").filter((region): region is string => typeof region === "string");
+    const phoneRes = await fetch("/api/auth/contact", {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ phone: form.get("contactPhone") }),
+    });
+    const phoneData = await phoneRes.json();
+    if (!phoneRes.ok) {
+      setError(phoneData.error || "Could not save contact phone number");
+      return;
+    }
+    setContactPhone(phoneData.user?.phone || "");
     const res = await fetch("/api/tradie/profile", {
       method: "PUT",
       headers: { "content-type": "application/json" },
@@ -128,6 +143,21 @@ export default function TradieProfilePage() {
         </p>
       ) : null}
       <form onSubmit={onSubmit} className="card p-6 mt-6 grid gap-4">
+        <label className="field">
+          <span>Contact email</span>
+          <input className="input" name="contactEmail" type="email" required value={contactEmail} readOnly />
+        </label>
+        <label className="field">
+          <span>Contact phone number</span>
+          <input
+            className="input"
+            name="contactPhone"
+            autoComplete="tel"
+            required
+            value={contactPhone}
+            onChange={(event) => setContactPhone(event.target.value)}
+          />
+        </label>
         <label className="field">
           <span>Legal name</span>
           <input className="input" name="legalName" required defaultValue={profile?.legal_name || profile?.owner_name || ""} />

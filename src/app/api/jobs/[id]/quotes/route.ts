@@ -1,5 +1,6 @@
 import { withRole, readJson } from "@/lib/api";
 import { InsufficientCreditsError, recordLeadUnlock, spendCredits } from "@/lib/credit-ledger";
+import { DEFAULT_MAX_QUOTES } from "@/lib/contact";
 import { leadUnlockCredits } from "@/lib/credits";
 import { sqlOne, withTransaction } from "@/lib/db";
 import { getJob, getTradieByUserId, tradieMatchesJob } from "@/lib/queries";
@@ -21,6 +22,17 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     }
     if (!(await tradieMatchesJob(profile.id, job))) {
       return jsonError("This job is outside your trade or service area.", 403);
+    }
+    if (!user.phone) return jsonError("Add your contact phone number before quoting.", 400);
+    const quoteCount = job.quote_count ?? 0;
+    const maxQuotes = job.max_quotes ?? DEFAULT_MAX_QUOTES;
+    if (quoteCount >= maxQuotes) {
+      return jsonError(
+        maxQuotes === DEFAULT_MAX_QUOTES
+          ? "This job already has 3 quotes. The client can ask for more quotes if they want them."
+          : `This job already has the ${maxQuotes} quotes the client asked for.`,
+        409,
+      );
     }
 
     const body = await readJson(request);

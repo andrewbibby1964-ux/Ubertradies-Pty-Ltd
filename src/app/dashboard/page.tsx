@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { SampleBadge, StatusBadge } from "@/components/Badges";
 import { tradeName } from "@/lib/constants";
 import { moneyRange } from "@/lib/format";
 import type { Job, TradieProfile } from "@/lib/types";
 
-type Me = { id: string; role: string; name: string };
+type Me = { id: string; role: string; name: string; email?: string; phone?: string | null };
 type Counts = { tradies: number; openJobs: number; activeQuotes: number; bookings: number };
 
 export default function DashboardPage() {
@@ -151,6 +151,33 @@ export default function DashboardPage() {
       <p className="muted mt-2">
         Signed in as {me.name}. Seeded sample jobs are labelled and never charged. Live jobs use platform credits. Job payments are settled directly with the provider.
       </p>
+      <form
+        className="card p-4 mt-5 grid gap-3 max-w-lg"
+        onSubmit={async (event: FormEvent<HTMLFormElement>) => {
+          event.preventDefault();
+          const form = new FormData(event.currentTarget);
+          const res = await fetch("/api/auth/contact", {
+            method: "PATCH",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ phone: form.get("phone") }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            setError(data.error || "Could not save phone number");
+            return;
+          }
+          setMe((current) => (current ? { ...current, phone: data.user?.phone || "" } : current));
+        }}
+      >
+        <p className="text-sm">Contact email: {me.email || "Not supplied"}</p>
+        <label className="field">
+          <span>Contact phone number</span>
+          <input className="input" name="phone" required defaultValue={me.phone || ""} />
+        </label>
+        <button className="btn btn-ghost" type="submit">
+          Save contact phone
+        </button>
+      </form>
       <Link href="/jobs/new" className="btn btn-primary mt-5">
         Post a job
       </Link>

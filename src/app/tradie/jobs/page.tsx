@@ -55,7 +55,7 @@ export default function TradieJobsPage() {
     <div className="shell py-10">
       <h1 className="text-4xl">Open job requests</h1>
       <p className="muted mt-2">
-        Matching live job and training requests for your categories and service areas. Sample jobs are synthetic and never charged. Unlocking a live lead uses platform credits. Job payments are settled directly with the customer.
+        Matching live job and training requests for your categories and service areas. Each job accepts up to 3 quotes unless the client asks for more. Sample jobs are synthetic and never charged. Unlocking a live lead uses platform credits. Job payments are settled directly with the customer.
       </p>
       <div className="mt-4 flex gap-3">
         <Link href="/tradie/jobs" className="btn btn-forest">
@@ -74,6 +74,10 @@ export default function TradieJobsPage() {
             <p className="font-semibold">{job.title}</p>
             <p className="muted text-sm">
               {tradeName(job.trade_slug)} · {job.suburb}, {job.region} · {moneyRange(job.budget_min, job.budget_max, job.region)}
+            </p>
+            <p className="muted text-sm mt-1">
+              Up to {job.max_quotes ?? 3} quotes
+              {typeof job.quote_count === "number" ? ` · ${job.quote_count} received` : ""}
             </p>
           </Link>
         ))}
