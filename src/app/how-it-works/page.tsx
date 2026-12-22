@@ -26,7 +26,7 @@ export default function HowItWorksPage() {
     },
     {
       title: "Talk through the work",
-      body: "Tradies, tradesmen, and builders review matching job leads and accept up to 3 quotes unless the client asks for more. They can advertise for unlimited leads, or pay per lead or buy a credit pack. Sample jobs are never charged. Job payments are settled directly between the parties, with no commission.",
+      body: "Tradies, tradesmen, and builders review matching job leads. Up to 3 businesses can accept a lead unless the client asks for more. They can advertise for unlimited leads, or pay per lead or buy a credit pack. Sample jobs are never charged. Job payments are settled directly between the parties, with no commission.",
     },
     {
       title: "Complete the job",
