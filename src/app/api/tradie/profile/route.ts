@@ -1,6 +1,6 @@
 import { withRole, readJson } from "@/lib/api";
 import { countryForRegion, currencyForRegion, isActiveRegion, isTradeSlug } from "@/lib/constants";
-import { missingCredentialLabels } from "@/lib/credentials";
+import { credentialsForTrades, missingCredentialLabels } from "@/lib/credentials";
 import { isSupportedCountry, isWorkMode, normalizeCountry } from "@/lib/geo";
 import { withTransaction } from "@/lib/db";
 import { getTradieByUserId } from "@/lib/queries";
@@ -74,8 +74,14 @@ export async function PUT(request: Request) {
     const professionalIndemnityPolicy = cleanText(body.professionalIndemnityPolicy, 80) || null;
     const legalName = cleanText(body.legalName, 120) || null;
     const registrationBody = cleanText(body.registrationBody, 80) || null;
-    const registrationNumber = cleanText(body.registrationNumber, 80) || cleanText(body.licenceNumber, 60) || null;
-    const registrationProfession = cleanText(body.registrationProfession, 80) || cleanText(body.licenceType, 80) || null;
+    const registrationNumber =
+      cleanText(body.registrationNumber, 80) ||
+      cleanText(body.practisingCertificateNumber, 80) ||
+      cleanText(body.tpbRegistrationNumber, 80) ||
+      cleanText(body.afslNumber, 80) ||
+      cleanText(body.creditLicenceNumber, 80) ||
+      null;
+    const registrationProfession = cleanText(body.registrationProfession, 80) || null;
     const registrationExpiry = dateOrNull(body.registrationExpiry);
     const medicareProviderNumber = cleanText(body.medicareProviderNumber, 40) || null;
     const ndisScreeningNumber = cleanText(body.ndisScreeningNumber, 80) || null;
@@ -83,7 +89,21 @@ export async function PUT(request: Request) {
     const wwccNumber = cleanText(body.wwccNumber, 80) || null;
     const wwccExpiry = dateOrNull(body.wwccExpiry);
     const policeCheckReference = cleanText(body.policeCheckReference, 80) || null;
+    const whiteCardNumber = cleanText(body.whiteCardNumber, 80) || null;
+    const arcLicenceNumber = cleanText(body.arcLicenceNumber, 80) || null;
+    const practisingCertificateNumber = cleanText(body.practisingCertificateNumber, 80) || null;
+    const tpbRegistrationNumber = cleanText(body.tpbRegistrationNumber, 80) || null;
+    const afslNumber = cleanText(body.afslNumber, 80) || null;
+    const creditLicenceNumber = cleanText(body.creditLicenceNumber, 80) || null;
+    const rtoNumber = cleanText(body.rtoNumber, 40) || null;
+    const foodRegistrationNumber = cleanText(body.foodRegistrationNumber, 80) || null;
+    const workersCompInsurer = cleanText(body.workersCompInsurer, 80) || null;
+    const workersCompPolicy = cleanText(body.workersCompPolicy, 80) || null;
     const submitDocuments = body.submitDocuments === true;
+    const requirements = credentialsForTrades(trades);
+    const needsTradeLicence = requirements.some((item) => item.field === "licence");
+    const licenceNumberToSave = needsTradeLicence ? licenceNumber : null;
+    const licenceTypeToSave = needsTradeLicence ? licenceType : null;
 
     if (!businessName || trades.length === 0 || regions.length === 0) {
       return jsonError(
@@ -97,7 +117,7 @@ export async function PUT(request: Request) {
       legalName,
       abn,
       licenceType,
-      licenceNumber: licenceNumber || registrationNumber,
+      licenceNumber,
       publicLiabilityInsurer,
       publicLiabilityPolicy,
       hbcfProvider,
@@ -114,6 +134,16 @@ export async function PUT(request: Request) {
       policeCheckReference,
       professionalIndemnityInsurer,
       professionalIndemnityPolicy,
+      whiteCardNumber,
+      arcLicenceNumber,
+      practisingCertificateNumber,
+      tpbRegistrationNumber,
+      afslNumber,
+      creditLicenceNumber,
+      rtoNumber,
+      foodRegistrationNumber,
+      workersCompInsurer,
+      workersCompPolicy,
     });
     if (missing.length > 0) {
       return jsonError(`Add the required details for the selected categories: ${missing.join(", ")}.`);
@@ -150,7 +180,10 @@ export async function PUT(request: Request) {
                legal_name = $28, registration_body = $29, registration_number = $30, registration_profession = $31,
                registration_expiry = $32, qualification_institution = $33, medicare_provider_number = $34,
                ndis_screening_number = $35, ndis_screening_expiry = $36, wwcc_number = $37, wwcc_expiry = $38,
-               police_check_reference = $39, updated_at = now()
+               police_check_reference = $39, white_card_number = $40, arc_licence_number = $41,
+               practising_certificate_number = $42, tpb_registration_number = $43, afsl_number = $44,
+               credit_licence_number = $45, rto_number = $46, food_registration_number = $47,
+               workers_comp_insurer = $48, workers_comp_policy = $49, updated_at = now()
              where user_id = $1
              returning id`,
             [
@@ -161,8 +194,8 @@ export async function PUT(request: Request) {
               hourlyMax,
               callout,
               abn,
-              licenceNumber || registrationNumber,
-              licenceType || registrationProfession,
+              licenceNumberToSave,
+              licenceTypeToSave,
               insuranceProvider,
               insurancePolicy,
               insuranceExpiry,
@@ -193,6 +226,16 @@ export async function PUT(request: Request) {
               wwccNumber,
               wwccExpiry,
               policeCheckReference,
+              whiteCardNumber,
+              arcLicenceNumber,
+              practisingCertificateNumber,
+              tpbRegistrationNumber,
+              afslNumber,
+              creditLicenceNumber,
+              rtoNumber,
+              foodRegistrationNumber,
+              workersCompInsurer,
+              workersCompPolicy,
             ],
           )
         : await query<{ id: string }>(
@@ -204,8 +247,10 @@ export async function PUT(request: Request) {
                professional_indemnity_insurer, professional_indemnity_policy, legal_name, registration_body,
                registration_number, registration_profession, registration_expiry, qualification_institution,
                medicare_provider_number, ndis_screening_number, ndis_screening_expiry, wwcc_number, wwcc_expiry,
-               police_check_reference
-             ) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$30,$31,$32,$33,$34,$35,$36,$37,$38,$39)
+               police_check_reference, white_card_number, arc_licence_number, practising_certificate_number,
+               tpb_registration_number, afsl_number, credit_licence_number, rto_number, food_registration_number,
+               workers_comp_insurer, workers_comp_policy
+             ) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$30,$31,$32,$33,$34,$35,$36,$37,$38,$39,$40,$41,$42,$43,$44,$45,$46,$47,$48,$49)
              returning id`,
             [
               user.id,
@@ -215,8 +260,8 @@ export async function PUT(request: Request) {
               hourlyMax,
               callout,
               abn,
-              licenceNumber || registrationNumber,
-              licenceType || registrationProfession,
+              licenceNumberToSave,
+              licenceTypeToSave,
               insuranceProvider,
               insurancePolicy,
               insuranceExpiry,
@@ -247,6 +292,16 @@ export async function PUT(request: Request) {
               wwccNumber,
               wwccExpiry,
               policeCheckReference,
+              whiteCardNumber,
+              arcLicenceNumber,
+              practisingCertificateNumber,
+              tpbRegistrationNumber,
+              afslNumber,
+              creditLicenceNumber,
+              rtoNumber,
+              foodRegistrationNumber,
+              workersCompInsurer,
+              workersCompPolicy,
             ],
           );
       const tradieId = rows[0]?.id;

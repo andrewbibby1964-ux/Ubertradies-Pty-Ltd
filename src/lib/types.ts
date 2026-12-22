@@ -67,6 +67,16 @@ export type TradieProfile = TradieCard & {
   wwcc_number?: string | null;
   wwcc_expiry?: string | null;
   police_check_reference?: string | null;
+  white_card_number?: string | null;
+  arc_licence_number?: string | null;
+  practising_certificate_number?: string | null;
+  tpb_registration_number?: string | null;
+  afsl_number?: string | null;
+  credit_licence_number?: string | null;
+  rto_number?: string | null;
+  food_registration_number?: string | null;
+  workers_comp_insurer?: string | null;
+  workers_comp_policy?: string | null;
   compliance_notes: string;
   owner_name: string;
   owner_email: string;
@@ -131,6 +141,16 @@ export type Quote = {
   ndis_screening_number?: string | null;
   wwcc_number?: string | null;
   police_check_reference?: string | null;
+  white_card_number?: string | null;
+  arc_licence_number?: string | null;
+  practising_certificate_number?: string | null;
+  tpb_registration_number?: string | null;
+  afsl_number?: string | null;
+  credit_licence_number?: string | null;
+  rto_number?: string | null;
+  food_registration_number?: string | null;
+  workers_comp_insurer?: string | null;
+  workers_comp_policy?: string | null;
 };
 
 export type Message = {

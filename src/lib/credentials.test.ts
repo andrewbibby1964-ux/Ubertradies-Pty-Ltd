@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { TRADES } from "./constants.ts";
 import { credentialsForTrades, jobNeedsHbcf, missingCredentialLabels } from "./credentials.ts";
+import { LEGAL_REQUIREMENTS } from "./legal-requirements.ts";
 
 describe("Credential categories", () => {
   it("requires ABN, trade licence, public liability, and HBCF for building work", () => {
@@ -9,6 +11,19 @@ describe("Credential categories", () => {
     assert.ok(labels.includes("Trade or building licence number"));
     assert.ok(labels.includes("Public and products liability"));
     assert.ok(labels.includes("HBCF provider and policy number"));
+    assert.ok(labels.includes("White card number"));
+  });
+
+  it("requires practising certificate and indemnity cover for legal services", () => {
+    const labels = credentialsForTrades(["legal-services"]).map((item) => item.label);
+    assert.ok(labels.includes("Practising certificate number"));
+    assert.ok(labels.includes("Professional indemnity insurer and policy number"));
+  });
+
+  it("requires TPB, AFSL, and credit licence numbers for regulated finance and tax work", () => {
+    assert.ok(credentialsForTrades(["accounting"]).some((item) => item.label === "Tax Practitioners Board registration number"));
+    assert.ok(credentialsForTrades(["insurance-broking"]).some((item) => item.label === "AFSL or authorised representative number"));
+    assert.ok(credentialsForTrades(["lending"]).some((item) => item.label === "Australian Credit Licence or credit representative number"));
   });
 
   it("requires legal name, medical registration, and qualification details for nursing", () => {
@@ -48,6 +63,16 @@ describe("Credential categories", () => {
     assert.ok(missing.includes("Trade or building licence number"));
     assert.ok(missing.includes("Public and products liability"));
     assert.ok(missing.includes("HBCF provider and policy number"));
+    assert.ok(missing.includes("White card number"));
+  });
+
+  it("covers every listed trade and profession with a legal requirement summary", () => {
+    for (const trade of TRADES) {
+      assert.ok(
+        LEGAL_REQUIREMENTS.some((item) => item.slug === trade.slug),
+        `Missing legal requirements for ${trade.slug}`,
+      );
+    }
   });
 
   it("requires HBCF checks for residential building jobs over $20,000", () => {

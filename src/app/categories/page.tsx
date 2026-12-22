@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CATEGORY_GROUPS, TRADES, tradeName } from "@/lib/constants";
 import { credentialsForTrades } from "@/lib/credentials";
+import { legalRequirementFor } from "@/lib/legal-requirements";
 import { JURISDICTION_CAVEAT, OCCUPATION_FAMILIES, PLATFORM_LIMITS } from "@/lib/roadmap";
 import { pageMetadata } from "@/lib/seo";
 
@@ -62,6 +63,9 @@ export default function CategoriesPage() {
                     </li>
                   ))}
                 </ul>
+                {legalRequirementFor(trade.slug) ? (
+                  <p className="muted mt-3 text-sm leading-6">{legalRequirementFor(trade.slug)?.summary}</p>
+                ) : null}
               </Link>
             ))}
           </div>

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { EntityBoundary } from "@/components/EntityBoundary";
 import { LICENSING_CAVEAT, OPERATOR, TRUST_READINESS_NOTICE } from "@/lib/entity";
+import { LEGAL_REQUIREMENTS } from "@/lib/legal-requirements";
+import { tradeName } from "@/lib/constants";
 import { JURISDICTION_CAVEAT, PLATFORM_LIMITS, SAFETY_CHECKLIST, SCAM_STOP_SIGNS } from "@/lib/roadmap";
 import { pageMetadata } from "@/lib/seo";
 
@@ -95,8 +97,16 @@ export default function SafetyPage() {
             Check reference that applies to the work.
           </li>
           <li>
-            Engineering, legal, accounting, teaching, insurance, broking, and lending listings need the qualification,
-            registration, practising number, or professional indemnity details that apply to that work.
+            Lawyers and solicitors need a practising certificate number and professional indemnity insurer and policy
+            number.
+          </li>
+          <li>Tax and BAS agents need a Tax Practitioners Board registration number and professional indemnity cover.</li>
+          <li>Insurance brokers and financial services need an AFSL or authorised representative number.</li>
+          <li>Finance brokers and lenders need an Australian Credit Licence or credit representative number.</li>
+          <li>Construction trades and labourers need a white card number.</li>
+          <li>
+            Engineering, architecture, surveying, teaching, insurance, broking, and lending listings need the
+            qualification, registration, practising number, or professional indemnity details that apply to that work.
           </li>
           <li>
             These numbers are listed so they can be cross-checked on the official register. Uber Tradies does not
@@ -104,6 +114,30 @@ export default function SafetyPage() {
           </li>
         </ul>
       </div>
+      <section className="mt-8">
+        <h2 className="text-3xl">Legal details by trade and profession</h2>
+        <p className="muted mt-2 leading-7">
+          These are Australian starting points. The job location can have different rules. Providers must list the
+          numbers that apply. Uber Tradies does not automatically verify them.
+        </p>
+        <div className="mt-5 grid gap-4">
+          {LEGAL_REQUIREMENTS.map((item) => (
+            <article key={item.slug} className="card p-6">
+              <h3 className="text-xl">{tradeName(item.slug)}</h3>
+              <p className="muted mt-2 leading-7">{item.summary}</p>
+              <ul className="mt-3 text-sm grid gap-1">
+                {item.mustList.map((entry) => (
+                  <li key={entry}>{entry}</li>
+                ))}
+              </ul>
+              <p className="mt-3 text-sm">{item.officialCheck}</p>
+              <a href={item.sourceHref} className="text-sm" rel="noreferrer" target="_blank">
+                {item.sourceLabel}
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
       <EntityBoundary />
     </div>
   );

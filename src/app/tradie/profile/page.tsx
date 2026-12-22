@@ -81,6 +81,16 @@ export default function TradieProfilePage() {
         wwccNumber: form.get("wwccNumber"),
         wwccExpiry: form.get("wwccExpiry"),
         policeCheckReference: form.get("policeCheckReference"),
+        whiteCardNumber: form.get("whiteCardNumber"),
+        arcLicenceNumber: form.get("arcLicenceNumber"),
+        practisingCertificateNumber: form.get("practisingCertificateNumber"),
+        tpbRegistrationNumber: form.get("tpbRegistrationNumber"),
+        afslNumber: form.get("afslNumber"),
+        creditLicenceNumber: form.get("creditLicenceNumber"),
+        rtoNumber: form.get("rtoNumber"),
+        foodRegistrationNumber: form.get("foodRegistrationNumber"),
+        workersCompInsurer: form.get("workersCompInsurer"),
+        workersCompPolicy: form.get("workersCompPolicy"),
         professionalIndemnityInsurer: form.get("professionalIndemnityInsurer"),
         professionalIndemnityPolicy: form.get("professionalIndemnityPolicy"),
         submitDocuments: form.get("submitDocuments") === "on",
@@ -266,7 +276,9 @@ export default function TradieProfilePage() {
 function CredentialFields({ profile, trades }: { profile: TradieProfile | null; trades: string[] }) {
   const requirements = credentialsForTrades(trades);
   const needed = new Set(requirements.map((item) => item.field));
-  const showLicence = needed.has("licence") || needed.has("professionalRegistration") || trades.length === 0;
+  const showTradeLicence = needed.has("licence") || trades.length === 0;
+  const showProfessionalRegistration = needed.has("professionalRegistration");
+  const showLicence = showTradeLicence || showProfessionalRegistration;
   const showPublicLiability = needed.has("publicLiability") || trades.length === 0;
   const showHbcf = needed.has("hbcf");
   const showQualification = needed.has("qualification");
@@ -276,6 +288,15 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
   const showWwcc = needed.has("wwcc");
   const showPolice = needed.has("policeCheck");
   const showIndemnity = needed.has("professionalIndemnity");
+  const showWhiteCard = needed.has("whiteCard");
+  const showArc = needed.has("arcLicence");
+  const showPractising = needed.has("practisingCertificate");
+  const showTpb = needed.has("tpbRegistration");
+  const showAfsl = needed.has("afsl");
+  const showCredit = needed.has("creditLicence");
+  const showRto = needed.has("rtoNumber");
+  const showFood = needed.has("foodRegistration");
+  const showWorkersComp = needed.has("workersComp");
   const qualificationRequired = requirements.some((item) => item.field === "qualification" && item.required);
 
   return (
@@ -307,15 +328,23 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="field">
             <span>
-              {needed.has("professionalRegistration")
+              {showProfessionalRegistration && !showTradeLicence
                 ? "Licence, registration, or practising type"
                 : "Trade or building licence type"}
             </span>
-            <input className="input" name="licenceType" defaultValue={profile?.licence_type || ""} />
+            <input
+              className="input"
+              name="licenceType"
+              defaultValue={
+                showProfessionalRegistration && !showTradeLicence
+                  ? profile?.registration_profession || ""
+                  : profile?.licence_type || ""
+              }
+            />
           </label>
           <label className="field">
             <span>
-              {needed.has("professionalRegistration")
+              {showProfessionalRegistration && !showTradeLicence
                 ? "Licence, registration, or practising number"
                 : "Trade or building licence number"}
             </span>
@@ -323,7 +352,11 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               className="input"
               name="licenceNumber"
               required={needed.has("licence") || needed.has("professionalRegistration")}
-              defaultValue={profile?.licence_number || ""}
+              defaultValue={
+                showProfessionalRegistration && !showTradeLicence
+                  ? profile?.registration_number || ""
+                  : profile?.licence_number || ""
+              }
             />
           </label>
         </div>
@@ -564,6 +597,105 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
         </label>
       ) : (
         <input type="hidden" name="policeCheckReference" value={profile?.police_check_reference || ""} />
+      )}
+      {showWhiteCard ? (
+        <label className="field">
+          <span>White card number</span>
+          <input className="input" name="whiteCardNumber" required defaultValue={profile?.white_card_number || ""} />
+        </label>
+      ) : (
+        <input type="hidden" name="whiteCardNumber" value={profile?.white_card_number || ""} />
+      )}
+      {showArc ? (
+        <label className="field">
+          <span>ARC refrigerant handling licence number</span>
+          <input className="input" name="arcLicenceNumber" required defaultValue={profile?.arc_licence_number || ""} />
+        </label>
+      ) : (
+        <input type="hidden" name="arcLicenceNumber" value={profile?.arc_licence_number || ""} />
+      )}
+      {showPractising ? (
+        <label className="field">
+          <span>Practising certificate number</span>
+          <input
+            className="input"
+            name="practisingCertificateNumber"
+            required
+            defaultValue={profile?.practising_certificate_number || ""}
+          />
+        </label>
+      ) : (
+        <input type="hidden" name="practisingCertificateNumber" value={profile?.practising_certificate_number || ""} />
+      )}
+      {showTpb ? (
+        <label className="field">
+          <span>Tax Practitioners Board registration number</span>
+          <input className="input" name="tpbRegistrationNumber" required defaultValue={profile?.tpb_registration_number || ""} />
+        </label>
+      ) : (
+        <input type="hidden" name="tpbRegistrationNumber" value={profile?.tpb_registration_number || ""} />
+      )}
+      {showAfsl ? (
+        <label className="field">
+          <span>AFSL or authorised representative number</span>
+          <input className="input" name="afslNumber" required defaultValue={profile?.afsl_number || ""} />
+        </label>
+      ) : (
+        <input type="hidden" name="afslNumber" value={profile?.afsl_number || ""} />
+      )}
+      {showCredit ? (
+        <label className="field">
+          <span>Australian Credit Licence or credit representative number</span>
+          <input className="input" name="creditLicenceNumber" required defaultValue={profile?.credit_licence_number || ""} />
+        </label>
+      ) : (
+        <input type="hidden" name="creditLicenceNumber" value={profile?.credit_licence_number || ""} />
+      )}
+      {showRto ? (
+        <label className="field">
+          <span>RTO number{requirements.some((item) => item.field === "rtoNumber" && item.required) ? "" : " (if nationally recognised training)"}</span>
+          <input
+            className="input"
+            name="rtoNumber"
+            required={requirements.some((item) => item.field === "rtoNumber" && item.required)}
+            defaultValue={profile?.rto_number || ""}
+          />
+        </label>
+      ) : (
+        <input type="hidden" name="rtoNumber" value={profile?.rto_number || ""} />
+      )}
+      {showFood ? (
+        <label className="field">
+          <span>Food business registration or notification number</span>
+          <input
+            className="input"
+            name="foodRegistrationNumber"
+            required
+            defaultValue={profile?.food_registration_number || ""}
+          />
+        </label>
+      ) : (
+        <input type="hidden" name="foodRegistrationNumber" value={profile?.food_registration_number || ""} />
+      )}
+      {showWorkersComp ? (
+        <fieldset className="grid gap-3">
+          <legend className="label mb-2">Workers compensation (if you employ workers)</legend>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="field">
+              <span>Insurer name</span>
+              <input className="input" name="workersCompInsurer" defaultValue={profile?.workers_comp_insurer || ""} />
+            </label>
+            <label className="field">
+              <span>Policy number</span>
+              <input className="input" name="workersCompPolicy" defaultValue={profile?.workers_comp_policy || ""} />
+            </label>
+          </div>
+        </fieldset>
+      ) : (
+        <>
+          <input type="hidden" name="workersCompInsurer" value={profile?.workers_comp_insurer || ""} />
+          <input type="hidden" name="workersCompPolicy" value={profile?.workers_comp_policy || ""} />
+        </>
       )}
       {showIndemnity ? (
         <fieldset className="grid gap-3">

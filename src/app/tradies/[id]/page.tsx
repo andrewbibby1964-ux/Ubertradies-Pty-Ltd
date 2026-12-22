@@ -102,10 +102,12 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
         <ul className="mt-4 text-sm grid gap-2">
           <li>Legal name: {tradie.legal_name || tradie.owner_name || "Not supplied"}</li>
           <li>ABN or business registration: {tradie.abn || "Not supplied"}</li>
-          <li>
-            Licence or registration: {tradie.licence_type || "Not supplied"}{" "}
-            {tradie.licence_number ? `· ${tradie.licence_number}` : ""}
-          </li>
+          {requirements.some((item) => item.field === "licence") || tradie.licence_number ? (
+            <li>
+              Licence or registration: {tradie.licence_type || "Not supplied"}{" "}
+              {tradie.licence_number ? `· ${tradie.licence_number}` : ""}
+            </li>
+          ) : null}
           {needsMedicalRegistration(tradie.trades) ? (
             <li>
               Medical registration: {tradie.registration_body || "Not supplied"}
@@ -143,6 +145,36 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
           ) : null}
           {requirements.some((item) => item.field === "policeCheck") || tradie.police_check_reference ? (
             <li>National Police Check: {tradie.police_check_reference || "Not supplied"}</li>
+          ) : null}
+          {requirements.some((item) => item.field === "whiteCard") || tradie.white_card_number ? (
+            <li>White card: {tradie.white_card_number || "Not supplied"}</li>
+          ) : null}
+          {requirements.some((item) => item.field === "arcLicence") || tradie.arc_licence_number ? (
+            <li>ARC refrigerant handling licence: {tradie.arc_licence_number || "Not supplied"}</li>
+          ) : null}
+          {requirements.some((item) => item.field === "practisingCertificate") || tradie.practising_certificate_number ? (
+            <li>Practising certificate: {tradie.practising_certificate_number || "Not supplied"}</li>
+          ) : null}
+          {requirements.some((item) => item.field === "tpbRegistration") || tradie.tpb_registration_number ? (
+            <li>Tax Practitioners Board registration: {tradie.tpb_registration_number || "Not supplied"}</li>
+          ) : null}
+          {requirements.some((item) => item.field === "afsl") || tradie.afsl_number ? (
+            <li>AFSL or authorised representative: {tradie.afsl_number || "Not supplied"}</li>
+          ) : null}
+          {requirements.some((item) => item.field === "creditLicence") || tradie.credit_licence_number ? (
+            <li>Credit licence or representative: {tradie.credit_licence_number || "Not supplied"}</li>
+          ) : null}
+          {requirements.some((item) => item.field === "rtoNumber") || tradie.rto_number ? (
+            <li>RTO number: {tradie.rto_number || "Not supplied"}</li>
+          ) : null}
+          {requirements.some((item) => item.field === "foodRegistration") || tradie.food_registration_number ? (
+            <li>Food business registration: {tradie.food_registration_number || "Not supplied"}</li>
+          ) : null}
+          {tradie.workers_comp_insurer || tradie.workers_comp_policy ? (
+            <li>
+              Workers compensation: {tradie.workers_comp_insurer || "Not supplied"}
+              {tradie.workers_comp_policy ? ` · ${tradie.workers_comp_policy}` : ""}
+            </li>
           ) : null}
           {requirements.some((item) => item.field === "professionalIndemnity") || tradie.professional_indemnity_policy ? (
             <li>

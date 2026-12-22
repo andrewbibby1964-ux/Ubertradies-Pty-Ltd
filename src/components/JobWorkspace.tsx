@@ -294,6 +294,16 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                 {quote.ndis_screening_number ? <li>NDIS Worker Screening Check: {quote.ndis_screening_number}</li> : null}
                 {quote.wwcc_number ? <li>Working With Children Check: {quote.wwcc_number}</li> : null}
                 {quote.police_check_reference ? <li>National Police Check: {quote.police_check_reference}</li> : null}
+                {quote.white_card_number ? <li>White card: {quote.white_card_number}</li> : null}
+                {quote.arc_licence_number ? <li>ARC licence: {quote.arc_licence_number}</li> : null}
+                {quote.practising_certificate_number ? (
+                  <li>Practising certificate: {quote.practising_certificate_number}</li>
+                ) : null}
+                {quote.tpb_registration_number ? <li>TPB registration: {quote.tpb_registration_number}</li> : null}
+                {quote.afsl_number ? <li>AFSL or authorised representative: {quote.afsl_number}</li> : null}
+                {quote.credit_licence_number ? <li>Credit licence: {quote.credit_licence_number}</li> : null}
+                {quote.rto_number ? <li>RTO number: {quote.rto_number}</li> : null}
+                {quote.food_registration_number ? <li>Food registration: {quote.food_registration_number}</li> : null}
                 {quote.professional_indemnity_insurer || quote.professional_indemnity_policy ? (
                   <li>
                     Professional indemnity: {quote.professional_indemnity_insurer || "Not supplied"}

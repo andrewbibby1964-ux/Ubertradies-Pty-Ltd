@@ -52,6 +52,10 @@ function RegisterForm() {
     <div className="shell py-3 sm:py-10 max-w-lg">
       <h1 className="text-3xl sm:text-4xl">{t("joinTitle")}</h1>
       <p className="muted mt-1 hidden sm:mt-2 sm:block text-sm sm:text-base">{t("joinLead")}</p>
+      <p className="muted mt-2 text-sm leading-6">
+        Providers complete legal name, ABN, licence, registration, screening, and insurance details on the profile after
+        joining. Those numbers are listed so they can be cross-checked. Uber Tradies does not automatically verify them.
+      </p>
       <form method="post" onSubmit={onSubmit} className="auth-form card p-3 sm:p-6 mt-3 sm:mt-4 grid gap-2 sm:gap-4">
         <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
           <label className="field">

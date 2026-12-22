@@ -15,7 +15,16 @@ export type CredentialField =
   | "ndisScreening"
   | "wwcc"
   | "policeCheck"
-  | "professionalIndemnity";
+  | "professionalIndemnity"
+  | "whiteCard"
+  | "arcLicence"
+  | "practisingCertificate"
+  | "tpbRegistration"
+  | "afsl"
+  | "creditLicence"
+  | "rtoNumber"
+  | "foodRegistration"
+  | "workersComp";
 
 export type CredentialRequirement = {
   field: CredentialField;
@@ -86,12 +95,6 @@ const PROFESSIONAL_REGISTRATION = new Set([
   "engineering",
   "architecture-design",
   "surveying",
-  "legal-services",
-  "accounting",
-  "insurance-broking",
-  "money-broking",
-  "lending",
-  "financial-services",
   "teaching",
 ]);
 
@@ -113,6 +116,21 @@ const WWCC = new Set([
 ]);
 
 const POLICE_CHECK = new Set(["care-support", "ndis-support", "ndis-coordination", "ndis-allied-health"]);
+
+const WHITE_CARD = new Set([
+  "electrical",
+  "plumbing",
+  "carpentry",
+  "landscaping-pools",
+  "building",
+  "roofing",
+  "painting",
+  "hvac",
+  "solar",
+  "civil",
+  "welding",
+  "general-labour",
+]);
 
 const PROFESSIONAL_INDEMNITY = new Set([
   "nursing",
@@ -256,6 +274,87 @@ export function credentialsForTrades(trades: readonly string[]): CredentialRequi
     });
   }
 
+  if (selected.some((trade) => WHITE_CARD.has(trade))) {
+    requirements.push({
+      field: "whiteCard",
+      label: "White card number",
+      required: true,
+      note: "Construction work needs a general construction induction card, commonly called a white card.",
+    });
+  }
+
+  if (selected.includes("hvac")) {
+    requirements.push({
+      field: "arcLicence",
+      label: "ARC refrigerant handling licence number",
+      required: true,
+      note: "Handling refrigerant needs an Australian Refrigeration Council refrigerant handling licence.",
+    });
+  }
+
+  if (selected.includes("legal-services")) {
+    requirements.push({
+      field: "practisingCertificate",
+      label: "Practising certificate number",
+      required: true,
+      note: "Lawyers and solicitors need a current practising certificate before engaging in legal practice.",
+    });
+  }
+
+  if (selected.includes("accounting")) {
+    requirements.push({
+      field: "tpbRegistration",
+      label: "Tax Practitioners Board registration number",
+      required: true,
+      note: "Tax agent and BAS agent services for a fee need a Tax Practitioners Board registration number.",
+    });
+  }
+
+  if (selected.includes("insurance-broking") || selected.includes("financial-services")) {
+    requirements.push({
+      field: "afsl",
+      label: "AFSL or authorised representative number",
+      required: true,
+      note: "Insurance broking and other financial services generally need an AFSL or authorised representative number.",
+    });
+  }
+
+  if (selected.includes("money-broking") || selected.includes("lending")) {
+    requirements.push({
+      field: "creditLicence",
+      label: "Australian Credit Licence or credit representative number",
+      required: true,
+      note: "Credit assistance and consumer lending generally need an Australian Credit Licence or credit representative number.",
+    });
+  }
+
+  if (selected.includes("trade-education") || selected.includes("workplace-training") || selected.includes("other-training")) {
+    requirements.push({
+      field: "rtoNumber",
+      label: "RTO number",
+      required: selected.includes("trade-education"),
+      note: "Nationally recognised vocational training needs a registered training organisation number.",
+    });
+  }
+
+  if (selected.includes("hospitality")) {
+    requirements.push({
+      field: "foodRegistration",
+      label: "Food business registration or notification number",
+      required: true,
+      note: "Food businesses must notify or register with the local council before trading.",
+    });
+  }
+
+  if (selected.length > 0) {
+    requirements.push({
+      field: "workersComp",
+      label: "Workers compensation insurer and policy number",
+      required: false,
+      note: "List workers compensation cover if the business employs workers.",
+    });
+  }
+
   if (selected.includes("apprentices")) {
     requirements.push({
       field: "qualification",
@@ -329,6 +428,16 @@ export type CredentialValues = {
   policeCheckReference?: string | null;
   professionalIndemnityInsurer?: string | null;
   professionalIndemnityPolicy?: string | null;
+  whiteCardNumber?: string | null;
+  arcLicenceNumber?: string | null;
+  practisingCertificateNumber?: string | null;
+  tpbRegistrationNumber?: string | null;
+  afslNumber?: string | null;
+  creditLicenceNumber?: string | null;
+  rtoNumber?: string | null;
+  foodRegistrationNumber?: string | null;
+  workersCompInsurer?: string | null;
+  workersCompPolicy?: string | null;
 };
 
 export function missingCredentialLabels(trades: readonly string[], values: CredentialValues): string[] {
@@ -338,7 +447,7 @@ export function missingCredentialLabels(trades: readonly string[], values: Crede
     if (requirement.field === "legalName" && !values.legalName) missing.push(requirement.label);
     if (requirement.field === "abn" && !values.abn) missing.push(requirement.label);
     if (requirement.field === "licence" && !values.licenceNumber) missing.push(requirement.label);
-    if (requirement.field === "professionalRegistration" && !values.licenceNumber && !values.registrationNumber) {
+    if (requirement.field === "professionalRegistration" && !values.registrationNumber && !values.licenceNumber) {
       missing.push(requirement.label);
     }
     if (
@@ -367,6 +476,14 @@ export function missingCredentialLabels(trades: readonly string[], values: Crede
     ) {
       missing.push(requirement.label);
     }
+    if (requirement.field === "whiteCard" && !values.whiteCardNumber) missing.push(requirement.label);
+    if (requirement.field === "arcLicence" && !values.arcLicenceNumber) missing.push(requirement.label);
+    if (requirement.field === "practisingCertificate" && !values.practisingCertificateNumber) missing.push(requirement.label);
+    if (requirement.field === "tpbRegistration" && !values.tpbRegistrationNumber) missing.push(requirement.label);
+    if (requirement.field === "afsl" && !values.afslNumber) missing.push(requirement.label);
+    if (requirement.field === "creditLicence" && !values.creditLicenceNumber) missing.push(requirement.label);
+    if (requirement.field === "rtoNumber" && !values.rtoNumber) missing.push(requirement.label);
+    if (requirement.field === "foodRegistration" && !values.foodRegistrationNumber) missing.push(requirement.label);
   }
   return missing;
 }
