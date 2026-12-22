@@ -564,7 +564,10 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               />
             </label>
           </div>
-          <NaToggle names={["registrationBody", "registrationProfession", "registrationNumber"]} />
+          <NaToggle
+            names={["registrationBody", "registrationProfession", "registrationNumber"]}
+            active={isNotApplicable(profile?.registration_number)}
+          />
         </fieldset>
       ) : (
         <>
@@ -582,7 +585,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
             name="medicareProviderNumber"
             defaultValue={profile?.medicare_provider_number || ""}
           />
-          <NaToggle names={["medicareProviderNumber"]} />
+          <NaToggle names={["medicareProviderNumber"]} active={isNotApplicable(profile?.medicare_provider_number)} />
         </label>
       ) : (
         <input type="hidden" name="medicareProviderNumber" value={profile?.medicare_provider_number || ""} />
@@ -616,7 +619,10 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               />
             </label>
           </div>
-          <NaToggle names={["qualificationName", "qualificationInstitution", "qualificationNumber"]} />
+          <NaToggle
+            names={["qualificationName", "qualificationInstitution", "qualificationNumber"]}
+            active={isNotApplicable(profile?.qualification_number)}
+          />
         </fieldset>
       ) : (
         <>
@@ -630,7 +636,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
           <label className="field">
             <span>NDIS Worker Screening Check number</span>
             <input className="input" name="ndisScreeningNumber" defaultValue={profile?.ndis_screening_number || ""} />
-            <NaToggle names={["ndisScreeningNumber"]} />
+            <NaToggle names={["ndisScreeningNumber"]} active={isNotApplicable(profile?.ndis_screening_number)} />
           </label>
           <label className="field">
             <span>NDIS screening expiry</span>
@@ -653,7 +659,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
           <label className="field">
             <span>Working With Children Check number</span>
             <input className="input" name="wwccNumber" defaultValue={profile?.wwcc_number || ""} />
-            <NaToggle names={["wwccNumber"]} />
+            <NaToggle names={["wwccNumber"]} active={isNotApplicable(profile?.wwcc_number)} />
           </label>
           <label className="field">
             <span>Working With Children Check expiry</span>
@@ -670,7 +676,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
         <label className="field">
           <span>National Police Check reference</span>
           <input className="input" name="policeCheckReference" defaultValue={profile?.police_check_reference || ""} />
-          <NaToggle names={["policeCheckReference"]} />
+          <NaToggle names={["policeCheckReference"]} active={isNotApplicable(profile?.police_check_reference)} />
         </label>
       ) : (
         <input type="hidden" name="policeCheckReference" value={profile?.police_check_reference || ""} />
@@ -679,7 +685,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
         <label className="field">
           <span>White card number</span>
           <input className="input" name="whiteCardNumber" defaultValue={profile?.white_card_number || ""} />
-          <NaToggle names={["whiteCardNumber"]} />
+          <NaToggle names={["whiteCardNumber"]} active={isNotApplicable(profile?.white_card_number)} />
         </label>
       ) : (
         <input type="hidden" name="whiteCardNumber" value={profile?.white_card_number || ""} />
@@ -688,7 +694,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
         <label className="field">
           <span>ARC refrigerant handling licence number</span>
           <input className="input" name="arcLicenceNumber" defaultValue={profile?.arc_licence_number || ""} />
-          <NaToggle names={["arcLicenceNumber"]} />
+          <NaToggle names={["arcLicenceNumber"]} active={isNotApplicable(profile?.arc_licence_number)} />
         </label>
       ) : (
         <input type="hidden" name="arcLicenceNumber" value={profile?.arc_licence_number || ""} />
@@ -701,7 +707,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
             name="practisingCertificateNumber"
             defaultValue={profile?.practising_certificate_number || ""}
           />
-          <NaToggle names={["practisingCertificateNumber"]} />
+          <NaToggle names={["practisingCertificateNumber"]} active={isNotApplicable(profile?.practising_certificate_number)} />
         </label>
       ) : (
         <input type="hidden" name="practisingCertificateNumber" value={profile?.practising_certificate_number || ""} />
@@ -710,7 +716,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
         <label className="field">
           <span>Tax Practitioners Board registration number</span>
           <input className="input" name="tpbRegistrationNumber" defaultValue={profile?.tpb_registration_number || ""} />
-          <NaToggle names={["tpbRegistrationNumber"]} />
+          <NaToggle names={["tpbRegistrationNumber"]} active={isNotApplicable(profile?.tpb_registration_number)} />
         </label>
       ) : (
         <input type="hidden" name="tpbRegistrationNumber" value={profile?.tpb_registration_number || ""} />
@@ -719,7 +725,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
         <label className="field">
           <span>AFSL or authorised representative number</span>
           <input className="input" name="afslNumber" defaultValue={profile?.afsl_number || ""} />
-          <NaToggle names={["afslNumber"]} />
+          <NaToggle names={["afslNumber"]} active={isNotApplicable(profile?.afsl_number)} />
         </label>
       ) : (
         <input type="hidden" name="afslNumber" value={profile?.afsl_number || ""} />
@@ -728,7 +734,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
         <label className="field">
           <span>Australian Credit Licence or credit representative number</span>
           <input className="input" name="creditLicenceNumber" defaultValue={profile?.credit_licence_number || ""} />
-          <NaToggle names={["creditLicenceNumber"]} />
+          <NaToggle names={["creditLicenceNumber"]} active={isNotApplicable(profile?.credit_licence_number)} />
         </label>
       ) : (
         <input type="hidden" name="creditLicenceNumber" value={profile?.credit_licence_number || ""} />
@@ -743,7 +749,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
             name="rtoNumber"
             defaultValue={profile?.rto_number || ""}
           />
-          <NaToggle names={["rtoNumber"]} />
+          <NaToggle names={["rtoNumber"]} active={isNotApplicable(profile?.rto_number)} />
         </label>
       ) : (
         <input type="hidden" name="rtoNumber" value={profile?.rto_number || ""} />
@@ -767,7 +773,10 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               defaultValue={profile?.trainer_credential_number || ""}
             />
           </label>
-          <NaToggle names={["trainerCredentialName", "trainerCredentialNumber"]} />
+          <NaToggle
+            names={["trainerCredentialName", "trainerCredentialNumber"]}
+            active={isNotApplicable(profile?.trainer_credential_number)}
+          />
         </div>
       ) : (
         <>
@@ -783,7 +792,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
             name="trainingScope"
             defaultValue={profile?.training_scope || ""}
           />
-          <NaToggle names={["trainingScope"]} />
+          <NaToggle names={["trainingScope"]} active={isNotApplicable(profile?.training_scope)} />
         </label>
       ) : (
         <input type="hidden" name="trainingScope" value={profile?.training_scope || ""} />
@@ -796,7 +805,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
             name="foodRegistrationNumber"
             defaultValue={profile?.food_registration_number || ""}
           />
-          <NaToggle names={["foodRegistrationNumber"]} />
+          <NaToggle names={["foodRegistrationNumber"]} active={isNotApplicable(profile?.food_registration_number)} />
         </label>
       ) : (
         <input type="hidden" name="foodRegistrationNumber" value={profile?.food_registration_number || ""} />
@@ -814,7 +823,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               <input className="input" name="workersCompPolicy" defaultValue={profile?.workers_comp_policy || ""} />
             </label>
           </div>
-          <NaToggle names={["workersCompInsurer", "workersCompPolicy"]} />
+          <NaToggle names={["workersCompInsurer", "workersCompPolicy"]} active={isNotApplicable(profile?.workers_comp_policy)} />
         </fieldset>
       ) : (
         <>
@@ -843,7 +852,10 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               />
             </label>
           </div>
-          <NaToggle names={["professionalIndemnityInsurer", "professionalIndemnityPolicy"]} />
+          <NaToggle
+            names={["professionalIndemnityInsurer", "professionalIndemnityPolicy"]}
+            active={isNotApplicable(profile?.professional_indemnity_policy)}
+          />
         </fieldset>
       ) : (
         <>
