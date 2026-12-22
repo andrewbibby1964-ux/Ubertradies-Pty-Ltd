@@ -105,6 +105,10 @@ export default function SafetyPage() {
           <li>Finance brokers and lenders need an Australian Credit Licence or credit representative number.</li>
           <li>Construction trades and labourers need a white card number.</li>
           <li>
+            Trainers and training providers need an RTO or training provider number, a trainer and assessor credential
+            and certificate number, and the training scope or units they deliver.
+          </li>
+          <li>
             Engineering, architecture, surveying, teaching, insurance, broking, and lending listings need the
             qualification, registration, practising number, or professional indemnity details that apply to that work.
           </li>

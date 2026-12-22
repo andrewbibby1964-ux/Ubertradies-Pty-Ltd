@@ -165,7 +165,16 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
             <li>Credit licence or representative: {tradie.credit_licence_number || "Not supplied"}</li>
           ) : null}
           {requirements.some((item) => item.field === "rtoNumber") || tradie.rto_number ? (
-            <li>RTO number: {tradie.rto_number || "Not supplied"}</li>
+            <li>RTO or training provider number: {tradie.rto_number || "Not supplied"}</li>
+          ) : null}
+          {requirements.some((item) => item.field === "trainerCredential") || tradie.trainer_credential_name ? (
+            <li>
+              Trainer credential: {tradie.trainer_credential_name || "Not supplied"}
+              {tradie.trainer_credential_number ? ` · ${tradie.trainer_credential_number}` : ""}
+            </li>
+          ) : null}
+          {requirements.some((item) => item.field === "trainingScope") || tradie.training_scope ? (
+            <li>Training scope: {tradie.training_scope || "Not supplied"}</li>
           ) : null}
           {requirements.some((item) => item.field === "foodRegistration") || tradie.food_registration_number ? (
             <li>Food business registration: {tradie.food_registration_number || "Not supplied"}</li>

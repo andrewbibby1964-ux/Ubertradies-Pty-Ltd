@@ -123,7 +123,7 @@ export const LEGAL_REQUIREMENTS: readonly LegalRequirement[] = [
   {
     slug: "nurse-education",
     summary: "Nurse educators who practise nursing need Ahpra registration and professional indemnity cover.",
-    mustList: ["Legal name", "Ahpra registration number", "Qualification and certificate number", "Professional indemnity insurer and policy number", "Working With Children Check if teaching children"],
+    mustList: ["Legal name", "Ahpra registration number", "RTO or training provider number", "Trainer and assessor credential and certificate number", "Training scope or units delivered", "Qualification and certificate number", "Professional indemnity insurer and policy number", "Working With Children Check if teaching children"],
     officialCheck: "Check the Ahpra register of practitioners.",
     sourceLabel: "Ahpra register",
     sourceHref: "https://www.ahpra.gov.au/Registration/Registers-of-Practitioners.aspx",
@@ -131,7 +131,7 @@ export const LEGAL_REQUIREMENTS: readonly LegalRequirement[] = [
   {
     slug: "trade-education",
     summary: "Nationally recognised vocational training can only be delivered by a registered training organisation.",
-    mustList: ["ABN", "RTO number if delivering nationally recognised training", "Qualification", "Professional indemnity insurer and policy number"],
+    mustList: ["ABN", "RTO or training provider number", "Trainer and assessor credential and certificate number", "Training scope or units delivered", "Qualification", "Professional indemnity insurer and policy number"],
     officialCheck: "Check the RTO on training.gov.au.",
     sourceLabel: "training.gov.au",
     sourceHref: "https://training.gov.au/",
@@ -139,7 +139,7 @@ export const LEGAL_REQUIREMENTS: readonly LegalRequirement[] = [
   {
     slug: "teaching",
     summary: "School teachers must hold current teacher registration or accreditation in the state or territory where they teach.",
-    mustList: ["Legal name", "Teacher registration or NESA accreditation number", "Qualification", "Working With Children Check number"],
+    mustList: ["Legal name", "Teacher registration or NESA accreditation number", "RTO or training provider number", "Trainer and assessor credential and certificate number", "Training scope or units delivered", "Qualification", "Working With Children Check number"],
     officialCheck: "Check the local teacher registration authority.",
     sourceLabel: "NESA teacher accreditation",
     sourceHref: "https://education.nsw.gov.au/about-us/careers-at-education/roles-and-locations/roles-at-education/teaching/nesa-accreditation",
@@ -147,7 +147,7 @@ export const LEGAL_REQUIREMENTS: readonly LegalRequirement[] = [
   {
     slug: "english-teaching",
     summary: "English teaching that involves children needs a Working With Children Check. School teaching also needs teacher registration.",
-    mustList: ["Legal name", "Qualification", "Working With Children Check number"],
+    mustList: ["Legal name", "RTO or training provider number", "Trainer and assessor credential and certificate number", "Training scope or units delivered", "Qualification", "Working With Children Check number"],
     officialCheck: "Check the local Working With Children Check.",
     sourceLabel: "NSW Office of the Children's Guardian",
     sourceHref: "https://ocg.nsw.gov.au/working-children-check",
@@ -155,7 +155,7 @@ export const LEGAL_REQUIREMENTS: readonly LegalRequirement[] = [
   {
     slug: "tutoring",
     summary: "Tutoring children needs a Working With Children Check.",
-    mustList: ["Legal name", "Qualification", "Working With Children Check number"],
+    mustList: ["Legal name", "RTO or training provider number", "Trainer and assessor credential and certificate number", "Training scope or units delivered", "Qualification", "Working With Children Check number"],
     officialCheck: "Check the local Working With Children Check.",
     sourceLabel: "NSW Office of the Children's Guardian",
     sourceHref: "https://ocg.nsw.gov.au/working-children-check",
@@ -163,7 +163,7 @@ export const LEGAL_REQUIREMENTS: readonly LegalRequirement[] = [
   {
     slug: "workplace-training",
     summary: "Accredited workplace or safety training needs the trainer qualification. Nationally recognised training needs an RTO number.",
-    mustList: ["ABN", "Qualification", "RTO number if delivering nationally recognised training"],
+    mustList: ["Legal name", "ABN", "RTO or training provider number", "Trainer and assessor credential and certificate number", "Training scope or units delivered", "Qualification"],
     officialCheck: "Check training.gov.au if an RTO number is listed.",
     sourceLabel: "training.gov.au",
     sourceHref: "https://training.gov.au/",
@@ -171,7 +171,7 @@ export const LEGAL_REQUIREMENTS: readonly LegalRequirement[] = [
   {
     slug: "other-training",
     summary: "Training listings must state the qualification. Nationally recognised training needs an RTO number.",
-    mustList: ["ABN", "Qualification", "RTO number if delivering nationally recognised training"],
+    mustList: ["Legal name", "ABN", "RTO or training provider number", "Trainer and assessor credential and certificate number", "Training scope or units delivered", "Qualification"],
     officialCheck: "Check training.gov.au if an RTO number is listed.",
     sourceLabel: "training.gov.au",
     sourceHref: "https://training.gov.au/",

@@ -23,6 +23,8 @@ export type CredentialField =
   | "afsl"
   | "creditLicence"
   | "rtoNumber"
+  | "trainerCredential"
+  | "trainingScope"
   | "foodRegistration"
   | "workersComp";
 
@@ -116,6 +118,16 @@ const WWCC = new Set([
 ]);
 
 const POLICE_CHECK = new Set(["care-support", "ndis-support", "ndis-coordination", "ndis-allied-health"]);
+
+const TRAINING_PROVIDERS = new Set([
+  "nurse-education",
+  "trade-education",
+  "teaching",
+  "english-teaching",
+  "tutoring",
+  "workplace-training",
+  "other-training",
+]);
 
 const WHITE_CARD = new Set([
   "electrical",
@@ -328,12 +340,27 @@ export function credentialsForTrades(trades: readonly string[]): CredentialRequi
     });
   }
 
-  if (selected.includes("trade-education") || selected.includes("workplace-training") || selected.includes("other-training")) {
+  if (selected.some((trade) => TRAINING_PROVIDERS.has(trade))) {
+    const accreditedTraining = selected.some((trade) =>
+      ["nurse-education", "trade-education", "workplace-training", "other-training"].includes(trade),
+    );
     requirements.push({
       field: "rtoNumber",
-      label: "RTO number",
-      required: selected.includes("trade-education"),
-      note: "Nationally recognised vocational training needs a registered training organisation number.",
+      label: "RTO or training provider number",
+      required: accreditedTraining,
+      note: "Trainers and training providers must list the RTO number, or the provider number of the registered organisation they deliver under.",
+    });
+    requirements.push({
+      field: "trainerCredential",
+      label: "Trainer and assessor credential and certificate number",
+      required: true,
+      note: "List the trainer credential, such as TAE40122 Certificate IV in Training and Assessment, and the certificate number.",
+    });
+    requirements.push({
+      field: "trainingScope",
+      label: "Training scope or units delivered",
+      required: true,
+      note: "List the qualifications, units, or courses the trainer or provider is approved or qualified to deliver.",
     });
   }
 
@@ -435,6 +462,9 @@ export type CredentialValues = {
   afslNumber?: string | null;
   creditLicenceNumber?: string | null;
   rtoNumber?: string | null;
+  trainerCredentialName?: string | null;
+  trainerCredentialNumber?: string | null;
+  trainingScope?: string | null;
   foodRegistrationNumber?: string | null;
   workersCompInsurer?: string | null;
   workersCompPolicy?: string | null;
@@ -483,6 +513,10 @@ export function missingCredentialLabels(trades: readonly string[], values: Crede
     if (requirement.field === "afsl" && !values.afslNumber) missing.push(requirement.label);
     if (requirement.field === "creditLicence" && !values.creditLicenceNumber) missing.push(requirement.label);
     if (requirement.field === "rtoNumber" && !values.rtoNumber) missing.push(requirement.label);
+    if (requirement.field === "trainerCredential" && (!values.trainerCredentialName || !values.trainerCredentialNumber)) {
+      missing.push(requirement.label);
+    }
+    if (requirement.field === "trainingScope" && !values.trainingScope) missing.push(requirement.label);
     if (requirement.field === "foodRegistration" && !values.foodRegistrationNumber) missing.push(requirement.label);
   }
   return missing;

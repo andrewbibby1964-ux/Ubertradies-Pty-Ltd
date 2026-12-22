@@ -26,6 +26,18 @@ describe("Credential categories", () => {
     assert.ok(credentialsForTrades(["lending"]).some((item) => item.label === "Australian Credit Licence or credit representative number"));
   });
 
+  it("requires RTO or training provider numbers and trainer credentials", () => {
+    const labels = credentialsForTrades(["workplace-training"]).map((item) => item.label);
+    assert.ok(labels.includes("RTO or training provider number"));
+    assert.ok(labels.includes("Trainer and assessor credential and certificate number"));
+    assert.ok(labels.includes("Training scope or units delivered"));
+    assert.equal(
+      credentialsForTrades(["workplace-training"]).find((item) => item.field === "rtoNumber")?.required,
+      true,
+    );
+    assert.equal(credentialsForTrades(["tutoring"]).find((item) => item.field === "rtoNumber")?.required, false);
+  });
+
   it("requires legal name, medical registration, and qualification details for nursing", () => {
     const labels = credentialsForTrades(["nursing"]).map((item) => item.label);
     assert.ok(labels.includes("Legal name"));

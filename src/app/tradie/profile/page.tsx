@@ -88,6 +88,9 @@ export default function TradieProfilePage() {
         afslNumber: form.get("afslNumber"),
         creditLicenceNumber: form.get("creditLicenceNumber"),
         rtoNumber: form.get("rtoNumber"),
+        trainerCredentialName: form.get("trainerCredentialName"),
+        trainerCredentialNumber: form.get("trainerCredentialNumber"),
+        trainingScope: form.get("trainingScope"),
         foodRegistrationNumber: form.get("foodRegistrationNumber"),
         workersCompInsurer: form.get("workersCompInsurer"),
         workersCompPolicy: form.get("workersCompPolicy"),
@@ -295,6 +298,8 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
   const showAfsl = needed.has("afsl");
   const showCredit = needed.has("creditLicence");
   const showRto = needed.has("rtoNumber");
+  const showTrainerCredential = needed.has("trainerCredential");
+  const showTrainingScope = needed.has("trainingScope");
   const showFood = needed.has("foodRegistration");
   const showWorkersComp = needed.has("workersComp");
   const qualificationRequired = requirements.some((item) => item.field === "qualification" && item.required);
@@ -653,7 +658,10 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       )}
       {showRto ? (
         <label className="field">
-          <span>RTO number{requirements.some((item) => item.field === "rtoNumber" && item.required) ? "" : " (if nationally recognised training)"}</span>
+          <span>
+            RTO or training provider number
+            {requirements.some((item) => item.field === "rtoNumber" && item.required) ? "" : " (if nationally recognised training)"}
+          </span>
           <input
             className="input"
             name="rtoNumber"
@@ -663,6 +671,47 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
         </label>
       ) : (
         <input type="hidden" name="rtoNumber" value={profile?.rto_number || ""} />
+      )}
+      {showTrainerCredential ? (
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label className="field">
+            <span>Trainer and assessor credential</span>
+            <input
+              className="input"
+              name="trainerCredentialName"
+              required
+              placeholder="TAE40122 Certificate IV in Training and Assessment"
+              defaultValue={profile?.trainer_credential_name || ""}
+            />
+          </label>
+          <label className="field">
+            <span>Trainer credential certificate number</span>
+            <input
+              className="input"
+              name="trainerCredentialNumber"
+              required
+              defaultValue={profile?.trainer_credential_number || ""}
+            />
+          </label>
+        </div>
+      ) : (
+        <>
+          <input type="hidden" name="trainerCredentialName" value={profile?.trainer_credential_name || ""} />
+          <input type="hidden" name="trainerCredentialNumber" value={profile?.trainer_credential_number || ""} />
+        </>
+      )}
+      {showTrainingScope ? (
+        <label className="field">
+          <span>Training scope or units delivered</span>
+          <textarea
+            className="input min-h-24"
+            name="trainingScope"
+            required
+            defaultValue={profile?.training_scope || ""}
+          />
+        </label>
+      ) : (
+        <input type="hidden" name="trainingScope" value={profile?.training_scope || ""} />
       )}
       {showFood ? (
         <label className="field">

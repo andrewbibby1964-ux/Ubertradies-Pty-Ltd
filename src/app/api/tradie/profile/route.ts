@@ -96,6 +96,9 @@ export async function PUT(request: Request) {
     const afslNumber = cleanText(body.afslNumber, 80) || null;
     const creditLicenceNumber = cleanText(body.creditLicenceNumber, 80) || null;
     const rtoNumber = cleanText(body.rtoNumber, 40) || null;
+    const trainerCredentialName = cleanText(body.trainerCredentialName, 120) || null;
+    const trainerCredentialNumber = cleanText(body.trainerCredentialNumber, 80) || null;
+    const trainingScope = cleanText(body.trainingScope, 500) || null;
     const foodRegistrationNumber = cleanText(body.foodRegistrationNumber, 80) || null;
     const workersCompInsurer = cleanText(body.workersCompInsurer, 80) || null;
     const workersCompPolicy = cleanText(body.workersCompPolicy, 80) || null;
@@ -141,6 +144,9 @@ export async function PUT(request: Request) {
       afslNumber,
       creditLicenceNumber,
       rtoNumber,
+      trainerCredentialName,
+      trainerCredentialNumber,
+      trainingScope,
       foodRegistrationNumber,
       workersCompInsurer,
       workersCompPolicy,
@@ -183,7 +189,8 @@ export async function PUT(request: Request) {
                police_check_reference = $39, white_card_number = $40, arc_licence_number = $41,
                practising_certificate_number = $42, tpb_registration_number = $43, afsl_number = $44,
                credit_licence_number = $45, rto_number = $46, food_registration_number = $47,
-               workers_comp_insurer = $48, workers_comp_policy = $49, updated_at = now()
+               workers_comp_insurer = $48, workers_comp_policy = $49, trainer_credential_name = $50,
+               trainer_credential_number = $51, training_scope = $52, updated_at = now()
              where user_id = $1
              returning id`,
             [
@@ -236,6 +243,9 @@ export async function PUT(request: Request) {
               foodRegistrationNumber,
               workersCompInsurer,
               workersCompPolicy,
+              trainerCredentialName,
+              trainerCredentialNumber,
+              trainingScope,
             ],
           )
         : await query<{ id: string }>(
@@ -249,8 +259,9 @@ export async function PUT(request: Request) {
                medicare_provider_number, ndis_screening_number, ndis_screening_expiry, wwcc_number, wwcc_expiry,
                police_check_reference, white_card_number, arc_licence_number, practising_certificate_number,
                tpb_registration_number, afsl_number, credit_licence_number, rto_number, food_registration_number,
-               workers_comp_insurer, workers_comp_policy
-             ) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$30,$31,$32,$33,$34,$35,$36,$37,$38,$39,$40,$41,$42,$43,$44,$45,$46,$47,$48,$49)
+               workers_comp_insurer, workers_comp_policy, trainer_credential_name, trainer_credential_number,
+               training_scope
+             ) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$30,$31,$32,$33,$34,$35,$36,$37,$38,$39,$40,$41,$42,$43,$44,$45,$46,$47,$48,$49,$50,$51,$52)
              returning id`,
             [
               user.id,
@@ -302,6 +313,9 @@ export async function PUT(request: Request) {
               foodRegistrationNumber,
               workersCompInsurer,
               workersCompPolicy,
+              trainerCredentialName,
+              trainerCredentialNumber,
+              trainingScope,
             ],
           );
       const tradieId = rows[0]?.id;

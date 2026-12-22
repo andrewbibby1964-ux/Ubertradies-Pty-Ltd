@@ -302,7 +302,14 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                 {quote.tpb_registration_number ? <li>TPB registration: {quote.tpb_registration_number}</li> : null}
                 {quote.afsl_number ? <li>AFSL or authorised representative: {quote.afsl_number}</li> : null}
                 {quote.credit_licence_number ? <li>Credit licence: {quote.credit_licence_number}</li> : null}
-                {quote.rto_number ? <li>RTO number: {quote.rto_number}</li> : null}
+                {quote.rto_number ? <li>RTO or training provider number: {quote.rto_number}</li> : null}
+                {quote.trainer_credential_name || quote.trainer_credential_number ? (
+                  <li>
+                    Trainer credential: {quote.trainer_credential_name || "Not supplied"}
+                    {quote.trainer_credential_number ? ` · ${quote.trainer_credential_number}` : ""}
+                  </li>
+                ) : null}
+                {quote.training_scope ? <li>Training scope: {quote.training_scope}</li> : null}
                 {quote.food_registration_number ? <li>Food registration: {quote.food_registration_number}</li> : null}
                 {quote.professional_indemnity_insurer || quote.professional_indemnity_policy ? (
                   <li>

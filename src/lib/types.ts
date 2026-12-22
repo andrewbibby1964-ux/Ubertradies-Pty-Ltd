@@ -74,6 +74,9 @@ export type TradieProfile = TradieCard & {
   afsl_number?: string | null;
   credit_licence_number?: string | null;
   rto_number?: string | null;
+  trainer_credential_name?: string | null;
+  trainer_credential_number?: string | null;
+  training_scope?: string | null;
   food_registration_number?: string | null;
   workers_comp_insurer?: string | null;
   workers_comp_policy?: string | null;
@@ -148,6 +151,9 @@ export type Quote = {
   afsl_number?: string | null;
   credit_licence_number?: string | null;
   rto_number?: string | null;
+  trainer_credential_name?: string | null;
+  trainer_credential_number?: string | null;
+  training_scope?: string | null;
   food_registration_number?: string | null;
   workers_comp_insurer?: string | null;
   workers_comp_policy?: string | null;

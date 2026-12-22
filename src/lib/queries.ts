@@ -155,7 +155,8 @@ export async function getTradieById(
             p.ndis_screening_number, p.ndis_screening_expiry::text as ndis_screening_expiry,
             p.wwcc_number, p.wwcc_expiry::text as wwcc_expiry, p.police_check_reference,
             p.white_card_number, p.arc_licence_number, p.practising_certificate_number, p.tpb_registration_number,
-            p.afsl_number, p.credit_licence_number, p.rto_number, p.food_registration_number,
+            p.afsl_number, p.credit_licence_number, p.rto_number, p.trainer_credential_name,
+            p.trainer_credential_number, p.training_scope, p.food_registration_number,
             p.workers_comp_insurer, p.workers_comp_policy, p.compliance_notes,
             u.name as owner_name, ${includePrivate ? "u.email" : "''"} as owner_email
      from tradie_profiles p
@@ -257,7 +258,8 @@ export async function listQuotesForJob(jobId: string): Promise<Quote[]> {
             p.registration_body, p.registration_number, p.registration_profession, p.medicare_provider_number,
             p.ndis_screening_number, p.wwcc_number, p.police_check_reference,
             p.white_card_number, p.arc_licence_number, p.practising_certificate_number, p.tpb_registration_number,
-            p.afsl_number, p.credit_licence_number, p.rto_number, p.food_registration_number,
+            p.afsl_number, p.credit_licence_number, p.rto_number, p.trainer_credential_name,
+            p.trainer_credential_number, p.training_scope, p.food_registration_number,
             p.workers_comp_insurer, p.workers_comp_policy
      from quotes q
      join tradie_profiles p on p.id = q.tradie_id
