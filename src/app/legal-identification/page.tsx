@@ -59,9 +59,7 @@ export default function LegalIdentificationPage() {
           him. Email: <a href={`mailto:${SECRETARY.email}`}>{SECRETARY.email}</a>.
         </p>
         <p>
-          {SECRETARY.phone
-            ? `Phone: ${SECRETARY.phone}`
-            : "A public AI phone number is not connected yet. Callback requests can be left on the secretary page."}
+          Phone: <a href={`tel:${SECRETARY.phoneTel}`}>{SECRETARY.phone}</a>
         </p>
         <Link href="/secretary" className="btn btn-primary w-fit">
           Open {SECRETARY.name}

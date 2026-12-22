@@ -40,6 +40,9 @@ export function SiteFooter() {
           <p className="muted leading-6">
             {SECRETARY.name}: {SECRETARY.email}
           </p>
+          <p className="muted leading-6">
+            {SECRETARY.name} phone: <a href={`tel:${SECRETARY.phoneTel}`}>{SECRETARY.phone}</a>
+          </p>
           <p className="muted leading-6">{t("licensingNotice")}</p>
           <p className="muted leading-6">{MARKETPLACE_DISCLAIMER}</p>
           <p className="muted leading-6">

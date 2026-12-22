@@ -28,7 +28,7 @@ export async function POST(request: Request) {
       ok: true,
       notice:
         channel === "callback"
-          ? "Cue recorded your callback request. A public AI phone line is not connected yet."
+          ? "Cue recorded your callback request. You can also call Cue on +61 420 112 731."
           : "Cue recorded your message. You can also email Cue directly.",
     });
   } catch (error) {

@@ -18,7 +18,7 @@ export default function HowItWorksPage() {
   const steps = [
     {
       title: "Tell us what you need",
-      body: "A customer posts a request for lawful work with category, suburb, budget, and timeframe in an opened worldwide market. Cue, the automated secretary, can draft a job from a short description. Email Cue at ubertradies-secretary@agentmail.to. You can ask for her or him.",
+      body: "A customer posts a request for lawful work with category, suburb, budget, and timeframe in an opened worldwide market. Cue, the automated secretary, can draft a job from a short description. Email Cue at dennis603@bot.cue.im or call +61 420 112 731. You can ask for her or him.",
     },
     {
       title: "Find a suitable provider",

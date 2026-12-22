@@ -196,16 +196,14 @@ export function answerSecretary(question: string): SecretaryReply {
 
   if (/(phone|call|telephone|sms|text me)/.test(text)) {
     return {
-      answer: SECRETARY.phone
-        ? `${SECRETARY.name} can be reached on ${SECRETARY.phone}. Email ${SECRETARY.email}. You can ask for her or him. ${SECRETARY.name} cannot speak for a tradie.`
-        : `A public AI phone number is not connected yet. Email ${SECRETARY.name} at ${SECRETARY.email}, or leave a callback request on the secretary page. You can ask for her or him. ${SECRETARY.name} cannot speak for a tradie.`,
+      answer: `${SECRETARY.name} can be reached on ${SECRETARY.phone}. Email ${SECRETARY.email}. You can ask for her or him. ${SECRETARY.name} cannot speak for a tradie.`,
       links: [LINKS.secretary, LINKS.how],
     };
   }
 
   if (/(your name|who are you|who is cue|who is q)\b/.test(text) || /^(cue|q)\??$/.test(text)) {
     return {
-      answer: `I am ${SECRETARY.name}, also called ${SECRETARY.shortName}, the Uber Tradies AI secretary. You can ask for her or him. Email ${SECRETARY.email}.`,
+      answer: `I am ${SECRETARY.name}, also called ${SECRETARY.shortName}, the Uber Tradies AI secretary. You can ask for her or him. Email ${SECRETARY.email}. Phone ${SECRETARY.phone}.`,
       links: [LINKS.secretary],
     };
   }
@@ -299,7 +297,7 @@ export function answerSecretary(question: string): SecretaryReply {
 
   return {
     answer:
-      `I am ${SECRETARY.name}, also called ${SECRETARY.shortName}, the automated Uber Tradies secretary. You can ask for her or him. Email ${SECRETARY.email}. I can explain the live marketplace, draft a job from what you type, and point you to listings, verification, legal identification, and Readiness & Pathways. I cannot approve work, verify a licence, take a payment, or place a phone call.`,
+      `I am ${SECRETARY.name}, also called ${SECRETARY.shortName}, the automated Uber Tradies secretary. You can ask for her or him. Email ${SECRETARY.email}. Phone ${SECRETARY.phone}. I can explain the live marketplace, draft a job from what you type, and point you to listings, verification, legal identification, and Readiness & Pathways. I cannot approve work, verify a licence, or take a payment.`,
     links: [LINKS.how, LINKS.safety, LINKS.readiness],
   };
 }

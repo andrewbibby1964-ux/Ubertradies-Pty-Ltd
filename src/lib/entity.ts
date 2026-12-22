@@ -10,8 +10,9 @@ export const OPERATOR = {
 export const SECRETARY = {
   name: "Cue",
   shortName: "Q",
-  email: "ubertradies-secretary@agentmail.to",
-  phone: null as string | null,
+  email: "dennis603@bot.cue.im",
+  phone: "+61 420 112 731",
+  phoneTel: "+61420112731",
 } as const;
 
 export type SecretaryVoice = "her" | "him";

@@ -118,10 +118,7 @@ export default function SecretaryPage() {
       <p className="muted mt-3 leading-7">
         {SECRETARY.name}, also called {SECRETARY.shortName}, is the Uber Tradies AI secretary. {pronoun.subject === "she" ? "She" : "He"}{" "}
         answers from the trading rules and can draft a job from what you type. {SECRETARY.name} is not a person and not
-        legal advice. Email {SECRETARY.email}.{" "}
-        {SECRETARY.phone
-          ? `Phone ${SECRETARY.phone}.`
-          : "A public AI phone number is not connected yet, and callback requests can be left below."}{" "}
+        legal advice. Email {SECRETARY.email}. Phone {SECRETARY.phone}.{" "}
         {SECRETARY.name} does not post jobs, contact tradies, or take payments.
       </p>
       <div className="mt-4 flex flex-wrap gap-2">

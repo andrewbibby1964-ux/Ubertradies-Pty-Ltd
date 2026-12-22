@@ -202,15 +202,21 @@ describe("Live-site guards", () => {
   it("gives the secretary email and legal identification path", () => {
     assert.equal(SECRETARY.name, "Cue");
     assert.equal(SECRETARY.shortName, "Q");
+    assert.equal(SECRETARY.email, "dennis603@bot.cue.im");
+    assert.equal(SECRETARY.phone, "+61 420 112 731");
+    assert.equal(SECRETARY.phoneTel, "+61420112731");
     assert.equal(secretaryPronoun("her").object, "her");
     assert.equal(secretaryPronoun("him").object, "him");
     const email = answerSecretary("What is the secretary email?");
     assert.match(email.answer, /Cue/);
-    assert.match(email.answer, /ubertradies-secretary@agentmail\.to/);
+    assert.match(email.answer, /dennis603@bot\.cue\.im/);
     assert.match(email.answer, /her or him/);
     const named = answerSecretary("What is your name?");
     assert.match(named.answer, /Cue/);
     assert.match(named.answer, /Q/);
+    assert.match(named.answer, /\+61 420 112 731/);
+    const phone = answerSecretary("Can I call you?");
+    assert.match(phone.answer, /\+61 420 112 731/);
     const legal = answerSecretary("Who is the legal operator?");
     assert.match(legal.answer, /UBERTRADIES PTY LTD/);
     assert.match(legal.answer, /ABN Lookup/);

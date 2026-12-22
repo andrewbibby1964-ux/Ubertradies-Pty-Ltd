@@ -44,16 +44,9 @@ export function SecretaryContact() {
         Email {SECRETARY.name} at <a href={`mailto:${SECRETARY.email}`}>{SECRETARY.email}</a>. This is {SECRETARY.name}’s
         own address, separate from the operator contact email. You can ask for her or him.
       </p>
-      {SECRETARY.phone ? (
-        <p className="leading-7">
-          Call {SECRETARY.name} on <a href={`tel:${SECRETARY.phone}`}>{SECRETARY.phone}</a>.
-        </p>
-      ) : (
-        <p className="notice leading-7">
-          A public AI phone number is not connected yet. Leave a callback request with your phone number and{" "}
-          {SECRETARY.name} will keep it for follow-up.
-        </p>
-      )}
+      <p className="leading-7">
+        Call {SECRETARY.name} on <a href={`tel:${SECRETARY.phoneTel}`}>{SECRETARY.phone}</a>.
+      </p>
       <div className="flex flex-wrap gap-2">
         <button
           className={`btn ${channel === "email" ? "btn-primary" : "btn-ghost"}`}
