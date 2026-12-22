@@ -9,8 +9,8 @@ import {
 import { isWorkMode, normalizeCountry } from "@/lib/geo";
 import { InsufficientCreditsError, spendCredits } from "@/lib/credit-ledger";
 import { normalizeMaxQuotes } from "@/lib/contact";
-import { customerIntentFromSearch, jobPostCredits, listingKindForTrade } from "@/lib/credits";
-import { hasPaidCreditPack } from "@/lib/credit-ledger";
+import { customerIntentFromSearch, jobPostCredits, leadUnlockCredits, listingKindForTrade } from "@/lib/credits";
+import { hasBusinessAdvertising, hasPaidCreditPack } from "@/lib/credit-ledger";
 import { sql, withTransaction } from "@/lib/db";
 import { listJobsForCustomer, listJobsForTradie, listOpenJobs } from "@/lib/queries";
 import { getTradieByUserId } from "@/lib/queries";
@@ -31,7 +31,15 @@ export async function GET(request: Request) {
         region: url.searchParams.get("region") || undefined,
         matchingTradieId: profile.id,
       });
-      return jsonOk({ jobs, quotedJobs: await listJobsForTradie(profile.id), profile });
+      const advertising = user.is_demo ? false : await hasBusinessAdvertising(user.id);
+      const leadCredits = advertising || user.is_demo ? 0 : leadUnlockCredits(profile.trades);
+      return jsonOk({
+        jobs: jobs.map((job) => ({ ...job, lead_credits: job.is_sample ? 0 : leadCredits })),
+        quotedJobs: await listJobsForTradie(profile.id),
+        profile,
+        advertising,
+        leadCredits,
+      });
     }
     const jobs = await sql<Job>(
       `select j.*, u.name as customer_name,

@@ -12,6 +12,8 @@ export default function TradieJobsPage() {
   const router = useRouter();
   const [jobs, setJobs] = useState<Job[]>([]);
   const [profile, setProfile] = useState<TradieProfile | null>(null);
+  const [advertising, setAdvertising] = useState(false);
+  const [leadCredits, setLeadCredits] = useState(0);
   const [error, setError] = useState("");
   const [ready, setReady] = useState(false);
 
@@ -38,6 +40,8 @@ export default function TradieJobsPage() {
       }
       setJobs(jobsData.jobs || []);
       setProfile(jobsData.profile || null);
+      setAdvertising(Boolean(jobsData.advertising));
+      setLeadCredits(typeof jobsData.leadCredits === "number" ? jobsData.leadCredits : 0);
       setReady(true);
     }
     load().catch(() => {
@@ -53,9 +57,17 @@ export default function TradieJobsPage() {
 
   return (
     <div className="shell py-10">
-      <h1 className="text-4xl">Open job requests</h1>
-      <p className="muted mt-2">
-        Matching live job and training requests for your categories and service areas. Each job accepts up to 3 quotes unless the client asks for more. Sample jobs are synthetic and never charged. Unlocking a live lead uses platform credits. Job payments are settled directly with the customer.
+      <h1 className="text-4xl">Job leads</h1>
+      <p className="muted mt-2 leading-7">
+        Matching leads for tradies, tradesmen, and builders in your categories and service areas. Review the job, then
+        accept the lead and quote. Each lead can be accepted by up to 3 businesses unless the client asks for more.
+        {advertising
+          ? " Business advertising covers unlimited leads."
+          : ` Accepting a live lead uses ${leadCredits} credit${leadCredits === 1 ? "" : "s"}, paid per lead or from a credit pack.`}{" "}
+        Uber Tradies does not take a commission on the job. Sample jobs are never charged.
+      </p>
+      <p className="mt-3 text-sm">
+        <Link href="/payments">Membership, advertising, pay per lead, or credit packs</Link>
       </p>
       <div className="mt-4 flex gap-3">
         <Link href="/tradie/jobs" className="btn btn-forest">
@@ -78,6 +90,11 @@ export default function TradieJobsPage() {
             <p className="muted text-sm mt-1">
               Up to {job.max_quotes ?? 3} quotes
               {typeof job.quote_count === "number" ? ` · ${job.quote_count} received` : ""}
+              {typeof job.lead_credits === "number"
+                ? job.lead_credits === 0
+                  ? " · Lead included"
+                  : ` · ${job.lead_credits} credit${job.lead_credits === 1 ? "" : "s"} to accept`
+                : ""}
             </p>
           </Link>
         ))}

@@ -406,7 +406,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
 
       {isTradie && !myQuote && (job.status === "Open" || job.status === "Quoted") ? (
         <form onSubmit={submitQuote} className="card p-6 grid gap-3">
-          <h2 className="text-2xl">Submit an itemised quote</h2>
+          <h2 className="text-2xl">Accept this lead and quote</h2>
           <p className="notice text-sm leading-6">
             {quoteLimitCopy || "This job accepts up to 3 quotes unless the client asks for more."}
           </p>
@@ -419,8 +419,8 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                 : `Unlocking this live lead uses ${unlockCredits} credit${unlockCredits === 1 ? "" : "s"}${
                     leadUnlocked ? " and this lead is already unlocked" : ""
                   }. Balance: ${creditBalance ?? 0}.`}{" "}
-              <Link href="/payments">Pay per lead, buy a quote pack, or advertise</Link> if needed. Quote amounts are
-              settled directly with the customer.
+              <Link href="/payments">Advertise, pay per lead, or buy a credit pack</Link> if needed. Quote amounts are
+              settled directly with the customer. Uber Tradies does not take a commission.
             </p>
           )}
           <div className="grid gap-3 sm:grid-cols-2">
@@ -470,7 +470,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
             <input className="input" name="amount2" type="number" placeholder="Amount" />
           </div>
           <button className="btn btn-primary" type="submit">
-            Send quote
+            Accept lead and send quote
           </button>
         </form>
       ) : null}

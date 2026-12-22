@@ -130,6 +130,16 @@ export function CreditsHub({
       </div>
 
       <section className="card p-6">
+        <h2 className="text-2xl">Tradies, tradesmen, and builders</h2>
+        <p className="muted mt-2 leading-7">
+          Trade businesses use a directory and lead model. A customer posts a job, matching tradies, tradesmen, and
+          builders see the lead, and up to 3 businesses can accept it unless the client asks for more. Accepting a lead
+          uses credits, unless the business has paid advertising. The business profile appears in the directory. Uber
+          Tradies does not take a commission on the job.
+        </p>
+      </section>
+
+      <section className="card p-6">
         <h2 className="text-2xl">Business advertising</h2>
         <p className="muted mt-2 leading-7">
           Pay {formatCreditMoney(ADVERTISING_PLAN.amountExGst, currency)} plus GST to advertise the business on Uber

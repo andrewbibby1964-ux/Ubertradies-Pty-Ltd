@@ -26,7 +26,7 @@ export default function HowItWorksPage() {
     },
     {
       title: "Talk through the work",
-      body: "Quote, licences, registrations, insurance, and timing are confirmed with the provider. Providers can pay per lead or buy a quote pack before quoting. Sample jobs are never charged. Job payments are settled directly between the parties.",
+      body: "Tradies, tradesmen, and builders review matching job leads and accept up to 3 quotes unless the client asks for more. They can advertise for unlimited leads, or pay per lead or buy a credit pack. Sample jobs are never charged. Job payments are settled directly between the parties, with no commission.",
     },
     {
       title: "Complete the job",

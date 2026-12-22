@@ -113,6 +113,7 @@ export type Job = {
   quote_count?: number;
   max_quotes?: number;
   allow_more_quotes?: boolean;
+  lead_credits?: number;
 };
 
 export type Quote = {
