@@ -201,6 +201,23 @@ export function answerSecretary(question: string): SecretaryReply {
     };
   }
 
+  if (/(how do i|how to|what is|what's|whats|can i|where do i)\b/.test(text) && !detectTrade(raw)) {
+    if (/(post|job|request|quote|hire)/.test(text)) {
+      return {
+        answer:
+          "Sign in as a customer, buy a credit pack if the balance is low, then open Post a job or Request a quote. Describe the work, category, and location, then submit the form. Providers in any country can quote. Job payments stay off-platform.",
+        links: [LINKS.job, LINKS.credits, LINKS.how],
+      };
+    }
+    if (/(register|join|list|profile|sign up)/.test(text)) {
+      return {
+        answer:
+          "Open Join, choose a client or provider account, then sign in. Providers finish the profile with a business name, category, and service area before they can quote.",
+        links: [{ href: "/register", label: "Join" }, LINKS.tradies],
+      };
+    }
+  }
+
   const earlyJob = draftJob(raw);
   if (earlyJob?.trade) {
     return jobReply(earlyJob);
@@ -223,7 +240,8 @@ export function answerSecretary(question: string): SecretaryReply {
   }
 
   const job = draftJob(raw);
-  if (job && (job.trade || job.suburb || /(job|post|book|repair|leak|install|need|fix|lesson|teach|tutor)/.test(text))) {
+  const howTo = /(how do i|how to|what is|what's|whats|can i|where do i)\b/.test(text);
+  if (job && !howTo && (job.trade || job.suburb || /(job|post|book|repair|leak|install|need|fix|lesson|teach|tutor)/.test(text))) {
     return jobReply(job);
   }
 

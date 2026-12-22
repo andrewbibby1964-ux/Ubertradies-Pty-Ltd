@@ -8,6 +8,10 @@ export function cleanMultiline(value: unknown, max: number): string {
   return value.replace(/\r\n/g, "\n").trim().slice(0, max);
 }
 
+export function isUuid(value: string): boolean {
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
+}
+
 export function cleanEmail(value: unknown): string {
   const email = cleanText(value, 180).toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "";

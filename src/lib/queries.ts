@@ -1,5 +1,6 @@
 import { sql, sqlOne } from "./db";
 import type { Job, Message, Quote, Review, TradieCard, TradieProfile } from "./types";
+import { isUuid } from "./validate";
 
 const TRADIE_SELECT = `
   p.id, p.user_id, p.business_name, p.bio, p.hourly_rate_min, p.hourly_rate_max, p.callout_fee,
@@ -141,6 +142,7 @@ export async function getTradieById(
   includeHidden = false,
   includePrivate = false,
 ): Promise<TradieProfile | null> {
+  if (!isUuid(id)) return null;
   const row = await sqlOne<TradieProfile>(
     `select ${TRADIE_SELECT},
             p.abn, p.licence_number, p.licence_type, p.insurance_provider, p.insurance_policy,
@@ -158,12 +160,14 @@ export async function getTradieById(
 }
 
 export async function getTradieByUserId(userId: string): Promise<TradieProfile | null> {
+  if (!isUuid(userId)) return null;
   const row = await sqlOne<{ id: string }>("select id from tradie_profiles where user_id = $1", [userId]);
   if (!row) return null;
   return getTradieById(row.id, true, true);
 }
 
 export async function getJob(id: string): Promise<Job | null> {
+  if (!isUuid(id)) return null;
   return sqlOne<Job>(
     `select j.*, u.name as customer_name,
             (select count(*)::int from quotes q where q.job_id = j.id) as quote_count
