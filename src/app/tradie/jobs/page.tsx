@@ -94,7 +94,9 @@ export default function TradieJobsPage() {
             </div>
             <p className="font-semibold">{job.title}</p>
             <p className="muted text-sm">
-              {tradeName(job.trade_slug)} · {job.suburb}, {job.region} · {moneyRange(job.budget_min, job.budget_max, job.region)}
+              {tradeName(job.trade_slug)} · {job.suburb}, {job.region} ·{" "}
+              {job.property_kind === "commercial" ? "Commercial" : "Residential"} ·{" "}
+              {moneyRange(job.budget_min, job.budget_max, job.region)}
             </p>
             <p className="muted text-sm mt-1">
               Up to {job.max_quotes ?? 3} quotes

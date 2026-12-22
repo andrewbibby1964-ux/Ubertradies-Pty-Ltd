@@ -82,6 +82,7 @@ export async function POST(request: Request) {
     const urgency = body.urgency === "urgent" || body.urgency === "this_week" ? body.urgency : "flexible";
     const budgetMin = optionalNumber(body.budgetMin);
     const budgetMax = optionalNumber(body.budgetMax);
+    const propertyKind = body.propertyKind === "commercial" ? "commercial" : "residential";
     const listingKind = listingKindForTrade(trade, typeof body.listingKind === "string" ? body.listingKind : null);
     const intent = customerIntentFromSearch(typeof body.intent === "string" ? body.intent : null);
     const allowMoreQuotes = body.allowMoreQuotes === true;
@@ -111,8 +112,8 @@ export async function POST(request: Request) {
     try {
       const job = await withTransaction(async (query) => {
         const inserted = await query<Job>(
-          `insert into jobs (customer_id, title, trade_slug, suburb, region, country, timezone, work_mode, currency, description, budget_min, budget_max, urgency, is_sample, max_quotes, allow_more_quotes)
-           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)
+          `insert into jobs (customer_id, title, trade_slug, suburb, region, country, timezone, work_mode, currency, property_kind, description, budget_min, budget_max, urgency, is_sample, max_quotes, allow_more_quotes)
+           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17)
            returning *`,
           [
             user.id,
@@ -124,6 +125,7 @@ export async function POST(request: Request) {
             timezone,
             workMode,
             currency,
+            propertyKind,
             description,
             budgetMin,
             budgetMax,

@@ -98,6 +98,7 @@ export type Job = {
   timezone?: string | null;
   work_mode?: string | null;
   currency?: string | null;
+  property_kind?: "residential" | "commercial" | null;
   description: string;
   budget_min: string | null;
   budget_max: string | null;

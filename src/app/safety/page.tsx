@@ -88,7 +88,7 @@ export default function SafetyPage() {
           <li>Every listed business needs an ABN or local business registration number.</li>
           <li>Trades and building work need a trade or building licence number.</li>
           <li>Public and products liability needs the insurer name and policy number.</li>
-          <li>Residential building jobs over $20,000 need the HBCF provider and policy number.</li>
+          <li>Residential building jobs over $20,000 need the HBCF provider and policy number. Commercial jobs do not need HBCF.</li>
           <li>
             Nurses, doctors, allied health, and other registered health practitioners need the qualification,
             institution, certificate number, registration body, profession, and registration number.

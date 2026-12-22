@@ -36,6 +36,7 @@ function NewJobForm() {
   const [accountRegion, setAccountRegion] = useState("Sydney");
   const [trade, setTrade] = useState<string>(TRADES[0].slug);
   const [budgetMax, setBudgetMax] = useState("");
+  const [propertyKind, setPropertyKind] = useState<"residential" | "commercial">("residential");
   const [allowMoreQuotes, setAllowMoreQuotes] = useState(false);
   const [listingKind, setListingKind] = useState<ListingKind>(intent === "service" ? "service" : "job");
   const [creditBalance, setCreditBalance] = useState<number | null>(null);
@@ -110,6 +111,7 @@ function NewJobForm() {
         budgetMin: form.get("budgetMin"),
         budgetMax: form.get("budgetMax"),
         urgency: form.get("urgency"),
+        propertyKind: form.get("propertyKind"),
         listingKind: resolvedKind,
         intent,
         allowMoreQuotes: form.get("allowMoreQuotes") === "on",
@@ -241,6 +243,32 @@ function NewJobForm() {
               defaultValue={draft?.description ?? ""}
             />
           </label>
+          <fieldset className="grid gap-2">
+            <legend className="label">Job type</legend>
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="radio"
+                name="propertyKind"
+                value="residential"
+                checked={propertyKind === "residential"}
+                onChange={() => setPropertyKind("residential")}
+              />
+              Residential job
+            </label>
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="radio"
+                name="propertyKind"
+                value="commercial"
+                checked={propertyKind === "commercial"}
+                onChange={() => setPropertyKind("commercial")}
+              />
+              Commercial job
+            </label>
+            <p className="muted text-sm leading-6">
+              HBCF applies to Australian residential building jobs over $20,000. Commercial jobs do not need HBCF.
+            </p>
+          </fieldset>
           <div className="grid gap-4 sm:grid-cols-3">
             <label className="field">
               <span>Budget min ({currency})</span>
@@ -288,7 +316,7 @@ function NewJobForm() {
           <p className="muted text-sm leading-6">
             Each job accepts up to 3 quotes unless you ask for more. Providers are told about this limit.
           </p>
-          {jobNeedsHbcf(trade, null, budgetMax ? Number(budgetMax) : null, null, { country, region }) ? (
+          {jobNeedsHbcf(trade, null, budgetMax ? Number(budgetMax) : null, null, { country, region, propertyKind }) ? (
             <p className="notice text-sm leading-6">
               Australian residential building jobs over $20,000 need Home Building Compensation Fund cover. Check that
               the provider lists the HBCF provider, and the HBCF policy number for this job, before work starts.

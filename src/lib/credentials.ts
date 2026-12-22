@@ -439,15 +439,20 @@ export function jobIsAustralian(country?: string | null, region?: string | null)
   return Boolean(region && isAustralianRegion(region));
 }
 
+export function isCommercialJob(propertyKind?: string | null): boolean {
+  return propertyKind === "commercial";
+}
+
 export function jobNeedsHbcf(
   trade: string,
   budgetMin?: number | null,
   budgetMax?: number | null,
   quotePrice?: number | null,
-  location?: { country?: string | null; region?: string | null },
+  location?: { country?: string | null; region?: string | null; propertyKind?: string | null },
 ): boolean {
   if (!HBCF_TRADES.has(trade)) return false;
   if (location && !jobIsAustralian(location.country, location.region)) return false;
+  if (isCommercialJob(location?.propertyKind)) return false;
   const high = Math.max(budgetMin ?? 0, budgetMax ?? 0, quotePrice ?? 0);
   return high > HBCF_JOB_THRESHOLD;
 }
@@ -458,7 +463,7 @@ export function missingHbcfForJob(
   budgetMax: number | null | undefined,
   quotePrice: number | null | undefined,
   values: Pick<CredentialValues, "hbcfProvider" | "hbcfPolicy">,
-  location?: { country?: string | null; region?: string | null },
+  location?: { country?: string | null; region?: string | null; propertyKind?: string | null },
 ): string[] {
   if (!jobNeedsHbcf(trade, budgetMin, budgetMax, quotePrice, location)) return [];
   const missing: string[] = [];

@@ -147,7 +147,7 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
           </li>
           {requirements.some((item) => item.field === "hbcf") || tradie.hbcf_policy ? (
             <li>
-              HBCF for jobs over $20,000: {tradie.hbcf_provider || "Not supplied"}
+              HBCF for residential jobs over $20,000: {tradie.hbcf_provider || "Not supplied"}
               {tradie.hbcf_policy ? ` · ${tradie.hbcf_policy}` : ""}
             </li>
           ) : null}

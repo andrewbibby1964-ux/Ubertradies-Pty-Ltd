@@ -194,6 +194,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           {job.country ? `, ${job.country}` : ""}
           {job.work_mode && job.work_mode !== "onsite" ? ` · ${job.work_mode.replace("_", " ")}` : ""}
           {job.timezone ? ` · ${job.timezone}` : ""} · {job.urgency.replace("_", " ")}
+          {job.property_kind === "commercial" ? " · Commercial" : " · Residential"}
         </p>
         <p className="mt-4 leading-7">{job.description}</p>
         <p className="mt-3 font-medium">{moneyRange(job.budget_min, job.budget_max, job.region)}</p>
@@ -449,7 +450,11 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
             <span>Scope notes</span>
             <textarea className="input min-h-24" name="scopeNotes" />
           </label>
-          {jobNeedsHbcf(job.trade_slug, null, 20001, null, { country: job.country, region: job.region }) && !job.is_sample ? (
+          {jobNeedsHbcf(job.trade_slug, null, 20001, null, {
+            country: job.country,
+            region: job.region,
+            propertyKind: job.property_kind,
+          }) && !job.is_sample ? (
             <label className="field">
               <span>
                 {jobNeedsHbcf(
@@ -457,10 +462,10 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                   job.budget_min ? Number(job.budget_min) : null,
                   job.budget_max ? Number(job.budget_max) : null,
                   null,
-                  { country: job.country, region: job.region },
+                  { country: job.country, region: job.region, propertyKind: job.property_kind },
                 )
-                  ? "HBCF policy number for this job over $20,000"
-                  : "HBCF policy number, required if this quote is over $20,000"}
+                  ? "HBCF policy number for this residential job over $20,000"
+                  : "HBCF policy number, required if this residential quote is over $20,000"}
               </span>
               <input
                 className="input"
@@ -470,7 +475,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                   job.budget_min ? Number(job.budget_min) : null,
                   job.budget_max ? Number(job.budget_max) : null,
                   null,
-                  { country: job.country, region: job.region },
+                  { country: job.country, region: job.region, propertyKind: job.property_kind },
                 )}
                 defaultValue={profile?.hbcf_policy || ""}
                 placeholder="Required for residential jobs over $20,000"

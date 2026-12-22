@@ -497,10 +497,11 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       )}
       {showHbcf ? (
         <fieldset className="grid gap-3">
-          <legend className="label mb-2">HBCF for jobs over $20,000</legend>
+          <legend className="label mb-2">HBCF for residential jobs over $20,000</legend>
           <p className="muted text-sm leading-6">
-            List the Home Building Compensation Fund provider and policy number, or mark N/A. The policy number is also
-            needed when quoting a residential job over $20,000 unless HBCF is N/A.
+            List the Home Building Compensation Fund provider and policy number, or mark N/A. HBCF applies to residential
+            jobs over $20,000. Commercial jobs do not need HBCF. The policy number is needed when quoting a residential
+            job over $20,000 unless HBCF is N/A.
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="field">
