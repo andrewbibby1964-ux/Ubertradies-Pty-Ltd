@@ -53,8 +53,20 @@ export type TradieProfile = TradieCard & {
   hbcf_policy?: string | null;
   qualification_name?: string | null;
   qualification_number?: string | null;
+  qualification_institution?: string | null;
   professional_indemnity_insurer?: string | null;
   professional_indemnity_policy?: string | null;
+  legal_name?: string | null;
+  registration_body?: string | null;
+  registration_number?: string | null;
+  registration_profession?: string | null;
+  registration_expiry?: string | null;
+  medicare_provider_number?: string | null;
+  ndis_screening_number?: string | null;
+  ndis_screening_expiry?: string | null;
+  wwcc_number?: string | null;
+  wwcc_expiry?: string | null;
+  police_check_reference?: string | null;
   compliance_notes: string;
   owner_name: string;
   owner_email: string;
@@ -108,8 +120,17 @@ export type Quote = {
   hbcf_policy?: string | null;
   qualification_name?: string | null;
   qualification_number?: string | null;
+  qualification_institution?: string | null;
   professional_indemnity_insurer?: string | null;
   professional_indemnity_policy?: string | null;
+  legal_name?: string | null;
+  registration_body?: string | null;
+  registration_number?: string | null;
+  registration_profession?: string | null;
+  medicare_provider_number?: string | null;
+  ndis_screening_number?: string | null;
+  wwcc_number?: string | null;
+  police_check_reference?: string | null;
 };
 
 export type Message = {

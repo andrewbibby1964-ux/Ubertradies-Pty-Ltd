@@ -3,12 +3,18 @@ import { TRADES } from "./constants";
 export const HBCF_JOB_THRESHOLD = 20000;
 
 export type CredentialField =
+  | "legalName"
   | "abn"
   | "licence"
   | "publicLiability"
   | "hbcf"
   | "qualification"
   | "professionalRegistration"
+  | "medicalRegistration"
+  | "medicareProvider"
+  | "ndisScreening"
+  | "wwcc"
+  | "policeCheck"
   | "professionalIndemnity";
 
 export type CredentialRequirement = {
@@ -66,11 +72,17 @@ const QUALIFICATION = new Set([
   "ndis-allied-health",
 ]);
 
-const PROFESSIONAL_REGISTRATION = new Set([
+const MEDICAL_REGISTRATION = new Set([
   "nursing",
   "medicine",
   "allied-health",
   "ndis-allied-health",
+  "nurse-education",
+]);
+
+const MEDICARE_PROVIDER = new Set(["medicine", "allied-health", "ndis-allied-health"]);
+
+const PROFESSIONAL_REGISTRATION = new Set([
   "engineering",
   "architecture-design",
   "surveying",
@@ -81,8 +93,26 @@ const PROFESSIONAL_REGISTRATION = new Set([
   "lending",
   "financial-services",
   "teaching",
+]);
+
+const NDIS_SCREENING = new Set([
+  "care-support",
+  "ndis-support",
+  "ndis-coordination",
+  "ndis-plan-management",
+  "ndis-allied-health",
+]);
+
+const WWCC = new Set([
+  "teaching",
+  "english-teaching",
+  "tutoring",
+  "care-support",
+  "ndis-support",
   "nurse-education",
 ]);
+
+const POLICE_CHECK = new Set(["care-support", "ndis-support", "ndis-coordination", "ndis-allied-health"]);
 
 const PROFESSIONAL_INDEMNITY = new Set([
   "nursing",
@@ -113,6 +143,12 @@ function tradeGroup(slug: string): string {
 export function credentialsForTrades(trades: readonly string[]): CredentialRequirement[] {
   const selected = trades.filter(Boolean);
   const requirements: CredentialRequirement[] = [
+    {
+      field: "legalName",
+      label: "Legal name",
+      required: true,
+      note: "Every independent provider needs a legal name so the listing can be identified and cross-checked.",
+    },
     {
       field: "abn",
       label: "ABN or business registration",
@@ -148,21 +184,66 @@ export function credentialsForTrades(trades: readonly string[]): CredentialRequi
     });
   }
 
+  if (selected.some((trade) => MEDICAL_REGISTRATION.has(trade))) {
+    requirements.push({
+      field: "medicalRegistration",
+      label: "Medical registration body and registration number",
+      required: true,
+      note: "List the Ahpra or local medical registration body, profession, and registration number so the listing can be cross-checked on the official register.",
+    });
+  }
+
+  if (selected.some((trade) => MEDICARE_PROVIDER.has(trade))) {
+    requirements.push({
+      field: "medicareProvider",
+      label: "Medicare provider number",
+      required: selected.includes("medicine"),
+      note: "List the Medicare provider number where the practitioner bills Medicare or holds a provider number.",
+    });
+  }
+
   if (selected.some((trade) => PROFESSIONAL_REGISTRATION.has(trade))) {
     requirements.push({
       field: "professionalRegistration",
       label: "Licence, registration, or practising number",
       required: true,
-      note: "List the professional licence, Ahpra registration, practising certificate, AFSL, or other required registration number.",
+      note: "List the professional licence, practising certificate, teacher registration, AFSL, or other required registration number.",
     });
   }
 
   if (selected.some((trade) => QUALIFICATION.has(trade))) {
     requirements.push({
       field: "qualification",
-      label: "Qualification",
+      label: "Qualification, institution, and certificate number",
       required: true,
-      note: "List the qualification name and certificate, registration, or student number where a qualification is required.",
+      note: "List the qualification name, issuing institution, and certificate or qualification number.",
+    });
+  }
+
+  if (selected.some((trade) => NDIS_SCREENING.has(trade))) {
+    requirements.push({
+      field: "ndisScreening",
+      label: "NDIS Worker Screening Check number",
+      required: true,
+      note: "List the NDIS Worker Screening Check number and expiry for NDIS or care work that requires screening.",
+    });
+  }
+
+  if (selected.some((trade) => WWCC.has(trade))) {
+    requirements.push({
+      field: "wwcc",
+      label: "Working With Children Check number",
+      required: true,
+      note: "List the Working With Children Check number and expiry where the work involves children.",
+    });
+  }
+
+  if (selected.some((trade) => POLICE_CHECK.has(trade))) {
+    requirements.push({
+      field: "policeCheck",
+      label: "National Police Check reference",
+      required: true,
+      note: "List the National Police Check reference used for care or NDIS work.",
     });
   }
 
@@ -206,21 +287,29 @@ export function credentialsForTrades(trades: readonly string[]): CredentialRequi
 }
 
 function uniqueRequirements(requirements: CredentialRequirement[]): CredentialRequirement[] {
-  const seen = new Set<CredentialField>();
+  const seen = new Set<string>();
   return requirements.filter((item) => {
-    if (seen.has(item.field)) return false;
+    const key = `${item.field}:${item.label}`;
+    if (seen.has(item.field) && item.field !== "licence" && item.field !== "qualification") return false;
+    if (seen.has(key)) return false;
     seen.add(item.field);
+    seen.add(key);
     return true;
   });
 }
 
 export function jobNeedsHbcf(trade: string, budgetMin?: number | null, budgetMax?: number | null): boolean {
-  if (!HBCF_TRADES.has(trade) && trade !== "building") return false;
+  if (!HBCF_TRADES.has(trade)) return false;
   const high = Math.max(budgetMin ?? 0, budgetMax ?? 0);
   return high > HBCF_JOB_THRESHOLD;
 }
 
+export function needsMedicalRegistration(trades: readonly string[]): boolean {
+  return trades.some((trade) => MEDICAL_REGISTRATION.has(trade));
+}
+
 export type CredentialValues = {
+  legalName?: string | null;
   abn?: string | null;
   licenceType?: string | null;
   licenceNumber?: string | null;
@@ -229,7 +318,15 @@ export type CredentialValues = {
   hbcfProvider?: string | null;
   hbcfPolicy?: string | null;
   qualificationName?: string | null;
+  qualificationInstitution?: string | null;
   qualificationNumber?: string | null;
+  registrationBody?: string | null;
+  registrationNumber?: string | null;
+  registrationProfession?: string | null;
+  medicareProviderNumber?: string | null;
+  ndisScreeningNumber?: string | null;
+  wwccNumber?: string | null;
+  policeCheckReference?: string | null;
   professionalIndemnityInsurer?: string | null;
   professionalIndemnityPolicy?: string | null;
 };
@@ -238,16 +335,32 @@ export function missingCredentialLabels(trades: readonly string[], values: Crede
   const missing: string[] = [];
   for (const requirement of credentialsForTrades(trades)) {
     if (!requirement.required) continue;
+    if (requirement.field === "legalName" && !values.legalName) missing.push(requirement.label);
     if (requirement.field === "abn" && !values.abn) missing.push(requirement.label);
     if (requirement.field === "licence" && !values.licenceNumber) missing.push(requirement.label);
-    if (requirement.field === "professionalRegistration" && !values.licenceNumber) missing.push(requirement.label);
+    if (requirement.field === "professionalRegistration" && !values.licenceNumber && !values.registrationNumber) {
+      missing.push(requirement.label);
+    }
+    if (
+      requirement.field === "medicalRegistration" &&
+      (!values.registrationBody || !values.registrationNumber || !values.registrationProfession)
+    ) {
+      missing.push(requirement.label);
+    }
+    if (requirement.field === "medicareProvider" && !values.medicareProviderNumber) missing.push(requirement.label);
     if (requirement.field === "publicLiability" && (!values.publicLiabilityInsurer || !values.publicLiabilityPolicy)) {
       missing.push(requirement.label);
     }
     if (requirement.field === "hbcf" && (!values.hbcfProvider || !values.hbcfPolicy)) missing.push(requirement.label);
-    if (requirement.field === "qualification" && (!values.qualificationName || !values.qualificationNumber)) {
+    if (
+      requirement.field === "qualification" &&
+      (!values.qualificationName || !values.qualificationNumber || !values.qualificationInstitution)
+    ) {
       missing.push(requirement.label);
     }
+    if (requirement.field === "ndisScreening" && !values.ndisScreeningNumber) missing.push(requirement.label);
+    if (requirement.field === "wwcc" && !values.wwccNumber) missing.push(requirement.label);
+    if (requirement.field === "policeCheck" && !values.policeCheckReference) missing.push(requirement.label);
     if (
       requirement.field === "professionalIndemnity" &&
       (!values.professionalIndemnityInsurer || !values.professionalIndemnityPolicy)

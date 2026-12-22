@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AvailabilityBadge, SampleBadge, VerificationBadge } from "@/components/Badges";
 import { sharedCurrencyRegion, tradeName } from "@/lib/constants";
-import { credentialsForTrades } from "@/lib/credentials";
+import { credentialsForTrades, needsMedicalRegistration } from "@/lib/credentials";
 import { formatDate, moneyForRegion, rateRange, stars } from "@/lib/format";
 import { getTradieById, listReviewsForTradie } from "@/lib/queries";
 import { pageMetadata, truncateDescription } from "@/lib/seo";
@@ -100,11 +100,22 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
           Statuses are operator document checks only. Compliance Checked is not automatic government verification.
         </p>
         <ul className="mt-4 text-sm grid gap-2">
+          <li>Legal name: {tradie.legal_name || tradie.owner_name || "Not supplied"}</li>
           <li>ABN or business registration: {tradie.abn || "Not supplied"}</li>
           <li>
             Licence or registration: {tradie.licence_type || "Not supplied"}{" "}
             {tradie.licence_number ? `· ${tradie.licence_number}` : ""}
           </li>
+          {needsMedicalRegistration(tradie.trades) ? (
+            <li>
+              Medical registration: {tradie.registration_body || "Not supplied"}
+              {tradie.registration_profession ? ` · ${tradie.registration_profession}` : ""}
+              {tradie.registration_number ? ` · ${tradie.registration_number}` : ""}
+            </li>
+          ) : null}
+          {requirements.some((item) => item.field === "medicareProvider") || tradie.medicare_provider_number ? (
+            <li>Medicare provider number: {tradie.medicare_provider_number || "Not supplied"}</li>
+          ) : null}
           <li>
             Public and products liability: {tradie.public_liability_insurer || tradie.insurance_provider || "Not supplied"}
             {tradie.public_liability_policy || tradie.insurance_policy
@@ -120,8 +131,18 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
           {requirements.some((item) => item.field === "qualification") || tradie.qualification_name ? (
             <li>
               Qualification: {tradie.qualification_name || "Not supplied"}
+              {tradie.qualification_institution ? ` · ${tradie.qualification_institution}` : ""}
               {tradie.qualification_number ? ` · ${tradie.qualification_number}` : ""}
             </li>
+          ) : null}
+          {requirements.some((item) => item.field === "ndisScreening") || tradie.ndis_screening_number ? (
+            <li>NDIS Worker Screening Check: {tradie.ndis_screening_number || "Not supplied"}</li>
+          ) : null}
+          {requirements.some((item) => item.field === "wwcc") || tradie.wwcc_number ? (
+            <li>Working With Children Check: {tradie.wwcc_number || "Not supplied"}</li>
+          ) : null}
+          {requirements.some((item) => item.field === "policeCheck") || tradie.police_check_reference ? (
+            <li>National Police Check: {tradie.police_check_reference || "Not supplied"}</li>
           ) : null}
           {requirements.some((item) => item.field === "professionalIndemnity") || tradie.professional_indemnity_policy ? (
             <li>
@@ -139,6 +160,16 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
         <Link href="/jobs/new?intent=contact" className="btn btn-ghost mt-3 w-full">
           Request contact
         </Link>
+        {needsMedicalRegistration(tradie.trades) ? (
+          <a
+            href="https://www.ahpra.gov.au/Registration/Registers-of-Practitioners.aspx"
+            className="btn btn-ghost mt-3 w-full"
+            rel="noreferrer"
+            target="_blank"
+          >
+            Cross-check Ahpra register
+          </a>
+        ) : null}
         <Link href="/safety" className="btn btn-ghost mt-3 w-full">
           Verification guide
         </Link>

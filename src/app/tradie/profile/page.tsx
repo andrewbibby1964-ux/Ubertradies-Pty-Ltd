@@ -59,6 +59,7 @@ export default function TradieProfilePage() {
         hourlyRateMin: form.get("hourlyRateMin"),
         hourlyRateMax: form.get("hourlyRateMax"),
         calloutFee: form.get("calloutFee"),
+        legalName: form.get("legalName"),
         abn: form.get("abn"),
         licenceNumber: form.get("licenceNumber"),
         licenceType: form.get("licenceType"),
@@ -68,7 +69,18 @@ export default function TradieProfilePage() {
         hbcfProvider: form.get("hbcfProvider"),
         hbcfPolicy: form.get("hbcfPolicy"),
         qualificationName: form.get("qualificationName"),
+        qualificationInstitution: form.get("qualificationInstitution"),
         qualificationNumber: form.get("qualificationNumber"),
+        registrationBody: form.get("registrationBody"),
+        registrationProfession: form.get("registrationProfession"),
+        registrationNumber: form.get("registrationNumber"),
+        registrationExpiry: form.get("registrationExpiry"),
+        medicareProviderNumber: form.get("medicareProviderNumber"),
+        ndisScreeningNumber: form.get("ndisScreeningNumber"),
+        ndisScreeningExpiry: form.get("ndisScreeningExpiry"),
+        wwccNumber: form.get("wwccNumber"),
+        wwccExpiry: form.get("wwccExpiry"),
+        policeCheckReference: form.get("policeCheckReference"),
         professionalIndemnityInsurer: form.get("professionalIndemnityInsurer"),
         professionalIndemnityPolicy: form.get("professionalIndemnityPolicy"),
         submitDocuments: form.get("submitDocuments") === "on",
@@ -103,6 +115,10 @@ export default function TradieProfilePage() {
         </p>
       ) : null}
       <form onSubmit={onSubmit} className="card p-6 mt-6 grid gap-4">
+        <label className="field">
+          <span>Legal name</span>
+          <input className="input" name="legalName" required defaultValue={profile?.legal_name || profile?.owner_name || ""} />
+        </label>
         <label className="field">
           <span>Business name</span>
           <input className="input" name="businessName" required defaultValue={profile?.business_name || ""} />
@@ -254,15 +270,22 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
   const showPublicLiability = needed.has("publicLiability") || trades.length === 0;
   const showHbcf = needed.has("hbcf");
   const showQualification = needed.has("qualification");
+  const showMedical = needed.has("medicalRegistration");
+  const showMedicare = needed.has("medicareProvider");
+  const showNdis = needed.has("ndisScreening");
+  const showWwcc = needed.has("wwcc");
+  const showPolice = needed.has("policeCheck");
   const showIndemnity = needed.has("professionalIndemnity");
+  const qualificationRequired = requirements.some((item) => item.field === "qualification" && item.required);
 
   return (
     <section className="grid gap-4">
       <div>
-        <h2 className="text-2xl">Licences, insurance, and business details</h2>
+        <h2 className="text-2xl">Licences, insurance, qualifications, and identity details</h2>
         <p className="muted text-sm mt-2 leading-6">
-          These details are listed for the categories you selected. Uber Tradies records what you supply. It does not
-          automatically verify a licence, ABN, or insurance policy.
+          These details are listed so a client or operator can cross-check the official register. Uber Tradies records
+          what you supply. It does not automatically verify a licence, registration, ABN, qualification, or insurance
+          policy.
         </p>
       </div>
       {requirements.length > 0 ? (
@@ -386,32 +409,161 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
           <input type="hidden" name="hbcfPolicy" value={profile?.hbcf_policy || ""} />
         </>
       )}
+      {showMedical ? (
+        <fieldset className="grid gap-3">
+          <legend className="label mb-2">Medical registration</legend>
+          <p className="muted text-sm leading-6">
+            List the Ahpra or local medical registration body, profession, and registration number. Clients should
+            cross-check the official register before care starts.
+          </p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="field">
+              <span>Registration body</span>
+              <input
+                className="input"
+                name="registrationBody"
+                required
+                placeholder="Ahpra or local medical register"
+                defaultValue={profile?.registration_body || ""}
+              />
+            </label>
+            <label className="field">
+              <span>Profession or registration type</span>
+              <input
+                className="input"
+                name="registrationProfession"
+                required
+                placeholder="Registered nurse, medical practitioner, physiotherapist"
+                defaultValue={profile?.registration_profession || ""}
+              />
+            </label>
+            <label className="field">
+              <span>Registration number</span>
+              <input
+                className="input"
+                name="registrationNumber"
+                required
+                defaultValue={profile?.registration_number || ""}
+              />
+            </label>
+            <label className="field">
+              <span>Registration expiry</span>
+              <input
+                className="input"
+                name="registrationExpiry"
+                type="date"
+                defaultValue={profile?.registration_expiry || ""}
+              />
+            </label>
+          </div>
+        </fieldset>
+      ) : (
+        <>
+          <input type="hidden" name="registrationBody" value={profile?.registration_body || ""} />
+          <input type="hidden" name="registrationProfession" value={profile?.registration_profession || ""} />
+          <input type="hidden" name="registrationNumber" value={profile?.registration_number || ""} />
+          <input type="hidden" name="registrationExpiry" value={profile?.registration_expiry || ""} />
+        </>
+      )}
+      {showMedicare ? (
+        <label className="field">
+          <span>Medicare provider number{needed.has("medicareProvider") && requirements.some((item) => item.field === "medicareProvider" && item.required) ? "" : " (if you have one)"}</span>
+          <input
+            className="input"
+            name="medicareProviderNumber"
+            required={requirements.some((item) => item.field === "medicareProvider" && item.required)}
+            defaultValue={profile?.medicare_provider_number || ""}
+          />
+        </label>
+      ) : (
+        <input type="hidden" name="medicareProviderNumber" value={profile?.medicare_provider_number || ""} />
+      )}
       {showQualification ? (
+        <fieldset className="grid gap-3">
+          <legend className="label mb-2">Qualification</legend>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <label className="field">
+              <span>Qualification</span>
+              <input
+                className="input"
+                name="qualificationName"
+                required={qualificationRequired}
+                defaultValue={profile?.qualification_name || ""}
+              />
+            </label>
+            <label className="field">
+              <span>Issuing institution</span>
+              <input
+                className="input"
+                name="qualificationInstitution"
+                required={qualificationRequired}
+                defaultValue={profile?.qualification_institution || ""}
+              />
+            </label>
+            <label className="field">
+              <span>Qualification or certificate number</span>
+              <input
+                className="input"
+                name="qualificationNumber"
+                required={qualificationRequired}
+                defaultValue={profile?.qualification_number || ""}
+              />
+            </label>
+          </div>
+        </fieldset>
+      ) : (
+        <>
+          <input type="hidden" name="qualificationName" value={profile?.qualification_name || ""} />
+          <input type="hidden" name="qualificationInstitution" value={profile?.qualification_institution || ""} />
+          <input type="hidden" name="qualificationNumber" value={profile?.qualification_number || ""} />
+        </>
+      )}
+      {showNdis ? (
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="field">
-            <span>Qualification</span>
-            <input
-              className="input"
-              name="qualificationName"
-              required={requirements.some((item) => item.field === "qualification" && item.required)}
-              defaultValue={profile?.qualification_name || ""}
-            />
+            <span>NDIS Worker Screening Check number</span>
+            <input className="input" name="ndisScreeningNumber" required defaultValue={profile?.ndis_screening_number || ""} />
           </label>
           <label className="field">
-            <span>Qualification or certificate number</span>
+            <span>NDIS screening expiry</span>
             <input
               className="input"
-              name="qualificationNumber"
-              required={requirements.some((item) => item.field === "qualification" && item.required)}
-              defaultValue={profile?.qualification_number || ""}
+              name="ndisScreeningExpiry"
+              type="date"
+              defaultValue={profile?.ndis_screening_expiry || ""}
             />
           </label>
         </div>
       ) : (
         <>
-          <input type="hidden" name="qualificationName" value={profile?.qualification_name || ""} />
-          <input type="hidden" name="qualificationNumber" value={profile?.qualification_number || ""} />
+          <input type="hidden" name="ndisScreeningNumber" value={profile?.ndis_screening_number || ""} />
+          <input type="hidden" name="ndisScreeningExpiry" value={profile?.ndis_screening_expiry || ""} />
         </>
+      )}
+      {showWwcc ? (
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label className="field">
+            <span>Working With Children Check number</span>
+            <input className="input" name="wwccNumber" required defaultValue={profile?.wwcc_number || ""} />
+          </label>
+          <label className="field">
+            <span>Working With Children Check expiry</span>
+            <input className="input" name="wwccExpiry" type="date" defaultValue={profile?.wwcc_expiry || ""} />
+          </label>
+        </div>
+      ) : (
+        <>
+          <input type="hidden" name="wwccNumber" value={profile?.wwcc_number || ""} />
+          <input type="hidden" name="wwccExpiry" value={profile?.wwcc_expiry || ""} />
+        </>
+      )}
+      {showPolice ? (
+        <label className="field">
+          <span>National Police Check reference</span>
+          <input className="input" name="policeCheckReference" required defaultValue={profile?.police_check_reference || ""} />
+        </label>
+      ) : (
+        <input type="hidden" name="policeCheckReference" value={profile?.police_check_reference || ""} />
       )}
       {showIndemnity ? (
         <fieldset className="grid gap-3">

@@ -260,6 +260,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
               <p className="text-2xl mt-2">{moneyForRegion(quote.price, job.region)}</p>
               <p className="muted text-sm">{quote.timeframe} · {stars(quote.rating_avg || 0)}</p>
               <ul className="mt-3 text-sm grid gap-1">
+                <li>Legal name: {quote.legal_name || "Not supplied"}</li>
                 <li>ABN: {quote.abn || "Not supplied"}</li>
                 <li>
                   Licence: {quote.licence_type || "Not supplied"}
@@ -275,12 +276,24 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                     {quote.hbcf_policy ? ` · ${quote.hbcf_policy}` : ""}
                   </li>
                 ) : null}
+                {quote.registration_body || quote.registration_number ? (
+                  <li>
+                    Medical registration: {quote.registration_body || "Not supplied"}
+                    {quote.registration_profession ? ` · ${quote.registration_profession}` : ""}
+                    {quote.registration_number ? ` · ${quote.registration_number}` : ""}
+                  </li>
+                ) : null}
+                {quote.medicare_provider_number ? <li>Medicare provider number: {quote.medicare_provider_number}</li> : null}
                 {quote.qualification_name || quote.qualification_number ? (
                   <li>
                     Qualification: {quote.qualification_name || "Not supplied"}
+                    {quote.qualification_institution ? ` · ${quote.qualification_institution}` : ""}
                     {quote.qualification_number ? ` · ${quote.qualification_number}` : ""}
                   </li>
                 ) : null}
+                {quote.ndis_screening_number ? <li>NDIS Worker Screening Check: {quote.ndis_screening_number}</li> : null}
+                {quote.wwcc_number ? <li>Working With Children Check: {quote.wwcc_number}</li> : null}
+                {quote.police_check_reference ? <li>National Police Check: {quote.police_check_reference}</li> : null}
                 {quote.professional_indemnity_insurer || quote.professional_indemnity_policy ? (
                   <li>
                     Professional indemnity: {quote.professional_indemnity_insurer || "Not supplied"}

@@ -69,8 +69,20 @@ export async function PUT(request: Request) {
     const hbcfPolicy = cleanText(body.hbcfPolicy, 80) || null;
     const qualificationName = cleanText(body.qualificationName, 120) || null;
     const qualificationNumber = cleanText(body.qualificationNumber, 80) || null;
+    const qualificationInstitution = cleanText(body.qualificationInstitution, 120) || null;
     const professionalIndemnityInsurer = cleanText(body.professionalIndemnityInsurer, 80) || null;
     const professionalIndemnityPolicy = cleanText(body.professionalIndemnityPolicy, 80) || null;
+    const legalName = cleanText(body.legalName, 120) || null;
+    const registrationBody = cleanText(body.registrationBody, 80) || null;
+    const registrationNumber = cleanText(body.registrationNumber, 80) || cleanText(body.licenceNumber, 60) || null;
+    const registrationProfession = cleanText(body.registrationProfession, 80) || cleanText(body.licenceType, 80) || null;
+    const registrationExpiry = dateOrNull(body.registrationExpiry);
+    const medicareProviderNumber = cleanText(body.medicareProviderNumber, 40) || null;
+    const ndisScreeningNumber = cleanText(body.ndisScreeningNumber, 80) || null;
+    const ndisScreeningExpiry = dateOrNull(body.ndisScreeningExpiry);
+    const wwccNumber = cleanText(body.wwccNumber, 80) || null;
+    const wwccExpiry = dateOrNull(body.wwccExpiry);
+    const policeCheckReference = cleanText(body.policeCheckReference, 80) || null;
     const submitDocuments = body.submitDocuments === true;
 
     if (!businessName || trades.length === 0 || regions.length === 0) {
@@ -82,15 +94,24 @@ export async function PUT(request: Request) {
       return jsonError("Choose a supported country, or Remote, Cross-Border, or International.");
     }
     const missing = missingCredentialLabels(trades, {
+      legalName,
       abn,
       licenceType,
-      licenceNumber,
+      licenceNumber: licenceNumber || registrationNumber,
       publicLiabilityInsurer,
       publicLiabilityPolicy,
       hbcfProvider,
       hbcfPolicy,
       qualificationName,
+      qualificationInstitution,
       qualificationNumber,
+      registrationBody,
+      registrationNumber,
+      registrationProfession,
+      medicareProviderNumber,
+      ndisScreeningNumber,
+      wwccNumber,
+      policeCheckReference,
       professionalIndemnityInsurer,
       professionalIndemnityPolicy,
     });
@@ -107,7 +128,10 @@ export async function PUT(request: Request) {
         insurancePolicy ||
         hbcfPolicy ||
         qualificationNumber ||
-        professionalIndemnityPolicy)
+        professionalIndemnityPolicy ||
+        registrationNumber ||
+        ndisScreeningNumber ||
+        wwccNumber)
     ) {
       if (nextStatus === "Unverified") nextStatus = "Documents Submitted";
     }
@@ -122,7 +146,11 @@ export async function PUT(request: Request) {
                languages = $16, work_modes = $17, rate_currency = $18,
                public_liability_insurer = $19, public_liability_policy = $20, public_liability_expiry = $21,
                hbcf_provider = $22, hbcf_policy = $23, qualification_name = $24, qualification_number = $25,
-               professional_indemnity_insurer = $26, professional_indemnity_policy = $27, updated_at = now()
+               professional_indemnity_insurer = $26, professional_indemnity_policy = $27,
+               legal_name = $28, registration_body = $29, registration_number = $30, registration_profession = $31,
+               registration_expiry = $32, qualification_institution = $33, medicare_provider_number = $34,
+               ndis_screening_number = $35, ndis_screening_expiry = $36, wwcc_number = $37, wwcc_expiry = $38,
+               police_check_reference = $39, updated_at = now()
              where user_id = $1
              returning id`,
             [
@@ -133,8 +161,8 @@ export async function PUT(request: Request) {
               hourlyMax,
               callout,
               abn,
-              licenceNumber,
-              licenceType,
+              licenceNumber || registrationNumber,
+              licenceType || registrationProfession,
               insuranceProvider,
               insurancePolicy,
               insuranceExpiry,
@@ -153,6 +181,18 @@ export async function PUT(request: Request) {
               qualificationNumber,
               professionalIndemnityInsurer,
               professionalIndemnityPolicy,
+              legalName,
+              registrationBody,
+              registrationNumber,
+              registrationProfession,
+              registrationExpiry,
+              qualificationInstitution,
+              medicareProviderNumber,
+              ndisScreeningNumber,
+              ndisScreeningExpiry,
+              wwccNumber,
+              wwccExpiry,
+              policeCheckReference,
             ],
           )
         : await query<{ id: string }>(
@@ -161,8 +201,11 @@ export async function PUT(request: Request) {
                licence_type, insurance_provider, insurance_policy, insurance_expiry, availability, verification_status,
                country, languages, work_modes, rate_currency, public_liability_insurer, public_liability_policy,
                public_liability_expiry, hbcf_provider, hbcf_policy, qualification_name, qualification_number,
-               professional_indemnity_insurer, professional_indemnity_policy
-             ) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27)
+               professional_indemnity_insurer, professional_indemnity_policy, legal_name, registration_body,
+               registration_number, registration_profession, registration_expiry, qualification_institution,
+               medicare_provider_number, ndis_screening_number, ndis_screening_expiry, wwcc_number, wwcc_expiry,
+               police_check_reference
+             ) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$30,$31,$32,$33,$34,$35,$36,$37,$38,$39)
              returning id`,
             [
               user.id,
@@ -172,8 +215,8 @@ export async function PUT(request: Request) {
               hourlyMax,
               callout,
               abn,
-              licenceNumber,
-              licenceType,
+              licenceNumber || registrationNumber,
+              licenceType || registrationProfession,
               insuranceProvider,
               insurancePolicy,
               insuranceExpiry,
@@ -192,6 +235,18 @@ export async function PUT(request: Request) {
               qualificationNumber,
               professionalIndemnityInsurer,
               professionalIndemnityPolicy,
+              legalName,
+              registrationBody,
+              registrationNumber,
+              registrationProfession,
+              registrationExpiry,
+              qualificationInstitution,
+              medicareProviderNumber,
+              ndisScreeningNumber,
+              ndisScreeningExpiry,
+              wwccNumber,
+              wwccExpiry,
+              policeCheckReference,
             ],
           );
       const tradieId = rows[0]?.id;
@@ -214,4 +269,8 @@ export async function PUT(request: Request) {
 
     return jsonOk({ profile: await getTradieByUserId(user.id), id: profile });
   });
+}
+
+function dateOrNull(value: unknown): string | null {
+  return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : null;
 }
