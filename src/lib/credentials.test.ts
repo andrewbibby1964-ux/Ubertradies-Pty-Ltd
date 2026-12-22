@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { TRADES } from "./constants.ts";
-import { credentialsForTrades, jobNeedsHbcf, missingCredentialLabels } from "./credentials.ts";
+import { credentialsForTrades, jobNeedsHbcf, missingCredentialLabels, missingHbcfForJob } from "./credentials.ts";
 import { LEGAL_REQUIREMENTS } from "./legal-requirements.ts";
 
 describe("Credential categories", () => {
@@ -10,7 +10,7 @@ describe("Credential categories", () => {
     assert.ok(labels.includes("ABN or business registration"));
     assert.ok(labels.includes("Trade or building licence number"));
     assert.ok(labels.includes("Public and products liability"));
-    assert.ok(labels.includes("HBCF provider and policy number"));
+    assert.ok(labels.includes("HBCF provider"));
     assert.ok(labels.includes("White card number"));
   });
 
@@ -74,7 +74,8 @@ describe("Credential categories", () => {
     const missing = missingCredentialLabels(["building"], { abn: "72 702 459 256" });
     assert.ok(missing.includes("Trade or building licence number"));
     assert.ok(missing.includes("Public and products liability"));
-    assert.ok(missing.includes("HBCF provider and policy number"));
+    assert.ok(missing.includes("HBCF provider"));
+    assert.equal(missing.includes("HBCF policy number"), false);
     assert.ok(missing.includes("White card number"));
   });
 
@@ -91,5 +92,13 @@ describe("Credential categories", () => {
     assert.equal(jobNeedsHbcf("building", 15000, 25000), true);
     assert.equal(jobNeedsHbcf("building", 5000, 12000), false);
     assert.equal(jobNeedsHbcf("nursing", null, 40000), false);
+    assert.equal(jobNeedsHbcf("landscaping-pools", 8000, 12000, 25000), true);
+    assert.deepEqual(missingHbcfForJob("landscaping-pools", 8000, 12000, 25000, { hbcfProvider: "icare" }), [
+      "HBCF policy number",
+    ]);
+    assert.deepEqual(
+      missingHbcfForJob("landscaping-pools", 8000, 12000, 15000, { hbcfProvider: "icare" }),
+      [],
+    );
   });
 });

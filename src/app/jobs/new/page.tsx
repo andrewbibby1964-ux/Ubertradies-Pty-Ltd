@@ -283,7 +283,7 @@ function NewJobForm() {
           {jobNeedsHbcf(trade, null, budgetMax ? Number(budgetMax) : null) ? (
             <p className="notice text-sm leading-6">
               Residential building jobs over $20,000 need Home Building Compensation Fund cover. Check that the provider
-              lists the HBCF provider and policy number before work starts.
+              lists the HBCF provider, and the HBCF policy number for this job, before work starts.
             </p>
           ) : null}
           <button className="btn btn-primary" type="submit" disabled={intent === "contact" && !demo && !paidPack}>

@@ -208,9 +208,9 @@ export function credentialsForTrades(trades: readonly string[]): CredentialRequi
   if (selected.some((trade) => HBCF_TRADES.has(trade))) {
     requirements.push({
       field: "hbcf",
-      label: "HBCF provider and policy number",
+      label: "HBCF provider",
       required: true,
-      note: "Home Building Compensation Fund cover is required for residential building jobs over $20,000. List the HBCF provider and policy number.",
+      note: "List the Home Building Compensation Fund provider. The HBCF policy number is required when quoting a residential job over $20,000.",
     });
   }
 
@@ -424,10 +424,29 @@ function uniqueRequirements(requirements: CredentialRequirement[]): CredentialRe
   });
 }
 
-export function jobNeedsHbcf(trade: string, budgetMin?: number | null, budgetMax?: number | null): boolean {
+export function jobNeedsHbcf(
+  trade: string,
+  budgetMin?: number | null,
+  budgetMax?: number | null,
+  quotePrice?: number | null,
+): boolean {
   if (!HBCF_TRADES.has(trade)) return false;
-  const high = Math.max(budgetMin ?? 0, budgetMax ?? 0);
+  const high = Math.max(budgetMin ?? 0, budgetMax ?? 0, quotePrice ?? 0);
   return high > HBCF_JOB_THRESHOLD;
+}
+
+export function missingHbcfForJob(
+  trade: string,
+  budgetMin: number | null | undefined,
+  budgetMax: number | null | undefined,
+  quotePrice: number | null | undefined,
+  values: Pick<CredentialValues, "hbcfProvider" | "hbcfPolicy">,
+): string[] {
+  if (!jobNeedsHbcf(trade, budgetMin, budgetMax, quotePrice)) return [];
+  const missing: string[] = [];
+  if (!values.hbcfProvider) missing.push("HBCF provider");
+  if (!values.hbcfPolicy) missing.push("HBCF policy number");
+  return missing;
 }
 
 export function needsMedicalRegistration(trades: readonly string[]): boolean {
@@ -490,7 +509,7 @@ export function missingCredentialLabels(trades: readonly string[], values: Crede
     if (requirement.field === "publicLiability" && (!values.publicLiabilityInsurer || !values.publicLiabilityPolicy)) {
       missing.push(requirement.label);
     }
-    if (requirement.field === "hbcf" && (!values.hbcfProvider || !values.hbcfPolicy)) missing.push(requirement.label);
+    if (requirement.field === "hbcf" && !values.hbcfProvider) missing.push(requirement.label);
     if (
       requirement.field === "qualification" &&
       (!values.qualificationName || !values.qualificationNumber || !values.qualificationInstitution)

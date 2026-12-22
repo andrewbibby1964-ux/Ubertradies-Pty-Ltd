@@ -173,9 +173,9 @@ export default function TradieProfilePage() {
         {selectedTrades.includes("landscaping-pools") ? (
           <p className="muted text-sm leading-6">
             Structural landscaping and swimming pool work lists Landscaping &amp; Pools. Add the contractor licence,
-            public and products liability insurer and policy number, white card, and HBCF provider and policy number for
-            residential jobs over $20,000. After the profile is saved, pay per lead or buy a quote pack on the payments
-            page before quoting.
+            public and products liability insurer and policy number, white card, and HBCF provider. Add the HBCF policy
+            number when quoting a residential job over $20,000. After the profile is saved, pay per lead or buy a quote
+            pack on the payments page before quoting.
           </p>
         ) : null}
         <fieldset>
@@ -465,8 +465,8 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
         <fieldset className="grid gap-3">
           <legend className="label mb-2">HBCF for jobs over $20,000</legend>
           <p className="muted text-sm leading-6">
-            Home Building Compensation Fund cover is required for residential building jobs over $20,000. List the
-            provider and the policy number.
+            List the Home Building Compensation Fund provider now. The HBCF policy number is required when you quote a
+            residential job over $20,000.
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="field">
@@ -474,8 +474,8 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               <input className="input" name="hbcfProvider" required defaultValue={profile?.hbcf_provider || ""} />
             </label>
             <label className="field">
-              <span>HBCF policy number</span>
-              <input className="input" name="hbcfPolicy" required defaultValue={profile?.hbcf_policy || ""} />
+              <span>HBCF policy number, if you already have one</span>
+              <input className="input" name="hbcfPolicy" defaultValue={profile?.hbcf_policy || ""} />
             </label>
           </div>
         </fieldset>

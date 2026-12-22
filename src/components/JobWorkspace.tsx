@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { SampleBadge, StatusBadge, VerificationBadge } from "@/components/Badges";
 import { currencyForRegion, isActiveRegion, tradeName } from "@/lib/constants";
+import { jobNeedsHbcf } from "@/lib/credentials";
 import { formatDateTime, moneyForRegion, moneyRange, stars } from "@/lib/format";
 import type { Job, Message, Quote, Review, TradieProfile } from "@/lib/types";
 
@@ -131,6 +132,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           { label: form.get("item1"), amount: form.get("amount1") },
           { label: form.get("item2"), amount: form.get("amount2") },
         ],
+        hbcfPolicy: form.get("hbcfPolicy"),
       }),
     });
     const data = await res.json();
@@ -415,6 +417,32 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
             <span>Scope notes</span>
             <textarea className="input min-h-24" name="scopeNotes" />
           </label>
+          {jobNeedsHbcf(job.trade_slug, null, 20001) && !job.is_sample ? (
+            <label className="field">
+              <span>
+                {jobNeedsHbcf(
+                  job.trade_slug,
+                  job.budget_min ? Number(job.budget_min) : null,
+                  job.budget_max ? Number(job.budget_max) : null,
+                )
+                  ? "HBCF policy number for this job over $20,000"
+                  : "HBCF policy number, required if this quote is over $20,000"}
+              </span>
+              <input
+                className="input"
+                name="hbcfPolicy"
+                required={jobNeedsHbcf(
+                  job.trade_slug,
+                  job.budget_min ? Number(job.budget_min) : null,
+                  job.budget_max ? Number(job.budget_max) : null,
+                )}
+                defaultValue={profile?.hbcf_policy || ""}
+                placeholder="Required for residential jobs over $20,000"
+              />
+            </label>
+          ) : (
+            <input type="hidden" name="hbcfPolicy" value={profile?.hbcf_policy || ""} />
+          )}
           <div className="grid gap-3 sm:grid-cols-2">
             <input className="input" name="item1" placeholder="Line item 1" />
             <input className="input" name="amount1" type="number" placeholder="Amount" />

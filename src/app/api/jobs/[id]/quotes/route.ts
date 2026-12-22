@@ -1,6 +1,7 @@
 import { withRole, readJson } from "@/lib/api";
 import { InsufficientCreditsError, recordLeadUnlock, spendCredits } from "@/lib/credit-ledger";
 import { DEFAULT_MAX_QUOTES } from "@/lib/contact";
+import { missingHbcfForJob } from "@/lib/credentials";
 import { leadUnlockCredits } from "@/lib/credits";
 import { sqlOne, withTransaction } from "@/lib/db";
 import { getJob, getTradieByUserId, tradieMatchesJob } from "@/lib/queries";
@@ -61,6 +62,21 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
 
     const quoteIsSample = Boolean(job.is_sample || user.is_demo || profile.is_sample);
     const creditsRequired = quoteIsSample ? 0 : leadUnlockCredits(profile.trades);
+    const hbcfPolicy = cleanText(body.hbcfPolicy, 80) || profile.hbcf_policy || null;
+    if (!quoteIsSample) {
+      const missingHbcf = missingHbcfForJob(
+        job.trade_slug,
+        job.budget_min ? Number(job.budget_min) : null,
+        job.budget_max ? Number(job.budget_max) : null,
+        price,
+        { hbcfProvider: profile.hbcf_provider, hbcfPolicy },
+      );
+      if (missingHbcf.length > 0) {
+        return jsonError(
+          `This job is over $20,000 and needs Home Building Compensation Fund cover. Add the ${missingHbcf.join(" and ")} before quoting.`,
+        );
+      }
+    }
 
     try {
       const quote = await withTransaction(async (query) => {
@@ -79,6 +95,12 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
               referenceId: `${job.id}:${user.id}`,
             });
           }
+        }
+        if (hbcfPolicy && hbcfPolicy !== profile.hbcf_policy) {
+          await query(`update tradie_profiles set hbcf_policy = $2, updated_at = now() where id = $1`, [
+            profile.id,
+            hbcfPolicy,
+          ]);
         }
         const rows = await query(
           `insert into quotes (job_id, tradie_id, price, timeframe, scope_notes, line_items, is_sample)
