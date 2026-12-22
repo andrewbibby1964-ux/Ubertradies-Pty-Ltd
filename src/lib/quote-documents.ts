@@ -1,5 +1,5 @@
 export type QuoteFormMode = "standard" | "own";
-export type JobDocumentKind = "stage_payment" | "invoice";
+export type JobDocumentKind = "stage_payment" | "invoice" | "contract";
 
 export type StagePayment = {
   label: string;
@@ -12,7 +12,7 @@ export function isQuoteFormMode(value: unknown): value is QuoteFormMode {
 }
 
 export function isJobDocumentKind(value: unknown): value is JobDocumentKind {
-  return value === "stage_payment" || value === "invoice";
+  return value === "stage_payment" || value === "invoice" || value === "contract";
 }
 
 export function cleanStagePayments(value: unknown): StagePayment[] {

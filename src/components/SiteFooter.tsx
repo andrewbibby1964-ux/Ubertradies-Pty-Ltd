@@ -29,6 +29,7 @@ export function SiteFooter() {
           <Link href="/pathways">{t("navPathways")}</Link>
           <Link href="/secretary">{t("navSecretary")}</Link>
           <Link href="/legal-identification">Legal identification</Link>
+          <Link href="/building-contracts">Building contracts</Link>
           <Link href="/payments">{t("navCredits")}</Link>
           <Link href="/launch-status">{t("footerLaunch")}</Link>
         </nav>

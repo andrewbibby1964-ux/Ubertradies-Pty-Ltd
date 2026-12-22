@@ -51,6 +51,10 @@ export default function LegalIdentificationPage() {
           </a>
           . Sample listings stay labelled and are not real businesses.
         </p>
+        <p>
+          Residential building work over the local amount needs a written contract.{" "}
+          <Link href="/building-contracts">Building contracts</Link> lists the official regulator rules.
+        </p>
       </section>
       <section className="card p-6 mt-6 grid gap-3 leading-7">
         <h2 className="text-2xl">AI secretary</h2>

@@ -220,5 +220,8 @@ describe("Live-site guards", () => {
     const legal = answerSecretary("Who is the legal operator?");
     assert.match(legal.answer, /UBERTRADIES PTY LTD/);
     assert.match(legal.answer, /ABN Lookup/);
+    const contract = answerSecretary("Do I need a building contract?");
+    assert.match(contract.answer, /written contract/);
+    assert.match(contract.answer, /\$5,000/);
   });
 });

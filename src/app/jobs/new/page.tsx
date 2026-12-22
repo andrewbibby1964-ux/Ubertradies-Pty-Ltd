@@ -6,6 +6,7 @@ import { FormEvent, Suspense, useEffect, useState } from "react";
 import { LocationFields } from "@/components/LocationFields";
 import { CategoryOptions } from "@/components/CategoryOptions";
 import { TRADES, URGENCY, countryForRegion, currencyForRegion, isActiveRegion } from "@/lib/constants";
+import { buildingContractForJob } from "@/lib/building-contracts";
 import { jobNeedsHbcf } from "@/lib/credentials";
 import { jobPrefersStagePayments } from "@/lib/quote-documents";
 import {
@@ -47,6 +48,13 @@ function NewJobForm() {
   const currency = currencyForRegion(region);
   const resolvedKind = listingKindForTrade(trade, listingKind);
   const creditsRequired = demo ? 0 : jobPostCredits(resolvedKind);
+  const contractRule = buildingContractForJob({
+    trade,
+    budgetMax: budgetMax ? Number(budgetMax) : null,
+    country,
+    region,
+    propertyKind,
+  });
 
   useEffect(() => {
     fetch("/api/auth/me")
@@ -360,6 +368,12 @@ function NewJobForm() {
           <p className="muted text-sm leading-6">
             Each job accepts up to 3 quotes unless you ask for more. Providers are told about this limit.
           </p>
+          {contractRule.requirement === "required" ? (
+            <p className="notice text-sm leading-6">
+              {contractRule.summary}{" "}
+              <Link href="/building-contracts">Building contracts</Link>
+            </p>
+          ) : null}
           {jobNeedsHbcf(trade, null, budgetMax ? Number(budgetMax) : null, null, { country, region, propertyKind }) ? (
             <p className="notice text-sm leading-6">
               Australian residential building jobs over $20,000 need Home Building Compensation Fund cover. Check that

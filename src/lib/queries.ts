@@ -325,6 +325,7 @@ export async function listDocumentsForJob(jobId: string): Promise<JobDocument[]>
   return rows.map((row) => ({
     ...row,
     stages: Array.isArray(row.stages) ? row.stages : [],
+    details: row.details && typeof row.details === "object" ? row.details : {},
   }));
 }
 

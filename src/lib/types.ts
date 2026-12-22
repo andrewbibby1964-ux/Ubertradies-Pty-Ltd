@@ -126,11 +126,25 @@ export type JobDocument = {
   job_id: string;
   quote_id: string;
   tradie_id: string;
-  kind: "stage_payment" | "invoice";
+  kind: "stage_payment" | "invoice" | "contract";
   document_number: string;
   amount: string;
   notes: string;
   stages: { label: string; amount: number; due: string }[];
+  details?: {
+    customerName?: string;
+    providerLegalName?: string;
+    licenceNumber?: string;
+    abn?: string;
+    workDescription?: string;
+    timeframe?: string;
+    contractName?: string;
+    ruleSummary?: string;
+    coolingOff?: string | null;
+    officialUrl?: string;
+    officialContractUrl?: string;
+    authority?: string;
+  };
   created_at: string;
   business_name?: string;
   logo_url?: string | null;

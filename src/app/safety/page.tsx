@@ -90,6 +90,10 @@ export default function SafetyPage() {
           <li>Public and products liability needs the insurer name and policy number.</li>
           <li>Residential building jobs over $20,000 need the HBCF provider and policy number. Commercial jobs do not need HBCF.</li>
           <li>
+            Residential building work over the local amount needs a written contract. See{" "}
+            <Link href="/building-contracts">building contracts</Link> for the state, territory, and New Zealand rules.
+          </li>
+          <li>
             Nurses, doctors, allied health, and other registered health practitioners need the qualification,
             institution, certificate number, registration body, profession, and registration number.
           </li>

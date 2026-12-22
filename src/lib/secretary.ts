@@ -24,6 +24,7 @@ const LINKS = {
   pathways: { href: "/pathways", label: "Pathways" },
   readiness: { href: "/readiness", label: "Readiness & Pathways" },
   safety: { href: "/safety", label: "Safety and compliance" },
+  contracts: { href: "/building-contracts", label: "Building contracts" },
   how: { href: "/how-it-works", label: "How it works" },
   credits: { href: "/payments", label: "Credits & Platform Fees" },
   privacy: { href: "/privacy", label: "Privacy Policy" },
@@ -230,6 +231,14 @@ export function answerSecretary(question: string): SecretaryReply {
         links: [{ href: "/register", label: "Join" }, LINKS.tradies],
       };
     }
+  }
+
+  if (/(building contract|written contract|home building contract|need a contract|building commission|qbcc)/.test(text)) {
+    return {
+      answer:
+        "Residential building work can need a written contract once the job passes the local amount. In NSW that is over $5,000, with a large jobs contract over $20,000. Victoria uses $10,000 for a major domestic building contract. Queensland uses $3,300. Other states, territories, and New Zealand have their own amounts. After a quote is accepted, the provider can issue the contract on the job. Uber Tradies is not a party to that contract. See the building contracts page.",
+      links: [LINKS.contracts, LINKS.safety, LINKS.how],
+    };
   }
 
   const earlyJob = draftJob(raw);

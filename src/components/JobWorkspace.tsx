@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { SampleBadge, StatusBadge, VerificationBadge } from "@/components/Badges";
 import { currencyForRegion, isActiveRegion, tradeName } from "@/lib/constants";
+import { buildingContractForJob } from "@/lib/building-contracts";
 import { jobNeedsHbcf } from "@/lib/credentials";
 import { quoteNeedsStagePayments } from "@/lib/quote-documents";
 import { formatDateTime, moneyForRegion, moneyRange, stars } from "@/lib/format";
@@ -215,6 +216,23 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
         </p>
         <p className="mt-4 leading-7">{job.description}</p>
         <p className="mt-3 font-medium">{moneyRange(job.budget_min, job.budget_max, job.region)}</p>
+        {(() => {
+          const rule = buildingContractForJob({
+            trade: job.trade_slug,
+            budgetMin: job.budget_min ? Number(job.budget_min) : null,
+            budgetMax: job.budget_max ? Number(job.budget_max) : null,
+            country: job.country,
+            region: job.region,
+            propertyKind: job.property_kind,
+          });
+          if (rule.requirement !== "required") return null;
+          return (
+            <p className="notice mt-4 text-sm leading-6">
+              {rule.summary} After the quote is accepted, the provider can issue the contract on this job.{" "}
+              <Link href="/building-contracts">Building contracts</Link>
+            </p>
+          );
+        })()}
         {quoteLimitCopy ? <p className="notice mt-4">{quoteLimitCopy}</p> : null}
         {isCustomer || isTradie ? (
           <div className="mt-4 text-sm leading-6">
@@ -605,12 +623,13 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
 
       {documents.length > 0 || (isTradie && (job.status === "Booked" || job.status === "In Progress" || job.status === "Completed")) ? (
         <section className="card p-6 grid gap-4">
-          <h2 className="text-2xl">Stage payments and invoices</h2>
-          {documents.length === 0 ? <p className="muted">No stage payment or invoice forms yet.</p> : null}
+          <h2 className="text-2xl">Contract, stage payments, and invoices</h2>
+          {documents.length === 0 ? <p className="muted">No contract, stage payment, or invoice forms yet.</p> : null}
           {documents.map((document) => (
             <article key={document.id} className="border border-[var(--line)] rounded-xl p-4">
               <p className="font-semibold">
-                {document.kind === "invoice" ? "Invoice" : "Stage payment"} · {document.document_number}
+                {document.kind === "invoice" ? "Invoice" : document.kind === "contract" ? "Contract" : "Stage payment"} ·{" "}
+                {document.document_number}
               </p>
               <p className="muted text-sm">{moneyForRegion(document.amount, job.region)}</p>
               <Link href={`/jobs/${job.id}/documents/${document.id}`} className="btn btn-ghost mt-3">
@@ -649,7 +668,8 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
             >
               <label className="field">
                 <span>Form</span>
-                <select className="input" name="kind" defaultValue="stage_payment">
+                <select className="input" name="kind" defaultValue="contract">
+                  <option value="contract">Building contract</option>
                   <option value="stage_payment">Stage payment form</option>
                   <option value="invoice">Invoice form</option>
                 </select>
@@ -669,6 +689,10 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                 <input className="input" name="docStageAmount3" type="number" placeholder="Amount" />
                 <input className="input" name="docStageDue3" placeholder="Due" />
               </div>
+              <p className="muted text-sm leading-6">
+                A building contract records the parties, licence, scope, price, and any stage payments. Large residential
+                jobs need that contract before work starts. Uber Tradies is not a party to the contract.
+              </p>
               <textarea className="input min-h-20" name="notes" placeholder="Notes for the client" />
               <button className="btn btn-primary" type="submit">
                 Issue form on the website

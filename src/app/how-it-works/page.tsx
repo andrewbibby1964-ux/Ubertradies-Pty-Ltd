@@ -30,7 +30,7 @@ export default function HowItWorksPage() {
     },
     {
       title: "Complete the job",
-      body: "An accepted connection can move through In Progress and Completed, then record a review. Uber Tradies does not collect the job payment or hold provider payouts.",
+      body: "An accepted connection can move through In Progress and Completed, then record a review. Residential building work over the local amount needs a written contract, and that contract can be issued on the job. Uber Tradies does not collect the job payment or hold provider payouts.",
     },
   ];
   return (
