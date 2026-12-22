@@ -127,16 +127,18 @@ export function CreditsHub({
       <section className="card p-6">
         <h2 className="text-2xl">Fee schedule</h2>
         <p className="muted mt-2 leading-7">
-          Fair, scaled credit usage by participant tier. Amounts below use {currency}. One credit is{" "}
-          {formatCreditMoney(5, currency)}.
+          Ordinary job requests and quotes are free. Training inquiries use 6 credits and tenders use 10 credits. Amounts
+          below use {currency}. One credit is {formatCreditMoney(5, currency)}.
         </p>
         <div className="mt-4 grid gap-3">
           {FEE_TIERS.map((tier) => (
             <article key={tier.id} className="border border-[var(--line)] rounded-xl p-4">
               <p className="font-semibold">{tier.label}</p>
               <p className="mt-1">
-                {tier.credits} credit{tier.credits === 1 ? "" : "s"} ({formatCreditMoney(tier.unitAmount, currency)}) ·{" "}
-                {tier.action}
+                {tier.credits === 0
+                  ? "Free"
+                  : `${tier.credits} credits (${formatCreditMoney(tier.unitAmount, currency)})`}{" "}
+                · {tier.action}
               </p>
             </article>
           ))}

@@ -297,10 +297,17 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
             <p className="muted text-sm">Sample jobs are never charged.</p>
           ) : (
             <p className="muted text-sm">
-              Unlocking this live lead uses {unlockCredits} credit{unlockCredits === 1 ? "" : "s"}
-              {leadUnlocked ? " and this lead is already unlocked" : ""}. Balance: {creditBalance ?? 0}.{" "}
-              <Link href="/payments">Buy credits</Link> if the balance is low. Quote amounts are settled directly with
-              the customer.
+              {unlockCredits === 0
+                ? "Quoting on this ordinary live job is free."
+                : `Unlocking this live lead uses ${unlockCredits} credit${unlockCredits === 1 ? "" : "s"}${
+                    leadUnlocked ? " and this lead is already unlocked" : ""
+                  }. Balance: ${creditBalance ?? 0}.`}{" "}
+              {unlockCredits > 0 ? (
+                <>
+                  <Link href="/payments">Buy credits</Link> if the balance is low.{" "}
+                </>
+              ) : null}
+              Quote amounts are settled directly with the customer.
             </p>
           )}
           <div className="grid gap-3 sm:grid-cols-2">

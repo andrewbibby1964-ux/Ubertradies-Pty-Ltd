@@ -4,7 +4,7 @@ Uber Tradies is the global labour, skills, trades, training and professional ser
 
 Worldwide live trading is open. Quotes use the job currency. Platform credit packs are billed in AUD or NZD through Stripe Checkout. Providers self-declare credentials; clients and government buyers must verify licences independently. Readiness, trust, and procurement notes are at `/readiness`.
 
-The site is also an installable app. Customers can post requests for lawful work, providers can quote, and live users spend platform credits purchased with Stripe Checkout. Sample jobs and sample quotes are never charged. Job and service settlements stay off-platform. Public advertising notices are on `/advertise`.
+The site is also an installable app. Customers can post ordinary requests for lawful work and providers can quote for free. Training inquiries and tenders use platform credits purchased with Stripe Checkout. Sample jobs and sample quotes are never charged. Job and service settlements stay off-platform. Public advertising notices are on `/advertise`.
 
 Production host: `https://ubertradies.site`.
 

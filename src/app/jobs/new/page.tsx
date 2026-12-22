@@ -132,7 +132,8 @@ function NewJobForm() {
         pack is purchased. Post a live job or service request from any country, including remote, cross-border, and
         international work. Homeowners, businesses, institutions, and government procurement teams can ask for a
         tradesperson, labourer, apprentice, trainer, nurse, doctor, lawyer, engineer, or another provider. Providers in
-        any other country can view and quote. Sample demo jobs are never charged. A live request uses platform credits.
+        any other country can view and quote. Sample demo jobs are never charged. Ordinary live job and quote requests
+        are free. Training inquiries and tenders use platform credits.
         Job payments are settled directly with the provider.
       </p>
       {intent === "contact" && ready && !demo && !paidPack ? (
@@ -187,8 +188,8 @@ function NewJobForm() {
               value={resolvedKind}
               onChange={(event) => setListingKind(event.target.value as ListingKind)}
             >
-              <option value="job">Request a quote — 1 credit</option>
-              <option value="service">Sign up for a service — 1 credit</option>
+              <option value="job">Request a quote — free</option>
+              <option value="service">Sign up for a service — free</option>
               <option value="training">Training inquiry or course pathway — 6 credits</option>
               <option value="tender">Tender, institution, or bulk workforce listing — 10 credits</option>
             </select>
@@ -196,8 +197,14 @@ function NewJobForm() {
           <p className="muted text-sm">
             {demo
               ? "Demo accounts can post sample jobs without spending credits."
-              : `This live listing uses ${creditsRequired} credit${creditsRequired === 1 ? "" : "s"}. Balance: ${creditBalance ?? 0}.`}{" "}
-            <Link href="/payments">Buy credits</Link> if the balance is low.
+              : creditsRequired === 0
+                ? "This ordinary live request is free."
+                : `This live listing uses ${creditsRequired} credit${creditsRequired === 1 ? "" : "s"}. Balance: ${creditBalance ?? 0}.`}{" "}
+            {creditsRequired > 0 ? (
+              <>
+                <Link href="/payments">Buy credits</Link> if the balance is low.
+              </>
+            ) : null}
           </p>
           <label className="field">
             <span>Suburb, site, or street area</span>

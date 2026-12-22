@@ -29,30 +29,30 @@ export const FEE_TIERS = [
   {
     id: "customer",
     label: "Customers / Job Posters",
-    credits: 1,
-    unitAmount: 5,
-    action: "Post a live job",
+    credits: 0,
+    unitAmount: 0,
+    action: "Post an ordinary live job or quote request",
   },
   {
     id: "tradie",
     label: "Tradies & Skilled Workers",
-    credits: 2,
-    unitAmount: 10,
-    action: "Lead unlock / quote submission on a live job",
+    credits: 0,
+    unitAmount: 0,
+    action: "Quote on an ordinary live job",
   },
   {
     id: "professional",
     label: "Licensed Professionals & Specialists",
-    credits: 4,
-    unitAmount: 20,
-    action: "Lead unlock / connection, including doctors and medical, legal, engineering, and accounting",
+    credits: 0,
+    unitAmount: 0,
+    action: "Quote on an ordinary live request, including doctors and medical, legal, engineering, and accounting",
   },
   {
     id: "educator",
     label: "Educators, Trainers & RTOs",
-    credits: 6,
-    unitAmount: 30,
-    action: "Course or pathway listing, or a training inquiry lead",
+    credits: 0,
+    unitAmount: 0,
+    action: "Quote on an ordinary live request. Training inquiries and course pathways stay on the training fee.",
   },
   {
     id: "organisation",
@@ -132,7 +132,7 @@ export function listingKindForTrade(trade: string, requested?: string | null): L
 export function jobPostCredits(listingKind: ListingKind): number {
   if (listingKind === "tender") return 10;
   if (listingKind === "training") return 6;
-  return 1;
+  return 0;
 }
 
 export function customerIntentFromSearch(value: string | null | undefined): "quote" | "service" | "contact" | null {
@@ -147,8 +147,8 @@ export function providerFeeTier(trades: readonly string[]): FeeTierId {
 }
 
 export function leadUnlockCredits(trades: readonly string[]): number {
-  const tier = providerFeeTier(trades);
-  return FEE_TIERS.find((item) => item.id === tier)?.credits ?? 2;
+  void trades;
+  return 0;
 }
 
 export function feeTierLabel(tier: FeeTierId): string {

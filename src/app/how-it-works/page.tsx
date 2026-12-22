@@ -26,7 +26,7 @@ export default function HowItWorksPage() {
     },
     {
       title: "Talk through the work",
-      body: "Quote, licences, registrations, insurance, and timing are confirmed with the provider. Live users spend platform credits to post a job or unlock a lead. Sample jobs are never charged. Job payments are settled directly between the parties.",
+      body: "Quote, licences, registrations, insurance, and timing are confirmed with the provider. Ordinary job requests and quotes are free. Training inquiries and tenders use platform credits. Sample jobs are never charged. Job payments are settled directly between the parties.",
     },
     {
       title: "Complete the job",

@@ -33,9 +33,10 @@ export default function TermsPage() {
         </p>
         <p>
           Customers can post requests for lawful work, and providers offering a lawful skill, trade, profession, or
-          business can quote. Every user group is a client of {OPERATOR.legalName} and pays tiered platform fees and
-          credits through Stripe Checkout. {OFF_PLATFORM_SETTLEMENT_NOTICE} Sample jobs and sample quotes are never
-          charged. Illegal work must not be listed or requested.
+          business can quote. Registration, ordinary job requests, and ordinary quotes are free. Training inquiries,
+          tenders, and contact after a credit pack use Stripe Checkout with {OPERATOR.legalName}.{" "}
+          {OFF_PLATFORM_SETTLEMENT_NOTICE} Sample jobs and sample quotes are never charged. Illegal work must not be
+          listed or requested.
         </p>
         <p>
           Providers remain responsible for their licences, registrations, insurance, quotes, and work. Customers remain
