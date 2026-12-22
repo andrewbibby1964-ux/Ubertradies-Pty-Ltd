@@ -9,6 +9,7 @@ import {
   jobPostCredits,
   leadUnlockCredits,
   listingKindForTrade,
+  listingModelForTrades,
   packAmountCents,
   providerFeeTier,
 } from "./credits.ts";
@@ -48,6 +49,12 @@ describe("Credit packs and fee tiers", () => {
     assert.equal(listingKindForTrade("plumbing", "tender"), "tender");
     assert.equal(listingKindForTrade("plumbing", "service"), "service");
     assert.equal(jobPostCredits("service"), 1);
+    assert.equal(listingModelForTrades(["electrical"]), "trade");
+    assert.equal(listingModelForTrades(["building"]), "trade");
+    assert.equal(listingModelForTrades(["legal-services"]), "directory");
+    assert.equal(listingModelForTrades(["medicine"]), "directory");
+    assert.equal(listingModelForTrades(["accounting"]), "directory");
+    assert.equal(listingModelForTrades(["teaching"]), "directory");
     assert.equal(providerFeeTier(["electrical"]), "tradie");
     assert.equal(leadUnlockCredits(["electrical"]), 2);
     assert.equal(providerFeeTier(["medicine"]), "professional");

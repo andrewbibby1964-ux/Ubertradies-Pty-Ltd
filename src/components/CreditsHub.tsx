@@ -140,6 +140,16 @@ export function CreditsHub({
       </section>
 
       <section className="card p-6">
+        <h2 className="text-2xl">Professional listings and other providers</h2>
+        <p className="muted mt-2 leading-7">
+          Doctors, lawyers, accountants, engineers, trainers, NDIS providers, and other non-trade listings use a
+          directory model. The profile is listed so clients can find it and send an enquiry. Responding to a live
+          enquiry uses the professional or educator connection fee, unless the provider has paid advertising. This is
+          separate from the trade lead model used by tradies, tradesmen, and builders.
+        </p>
+      </section>
+
+      <section className="card p-6">
         <h2 className="text-2xl">Business advertising</h2>
         <p className="muted mt-2 leading-7">
           Pay {formatCreditMoney(ADVERTISING_PLAN.amountExGst, currency)} plus GST to advertise the business on Uber

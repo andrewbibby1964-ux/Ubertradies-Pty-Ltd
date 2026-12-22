@@ -9,7 +9,13 @@ import {
 import { isWorkMode, normalizeCountry } from "@/lib/geo";
 import { InsufficientCreditsError, spendCredits } from "@/lib/credit-ledger";
 import { normalizeMaxQuotes } from "@/lib/contact";
-import { customerIntentFromSearch, jobPostCredits, leadUnlockCredits, listingKindForTrade } from "@/lib/credits";
+import {
+  customerIntentFromSearch,
+  jobPostCredits,
+  leadUnlockCredits,
+  listingKindForTrade,
+  listingModelForTrades,
+} from "@/lib/credits";
 import { hasBusinessAdvertising, hasPaidCreditPack } from "@/lib/credit-ledger";
 import { sql, withTransaction } from "@/lib/db";
 import { listJobsForCustomer, listJobsForTradie, listOpenJobs } from "@/lib/queries";
@@ -39,6 +45,7 @@ export async function GET(request: Request) {
         profile,
         advertising,
         leadCredits,
+        listingModel: listingModelForTrades(profile.trades),
       });
     }
     const jobs = await sql<Job>(

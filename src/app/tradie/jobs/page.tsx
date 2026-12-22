@@ -14,6 +14,7 @@ export default function TradieJobsPage() {
   const [profile, setProfile] = useState<TradieProfile | null>(null);
   const [advertising, setAdvertising] = useState(false);
   const [leadCredits, setLeadCredits] = useState(0);
+  const [listingModel, setListingModel] = useState<"trade" | "directory">("trade");
   const [error, setError] = useState("");
   const [ready, setReady] = useState(false);
 
@@ -42,6 +43,7 @@ export default function TradieJobsPage() {
       setProfile(jobsData.profile || null);
       setAdvertising(Boolean(jobsData.advertising));
       setLeadCredits(typeof jobsData.leadCredits === "number" ? jobsData.leadCredits : 0);
+      setListingModel(jobsData.listingModel === "directory" ? "directory" : "trade");
       setReady(true);
     }
     load().catch(() => {
@@ -57,13 +59,14 @@ export default function TradieJobsPage() {
 
   return (
     <div className="shell py-10">
-      <h1 className="text-4xl">Job leads</h1>
+      <h1 className="text-4xl">{listingModel === "directory" ? "Client enquiries" : "Job leads"}</h1>
       <p className="muted mt-2 leading-7">
-        Matching leads for tradies, tradesmen, and builders in your categories and service areas. Review the job, then
-        accept the lead and quote. Each lead can be accepted by up to 3 businesses unless the client asks for more.
+        {listingModel === "directory"
+          ? "Professional listings and other non-trade providers use a directory model. Clients find the listing, then send an enquiry. Review the enquiry, then respond and quote."
+          : "Matching leads for tradies, tradesmen, and builders in your categories and service areas. Review the job, then accept the lead and quote. Each lead can be accepted by up to 3 businesses unless the client asks for more."}{" "}
         {advertising
           ? " Business advertising covers unlimited leads."
-          : ` Accepting a live lead uses ${leadCredits} credit${leadCredits === 1 ? "" : "s"}, paid per lead or from a credit pack.`}{" "}
+          : ` Responding to a live ${listingModel === "directory" ? "enquiry" : "lead"} uses ${leadCredits} credit${leadCredits === 1 ? "" : "s"}, paid per lead or from a credit pack.`}{" "}
         Uber Tradies does not take a commission on the job. Sample jobs are never charged.
       </p>
       <p className="mt-3 text-sm">

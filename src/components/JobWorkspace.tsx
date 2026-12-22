@@ -26,6 +26,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
   const [creditBalance, setCreditBalance] = useState<number | null>(null);
   const [unlockCredits, setUnlockCredits] = useState(0);
   const [advertising, setAdvertising] = useState(false);
+  const [listingModel, setListingModel] = useState<"trade" | "directory">("trade");
   const [leadUnlocked, setLeadUnlocked] = useState(false);
   const [contactUnlocked, setContactUnlocked] = useState(false);
   const [quoteLimitCopy, setQuoteLimitCopy] = useState("");
@@ -53,6 +54,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
     setCreditBalance(typeof data.creditBalance === "number" ? data.creditBalance : null);
     setUnlockCredits(typeof data.unlockCredits === "number" ? data.unlockCredits : 0);
     setAdvertising(Boolean(data.advertising));
+    setListingModel(data.listingModel === "directory" ? "directory" : "trade");
     setLeadUnlocked(Boolean(data.leadUnlocked));
     setContactUnlocked(Boolean(data.contactUnlocked));
     setQuoteLimitCopy(typeof data.quoteLimitCopy === "string" ? data.quoteLimitCopy : "");
@@ -406,7 +408,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
 
       {isTradie && !myQuote && (job.status === "Open" || job.status === "Quoted") ? (
         <form onSubmit={submitQuote} className="card p-6 grid gap-3">
-          <h2 className="text-2xl">Accept this lead and quote</h2>
+          <h2 className="text-2xl">{listingModel === "directory" ? "Respond to this enquiry and quote" : "Accept this lead and quote"}</h2>
           <p className="notice text-sm leading-6">
             {quoteLimitCopy || "This job accepts up to 3 quotes unless the client asks for more."}
           </p>
@@ -470,7 +472,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
             <input className="input" name="amount2" type="number" placeholder="Amount" />
           </div>
           <button className="btn btn-primary" type="submit">
-            Accept lead and send quote
+            {listingModel === "directory" ? "Respond and send quote" : "Accept lead and send quote"}
           </button>
         </form>
       ) : null}

@@ -1,3 +1,5 @@
+import { TRADES } from "./constants";
+
 const TRAINING_SLUGS = [
   "nurse-education",
   "trade-education",
@@ -58,14 +60,14 @@ export const FEE_TIERS = [
     label: "Licensed Professionals & Specialists",
     credits: 4,
     unitAmount: 20,
-    action: "Lead unlock / connection, including doctors and medical, legal, engineering, and accounting",
+    action: "Directory enquiry connection, including doctors, medical, legal, engineering, and accounting",
   },
   {
     id: "educator",
     label: "Educators, Trainers & RTOs",
     credits: 6,
     unitAmount: 30,
-    action: "Course or pathway listing, or a training inquiry lead",
+    action: "Directory listing connection, or a training enquiry",
   },
   {
     id: "organisation",
@@ -159,6 +161,16 @@ export function jobPostCredits(listingKind: ListingKind): number {
 export function customerIntentFromSearch(value: string | null | undefined): "quote" | "service" | "contact" | null {
   if (value === "quote" || value === "service" || value === "contact") return value;
   return null;
+}
+
+export type ListingModel = "trade" | "directory";
+
+export function listingModelForTrades(trades: readonly string[]): ListingModel {
+  const tradeLead = trades.some((slug) => {
+    const group = TRADES.find((trade) => trade.slug === slug)?.group;
+    return group === "trade" || group === "labour";
+  });
+  return tradeLead ? "trade" : "directory";
 }
 
 export function providerFeeTier(trades: readonly string[]): FeeTierId {

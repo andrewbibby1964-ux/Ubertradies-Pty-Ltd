@@ -3,7 +3,7 @@ import { sqlOne } from "@/lib/db";
 import { isOperator } from "@/lib/operator";
 import { getCreditBalance, hasBusinessAdvertising, hasLeadUnlock, hasPaidCreditPack } from "@/lib/credit-ledger";
 import { DEFAULT_MAX_QUOTES, quoteLimitCopy } from "@/lib/contact";
-import { leadUnlockCredits } from "@/lib/credits";
+import { leadUnlockCredits, listingModelForTrades } from "@/lib/credits";
 import { getPaymentForJob } from "@/lib/payments";
 import { stripeConfigured } from "@/lib/stripe";
 import { canAccessJob, getJob, getReviewForJob, getTradieByUserId, listQuotesForJob } from "@/lib/queries";
@@ -77,6 +77,7 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
       creditBalance,
       unlockCredits,
       advertising,
+      listingModel: profile ? listingModelForTrades(profile.trades) : "trade",
       leadUnlocked,
       contactUnlocked,
       quoteLimitCopy: quoteLimitCopy(maxQuotes, job.quote_count),
