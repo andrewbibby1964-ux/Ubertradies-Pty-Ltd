@@ -55,6 +55,9 @@ function RegisterForm() {
       <p className="muted mt-2 text-sm leading-6">
         Providers complete legal name, ABN, licence, registration, screening, and insurance details on the profile after
         joining. Those numbers are listed so they can be cross-checked. Uber Tradies does not automatically verify them.
+        A landscaping and pool builder lists Landscaping &amp; Pools, the contractor licence, public and products
+        liability, white card, and HBCF for residential jobs over $20,000. After listing, pay per lead or buy a quote
+        pack on the payments page.
       </p>
       <form method="post" onSubmit={onSubmit} className="auth-form card p-3 sm:p-6 mt-3 sm:mt-4 grid gap-2 sm:gap-4">
         <div className="grid grid-cols-2 gap-2.5 sm:gap-4">

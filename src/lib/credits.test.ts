@@ -12,18 +12,22 @@ import {
 } from "./credits.ts";
 
 describe("Credit packs and fee tiers", () => {
-  it("publishes the five credit packs in AUD and NZD amounts", () => {
+  it("publishes pay-per-lead, quote packs, and credit packs in AUD and NZD amounts", () => {
     assert.deepEqual(
-      CREDIT_PACKS.map((pack) => [pack.id, pack.credits, pack.amount]),
+      CREDIT_PACKS.map((pack) => [pack.id, pack.credits, pack.amount, pack.group]),
       [
-        ["starter", 1, 5],
-        ["value", 5, 20],
-        ["pro", 20, 70],
-        ["business", 50, 150],
-        ["enterprise", 200, 500],
+        ["lead", 2, 10, "lead"],
+        ["quotes5", 10, 40, "quote"],
+        ["quotes15", 30, 105, "quote"],
+        ["starter", 1, 5, "credit"],
+        ["value", 5, 20, "credit"],
+        ["pro", 20, 70, "credit"],
+        ["business", 50, 150, "credit"],
+        ["enterprise", 200, 500, "credit"],
       ],
     );
-    assert.equal(packAmountCents(CREDIT_PACKS[0]!), 500);
+    assert.equal(packAmountCents(CREDIT_PACKS.find((pack) => pack.id === "starter")!), 500);
+    assert.equal(packAmountCents(CREDIT_PACKS.find((pack) => pack.id === "lead")!), 1000);
     assert.equal(formatCreditMoney(5, "AUD"), "$5");
     assert.match(formatCreditMoney(5, "NZD"), /NZD/);
     assert.match(formatCreditMoney(3.5, "AUD"), /3\.50/);

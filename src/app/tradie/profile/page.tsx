@@ -170,6 +170,14 @@ export default function TradieProfilePage() {
           <span>Bio</span>
           <textarea className="input min-h-28" name="bio" defaultValue={profile?.bio || ""} />
         </label>
+        {selectedTrades.includes("landscaping-pools") ? (
+          <p className="muted text-sm leading-6">
+            Structural landscaping and swimming pool work lists Landscaping &amp; Pools. Add the contractor licence,
+            public and products liability insurer and policy number, white card, and HBCF provider and policy number for
+            residential jobs over $20,000. After the profile is saved, pay per lead or buy a quote pack on the payments
+            page before quoting.
+          </p>
+        ) : null}
         <fieldset>
           <legend className="label mb-2">Trades and training</legend>
           <div className="grid gap-4">

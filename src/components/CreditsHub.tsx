@@ -118,9 +118,10 @@ export function CreditsHub({
             : "Webhook confirmation is not connected yet. After Checkout, the signed-in buyer returns to this page and the app confirms the credit pack with Stripe."}
         </p>
         <p>
-          Credit packs are billed in AUD or NZD through Stripe Checkout, including for buyers outside Australia and New
-          Zealand. The selected billing currency is shown on every pack before Checkout. Sample jobs, sample quotes, and
-          demo accounts are never charged.
+          Providers can pay per lead when they quote, or buy a quote pack in advance. A trade or building lead, including
+          landscaping and pool work, uses 2 credits. Credit packs and quote packs are billed in AUD or NZD through Stripe
+          Checkout, including for buyers outside Australia and New Zealand. The selected billing currency is shown on
+          every pack before Checkout. Sample jobs, sample quotes, and demo accounts are never charged.
         </p>
       </div>
 
@@ -146,8 +147,11 @@ export function CreditsHub({
       <section className="card p-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="text-2xl">Credit packs</h2>
-            <p className="muted mt-2">Purchased through Stripe Checkout for {OPERATOR.legalName}.</p>
+            <h2 className="text-2xl">Pay per lead or buy a quote pack</h2>
+            <p className="muted mt-2">
+              Purchased through Stripe Checkout for {OPERATOR.legalName}. Pay per lead covers one trade quote. A quote
+              pack stores credits for later quotes.
+            </p>
           </div>
           <label className="field">
             <span>Currency</span>
@@ -177,26 +181,43 @@ export function CreditsHub({
             <Link href="/login">Sign in</Link> to see your balance and buy credits.
           </p>
         )}
-        <div className="grid-cards mt-5">
-          {CREDIT_PACKS.map((pack) => (
-            <article key={pack.id} className="card p-5">
-              <p className="text-sm font-semibold text-[var(--forest)]">{pack.name}</p>
-              <h3 className="text-2xl mt-1">
-                {pack.credits} credit{pack.credits === 1 ? "" : "s"}
-              </h3>
-              <p className="mt-2 text-xl">{formatCreditMoney(pack.amount, currency)}</p>
-              <p className="muted text-sm mt-1">{formatCreditMoney(pack.perCredit, currency)} per credit</p>
-              <button
-                className="btn btn-primary mt-4"
-                type="button"
-                disabled={!data?.signedIn || Boolean(data.demo) || !stripeReady || busyPack === pack.id}
-                onClick={() => buyPack(pack.id)}
-              >
-                {busyPack === pack.id ? "Starting checkout…" : `Buy with Stripe (${currency})`}
-              </button>
-            </article>
-          ))}
-        </div>
+        {(
+          [
+            ["lead", "Pay per lead"],
+            ["quote", "Quote packs"],
+            ["credit", "Other credit packs"],
+          ] as const
+        ).map(([group, heading]) => (
+          <div key={group} className="mt-5">
+            <h3 className="text-xl">{heading}</h3>
+            <div className="grid-cards mt-3">
+              {CREDIT_PACKS.filter((pack) => pack.group === group).map((pack) => (
+                <article key={pack.id} className="card p-5">
+                  <p className="text-sm font-semibold text-[var(--forest)]">{pack.name}</p>
+                  <h3 className="text-2xl mt-1">
+                    {pack.credits} credit{pack.credits === 1 ? "" : "s"}
+                  </h3>
+                  <p className="mt-2 text-xl">{formatCreditMoney(pack.amount, currency)}</p>
+                  <p className="muted text-sm mt-1">
+                    {pack.group === "lead"
+                      ? "One trade or building lead"
+                      : pack.group === "quote"
+                        ? `${pack.credits / 2} trade quotes`
+                        : `${formatCreditMoney(pack.perCredit, currency)} per credit`}
+                  </p>
+                  <button
+                    className="btn btn-primary mt-4"
+                    type="button"
+                    disabled={!data?.signedIn || Boolean(data.demo) || !stripeReady || busyPack === pack.id}
+                    onClick={() => buyPack(pack.id)}
+                  >
+                    {busyPack === pack.id ? "Starting checkout…" : `Buy with Stripe (${currency})`}
+                  </button>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))}
         {data?.ledger?.length ? (
           <div className="mt-6">
             <h3 className="text-xl">Recent credit activity</h3>

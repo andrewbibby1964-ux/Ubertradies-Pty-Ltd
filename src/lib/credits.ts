@@ -12,11 +12,14 @@ export const CREDIT_CURRENCIES = ["AUD", "NZD"] as const;
 export type CreditCurrency = (typeof CREDIT_CURRENCIES)[number];
 
 export const CREDIT_PACKS = [
-  { id: "starter", name: "Starter", credits: 1, amount: 5, perCredit: 5 },
-  { id: "value", name: "Value", credits: 5, amount: 20, perCredit: 4 },
-  { id: "pro", name: "Pro", credits: 20, amount: 70, perCredit: 3.5 },
-  { id: "business", name: "Business", credits: 50, amount: 150, perCredit: 3 },
-  { id: "enterprise", name: "Enterprise / Institutional", credits: 200, amount: 500, perCredit: 2.5 },
+  { id: "lead", name: "Pay per lead", credits: 2, amount: 10, perCredit: 5, group: "lead" },
+  { id: "quotes5", name: "5-quote pack", credits: 10, amount: 40, perCredit: 4, group: "quote" },
+  { id: "quotes15", name: "15-quote pack", credits: 30, amount: 105, perCredit: 3.5, group: "quote" },
+  { id: "starter", name: "Starter", credits: 1, amount: 5, perCredit: 5, group: "credit" },
+  { id: "value", name: "Value", credits: 5, amount: 20, perCredit: 4, group: "credit" },
+  { id: "pro", name: "Pro", credits: 20, amount: 70, perCredit: 3.5, group: "credit" },
+  { id: "business", name: "Business", credits: 50, amount: 150, perCredit: 3, group: "credit" },
+  { id: "enterprise", name: "Enterprise / Institutional", credits: 200, amount: 500, perCredit: 2.5, group: "credit" },
 ] as const;
 
 export type CreditPackId = (typeof CREDIT_PACKS)[number]["id"];
