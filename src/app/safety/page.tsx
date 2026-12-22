@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { EntityBoundary } from "@/components/EntityBoundary";
 import { LICENSING_CAVEAT, OPERATOR, TRUST_READINESS_NOTICE } from "@/lib/entity";
+import { JURISDICTION_CAVEAT, PLATFORM_LIMITS, SAFETY_CHECKLIST, SCAM_STOP_SIGNS } from "@/lib/roadmap";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Safety and compliance",
   description:
-    "How Uber Tradies records operator document checks. Compliance Checked is not automatic government verification. Confirm licences and insurance before work starts.",
+    "Check the business, job-specific authority, insurance and warning signs before work starts. Uber Tradies records operator document checks only and does not automatically verify licences.",
   path: "/safety",
 });
 
@@ -20,6 +21,35 @@ export default function SafetyPage() {
         government register. Automated checks against government registers are not enabled. A status applies only to the
         documents reviewed for this marketplace. It is not a global credential, licence decision, or insurance decision.
       </p>
+      <p className="notice mt-4 leading-7">{PLATFORM_LIMITS}</p>
+
+      <section className="mt-8" id="checklist">
+        <h2 className="text-3xl">Check before work starts</h2>
+        <p className="muted mt-2 leading-7">
+          Use these checks before engaging a business directly. Pause and verify with the relevant authority when the
+          exact job, licence, insurance or contract role is unclear. {JURISDICTION_CAVEAT}
+        </p>
+        <div className="mt-5 grid gap-4">
+          {SAFETY_CHECKLIST.map((item) => (
+            <article key={item.title} className="card p-6">
+              <h3 className="text-xl">{item.title}</h3>
+              <p className="muted mt-2 leading-7">{item.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-8">
+        <h2 className="text-3xl">Stop signs for unsafe or scam offers</h2>
+        <ul className="mt-4 grid gap-3">
+          {SCAM_STOP_SIGNS.map((item) => (
+            <li key={item} className="card p-4 leading-7">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <div className="card p-6 mt-6 grid gap-4">
         <Item title="Unverified" body="The tradie has created a profile. No compliance documents have been submitted." />
         <Item

@@ -14,6 +14,65 @@ export type Pathway = {
 
 export const PATHWAYS: Pathway[] = [
   {
+    id: "australia-start",
+    title: "Australian starting points",
+    audience: "Workers, learners, independent businesses, employers and clients",
+    summary:
+      "National Australian starting points named on the public roadmap: workplace rights, apprenticeships, recognised training, licences and business registration. Users outside Australia should check the equivalent local regulator for the job location. These links are not applications, referrals or eligibility decisions.",
+    links: [
+      {
+        label: "Fair Work Ombudsman",
+        href: "https://www.fairwork.gov.au/",
+        note: "National starting point for workplace rights, pay, awards, and worker classification. Classification depends on the facts.",
+      },
+      {
+        label: "Fair Work Ombudsman — independent contractors",
+        href: "https://www.fairwork.gov.au/find-help-for/independent-contractors",
+        note: "Explains that employment and independent contracting have different rights and obligations. The actual relationship matters.",
+      },
+      {
+        label: "Fair Work Ombudsman — sham contracting",
+        href: "https://www.fairwork.gov.au/find-help-for/independent-contractors/sham-contracting",
+        note: "Starting point if a worker may have been told they are a contractor when the real arrangement is employment.",
+      },
+      {
+        label: "Australian Apprenticeships",
+        href: "https://www.apprenticeships.gov.au/",
+        note: "National starting point for apprenticeships and traineeships. It is not a vacancy, placement, or hiring decision.",
+      },
+      {
+        label: "National Training Register — training.gov.au",
+        href: "https://training.gov.au/",
+        note: "Check the exact registered training organisation, qualification, and approved scope. A listing does not guarantee delivery or a place.",
+      },
+      {
+        label: "business.gov.au — licences and permits",
+        href: "https://business.gov.au/registrations/register-licences-and-permits",
+        note: "Australian Government starting point for business licences and permits. Confirm with the responsible state, territory, or local authority.",
+      },
+      {
+        label: "Australian Business Licence and Information Service",
+        href: "https://ablis.business.gov.au/",
+        note: "National discovery service for licences, approvals, and council requirements. Confirm with the responsible authority.",
+      },
+      {
+        label: "business.gov.au — business starting points",
+        href: "https://business.gov.au/",
+        note: "Official starting points for structure, registration, tax, and operating a business. This is not tax, legal, or licensing advice.",
+      },
+      {
+        label: "Ahpra — register of practitioners",
+        href: "https://www.ahpra.gov.au/Registration/Registers-of-Practitioners.aspx",
+        note: "Australian starting point for checking registered health practitioners, including nurses and doctors. A search is not an Uber Tradies verification.",
+      },
+      {
+        label: "Safe Work Australia",
+        href: "https://www.safeworkaustralia.gov.au/",
+        note: "National work health and safety starting point. State and territory regulators administer local duties.",
+      },
+    ],
+  },
+  {
     id: "work",
     title: "Work",
     audience: "Job seekers, apprentices and trainees",

@@ -40,8 +40,11 @@ export function HomeHeroCopy() {
         </div>
       </form>
       <div className="mt-5 flex flex-wrap gap-3">
-        <Link href="/jobs/new" className="btn btn-forest">
+        <Link href="/jobs/new?intent=quote" className="btn btn-forest">
           {t("postJob")}
+        </Link>
+        <Link href="/#customer-information" className="btn btn-ghost">
+          Customer information form
         </Link>
         <Link href="/register?role=provider" className="btn btn-ghost">
           {t("listSkill")}

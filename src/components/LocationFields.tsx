@@ -33,7 +33,7 @@ export function LocationFields({
   }
 
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
+    <div className="grid gap-2 sm:grid-cols-2 sm:gap-3">
       <label className="field">
         <span>Country</span>
         <select

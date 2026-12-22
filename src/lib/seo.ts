@@ -126,7 +126,9 @@ export function homepageJsonLd() {
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
           { "@type": "ListItem", position: 2, name: "Find providers", item: `${SITE_URL}/tradies` },
-          { "@type": "ListItem", position: 3, name: "Markets", item: `${SITE_URL}/markets` },
+          { "@type": "ListItem", position: 3, name: "Occupation families", item: `${SITE_URL}/categories` },
+          { "@type": "ListItem", position: 4, name: "How it works", item: `${SITE_URL}/how-it-works` },
+          { "@type": "ListItem", position: 5, name: "Readiness", item: `${SITE_URL}/readiness` },
         ],
       },
     ],

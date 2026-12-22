@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { CATEGORY_GROUPS, TRADES, tradeName } from "@/lib/constants";
-import { READINESS_PILLARS } from "@/lib/readiness";
+import { JURISDICTION_CAVEAT, OCCUPATION_FAMILIES, PLATFORM_LIMITS } from "@/lib/roadmap";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Skills, professions, and business directory",
   description:
-    "Browse every live Uber Tradies category, including trades, training, health, NDIS, engineering, professional services, finance, and other lawful businesses.",
+    "Browse every live Uber Tradies occupation family and category, including trades, labour, apprenticeships, training, health, engineering, technology, professional services, creative work, and hospitality.",
   path: "/categories",
 });
 
@@ -14,30 +14,28 @@ export default function CategoriesPage() {
   return (
     <div className="shell py-10">
       <h1 className="text-4xl">Skills, professions, and business directory</h1>
-      <p className="muted mt-2 max-w-2xl leading-7">
-        Browse every live marketplace category. Anyone offering lawful work can list a skill, trade, profession, or
-        business, including nurses, doctors, engineers, insurance brokers, money brokers, lenders, NDIS providers,
-        trainers, teachers, labourers, apprentices, and tradespeople. Government and institutional buyers can post
-        tenders. Legal NDIS work can be listed for Australia. Live coverage is worldwide.
-        Sample listings stay labelled. Listings are not medical, legal,
-        insurance, credit, NDIS, or financial advice. A category is a discovery aid, not proof of permission to perform
-        regulated work.
+      <p className="muted mt-2 max-w-3xl leading-7">
+        Every user group can find a place here: tradespeople, labourers, apprentices, trainees, nurses, nurse educators,
+        teachers, trainers, engineers, architects, technology specialists, computer repairers, accountants, lawyers,
+        solicitors, doctors, hospitality, creative workers, business owners, homeowners, government departments, and
+        project teams. Anyone offering lawful work can list a skill, trade, profession, or business. Government and
+        institutional buyers can post tenders. Live coverage is worldwide. Sample listings stay labelled.
       </p>
+      <p className="notice mt-4 leading-7">{PLATFORM_LIMITS}</p>
       <section className="mt-8">
-        <h2 className="text-2xl">Eight trade and profession pillars</h2>
+        <h2 className="text-2xl">Occupation families</h2>
         <p className="muted mt-2 max-w-3xl leading-7">
-          Start broad, then get specific. These pillars match the Readiness & Pathways hub and link into live marketplace
-          browsing.
+          Start broad, then get specific. These families match the public roadmap and link into live marketplace
+          browsing. A category is a discovery aid, not proof of permission to perform regulated work.
         </p>
         <div className="grid-cards mt-4">
-          {READINESS_PILLARS.map((pillar) => (
-            <article key={pillar.id} id={pillar.id} className="card p-6">
-              <h3 className="text-2xl">{pillar.title}</h3>
-              <p className="muted mt-2">{pillar.summary}</p>
-              <p className="mt-3 text-sm">
-                {pillar.trades.map((trade) => tradeName(trade)).join(", ")}
-              </p>
-              <Link href={`/tradies?trade=${pillar.trades[0]}`} className="btn btn-ghost mt-4 !py-1.5 !px-3 text-sm">
+          {OCCUPATION_FAMILIES.map((family) => (
+            <article key={family.id} id={family.id} className="card p-6">
+              <h3 className="text-2xl">{family.title}</h3>
+              <p className="mt-2">{family.examples}</p>
+              <p className="muted mt-2 leading-6">{family.checks}</p>
+              <p className="mt-3 text-sm">{family.trades.map((trade) => tradeName(trade)).join(", ")}</p>
+              <Link href={`/tradies?trade=${family.trades[0]}`} className="btn btn-ghost mt-4 !py-1.5 !px-3 text-sm">
                 Browse listings
               </Link>
             </article>
@@ -57,6 +55,7 @@ export default function CategoriesPage() {
           </div>
         </section>
       ))}
+      <p className="notice mt-8 leading-7">{JURISDICTION_CAVEAT}</p>
     </div>
   );
 }

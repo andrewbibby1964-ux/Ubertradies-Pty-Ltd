@@ -37,6 +37,8 @@ describe("Credit packs and fee tiers", () => {
     assert.equal(listingKindForTrade("plumbing"), "job");
     assert.equal(listingKindForTrade("teaching"), "training");
     assert.equal(listingKindForTrade("plumbing", "tender"), "tender");
+    assert.equal(listingKindForTrade("plumbing", "service"), "service");
+    assert.equal(jobPostCredits("service"), 1);
     assert.equal(providerFeeTier(["electrical"]), "tradie");
     assert.equal(leadUnlockCredits(["electrical"]), 2);
     assert.equal(providerFeeTier(["medicine"]), "professional");

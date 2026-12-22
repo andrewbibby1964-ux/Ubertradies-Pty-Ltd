@@ -62,7 +62,7 @@ export default async function MarketsPage() {
                   href={`/tradies?region=${encodeURIComponent(market.region)}`}
                   className="card p-5 no-underline"
                 >
-                  <p className="text-sm font-semibold text-[var(--copper)]">
+                  <p className="text-sm font-semibold text-[var(--forest)]">
                     {market.country} · {market.currency}
                   </p>
                   <h3 className="text-2xl mt-1">{market.region}</h3>

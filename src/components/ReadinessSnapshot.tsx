@@ -39,7 +39,7 @@ export function ReadinessSnapshot() {
 
   return (
     <section className="card p-6" aria-labelledby="readiness-snapshot-heading">
-      <p className="text-sm font-semibold text-[var(--copper)]">Readiness snapshot</p>
+      <p className="text-sm font-semibold text-[var(--forest)]">Readiness snapshot</p>
       <h2 id="readiness-snapshot-heading" className="text-3xl mt-1">
         Get your facts in order first
       </h2>

@@ -19,6 +19,13 @@ import {
 import { LICENSING_CAVEAT, LIVE_MARKETPLACE_NOTICE, OPERATOR } from "./entity.ts";
 import { PATHWAYS } from "./pathways.ts";
 import { CLARITY_CARDS, READINESS_CHECKS, READINESS_PILLARS, completedReadinessCount, emptyReadinessState } from "./readiness.ts";
+import {
+  FOUR_STEP_ROUTE,
+  OCCUPATION_FAMILIES,
+  PLATFORM_LIMITS,
+  SKILL_STAGES,
+  STARTING_POINTS,
+} from "./roadmap.ts";
 
 describe("Worldwide launch", () => {
   it("opens live trading through the worldwide phase", () => {
@@ -98,11 +105,21 @@ describe("Worldwide launch", () => {
 });
 
 describe("Readiness hub", () => {
-  it("keeps eight pillars, eight checks, and four safety cards", () => {
-    assert.equal(READINESS_PILLARS.length, 8);
+  it("keeps nine occupation families, eight checks, and four safety cards", () => {
+    assert.equal(READINESS_PILLARS.length, 9);
+    assert.equal(OCCUPATION_FAMILIES.length, 9);
     assert.equal(READINESS_CHECKS.length, 8);
     assert.equal(CLARITY_CARDS.length, 4);
+    assert.equal(SKILL_STAGES.length, 8);
+    assert.equal(STARTING_POINTS.length, 6);
+    assert.deepEqual(
+      FOUR_STEP_ROUTE.map((step) => step.title),
+      ["Explore", "Prepare", "Check", "Connect"],
+    );
     assert.equal(completedReadinessCount(emptyReadinessState()), 0);
+    assert.match(PLATFORM_LIMITS, /does not automatically verify licences or credentials/);
+    assert.match(PLATFORM_LIMITS, /does not employ people/);
+    assert.match(PLATFORM_LIMITS, /does not guarantee work/);
   });
 
   it("points New Zealand users at the responsible authorities", () => {
@@ -115,6 +132,16 @@ describe("Readiness hub", () => {
     assert.match(labels, /WorkSafe New Zealand/);
     assert.match(LICENSING_CAVEAT, /Licensed Building Practitioners/);
     assert.match(LICENSING_CAVEAT, /not a regulator, insurer, employer, or licensing authority/);
+  });
+
+  it("lists official Australian starting points with a local-regulator caveat", () => {
+    const start = PATHWAYS.find((pathway) => pathway.id === "australia-start");
+    assert.ok(start);
+    const labels = start.links.map((link) => `${link.label} ${link.href}`).join(" ");
+    assert.match(labels, /Fair Work Ombudsman/);
+    assert.match(labels, /Australian Apprenticeships/);
+    assert.match(labels, /training.gov.au/);
+    assert.match(labels, /business.gov.au/);
   });
 });
 
