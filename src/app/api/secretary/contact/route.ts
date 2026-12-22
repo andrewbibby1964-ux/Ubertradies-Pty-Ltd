@@ -28,8 +28,8 @@ export async function POST(request: Request) {
       ok: true,
       notice:
         channel === "callback"
-          ? "The secretary recorded your callback request. A public AI phone line is not connected yet."
-          : "The secretary recorded your message. You can also email the secretary directly.",
+          ? "Cue recorded your callback request. A public AI phone line is not connected yet."
+          : "Cue recorded your message. You can also email Cue directly.",
     });
   } catch (error) {
     return handleApiError(error);

@@ -8,10 +8,18 @@ export const OPERATOR = {
 } as const;
 
 export const SECRETARY = {
-  name: "Uber Tradies Secretary",
+  name: "Cue",
+  shortName: "Q",
   email: "ubertradies-secretary@agentmail.to",
   phone: null as string | null,
 } as const;
+
+export type SecretaryVoice = "her" | "him";
+
+export function secretaryPronoun(voice: SecretaryVoice): { subject: string; object: string; possessive: string } {
+  if (voice === "him") return { subject: "he", object: "him", possessive: "his" };
+  return { subject: "she", object: "her", possessive: "her" };
+}
 
 export const ENTITY_BOUNDARY =
   "UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256) operates the Uber Tradies marketplace. It is the privacy contact and the payment recipient for platform fees and credits. It is not a party to any work contract, and it does not collect or hold job or service payments.";

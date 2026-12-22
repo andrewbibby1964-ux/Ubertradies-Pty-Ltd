@@ -55,8 +55,8 @@ export default function LegalIdentificationPage() {
       <section className="card p-6 mt-6 grid gap-3 leading-7">
         <h2 className="text-2xl">AI secretary</h2>
         <p>
-          The Uber Tradies Secretary is an automated assistant. Email:{" "}
-          <a href={`mailto:${SECRETARY.email}`}>{SECRETARY.email}</a>.
+          {SECRETARY.name}, also called {SECRETARY.shortName}, is the Uber Tradies AI secretary. You can ask for her or
+          him. Email: <a href={`mailto:${SECRETARY.email}`}>{SECRETARY.email}</a>.
         </p>
         <p>
           {SECRETARY.phone
@@ -64,7 +64,7 @@ export default function LegalIdentificationPage() {
             : "A public AI phone number is not connected yet. Callback requests can be left on the secretary page."}
         </p>
         <Link href="/secretary" className="btn btn-primary w-fit">
-          Open the secretary
+          Open {SECRETARY.name}
         </Link>
       </section>
     </div>

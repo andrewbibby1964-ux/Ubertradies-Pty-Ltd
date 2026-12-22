@@ -39,20 +39,19 @@ export function SecretaryContact() {
 
   return (
     <section className="card p-6 mt-6 grid gap-4">
-      <h2 className="text-2xl">Contact the secretary</h2>
+      <h2 className="text-2xl">Contact {SECRETARY.name}</h2>
       <p className="muted leading-7">
-        Email the AI secretary at{" "}
-        <a href={`mailto:${SECRETARY.email}`}>{SECRETARY.email}</a>. This is the secretary’s own address, separate from
-        the operator contact email.
+        Email {SECRETARY.name} at <a href={`mailto:${SECRETARY.email}`}>{SECRETARY.email}</a>. This is {SECRETARY.name}’s
+        own address, separate from the operator contact email. You can ask for her or him.
       </p>
       {SECRETARY.phone ? (
         <p className="leading-7">
-          Call the AI secretary on <a href={`tel:${SECRETARY.phone}`}>{SECRETARY.phone}</a>.
+          Call {SECRETARY.name} on <a href={`tel:${SECRETARY.phone}`}>{SECRETARY.phone}</a>.
         </p>
       ) : (
         <p className="notice leading-7">
-          A public AI phone number is not connected yet. Leave a callback request with your phone number and the
-          secretary will keep it for follow-up.
+          A public AI phone number is not connected yet. Leave a callback request with your phone number and{" "}
+          {SECRETARY.name} will keep it for follow-up.
         </p>
       )}
       <div className="flex flex-wrap gap-2">
@@ -85,13 +84,13 @@ export function SecretaryContact() {
           <input className="input" name="phone" required={channel === "callback"} />
         </label>
         <label className="field">
-          <span>{channel === "callback" ? "What should the secretary call about?" : "Message for the secretary"}</span>
+          <span>{channel === "callback" ? `What should ${SECRETARY.name} call about?` : `Message for ${SECRETARY.name}`}</span>
           <textarea className="input min-h-24" name="message" required minLength={3} maxLength={2000} />
         </label>
         {error ? <p className="text-sm text-red-700">{error}</p> : null}
         {notice ? <p className="notice">{notice}</p> : null}
         <button className="btn btn-primary" disabled={busy} type="submit">
-          {busy ? "Sending…" : channel === "callback" ? "Request a callback" : "Send to the secretary"}
+          {busy ? "Sending…" : channel === "callback" ? "Request a callback" : `Send to ${SECRETARY.name}`}
         </button>
       </form>
     </section>

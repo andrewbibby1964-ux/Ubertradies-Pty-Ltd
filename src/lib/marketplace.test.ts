@@ -16,7 +16,14 @@ import {
   regionsForCountry,
   stripeCurrencyForRegion,
 } from "./constants.ts";
-import { LICENSING_CAVEAT, LIVE_MARKETPLACE_NOTICE, OPERATOR, WORLDWIDE_LISTING_MODELS_NOTICE } from "./entity.ts";
+import {
+  LICENSING_CAVEAT,
+  LIVE_MARKETPLACE_NOTICE,
+  OPERATOR,
+  SECRETARY,
+  WORLDWIDE_LISTING_MODELS_NOTICE,
+  secretaryPronoun,
+} from "./entity.ts";
 import { PATHWAYS } from "./pathways.ts";
 import { answerSecretary } from "./secretary.ts";
 import { isUuid } from "./validate.ts";
@@ -193,8 +200,17 @@ describe("Live-site guards", () => {
   });
 
   it("gives the secretary email and legal identification path", () => {
+    assert.equal(SECRETARY.name, "Cue");
+    assert.equal(SECRETARY.shortName, "Q");
+    assert.equal(secretaryPronoun("her").object, "her");
+    assert.equal(secretaryPronoun("him").object, "him");
     const email = answerSecretary("What is the secretary email?");
+    assert.match(email.answer, /Cue/);
     assert.match(email.answer, /ubertradies-secretary@agentmail\.to/);
+    assert.match(email.answer, /her or him/);
+    const named = answerSecretary("What is your name?");
+    assert.match(named.answer, /Cue/);
+    assert.match(named.answer, /Q/);
     const legal = answerSecretary("Who is the legal operator?");
     assert.match(legal.answer, /UBERTRADIES PTY LTD/);
     assert.match(legal.answer, /ABN Lookup/);

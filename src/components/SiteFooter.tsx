@@ -37,7 +37,9 @@ export function SiteFooter() {
           <Link href="/terms">{t("footerTerms")}</Link>
           <p className="muted leading-6">{t("footerLive")}</p>
           <p className="muted leading-6">{OPERATOR.contactEmail}</p>
-          <p className="muted leading-6">Secretary: {SECRETARY.email}</p>
+          <p className="muted leading-6">
+            {SECRETARY.name}: {SECRETARY.email}
+          </p>
           <p className="muted leading-6">{t("licensingNotice")}</p>
           <p className="muted leading-6">{MARKETPLACE_DISCLAIMER}</p>
           <p className="muted leading-6">

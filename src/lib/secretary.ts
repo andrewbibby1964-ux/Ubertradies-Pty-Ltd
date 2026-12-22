@@ -27,7 +27,7 @@ const LINKS = {
   how: { href: "/how-it-works", label: "How it works" },
   credits: { href: "/payments", label: "Credits & Platform Fees" },
   privacy: { href: "/privacy", label: "Privacy Policy" },
-  secretary: { href: "/secretary", label: "Ask the secretary" },
+  secretary: { href: "/secretary", label: "Ask Cue" },
 };
 
 const SUBURBS: { suburb: string; region: string }[] = [
@@ -197,15 +197,22 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(phone|call|telephone|sms|text me)/.test(text)) {
     return {
       answer: SECRETARY.phone
-        ? `The AI secretary phone number is ${SECRETARY.phone}. Email ${SECRETARY.email}. This secretary cannot speak for a tradie.`
-        : `A public AI phone number is not connected yet. Email the secretary at ${SECRETARY.email}, or leave a callback request on the secretary page. This secretary cannot speak for a tradie.`,
+        ? `${SECRETARY.name} can be reached on ${SECRETARY.phone}. Email ${SECRETARY.email}. You can ask for her or him. ${SECRETARY.name} cannot speak for a tradie.`
+        : `A public AI phone number is not connected yet. Email ${SECRETARY.name} at ${SECRETARY.email}, or leave a callback request on the secretary page. You can ask for her or him. ${SECRETARY.name} cannot speak for a tradie.`,
       links: [LINKS.secretary, LINKS.how],
+    };
+  }
+
+  if (/(your name|who are you|who is cue|who is q)\b/.test(text) || /^(cue|q)\??$/.test(text)) {
+    return {
+      answer: `I am ${SECRETARY.name}, also called ${SECRETARY.shortName}, the Uber Tradies AI secretary. You can ask for her or him. Email ${SECRETARY.email}.`,
+      links: [LINKS.secretary],
     };
   }
 
   if (/(email|e-mail|inbox)/.test(text)) {
     return {
-      answer: `The Uber Tradies Secretary email is ${SECRETARY.email}. The operator contact email is ${OPERATOR.contactEmail}.`,
+      answer: `${SECRETARY.name}, also called ${SECRETARY.shortName}, uses ${SECRETARY.email}. You can ask for her or him. The operator contact email is ${OPERATOR.contactEmail}.`,
       links: [LINKS.secretary],
     };
   }
@@ -292,7 +299,7 @@ export function answerSecretary(question: string): SecretaryReply {
 
   return {
     answer:
-      `I am the automated Uber Tradies secretary. Email ${SECRETARY.email}. I can explain the live marketplace, draft a job from what you type, and point you to listings, verification, legal identification, and Readiness & Pathways. I cannot approve work, verify a licence, take a payment, or place a phone call.`,
+      `I am ${SECRETARY.name}, also called ${SECRETARY.shortName}, the automated Uber Tradies secretary. You can ask for her or him. Email ${SECRETARY.email}. I can explain the live marketplace, draft a job from what you type, and point you to listings, verification, legal identification, and Readiness & Pathways. I cannot approve work, verify a licence, take a payment, or place a phone call.`,
     links: [LINKS.how, LINKS.safety, LINKS.readiness],
   };
 }

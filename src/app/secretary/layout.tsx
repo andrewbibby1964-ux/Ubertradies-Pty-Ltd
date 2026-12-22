@@ -1,9 +1,9 @@
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Secretary",
+  title: "Cue",
   description:
-    "Ask the Uber Tradies secretary marketplace questions or draft a job from a short description. No phone line is connected.",
+    "Ask Cue, the Uber Tradies AI secretary, marketplace questions or draft a job from a short description. You can ask for her or him.",
   path: "/secretary",
 });
 
