@@ -1,7 +1,13 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { TRADES } from "./constants.ts";
-import { credentialsForTrades, jobNeedsHbcf, missingCredentialLabels, missingHbcfForJob } from "./credentials.ts";
+import {
+  credentialsForTrades,
+  jobNeedsHbcf,
+  missingCredentialLabels,
+  missingHbcfForJob,
+  missingProfileDetails,
+} from "./credentials.ts";
 import { LEGAL_REQUIREMENTS } from "./legal-requirements.ts";
 
 describe("Credential categories", () => {
@@ -100,5 +106,69 @@ describe("Credential categories", () => {
       missingHbcfForJob("landscaping-pools", 8000, 12000, 15000, { hbcfProvider: "icare" }),
       [],
     );
+    assert.deepEqual(
+      missingHbcfForJob("landscaping-pools", 25000, 40000, 32000, { hbcfProvider: "N/A", hbcfPolicy: "N/A" }),
+      [],
+    );
+  });
+
+  it("requires every profile section to be filled or marked N/A", () => {
+    const missing = missingProfileDetails({ legalName: "Sample Builder" });
+    assert.ok(missing.includes("ABN or business registration"));
+    assert.ok(missing.includes("Website"));
+    assert.ok(missing.includes("White card number"));
+    assert.equal(
+      missingProfileDetails({
+        legalName: "Sample Builder",
+        abn: "N/A",
+        websiteUrl: "N/A",
+        licenceNumber: "N/A",
+        publicLiabilityInsurer: "N/A",
+        publicLiabilityPolicy: "N/A",
+        hbcfProvider: "N/A",
+        hbcfPolicy: "N/A",
+        registrationBody: "N/A",
+        registrationProfession: "N/A",
+        registrationNumber: "N/A",
+        medicareProviderNumber: "N/A",
+        qualificationName: "N/A",
+        qualificationInstitution: "N/A",
+        qualificationNumber: "N/A",
+        ndisScreeningNumber: "N/A",
+        wwccNumber: "N/A",
+        policeCheckReference: "N/A",
+        professionalIndemnityInsurer: "N/A",
+        professionalIndemnityPolicy: "N/A",
+        whiteCardNumber: "N/A",
+        arcLicenceNumber: "N/A",
+        practisingCertificateNumber: "N/A",
+        tpbRegistrationNumber: "N/A",
+        afslNumber: "N/A",
+        creditLicenceNumber: "N/A",
+        rtoNumber: "N/A",
+        trainerCredentialName: "N/A",
+        trainerCredentialNumber: "N/A",
+        trainingScope: "N/A",
+        foodRegistrationNumber: "N/A",
+        workersCompInsurer: "N/A",
+        workersCompPolicy: "N/A",
+      }).length,
+      0,
+    );
+  });
+
+  it("accepts N/A when a credential does not apply to the provider", () => {
+    const missing = missingCredentialLabels(["building"], {
+      legalName: "Sample Builder",
+      abn: "N/A",
+      licenceNumber: "N/A",
+      publicLiabilityInsurer: "N/A",
+      publicLiabilityPolicy: "N/A",
+      hbcfProvider: "N/A",
+      whiteCardNumber: "N/A",
+      workersCompInsurer: "N/A",
+      workersCompPolicy: "N/A",
+    });
+    assert.deepEqual(missing, []);
   });
 });

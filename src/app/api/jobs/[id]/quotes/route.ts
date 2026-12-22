@@ -1,7 +1,7 @@
 import { withRole, readJson } from "@/lib/api";
 import { InsufficientCreditsError, recordLeadUnlock, spendCredits } from "@/lib/credit-ledger";
 import { DEFAULT_MAX_QUOTES } from "@/lib/contact";
-import { missingHbcfForJob } from "@/lib/credentials";
+import { isNotApplicable, missingHbcfForJob, NOT_APPLICABLE } from "@/lib/credentials";
 import { leadUnlockCredits } from "@/lib/credits";
 import { sqlOne, withTransaction } from "@/lib/db";
 import { getJob, getTradieByUserId, tradieMatchesJob } from "@/lib/queries";
@@ -62,7 +62,8 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
 
     const quoteIsSample = Boolean(job.is_sample || user.is_demo || profile.is_sample);
     const creditsRequired = quoteIsSample ? 0 : leadUnlockCredits(profile.trades);
-    const hbcfPolicy = cleanText(body.hbcfPolicy, 80) || profile.hbcf_policy || null;
+    const hbcfPolicyRaw = cleanText(body.hbcfPolicy, 80) || profile.hbcf_policy || "";
+    const hbcfPolicy = isNotApplicable(hbcfPolicyRaw) ? NOT_APPLICABLE : hbcfPolicyRaw || null;
     if (!quoteIsSample) {
       const missingHbcf = missingHbcfForJob(
         job.trade_slug,

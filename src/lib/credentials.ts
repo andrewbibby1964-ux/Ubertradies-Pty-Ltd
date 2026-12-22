@@ -1,6 +1,15 @@
 import { TRADES } from "./constants";
 
 export const HBCF_JOB_THRESHOLD = 20000;
+export const NOT_APPLICABLE = "N/A";
+
+export function isNotApplicable(value?: string | null): boolean {
+  return typeof value === "string" && /^(n\/?a|not applicable)$/i.test(value.trim());
+}
+
+export function credentialProvided(value?: string | null): boolean {
+  return Boolean(value && value.trim());
+}
 
 export type CredentialField =
   | "legalName"
@@ -377,8 +386,8 @@ export function credentialsForTrades(trades: readonly string[]): CredentialRequi
     requirements.push({
       field: "workersComp",
       label: "Workers compensation insurer and policy number",
-      required: false,
-      note: "List workers compensation cover if the business employs workers.",
+      required: true,
+      note: "List workers compensation cover, or mark N/A if this person, company, or business does not employ workers.",
     });
   }
 
@@ -444,8 +453,8 @@ export function missingHbcfForJob(
 ): string[] {
   if (!jobNeedsHbcf(trade, budgetMin, budgetMax, quotePrice)) return [];
   const missing: string[] = [];
-  if (!values.hbcfProvider) missing.push("HBCF provider");
-  if (!values.hbcfPolicy) missing.push("HBCF policy number");
+  if (!credentialProvided(values.hbcfProvider)) missing.push("HBCF provider");
+  if (!credentialProvided(values.hbcfPolicy)) missing.push("HBCF policy number");
   return missing;
 }
 
@@ -489,54 +498,121 @@ export type CredentialValues = {
   workersCompPolicy?: string | null;
 };
 
+export function missingProfileDetails(values: CredentialValues & { websiteUrl?: string | null }): string[] {
+  const missing: string[] = [];
+  const need = (label: string, ...fields: Array<string | null | undefined>) => {
+    if (fields.some((field) => !credentialProvided(field))) missing.push(label);
+  };
+  need("Legal name", values.legalName);
+  need("ABN or business registration", values.abn);
+  need("Website", values.websiteUrl);
+  need("Trade or building licence number", values.licenceNumber);
+  need("Public and products liability", values.publicLiabilityInsurer, values.publicLiabilityPolicy);
+  need("HBCF provider", values.hbcfProvider);
+  need("HBCF policy number", values.hbcfPolicy);
+  need("Medical registration", values.registrationBody, values.registrationProfession, values.registrationNumber);
+  need("Medicare provider number", values.medicareProviderNumber);
+  need("Qualification", values.qualificationName, values.qualificationInstitution, values.qualificationNumber);
+  need("NDIS Worker Screening Check number", values.ndisScreeningNumber);
+  need("Working With Children Check number", values.wwccNumber);
+  need("National Police Check reference", values.policeCheckReference);
+  need("Professional indemnity", values.professionalIndemnityInsurer, values.professionalIndemnityPolicy);
+  need("White card number", values.whiteCardNumber);
+  need("ARC refrigerant handling licence number", values.arcLicenceNumber);
+  need("Practising certificate number", values.practisingCertificateNumber);
+  need("Tax Practitioners Board registration number", values.tpbRegistrationNumber);
+  need("AFSL or authorised representative number", values.afslNumber);
+  need("Australian Credit Licence or credit representative number", values.creditLicenceNumber);
+  need("RTO or training provider number", values.rtoNumber);
+  need("Trainer and assessor credential", values.trainerCredentialName, values.trainerCredentialNumber);
+  need("Training scope or units delivered", values.trainingScope);
+  need("Food business registration or notification number", values.foodRegistrationNumber);
+  need("Workers compensation", values.workersCompInsurer, values.workersCompPolicy);
+  return missing;
+}
+
 export function missingCredentialLabels(trades: readonly string[], values: CredentialValues): string[] {
   const missing: string[] = [];
   for (const requirement of credentialsForTrades(trades)) {
     if (!requirement.required) continue;
-    if (requirement.field === "legalName" && !values.legalName) missing.push(requirement.label);
-    if (requirement.field === "abn" && !values.abn) missing.push(requirement.label);
-    if (requirement.field === "licence" && !values.licenceNumber) missing.push(requirement.label);
-    if (requirement.field === "professionalRegistration" && !values.registrationNumber && !values.licenceNumber) {
+    if (requirement.field === "legalName" && !credentialProvided(values.legalName)) missing.push(requirement.label);
+    if (requirement.field === "abn" && !credentialProvided(values.abn)) missing.push(requirement.label);
+    if (requirement.field === "licence" && !credentialProvided(values.licenceNumber)) missing.push(requirement.label);
+    if (
+      requirement.field === "professionalRegistration" &&
+      !credentialProvided(values.registrationNumber) &&
+      !credentialProvided(values.licenceNumber)
+    ) {
       missing.push(requirement.label);
     }
     if (
       requirement.field === "medicalRegistration" &&
-      (!values.registrationBody || !values.registrationNumber || !values.registrationProfession)
+      (!credentialProvided(values.registrationBody) ||
+        !credentialProvided(values.registrationNumber) ||
+        !credentialProvided(values.registrationProfession))
     ) {
       missing.push(requirement.label);
     }
-    if (requirement.field === "medicareProvider" && !values.medicareProviderNumber) missing.push(requirement.label);
-    if (requirement.field === "publicLiability" && (!values.publicLiabilityInsurer || !values.publicLiabilityPolicy)) {
+    if (requirement.field === "medicareProvider" && !credentialProvided(values.medicareProviderNumber)) {
       missing.push(requirement.label);
     }
-    if (requirement.field === "hbcf" && !values.hbcfProvider) missing.push(requirement.label);
+    if (
+      requirement.field === "publicLiability" &&
+      (!credentialProvided(values.publicLiabilityInsurer) || !credentialProvided(values.publicLiabilityPolicy))
+    ) {
+      missing.push(requirement.label);
+    }
+    if (requirement.field === "hbcf" && !credentialProvided(values.hbcfProvider)) missing.push(requirement.label);
     if (
       requirement.field === "qualification" &&
-      (!values.qualificationName || !values.qualificationNumber || !values.qualificationInstitution)
+      (!credentialProvided(values.qualificationName) ||
+        !credentialProvided(values.qualificationNumber) ||
+        !credentialProvided(values.qualificationInstitution))
     ) {
       missing.push(requirement.label);
     }
-    if (requirement.field === "ndisScreening" && !values.ndisScreeningNumber) missing.push(requirement.label);
-    if (requirement.field === "wwcc" && !values.wwccNumber) missing.push(requirement.label);
-    if (requirement.field === "policeCheck" && !values.policeCheckReference) missing.push(requirement.label);
+    if (requirement.field === "ndisScreening" && !credentialProvided(values.ndisScreeningNumber)) {
+      missing.push(requirement.label);
+    }
+    if (requirement.field === "wwcc" && !credentialProvided(values.wwccNumber)) missing.push(requirement.label);
+    if (requirement.field === "policeCheck" && !credentialProvided(values.policeCheckReference)) {
+      missing.push(requirement.label);
+    }
     if (
       requirement.field === "professionalIndemnity" &&
-      (!values.professionalIndemnityInsurer || !values.professionalIndemnityPolicy)
+      (!credentialProvided(values.professionalIndemnityInsurer) || !credentialProvided(values.professionalIndemnityPolicy))
     ) {
       missing.push(requirement.label);
     }
-    if (requirement.field === "whiteCard" && !values.whiteCardNumber) missing.push(requirement.label);
-    if (requirement.field === "arcLicence" && !values.arcLicenceNumber) missing.push(requirement.label);
-    if (requirement.field === "practisingCertificate" && !values.practisingCertificateNumber) missing.push(requirement.label);
-    if (requirement.field === "tpbRegistration" && !values.tpbRegistrationNumber) missing.push(requirement.label);
-    if (requirement.field === "afsl" && !values.afslNumber) missing.push(requirement.label);
-    if (requirement.field === "creditLicence" && !values.creditLicenceNumber) missing.push(requirement.label);
-    if (requirement.field === "rtoNumber" && !values.rtoNumber) missing.push(requirement.label);
-    if (requirement.field === "trainerCredential" && (!values.trainerCredentialName || !values.trainerCredentialNumber)) {
+    if (requirement.field === "whiteCard" && !credentialProvided(values.whiteCardNumber)) missing.push(requirement.label);
+    if (requirement.field === "arcLicence" && !credentialProvided(values.arcLicenceNumber)) missing.push(requirement.label);
+    if (requirement.field === "practisingCertificate" && !credentialProvided(values.practisingCertificateNumber)) {
       missing.push(requirement.label);
     }
-    if (requirement.field === "trainingScope" && !values.trainingScope) missing.push(requirement.label);
-    if (requirement.field === "foodRegistration" && !values.foodRegistrationNumber) missing.push(requirement.label);
+    if (requirement.field === "tpbRegistration" && !credentialProvided(values.tpbRegistrationNumber)) {
+      missing.push(requirement.label);
+    }
+    if (requirement.field === "afsl" && !credentialProvided(values.afslNumber)) missing.push(requirement.label);
+    if (requirement.field === "creditLicence" && !credentialProvided(values.creditLicenceNumber)) {
+      missing.push(requirement.label);
+    }
+    if (requirement.field === "rtoNumber" && !credentialProvided(values.rtoNumber)) missing.push(requirement.label);
+    if (
+      requirement.field === "trainerCredential" &&
+      (!credentialProvided(values.trainerCredentialName) || !credentialProvided(values.trainerCredentialNumber))
+    ) {
+      missing.push(requirement.label);
+    }
+    if (requirement.field === "trainingScope" && !credentialProvided(values.trainingScope)) missing.push(requirement.label);
+    if (requirement.field === "foodRegistration" && !credentialProvided(values.foodRegistrationNumber)) {
+      missing.push(requirement.label);
+    }
+    if (
+      requirement.field === "workersComp" &&
+      (!credentialProvided(values.workersCompInsurer) || !credentialProvided(values.workersCompPolicy))
+    ) {
+      missing.push(requirement.label);
+    }
   }
   return missing;
 }

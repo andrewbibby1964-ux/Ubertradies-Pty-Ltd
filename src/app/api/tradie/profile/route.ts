@@ -1,6 +1,6 @@
 import { withRole, readJson } from "@/lib/api";
 import { countryForRegion, currencyForRegion, isActiveRegion, isTradeSlug } from "@/lib/constants";
-import { credentialsForTrades, missingCredentialLabels } from "@/lib/credentials";
+import { isNotApplicable, missingProfileDetails, NOT_APPLICABLE } from "@/lib/credentials";
 import { isSupportedCountry, isWorkMode, normalizeCountry } from "@/lib/geo";
 import { withTransaction } from "@/lib/db";
 import { getTradieByUserId } from "@/lib/queries";
@@ -103,15 +103,13 @@ export async function PUT(request: Request) {
     const workersCompInsurer = cleanText(body.workersCompInsurer, 80) || null;
     const workersCompPolicy = cleanText(body.workersCompPolicy, 80) || null;
     const websiteRaw = typeof body.websiteUrl === "string" ? body.websiteUrl.trim() : "";
-    const websiteUrl = websiteRaw ? cleanWebsite(websiteRaw) : null;
+    const websiteUrl = isNotApplicable(websiteRaw) ? NOT_APPLICABLE : websiteRaw ? cleanWebsite(websiteRaw) : null;
     if (websiteRaw && !websiteUrl) {
-      return jsonError("Enter a valid website address, such as https://example.com.");
+      return jsonError("Enter a valid website address, such as https://example.com, or mark the website N/A.");
     }
     const submitDocuments = body.submitDocuments === true;
-    const requirements = credentialsForTrades(trades);
-    const needsTradeLicence = requirements.some((item) => item.field === "licence");
-    const licenceNumberToSave = needsTradeLicence ? licenceNumber : null;
-    const licenceTypeToSave = needsTradeLicence ? licenceType : null;
+    const licenceNumberToSave = licenceNumber;
+    const licenceTypeToSave = licenceType;
 
     if (!businessName || trades.length === 0 || regions.length === 0) {
       return jsonError(
@@ -121,7 +119,8 @@ export async function PUT(request: Request) {
     if (profileCountry && !isSupportedCountry(profileCountry) && !isActiveRegion(profileCountry)) {
       return jsonError("Choose a supported country, or Remote, Cross-Border, or International.");
     }
-    const missing = missingCredentialLabels(trades, {
+    const missing = missingProfileDetails({
+      websiteUrl,
       legalName,
       abn,
       licenceType,
@@ -157,7 +156,9 @@ export async function PUT(request: Request) {
       workersCompPolicy,
     });
     if (missing.length > 0) {
-      return jsonError(`Add the required details for the selected categories: ${missing.join(", ")}.`);
+      return jsonError(
+        `Provide each listed detail, or mark it N/A if it does not apply to this person, company, or business: ${missing.join(", ")}.`,
+      );
     }
 
     const existing = await getTradieByUserId(user.id);

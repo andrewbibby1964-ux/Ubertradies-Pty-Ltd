@@ -3,7 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ACTIVE_REGIONS, AVAILABILITY, CATEGORY_GROUPS, TRADES } from "@/lib/constants";
-import { credentialsForTrades } from "@/lib/credentials";
+import { credentialsForTrades, isNotApplicable, NOT_APPLICABLE } from "@/lib/credentials";
 import { COUNTRIES, SPECIAL_LOCATIONS, WORK_MODES } from "@/lib/geo";
 import { LOCALES } from "@/lib/i18n/locales";
 import type { TradieProfile } from "@/lib/types";
@@ -17,6 +17,8 @@ export default function TradieProfilePage() {
   const [selectedTrades, setSelectedTrades] = useState<string[]>([]);
   const [contactPhone, setContactPhone] = useState("");
   const [contactEmail, setContactEmail] = useState("");
+  const [websiteNa, setWebsiteNa] = useState(false);
+  const [websiteUrl, setWebsiteUrl] = useState("");
 
   useEffect(() => {
     fetch("/api/auth/me")
@@ -36,6 +38,8 @@ export default function TradieProfilePage() {
         const payload = await res.json();
         setProfile(payload.profile);
         setSelectedTrades(payload.profile?.trades ?? []);
+        setWebsiteNa(isNotApplicable(payload.profile?.website_url));
+        setWebsiteUrl(isNotApplicable(payload.profile?.website_url) ? "" : payload.profile?.website_url || "");
         setReady(true);
       });
   }, [router]);
@@ -109,7 +113,7 @@ export default function TradieProfilePage() {
         foodRegistrationNumber: form.get("foodRegistrationNumber"),
         workersCompInsurer: form.get("workersCompInsurer"),
         workersCompPolicy: form.get("workersCompPolicy"),
-        websiteUrl: form.get("websiteUrl"),
+        websiteUrl: websiteNa ? NOT_APPLICABLE : form.get("websiteUrl"),
         professionalIndemnityInsurer: form.get("professionalIndemnityInsurer"),
         professionalIndemnityPolicy: form.get("professionalIndemnityPolicy"),
         submitDocuments: form.get("submitDocuments") === "on",
@@ -179,11 +183,23 @@ export default function TradieProfilePage() {
             type="text"
             inputMode="url"
             placeholder="https://example.com"
-            defaultValue={profile?.website_url || ""}
+            required={!websiteNa}
+            value={websiteNa ? NOT_APPLICABLE : websiteUrl}
+            disabled={websiteNa}
+            onChange={(event) => setWebsiteUrl(event.target.value)}
           />
           <span className="muted text-sm leading-6">
-            Clients see this website only after they pay for the quote. It stays hidden on the public listing.
+            Clients see this website only after they pay for the quote. It stays hidden on the public listing. Enter the
+            website, or mark N/A if this person, company, or business does not have one.
           </span>
+        </label>
+        <label className="flex items-center gap-2 text-sm">
+          <input
+            type="checkbox"
+            checked={websiteNa}
+            onChange={(event) => setWebsiteNa(event.target.checked)}
+          />
+          N/A — website not applicable to this person, company, or business
         </label>
         {selectedTrades.includes("landscaping-pools") ? (
           <p className="muted text-sm leading-6">
@@ -332,30 +348,29 @@ export default function TradieProfilePage() {
 function CredentialFields({ profile, trades }: { profile: TradieProfile | null; trades: string[] }) {
   const requirements = credentialsForTrades(trades);
   const needed = new Set(requirements.map((item) => item.field));
-  const showTradeLicence = needed.has("licence") || trades.length === 0;
+  const showTradeLicence = true;
   const showProfessionalRegistration = needed.has("professionalRegistration");
-  const showLicence = showTradeLicence || showProfessionalRegistration;
-  const showPublicLiability = needed.has("publicLiability") || trades.length === 0;
-  const showHbcf = needed.has("hbcf");
-  const showQualification = needed.has("qualification");
-  const showMedical = needed.has("medicalRegistration");
-  const showMedicare = needed.has("medicareProvider");
-  const showNdis = needed.has("ndisScreening");
-  const showWwcc = needed.has("wwcc");
-  const showPolice = needed.has("policeCheck");
-  const showIndemnity = needed.has("professionalIndemnity");
-  const showWhiteCard = needed.has("whiteCard");
-  const showArc = needed.has("arcLicence");
-  const showPractising = needed.has("practisingCertificate");
-  const showTpb = needed.has("tpbRegistration");
-  const showAfsl = needed.has("afsl");
-  const showCredit = needed.has("creditLicence");
-  const showRto = needed.has("rtoNumber");
-  const showTrainerCredential = needed.has("trainerCredential");
-  const showTrainingScope = needed.has("trainingScope");
-  const showFood = needed.has("foodRegistration");
-  const showWorkersComp = needed.has("workersComp");
-  const qualificationRequired = requirements.some((item) => item.field === "qualification" && item.required);
+  const showLicence = true;
+  const showPublicLiability = true;
+  const showHbcf = true;
+  const showQualification = true;
+  const showMedical = true;
+  const showMedicare = true;
+  const showNdis = true;
+  const showWwcc = true;
+  const showPolice = true;
+  const showIndemnity = true;
+  const showWhiteCard = true;
+  const showArc = true;
+  const showPractising = true;
+  const showTpb = true;
+  const showAfsl = true;
+  const showCredit = true;
+  const showRto = true;
+  const showTrainerCredential = true;
+  const showTrainingScope = true;
+  const showFood = true;
+  const showWorkersComp = true;
 
   return (
     <section className="grid gap-4">
@@ -364,7 +379,8 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
         <p className="muted text-sm mt-2 leading-6">
           These details are listed so a client or operator can cross-check the official register. Uber Tradies records
           what you supply. It does not automatically verify a licence, registration, ABN, qualification, or insurance
-          policy.
+          policy. Provide every item in this section, or mark it N/A if it does not apply to this person, company, or
+          business.
         </p>
       </div>
       {requirements.length > 0 ? (
@@ -372,7 +388,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
           {requirements.map((item) => (
             <li key={`${item.field}-${item.label}`}>
               <strong>{item.label}</strong>
-              {item.required ? " — required" : " — if it applies"}
+              {" — provide or mark N/A"}
               <span className="muted"> · {item.note}</span>
             </li>
           ))}
@@ -380,8 +396,9 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       ) : null}
       <label className="field">
         <span>ABN or business registration</span>
-        <input className="input" name="abn" required defaultValue={profile?.abn || ""} />
+        <input className="input" name="abn" defaultValue={profile?.abn || ""} />
       </label>
+      <NaToggle names={["abn"]} active={isNotApplicable(profile?.abn)} />
       {showLicence ? (
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="field">
@@ -409,7 +426,6 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
             <input
               className="input"
               name="licenceNumber"
-              required={needed.has("licence") || needed.has("professionalRegistration")}
               defaultValue={
                 showProfessionalRegistration && !showTradeLicence
                   ? profile?.registration_number || ""
@@ -424,6 +440,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
           <input type="hidden" name="licenceNumber" value={profile?.licence_number || ""} />
         </>
       )}
+      <NaToggle names={["licenceType", "licenceNumber"]} active={isNotApplicable(profile?.licence_number)} />
       {showPublicLiability ? (
         <fieldset className="grid gap-3">
           <legend className="label mb-2">Public and products liability</legend>
@@ -433,7 +450,6 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               <input
                 className="input"
                 name="publicLiabilityInsurer"
-                required={needed.has("publicLiability")}
                 defaultValue={profile?.public_liability_insurer || profile?.insurance_provider || ""}
               />
             </label>
@@ -442,7 +458,6 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               <input
                 className="input"
                 name="publicLiabilityPolicy"
-                required={needed.has("publicLiability")}
                 defaultValue={profile?.public_liability_policy || profile?.insurance_policy || ""}
               />
             </label>
@@ -456,6 +471,10 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               />
             </label>
           </div>
+          <NaToggle
+            names={["publicLiabilityInsurer", "publicLiabilityPolicy"]}
+            active={isNotApplicable(profile?.public_liability_insurer || profile?.insurance_provider)}
+          />
         </fieldset>
       ) : (
         <>
@@ -480,19 +499,20 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
         <fieldset className="grid gap-3">
           <legend className="label mb-2">HBCF for jobs over $20,000</legend>
           <p className="muted text-sm leading-6">
-            List the Home Building Compensation Fund provider now. The HBCF policy number is required when you quote a
-            residential job over $20,000.
+            List the Home Building Compensation Fund provider and policy number, or mark N/A. The policy number is also
+            needed when quoting a residential job over $20,000 unless HBCF is N/A.
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="field">
               <span>HBCF provider</span>
-              <input className="input" name="hbcfProvider" required defaultValue={profile?.hbcf_provider || ""} />
+              <input className="input" name="hbcfProvider" defaultValue={profile?.hbcf_provider || ""} />
             </label>
             <label className="field">
-              <span>HBCF policy number, if you already have one</span>
+              <span>HBCF policy number</span>
               <input className="input" name="hbcfPolicy" defaultValue={profile?.hbcf_policy || ""} />
             </label>
           </div>
+          <NaToggle names={["hbcfProvider", "hbcfPolicy"]} active={isNotApplicable(profile?.hbcf_provider)} />
         </fieldset>
       ) : (
         <>
@@ -513,7 +533,6 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               <input
                 className="input"
                 name="registrationBody"
-                required
                 placeholder="Ahpra or local medical register"
                 defaultValue={profile?.registration_body || ""}
               />
@@ -523,7 +542,6 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               <input
                 className="input"
                 name="registrationProfession"
-                required
                 placeholder="Registered nurse, medical practitioner, physiotherapist"
                 defaultValue={profile?.registration_profession || ""}
               />
@@ -533,7 +551,6 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               <input
                 className="input"
                 name="registrationNumber"
-                required
                 defaultValue={profile?.registration_number || ""}
               />
             </label>
@@ -547,6 +564,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               />
             </label>
           </div>
+          <NaToggle names={["registrationBody", "registrationProfession", "registrationNumber"]} />
         </fieldset>
       ) : (
         <>
@@ -558,13 +576,13 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       )}
       {showMedicare ? (
         <label className="field">
-          <span>Medicare provider number{needed.has("medicareProvider") && requirements.some((item) => item.field === "medicareProvider" && item.required) ? "" : " (if you have one)"}</span>
+          <span>Medicare provider number</span>
           <input
             className="input"
             name="medicareProviderNumber"
-            required={requirements.some((item) => item.field === "medicareProvider" && item.required)}
             defaultValue={profile?.medicare_provider_number || ""}
           />
+          <NaToggle names={["medicareProviderNumber"]} />
         </label>
       ) : (
         <input type="hidden" name="medicareProviderNumber" value={profile?.medicare_provider_number || ""} />
@@ -578,7 +596,6 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               <input
                 className="input"
                 name="qualificationName"
-                required={qualificationRequired}
                 defaultValue={profile?.qualification_name || ""}
               />
             </label>
@@ -587,7 +604,6 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               <input
                 className="input"
                 name="qualificationInstitution"
-                required={qualificationRequired}
                 defaultValue={profile?.qualification_institution || ""}
               />
             </label>
@@ -596,11 +612,11 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               <input
                 className="input"
                 name="qualificationNumber"
-                required={qualificationRequired}
                 defaultValue={profile?.qualification_number || ""}
               />
             </label>
           </div>
+          <NaToggle names={["qualificationName", "qualificationInstitution", "qualificationNumber"]} />
         </fieldset>
       ) : (
         <>
@@ -613,7 +629,8 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="field">
             <span>NDIS Worker Screening Check number</span>
-            <input className="input" name="ndisScreeningNumber" required defaultValue={profile?.ndis_screening_number || ""} />
+            <input className="input" name="ndisScreeningNumber" defaultValue={profile?.ndis_screening_number || ""} />
+            <NaToggle names={["ndisScreeningNumber"]} />
           </label>
           <label className="field">
             <span>NDIS screening expiry</span>
@@ -635,7 +652,8 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="field">
             <span>Working With Children Check number</span>
-            <input className="input" name="wwccNumber" required defaultValue={profile?.wwcc_number || ""} />
+            <input className="input" name="wwccNumber" defaultValue={profile?.wwcc_number || ""} />
+            <NaToggle names={["wwccNumber"]} />
           </label>
           <label className="field">
             <span>Working With Children Check expiry</span>
@@ -651,7 +669,8 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       {showPolice ? (
         <label className="field">
           <span>National Police Check reference</span>
-          <input className="input" name="policeCheckReference" required defaultValue={profile?.police_check_reference || ""} />
+          <input className="input" name="policeCheckReference" defaultValue={profile?.police_check_reference || ""} />
+          <NaToggle names={["policeCheckReference"]} />
         </label>
       ) : (
         <input type="hidden" name="policeCheckReference" value={profile?.police_check_reference || ""} />
@@ -659,7 +678,8 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       {showWhiteCard ? (
         <label className="field">
           <span>White card number</span>
-          <input className="input" name="whiteCardNumber" required defaultValue={profile?.white_card_number || ""} />
+          <input className="input" name="whiteCardNumber" defaultValue={profile?.white_card_number || ""} />
+          <NaToggle names={["whiteCardNumber"]} />
         </label>
       ) : (
         <input type="hidden" name="whiteCardNumber" value={profile?.white_card_number || ""} />
@@ -667,7 +687,8 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       {showArc ? (
         <label className="field">
           <span>ARC refrigerant handling licence number</span>
-          <input className="input" name="arcLicenceNumber" required defaultValue={profile?.arc_licence_number || ""} />
+          <input className="input" name="arcLicenceNumber" defaultValue={profile?.arc_licence_number || ""} />
+          <NaToggle names={["arcLicenceNumber"]} />
         </label>
       ) : (
         <input type="hidden" name="arcLicenceNumber" value={profile?.arc_licence_number || ""} />
@@ -678,9 +699,9 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
           <input
             className="input"
             name="practisingCertificateNumber"
-            required
             defaultValue={profile?.practising_certificate_number || ""}
           />
+          <NaToggle names={["practisingCertificateNumber"]} />
         </label>
       ) : (
         <input type="hidden" name="practisingCertificateNumber" value={profile?.practising_certificate_number || ""} />
@@ -688,7 +709,8 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       {showTpb ? (
         <label className="field">
           <span>Tax Practitioners Board registration number</span>
-          <input className="input" name="tpbRegistrationNumber" required defaultValue={profile?.tpb_registration_number || ""} />
+          <input className="input" name="tpbRegistrationNumber" defaultValue={profile?.tpb_registration_number || ""} />
+          <NaToggle names={["tpbRegistrationNumber"]} />
         </label>
       ) : (
         <input type="hidden" name="tpbRegistrationNumber" value={profile?.tpb_registration_number || ""} />
@@ -696,7 +718,8 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       {showAfsl ? (
         <label className="field">
           <span>AFSL or authorised representative number</span>
-          <input className="input" name="afslNumber" required defaultValue={profile?.afsl_number || ""} />
+          <input className="input" name="afslNumber" defaultValue={profile?.afsl_number || ""} />
+          <NaToggle names={["afslNumber"]} />
         </label>
       ) : (
         <input type="hidden" name="afslNumber" value={profile?.afsl_number || ""} />
@@ -704,7 +727,8 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       {showCredit ? (
         <label className="field">
           <span>Australian Credit Licence or credit representative number</span>
-          <input className="input" name="creditLicenceNumber" required defaultValue={profile?.credit_licence_number || ""} />
+          <input className="input" name="creditLicenceNumber" defaultValue={profile?.credit_licence_number || ""} />
+          <NaToggle names={["creditLicenceNumber"]} />
         </label>
       ) : (
         <input type="hidden" name="creditLicenceNumber" value={profile?.credit_licence_number || ""} />
@@ -713,14 +737,13 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
         <label className="field">
           <span>
             RTO or training provider number
-            {requirements.some((item) => item.field === "rtoNumber" && item.required) ? "" : " (if nationally recognised training)"}
           </span>
           <input
             className="input"
             name="rtoNumber"
-            required={requirements.some((item) => item.field === "rtoNumber" && item.required)}
             defaultValue={profile?.rto_number || ""}
           />
+          <NaToggle names={["rtoNumber"]} />
         </label>
       ) : (
         <input type="hidden" name="rtoNumber" value={profile?.rto_number || ""} />
@@ -732,7 +755,6 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
             <input
               className="input"
               name="trainerCredentialName"
-              required
               placeholder="TAE40122 Certificate IV in Training and Assessment"
               defaultValue={profile?.trainer_credential_name || ""}
             />
@@ -742,10 +764,10 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
             <input
               className="input"
               name="trainerCredentialNumber"
-              required
               defaultValue={profile?.trainer_credential_number || ""}
             />
           </label>
+          <NaToggle names={["trainerCredentialName", "trainerCredentialNumber"]} />
         </div>
       ) : (
         <>
@@ -759,9 +781,9 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
           <textarea
             className="input min-h-24"
             name="trainingScope"
-            required
             defaultValue={profile?.training_scope || ""}
           />
+          <NaToggle names={["trainingScope"]} />
         </label>
       ) : (
         <input type="hidden" name="trainingScope" value={profile?.training_scope || ""} />
@@ -772,9 +794,9 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
           <input
             className="input"
             name="foodRegistrationNumber"
-            required
             defaultValue={profile?.food_registration_number || ""}
           />
+          <NaToggle names={["foodRegistrationNumber"]} />
         </label>
       ) : (
         <input type="hidden" name="foodRegistrationNumber" value={profile?.food_registration_number || ""} />
@@ -792,6 +814,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               <input className="input" name="workersCompPolicy" defaultValue={profile?.workers_comp_policy || ""} />
             </label>
           </div>
+          <NaToggle names={["workersCompInsurer", "workersCompPolicy"]} />
         </fieldset>
       ) : (
         <>
@@ -808,7 +831,6 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               <input
                 className="input"
                 name="professionalIndemnityInsurer"
-                required
                 defaultValue={profile?.professional_indemnity_insurer || ""}
               />
             </label>
@@ -817,11 +839,11 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               <input
                 className="input"
                 name="professionalIndemnityPolicy"
-                required
                 defaultValue={profile?.professional_indemnity_policy || ""}
               />
             </label>
           </div>
+          <NaToggle names={["professionalIndemnityInsurer", "professionalIndemnityPolicy"]} />
         </fieldset>
       ) : (
         <>
@@ -834,5 +856,28 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
         </>
       )}
     </section>
+  );
+}
+
+function NaToggle({ names, active = false }: { names: string[]; active?: boolean }) {
+  return (
+    <label className="flex items-center gap-2 text-sm">
+      <input
+        type="checkbox"
+        defaultChecked={active}
+        onChange={(event) => {
+          const form = event.currentTarget.form;
+          if (!form) return;
+          for (const name of names) {
+            const field = form.elements.namedItem(name);
+            if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
+              if (event.currentTarget.checked) field.value = NOT_APPLICABLE;
+              else if (isNotApplicable(field.value)) field.value = "";
+            }
+          }
+        }}
+      />
+      N/A — not applicable to this person, company, or business
+    </label>
   );
 }
