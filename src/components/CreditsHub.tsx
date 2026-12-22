@@ -10,7 +10,7 @@ import {
   formatCreditMoney,
   type CreditCurrency,
 } from "@/lib/credits";
-import { OPERATOR } from "@/lib/entity";
+import { OPERATOR, WORLDWIDE_LISTING_MODELS_NOTICE } from "@/lib/entity";
 
 type LedgerEntry = {
   id: string;
@@ -127,15 +127,16 @@ export function CreditsHub({
           building lead, including landscaping and pool work, uses 2 credits. Payments are billed in AUD or NZD through
           Stripe Checkout. Sample jobs, sample quotes, and demo accounts are never charged.
         </p>
+        <p>{WORLDWIDE_LISTING_MODELS_NOTICE}</p>
       </div>
 
       <section className="card p-6">
         <h2 className="text-2xl">Tradies, tradesmen, and builders</h2>
         <p className="muted mt-2 leading-7">
-          Trade businesses use a directory and lead model. A customer posts a job, matching tradies, tradesmen, and
-          builders see the lead, and up to 3 businesses can accept it unless the client asks for more. Accepting a lead
-          uses credits, unless the business has paid advertising. The business profile appears in the directory. Uber
-          Tradies does not take a commission on the job.
+          Trade businesses use a directory and lead model in every region, including Australia. A customer posts a job,
+          matching tradies, tradesmen, and builders see the lead, and up to 3 businesses can accept it unless the client
+          asks for more. Accepting a lead uses credits, unless the business has paid advertising. The business profile
+          appears in the directory. Uber Tradies does not take a commission on the job.
         </p>
       </section>
 
@@ -143,9 +144,9 @@ export function CreditsHub({
         <h2 className="text-2xl">Professional listings and other providers</h2>
         <p className="muted mt-2 leading-7">
           Doctors, lawyers, accountants, engineers, trainers, NDIS providers, and other non-trade listings use a
-          directory model. The profile is listed so clients can find it and send an enquiry. Responding to a live
-          enquiry uses the professional or educator connection fee, unless the provider has paid advertising. This is
-          separate from the trade lead model used by tradies, tradesmen, and builders.
+          directory model in every region, including Australia. The profile is listed so clients can find it and send an
+          enquiry. Responding to a live enquiry uses the professional or educator connection fee, unless the provider has
+          paid advertising. This is separate from the trade lead model used by tradies, tradesmen, and builders.
         </p>
       </section>
 

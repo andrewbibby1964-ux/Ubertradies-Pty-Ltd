@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Business advertising, pay per lead, and credit packs",
   description:
-    "Advertise a business for $1,200 plus GST with unlimited quotes and leads, or pay per lead or buy a credit pack through Stripe Checkout.",
+    "Advertise a business for $1,200 plus GST with unlimited quotes and leads, or pay per lead or buy a credit pack through Stripe Checkout. These options apply in every region, including Australia.",
   path: "/payments",
 });
 

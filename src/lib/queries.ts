@@ -1,4 +1,5 @@
 import { sql, sqlOne } from "./db";
+import { coversJobLocation } from "./geo";
 import type { Job, Message, Quote, Review, TradieCard, TradieProfile } from "./types";
 import { isUuid } from "./validate";
 
@@ -225,7 +226,37 @@ export async function listOpenJobs(filters: {
   }
   if (filters.matchingTradieId) {
     params.push(filters.matchingTradieId);
-    clauses.push(`exists (select 1 from tradie_trades tt where tt.tradie_id = $${params.length} and tt.trade_slug = j.trade_slug)`);
+    const tradieParam = params.length;
+    clauses.push(`exists (select 1 from tradie_trades tt where tt.tradie_id = $${tradieParam} and tt.trade_slug = j.trade_slug)`);
+    clauses.push(`(
+      exists (
+        select 1 from tradie_service_areas aa
+        where aa.tradie_id = $${tradieParam}
+          and (
+            aa.region = j.region
+            or (coalesce(j.country, '') <> '' and (aa.country = j.country or aa.region = j.country))
+            or aa.region in ('Remote', 'Cross-Border', 'International', 'Worldwide')
+            or aa.country in ('Remote', 'Cross-Border', 'International', 'Worldwide')
+          )
+      )
+      or exists (
+        select 1 from tradie_profiles mp
+        where mp.id = $${tradieParam}
+          and coalesce(j.country, '') <> ''
+          and mp.country = j.country
+      )
+      or (
+        (j.region in ('Remote', 'Cross-Border', 'International', 'Worldwide')
+          or j.country in ('Remote', 'Cross-Border', 'International', 'Worldwide'))
+        and exists (
+          select 1 from tradie_service_areas aa
+          where aa.tradie_id = $${tradieParam}
+            and (aa.region in ('Remote', 'Cross-Border', 'International', 'Worldwide')
+              or aa.country in ('Remote', 'Cross-Border', 'International', 'Worldwide')
+              or aa.region = j.region)
+        )
+      )
+    )`);
   }
   return sql<Job>(
     `select j.*, u.name as customer_name,
@@ -338,15 +369,35 @@ export async function marketplaceCounts() {
 }
 
 export async function tradieMatchesJob(tradieProfileId: string, job: Job): Promise<boolean> {
-  const row = await sqlOne<{ ok: number }>(
-    `select 1 as ok
+  const row = await sqlOne<{
+    listing_status: string;
+    country: string | null;
+    trades: string[] | null;
+    regions: string[] | null;
+    service_countries: string[] | null;
+  }>(
+    `select p.listing_status, p.country,
+            coalesce(array_agg(distinct t.trade_slug) filter (where t.trade_slug is not null), '{}') as trades,
+            coalesce(array_agg(distinct a.region) filter (where a.region is not null), '{}') as regions,
+            coalesce(array_agg(distinct a.country) filter (where a.country is not null), '{}') as service_countries
      from tradie_profiles p
+     left join tradie_trades t on t.tradie_id = p.id
+     left join tradie_service_areas a on a.tradie_id = p.id
      where p.id = $1
-       and p.listing_status = 'active'
-       and exists (select 1 from tradie_trades t where t.tradie_id = p.id and t.trade_slug = $2)`,
-    [tradieProfileId, job.trade_slug],
+     group by p.id`,
+    [tradieProfileId],
   );
-  return Boolean(row);
+  if (!row || row.listing_status !== "active") return false;
+  const trades = Array.isArray(row.trades) ? row.trades : [];
+  if (!trades.includes(job.trade_slug)) return false;
+  return coversJobLocation(
+    {
+      country: row.country,
+      regions: Array.isArray(row.regions) ? row.regions : [],
+      serviceCountries: Array.isArray(row.service_countries) ? row.service_countries : [],
+    },
+    { region: job.region, country: job.country },
+  );
 }
 
 export async function canAccessJob(job: Job, userId: string, role: string, tradieProfileId?: string | null): Promise<boolean> {

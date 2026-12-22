@@ -32,6 +32,7 @@ function NewJobForm() {
   const [ready, setReady] = useState(false);
   const [draft, setDraft] = useState<JobDraft | null>(null);
   const [region, setRegion] = useState("Sydney");
+  const [country, setCountry] = useState("Australia");
   const [accountRegion, setAccountRegion] = useState("Sydney");
   const [trade, setTrade] = useState<string>(TRADES[0].slug);
   const [budgetMax, setBudgetMax] = useState("");
@@ -57,6 +58,7 @@ function NewJobForm() {
           if (typeof data.user.region === "string" && isActiveRegion(data.user.region)) {
             setAccountRegion(data.user.region);
             setRegion(data.user.region);
+            setCountry(countryForRegion(data.user.region) || "Australia");
           }
           setDemo(Boolean(data.user.isDemo));
           setReady(true);
@@ -78,7 +80,10 @@ function NewJobForm() {
     try {
       const parsed = JSON.parse(raw) as JobDraft;
       setDraft(parsed);
-      if (parsed.region) setRegion(parsed.region);
+      if (parsed.region) {
+        setRegion(parsed.region);
+        setCountry(countryForRegion(parsed.region) || "Australia");
+      }
       if (parsed.trade) setTrade(parsed.trade);
     } catch {
       sessionStorage.removeItem("ut_job_draft");
@@ -221,7 +226,10 @@ function NewJobForm() {
           <LocationFields
             defaultCountry={countryForRegion(draft?.region || accountRegion) || "Australia"}
             defaultRegion={draft?.region || accountRegion}
-            onRegionChange={(nextRegion) => setRegion(nextRegion)}
+            onRegionChange={(nextRegion, nextCountry) => {
+              setRegion(nextRegion);
+              setCountry(nextCountry);
+            }}
           />
           <label className="field">
             <span>Description</span>
@@ -280,10 +288,10 @@ function NewJobForm() {
           <p className="muted text-sm leading-6">
             Each job accepts up to 3 quotes unless you ask for more. Providers are told about this limit.
           </p>
-          {jobNeedsHbcf(trade, null, budgetMax ? Number(budgetMax) : null) ? (
+          {jobNeedsHbcf(trade, null, budgetMax ? Number(budgetMax) : null, null, { country, region }) ? (
             <p className="notice text-sm leading-6">
-              Residential building jobs over $20,000 need Home Building Compensation Fund cover. Check that the provider
-              lists the HBCF provider, and the HBCF policy number for this job, before work starts.
+              Australian residential building jobs over $20,000 need Home Building Compensation Fund cover. Check that
+              the provider lists the HBCF provider, and the HBCF policy number for this job, before work starts.
             </p>
           ) : null}
           <button className="btn btn-primary" type="submit" disabled={intent === "contact" && !demo && !paidPack}>

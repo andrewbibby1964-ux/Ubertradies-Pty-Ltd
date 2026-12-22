@@ -1,4 +1,4 @@
-import { TRADES } from "./constants";
+import { countryForRegion, isAustralianRegion, TRADES } from "./constants";
 
 export const HBCF_JOB_THRESHOLD = 20000;
 export const NOT_APPLICABLE = "N/A";
@@ -219,7 +219,7 @@ export function credentialsForTrades(trades: readonly string[]): CredentialRequi
       field: "hbcf",
       label: "HBCF provider",
       required: true,
-      note: "List the Home Building Compensation Fund provider. The HBCF policy number is required when quoting a residential job over $20,000.",
+      note: "In Australia, list the Home Building Compensation Fund provider. Outside Australia, mark N/A if this cover does not apply. The HBCF policy number is required when quoting an Australian residential job over $20,000.",
     });
   }
 
@@ -433,13 +433,21 @@ function uniqueRequirements(requirements: CredentialRequirement[]): CredentialRe
   });
 }
 
+export function jobIsAustralian(country?: string | null, region?: string | null): boolean {
+  const nation = (country ?? "").trim() || countryForRegion(region);
+  if (nation === "Australia") return true;
+  return Boolean(region && isAustralianRegion(region));
+}
+
 export function jobNeedsHbcf(
   trade: string,
   budgetMin?: number | null,
   budgetMax?: number | null,
   quotePrice?: number | null,
+  location?: { country?: string | null; region?: string | null },
 ): boolean {
   if (!HBCF_TRADES.has(trade)) return false;
+  if (location && !jobIsAustralian(location.country, location.region)) return false;
   const high = Math.max(budgetMin ?? 0, budgetMax ?? 0, quotePrice ?? 0);
   return high > HBCF_JOB_THRESHOLD;
 }
@@ -450,8 +458,9 @@ export function missingHbcfForJob(
   budgetMax: number | null | undefined,
   quotePrice: number | null | undefined,
   values: Pick<CredentialValues, "hbcfProvider" | "hbcfPolicy">,
+  location?: { country?: string | null; region?: string | null },
 ): string[] {
-  if (!jobNeedsHbcf(trade, budgetMin, budgetMax, quotePrice)) return [];
+  if (!jobNeedsHbcf(trade, budgetMin, budgetMax, quotePrice, location)) return [];
   const missing: string[] = [];
   if (!credentialProvided(values.hbcfProvider)) missing.push("HBCF provider");
   if (!credentialProvided(values.hbcfPolicy)) missing.push("HBCF policy number");

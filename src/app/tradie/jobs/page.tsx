@@ -62,8 +62,8 @@ export default function TradieJobsPage() {
       <h1 className="text-4xl">{listingModel === "directory" ? "Client enquiries" : "Job leads"}</h1>
       <p className="muted mt-2 leading-7">
         {listingModel === "directory"
-          ? "Professional listings and other non-trade providers use a directory model. Clients find the listing, then send an enquiry. Review the enquiry, then respond and quote."
-          : "Matching leads for tradies, tradesmen, and builders in your categories and service areas. Review the job, then accept the lead and quote. Each lead can be accepted by up to 3 businesses unless the client asks for more."}{" "}
+          ? "Professional listings and other non-trade providers use a directory model in every region, including Australia. Clients find the listing, then send an enquiry. Review the enquiry, then respond and quote."
+          : "Matching leads for tradies, tradesmen, and builders in your categories and service areas, in Australia and every other live region. Review the job, then accept the lead and quote. Each lead can be accepted by up to 3 businesses unless the client asks for more."}{" "}
         {advertising
           ? " Business advertising covers unlimited leads."
           : listingModel === "directory"

@@ -72,10 +72,11 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
         job.budget_max ? Number(job.budget_max) : null,
         price,
         { hbcfProvider: profile.hbcf_provider, hbcfPolicy },
+        { country: job.country, region: job.region },
       );
       if (missingHbcf.length > 0) {
         return jsonError(
-          `This job is over $20,000 and needs Home Building Compensation Fund cover. Add the ${missingHbcf.join(" and ")} before quoting.`,
+          `This Australian job is over $20,000 and needs Home Building Compensation Fund cover. Add the ${missingHbcf.join(" and ")} before quoting.`,
         );
       }
     }

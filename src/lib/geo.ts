@@ -339,6 +339,38 @@ export function isRemoteWorkMode(value: string | null | undefined): boolean {
   return value === "remote" || value === "cross_border" || value === "international" || value === "hybrid";
 }
 
+export function isWorldwideCoverage(value: string | null | undefined): boolean {
+  return isSpecialLocation(value);
+}
+
+export function coversJobLocation(
+  provider: {
+    country?: string | null;
+    regions?: readonly string[] | null;
+    serviceCountries?: readonly string[] | null;
+  },
+  job: { region?: string | null; country?: string | null },
+): boolean {
+  const jobRegion = (job.region ?? "").trim();
+  const jobCountry = normalizeCountry(job.country) || (job.country ?? "").trim();
+  const providerCountry = normalizeCountry(provider.country) || (provider.country ?? "").trim();
+  const regions = provider.regions ?? [];
+  const serviceCountries = provider.serviceCountries ?? [];
+
+  if (regions.some((region) => isWorldwideCoverage(region)) || serviceCountries.some((country) => isWorldwideCoverage(country))) {
+    return true;
+  }
+  if (isWorldwideCoverage(providerCountry)) return true;
+  if (jobRegion && regions.includes(jobRegion)) return true;
+  if (jobCountry && (providerCountry === jobCountry || serviceCountries.includes(jobCountry) || regions.includes(jobCountry))) {
+    return true;
+  }
+  if (isWorldwideCoverage(jobRegion) || isWorldwideCoverage(jobCountry)) {
+    return regions.some((region) => isWorldwideCoverage(region) || region === jobRegion) || isWorldwideCoverage(providerCountry);
+  }
+  return false;
+}
+
 export function locationLabel(input: {
   suburb?: string | null;
   region?: string | null;

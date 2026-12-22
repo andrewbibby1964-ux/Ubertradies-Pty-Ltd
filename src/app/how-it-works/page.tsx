@@ -3,7 +3,7 @@ import { CustomerInformationForm } from "@/components/CustomerInformationForm";
 import { FourStepRoute } from "@/components/FourStepRoute";
 import { RoleDistinctions } from "@/components/RoleDistinctions";
 import { StartingPoints } from "@/components/StartingPoints";
-import { LIVE_MARKETPLACE_NOTICE, MARKETPLACE_DISCLAIMER } from "@/lib/entity";
+import { LIVE_MARKETPLACE_NOTICE, MARKETPLACE_DISCLAIMER, WORLDWIDE_LISTING_MODELS_NOTICE } from "@/lib/entity";
 import { PLATFORM_LIMITS } from "@/lib/roadmap";
 import { pageMetadata } from "@/lib/seo";
 
@@ -26,7 +26,7 @@ export default function HowItWorksPage() {
     },
     {
       title: "Talk through the work",
-      body: "Tradies, tradesmen, and builders use job leads. Professional listings and other non-trade providers use a directory, and clients send an enquiry. Up to 3 businesses can respond unless the client asks for more. Providers can advertise, pay per lead, or buy a credit pack. Sample jobs are never charged. Job payments are settled directly between the parties, with no commission.",
+      body: `${WORLDWIDE_LISTING_MODELS_NOTICE} Sample jobs are never charged. Job payments are settled directly between the parties, with no commission.`,
     },
     {
       title: "Complete the job",

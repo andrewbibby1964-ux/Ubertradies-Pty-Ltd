@@ -103,7 +103,8 @@ export default async function HomePage() {
         <p className="muted mt-1 mb-5">
           Live trading is open worldwide, including Australia, New Zealand, the United Kingdom, the United States,
           Canada, Europe, Asia, the Middle East, Africa, Latin America, and the Pacific. Remote, cross-border, and
-          international requests are supported.
+          international requests are supported. Tradies, tradesmen, and builders use job leads in every region, including
+          Australia. Professional listings and other providers use a directory in every region, including Australia.
         </p>
         <LaunchRoadmap />
       </section>

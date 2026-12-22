@@ -16,7 +16,7 @@ import {
   regionsForCountry,
   stripeCurrencyForRegion,
 } from "./constants.ts";
-import { LICENSING_CAVEAT, LIVE_MARKETPLACE_NOTICE, OPERATOR } from "./entity.ts";
+import { LICENSING_CAVEAT, LIVE_MARKETPLACE_NOTICE, OPERATOR, WORLDWIDE_LISTING_MODELS_NOTICE } from "./entity.ts";
 import { PATHWAYS } from "./pathways.ts";
 import { answerSecretary } from "./secretary.ts";
 import { isUuid } from "./validate.ts";
@@ -76,6 +76,9 @@ describe("Worldwide launch", () => {
       assert.equal(LIVE_REGIONS.includes(region), true);
     }
     assert.equal(LIVE_COUNTRIES.includes("Australia"), true);
+    assert.match(WORLDWIDE_LISTING_MODELS_NOTICE, /including Australia/);
+    assert.match(WORLDWIDE_LISTING_MODELS_NOTICE, /every region worldwide/);
+    assert.match(LICENSING_CAVEAT, /In Australia/);
     assert.equal(LIVE_COUNTRIES.includes("United Kingdom"), true);
     assert.equal(LIVE_COUNTRIES.includes("Worldwide"), true);
     assert.equal(regionsForCountry("New Zealand").includes("Auckland"), true);

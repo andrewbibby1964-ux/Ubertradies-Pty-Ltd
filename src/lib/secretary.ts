@@ -226,7 +226,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(pay|payment|payout|paid lead|fee|invoice)/.test(text)) {
     return {
       answer:
-        "Platform credits and fees are paid with Stripe Checkout to UBERTRADIES PTY LTD. Sample jobs are never charged. Job payments are settled directly between the parties. See the Credits page, Terms of Use, and Privacy Policy.",
+        "Platform credits and fees are paid with Stripe Checkout to UBERTRADIES PTY LTD. In every region, including Australia, providers can advertise for unlimited leads, pay per lead, or buy a credit pack. Sample jobs are never charged. Job payments are settled directly between the parties. See the Credits page, Terms of Use, and Privacy Policy.",
       links: [LINKS.credits, LINKS.how, LINKS.privacy],
     };
   }
@@ -264,7 +264,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(international|overseas|auckland|wellington|christchurch|hamilton|tauranga|queenstown|dunedin|new zealand|london|manchester|toronto|vancouver|new york|los angeles|singapore|dubai|hong kong|canada|united states|global|cross-border|markets)/.test(text)) {
     return {
       answer:
-        "Uber Tradies is in worldwide live trading. Anyone in any country can post a job, and providers in any other country can quote. Sample listings stay labelled. Quotes use the job currency. Job settlements stay off-platform.",
+        "Uber Tradies is in worldwide live trading, including Australia. Anyone in any country can post a job, and providers in any other country can quote. Tradies, tradesmen, and builders use job leads. Professional listings and other providers use a directory. Sample listings stay labelled. Quotes use the job currency. Job settlements stay off-platform.",
       links: [{ href: "/markets", label: "Browse markets" }, LINKS.tradies],
     };
   }

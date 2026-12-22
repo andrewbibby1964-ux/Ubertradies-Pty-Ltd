@@ -9,7 +9,7 @@ import {
   phaseLabel,
   quoteCurrencyCopy,
 } from "@/lib/constants";
-import { LICENSING_CAVEAT, OPERATOR } from "@/lib/entity";
+import { LICENSING_CAVEAT, OPERATOR, WORLDWIDE_LISTING_MODELS_NOTICE } from "@/lib/entity";
 import { tradieCountsByRegion } from "@/lib/queries";
 import { pageMetadata } from "@/lib/seo";
 
@@ -31,7 +31,8 @@ export default async function MarketsPage() {
       <p className="muted mt-3 max-w-3xl leading-7">
         Uber Tradies is operated by {OPERATOR.legalName}. Worldwide live trading is open, including Australia, New
         Zealand, and every other country, plus Remote, Cross-Border, and International. Sample listings stay labelled.
-        Job settlements stay off-platform. {launchSequenceCopy()} Quotes use the job currency. {LICENSING_CAVEAT}
+        Job settlements stay off-platform. {launchSequenceCopy()} Quotes use the job currency.{" "}
+        {WORLDWIDE_LISTING_MODELS_NOTICE} {LICENSING_CAVEAT}
       </p>
       <div className="mt-6">
         <LaunchRoadmap />

@@ -99,6 +99,8 @@ describe("Credential categories", () => {
     assert.equal(jobNeedsHbcf("building", 5000, 12000), false);
     assert.equal(jobNeedsHbcf("nursing", null, 40000), false);
     assert.equal(jobNeedsHbcf("landscaping-pools", 8000, 12000, 25000), true);
+    assert.equal(jobNeedsHbcf("building", 15000, 25000, null, { country: "Australia", region: "Sydney" }), true);
+    assert.equal(jobNeedsHbcf("building", 15000, 25000, null, { country: "United Kingdom", region: "London" }), false);
     assert.deepEqual(missingHbcfForJob("landscaping-pools", 8000, 12000, 25000, { hbcfProvider: "icare" }), [
       "HBCF policy number",
     ]);

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { OPERATOR } from "@/lib/entity";
+import { OPERATOR, WORLDWIDE_LISTING_MODELS_NOTICE } from "@/lib/entity";
 import { pageMetadata } from "@/lib/seo";
 
 const notices = [
@@ -63,7 +63,8 @@ export default function AdvertisePage() {
           business on the site and have unlimited quotes and leads. Otherwise, providers can pay per lead or buy a credit
           pack, which gives slightly cheaper leads. Each job lead can be accepted by up to 3 businesses unless the client
           asks for more. Professional listings and other non-trade providers use a directory model, where clients find
-          the listing and send an enquiry. Uber Tradies does not take a commission on the job.
+          the listing and send an enquiry. {WORLDWIDE_LISTING_MODELS_NOTICE} Uber Tradies does not take a commission on
+          the job.
         </p>
         <Link href="/payments" className="btn btn-primary mt-4">
           Advertise or buy credits

@@ -449,13 +449,15 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
             <span>Scope notes</span>
             <textarea className="input min-h-24" name="scopeNotes" />
           </label>
-          {jobNeedsHbcf(job.trade_slug, null, 20001) && !job.is_sample ? (
+          {jobNeedsHbcf(job.trade_slug, null, 20001, null, { country: job.country, region: job.region }) && !job.is_sample ? (
             <label className="field">
               <span>
                 {jobNeedsHbcf(
                   job.trade_slug,
                   job.budget_min ? Number(job.budget_min) : null,
                   job.budget_max ? Number(job.budget_max) : null,
+                  null,
+                  { country: job.country, region: job.region },
                 )
                   ? "HBCF policy number for this job over $20,000"
                   : "HBCF policy number, required if this quote is over $20,000"}
@@ -467,6 +469,8 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                   job.trade_slug,
                   job.budget_min ? Number(job.budget_min) : null,
                   job.budget_max ? Number(job.budget_max) : null,
+                  null,
+                  { country: job.country, region: job.region },
                 )}
                 defaultValue={profile?.hbcf_policy || ""}
                 placeholder="Required for residential jobs over $20,000"
