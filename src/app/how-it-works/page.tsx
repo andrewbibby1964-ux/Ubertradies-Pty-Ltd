@@ -18,7 +18,7 @@ export default function HowItWorksPage() {
   const steps = [
     {
       title: "Tell us what you need",
-      body: "A customer posts a request for lawful work with category, suburb, budget, and timeframe in an opened worldwide market. The automated secretary can draft a job from a short description. No phone line is connected.",
+      body: "A customer posts a request for lawful work with category, suburb, budget, and timeframe in an opened worldwide market. The automated secretary can draft a job from a short description. Email the secretary at ubertradies-secretary@agentmail.to.",
     },
     {
       title: "Find a suitable provider",

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { AvailabilityBadge, SampleBadge, VerificationBadge } from "@/components/Badges";
 import { sharedCurrencyRegion, tradeName } from "@/lib/constants";
 import { credentialsForTrades, needsMedicalRegistration } from "@/lib/credentials";
+import { abrLookupUrl, officialRegisterLinks } from "@/lib/legal-identity";
 import { formatDate, moneyForRegion, rateRange, stars } from "@/lib/format";
 import { getTradieById, listReviewsForTradie } from "@/lib/queries";
 import { pageMetadata, truncateDescription } from "@/lib/seo";
@@ -37,6 +38,8 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
   const reviews = await listReviewsForTradie(tradie.id);
   const rateRegion = sharedCurrencyRegion(tradie.regions);
   const requirements = credentialsForTrades(tradie.trades);
+  const abnLookup = abrLookupUrl(tradie.abn);
+  const registerLinks = officialRegisterLinks(tradie.trades);
 
   return (
     <div className="shell py-10 grid gap-6 lg:grid-cols-[1.3fr_0.7fr]">
@@ -72,8 +75,23 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
             </dd>
           </div>
           <div>
+            <dt className="muted">Legal name</dt>
+            <dd>{tradie.legal_name || "Not supplied"}</dd>
+          </div>
+          <div>
             <dt className="muted">ABN / registration</dt>
-            <dd>{tradie.abn || "Not supplied"}</dd>
+            <dd>
+              {tradie.abn || "Not supplied"}
+              {abnLookup ? (
+                <>
+                  {" "}
+                  ·{" "}
+                  <a href={abnLookup} rel="noreferrer" target="_blank">
+                    Check ABN Lookup
+                  </a>
+                </>
+              ) : null}
+            </dd>
           </div>
         </dl>
         {tradie.is_sample ? (
@@ -98,7 +116,9 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
       <aside className="card p-6 h-fit">
         <h2 className="text-2xl">Compliance snapshot</h2>
         <p className="muted text-sm mt-2 leading-6">
-          Statuses are operator document checks only. Compliance Checked is not automatic government verification.
+          These identity and credential details are self-declared so the listing can be legally identified and
+          cross-checked. Statuses are operator document checks only. Compliance Checked is not automatic government
+          verification.
         </p>
         <ul className="mt-4 text-sm grid gap-2">
           <li>Legal name: {tradie.legal_name || tradie.owner_name || "Not supplied"}</li>
@@ -205,16 +225,14 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
         <p className="muted text-sm mt-3 leading-6">
           The provider website is shown to the client only after they pay for the quote.
         </p>
-        {needsMedicalRegistration(tradie.trades) ? (
-          <a
-            href="https://www.ahpra.gov.au/Registration/Registers-of-Practitioners.aspx"
-            className="btn btn-ghost mt-3 w-full"
-            rel="noreferrer"
-            target="_blank"
-          >
-            Cross-check Ahpra register
+        {registerLinks.map((link) => (
+          <a key={link.href} href={link.href} className="btn btn-ghost mt-3 w-full" rel="noreferrer" target="_blank">
+            Cross-check {link.label}
           </a>
-        ) : null}
+        ))}
+        <Link href="/legal-identification" className="btn btn-ghost mt-3 w-full">
+          Legal identification
+        </Link>
         <Link href="/safety" className="btn btn-ghost mt-3 w-full">
           Verification guide
         </Link>

@@ -1,4 +1,5 @@
 import { MARKETS, TRADES, isActiveRegion, isRegion, tradeName, type TradeSlug } from "./constants";
+import { OPERATOR, SECRETARY } from "./entity";
 
 export type JobDraft = {
   title: string;
@@ -195,9 +196,17 @@ export function answerSecretary(question: string): SecretaryReply {
 
   if (/(phone|call|telephone|sms|text me)/.test(text)) {
     return {
-      answer:
-        "No phone line or SMS service is connected, and no public number is published. This secretary answers on the website and app only. It cannot place calls or speak for a tradie.",
-      links: [LINKS.how],
+      answer: SECRETARY.phone
+        ? `The AI secretary phone number is ${SECRETARY.phone}. Email ${SECRETARY.email}. This secretary cannot speak for a tradie.`
+        : `A public AI phone number is not connected yet. Email the secretary at ${SECRETARY.email}, or leave a callback request on the secretary page. This secretary cannot speak for a tradie.`,
+      links: [LINKS.secretary, LINKS.how],
+    };
+  }
+
+  if (/(email|e-mail|inbox)/.test(text)) {
+    return {
+      answer: `The Uber Tradies Secretary email is ${SECRETARY.email}. The operator contact email is ${OPERATOR.contactEmail}.`,
+      links: [LINKS.secretary],
     };
   }
 
@@ -256,8 +265,12 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(privacy|terms|legal|abn|operator|company)/.test(text)) {
     return {
       answer:
-        "The operator named for this app is UBERTRADIES PTY LTD, ABN 72 702 459 256, ACN 702 459 256. Privacy Policy and Terms of Use are published for the live marketplace.",
-      links: [LINKS.privacy, { href: "/terms", label: "Terms of Use" }],
+        "The operator named for this app is UBERTRADIES PTY LTD, ABN 72 702 459 256, ACN 702 459 256. Check that ABN on ABN Lookup. Listed providers must supply a legal name and ABN or local business registration so the listing can be identified. Privacy Policy, Terms of Use, and Legal identification are published for the live marketplace.",
+      links: [
+        { href: "/legal-identification", label: "Legal identification" },
+        LINKS.privacy,
+        { href: "/terms", label: "Terms of Use" },
+      ],
     };
   }
 
@@ -279,7 +292,7 @@ export function answerSecretary(question: string): SecretaryReply {
 
   return {
     answer:
-      "I am the automated Uber Tradies secretary. I can explain the live marketplace, draft a job from what you type, and point you to listings, verification, and Readiness & Pathways. I cannot approve work, verify a licence, take a payment, or place a phone call.",
+      `I am the automated Uber Tradies secretary. Email ${SECRETARY.email}. I can explain the live marketplace, draft a job from what you type, and point you to listings, verification, legal identification, and Readiness & Pathways. I cannot approve work, verify a licence, take a payment, or place a phone call.`,
     links: [LINKS.how, LINKS.safety, LINKS.readiness],
   };
 }

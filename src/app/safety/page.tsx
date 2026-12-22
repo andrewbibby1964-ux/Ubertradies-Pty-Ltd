@@ -21,7 +21,9 @@ export default function SafetyPage() {
       <p className="muted mt-3 leading-7">
         {OPERATOR.legalName} uses operator document-check statuses only. A listing is never described as checked by a
         government register. Automated checks against government registers are not enabled. A status applies only to the
-        documents reviewed for this marketplace. It is not a global credential, licence decision, or insurance decision.
+        documents reviewed for this marketplace. It is not a global credential, licence decision, or insurance decision.{" "}
+        <Link href="/legal-identification">Legal identification</Link> explains how the operator and each listing can be
+        identified and cross-checked.
       </p>
       <p className="notice mt-4 leading-7">{PLATFORM_LIMITS}</p>
 

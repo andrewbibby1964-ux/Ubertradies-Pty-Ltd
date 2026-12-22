@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
+import { SecretaryContact } from "@/components/SecretaryContact";
 import { tradeName } from "@/lib/constants";
+import { SECRETARY } from "@/lib/entity";
 
 type JobDraft = {
   title: string;
@@ -110,9 +112,12 @@ export default function SecretaryPage() {
       <p className="badge badge-warn">Automated secretary</p>
       <h1 className="text-4xl mt-4">Secretary</h1>
       <p className="muted mt-3 leading-7">
-        This secretary answers from the Uber Tradies trading rules and can draft a job from what you type. It is
-        not a person, not legal advice, and not a phone service. No phone line is connected. It does not post jobs,
-        contact tradies, or take payments.
+        This AI secretary answers from the Uber Tradies trading rules and can draft a job from what you type. It is
+        not a person and not legal advice. Email {SECRETARY.email}.{" "}
+        {SECRETARY.phone
+          ? `Phone ${SECRETARY.phone}.`
+          : "A public AI phone number is not connected yet, and callback requests can be left below."}{" "}
+        It does not post jobs, contact tradies, or take payments.
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
         {PROMPTS.map((prompt) => (
@@ -193,6 +198,7 @@ export default function SecretaryPage() {
           </div>
         </div>
       ) : null}
+      <SecretaryContact />
     </div>
   );
 }

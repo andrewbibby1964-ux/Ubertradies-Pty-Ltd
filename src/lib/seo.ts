@@ -25,6 +25,7 @@ export const PUBLIC_SITEMAP_PATHS = [
   "/launch-status",
   "/terms",
   "/privacy",
+  "/legal-identification",
 ] as const;
 
 export const EXCLUDED_SITEMAP_PATHS = [

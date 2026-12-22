@@ -1,6 +1,7 @@
 import { withRole, readJson } from "@/lib/api";
 import { countryForRegion, currencyForRegion, isActiveRegion, isTradeSlug } from "@/lib/constants";
 import { isNotApplicable, missingProfileDetails, NOT_APPLICABLE } from "@/lib/credentials";
+import { isValidAbn, looksLikeAbn } from "@/lib/legal-identity";
 import { isSupportedCountry, isWorkMode, normalizeCountry } from "@/lib/geo";
 import { withTransaction } from "@/lib/db";
 import { getTradieByUserId } from "@/lib/queries";
@@ -118,6 +119,9 @@ export async function PUT(request: Request) {
     }
     if (profileCountry && !isSupportedCountry(profileCountry) && !isActiveRegion(profileCountry)) {
       return jsonError("Choose a supported country, or Remote, Cross-Border, or International.");
+    }
+    if (abn && looksLikeAbn(abn) && !isValidAbn(abn)) {
+      return jsonError("Enter a valid ABN, or the local business registration number, or mark ABN N/A.");
     }
     const missing = missingProfileDetails({
       websiteUrl,

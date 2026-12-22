@@ -4,6 +4,13 @@ export const OPERATOR = {
   acn: "702 459 256",
   brand: "Uber Tradies",
   contactEmail: "ubertradies@gmail.com",
+  abrUrl: "https://abr.business.gov.au/ABN/View?abn=72702459256",
+} as const;
+
+export const SECRETARY = {
+  name: "Uber Tradies Secretary",
+  email: "ubertradies-secretary@agentmail.to",
+  phone: null as string | null,
 } as const;
 
 export const ENTITY_BOUNDARY =

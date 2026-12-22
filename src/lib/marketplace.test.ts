@@ -156,6 +156,7 @@ describe("Public operator copy", () => {
     assert.equal(OPERATOR.abn, "72 702 459 256");
     assert.equal(OPERATOR.acn, "702 459 256");
     assert.equal(OPERATOR.contactEmail, "ubertradies@gmail.com");
+    assert.equal(OPERATOR.abrUrl, "https://abr.business.gov.au/ABN/View?abn=72702459256");
     assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /81 849 194 804/);
     assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /59 633 765 992/);
     assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /structural1964@gmail.com/);
@@ -189,5 +190,13 @@ describe("Live-site guards", () => {
     assert.match(reply.answer, /Sign in as a customer/);
     assert.equal(reply.job, undefined);
     assert.equal(reply.draft, undefined);
+  });
+
+  it("gives the secretary email and legal identification path", () => {
+    const email = answerSecretary("What is the secretary email?");
+    assert.match(email.answer, /ubertradies-secretary@agentmail\.to/);
+    const legal = answerSecretary("Who is the legal operator?");
+    assert.match(legal.answer, /UBERTRADIES PTY LTD/);
+    assert.match(legal.answer, /ABN Lookup/);
   });
 });

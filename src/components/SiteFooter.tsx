@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { MARKETPLACE_DISCLAIMER, OPERATOR } from "@/lib/entity";
+import { MARKETPLACE_DISCLAIMER, OPERATOR, SECRETARY } from "@/lib/entity";
 import { useI18n } from "./I18nProvider";
 
 export function SiteFooter() {
@@ -12,7 +12,9 @@ export function SiteFooter() {
         <div>
           <p className="display text-xl">Uber Tradies</p>
           <p className="mt-2 text-sm font-semibold">{OPERATOR.legalName}</p>
-          <p className="muted mt-1 text-sm leading-6">{`ABN ${OPERATOR.abn}`}</p>
+          <p className="muted mt-1 text-sm leading-6">
+            <a href={OPERATOR.abrUrl} rel="noreferrer" target="_blank">{`ABN ${OPERATOR.abn}`}</a>
+          </p>
           <p className="muted text-sm leading-6">{`ACN ${OPERATOR.acn}`}</p>
           <p className="muted mt-2 text-sm leading-6">{t("footerTagline")}</p>
         </div>
@@ -26,6 +28,7 @@ export function SiteFooter() {
           <Link href="/readiness">{t("trustTitle")}</Link>
           <Link href="/pathways">{t("navPathways")}</Link>
           <Link href="/secretary">{t("navSecretary")}</Link>
+          <Link href="/legal-identification">Legal identification</Link>
           <Link href="/payments">{t("navCredits")}</Link>
           <Link href="/launch-status">{t("footerLaunch")}</Link>
         </nav>
@@ -34,6 +37,7 @@ export function SiteFooter() {
           <Link href="/terms">{t("footerTerms")}</Link>
           <p className="muted leading-6">{t("footerLive")}</p>
           <p className="muted leading-6">{OPERATOR.contactEmail}</p>
+          <p className="muted leading-6">Secretary: {SECRETARY.email}</p>
           <p className="muted leading-6">{t("licensingNotice")}</p>
           <p className="muted leading-6">{MARKETPLACE_DISCLAIMER}</p>
           <p className="muted leading-6">
