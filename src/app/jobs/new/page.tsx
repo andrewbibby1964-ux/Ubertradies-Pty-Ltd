@@ -143,6 +143,16 @@ function NewJobForm() {
           </Link>
         </p>
       ) : null}
+      {ready && !demo && (creditBalance ?? 0) < creditsRequired ? (
+        <p className="notice mt-6">
+          This live request needs {creditsRequired} credit{creditsRequired === 1 ? "" : "s"}. Your balance is{" "}
+          {creditBalance ?? 0}.{" "}
+          <Link href="/payments" className="font-semibold">
+            Buy credits
+          </Link>{" "}
+          before you submit.
+        </p>
+      ) : null}
       {!ready && !error ? <p className="mt-6 muted">Checking your account…</p> : null}
       {error ? (
         <p className="notice mt-6">

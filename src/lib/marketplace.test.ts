@@ -18,6 +18,8 @@ import {
 } from "./constants.ts";
 import { LICENSING_CAVEAT, LIVE_MARKETPLACE_NOTICE, OPERATOR } from "./entity.ts";
 import { PATHWAYS } from "./pathways.ts";
+import { answerSecretary } from "./secretary.ts";
+import { isUuid } from "./validate.ts";
 import { CLARITY_CARDS, READINESS_CHECKS, READINESS_PILLARS, completedReadinessCount, emptyReadinessState } from "./readiness.ts";
 import {
   FOUR_STEP_ROUTE,
@@ -169,5 +171,20 @@ describe("Public operator copy", () => {
     assert.match(operatorSource, /OPERATOR\.contactEmail/);
     assert.doesNotMatch(operatorSource, /structural1964@gmail\.com/);
     assert.equal(OPERATOR.contactEmail, "ubertradies@gmail.com");
+  });
+});
+
+describe("Live-site guards", () => {
+  it("rejects invalid listing and job ids before they hit the database", () => {
+    assert.equal(isUuid("1"), false);
+    assert.equal(isUuid("not-a-real-id"), false);
+    assert.equal(isUuid("00000000-0000-4000-8000-000000000209"), true);
+  });
+
+  it("answers how to post a job without drafting a fake job", () => {
+    const reply = answerSecretary("How do I post a job?");
+    assert.match(reply.answer, /Sign in as a customer/);
+    assert.equal(reply.job, undefined);
+    assert.equal(reply.draft, undefined);
   });
 });
