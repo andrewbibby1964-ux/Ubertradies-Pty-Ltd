@@ -201,6 +201,9 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
         <Link href="/jobs/new?intent=contact" className="btn btn-ghost mt-3 w-full">
           Request contact
         </Link>
+        <p className="muted text-sm mt-3 leading-6">
+          The provider website is shown to the client only after they pay for the quote.
+        </p>
         {needsMedicalRegistration(tradie.trades) ? (
           <a
             href="https://www.ahpra.gov.au/Registration/Registers-of-Practitioners.aspx"

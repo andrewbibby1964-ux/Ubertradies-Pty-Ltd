@@ -80,6 +80,7 @@ export type TradieProfile = TradieCard & {
   food_registration_number?: string | null;
   workers_comp_insurer?: string | null;
   workers_comp_policy?: string | null;
+  website_url?: string | null;
   compliance_notes: string;
   owner_name: string;
   owner_email: string;
@@ -161,6 +162,7 @@ export type Quote = {
   food_registration_number?: string | null;
   workers_comp_insurer?: string | null;
   workers_comp_policy?: string | null;
+  website_url?: string | null;
   contact_email?: string | null;
   contact_phone?: string | null;
 };

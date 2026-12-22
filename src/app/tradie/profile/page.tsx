@@ -109,6 +109,7 @@ export default function TradieProfilePage() {
         foodRegistrationNumber: form.get("foodRegistrationNumber"),
         workersCompInsurer: form.get("workersCompInsurer"),
         workersCompPolicy: form.get("workersCompPolicy"),
+        websiteUrl: form.get("websiteUrl"),
         professionalIndemnityInsurer: form.get("professionalIndemnityInsurer"),
         professionalIndemnityPolicy: form.get("professionalIndemnityPolicy"),
         submitDocuments: form.get("submitDocuments") === "on",
@@ -169,6 +170,20 @@ export default function TradieProfilePage() {
         <label className="field">
           <span>Bio</span>
           <textarea className="input min-h-28" name="bio" defaultValue={profile?.bio || ""} />
+        </label>
+        <label className="field">
+          <span>Website</span>
+          <input
+            className="input"
+            name="websiteUrl"
+            type="text"
+            inputMode="url"
+            placeholder="https://example.com"
+            defaultValue={profile?.website_url || ""}
+          />
+          <span className="muted text-sm leading-6">
+            Clients see this website only after they pay for the quote. It stays hidden on the public listing.
+          </span>
         </label>
         {selectedTrades.includes("landscaping-pools") ? (
           <p className="muted text-sm leading-6">
