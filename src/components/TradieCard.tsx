@@ -11,6 +11,7 @@ export function TradieCard({ tradie }: { tradie: TradieCardType }) {
         <SampleBadge show={tradie.is_sample} />
         <VerificationBadge status={tradie.verification_status} />
         <AvailabilityBadge value={tradie.availability} />
+        {tradie.advertised ? <span className="badge badge-ok">Advertised</span> : null}
       </div>
       <h3 className="text-xl leading-tight">{tradie.business_name}</h3>
       <p className="muted text-sm mt-2 line-clamp-3">{tradie.bio}</p>

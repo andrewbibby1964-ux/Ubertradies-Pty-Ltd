@@ -1,6 +1,6 @@
 import { optionalUser } from "@/lib/api";
-import { getCreditBalance, hasPaidCreditPack, listRecentLedger } from "@/lib/credit-ledger";
-import { CREDIT_PACKS, FEE_TIERS } from "@/lib/credits";
+import { getCreditBalance, hasBusinessAdvertising, hasPaidCreditPack, listRecentLedger } from "@/lib/credit-ledger";
+import { ADVERTISING_PLAN, CREDIT_PACKS, FEE_TIERS } from "@/lib/credits";
 import { stripeConfigured, stripeWebhookConfigured } from "@/lib/stripe";
 import { jsonOk } from "@/lib/validate";
 
@@ -15,6 +15,8 @@ export async function GET() {
     return jsonOk({
       signedIn: false,
       paidPack: false,
+      advertising: false,
+      advertisingPlan: ADVERTISING_PLAN,
       balance: null,
       ledger: [],
       packs,
@@ -28,6 +30,8 @@ export async function GET() {
     signedIn: true,
     demo: user.is_demo,
     paidPack: user.is_demo ? true : await hasPaidCreditPack(user.id),
+    advertising: user.is_demo ? false : await hasBusinessAdvertising(user.id),
+    advertisingPlan: ADVERTISING_PLAN,
     balance: user.is_demo ? null : await getCreditBalance(user.id),
     ledger: user.is_demo ? [] : await listRecentLedger(user.id),
     packs,

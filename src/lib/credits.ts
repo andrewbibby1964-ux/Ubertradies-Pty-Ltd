@@ -25,6 +25,16 @@ export const CREDIT_PACKS = [
 export type CreditPackId = (typeof CREDIT_PACKS)[number]["id"];
 export type CreditPack = (typeof CREDIT_PACKS)[number];
 
+export const ADVERTISING_PLAN = {
+  id: "advertise",
+  name: "Business advertising",
+  amountExGst: 1200,
+  gstRate: 0.1,
+  amount: 1320,
+} as const;
+
+export type CheckoutProductId = CreditPackId | typeof ADVERTISING_PLAN.id;
+
 export const LISTING_KINDS = ["job", "service", "training", "tender"] as const;
 export type ListingKind = (typeof LISTING_KINDS)[number];
 
@@ -95,6 +105,14 @@ export function isCreditCurrency(value: string): value is CreditCurrency {
 
 export function isCreditPackId(value: string): value is CreditPackId {
   return CREDIT_PACKS.some((pack) => pack.id === value);
+}
+
+export function isCheckoutProductId(value: string): value is CheckoutProductId {
+  return isCreditPackId(value) || value === ADVERTISING_PLAN.id;
+}
+
+export function advertisingAmountCents(): number {
+  return Math.round(ADVERTISING_PLAN.amount * 100);
 }
 
 export function isListingKind(value: string): value is ListingKind {

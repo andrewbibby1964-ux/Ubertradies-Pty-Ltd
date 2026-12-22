@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  ADVERTISING_PLAN,
   CREDIT_PACKS,
   FEE_TIERS,
+  advertisingAmountCents,
   formatCreditMoney,
   jobPostCredits,
   leadUnlockCredits,
@@ -31,6 +33,9 @@ describe("Credit packs and fee tiers", () => {
     assert.equal(formatCreditMoney(5, "AUD"), "$5");
     assert.match(formatCreditMoney(5, "NZD"), /NZD/);
     assert.match(formatCreditMoney(3.5, "AUD"), /3\.50/);
+    assert.equal(ADVERTISING_PLAN.amountExGst, 1200);
+    assert.equal(ADVERTISING_PLAN.amount, 1320);
+    assert.equal(advertisingAmountCents(), 132000);
   });
 
   it("scales posting and unlock fees by participant tier", () => {

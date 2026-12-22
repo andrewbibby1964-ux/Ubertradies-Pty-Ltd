@@ -4,9 +4,9 @@ import { stripeConfigured, stripeWebhookConfigured } from "@/lib/stripe";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Pay per lead, quote packs, and platform fees",
+  title: "Business advertising, pay per lead, and credit packs",
   description:
-    "Pay per lead or buy a quote pack for Uber Tradies through Stripe Checkout. Job and service settlements stay off-platform.",
+    "Advertise a business for $1,200 plus GST with unlimited quotes and leads, or pay per lead or buy a credit pack through Stripe Checkout.",
   path: "/payments",
 });
 

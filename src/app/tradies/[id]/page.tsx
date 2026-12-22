@@ -45,6 +45,7 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
           <SampleBadge show={tradie.is_sample} />
           <VerificationBadge status={tradie.verification_status} />
           <AvailabilityBadge value={tradie.availability} />
+          {tradie.advertised ? <span className="badge badge-ok">Advertised</span> : null}
         </div>
         <h1 className="text-4xl mt-4">{tradie.business_name}</h1>
         <p className="muted mt-2">{tradie.trades.map(tradeName).join(" · ")}</p>

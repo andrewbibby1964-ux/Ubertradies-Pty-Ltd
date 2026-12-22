@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import {
+  ADVERTISING_PLAN,
   CREDIT_CURRENCIES,
   CREDIT_PACKS,
   FEE_TIERS,
@@ -21,6 +22,7 @@ type LedgerEntry = {
 type CreditsPayload = {
   signedIn: boolean;
   demo?: boolean;
+  advertising?: boolean;
   balance: number | null;
   ledger: LedgerEntry[];
   stripeReady: boolean;
@@ -118,12 +120,37 @@ export function CreditsHub({
             : "Webhook confirmation is not connected yet. After Checkout, the signed-in buyer returns to this page and the app confirms the credit pack with Stripe."}
         </p>
         <p>
-          Providers can pay per lead when they quote, or buy a quote pack in advance. A trade or building lead, including
-          landscaping and pool work, uses 2 credits. Credit packs and quote packs are billed in AUD or NZD through Stripe
-          Checkout, including for buyers outside Australia and New Zealand. The selected billing currency is shown on
-          every pack before Checkout. Sample jobs, sample quotes, and demo accounts are never charged.
+          Tradies, builders, solicitors, and other providers can advertise their business for{" "}
+          {formatCreditMoney(ADVERTISING_PLAN.amountExGst, currency)} plus GST, which is{" "}
+          {formatCreditMoney(ADVERTISING_PLAN.amount, currency)} including GST, and then have unlimited quotes and leads.
+          Otherwise they can pay per lead, or buy a quote pack or credit pack for slightly cheaper leads. A trade or
+          building lead, including landscaping and pool work, uses 2 credits. Payments are billed in AUD or NZD through
+          Stripe Checkout. Sample jobs, sample quotes, and demo accounts are never charged.
         </p>
       </div>
+
+      <section className="card p-6">
+        <h2 className="text-2xl">Business advertising</h2>
+        <p className="muted mt-2 leading-7">
+          Pay {formatCreditMoney(ADVERTISING_PLAN.amountExGst, currency)} plus GST to advertise the business on Uber
+          Tradies and quote or unlock unlimited leads. The checkout total is{" "}
+          {formatCreditMoney(ADVERTISING_PLAN.amount, currency)} including GST.
+        </p>
+        {data?.advertising ? (
+          <p className="mt-4 font-medium">Business advertising is active. Quotes and leads are unlimited.</p>
+        ) : (
+          <button
+            className="btn btn-primary mt-4"
+            type="button"
+            disabled={!data?.signedIn || Boolean(data.demo) || !stripeReady || busyPack === ADVERTISING_PLAN.id}
+            onClick={() => buyPack(ADVERTISING_PLAN.id)}
+          >
+            {busyPack === ADVERTISING_PLAN.id
+              ? "Starting checkout…"
+              : `Advertise for ${formatCreditMoney(ADVERTISING_PLAN.amountExGst, currency)} + GST`}
+          </button>
+        )}
+      </section>
 
       <section className="card p-6">
         <h2 className="text-2xl">Fee schedule</h2>
@@ -150,7 +177,7 @@ export function CreditsHub({
             <h2 className="text-2xl">Pay per lead or buy a quote pack</h2>
             <p className="muted mt-2">
               Purchased through Stripe Checkout for {OPERATOR.legalName}. Pay per lead covers one trade quote. A quote
-              pack stores credits for later quotes.
+              pack or credit pack gives slightly cheaper leads than paying one lead at a time.
             </p>
           </div>
           <label className="field">

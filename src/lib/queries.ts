@@ -6,6 +6,10 @@ const TRADIE_SELECT = `
   p.id, p.user_id, p.business_name, p.bio, p.hourly_rate_min, p.hourly_rate_max, p.callout_fee,
   p.verification_status, p.availability, p.rating_avg, p.review_count, p.is_sample, p.listing_status,
   p.country, p.languages, p.work_modes, p.rate_currency,
+  exists (
+    select 1 from credit_purchases cp
+    where cp.user_id = p.user_id and cp.pack_id = 'advertise' and cp.status = 'paid'
+  ) as advertised,
   coalesce(array_agg(distinct t.trade_slug) filter (where t.trade_slug is not null), '{}') as trades,
   coalesce(array_agg(distinct a.region) filter (where a.region is not null), '{}') as regions,
   coalesce(array_agg(distinct a.suburb) filter (where a.suburb is not null), '{}') as suburbs
@@ -130,7 +134,7 @@ export async function listTradies(filters: {
      left join tradie_service_areas a on a.tradie_id = p.id
      where ${clauses.join(" and ")}
      group by p.id
-     order by p.rating_avg desc, p.review_count desc, p.business_name asc
+     order by advertised desc, p.rating_avg desc, p.review_count desc, p.business_name asc
      limit 200`,
     params,
   );

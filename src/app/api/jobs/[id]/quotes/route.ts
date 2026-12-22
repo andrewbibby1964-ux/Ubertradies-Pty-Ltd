@@ -1,5 +1,5 @@
 import { withRole, readJson } from "@/lib/api";
-import { InsufficientCreditsError, recordLeadUnlock, spendCredits } from "@/lib/credit-ledger";
+import { hasBusinessAdvertising, InsufficientCreditsError, recordLeadUnlock, spendCredits } from "@/lib/credit-ledger";
 import { DEFAULT_MAX_QUOTES } from "@/lib/contact";
 import { isNotApplicable, missingHbcfForJob, NOT_APPLICABLE } from "@/lib/credentials";
 import { leadUnlockCredits } from "@/lib/credits";
@@ -61,7 +61,8 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     if (existing) return jsonError("You have already quoted on this job.", 409);
 
     const quoteIsSample = Boolean(job.is_sample || user.is_demo || profile.is_sample);
-    const creditsRequired = quoteIsSample ? 0 : leadUnlockCredits(profile.trades);
+    const advertising = quoteIsSample ? false : await hasBusinessAdvertising(user.id);
+    const creditsRequired = quoteIsSample || advertising ? 0 : leadUnlockCredits(profile.trades);
     const hbcfPolicyRaw = cleanText(body.hbcfPolicy, 80) || profile.hbcf_policy || "";
     const hbcfPolicy = isNotApplicable(hbcfPolicyRaw) ? NOT_APPLICABLE : hbcfPolicyRaw || null;
     if (!quoteIsSample) {
@@ -81,13 +82,13 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
 
     try {
       const quote = await withTransaction(async (query) => {
-        if (creditsRequired > 0) {
+        if (!quoteIsSample) {
           const unlocked = await recordLeadUnlock(query, {
             jobId: job.id,
             userId: user.id,
             credits: creditsRequired,
           });
-          if (unlocked) {
+          if (unlocked && creditsRequired > 0) {
             await spendCredits(query, {
               userId: user.id,
               credits: creditsRequired,

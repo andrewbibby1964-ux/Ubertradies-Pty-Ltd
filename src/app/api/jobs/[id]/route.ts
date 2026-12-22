@@ -1,7 +1,7 @@
 import { withUser, readJson } from "@/lib/api";
 import { sqlOne } from "@/lib/db";
 import { isOperator } from "@/lib/operator";
-import { getCreditBalance, hasLeadUnlock, hasPaidCreditPack } from "@/lib/credit-ledger";
+import { getCreditBalance, hasBusinessAdvertising, hasLeadUnlock, hasPaidCreditPack } from "@/lib/credit-ledger";
 import { DEFAULT_MAX_QUOTES, quoteLimitCopy } from "@/lib/contact";
 import { leadUnlockCredits } from "@/lib/credits";
 import { getPaymentForJob } from "@/lib/payments";
@@ -44,7 +44,8 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
     const review = await getReviewForJob(job.id);
     const payment = isOwnerPayment(user.id, job.customer_id) || user.role === "admin" ? await getPaymentForJob(job.id) : null;
     const quoteIsSample = Boolean(job.is_sample || user.is_demo || profile?.is_sample);
-    const unlockCredits = profile && !quoteIsSample ? leadUnlockCredits(profile.trades) : 0;
+    const advertising = profile && !quoteIsSample ? await hasBusinessAdvertising(user.id) : false;
+    const unlockCredits = profile && !quoteIsSample && !advertising ? leadUnlockCredits(profile.trades) : 0;
     const leadUnlocked = profile ? await hasLeadUnlock(job.id, user.id) : false;
     const creditBalance = user.is_demo ? null : await getCreditBalance(user.id);
     const paidPack = user.is_demo ? true : await hasPaidCreditPack(user.id);
@@ -75,6 +76,7 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
       stripeReady: stripeConfigured(),
       creditBalance,
       unlockCredits,
+      advertising,
       leadUnlocked,
       contactUnlocked,
       quoteLimitCopy: quoteLimitCopy(maxQuotes, job.quote_count),

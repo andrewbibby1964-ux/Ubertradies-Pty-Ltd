@@ -37,6 +37,7 @@ export type TradieCard = {
   languages?: string[];
   work_modes?: string[];
   rate_currency?: string | null;
+  advertised?: boolean;
 };
 
 export type TradieProfile = TradieCard & {

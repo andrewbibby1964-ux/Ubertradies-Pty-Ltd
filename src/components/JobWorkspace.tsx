@@ -25,6 +25,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
   const [payment, setPayment] = useState<Payment | null>(null);
   const [creditBalance, setCreditBalance] = useState<number | null>(null);
   const [unlockCredits, setUnlockCredits] = useState(0);
+  const [advertising, setAdvertising] = useState(false);
   const [leadUnlocked, setLeadUnlocked] = useState(false);
   const [contactUnlocked, setContactUnlocked] = useState(false);
   const [quoteLimitCopy, setQuoteLimitCopy] = useState("");
@@ -51,6 +52,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
     setPayment(data.payment || null);
     setCreditBalance(typeof data.creditBalance === "number" ? data.creditBalance : null);
     setUnlockCredits(typeof data.unlockCredits === "number" ? data.unlockCredits : 0);
+    setAdvertising(Boolean(data.advertising));
     setLeadUnlocked(Boolean(data.leadUnlocked));
     setContactUnlocked(Boolean(data.contactUnlocked));
     setQuoteLimitCopy(typeof data.quoteLimitCopy === "string" ? data.quoteLimitCopy : "");
@@ -412,10 +414,13 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
             <p className="muted text-sm">Sample jobs are never charged.</p>
           ) : (
             <p className="muted text-sm">
-              Unlocking this live lead uses {unlockCredits} credit{unlockCredits === 1 ? "" : "s"}
-              {leadUnlocked ? " and this lead is already unlocked" : ""}. Balance: {creditBalance ?? 0}.{" "}
-              <Link href="/payments">Buy credits</Link> if the balance is low. Quote amounts are settled directly with
-              the customer.
+              {advertising
+                ? "Business advertising covers unlimited quotes and leads on live jobs."
+                : `Unlocking this live lead uses ${unlockCredits} credit${unlockCredits === 1 ? "" : "s"}${
+                    leadUnlocked ? " and this lead is already unlocked" : ""
+                  }. Balance: ${creditBalance ?? 0}.`}{" "}
+              <Link href="/payments">Pay per lead, buy a quote pack, or advertise</Link> if needed. Quote amounts are
+              settled directly with the customer.
             </p>
           )}
           <div className="grid gap-3 sm:grid-cols-2">

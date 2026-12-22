@@ -56,6 +56,17 @@ export default function AdvertisePage() {
           </article>
         ))}
       </div>
+      <article className="card p-6 mt-8">
+        <h2 className="text-2xl">Advertise a business on Uber Tradies</h2>
+        <p className="mt-3 leading-7">
+          Tradies, builders, solicitors, and other providers can pay $1,200 plus GST to advertise their business on the
+          site and have unlimited quotes and leads. Otherwise, providers can pay per lead or buy a credit pack, which
+          gives slightly cheaper leads.
+        </p>
+        <Link href="/payments" className="btn btn-primary mt-4">
+          Advertise or buy credits
+        </Link>
+      </article>
       <p className="muted mt-6 leading-7">
         Sample listings stay labelled and are not real providers. Platform credits are purchased with Stripe Checkout.
         Job payments are settled directly between the parties. Only lawful work may be listed.
