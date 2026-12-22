@@ -129,6 +129,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
 
   async function submitQuote(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setError("");
     const form = new FormData(event.currentTarget);
     const res = await fetch(`/api/jobs/${jobId}/quotes`, {
       method: "POST",
@@ -158,6 +159,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
       setError(data.error || "Could not submit quote");
       if (data.buyCreditsUrl) setNotice("Buy credits, then submit the quote again.");
     } else {
+      setError("");
       setNotice("Quote submitted. Job settlement stays between you and the customer.");
       await load();
     }
