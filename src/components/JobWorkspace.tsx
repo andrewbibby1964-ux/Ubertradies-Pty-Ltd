@@ -5,6 +5,7 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { SampleBadge, StatusBadge, VerificationBadge } from "@/components/Badges";
 import { currencyForRegion, isActiveRegion, tradeName } from "@/lib/constants";
 import { jobNeedsHbcf } from "@/lib/credentials";
+import { quoteNeedsStagePayments } from "@/lib/quote-documents";
 import { formatDateTime, moneyForRegion, moneyRange, stars } from "@/lib/format";
 import type { Job, JobDocument, Message, Quote, Review, TradieProfile } from "@/lib/types";
 
@@ -208,6 +209,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           {job.work_mode && job.work_mode !== "onsite" ? ` · ${job.work_mode.replace("_", " ")}` : ""}
           {job.timezone ? ` · ${job.timezone}` : ""} · {job.urgency.replace("_", " ")}
           {job.property_kind === "commercial" ? " · Commercial" : " · Residential"}
+          {job.payment_schedule === "stages" ? " · Stage payments" : " · One payment"}
         </p>
         <p className="mt-4 leading-7">{job.description}</p>
         <p className="mt-3 font-medium">{moneyRange(job.budget_min, job.budget_max, job.region)}</p>
@@ -576,7 +578,11 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           </div>
           <div className="grid gap-3">
             <p className="font-semibold">Stage payments</p>
-            <p className="muted text-sm">Add stage payments if the job is paid in stages rather than one amount.</p>
+            <p className="muted text-sm">
+              {quoteNeedsStagePayments(job.payment_schedule, job.budget_max ? Number(job.budget_max) : null)
+                ? "This job uses stage payments. Add at least two stages, such as a deposit and completion. The full amount does not have to be paid at the front. Stage amounts must add up to the quote price."
+                : "Add stage payments if the job is paid in stages rather than one amount. A quote of $20,000 or more needs stage payments."}
+            </p>
             <div className="grid gap-3 sm:grid-cols-3">
               <input className="input" name="stage1" placeholder="Deposit" />
               <input className="input" name="stageAmount1" type="number" placeholder="Amount" />

@@ -5,7 +5,7 @@ import { isNotApplicable, missingHbcfForJob, NOT_APPLICABLE } from "@/lib/creden
 import { leadUnlockCredits } from "@/lib/credits";
 import { sqlOne, withTransaction } from "@/lib/db";
 import { getJob, getTradieByUserId, tradieMatchesJob } from "@/lib/queries";
-import { cleanStagePayments, isQuoteFormMode } from "@/lib/quote-documents";
+import { cleanStagePayments, isQuoteFormMode, quoteNeedsStagePayments, stagePaymentTotal } from "@/lib/quote-documents";
 import { cleanMultiline, cleanText, cleanWebsite, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
@@ -48,6 +48,14 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
       return jsonError("Add the web address of your own quote form, or use the standard quote form.");
     }
     const stagePayments = cleanStagePayments(body.stagePayments);
+    if (quoteNeedsStagePayments(job.payment_schedule, price) && stagePayments.length < 2) {
+      return jsonError(
+        "This job needs stage payments. Add at least two stages. The full amount does not have to be paid at the front.",
+      );
+    }
+    if (stagePayments.length > 0 && price != null && Math.abs(stagePaymentTotal(stagePayments) - price) > 0.01) {
+      return jsonError("Stage payments must add up to the quote price.");
+    }
     const rawItems = Array.isArray(body.lineItems) ? body.lineItems.slice(0, 12) : [];
     const lineItems = rawItems
       .map((item) => {

@@ -41,8 +41,8 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     if (!amount || amount <= 0) return jsonError("Enter the amount for this form.");
     const notes = cleanMultiline(body.notes, 2000);
     const stages = cleanStagePayments(body.stages);
-    if (body.kind === "stage_payment" && stages.length === 0) {
-      return jsonError("Add at least one stage payment.");
+    if (body.kind === "stage_payment" && stages.length < 2) {
+      return jsonError("Add at least two stage payments. The full amount does not have to be paid at the front.");
     }
     if (body.kind === "stage_payment" && Math.abs(stagePaymentTotal(stages) - amount) > 0.01) {
       return jsonError("Stage payments must add up to the form amount.");

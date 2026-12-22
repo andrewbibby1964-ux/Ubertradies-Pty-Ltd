@@ -26,7 +26,7 @@ export default function HowItWorksPage() {
     },
     {
       title: "Talk through the work",
-      body: `${WORLDWIDE_LISTING_MODELS_NOTICE} Sample jobs are never charged. Job payments are settled directly between the parties, with no commission.`,
+      body: `${WORLDWIDE_LISTING_MODELS_NOTICE} Sample jobs are never charged. Job payments are settled directly between the parties, with no commission. A large job can be paid in stages rather than one full payment at the front.`,
     },
     {
       title: "Complete the job",

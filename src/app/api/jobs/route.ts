@@ -20,6 +20,7 @@ import { hasBusinessAdvertising, hasPaidCreditPack } from "@/lib/credit-ledger";
 import { sql, withTransaction } from "@/lib/db";
 import { listJobsForCustomer, listJobsForTradie, listOpenJobs } from "@/lib/queries";
 import { getTradieByUserId } from "@/lib/queries";
+import { jobPrefersStagePayments } from "@/lib/quote-documents";
 import { cleanMultiline, cleanText, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
 import type { Job } from "@/lib/types";
 
@@ -83,6 +84,12 @@ export async function POST(request: Request) {
     const budgetMin = optionalNumber(body.budgetMin);
     const budgetMax = optionalNumber(body.budgetMax);
     const propertyKind = body.propertyKind === "commercial" ? "commercial" : "residential";
+    const paymentSchedule =
+      body.paymentSchedule === "stages" || body.paymentSchedule === "full"
+        ? body.paymentSchedule
+        : jobPrefersStagePayments(budgetMax, budgetMin)
+          ? "stages"
+          : "full";
     const listingKind = listingKindForTrade(trade, typeof body.listingKind === "string" ? body.listingKind : null);
     const intent = customerIntentFromSearch(typeof body.intent === "string" ? body.intent : null);
     const allowMoreQuotes = body.allowMoreQuotes === true;
@@ -112,8 +119,8 @@ export async function POST(request: Request) {
     try {
       const job = await withTransaction(async (query) => {
         const inserted = await query<Job>(
-          `insert into jobs (customer_id, title, trade_slug, suburb, region, country, timezone, work_mode, currency, property_kind, description, budget_min, budget_max, urgency, is_sample, max_quotes, allow_more_quotes)
-           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17)
+          `insert into jobs (customer_id, title, trade_slug, suburb, region, country, timezone, work_mode, currency, property_kind, payment_schedule, description, budget_min, budget_max, urgency, is_sample, max_quotes, allow_more_quotes)
+           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)
            returning *`,
           [
             user.id,
@@ -126,6 +133,7 @@ export async function POST(request: Request) {
             workMode,
             currency,
             propertyKind,
+            paymentSchedule,
             description,
             budgetMin,
             budgetMax,

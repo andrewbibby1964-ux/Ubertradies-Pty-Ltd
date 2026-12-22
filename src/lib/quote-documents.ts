@@ -34,3 +34,17 @@ export function cleanStagePayments(value: unknown): StagePayment[] {
 export function stagePaymentTotal(stages: readonly StagePayment[]): number {
   return Math.round(stages.reduce((total, stage) => total + stage.amount, 0) * 100) / 100;
 }
+
+export const LARGE_JOB_STAGE_THRESHOLD = 20000;
+
+export function jobPrefersStagePayments(budgetMax?: number | null, budgetMin?: number | null): boolean {
+  return Math.max(budgetMax ?? 0, budgetMin ?? 0) >= LARGE_JOB_STAGE_THRESHOLD;
+}
+
+export function quoteNeedsStagePayments(
+  paymentSchedule: string | null | undefined,
+  quotePrice?: number | null,
+): boolean {
+  if (paymentSchedule === "stages") return true;
+  return (quotePrice ?? 0) >= LARGE_JOB_STAGE_THRESHOLD;
+}

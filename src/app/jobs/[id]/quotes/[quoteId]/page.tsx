@@ -59,6 +59,9 @@ export default async function QuoteFormPage({
         {(quote.stage_payments || []).length > 0 ? (
           <div>
             <h2 className="text-2xl">Stage payments</h2>
+            <p className="muted mt-2 text-sm leading-6">
+              This job is paid in stages. The full amount is not due at the front.
+            </p>
             <ul className="mt-3 grid gap-1">
               {(quote.stage_payments || []).map((stage) => (
                 <li key={`${stage.label}-${stage.amount}`} className="flex justify-between gap-3">

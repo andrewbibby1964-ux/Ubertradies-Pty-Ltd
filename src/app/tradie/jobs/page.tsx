@@ -96,6 +96,7 @@ export default function TradieJobsPage() {
             <p className="muted text-sm">
               {tradeName(job.trade_slug)} · {job.suburb}, {job.region} ·{" "}
               {job.property_kind === "commercial" ? "Commercial" : "Residential"} ·{" "}
+              {job.payment_schedule === "stages" ? "Stage payments" : "One payment"} ·{" "}
               {moneyRange(job.budget_min, job.budget_max, job.region)}
             </p>
             <p className="muted text-sm mt-1">

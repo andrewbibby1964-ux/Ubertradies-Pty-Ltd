@@ -102,6 +102,7 @@ export type Job = {
   work_mode?: string | null;
   currency?: string | null;
   property_kind?: "residential" | "commercial" | null;
+  payment_schedule?: "full" | "stages" | null;
   description: string;
   budget_min: string | null;
   budget_max: string | null;

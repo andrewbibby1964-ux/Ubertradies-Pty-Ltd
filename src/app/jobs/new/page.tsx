@@ -7,6 +7,7 @@ import { LocationFields } from "@/components/LocationFields";
 import { CategoryOptions } from "@/components/CategoryOptions";
 import { TRADES, URGENCY, countryForRegion, currencyForRegion, isActiveRegion } from "@/lib/constants";
 import { jobNeedsHbcf } from "@/lib/credentials";
+import { jobPrefersStagePayments } from "@/lib/quote-documents";
 import {
   customerIntentFromSearch,
   jobPostCredits,
@@ -37,6 +38,7 @@ function NewJobForm() {
   const [trade, setTrade] = useState<string>(TRADES[0].slug);
   const [budgetMax, setBudgetMax] = useState("");
   const [propertyKind, setPropertyKind] = useState<"residential" | "commercial">("residential");
+  const [paymentSchedule, setPaymentSchedule] = useState<"full" | "stages">("full");
   const [allowMoreQuotes, setAllowMoreQuotes] = useState(false);
   const [listingKind, setListingKind] = useState<ListingKind>(intent === "service" ? "service" : "job");
   const [creditBalance, setCreditBalance] = useState<number | null>(null);
@@ -112,6 +114,7 @@ function NewJobForm() {
         budgetMax: form.get("budgetMax"),
         urgency: form.get("urgency"),
         propertyKind: form.get("propertyKind"),
+        paymentSchedule: form.get("paymentSchedule"),
         listingKind: resolvedKind,
         intent,
         allowMoreQuotes: form.get("allowMoreQuotes") === "on",
@@ -272,7 +275,17 @@ function NewJobForm() {
           <div className="grid gap-4 sm:grid-cols-3">
             <label className="field">
               <span>Budget min ({currency})</span>
-              <input className="input" name="budgetMin" type="number" min={0} />
+              <input
+                className="input"
+                name="budgetMin"
+                type="number"
+                min={0}
+                onChange={(event) => {
+                  if (jobPrefersStagePayments(budgetMax ? Number(budgetMax) : null, event.target.value ? Number(event.target.value) : null)) {
+                    setPaymentSchedule("stages");
+                  }
+                }}
+              />
             </label>
             <label className="field">
               <span>Budget max ({currency})</span>
@@ -282,7 +295,11 @@ function NewJobForm() {
                 type="number"
                 min={0}
                 value={budgetMax}
-                onChange={(event) => setBudgetMax(event.target.value)}
+                onChange={(event) => {
+                  const next = event.target.value;
+                  setBudgetMax(next);
+                  if (jobPrefersStagePayments(next ? Number(next) : null)) setPaymentSchedule("stages");
+                }}
               />
             </label>
             <label className="field">
@@ -296,6 +313,33 @@ function NewJobForm() {
               </select>
             </label>
           </div>
+          <fieldset className="grid gap-2">
+            <legend className="label">Payment</legend>
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="radio"
+                name="paymentSchedule"
+                value="full"
+                checked={paymentSchedule === "full"}
+                onChange={() => setPaymentSchedule("full")}
+              />
+              One payment
+            </label>
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="radio"
+                name="paymentSchedule"
+                value="stages"
+                checked={paymentSchedule === "stages"}
+                onChange={() => setPaymentSchedule("stages")}
+              />
+              Stage payments
+            </label>
+            <p className="muted text-sm leading-6">
+              A large job can be paid in stages, such as a deposit, progress, and completion. The full amount does not
+              have to be paid at the front. Jobs of $20,000 or more start on stage payments.
+            </p>
+          </fieldset>
           <label className="flex items-center gap-2 text-sm">
             <input
               type="checkbox"
