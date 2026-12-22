@@ -1,6 +1,10 @@
 import Link from "next/link";
+import { FourStepRoute } from "@/components/FourStepRoute";
 import { LaunchRoadmap } from "@/components/LaunchRoadmap";
 import { ReadinessSnapshot } from "@/components/ReadinessSnapshot";
+import { RoleDistinctions } from "@/components/RoleDistinctions";
+import { CustomerInformationForm } from "@/components/CustomerInformationForm";
+import { StartingPoints } from "@/components/StartingPoints";
 import {
   LICENSING_CAVEAT,
   MARKETPLACE_DISCLAIMER,
@@ -9,6 +13,14 @@ import {
   TRUST_READINESS_NOTICE,
 } from "@/lib/entity";
 import { CLARITY_CARDS, READINESS_PILLARS } from "@/lib/readiness";
+import {
+  INDEPENDENT_WORK_POINTS,
+  JURISDICTION_CAVEAT,
+  PLATFORM_LIMITS,
+  PROJECT_TEAM_GATES,
+  PROJECT_TEAM_ROLES,
+  SKILL_STAGES,
+} from "@/lib/roadmap";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -40,6 +52,11 @@ export default function ReadinessPage() {
           Safety and compliance
         </Link>
       </div>
+      <p className="notice mt-6 leading-7">{PLATFORM_LIMITS}</p>
+      <StartingPoints />
+      <CustomerInformationForm />
+      <FourStepRoute />
+      <RoleDistinctions />
 
       <section className="mt-10" id="trust">
         <h2 className="text-3xl">Trust, safety and government procurement readiness</h2>
@@ -113,12 +130,12 @@ export default function ReadinessPage() {
         <h2 className="text-3xl">Start broad. Get specific.</h2>
         <p className="muted mt-2 max-w-3xl leading-7">
           Category names vary by country and industry. A category is a discovery aid, not proof of permission to perform
-          regulated work. Browse the live worldwide marketplace from these eight pillars.
+          regulated work. Browse the live worldwide marketplace from these occupation families.
         </p>
         <div className="grid-cards mt-5">
           {READINESS_PILLARS.map((pillar, index) => (
             <article key={pillar.id} className="card p-5">
-              <p className="text-sm font-semibold text-[var(--copper)]">{String(index + 1).padStart(2, "0")}</p>
+              <p className="text-sm font-semibold text-[var(--forest)]">{String(index + 1).padStart(2, "0")}</p>
               <h3 className="text-xl mt-1">{pillar.title}</h3>
               <p className="muted text-sm mt-2 leading-6">{pillar.summary}</p>
               <div className="mt-4 flex flex-wrap gap-2">
@@ -135,6 +152,85 @@ export default function ReadinessPage() {
             </article>
           ))}
         </div>
+      </section>
+
+      <section className="mt-10" id="skill-stages">
+        <h2 className="text-3xl">Eight honest stages. No shame and no false claims.</h2>
+        <p className="muted mt-2 max-w-3xl leading-7">
+          A person can move forward from any stage. The stage describes a pathway. It is not a judgement, qualification,
+          licence or permission to perform restricted work. Uber Tradies does not assess a person’s age, circumstances,
+          eligibility, work readiness or safety.
+        </p>
+        <div className="grid-cards mt-5">
+          {SKILL_STAGES.map((stage, index) => (
+            <article key={stage.id} className="card p-5">
+              <p className="text-sm font-semibold text-[var(--forest)]">Stage {index + 1}</p>
+              <h3 className="text-xl mt-1">{stage.title}</h3>
+              <p className="muted text-sm mt-2 leading-6">{stage.summary}</p>
+              <p className="mt-3 text-sm leading-6">Possible next step: {stage.nextStep}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-10" id="independent-work">
+        <h2 className="text-3xl">Prepare to work independently</h2>
+        <p className="muted mt-2 max-w-3xl leading-7">
+          Independence can be a worthwhile goal, but it must be chosen and properly prepared. An ABN, invoice or business
+          label does not remove employment, safety, licence, tax or consumer obligations. Fair Work Ombudsman guidance
+          explains that employment and independent contracting have different rights and obligations.
+        </p>
+        <div className="grid-cards mt-5">
+          {INDEPENDENT_WORK_POINTS.map((item) => (
+            <article key={item.title} className="card p-5">
+              <h3 className="text-xl">{item.title}</h3>
+              <p className="muted text-sm mt-2 leading-6">{item.body}</p>
+            </article>
+          ))}
+        </div>
+        <p className="mt-4">
+          <Link href="/pathways#australia-start">Open Australian starting points</Link>
+          {" · "}
+          <Link href="/register?role=provider">List a skill or business</Link>
+        </p>
+      </section>
+
+      <section className="mt-10" id="project-teams">
+        <h2 className="text-3xl">One project may need a whole ecosystem of accountable businesses and workers.</h2>
+        <p className="muted mt-2 max-w-3xl leading-7">
+          A developer or project team may need builders, architects, engineers, certifiers, surveyors, consultants,
+          trades, plant operators, labourers, apprentices and technology providers. Each role keeps its own registration,
+          licence, insurance, safety, supervision, contract and conflict rules. Uber Tradies does not assemble a team,
+          verify a practitioner, allocate legal duties or authorise work.
+        </p>
+        <div className="mt-6 grid gap-6">
+          {PROJECT_TEAM_ROLES.map((group) => (
+            <article key={group.group} className="card p-6">
+              <h3 className="text-2xl">{group.group}</h3>
+              <div className="grid-cards mt-4">
+                {group.roles.map((role) => (
+                  <div key={role.title}>
+                    <h4 className="text-lg font-semibold">{role.title}</h4>
+                    <p className="muted text-sm mt-2 leading-6">{role.body}</p>
+                  </div>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+        <h3 className="text-2xl mt-8">Twelve checks before a convenient shortcut becomes a dangerous one</h3>
+        <ol className="mt-4 grid gap-2 md:grid-cols-2">
+          {PROJECT_TEAM_GATES.map((gate, index) => (
+            <li key={gate} className="card p-4">
+              <span className="font-semibold text-[var(--forest)]">{String(index + 1).padStart(2, "0")}</span> {gate}
+            </li>
+          ))}
+        </ol>
+        <p className="mt-4">
+          <Link href="/jobs/new">Post a project request</Link>
+          {" · "}
+          <Link href="/tradies">Browse providers</Link>
+        </p>
       </section>
 
       <section className="mt-10">
@@ -217,7 +313,7 @@ export default function ReadinessPage() {
       </section>
 
       <div className="notice mt-10 leading-7">
-        {LICENSING_CAVEAT} {MARKETPLACE_DISCLAIMER} {OFF_PLATFORM_SETTLEMENT_NOTICE}
+        {LICENSING_CAVEAT} {MARKETPLACE_DISCLAIMER} {OFF_PLATFORM_SETTLEMENT_NOTICE} {JURISDICTION_CAVEAT}
       </div>
     </div>
   );

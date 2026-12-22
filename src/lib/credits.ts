@@ -22,7 +22,7 @@ export const CREDIT_PACKS = [
 export type CreditPackId = (typeof CREDIT_PACKS)[number]["id"];
 export type CreditPack = (typeof CREDIT_PACKS)[number];
 
-export const LISTING_KINDS = ["job", "training", "tender"] as const;
+export const LISTING_KINDS = ["job", "service", "training", "tender"] as const;
 export type ListingKind = (typeof LISTING_KINDS)[number];
 
 export const FEE_TIERS = [
@@ -133,6 +133,11 @@ export function jobPostCredits(listingKind: ListingKind): number {
   if (listingKind === "tender") return 10;
   if (listingKind === "training") return 6;
   return 1;
+}
+
+export function customerIntentFromSearch(value: string | null | undefined): "quote" | "service" | "contact" | null {
+  if (value === "quote" || value === "service" || value === "contact") return value;
+  return null;
 }
 
 export function providerFeeTier(trades: readonly string[]): FeeTierId {

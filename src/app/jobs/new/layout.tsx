@@ -1,9 +1,9 @@
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Post a job",
+  title: "Request a quote or sign up for a service",
   description:
-    "Post a request for lawful work on Uber Tradies, then compare provider quotes. Live jobs are open worldwide. Sample jobs are never charged.",
+    "Customers request a quote, sign up for a service, or request contact after a credit pack is purchased. Live requests are open worldwide. Sample jobs are never charged.",
   path: "/jobs/new",
 });
 

@@ -1,8 +1,11 @@
 import Link from "next/link";
+import { FourStepRoute } from "@/components/FourStepRoute";
 import { HomeHeroCopy } from "@/components/HomeHeroCopy";
 import { JsonLd } from "@/components/JsonLd";
 import { LaunchRoadmap } from "@/components/LaunchRoadmap";
 import { PrelaunchBanner } from "@/components/PrelaunchBanner";
+import { CustomerInformationForm } from "@/components/CustomerInformationForm";
+import { StartingPoints } from "@/components/StartingPoints";
 import { TradieCard } from "@/components/TradieCard";
 import {
   AU_LAUNCH_REGIONS,
@@ -108,7 +111,7 @@ export default async function HomePage() {
       <section className="shell py-6">
         <div className="card p-6 grid gap-4 lg:grid-cols-[1.2fr_0.8fr] items-center">
           <div>
-            <p className="text-sm font-semibold text-[var(--copper)]">Readiness & Pathways</p>
+            <p className="text-sm font-semibold text-[var(--forest)]">Readiness & Pathways</p>
             <h2 className="text-3xl mt-1">Work is local. Capability is global.</h2>
             <p className="muted mt-2 leading-7">
               Clarify the exact task, scope, location or jurisdiction, and safety questions before you commit. Use the
@@ -124,6 +127,12 @@ export default async function HomePage() {
             </Link>
           </div>
         </div>
+      </section>
+
+      <section className="shell py-6">
+        <StartingPoints />
+        <CustomerInformationForm />
+        <FourStepRoute />
       </section>
 
       <section className="shell py-6">
@@ -145,7 +154,7 @@ export default async function HomePage() {
               href={`/tradies?state=${encodeURIComponent(state.code)}`}
               className="card p-5 no-underline"
             >
-              <p className="text-sm font-semibold text-[var(--copper)]">{state.code} · AUD</p>
+              <p className="text-sm font-semibold text-[var(--forest)]">{state.code} · AUD</p>
               <h3 className="text-xl mt-1">{state.name}</h3>
               <p className="muted text-sm mt-2">Live Australian market for job requests, quotes, and bookings.</p>
             </Link>
@@ -182,7 +191,7 @@ export default async function HomePage() {
         </div>
         <div className="grid-cards mt-4">
           {READINESS_PILLARS.map((pillar) => (
-            <Link key={pillar.id} href={`/readiness`} className="card p-5 no-underline">
+            <Link key={pillar.id} href={`/categories#${pillar.id}`} className="card p-5 no-underline">
               <h3 className="text-xl">{pillar.title}</h3>
               <p className="muted text-sm mt-2">{pillar.summary}</p>
             </Link>
@@ -264,7 +273,7 @@ export default async function HomePage() {
               href={`/tradies?region=${encodeURIComponent(market.region)}`}
               className="card p-5 no-underline"
             >
-              <p className="text-sm font-semibold text-[var(--copper)]">NZ · NZD</p>
+              <p className="text-sm font-semibold text-[var(--forest)]">NZ · NZD</p>
               <h3 className="text-xl mt-1">{market.region}</h3>
               <p className="muted text-sm mt-2">{market.blurb}</p>
             </Link>

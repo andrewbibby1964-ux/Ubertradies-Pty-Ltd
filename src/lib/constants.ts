@@ -176,7 +176,7 @@ export const TRADES = [
   {
     slug: "it-technology",
     name: "IT & Technology",
-    blurb: "Software, IT support, cybersecurity, and technology services.",
+    blurb: "Computer repair, IT support, software, cybersecurity, and technology services.",
     group: "professional",
   },
   {

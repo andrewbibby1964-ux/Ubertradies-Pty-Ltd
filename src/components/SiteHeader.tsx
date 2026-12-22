@@ -61,7 +61,7 @@ export function SiteHeader() {
       <div className={`shell flex flex-col ${authPage ? "py-2 gap-2" : "py-3 gap-3"}`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Link href="/" className="flex min-w-0 items-center gap-2 no-underline">
-            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--forest)] text-white font-bold">
+            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--ink)] text-[var(--copper)] font-bold">
               UT
             </span>
             <span className="min-w-0">
@@ -110,7 +110,7 @@ export function SiteHeader() {
             )}
           </div>
         </div>
-        <div className={`flex flex-col gap-2 md:flex-row md:items-center md:justify-between${authPage ? " md:hidden" : ""}`}>
+        <div className={`flex flex-col gap-2 md:flex-row md:items-center md:justify-between${authPage ? " hidden" : ""}`}>
           <nav className="flex xl:hidden flex-wrap gap-3 text-sm font-medium" aria-label="Primary mobile">
             {links.map((link) => (
               <Link key={link.href} href={link.href}>

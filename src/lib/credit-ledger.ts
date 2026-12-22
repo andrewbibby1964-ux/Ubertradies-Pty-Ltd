@@ -57,6 +57,14 @@ async function balanceWith(query: QueryFn, userId: string): Promise<number> {
   return Number(row?.n ?? 0);
 }
 
+export async function hasPaidCreditPack(userId: string): Promise<boolean> {
+  const row = await sqlOne<{ id: string }>(
+    `select id from credit_purchases where user_id = $1 and status = 'paid' limit 1`,
+    [userId],
+  );
+  return Boolean(row);
+}
+
 export async function getCreditBalance(userId: string): Promise<number> {
   const row = await sqlOne<{ n: string }>(
     `select coalesce(sum(delta_credits), 0)::text as n from credit_ledger where user_id = $1`,

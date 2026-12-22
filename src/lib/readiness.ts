@@ -61,8 +61,8 @@ export type ReadinessPillar = {
 export const READINESS_PILLARS: readonly ReadinessPillar[] = [
   {
     id: "construction",
-    title: "Construction & home services",
-    summary: "Electricians, plumbers, carpenters, HVAC, maintenance",
+    title: "Construction, trades & home services",
+    summary: "Builders, electricians, plumbers, landscapers, HVAC, maintenance",
     trades: [
       "electrical",
       "plumbing",
@@ -73,37 +73,38 @@ export const READINESS_PILLARS: readonly ReadinessPillar[] = [
       "painting",
       "solar",
       "landscaping-pools",
-      "cleaning",
+      "mechanics",
+      "welding",
     ],
   },
   {
     id: "engineering",
     title: "Engineering, architecture & design",
-    summary: "Civil, structural, drafting, surveying, project roles",
+    summary: "Engineers, architects, building designers, surveyors, drafting",
     trades: ["engineering", "architecture-design", "surveying", "civil"],
   },
   {
     id: "technology",
-    title: "Technology & cyber",
-    summary: "IT support, software, data, networks, security",
+    title: "Technology, cyber & computer repairs",
+    summary: "Computer repairers, IT support, software, networks, security",
     trades: ["it-technology"],
   },
   {
     id: "logistics",
-    title: "Logistics & operations",
-    summary: "Drivers, warehousing, plant, crews and site operations",
-    trades: ["transport-logistics", "civil"],
+    title: "Labour, logistics & operations",
+    summary: "Labourers, warehouse workers, drivers, plant, site operations",
+    trades: ["general-labour", "transport-logistics", "civil"],
   },
   {
     id: "apprenticeships",
-    title: "Apprenticeships & entry pathways",
+    title: "Apprentices, trainees & entry pathways",
     summary: "Supervised practice, traineeships and career transitions",
-    trades: ["trade-education", "workplace-training", "other-training"],
+    trades: ["apprentices", "trade-education", "workplace-training", "other-training"],
   },
   {
     id: "business",
     title: "Business & professional services",
-    summary: "Administration, finance, consulting and compliance",
+    summary: "Accountants, lawyers, solicitors, consulting and compliance",
     trades: [
       "legal-services",
       "accounting",
@@ -117,7 +118,7 @@ export const READINESS_PILLARS: readonly ReadinessPillar[] = [
   {
     id: "health",
     title: "Health, care & education",
-    summary: "Care work, teaching, allied and support roles",
+    summary: "Nurses, nurse educators, doctors, teachers, trainers and care roles",
     trades: [
       "nursing",
       "medicine",
@@ -135,9 +136,15 @@ export const READINESS_PILLARS: readonly ReadinessPillar[] = [
   },
   {
     id: "creative",
-    title: "Creative, hospitality & personal services",
-    summary: "Media, food, retail, beauty and event services",
-    trades: ["creative-media", "hospitality", "other-skill", "other-business"],
+    title: "Creative, media & administration",
+    summary: "Designers, writers, photographers and administrators",
+    trades: ["creative-media"],
+  },
+  {
+    id: "hospitality",
+    title: "Hospitality, retail & personal services",
+    summary: "Hospitality, retail, cleaning, beauty and event services",
+    trades: ["hospitality", "cleaning", "other-skill", "other-business"],
   },
 ] as const;
 

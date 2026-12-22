@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Uber Tradies marketplace for lawful skills, trades, professions, and businesses. Operated by UBERTRADIES PTY LTD.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f6f1e8",
+    background_color: "#f4efe6",
     theme_color: "#1b5e45",
     lang: "en-AU",
     icons: [

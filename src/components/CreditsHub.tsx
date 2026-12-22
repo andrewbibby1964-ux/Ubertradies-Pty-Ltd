@@ -180,7 +180,7 @@ export function CreditsHub({
         <div className="grid-cards mt-5">
           {CREDIT_PACKS.map((pack) => (
             <article key={pack.id} className="card p-5">
-              <p className="text-sm font-semibold text-[var(--copper)]">{pack.name}</p>
+              <p className="text-sm font-semibold text-[var(--forest)]">{pack.name}</p>
               <h3 className="text-2xl mt-1">
                 {pack.credits} credit{pack.credits === 1 ? "" : "s"}
               </h3>

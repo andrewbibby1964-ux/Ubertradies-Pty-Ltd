@@ -7,7 +7,7 @@ import { useI18n } from "./I18nProvider";
 export function SiteFooter() {
   const { t } = useI18n();
   return (
-    <footer className="mt-16 border-t border-[var(--line)] bg-[#efe6d6]">
+    <footer className="mt-16 border-t border-[var(--line)] bg-[var(--sand)]">
       <div className="shell py-10 grid gap-8 md:grid-cols-3">
         <div>
           <p className="display text-xl">Uber Tradies</p>
@@ -33,6 +33,7 @@ export function SiteFooter() {
           <Link href="/privacy">{t("footerPrivacy")}</Link>
           <Link href="/terms">{t("footerTerms")}</Link>
           <p className="muted leading-6">{t("footerLive")}</p>
+          <p className="muted leading-6">{OPERATOR.contactEmail}</p>
           <p className="muted leading-6">{t("licensingNotice")}</p>
           <p className="muted leading-6">{MARKETPLACE_DISCLAIMER}</p>
           <p className="muted leading-6">

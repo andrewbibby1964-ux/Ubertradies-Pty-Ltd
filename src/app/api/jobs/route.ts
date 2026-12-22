@@ -8,7 +8,8 @@ import {
 } from "@/lib/constants";
 import { isWorkMode, normalizeCountry } from "@/lib/geo";
 import { InsufficientCreditsError, spendCredits } from "@/lib/credit-ledger";
-import { jobPostCredits, listingKindForTrade } from "@/lib/credits";
+import { customerIntentFromSearch, jobPostCredits, listingKindForTrade } from "@/lib/credits";
+import { hasPaidCreditPack } from "@/lib/credit-ledger";
 import { sql, withTransaction } from "@/lib/db";
 import { listJobsForCustomer, listJobsForTradie, listOpenJobs } from "@/lib/queries";
 import { getTradieByUserId } from "@/lib/queries";
@@ -66,6 +67,7 @@ export async function POST(request: Request) {
     const budgetMin = optionalNumber(body.budgetMin);
     const budgetMax = optionalNumber(body.budgetMax);
     const listingKind = listingKindForTrade(trade, typeof body.listingKind === "string" ? body.listingKind : null);
+    const intent = customerIntentFromSearch(typeof body.intent === "string" ? body.intent : null);
 
     if (!title || !isTradeSlug(trade) || !suburb || !isValidJobLocation(region, country) || description.length < 20) {
       return jsonError(
@@ -74,6 +76,15 @@ export async function POST(request: Request) {
     }
 
     const sampleJob = Boolean(user.is_demo);
+    if (intent === "contact" && !sampleJob && !(await hasPaidCreditPack(user.id))) {
+      return Response.json(
+        {
+          error: "Request contact after a platform fee, commission, or credit pack is purchased.",
+          buyCreditsUrl: "/payments?intent=contact",
+        },
+        { status: 402, headers: { "cache-control": "no-store" } },
+      );
+    }
     const creditsRequired = sampleJob ? 0 : jobPostCredits(listingKind);
 
     try {
@@ -105,7 +116,18 @@ export async function POST(request: Request) {
           await spendCredits(query, {
             userId: user.id,
             credits: creditsRequired,
-            reason: listingKind === "tender" ? "tender_post" : listingKind === "training" ? "training_inquiry" : "job_post",
+            reason:
+              listingKind === "tender"
+                ? "tender_post"
+                : listingKind === "training"
+                  ? "training_inquiry"
+                  : listingKind === "service"
+                    ? "service_signup"
+                    : intent === "contact"
+                      ? "contact_request"
+                      : intent === "quote"
+                        ? "quote_request"
+                        : "job_post",
             referenceType: "job",
             referenceId: created.id,
           });

@@ -14,8 +14,8 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#1b5e45",
-          color: "#f7f3ea",
+          background: "#12211c",
+          color: "#f4efe6",
           padding: "72px",
         }}
       >
@@ -31,8 +31,8 @@ export default function OpenGraphImage() {
               width: "96px",
               height: "96px",
               borderRadius: "24px",
-              background: "#f7f3ea",
-              color: "#1b5e45",
+              background: "#e4570e",
+              color: "#12211c",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -57,7 +57,7 @@ export default function OpenGraphImage() {
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: "26px" }}>
           <div>ubertradies.site</div>
-          <div>Australia & New Zealand</div>
+          <div>Worldwide live trading</div>
         </div>
       </div>
     ),

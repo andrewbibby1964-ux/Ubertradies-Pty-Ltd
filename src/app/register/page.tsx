@@ -42,15 +42,17 @@ function RegisterForm() {
       setError(data.error || "Could not create account");
       return;
     }
-    router.push(data.user.role === "tradie" ? "/tradie/profile" : "/dashboard");
+    const next = params.get("next");
+    const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
+    router.push(safeNext || (data.user.role === "tradie" ? "/tradie/profile" : "/dashboard"));
     router.refresh();
   }
 
   return (
     <div className="shell py-3 sm:py-10 max-w-lg">
       <h1 className="text-3xl sm:text-4xl">{t("joinTitle")}</h1>
-      <p className="muted mt-1 sm:mt-2 text-sm sm:text-base">{t("joinLead")}</p>
-      <form method="post" onSubmit={onSubmit} className="auth-form card p-3 sm:p-6 mt-3 sm:mt-4 grid gap-2.5 sm:gap-4">
+      <p className="muted mt-1 hidden sm:mt-2 sm:block text-sm sm:text-base">{t("joinLead")}</p>
+      <form method="post" onSubmit={onSubmit} className="auth-form card p-3 sm:p-6 mt-3 sm:mt-4 grid gap-2 sm:gap-4">
         <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
           <label className="field">
             <span>I am a</span>

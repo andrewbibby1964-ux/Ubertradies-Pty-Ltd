@@ -1,12 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { FormEvent, useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { FormEvent, Suspense, useEffect, useState } from "react";
 import { LocationFields } from "@/components/LocationFields";
 import { CategoryOptions } from "@/components/CategoryOptions";
 import { TRADES, URGENCY, countryForRegion, currencyForRegion, isActiveRegion } from "@/lib/constants";
-import { jobPostCredits, listingKindForTrade, type ListingKind } from "@/lib/credits";
+import {
+  customerIntentFromSearch,
+  jobPostCredits,
+  listingKindForTrade,
+  type ListingKind,
+} from "@/lib/credits";
 
 type JobDraft = {
   title?: string;
@@ -17,8 +22,10 @@ type JobDraft = {
   urgency?: string;
 };
 
-export default function NewJobPage() {
+function NewJobForm() {
   const router = useRouter();
+  const params = useSearchParams();
+  const intent = customerIntentFromSearch(params.get("intent"));
   const [error, setError] = useState("");
   const [needsCredits, setNeedsCredits] = useState(false);
   const [ready, setReady] = useState(false);
@@ -26,9 +33,10 @@ export default function NewJobPage() {
   const [region, setRegion] = useState("Sydney");
   const [accountRegion, setAccountRegion] = useState("Sydney");
   const [trade, setTrade] = useState<string>(TRADES[0].slug);
-  const [listingKind, setListingKind] = useState<ListingKind>("job");
+  const [listingKind, setListingKind] = useState<ListingKind>(intent === "service" ? "service" : "job");
   const [creditBalance, setCreditBalance] = useState<number | null>(null);
   const [demo, setDemo] = useState(false);
+  const [paidPack, setPaidPack] = useState(false);
   const currency = currencyForRegion(region);
   const resolvedKind = listingKindForTrade(trade, listingKind);
   const creditsRequired = demo ? 0 : jobPostCredits(resolvedKind);
@@ -37,7 +45,10 @@ export default function NewJobPage() {
     fetch("/api/auth/me")
       .then((res) => res.json())
       .then((data) => {
-        if (!data.user) router.push("/login");
+        if (!data.user) {
+          const next = intent ? `/jobs/new?intent=${intent}` : "/jobs/new";
+          router.push(`/login?next=${encodeURIComponent(next)}`);
+        }
         else if (data.user.role !== "customer") setError("Switch to a customer account to post a job.");
         else {
           if (typeof data.user.region === "string" && isActiveRegion(data.user.region)) {
@@ -50,11 +61,12 @@ export default function NewJobPage() {
             .then((res) => res.json())
             .then((credits) => {
               if (typeof credits.balance === "number") setCreditBalance(credits.balance);
+              setPaidPack(Boolean(credits.paidPack));
             })
             .catch(() => undefined);
         }
       });
-  }, [router]);
+  }, [router, intent]);
 
   useEffect(() => {
     if (!ready) return;
@@ -91,6 +103,7 @@ export default function NewJobPage() {
         budgetMax: form.get("budgetMax"),
         urgency: form.get("urgency"),
         listingKind: resolvedKind,
+        intent,
       }),
     });
     const data = await res.json();
@@ -105,14 +118,31 @@ export default function NewJobPage() {
 
   return (
     <div className="shell py-10 max-w-2xl">
-      <h1 className="text-4xl">Post a job</h1>
+      <h1 className="text-4xl">
+        {intent === "quote"
+          ? "Request a quote"
+          : intent === "service"
+            ? "Sign up for a service"
+            : intent === "contact"
+              ? "Request contact"
+              : "Post a job"}
+      </h1>
       <p className="muted mt-2 leading-7">
-        Post a live job or service request from any country, including remote, cross-border, and international work.
-        Homeowners, businesses, institutions, and government procurement teams can ask for a tradesperson, labourer,
-        apprentice, trainer, nurse, doctor, lawyer, engineer, or another provider. Providers in any other country can
-        view and quote. Sample demo jobs are never charged. A live job uses platform credits. Job payments are settled
-        directly with the provider.
+        Customers request a quote, sign up for a service, or request contact after a platform fee, commission, or credit
+        pack is purchased. Post a live job or service request from any country, including remote, cross-border, and
+        international work. Homeowners, businesses, institutions, and government procurement teams can ask for a
+        tradesperson, labourer, apprentice, trainer, nurse, doctor, lawyer, engineer, or another provider. Providers in
+        any other country can view and quote. Sample demo jobs are never charged. A live request uses platform credits.
+        Job payments are settled directly with the provider.
       </p>
+      {intent === "contact" && ready && !demo && !paidPack ? (
+        <p className="notice mt-6">
+          Contact stays closed until a credit pack is purchased.{" "}
+          <Link href="/payments?intent=contact" className="font-semibold">
+            Buy a credit pack
+          </Link>
+        </p>
+      ) : null}
       {!ready && !error ? <p className="mt-6 muted">Checking your account…</p> : null}
       {error ? (
         <p className="notice mt-6">
@@ -157,7 +187,8 @@ export default function NewJobPage() {
               value={resolvedKind}
               onChange={(event) => setListingKind(event.target.value as ListingKind)}
             >
-              <option value="job">Customer job — 1 credit</option>
+              <option value="job">Request a quote — 1 credit</option>
+              <option value="service">Sign up for a service — 1 credit</option>
               <option value="training">Training inquiry or course pathway — 6 credits</option>
               <option value="tender">Tender, institution, or bulk workforce listing — 10 credits</option>
             </select>
@@ -207,11 +238,25 @@ export default function NewJobPage() {
               </select>
             </label>
           </div>
-          <button className="btn btn-primary" type="submit">
-            Publish job request
+          <button className="btn btn-primary" type="submit" disabled={intent === "contact" && !demo && !paidPack}>
+            {intent === "quote"
+              ? "Send quote request"
+              : intent === "service"
+                ? "Sign up for this service"
+                : intent === "contact"
+                  ? "Send contact request"
+                  : "Publish job request"}
           </button>
         </form>
       ) : null}
     </div>
+  );
+}
+
+export default function NewJobPage() {
+  return (
+    <Suspense>
+      <NewJobForm />
+    </Suspense>
   );
 }

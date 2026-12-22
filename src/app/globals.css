@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #142033;
-  --ink-soft: #3d4b5f;
-  --paper: #f6f1e8;
+  --ink: #12211c;
+  --ink-soft: #3d4b45;
+  --paper: #f4efe6;
   --card: #fffdf9;
   --line: #e4d8c6;
   --forest: #1b5e45;
   --forest-deep: #124233;
-  --copper: #c4652d;
-  --copper-deep: #9a4b1d;
+  --copper: #e4570e;
+  --copper-deep: #9a3a08;
   --sand: #efe4d2;
   --ok: #1f7a4d;
   --warn: #9a6b12;
@@ -90,12 +90,12 @@ a { color: inherit; }
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 1.15rem;
-  box-shadow: 0 10px 30px rgba(20, 32, 51, 0.04);
+  box-shadow: 0 10px 30px rgba(18, 33, 28, 0.04);
 }
 
 .panel-forest {
   background: var(--forest);
-  color: #f7f3ea;
+  color: #f4efe6;
   border-color: transparent;
 }
 
@@ -117,8 +117,8 @@ a { color: inherit; }
 .btn:hover { transform: translateY(-1px); }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 
-.btn-primary { background: var(--copper); color: white; }
-.btn-primary:hover { background: var(--copper-deep); }
+.btn-primary { background: var(--copper); color: var(--ink); }
+.btn-primary:hover { background: var(--copper-deep); color: #fffdf9; }
 .btn-forest { background: var(--forest); color: white; }
 .btn-forest:hover { background: var(--forest-deep); }
 .btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
@@ -179,7 +179,7 @@ a { color: inherit; }
 .badge-sample { background: #f3e2c8; color: #7a4b16; }
 .badge-ok { background: #dcefe4; color: #145c38; }
 .badge-warn { background: #f8ebc8; color: #7a5610; }
-.badge-muted { background: #ece7de; color: #4d5968; }
+.badge-muted { background: #ece7de; color: #3d4b45; }
 .badge-info { background: #dce7f5; color: #1d446f; }
 
 .notice {
@@ -198,3 +198,8 @@ a { color: inherit; }
 }
 
 .muted { color: var(--ink-soft); }
+
+.accent-label {
+  color: var(--forest);
+  font-weight: 600;
+}

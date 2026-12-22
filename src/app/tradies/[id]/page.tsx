@@ -102,8 +102,14 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
           <li>Insurance: {tradie.insurance_provider || "Not supplied"}</li>
           <li>Policy: {tradie.insurance_policy || "Not supplied"}</li>
         </ul>
-        <Link href="/jobs/new" className="btn btn-primary mt-6 w-full">
-          Post a job
+        <Link href="/jobs/new?intent=quote" className="btn btn-primary mt-6 w-full">
+          Request a quote
+        </Link>
+        <Link href="/jobs/new?intent=service" className="btn btn-ghost mt-3 w-full">
+          Sign up for a service
+        </Link>
+        <Link href="/jobs/new?intent=contact" className="btn btn-ghost mt-3 w-full">
+          Request contact
         </Link>
         <Link href="/safety" className="btn btn-ghost mt-3 w-full">
           Verification guide
