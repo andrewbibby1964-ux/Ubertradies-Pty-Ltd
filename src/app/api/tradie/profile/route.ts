@@ -1,5 +1,6 @@
 import { withRole, readJson } from "@/lib/api";
 import { countryForRegion, currencyForRegion, isActiveRegion, isTradeSlug } from "@/lib/constants";
+import { missingCredentialLabels } from "@/lib/credentials";
 import { isSupportedCountry, isWorkMode, normalizeCountry } from "@/lib/geo";
 import { withTransaction } from "@/lib/db";
 import { getTradieByUserId } from "@/lib/queries";
@@ -51,11 +52,25 @@ export async function PUT(request: Request) {
     const abn = cleanText(body.abn, 40) || null;
     const licenceNumber = cleanText(body.licenceNumber, 60) || null;
     const licenceType = cleanText(body.licenceType, 80) || null;
-    const insuranceProvider = cleanText(body.insuranceProvider, 80) || null;
-    const insurancePolicy = cleanText(body.insurancePolicy, 80) || null;
-    const insuranceExpiry = typeof body.insuranceExpiry === "string" && /^\d{4}-\d{2}-\d{2}$/.test(body.insuranceExpiry)
-      ? body.insuranceExpiry
-      : null;
+    const publicLiabilityInsurer =
+      cleanText(body.publicLiabilityInsurer, 80) || cleanText(body.insuranceProvider, 80) || null;
+    const publicLiabilityPolicy =
+      cleanText(body.publicLiabilityPolicy, 80) || cleanText(body.insurancePolicy, 80) || null;
+    const publicLiabilityExpiry =
+      typeof body.publicLiabilityExpiry === "string" && /^\d{4}-\d{2}-\d{2}$/.test(body.publicLiabilityExpiry)
+        ? body.publicLiabilityExpiry
+        : typeof body.insuranceExpiry === "string" && /^\d{4}-\d{2}-\d{2}$/.test(body.insuranceExpiry)
+          ? body.insuranceExpiry
+          : null;
+    const insuranceProvider = publicLiabilityInsurer;
+    const insurancePolicy = publicLiabilityPolicy;
+    const insuranceExpiry = publicLiabilityExpiry;
+    const hbcfProvider = cleanText(body.hbcfProvider, 80) || null;
+    const hbcfPolicy = cleanText(body.hbcfPolicy, 80) || null;
+    const qualificationName = cleanText(body.qualificationName, 120) || null;
+    const qualificationNumber = cleanText(body.qualificationNumber, 80) || null;
+    const professionalIndemnityInsurer = cleanText(body.professionalIndemnityInsurer, 80) || null;
+    const professionalIndemnityPolicy = cleanText(body.professionalIndemnityPolicy, 80) || null;
     const submitDocuments = body.submitDocuments === true;
 
     if (!businessName || trades.length === 0 || regions.length === 0) {
@@ -66,10 +81,34 @@ export async function PUT(request: Request) {
     if (profileCountry && !isSupportedCountry(profileCountry) && !isActiveRegion(profileCountry)) {
       return jsonError("Choose a supported country, or Remote, Cross-Border, or International.");
     }
+    const missing = missingCredentialLabels(trades, {
+      abn,
+      licenceType,
+      licenceNumber,
+      publicLiabilityInsurer,
+      publicLiabilityPolicy,
+      hbcfProvider,
+      hbcfPolicy,
+      qualificationName,
+      qualificationNumber,
+      professionalIndemnityInsurer,
+      professionalIndemnityPolicy,
+    });
+    if (missing.length > 0) {
+      return jsonError(`Add the required details for the selected categories: ${missing.join(", ")}.`);
+    }
 
     const existing = await getTradieByUserId(user.id);
     let nextStatus = existing?.verification_status ?? "Unverified";
-    if (submitDocuments && (abn || licenceNumber || insurancePolicy)) {
+    if (
+      submitDocuments &&
+      (abn ||
+        licenceNumber ||
+        insurancePolicy ||
+        hbcfPolicy ||
+        qualificationNumber ||
+        professionalIndemnityPolicy)
+    ) {
       if (nextStatus === "Unverified") nextStatus = "Documents Submitted";
     }
 
@@ -80,7 +119,10 @@ export async function PUT(request: Request) {
                business_name = $2, bio = $3, hourly_rate_min = $4, hourly_rate_max = $5, callout_fee = $6,
                abn = $7, licence_number = $8, licence_type = $9, insurance_provider = $10, insurance_policy = $11,
                insurance_expiry = $12, availability = $13, verification_status = $14, country = $15,
-               languages = $16, work_modes = $17, rate_currency = $18, updated_at = now()
+               languages = $16, work_modes = $17, rate_currency = $18,
+               public_liability_insurer = $19, public_liability_policy = $20, public_liability_expiry = $21,
+               hbcf_provider = $22, hbcf_policy = $23, qualification_name = $24, qualification_number = $25,
+               professional_indemnity_insurer = $26, professional_indemnity_policy = $27, updated_at = now()
              where user_id = $1
              returning id`,
             [
@@ -102,14 +144,25 @@ export async function PUT(request: Request) {
               languages,
               workModes,
               rateCurrency,
+              publicLiabilityInsurer,
+              publicLiabilityPolicy,
+              publicLiabilityExpiry,
+              hbcfProvider,
+              hbcfPolicy,
+              qualificationName,
+              qualificationNumber,
+              professionalIndemnityInsurer,
+              professionalIndemnityPolicy,
             ],
           )
         : await query<{ id: string }>(
             `insert into tradie_profiles (
                user_id, business_name, bio, hourly_rate_min, hourly_rate_max, callout_fee, abn, licence_number,
                licence_type, insurance_provider, insurance_policy, insurance_expiry, availability, verification_status,
-               country, languages, work_modes, rate_currency
-             ) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)
+               country, languages, work_modes, rate_currency, public_liability_insurer, public_liability_policy,
+               public_liability_expiry, hbcf_provider, hbcf_policy, qualification_name, qualification_number,
+               professional_indemnity_insurer, professional_indemnity_policy
+             ) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27)
              returning id`,
             [
               user.id,
@@ -130,6 +183,15 @@ export async function PUT(request: Request) {
               languages,
               workModes,
               rateCurrency,
+              publicLiabilityInsurer,
+              publicLiabilityPolicy,
+              publicLiabilityExpiry,
+              hbcfProvider,
+              hbcfPolicy,
+              qualificationName,
+              qualificationNumber,
+              professionalIndemnityInsurer,
+              professionalIndemnityPolicy,
             ],
           );
       const tradieId = rows[0]?.id;

@@ -46,6 +46,15 @@ export type TradieProfile = TradieCard & {
   insurance_provider: string | null;
   insurance_policy: string | null;
   insurance_expiry: string | null;
+  public_liability_insurer?: string | null;
+  public_liability_policy?: string | null;
+  public_liability_expiry?: string | null;
+  hbcf_provider?: string | null;
+  hbcf_policy?: string | null;
+  qualification_name?: string | null;
+  qualification_number?: string | null;
+  professional_indemnity_insurer?: string | null;
+  professional_indemnity_policy?: string | null;
   compliance_notes: string;
   owner_name: string;
   owner_email: string;
@@ -90,6 +99,17 @@ export type Quote = {
   verification_status?: VerificationStatus;
   rating_avg?: string;
   tradie_user_id?: string;
+  abn?: string | null;
+  licence_type?: string | null;
+  licence_number?: string | null;
+  public_liability_insurer?: string | null;
+  public_liability_policy?: string | null;
+  hbcf_provider?: string | null;
+  hbcf_policy?: string | null;
+  qualification_name?: string | null;
+  qualification_number?: string | null;
+  professional_indemnity_insurer?: string | null;
+  professional_indemnity_policy?: string | null;
 };
 
 export type Message = {

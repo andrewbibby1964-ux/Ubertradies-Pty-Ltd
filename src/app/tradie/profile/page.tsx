@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ACTIVE_REGIONS, AVAILABILITY, CATEGORY_GROUPS, TRADES } from "@/lib/constants";
+import { credentialsForTrades } from "@/lib/credentials";
 import { COUNTRIES, SPECIAL_LOCATIONS, WORK_MODES } from "@/lib/geo";
 import { LOCALES } from "@/lib/i18n/locales";
 import type { TradieProfile } from "@/lib/types";
@@ -13,6 +14,7 @@ export default function TradieProfilePage() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [ready, setReady] = useState(false);
+  const [selectedTrades, setSelectedTrades] = useState<string[]>([]);
 
   useEffect(() => {
     fetch("/api/auth/me")
@@ -29,6 +31,7 @@ export default function TradieProfilePage() {
         const res = await fetch("/api/tradie/profile");
         const payload = await res.json();
         setProfile(payload.profile);
+        setSelectedTrades(payload.profile?.trades ?? []);
         setReady(true);
       });
   }, [router]);
@@ -59,9 +62,15 @@ export default function TradieProfilePage() {
         abn: form.get("abn"),
         licenceNumber: form.get("licenceNumber"),
         licenceType: form.get("licenceType"),
-        insuranceProvider: form.get("insuranceProvider"),
-        insurancePolicy: form.get("insurancePolicy"),
-        insuranceExpiry: form.get("insuranceExpiry"),
+        publicLiabilityInsurer: form.get("publicLiabilityInsurer"),
+        publicLiabilityPolicy: form.get("publicLiabilityPolicy"),
+        publicLiabilityExpiry: form.get("publicLiabilityExpiry"),
+        hbcfProvider: form.get("hbcfProvider"),
+        hbcfPolicy: form.get("hbcfPolicy"),
+        qualificationName: form.get("qualificationName"),
+        qualificationNumber: form.get("qualificationNumber"),
+        professionalIndemnityInsurer: form.get("professionalIndemnityInsurer"),
+        professionalIndemnityPolicy: form.get("professionalIndemnityPolicy"),
         submitDocuments: form.get("submitDocuments") === "on",
       }),
     });
@@ -116,6 +125,12 @@ export default function TradieProfilePage() {
                         name="trades"
                         value={trade.slug}
                         defaultChecked={profile?.trades.includes(trade.slug)}
+                        onChange={(event) => {
+                          const slug = trade.slug;
+                          setSelectedTrades((current) =>
+                            event.target.checked ? [...new Set([...current, slug])] : current.filter((item) => item !== slug),
+                          );
+                        }}
                       />
                       {trade.name}
                     </label>
@@ -217,34 +232,7 @@ export default function TradieProfilePage() {
             ))}
           </select>
         </label>
-        <label className="field">
-          <span>ABN / business registration</span>
-          <input className="input" name="abn" defaultValue={profile?.abn || ""} />
-        </label>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <label className="field">
-            <span>Licence or registration type</span>
-            <input className="input" name="licenceType" defaultValue={profile?.licence_type || ""} />
-          </label>
-          <label className="field">
-            <span>Licence number</span>
-            <input className="input" name="licenceNumber" defaultValue={profile?.licence_number || ""} />
-          </label>
-        </div>
-        <div className="grid gap-3 sm:grid-cols-3">
-          <label className="field">
-            <span>Insurance provider</span>
-            <input className="input" name="insuranceProvider" defaultValue={profile?.insurance_provider || ""} />
-          </label>
-          <label className="field">
-            <span>Policy number</span>
-            <input className="input" name="insurancePolicy" defaultValue={profile?.insurance_policy || ""} />
-          </label>
-          <label className="field">
-            <span>Insurance expiry</span>
-            <input className="input" name="insuranceExpiry" type="date" defaultValue={profile?.insurance_expiry || ""} />
-          </label>
-        </div>
+        <CredentialFields profile={profile} trades={selectedTrades} />
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" name="submitDocuments" />
           Submit these compliance details for operator review
@@ -256,5 +244,209 @@ export default function TradieProfilePage() {
         </button>
       </form>
     </div>
+  );
+}
+
+function CredentialFields({ profile, trades }: { profile: TradieProfile | null; trades: string[] }) {
+  const requirements = credentialsForTrades(trades);
+  const needed = new Set(requirements.map((item) => item.field));
+  const showLicence = needed.has("licence") || needed.has("professionalRegistration") || trades.length === 0;
+  const showPublicLiability = needed.has("publicLiability") || trades.length === 0;
+  const showHbcf = needed.has("hbcf");
+  const showQualification = needed.has("qualification");
+  const showIndemnity = needed.has("professionalIndemnity");
+
+  return (
+    <section className="grid gap-4">
+      <div>
+        <h2 className="text-2xl">Licences, insurance, and business details</h2>
+        <p className="muted text-sm mt-2 leading-6">
+          These details are listed for the categories you selected. Uber Tradies records what you supply. It does not
+          automatically verify a licence, ABN, or insurance policy.
+        </p>
+      </div>
+      {requirements.length > 0 ? (
+        <ul className="text-sm grid gap-2">
+          {requirements.map((item) => (
+            <li key={`${item.field}-${item.label}`}>
+              <strong>{item.label}</strong>
+              {item.required ? " — required" : " — if it applies"}
+              <span className="muted"> · {item.note}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      <label className="field">
+        <span>ABN or business registration</span>
+        <input className="input" name="abn" required defaultValue={profile?.abn || ""} />
+      </label>
+      {showLicence ? (
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label className="field">
+            <span>
+              {needed.has("professionalRegistration")
+                ? "Licence, registration, or practising type"
+                : "Trade or building licence type"}
+            </span>
+            <input className="input" name="licenceType" defaultValue={profile?.licence_type || ""} />
+          </label>
+          <label className="field">
+            <span>
+              {needed.has("professionalRegistration")
+                ? "Licence, registration, or practising number"
+                : "Trade or building licence number"}
+            </span>
+            <input
+              className="input"
+              name="licenceNumber"
+              required={needed.has("licence") || needed.has("professionalRegistration")}
+              defaultValue={profile?.licence_number || ""}
+            />
+          </label>
+        </div>
+      ) : (
+        <>
+          <input type="hidden" name="licenceType" value={profile?.licence_type || ""} />
+          <input type="hidden" name="licenceNumber" value={profile?.licence_number || ""} />
+        </>
+      )}
+      {showPublicLiability ? (
+        <fieldset className="grid gap-3">
+          <legend className="label mb-2">Public and products liability</legend>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <label className="field">
+              <span>Insurer name</span>
+              <input
+                className="input"
+                name="publicLiabilityInsurer"
+                required={needed.has("publicLiability")}
+                defaultValue={profile?.public_liability_insurer || profile?.insurance_provider || ""}
+              />
+            </label>
+            <label className="field">
+              <span>Policy number</span>
+              <input
+                className="input"
+                name="publicLiabilityPolicy"
+                required={needed.has("publicLiability")}
+                defaultValue={profile?.public_liability_policy || profile?.insurance_policy || ""}
+              />
+            </label>
+            <label className="field">
+              <span>Expiry</span>
+              <input
+                className="input"
+                name="publicLiabilityExpiry"
+                type="date"
+                defaultValue={profile?.public_liability_expiry || profile?.insurance_expiry || ""}
+              />
+            </label>
+          </div>
+        </fieldset>
+      ) : (
+        <>
+          <input
+            type="hidden"
+            name="publicLiabilityInsurer"
+            value={profile?.public_liability_insurer || profile?.insurance_provider || ""}
+          />
+          <input
+            type="hidden"
+            name="publicLiabilityPolicy"
+            value={profile?.public_liability_policy || profile?.insurance_policy || ""}
+          />
+          <input
+            type="hidden"
+            name="publicLiabilityExpiry"
+            value={profile?.public_liability_expiry || profile?.insurance_expiry || ""}
+          />
+        </>
+      )}
+      {showHbcf ? (
+        <fieldset className="grid gap-3">
+          <legend className="label mb-2">HBCF for jobs over $20,000</legend>
+          <p className="muted text-sm leading-6">
+            Home Building Compensation Fund cover is required for residential building jobs over $20,000. List the
+            provider and the policy number.
+          </p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="field">
+              <span>HBCF provider</span>
+              <input className="input" name="hbcfProvider" required defaultValue={profile?.hbcf_provider || ""} />
+            </label>
+            <label className="field">
+              <span>HBCF policy number</span>
+              <input className="input" name="hbcfPolicy" required defaultValue={profile?.hbcf_policy || ""} />
+            </label>
+          </div>
+        </fieldset>
+      ) : (
+        <>
+          <input type="hidden" name="hbcfProvider" value={profile?.hbcf_provider || ""} />
+          <input type="hidden" name="hbcfPolicy" value={profile?.hbcf_policy || ""} />
+        </>
+      )}
+      {showQualification ? (
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label className="field">
+            <span>Qualification</span>
+            <input
+              className="input"
+              name="qualificationName"
+              required={requirements.some((item) => item.field === "qualification" && item.required)}
+              defaultValue={profile?.qualification_name || ""}
+            />
+          </label>
+          <label className="field">
+            <span>Qualification or certificate number</span>
+            <input
+              className="input"
+              name="qualificationNumber"
+              required={requirements.some((item) => item.field === "qualification" && item.required)}
+              defaultValue={profile?.qualification_number || ""}
+            />
+          </label>
+        </div>
+      ) : (
+        <>
+          <input type="hidden" name="qualificationName" value={profile?.qualification_name || ""} />
+          <input type="hidden" name="qualificationNumber" value={profile?.qualification_number || ""} />
+        </>
+      )}
+      {showIndemnity ? (
+        <fieldset className="grid gap-3">
+          <legend className="label mb-2">Professional indemnity</legend>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="field">
+              <span>Insurer name</span>
+              <input
+                className="input"
+                name="professionalIndemnityInsurer"
+                required
+                defaultValue={profile?.professional_indemnity_insurer || ""}
+              />
+            </label>
+            <label className="field">
+              <span>Policy number</span>
+              <input
+                className="input"
+                name="professionalIndemnityPolicy"
+                required
+                defaultValue={profile?.professional_indemnity_policy || ""}
+              />
+            </label>
+          </div>
+        </fieldset>
+      ) : (
+        <>
+          <input
+            type="hidden"
+            name="professionalIndemnityInsurer"
+            value={profile?.professional_indemnity_insurer || ""}
+          />
+          <input type="hidden" name="professionalIndemnityPolicy" value={profile?.professional_indemnity_policy || ""} />
+        </>
+      )}
+    </section>
   );
 }

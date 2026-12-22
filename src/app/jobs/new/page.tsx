@@ -6,6 +6,7 @@ import { FormEvent, Suspense, useEffect, useState } from "react";
 import { LocationFields } from "@/components/LocationFields";
 import { CategoryOptions } from "@/components/CategoryOptions";
 import { TRADES, URGENCY, countryForRegion, currencyForRegion, isActiveRegion } from "@/lib/constants";
+import { jobNeedsHbcf } from "@/lib/credentials";
 import {
   customerIntentFromSearch,
   jobPostCredits,
@@ -33,6 +34,7 @@ function NewJobForm() {
   const [region, setRegion] = useState("Sydney");
   const [accountRegion, setAccountRegion] = useState("Sydney");
   const [trade, setTrade] = useState<string>(TRADES[0].slug);
+  const [budgetMax, setBudgetMax] = useState("");
   const [listingKind, setListingKind] = useState<ListingKind>(intent === "service" ? "service" : "job");
   const [creditBalance, setCreditBalance] = useState<number | null>(null);
   const [demo, setDemo] = useState(false);
@@ -235,7 +237,14 @@ function NewJobForm() {
             </label>
             <label className="field">
               <span>Budget max ({currency})</span>
-              <input className="input" name="budgetMax" type="number" min={0} />
+              <input
+                className="input"
+                name="budgetMax"
+                type="number"
+                min={0}
+                value={budgetMax}
+                onChange={(event) => setBudgetMax(event.target.value)}
+              />
             </label>
             <label className="field">
               <span>Urgency</span>
@@ -248,6 +257,12 @@ function NewJobForm() {
               </select>
             </label>
           </div>
+          {jobNeedsHbcf(trade, null, budgetMax ? Number(budgetMax) : null) ? (
+            <p className="notice text-sm leading-6">
+              Residential building jobs over $20,000 need Home Building Compensation Fund cover. Check that the provider
+              lists the HBCF provider and policy number before work starts.
+            </p>
+          ) : null}
           <button className="btn btn-primary" type="submit" disabled={intent === "contact" && !demo && !paidPack}>
             {intent === "quote"
               ? "Send quote request"

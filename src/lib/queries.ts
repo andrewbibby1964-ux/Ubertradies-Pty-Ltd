@@ -146,7 +146,10 @@ export async function getTradieById(
   const row = await sqlOne<TradieProfile>(
     `select ${TRADIE_SELECT},
             p.abn, p.licence_number, p.licence_type, p.insurance_provider, p.insurance_policy,
-            p.insurance_expiry::text as insurance_expiry, p.compliance_notes,
+            p.insurance_expiry::text as insurance_expiry, p.public_liability_insurer, p.public_liability_policy,
+            p.public_liability_expiry::text as public_liability_expiry, p.hbcf_provider, p.hbcf_policy,
+            p.qualification_name, p.qualification_number, p.professional_indemnity_insurer,
+            p.professional_indemnity_policy, p.compliance_notes,
             u.name as owner_name, ${includePrivate ? "u.email" : "''"} as owner_email
      from tradie_profiles p
      join users u on u.id = p.user_id
@@ -240,7 +243,10 @@ export async function listJobsForTradie(tradieProfileId: string): Promise<Job[]>
 
 export async function listQuotesForJob(jobId: string): Promise<Quote[]> {
   const rows = await sql<Quote>(
-    `select q.*, p.business_name, p.verification_status, p.rating_avg, p.user_id as tradie_user_id
+    `select q.*, p.business_name, p.verification_status, p.rating_avg, p.user_id as tradie_user_id,
+            p.abn, p.licence_type, p.licence_number, p.public_liability_insurer, p.public_liability_policy,
+            p.hbcf_provider, p.hbcf_policy, p.qualification_name, p.qualification_number,
+            p.professional_indemnity_insurer, p.professional_indemnity_policy
      from quotes q
      join tradie_profiles p on p.id = q.tradie_id
      where q.job_id = $1

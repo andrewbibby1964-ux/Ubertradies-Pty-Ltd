@@ -259,6 +259,35 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
               <h3 className="text-xl mt-3">{quote.business_name}</h3>
               <p className="text-2xl mt-2">{moneyForRegion(quote.price, job.region)}</p>
               <p className="muted text-sm">{quote.timeframe} · {stars(quote.rating_avg || 0)}</p>
+              <ul className="mt-3 text-sm grid gap-1">
+                <li>ABN: {quote.abn || "Not supplied"}</li>
+                <li>
+                  Licence: {quote.licence_type || "Not supplied"}
+                  {quote.licence_number ? ` · ${quote.licence_number}` : ""}
+                </li>
+                <li>
+                  Public and products liability: {quote.public_liability_insurer || "Not supplied"}
+                  {quote.public_liability_policy ? ` · ${quote.public_liability_policy}` : ""}
+                </li>
+                {quote.hbcf_provider || quote.hbcf_policy ? (
+                  <li>
+                    HBCF: {quote.hbcf_provider || "Not supplied"}
+                    {quote.hbcf_policy ? ` · ${quote.hbcf_policy}` : ""}
+                  </li>
+                ) : null}
+                {quote.qualification_name || quote.qualification_number ? (
+                  <li>
+                    Qualification: {quote.qualification_name || "Not supplied"}
+                    {quote.qualification_number ? ` · ${quote.qualification_number}` : ""}
+                  </li>
+                ) : null}
+                {quote.professional_indemnity_insurer || quote.professional_indemnity_policy ? (
+                  <li>
+                    Professional indemnity: {quote.professional_indemnity_insurer || "Not supplied"}
+                    {quote.professional_indemnity_policy ? ` · ${quote.professional_indemnity_policy}` : ""}
+                  </li>
+                ) : null}
+              </ul>
               <p className="mt-3 text-sm leading-6">{quote.scope_notes}</p>
               <ul className="mt-3 text-sm grid gap-1">
                 {(quote.line_items || []).map((item) => (

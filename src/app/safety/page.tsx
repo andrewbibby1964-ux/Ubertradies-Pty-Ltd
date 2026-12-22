@@ -79,6 +79,16 @@ export default function SafetyPage() {
           is not treated as approval in another. Pending means the review is incomplete. Ready for review is not
           approval. Uber Tradies does not claim automatic government licence verification.
         </p>
+        <ul className="mt-4 grid gap-2 text-sm">
+          <li>Every listed business needs an ABN or local business registration number.</li>
+          <li>Trades and building work need a trade or building licence number.</li>
+          <li>Public and products liability needs the insurer name and policy number.</li>
+          <li>Residential building jobs over $20,000 need the HBCF provider and policy number.</li>
+          <li>
+            Health, NDIS, engineering, legal, accounting, teaching, insurance, broking, and lending listings need the
+            qualification, registration, practising number, or professional indemnity details that apply to that work.
+          </li>
+        </ul>
       </div>
       <EntityBoundary />
     </div>

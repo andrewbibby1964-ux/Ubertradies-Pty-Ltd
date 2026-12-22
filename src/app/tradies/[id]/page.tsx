@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AvailabilityBadge, SampleBadge, VerificationBadge } from "@/components/Badges";
 import { sharedCurrencyRegion, tradeName } from "@/lib/constants";
+import { credentialsForTrades } from "@/lib/credentials";
 import { formatDate, moneyForRegion, rateRange, stars } from "@/lib/format";
 import { getTradieById, listReviewsForTradie } from "@/lib/queries";
 import { pageMetadata, truncateDescription } from "@/lib/seo";
@@ -35,6 +36,7 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
   if (!tradie) notFound();
   const reviews = await listReviewsForTradie(tradie.id);
   const rateRegion = sharedCurrencyRegion(tradie.regions);
+  const requirements = credentialsForTrades(tradie.trades);
 
   return (
     <div className="shell py-10 grid gap-6 lg:grid-cols-[1.3fr_0.7fr]">
@@ -98,9 +100,35 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
           Statuses are operator document checks only. Compliance Checked is not automatic government verification.
         </p>
         <ul className="mt-4 text-sm grid gap-2">
-          <li>Licence: {tradie.licence_type || "Not supplied"} {tradie.licence_number ? `· ${tradie.licence_number}` : ""}</li>
-          <li>Insurance: {tradie.insurance_provider || "Not supplied"}</li>
-          <li>Policy: {tradie.insurance_policy || "Not supplied"}</li>
+          <li>ABN or business registration: {tradie.abn || "Not supplied"}</li>
+          <li>
+            Licence or registration: {tradie.licence_type || "Not supplied"}{" "}
+            {tradie.licence_number ? `· ${tradie.licence_number}` : ""}
+          </li>
+          <li>
+            Public and products liability: {tradie.public_liability_insurer || tradie.insurance_provider || "Not supplied"}
+            {tradie.public_liability_policy || tradie.insurance_policy
+              ? ` · ${tradie.public_liability_policy || tradie.insurance_policy}`
+              : ""}
+          </li>
+          {requirements.some((item) => item.field === "hbcf") || tradie.hbcf_policy ? (
+            <li>
+              HBCF for jobs over $20,000: {tradie.hbcf_provider || "Not supplied"}
+              {tradie.hbcf_policy ? ` · ${tradie.hbcf_policy}` : ""}
+            </li>
+          ) : null}
+          {requirements.some((item) => item.field === "qualification") || tradie.qualification_name ? (
+            <li>
+              Qualification: {tradie.qualification_name || "Not supplied"}
+              {tradie.qualification_number ? ` · ${tradie.qualification_number}` : ""}
+            </li>
+          ) : null}
+          {requirements.some((item) => item.field === "professionalIndemnity") || tradie.professional_indemnity_policy ? (
+            <li>
+              Professional indemnity: {tradie.professional_indemnity_insurer || "Not supplied"}
+              {tradie.professional_indemnity_policy ? ` · ${tradie.professional_indemnity_policy}` : ""}
+            </li>
+          ) : null}
         </ul>
         <Link href="/jobs/new?intent=quote" className="btn btn-primary mt-6 w-full">
           Request a quote

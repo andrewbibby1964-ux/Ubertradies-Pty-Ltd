@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --import ./scripts/register-ts.mjs --test src/lib/marketplace.test.ts src/lib/credits.test.ts src/lib/seo.test.ts src/lib/geo.test.ts"
+    "test": "node --experimental-strip-types --import ./scripts/register-ts.mjs --test src/lib/marketplace.test.ts src/lib/credits.test.ts src/lib/seo.test.ts src/lib/geo.test.ts src/lib/credentials.test.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.3",
