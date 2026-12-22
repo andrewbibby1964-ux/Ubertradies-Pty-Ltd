@@ -114,6 +114,9 @@ export default function TradieProfilePage() {
         workersCompInsurer: form.get("workersCompInsurer"),
         workersCompPolicy: form.get("workersCompPolicy"),
         websiteUrl: websiteNa ? NOT_APPLICABLE : form.get("websiteUrl"),
+        logoUrl: form.get("logoUrl"),
+        quoteFormMode: form.get("quoteFormMode"),
+        ownQuoteFormUrl: form.get("ownQuoteFormUrl"),
         professionalIndemnityInsurer: form.get("professionalIndemnityInsurer"),
         professionalIndemnityPolicy: form.get("professionalIndemnityPolicy"),
         submitDocuments: form.get("submitDocuments") === "on",
@@ -200,6 +203,47 @@ export default function TradieProfilePage() {
             onChange={(event) => setWebsiteNa(event.target.checked)}
           />
           N/A — website not applicable to this person, company, or business
+        </label>
+        <label className="field">
+          <span>Logo address</span>
+          <input
+            className="input"
+            name="logoUrl"
+            type="text"
+            inputMode="url"
+            placeholder="https://example.com/logo.png"
+            defaultValue={profile?.logo_url || ""}
+          />
+          <span className="muted text-sm leading-6">
+            The standard quote, stage payment, and invoice forms show this logo with the business details.
+          </span>
+        </label>
+        <fieldset className="grid gap-2">
+          <legend className="label">Quote form</legend>
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="radio"
+              name="quoteFormMode"
+              value="standard"
+              defaultChecked={profile?.quote_form_mode !== "own"}
+            />
+            Use the standard Uber Tradies quote form
+          </label>
+          <label className="flex items-center gap-2 text-sm">
+            <input type="radio" name="quoteFormMode" value="own" defaultChecked={profile?.quote_form_mode === "own"} />
+            Use my own quote form
+          </label>
+        </fieldset>
+        <label className="field">
+          <span>Own quote form address</span>
+          <input
+            className="input"
+            name="ownQuoteFormUrl"
+            type="text"
+            inputMode="url"
+            placeholder="https://example.com/my-quote.pdf"
+            defaultValue={profile?.own_quote_form_url || ""}
+          />
         </label>
         {selectedTrades.includes("landscaping-pools") ? (
           <p className="muted text-sm leading-6">

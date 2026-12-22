@@ -1,6 +1,6 @@
 import { sql, sqlOne } from "./db";
 import { coversJobLocation } from "./geo";
-import type { Job, Message, Quote, Review, TradieCard, TradieProfile } from "./types";
+import type { Job, JobDocument, Message, Quote, Review, TradieCard, TradieProfile } from "./types";
 import { isUuid } from "./validate";
 
 const TRADIE_SELECT = `
@@ -163,6 +163,7 @@ export async function getTradieById(
             p.afsl_number, p.credit_licence_number, p.rto_number, p.trainer_credential_name,
             p.trainer_credential_number, p.training_scope, p.food_registration_number,
             p.workers_comp_insurer, p.workers_comp_policy, p.compliance_notes,
+            p.logo_url, p.quote_form_mode, p.own_quote_form_url,
             ${includePrivate ? "p.website_url" : "null::text as website_url"},
             u.name as owner_name, ${includePrivate ? "u.email" : "''"} as owner_email
      from tradie_profiles p
@@ -296,7 +297,7 @@ export async function listQuotesForJob(jobId: string): Promise<Quote[]> {
             p.white_card_number, p.arc_licence_number, p.practising_certificate_number, p.tpb_registration_number,
             p.afsl_number, p.credit_licence_number, p.rto_number, p.trainer_credential_name,
             p.trainer_credential_number, p.training_scope, p.food_registration_number,
-            p.workers_comp_insurer, p.workers_comp_policy, p.website_url,
+            p.workers_comp_insurer, p.workers_comp_policy, p.website_url, p.logo_url,
             u.email as contact_email, u.phone as contact_phone
      from quotes q
      join tradie_profiles p on p.id = q.tradie_id
@@ -308,6 +309,22 @@ export async function listQuotesForJob(jobId: string): Promise<Quote[]> {
   return rows.map((row) => ({
     ...row,
     line_items: Array.isArray(row.line_items) ? row.line_items : [],
+    stage_payments: Array.isArray(row.stage_payments) ? row.stage_payments : [],
+  }));
+}
+
+export async function listDocumentsForJob(jobId: string): Promise<JobDocument[]> {
+  const rows = await sql<JobDocument>(
+    `select d.*, p.business_name, p.logo_url
+     from job_documents d
+     join tradie_profiles p on p.id = d.tradie_id
+     where d.job_id = $1
+     order by d.created_at desc`,
+    [jobId],
+  );
+  return rows.map((row) => ({
+    ...row,
+    stages: Array.isArray(row.stages) ? row.stages : [],
   }));
 }
 

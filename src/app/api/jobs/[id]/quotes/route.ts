@@ -5,7 +5,8 @@ import { isNotApplicable, missingHbcfForJob, NOT_APPLICABLE } from "@/lib/creden
 import { leadUnlockCredits } from "@/lib/credits";
 import { sqlOne, withTransaction } from "@/lib/db";
 import { getJob, getTradieByUserId, tradieMatchesJob } from "@/lib/queries";
-import { cleanMultiline, cleanText, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
+import { cleanStagePayments, isQuoteFormMode } from "@/lib/quote-documents";
+import { cleanMultiline, cleanText, cleanWebsite, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
   return withRole(["tradie"], async (user) => {
@@ -41,6 +42,12 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     const price = optionalNumber(body.price);
     const timeframe = cleanText(body.timeframe, 80);
     const scopeNotes = cleanMultiline(body.scopeNotes, 2000);
+    const formMode = isQuoteFormMode(body.formMode) ? body.formMode : profile.quote_form_mode === "own" ? "own" : "standard";
+    const ownFormUrl = cleanWebsite(body.ownFormUrl) || profile.own_quote_form_url || null;
+    if (formMode === "own" && !ownFormUrl) {
+      return jsonError("Add the web address of your own quote form, or use the standard quote form.");
+    }
+    const stagePayments = cleanStagePayments(body.stagePayments);
     const rawItems = Array.isArray(body.lineItems) ? body.lineItems.slice(0, 12) : [];
     const lineItems = rawItems
       .map((item) => {
@@ -106,10 +113,22 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
           ]);
         }
         const rows = await query(
-          `insert into quotes (job_id, tradie_id, price, timeframe, scope_notes, line_items, is_sample)
-           values ($1,$2,$3,$4,$5,$6::jsonb,$7)
+          `insert into quotes (job_id, tradie_id, price, timeframe, scope_notes, line_items, is_sample, form_mode, own_form_url, logo_url, stage_payments)
+           values ($1,$2,$3,$4,$5,$6::jsonb,$7,$8,$9,$10,$11::jsonb)
            returning *`,
-          [job.id, profile.id, price, timeframe, scopeNotes, JSON.stringify(lineItems), quoteIsSample],
+          [
+            job.id,
+            profile.id,
+            price,
+            timeframe,
+            scopeNotes,
+            JSON.stringify(lineItems),
+            quoteIsSample,
+            formMode,
+            formMode === "own" ? ownFormUrl : null,
+            profile.logo_url || null,
+            JSON.stringify(stagePayments),
+          ],
         );
         await query(`update jobs set status = 'Quoted', updated_at = now() where id = $1 and status = 'Open'`, [job.id]);
         return rows[0];

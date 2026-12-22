@@ -6,7 +6,7 @@ import { DEFAULT_MAX_QUOTES, quoteLimitCopy } from "@/lib/contact";
 import { leadUnlockCredits, listingModelForTrades } from "@/lib/credits";
 import { getPaymentForJob } from "@/lib/payments";
 import { stripeConfigured } from "@/lib/stripe";
-import { canAccessJob, getJob, getReviewForJob, getTradieByUserId, listQuotesForJob } from "@/lib/queries";
+import { canAccessJob, getJob, getReviewForJob, getTradieByUserId, listDocumentsForJob, listQuotesForJob } from "@/lib/queries";
 import { jsonError, jsonOk } from "@/lib/validate";
 import type { JobStatus } from "@/lib/constants";
 
@@ -70,6 +70,7 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
     return jsonOk({
       job,
       quotes: visibleQuotes,
+      documents: await listDocumentsForJob(job.id),
       review,
       profile,
       payment,

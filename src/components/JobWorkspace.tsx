@@ -6,7 +6,7 @@ import { SampleBadge, StatusBadge, VerificationBadge } from "@/components/Badges
 import { currencyForRegion, isActiveRegion, tradeName } from "@/lib/constants";
 import { jobNeedsHbcf } from "@/lib/credentials";
 import { formatDateTime, moneyForRegion, moneyRange, stars } from "@/lib/format";
-import type { Job, Message, Quote, Review, TradieProfile } from "@/lib/types";
+import type { Job, JobDocument, Message, Quote, Review, TradieProfile } from "@/lib/types";
 
 type Me = { id: string; role: string; name: string; isDemo?: boolean };
 type Payment = { status: string; amount_cents: number; currency: string; payout_status: string };
@@ -16,6 +16,8 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
   const [operator, setOperator] = useState(false);
   const [job, setJob] = useState<Job | null>(null);
   const [quotes, setQuotes] = useState<Quote[]>([]);
+  const [documents, setDocuments] = useState<JobDocument[]>([]);
+  const [quoteFormMode, setQuoteFormMode] = useState<"standard" | "own">("standard");
   const [review, setReview] = useState<Review | null>(null);
   const [profile, setProfile] = useState<TradieProfile | null>(null);
   const [threadId, setThreadId] = useState<string>("");
@@ -48,8 +50,10 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
     }
     setJob(data.job);
     setQuotes(data.quotes || []);
+    setDocuments(data.documents || []);
     setReview(data.review);
     setProfile(data.profile);
+    if (data.profile?.quote_form_mode === "own") setQuoteFormMode("own");
     setPayment(data.payment || null);
     setCreditBalance(typeof data.creditBalance === "number" ? data.creditBalance : null);
     setUnlockCredits(typeof data.unlockCredits === "number" ? data.unlockCredits : 0);
@@ -135,6 +139,15 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
         lineItems: [
           { label: form.get("item1"), amount: form.get("amount1") },
           { label: form.get("item2"), amount: form.get("amount2") },
+          { label: form.get("item3"), amount: form.get("amount3") },
+          { label: form.get("item4"), amount: form.get("amount4") },
+        ],
+        formMode: form.get("formMode"),
+        ownFormUrl: form.get("ownFormUrl"),
+        stagePayments: [
+          { label: form.get("stage1"), amount: form.get("stageAmount1"), due: form.get("stageDue1") },
+          { label: form.get("stage2"), amount: form.get("stageAmount2"), due: form.get("stageDue2") },
+          { label: form.get("stage3"), amount: form.get("stageAmount3"), due: form.get("stageDue3") },
         ],
         hbcfPolicy: form.get("hbcfPolicy"),
       }),
@@ -376,7 +389,36 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                   </li>
                 ) : null}
               </ul>
+              {quote.logo_url ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={quote.logo_url} alt="" className="mt-3 h-12 w-auto" />
+              ) : null}
               <p className="mt-3 text-sm leading-6">{quote.scope_notes}</p>
+              {quote.form_mode === "own" && quote.own_form_url ? (
+                <p className="mt-2 text-sm">
+                  <a href={quote.own_form_url} rel="noreferrer" target="_blank">
+                    Open the provider’s own quote form
+                  </a>
+                </p>
+              ) : null}
+              {(quote.stage_payments || []).length > 0 ? (
+                <ul className="mt-3 text-sm grid gap-1">
+                  {(quote.stage_payments || []).map((stage) => (
+                    <li key={`${stage.label}-${stage.amount}`} className="flex justify-between gap-3">
+                      <span>
+                        {stage.label}
+                        {stage.due ? ` · ${stage.due}` : ""}
+                      </span>
+                      <span>{moneyForRegion(stage.amount, job.region)}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              <p className="mt-3">
+                <Link href={`/jobs/${job.id}/quotes/${quote.id}`} className="btn btn-ghost">
+                  Open quote form
+                </Link>
+              </p>
               <ul className="mt-3 text-sm grid gap-1">
                 {(quote.line_items || []).map((item) => (
                   <li key={item.label} className="flex justify-between gap-3">
@@ -436,6 +478,44 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
               if needed. Quote amounts are settled directly with the customer. Uber Tradies does not take a commission.
             </p>
           )}
+          <fieldset className="grid gap-2">
+            <legend className="label">Quote form</legend>
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="radio"
+                name="formMode"
+                value="standard"
+                checked={quoteFormMode === "standard"}
+                onChange={() => setQuoteFormMode("standard")}
+              />
+              Standard quote form with logo and business details
+            </label>
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="radio"
+                name="formMode"
+                value="own"
+                checked={quoteFormMode === "own"}
+                onChange={() => setQuoteFormMode("own")}
+              />
+              My own quote form
+            </label>
+          </fieldset>
+          {quoteFormMode === "own" ? (
+            <label className="field">
+              <span>Own quote form address</span>
+              <input
+                className="input"
+                name="ownFormUrl"
+                type="text"
+                inputMode="url"
+                defaultValue={profile?.own_quote_form_url || ""}
+                placeholder="https://example.com/my-quote.pdf"
+              />
+            </label>
+          ) : (
+            <input type="hidden" name="ownFormUrl" value="" />
+          )}
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="field">
               <span>Total price ({currency})</span>
@@ -489,11 +569,105 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
             <input className="input" name="amount1" type="number" placeholder="Amount" />
             <input className="input" name="item2" placeholder="Line item 2" />
             <input className="input" name="amount2" type="number" placeholder="Amount" />
+            <input className="input" name="item3" placeholder="Line item 3" />
+            <input className="input" name="amount3" type="number" placeholder="Amount" />
+            <input className="input" name="item4" placeholder="Line item 4" />
+            <input className="input" name="amount4" type="number" placeholder="Amount" />
+          </div>
+          <div className="grid gap-3">
+            <p className="font-semibold">Stage payments</p>
+            <p className="muted text-sm">Add stage payments if the job is paid in stages rather than one amount.</p>
+            <div className="grid gap-3 sm:grid-cols-3">
+              <input className="input" name="stage1" placeholder="Deposit" />
+              <input className="input" name="stageAmount1" type="number" placeholder="Amount" />
+              <input className="input" name="stageDue1" placeholder="Due on acceptance" />
+              <input className="input" name="stage2" placeholder="Progress" />
+              <input className="input" name="stageAmount2" type="number" placeholder="Amount" />
+              <input className="input" name="stageDue2" placeholder="Due at progress" />
+              <input className="input" name="stage3" placeholder="Completion" />
+              <input className="input" name="stageAmount3" type="number" placeholder="Amount" />
+              <input className="input" name="stageDue3" placeholder="Due on completion" />
+            </div>
           </div>
           <button className="btn btn-primary" type="submit">
             {listingModel === "directory" ? "Respond and send quote" : "Accept lead and send quote"}
           </button>
         </form>
+      ) : null}
+
+      {documents.length > 0 || (isTradie && (job.status === "Booked" || job.status === "In Progress" || job.status === "Completed")) ? (
+        <section className="card p-6 grid gap-4">
+          <h2 className="text-2xl">Stage payments and invoices</h2>
+          {documents.length === 0 ? <p className="muted">No stage payment or invoice forms yet.</p> : null}
+          {documents.map((document) => (
+            <article key={document.id} className="border border-[var(--line)] rounded-xl p-4">
+              <p className="font-semibold">
+                {document.kind === "invoice" ? "Invoice" : "Stage payment"} · {document.document_number}
+              </p>
+              <p className="muted text-sm">{moneyForRegion(document.amount, job.region)}</p>
+              <Link href={`/jobs/${job.id}/documents/${document.id}`} className="btn btn-ghost mt-3">
+                Open form
+              </Link>
+            </article>
+          ))}
+          {isTradie && (job.status === "Booked" || job.status === "In Progress" || job.status === "Completed") ? (
+            <form
+              className="grid gap-3"
+              onSubmit={async (event) => {
+                event.preventDefault();
+                const form = new FormData(event.currentTarget);
+                const res = await fetch(`/api/jobs/${jobId}/documents`, {
+                  method: "POST",
+                  headers: { "content-type": "application/json" },
+                  body: JSON.stringify({
+                    kind: form.get("kind"),
+                    amount: form.get("amount"),
+                    notes: form.get("notes"),
+                    stages: [
+                      { label: form.get("docStage1"), amount: form.get("docStageAmount1"), due: form.get("docStageDue1") },
+                      { label: form.get("docStage2"), amount: form.get("docStageAmount2"), due: form.get("docStageDue2") },
+                      { label: form.get("docStage3"), amount: form.get("docStageAmount3"), due: form.get("docStageDue3") },
+                    ],
+                  }),
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                  setError(data.error || "Could not issue that form");
+                  return;
+                }
+                setNotice("Form issued on the website.");
+                await load();
+              }}
+            >
+              <label className="field">
+                <span>Form</span>
+                <select className="input" name="kind" defaultValue="stage_payment">
+                  <option value="stage_payment">Stage payment form</option>
+                  <option value="invoice">Invoice form</option>
+                </select>
+              </label>
+              <label className="field">
+                <span>Amount ({currency})</span>
+                <input className="input" name="amount" type="number" min={1} required />
+              </label>
+              <div className="grid gap-3 sm:grid-cols-3">
+                <input className="input" name="docStage1" placeholder="Deposit" />
+                <input className="input" name="docStageAmount1" type="number" placeholder="Amount" />
+                <input className="input" name="docStageDue1" placeholder="Due" />
+                <input className="input" name="docStage2" placeholder="Progress" />
+                <input className="input" name="docStageAmount2" type="number" placeholder="Amount" />
+                <input className="input" name="docStageDue2" placeholder="Due" />
+                <input className="input" name="docStage3" placeholder="Completion" />
+                <input className="input" name="docStageAmount3" type="number" placeholder="Amount" />
+                <input className="input" name="docStageDue3" placeholder="Due" />
+              </div>
+              <textarea className="input min-h-20" name="notes" placeholder="Notes for the client" />
+              <button className="btn btn-primary" type="submit">
+                Issue form on the website
+              </button>
+            </form>
+          ) : null}
+        </section>
       ) : null}
 
       {threadId ? (

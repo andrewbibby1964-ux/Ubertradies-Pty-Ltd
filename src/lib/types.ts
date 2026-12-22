@@ -82,6 +82,9 @@ export type TradieProfile = TradieCard & {
   workers_comp_insurer?: string | null;
   workers_comp_policy?: string | null;
   website_url?: string | null;
+  logo_url?: string | null;
+  quote_form_mode?: "standard" | "own" | null;
+  own_quote_form_url?: string | null;
   compliance_notes: string;
   owner_name: string;
   owner_email: string;
@@ -117,6 +120,21 @@ export type Job = {
   lead_credits?: number;
 };
 
+export type JobDocument = {
+  id: string;
+  job_id: string;
+  quote_id: string;
+  tradie_id: string;
+  kind: "stage_payment" | "invoice";
+  document_number: string;
+  amount: string;
+  notes: string;
+  stages: { label: string; amount: number; due: string }[];
+  created_at: string;
+  business_name?: string;
+  logo_url?: string | null;
+};
+
 export type Quote = {
   id: string;
   job_id: string;
@@ -125,6 +143,10 @@ export type Quote = {
   timeframe: string;
   scope_notes: string;
   line_items: { label: string; amount: number }[];
+  form_mode?: "standard" | "own" | null;
+  own_form_url?: string | null;
+  logo_url?: string | null;
+  stage_payments?: { label: string; amount: number; due: string }[];
   status: "submitted" | "accepted" | "declined" | "withdrawn";
   is_sample: boolean;
   created_at: string;

@@ -108,6 +108,17 @@ export async function PUT(request: Request) {
     if (websiteRaw && !websiteUrl) {
       return jsonError("Enter a valid website address, such as https://example.com, or mark the website N/A.");
     }
+    const logoRaw = typeof body.logoUrl === "string" ? body.logoUrl.trim() : "";
+    const logoUrl = isNotApplicable(logoRaw) ? NOT_APPLICABLE : logoRaw ? cleanWebsite(logoRaw) : null;
+    if (logoRaw && !logoUrl) {
+      return jsonError("Enter a valid logo address, such as https://example.com/logo.png, or mark the logo N/A.");
+    }
+    const quoteFormMode = body.quoteFormMode === "own" ? "own" : "standard";
+    const ownFormRaw = typeof body.ownQuoteFormUrl === "string" ? body.ownQuoteFormUrl.trim() : "";
+    const ownQuoteFormUrl = ownFormRaw ? cleanWebsite(ownFormRaw) : null;
+    if (quoteFormMode === "own" && !ownQuoteFormUrl) {
+      return jsonError("Add the web address of your own quote form, or use the standard Uber Tradies quote form.");
+    }
     const submitDocuments = body.submitDocuments === true;
     const licenceNumberToSave = licenceNumber;
     const licenceTypeToSave = licenceType;
@@ -332,6 +343,12 @@ export async function PUT(request: Request) {
           );
       const tradieId = rows[0]?.id;
       if (!tradieId) throw new Error("Profile save failed");
+      await query(
+        `update tradie_profiles
+         set logo_url = $2, quote_form_mode = $3, own_quote_form_url = $4, updated_at = now()
+         where id = $1`,
+        [tradieId, logoUrl, quoteFormMode, ownQuoteFormUrl],
+      );
       await query("delete from tradie_trades where tradie_id = $1", [tradieId]);
       for (const trade of trades) {
         await query("insert into tradie_trades (tradie_id, trade_slug) values ($1, $2)", [tradieId, trade]);
