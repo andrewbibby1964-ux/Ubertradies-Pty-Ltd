@@ -55,7 +55,7 @@ export default function TradieJobsPage() {
     <div className="shell py-10">
       <h1 className="text-4xl">Open job requests</h1>
       <p className="muted mt-2">
-        Matching live job and training requests for your categories and service areas. Sample jobs are synthetic and never charged. Unlocking a live lead uses platform credits. Job payments are settled directly with the customer.
+        Matching live job and training requests for your categories and service areas. Sample jobs are synthetic and never charged. Ordinary quotes are free. Job payments are settled directly with the customer.
       </p>
       <div className="mt-4 flex gap-3">
         <Link href="/tradie/jobs" className="btn btn-forest">

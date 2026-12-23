@@ -17,9 +17,9 @@ export default function PaymentsPage() {
     <div className="shell py-10 max-w-4xl">
       <h1 className="text-4xl">Credits & Platform Fees</h1>
       <p className="muted mt-3 leading-7">
-        Every user group is a client of {OPERATOR.legalName}, ABN {OPERATOR.abn}, ACN {OPERATOR.acn}, and pays tiered
-        platform fees and credits through Stripe Checkout. Job and service settlements stay off-platform between the
-        parties.
+        Every user group is a client of {OPERATOR.legalName}, ABN {OPERATOR.abn}, ACN {OPERATOR.acn}. Registration is
+        free. Ordinary job requests and quotes are free. Training inquiries, tenders, and contact after a credit pack
+        use Stripe Checkout. Job and service settlements stay off-platform between the parties.
       </p>
       <div className="mt-6">
         <CreditsHub stripeReady={ready} webhookReady={webhookReady} />

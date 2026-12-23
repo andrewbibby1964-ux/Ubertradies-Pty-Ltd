@@ -149,7 +149,7 @@ export default function DashboardPage() {
     <div className="shell py-10">
       <h1 className="text-4xl">Customer dashboard</h1>
       <p className="muted mt-2">
-        Signed in as {me.name}. Seeded sample jobs are labelled and never charged. Live jobs use platform credits. Job payments are settled directly with the provider.
+        Signed in as {me.name}. Seeded sample jobs are labelled and never charged. Ordinary live jobs and quotes are free. Training inquiries and tenders use platform credits. Job payments are settled directly with the provider.
       </p>
       <Link href="/jobs/new" className="btn btn-primary mt-5">
         Post a job
