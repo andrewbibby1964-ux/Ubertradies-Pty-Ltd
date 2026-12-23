@@ -255,7 +255,6 @@ export function VoiceGuide() {
               <h2 id={`${panelId}-title`} className="text-xl">
                 {t("voiceGuideTitle")}
               </h2>
-              <p className="muted mt-1 text-sm leading-6">{t("voiceGuideLead")}</p>
             </div>
             <button
               type="button"
@@ -280,6 +279,9 @@ export function VoiceGuide() {
             </button>
             <div>
               <p className="font-semibold" aria-live="polite">
+                {listening ? t("voiceGuideStop") : t("voiceGuideStart")}
+              </p>
+              <p className="muted mt-1 text-sm leading-5">
                 {listening ? t("voiceGuideListening") : t("voiceGuideIdle")}
               </p>
               {listening ? <span className="voice-guide-pulse" aria-hidden="true" /> : null}
@@ -288,9 +290,20 @@ export function VoiceGuide() {
 
           {!supported ? <p className="notice text-sm leading-6">{t("voiceGuideMicUnsupported")}</p> : null}
 
-          <div className="voice-guide-transcript" aria-live="polite">
-            <p className="label">{t("voiceGuideTranscript")}</p>
-            <p className="mt-1 min-h-10 text-sm leading-6">{transcript || t("voiceGuideTranscriptEmpty")}</p>
+          <div className="voice-guide-examples">
+            <p className="label">{t("voiceGuideExamples")}</p>
+            <div className="voice-guide-chips">
+              {suggestions.map((item) => (
+                <button
+                  key={`${item.destination}-${item.href}`}
+                  type="button"
+                  className="btn btn-ghost voice-guide-chip"
+                  onClick={() => onChip(item.destination)}
+                >
+                  {t(item.labelKey)}
+                </button>
+              ))}
+            </div>
           </div>
 
           {reply ? (
@@ -301,22 +314,6 @@ export function VoiceGuide() {
               </span>
             </p>
           ) : null}
-
-          <button
-            type="button"
-            className="btn btn-ghost w-full"
-            aria-pressed={muted}
-            onClick={() => {
-              setMuted((value) => {
-                const next = !value;
-                if (next && typeof window !== "undefined") window.speechSynthesis?.cancel();
-                return next;
-              });
-            }}
-          >
-            {muted ? t("voiceGuideUnmute") : t("voiceGuideMute")}
-          </button>
-          <p className="muted text-xs">{muted ? t("voiceGuideSpokenOff") : t("voiceGuideSpokenOn")}</p>
 
           <form className="grid gap-2" onSubmit={onTypedSubmit}>
             <label className="field">
@@ -334,21 +331,26 @@ export function VoiceGuide() {
             </button>
           </form>
 
-          <div>
-            <p className="label">{t("voiceGuideExamples")}</p>
-            <div className="voice-guide-chips">
-              {suggestions.map((item) => (
-                <button
-                  key={`${item.destination}-${item.href}`}
-                  type="button"
-                  className="btn btn-ghost !min-h-10 text-sm"
-                  onClick={() => onChip(item.destination)}
-                >
-                  {t(item.labelKey)}
-                </button>
-              ))}
-            </div>
+          <button
+            type="button"
+            className="btn btn-ghost w-full"
+            aria-pressed={muted}
+            onClick={() => {
+              setMuted((value) => {
+                const next = !value;
+                if (next && typeof window !== "undefined") window.speechSynthesis?.cancel();
+                return next;
+              });
+            }}
+          >
+            {muted ? t("voiceGuideUnmute") : t("voiceGuideMute")}
+          </button>
+
+          <div className="voice-guide-transcript" aria-live="polite">
+            <p className="label">{t("voiceGuideTranscript")}</p>
+            <p className="mt-1 min-h-8 text-sm leading-5">{transcript || t("voiceGuideTranscriptEmpty")}</p>
           </div>
+
         </section>
       ) : null}
 
