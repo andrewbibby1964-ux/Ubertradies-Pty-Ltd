@@ -19,6 +19,14 @@ export function normalizeJobAlertRadius(value: unknown): number {
   return Math.min(250, Math.max(5, Math.round(radius)));
 }
 
+export function jobAlertProviderStatus(): { email: "connected" | "queued"; sms: "connected" | "queued" } {
+  return {
+    email: process.env.RESEND_API_KEY?.trim() ? "connected" : "queued",
+    sms:
+      process.env.INFOBIP_API_KEY?.trim() && process.env.INFOBIP_BASE_URL?.trim() ? "connected" : "queued",
+  };
+}
+
 export function jobMatchesWorkArea(input: {
   jobRegion: string;
   jobSuburb?: string | null;
@@ -110,7 +118,7 @@ function alertCopy(job: Job): { subject: string; text: string } {
     `${job.title}`,
     `${place}`,
     job.description.slice(0, 280),
-    `Open the job: https://ubertradies.site/tradie/jobs`,
+    `Open the job: https://ubertradies.site/jobs/${job.id}`,
   ].join("\n");
   return { subject, text };
 }

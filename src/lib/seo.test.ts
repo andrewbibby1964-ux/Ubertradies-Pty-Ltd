@@ -37,6 +37,7 @@ describe("SEO metadata helpers", () => {
     assert.match(sitemapSource, /regionEntries/);
     assert.match(sitemapSource, /tradiesDirectoryPath\(\{ country \}\)/);
     assert.match(seoSource, /"\/tradies"/);
+    assert.match(seoSource, /"\/jobs"/);
     assert.match(seoSource, /"\/markets"/);
     assert.match(seoSource, /"\/categories"/);
     assert.match(seoSource, /"\/readiness"/);

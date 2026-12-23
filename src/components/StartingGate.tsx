@@ -10,13 +10,14 @@ const NEED_WORKERS = [
 ] as const;
 
 const NEED_WORK = [
+  { href: "/jobs", title: "openJobsTitle", body: "openJobsLead", cta: "browseOpenJobs" },
   { href: "/register?role=provider", title: "gateWorkerTitle", body: "gateWorkerBody", cta: "gateWorkerCta" },
   { href: "/pathways", title: "gateCareerTitle", body: "gateCareerBody", cta: "gateCareerCta" },
   { href: "/tradies?workMode=international", title: "gateWorldwideTitle", body: "gateWorldwideBody", cta: "gateWorldwideCta" },
 ] as const;
 
 const CHOICES = [
-  { href: "/tradie/jobs", title: "choiceWorkTitle", body: "choiceWorkBody", cta: "choiceWorkCta" },
+  { href: "/jobs", title: "choiceWorkTitle", body: "choiceWorkBody", cta: "choiceWorkCta" },
   { href: "/tradies", title: "choicePeopleTitle", body: "choicePeopleBody", cta: "choicePeopleCta" },
   { href: "/tradie/profile", title: "choicePlaceTitle", body: "choicePlaceBody", cta: "choicePlaceCta" },
   { href: "/tradie/profile#job-alerts", title: "choiceTermsTitle", body: "choiceTermsBody", cta: "choiceTermsCta" },

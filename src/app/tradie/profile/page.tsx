@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { JobPhotoManager } from "@/components/JobPhotoManager";
 import { ACTIVE_REGIONS, AVAILABILITY, CATEGORY_GROUPS, TRADES } from "@/lib/constants";
 import { credentialsForTrades, isNotApplicable, NOT_APPLICABLE } from "@/lib/credentials";
-import { COUNTRIES, SPECIAL_LOCATIONS, WORK_MODES } from "@/lib/geo";
+import { COUNTRIES, SPECIAL_LOCATIONS, WORK_MODES, currencyForCountry } from "@/lib/geo";
 import { LOCALES } from "@/lib/i18n/locales";
 import { TRADE_KEYS } from "@/lib/i18n/catalog";
 import { useI18n } from "@/components/I18nProvider";
@@ -35,7 +35,7 @@ export default function TradieProfilePage() {
           return;
         }
         if (data.user.role !== "tradie") {
-          setError("Switch to a provider account to edit a profile.");
+          setError(t("switchProviderAccount"));
           return;
         }
         setContactPhone(data.user.phone || "");
@@ -48,7 +48,7 @@ export default function TradieProfilePage() {
         setWebsiteUrl(isNotApplicable(payload.profile?.website_url) ? "" : payload.profile?.website_url || "");
         setReady(true);
       });
-  }, [router]);
+  }, [router, t]);
 
   useEffect(() => {
     if (!ready || window.location.hash !== "#job-alerts") return;
@@ -68,7 +68,7 @@ export default function TradieProfilePage() {
     });
     const phoneData = await phoneRes.json();
     if (!phoneRes.ok) {
-      setError(phoneData.error || "Could not save contact phone number");
+      setError(phoneData.error || t("saveProfileFailed"));
       return;
     }
     setContactPhone(phoneData.user?.phone || "");
@@ -137,11 +137,11 @@ export default function TradieProfilePage() {
     });
     const data = await res.json();
     if (!res.ok) {
-      setError(data.error || "Could not save profile");
+      setError(data.error || t("saveProfileFailed"));
       return;
     }
     setProfile(data.profile);
-    setNotice("Profile saved.");
+    setNotice(t("profileSaved"));
   }
 
   if (error && !ready) return <div className="shell py-10 notice">{error}</div>;
@@ -150,26 +150,19 @@ export default function TradieProfilePage() {
   return (
     <div className="shell py-10 max-w-3xl">
       <h1 className="text-4xl">{t("editProfile")}</h1>
-      <p className="muted mt-2">
-        Keep your details current for worldwide live jobs. Anyone offering lawful work can list a trade, labourer or
-        apprentice role, licensed profession, training service, or business. You can serve more than one country and
-        offer remote or cross-border work. Rates are stored once, so choose the currency you quote in. Verification stays
-        an operator document check and is never described as automatic government approval. A licence or registration in
-        one country is not treated as approval in another. Do not send identity documents by ordinary email or social
-        media.
-      </p>
+      <p className="muted mt-2">{t("profileWorldwideLead")}</p>
       {profile ? (
         <p className="mt-3 text-sm">
-          Current status: <strong>{profile.verification_status}</strong>
+          {t("currentStatus", { status: profile.verification_status })}
         </p>
       ) : null}
       <form onSubmit={onSubmit} className="card p-6 mt-6 grid gap-4">
         <label className="field">
-          <span>Contact email</span>
+          <span>{t("contactEmail")}</span>
           <input className="input" name="contactEmail" type="email" required value={contactEmail} readOnly />
         </label>
         <label className="field">
-          <span>Contact phone number</span>
+          <span>{t("contactPhone")}</span>
           <input
             className="input"
             name="contactPhone"
@@ -180,29 +173,27 @@ export default function TradieProfilePage() {
           />
         </label>
         <label className="field">
-          <span>Legal name</span>
+          <span>{t("legalName")}</span>
           <input className="input" name="legalName" required defaultValue={profile?.legal_name || profile?.owner_name || ""} />
         </label>
         <label className="field">
-          <span>Business name</span>
+          <span>{t("businessName")}</span>
           <input className="input" name="businessName" required defaultValue={profile?.business_name || ""} />
         </label>
         <label className="field">
-          <span>Bio</span>
+          <span>{t("bio")}</span>
           <textarea
             className="input min-h-28"
             name="bio"
             required
             maxLength={4000}
             defaultValue={profile?.bio || ""}
-            placeholder="Tell clients who you are, the work you do, and what they can expect."
+            placeholder={t("bioPlaceholder")}
           />
-          <span className="muted text-sm leading-6">
-            Clients see this bio on the public listing, with the rest of the profile details.
-          </span>
+          <span className="muted text-sm leading-6">{t("bioHelp")}</span>
         </label>
         <label className="field">
-          <span>Website</span>
+          <span>{t("website")}</span>
           <input
             className="input"
             name="websiteUrl"
@@ -214,10 +205,7 @@ export default function TradieProfilePage() {
             disabled={websiteNa}
             onChange={(event) => setWebsiteUrl(event.target.value)}
           />
-          <span className="muted text-sm leading-6">
-            Register the website here. Clients can open it from the public listing. Enter the website, or mark N/A if
-            this person, company, or business does not have one.
-          </span>
+          <span className="muted text-sm leading-6">{t("websiteHelp")}</span>
         </label>
         <label className="flex items-center gap-2 text-sm">
           <input
@@ -225,10 +213,10 @@ export default function TradieProfilePage() {
             checked={websiteNa}
             onChange={(event) => setWebsiteNa(event.target.checked)}
           />
-          N/A — website not applicable to this person, company, or business
+          {t("websiteNa")}
         </label>
         <label className="field">
-          <span>Logo address</span>
+          <span>{t("logoAddress")}</span>
           <input
             className="input"
             name="logoUrl"
@@ -237,12 +225,10 @@ export default function TradieProfilePage() {
             placeholder="https://example.com/logo.png"
             defaultValue={profile?.logo_url || ""}
           />
-          <span className="muted text-sm leading-6">
-            The standard quote, stage payment, and invoice forms show this logo with the business details.
-          </span>
+          <span className="muted text-sm leading-6">{t("logoHelp")}</span>
         </label>
         <fieldset className="grid gap-2">
-          <legend className="label">Quote form</legend>
+          <legend className="label">{t("quoteForm")}</legend>
           <label className="flex items-center gap-2 text-sm">
             <input
               type="radio"
@@ -250,15 +236,15 @@ export default function TradieProfilePage() {
               value="standard"
               defaultChecked={profile?.quote_form_mode !== "own"}
             />
-            Use the standard Uber Tradies quote form
+            {t("useStandardQuoteForm")}
           </label>
           <label className="flex items-center gap-2 text-sm">
             <input type="radio" name="quoteFormMode" value="own" defaultChecked={profile?.quote_form_mode === "own"} />
-            Use my own quote form
+            {t("useOwnQuoteForm")}
           </label>
         </fieldset>
         <label className="field">
-          <span>Own quote form address</span>
+          <span>{t("ownQuoteFormAddress")}</span>
           <input
             className="input"
             name="ownQuoteFormUrl"
@@ -277,7 +263,7 @@ export default function TradieProfilePage() {
           </p>
         ) : null}
         <fieldset>
-          <legend className="label mb-2">Trades and training</legend>
+          <legend className="label mb-2">{t("tradesAndTraining")}</legend>
           <div className="grid gap-4">
             {CATEGORY_GROUPS.map((group) => (
               <div key={group.id}>
@@ -307,8 +293,9 @@ export default function TradieProfilePage() {
         </fieldset>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="field">
-            <span>Primary country</span>
-            <select className="input" name="country" defaultValue={profile?.country || "Australia"}>
+            <span>{t("primaryCountry")}</span>
+            <select className="input" name="country" required defaultValue={profile?.country || ""}>
+              <option value="">{t("chooseCountry")}</option>
               {COUNTRIES.map((item) => (
                 <option key={item.code} value={item.name}>
                   {item.name}
@@ -322,16 +309,21 @@ export default function TradieProfilePage() {
             </select>
           </label>
           <label className="field">
-            <span>Additional city or region</span>
-            <input className="input" name="city" placeholder="Any city worldwide" />
+            <span>{t("additionalCity")}</span>
+            <input className="input" name="city" placeholder={t("anyCityWorldwide")} />
           </label>
         </div>
         <label className="field">
-          <span>Rate currency</span>
-          <input className="input" name="rateCurrency" defaultValue={profile?.rate_currency || "AUD"} maxLength={8} />
+          <span>{t("rateCurrency")}</span>
+          <input
+            className="input"
+            name="rateCurrency"
+            defaultValue={profile?.rate_currency || currencyForCountry(profile?.country) || "USD"}
+            maxLength={8}
+          />
         </label>
         <fieldset>
-          <legend className="label mb-2">Languages</legend>
+          <legend className="label mb-2">{t("profileLanguages")}</legend>
           <div className="grid gap-2 sm:grid-cols-3">
             {LOCALES.map((locale) => (
               <label key={locale.code} className="flex items-center gap-2 text-sm">
@@ -347,7 +339,7 @@ export default function TradieProfilePage() {
           </div>
         </fieldset>
         <fieldset>
-          <legend className="label mb-2">Work modes</legend>
+          <legend className="label mb-2">{t("workModes")}</legend>
           <div className="grid gap-2 sm:grid-cols-3">
             {WORK_MODES.map((mode) => (
               <label key={mode.value} className="flex items-center gap-2 text-sm">
@@ -357,13 +349,21 @@ export default function TradieProfilePage() {
                   value={mode.value}
                   defaultChecked={profile?.work_modes?.includes(mode.value)}
                 />
-                {mode.label}
+                {mode.value === "onsite"
+                  ? t("onsite")
+                  : mode.value === "remote"
+                    ? t("remote")
+                    : mode.value === "hybrid"
+                      ? t("hybrid")
+                      : mode.value === "cross_border"
+                        ? t("crossBorder")
+                        : t("international")}
               </label>
             ))}
           </div>
         </fieldset>
         <fieldset>
-          <legend className="label mb-2">Featured service regions</legend>
+          <legend className="label mb-2">{t("featuredServiceRegions")}</legend>
           <div className="grid gap-2 sm:grid-cols-3">
             {ACTIVE_REGIONS.map((region) => (
               <label key={region} className="flex items-center gap-2 text-sm">
@@ -398,24 +398,24 @@ export default function TradieProfilePage() {
         </fieldset>
         <div className="grid gap-3 sm:grid-cols-3">
           <label className="field">
-            <span>Hourly min</span>
+            <span>{t("hourlyMin")}</span>
             <input className="input" name="hourlyRateMin" type="number" defaultValue={profile?.hourly_rate_min || ""} />
           </label>
           <label className="field">
-            <span>Hourly max</span>
+            <span>{t("hourlyMax")}</span>
             <input className="input" name="hourlyRateMax" type="number" defaultValue={profile?.hourly_rate_max || ""} />
           </label>
           <label className="field">
-            <span>Call-out or session fee</span>
+            <span>{t("calloutOrSessionFee")}</span>
             <input className="input" name="calloutFee" type="number" defaultValue={profile?.callout_fee || ""} />
           </label>
         </div>
         <label className="field">
-          <span>Availability</span>
+          <span>{t("availability")}</span>
           <select className="input" name="availability" defaultValue={profile?.availability || "available"}>
             {AVAILABILITY.map((item) => (
               <option key={item.value} value={item.value}>
-                {item.label}
+                {item.value === "available" ? t("available") : item.value === "limited" ? t("limited") : t("bookedOut")}
               </option>
             ))}
           </select>
@@ -423,17 +423,17 @@ export default function TradieProfilePage() {
         <CredentialFields profile={profile} trades={selectedTrades} />
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" name="submitDocuments" />
-          Submit these compliance details for operator review
+          {t("submitCompliance")}
         </label>
         {error ? <p className="text-sm text-red-700">{error}</p> : null}
         {notice ? <p className="text-sm text-[var(--forest)]">{notice}</p> : null}
         <button className="btn btn-primary" type="submit">
-          Save profile
+          {t("saveProfile")}
         </button>
       </form>
       {profile ? (
         <p className="mt-4 text-sm">
-          <Link href={`/tradies/${profile.id}`}>View the public listing</Link>
+          <Link href={`/tradies/${profile.id}`}>{t("viewPublicListing")}</Link>
         </p>
       ) : null}
       <JobPhotoManager />
@@ -442,6 +442,7 @@ export default function TradieProfilePage() {
 }
 
 function CredentialFields({ profile, trades }: { profile: TradieProfile | null; trades: string[] }) {
+  const { t } = useI18n();
   const requirements = credentialsForTrades(trades);
   const needed = new Set(requirements.map((item) => item.field));
   const showTradeLicence = true;
@@ -471,27 +472,22 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
   return (
     <section className="grid gap-4">
       <div>
-        <h2 className="text-2xl">Licences, insurance, qualifications, and identity details</h2>
-        <p className="muted text-sm mt-2 leading-6">
-          These details are listed so a client or operator can cross-check the official register. Uber Tradies records
-          what you supply. It does not automatically verify a licence, registration, ABN, qualification, or insurance
-          policy. Provide every item in this section, or mark it N/A if it does not apply to this person, company, or
-          business.
-        </p>
+        <h2 className="text-2xl">{t("credentialsHeading")}</h2>
+        <p className="muted text-sm mt-2 leading-6">{t("credentialsLead")}</p>
       </div>
       {requirements.length > 0 ? (
         <ul className="text-sm grid gap-2">
           {requirements.map((item) => (
             <li key={`${item.field}-${item.label}`}>
               <strong>{item.label}</strong>
-              {" — provide or mark N/A"}
+              {` — ${t("provideOrNa")}`}
               <span className="muted"> · {item.note}</span>
             </li>
           ))}
         </ul>
       ) : null}
       <label className="field">
-        <span>ABN or business registration</span>
+        <span>{t("abnOrRegistration")}</span>
         <input className="input" name="abn" defaultValue={profile?.abn || ""} />
       </label>
       <NaToggle names={["abn"]} active={isNotApplicable(profile?.abn)} />
@@ -500,8 +496,8 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
           <label className="field">
             <span>
               {showProfessionalRegistration && !showTradeLicence
-                ? "Licence, registration, or practising type"
-                : "Trade or building licence type"}
+                ? t("licenceTypeProfessional")
+                : t("licenceTypeTrade")}
             </span>
             <input
               className="input"
@@ -516,8 +512,8 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
           <label className="field">
             <span>
               {showProfessionalRegistration && !showTradeLicence
-                ? "Licence, registration, or practising number"
-                : "Trade or building licence number"}
+                ? t("licenceNumberProfessional")
+                : t("licenceNumberTrade")}
             </span>
             <input
               className="input"
@@ -539,10 +535,10 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       <NaToggle names={["licenceType", "licenceNumber"]} active={isNotApplicable(profile?.licence_number)} />
       {showPublicLiability ? (
         <fieldset className="grid gap-3">
-          <legend className="label mb-2">Public and products liability</legend>
+          <legend className="label mb-2">{t("publicLiability")}</legend>
           <div className="grid gap-3 sm:grid-cols-3">
             <label className="field">
-              <span>Insurer name</span>
+              <span>{t("insurerName")}</span>
               <input
                 className="input"
                 name="publicLiabilityInsurer"
@@ -550,7 +546,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               />
             </label>
             <label className="field">
-              <span>Policy number</span>
+              <span>{t("policyNumber")}</span>
               <input
                 className="input"
                 name="publicLiabilityPolicy"
@@ -558,7 +554,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               />
             </label>
             <label className="field">
-              <span>Expiry</span>
+              <span>{t("expiryDate")}</span>
               <input
                 className="input"
                 name="publicLiabilityExpiry"
@@ -593,7 +589,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       )}
       {showHbcf ? (
         <fieldset className="grid gap-3">
-          <legend className="label mb-2">HBCF for residential jobs over $20,000</legend>
+          <legend className="label mb-2">{t("hbcfResidential")}</legend>
           <p className="muted text-sm leading-6">
             List the Home Building Compensation Fund provider and policy number, or mark N/A. HBCF applies to residential
             jobs over $20,000. Commercial jobs do not need HBCF. The policy number is needed when quoting a residential
@@ -601,11 +597,11 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="field">
-              <span>HBCF provider</span>
+              <span>{t("hbcfResidential")}</span>
               <input className="input" name="hbcfProvider" defaultValue={profile?.hbcf_provider || ""} />
             </label>
             <label className="field">
-              <span>HBCF policy number</span>
+              <span>{t("policyNumber")}</span>
               <input className="input" name="hbcfPolicy" defaultValue={profile?.hbcf_policy || ""} />
             </label>
           </div>
@@ -619,14 +615,14 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       )}
       {showMedical ? (
         <fieldset className="grid gap-3">
-          <legend className="label mb-2">Medical registration</legend>
+          <legend className="label mb-2">{t("medicalRegistration")}</legend>
           <p className="muted text-sm leading-6">
             List the Ahpra or local medical registration body, profession, and registration number. Clients should
             cross-check the official register before care starts.
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="field">
-              <span>Registration body</span>
+              <span>{t("licenceOrRegistration")}</span>
               <input
                 className="input"
                 name="registrationBody"
@@ -635,7 +631,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               />
             </label>
             <label className="field">
-              <span>Profession or registration type</span>
+              <span>{t("licenceTypeProfessional")}</span>
               <input
                 className="input"
                 name="registrationProfession"
@@ -644,7 +640,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               />
             </label>
             <label className="field">
-              <span>Registration number</span>
+              <span>{t("licenceNumberProfessional")}</span>
               <input
                 className="input"
                 name="registrationNumber"
@@ -652,7 +648,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               />
             </label>
             <label className="field">
-              <span>Registration expiry</span>
+              <span>{t("expiryDate")}</span>
               <input
                 className="input"
                 name="registrationExpiry"
@@ -676,7 +672,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       )}
       {showMedicare ? (
         <label className="field">
-          <span>Medicare provider number</span>
+          <span>{t("medicareProviderNumber")}</span>
           <input
             className="input"
             name="medicareProviderNumber"
@@ -689,10 +685,10 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       )}
       {showQualification ? (
         <fieldset className="grid gap-3">
-          <legend className="label mb-2">Qualification</legend>
+          <legend className="label mb-2">{t("qualification")}</legend>
           <div className="grid gap-3 sm:grid-cols-3">
             <label className="field">
-              <span>Qualification</span>
+              <span>{t("qualification")}</span>
               <input
                 className="input"
                 name="qualificationName"
@@ -700,7 +696,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               />
             </label>
             <label className="field">
-              <span>Issuing institution</span>
+              <span>{t("qualification")}</span>
               <input
                 className="input"
                 name="qualificationInstitution"
@@ -708,7 +704,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               />
             </label>
             <label className="field">
-              <span>Qualification or certificate number</span>
+              <span>{t("licenceNumberProfessional")}</span>
               <input
                 className="input"
                 name="qualificationNumber"
@@ -731,12 +727,12 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       {showNdis ? (
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="field">
-            <span>NDIS Worker Screening Check number</span>
+            <span>{t("ndisScreening")}</span>
             <input className="input" name="ndisScreeningNumber" defaultValue={profile?.ndis_screening_number || ""} />
             <NaToggle names={["ndisScreeningNumber"]} active={isNotApplicable(profile?.ndis_screening_number)} />
           </label>
           <label className="field">
-            <span>NDIS screening expiry</span>
+            <span>{t("expiryDate")}</span>
             <input
               className="input"
               name="ndisScreeningExpiry"
@@ -754,12 +750,12 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       {showWwcc ? (
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="field">
-            <span>Working With Children Check number</span>
+            <span>{t("wwcc")}</span>
             <input className="input" name="wwccNumber" defaultValue={profile?.wwcc_number || ""} />
             <NaToggle names={["wwccNumber"]} active={isNotApplicable(profile?.wwcc_number)} />
           </label>
           <label className="field">
-            <span>Working With Children Check expiry</span>
+            <span>{t("expiryDate")}</span>
             <input className="input" name="wwccExpiry" type="date" defaultValue={profile?.wwcc_expiry || ""} />
           </label>
         </div>
@@ -771,7 +767,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       )}
       {showPolice ? (
         <label className="field">
-          <span>National Police Check reference</span>
+          <span>{t("policeCheck")}</span>
           <input className="input" name="policeCheckReference" defaultValue={profile?.police_check_reference || ""} />
           <NaToggle names={["policeCheckReference"]} active={isNotApplicable(profile?.police_check_reference)} />
         </label>
@@ -780,7 +776,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       )}
       {showWhiteCard ? (
         <label className="field">
-          <span>White card number</span>
+          <span>{t("whiteCard")}</span>
           <input className="input" name="whiteCardNumber" defaultValue={profile?.white_card_number || ""} />
           <NaToggle names={["whiteCardNumber"]} active={isNotApplicable(profile?.white_card_number)} />
         </label>
@@ -789,7 +785,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       )}
       {showArc ? (
         <label className="field">
-          <span>ARC refrigerant handling licence number</span>
+          <span>{t("arcLicence")}</span>
           <input className="input" name="arcLicenceNumber" defaultValue={profile?.arc_licence_number || ""} />
           <NaToggle names={["arcLicenceNumber"]} active={isNotApplicable(profile?.arc_licence_number)} />
         </label>
@@ -798,7 +794,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       )}
       {showPractising ? (
         <label className="field">
-          <span>Practising certificate number</span>
+          <span>{t("practisingCertificate")}</span>
           <input
             className="input"
             name="practisingCertificateNumber"
@@ -811,7 +807,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       )}
       {showTpb ? (
         <label className="field">
-          <span>Tax Practitioners Board registration number</span>
+          <span>{t("tpbRegistration")}</span>
           <input className="input" name="tpbRegistrationNumber" defaultValue={profile?.tpb_registration_number || ""} />
           <NaToggle names={["tpbRegistrationNumber"]} active={isNotApplicable(profile?.tpb_registration_number)} />
         </label>
@@ -820,7 +816,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       )}
       {showAfsl ? (
         <label className="field">
-          <span>AFSL, authorised representative, or local insurance licence number</span>
+          <span>{t("afslLicence")}</span>
           <input className="input" name="afslNumber" defaultValue={profile?.afsl_number || ""} />
           <NaToggle names={["afslNumber"]} active={isNotApplicable(profile?.afsl_number)} />
         </label>
@@ -829,7 +825,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       )}
       {showCredit ? (
         <label className="field">
-          <span>Credit licence, credit representative, or local finance licence number</span>
+          <span>{t("creditLicence")}</span>
           <input className="input" name="creditLicenceNumber" defaultValue={profile?.credit_licence_number || ""} />
           <NaToggle names={["creditLicenceNumber"]} active={isNotApplicable(profile?.credit_licence_number)} />
         </label>
@@ -839,7 +835,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       {showRto ? (
         <label className="field">
           <span>
-            RTO or training provider number
+            {t("rtoNumber")}
           </span>
           <input
             className="input"
@@ -854,7 +850,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       {showTrainerCredential ? (
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="field">
-            <span>Trainer and assessor credential</span>
+            <span>{t("trainerCredential")}</span>
             <input
               className="input"
               name="trainerCredentialName"
@@ -863,7 +859,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
             />
           </label>
           <label className="field">
-            <span>Trainer credential certificate number</span>
+            <span>{t("licenceNumberProfessional")}</span>
             <input
               className="input"
               name="trainerCredentialNumber"
@@ -883,7 +879,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       )}
       {showTrainingScope ? (
         <label className="field">
-          <span>Training scope or units delivered</span>
+          <span>{t("trainingScope")}</span>
           <textarea
             className="input min-h-24"
             name="trainingScope"
@@ -896,7 +892,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       )}
       {showFood ? (
         <label className="field">
-          <span>Food business registration or notification number</span>
+          <span>{t("foodRegistration")}</span>
           <input
             className="input"
             name="foodRegistrationNumber"
@@ -909,14 +905,14 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       )}
       {showWorkersComp ? (
         <fieldset className="grid gap-3">
-          <legend className="label mb-2">Workers compensation (if you employ workers)</legend>
+          <legend className="label mb-2">{t("workersComp")}</legend>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="field">
-              <span>Insurer name</span>
+              <span>{t("insurerName")}</span>
               <input className="input" name="workersCompInsurer" defaultValue={profile?.workers_comp_insurer || ""} />
             </label>
             <label className="field">
-              <span>Policy number</span>
+              <span>{t("policyNumber")}</span>
               <input className="input" name="workersCompPolicy" defaultValue={profile?.workers_comp_policy || ""} />
             </label>
           </div>
@@ -930,10 +926,10 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       )}
       {showIndemnity ? (
         <fieldset className="grid gap-3">
-          <legend className="label mb-2">Professional indemnity</legend>
+          <legend className="label mb-2">{t("professionalIndemnity")}</legend>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="field">
-              <span>Insurer name</span>
+              <span>{t("insurerName")}</span>
               <input
                 className="input"
                 name="professionalIndemnityInsurer"
@@ -941,7 +937,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               />
             </label>
             <label className="field">
-              <span>Policy number</span>
+              <span>{t("policyNumber")}</span>
               <input
                 className="input"
                 name="professionalIndemnityPolicy"
@@ -969,6 +965,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
 }
 
 function NaToggle({ names, active = false }: { names: string[]; active?: boolean }) {
+  const { t } = useI18n();
   return (
     <label className="flex items-center gap-2 text-sm">
       <input
@@ -986,7 +983,7 @@ function NaToggle({ names, active = false }: { names: string[]; active?: boolean
           }
         }}
       />
-      N/A — not applicable to this person, company, or business
+      {t("notApplicable")}
     </label>
   );
 }

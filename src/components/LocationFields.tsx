@@ -1,13 +1,30 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { LIVE_REGIONS, marketForRegion } from "@/lib/constants";
-import { COUNTRIES, SPECIAL_LOCATIONS, WORK_MODES, timezoneForCountry } from "@/lib/geo";
+import {
+  COUNTRIES,
+  SPECIAL_LOCATIONS,
+  WORK_MODES,
+  cityFromTimeZone,
+  isSpecialLocation,
+  locationFromTimeZone,
+  timezoneForCountry,
+} from "@/lib/geo";
 import { useI18n } from "./I18nProvider";
+import type { MessageKey } from "@/lib/i18n/dictionaries";
+
+const WORK_MODE_KEYS: Record<string, MessageKey> = {
+  onsite: "onsite",
+  remote: "remote",
+  hybrid: "hybrid",
+  cross_border: "crossBorder",
+  international: "international",
+};
 
 export function LocationFields({
-  defaultCountry = "Australia",
-  defaultRegion = "Sydney",
+  defaultCountry,
+  defaultRegion,
   defaultWorkMode = "onsite",
   regionName = "region",
   countryName = "country",
@@ -21,26 +38,55 @@ export function LocationFields({
   onRegionChange?: (region: string, country: string) => void;
 }) {
   const { t } = useI18n();
-  const initialCountry = marketForRegion(defaultRegion)?.country || defaultCountry;
-  const presetForDefault = LIVE_REGIONS.includes(defaultRegion);
+  const hasExplicitDefault = Boolean(defaultCountry || defaultRegion);
+  const initialCountry = defaultRegion
+    ? marketForRegion(defaultRegion)?.country || defaultCountry || ""
+    : defaultCountry || "";
+  const presetForDefault = Boolean(defaultRegion && LIVE_REGIONS.includes(defaultRegion));
   const [country, setCountry] = useState(initialCountry);
-  const [preset, setPreset] = useState(presetForDefault ? defaultRegion : "__custom__");
-  const [customCity, setCustomCity] = useState(presetForDefault ? "" : defaultRegion);
+  const [preset, setPreset] = useState(presetForDefault ? defaultRegion! : defaultRegion ? "__custom__" : "");
+  const [customCity, setCustomCity] = useState(presetForDefault ? "" : defaultRegion || "");
   const timezone = useMemo(() => timezoneForCountry(country), [country]);
   const presetRegions = LIVE_REGIONS.filter((item) => marketForRegion(item)?.country === country);
-  const submittedRegion = preset === "__custom__" || presetRegions.length === 0 ? customCity || country : preset;
+  const submittedRegion =
+    !country
+      ? ""
+      : preset === "__custom__" || presetRegions.length === 0
+        ? customCity
+        : preset || presetRegions[0] || country;
 
   function notify(nextRegion: string, nextCountry: string) {
     onRegionChange?.(nextRegion, nextCountry);
   }
 
+  useEffect(() => {
+    if (hasExplicitDefault) return;
+    const detected = locationFromTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
+    if (!detected) return;
+    const presets = LIVE_REGIONS.filter((item) => marketForRegion(item)?.country === detected.country);
+    setCountry(detected.country);
+    if (presets.includes(detected.city)) {
+      setPreset(detected.city);
+      setCustomCity("");
+      onRegionChange?.(detected.city, detected.country);
+      return;
+    }
+    setPreset("__custom__");
+    setCustomCity(detected.city);
+    onRegionChange?.(detected.city, detected.country);
+  }, [hasExplicitDefault, onRegionChange]);
+
   return (
     <div className="grid gap-2 sm:grid-cols-2 sm:gap-3">
+      {!hasExplicitDefault ? (
+        <p className="muted text-sm leading-6 sm:col-span-2">{t("visitorLocationHelp")}</p>
+      ) : null}
       <label className="field">
         <span>{t("country")}</span>
         <select
           className="input"
           name={countryName}
+          required
           value={country}
           onChange={(event) => {
             const next = event.target.value;
@@ -51,12 +97,14 @@ export function LocationFields({
               setCustomCity("");
               notify(firstPreset, next);
             } else {
+              const suggestedCity = isSpecialLocation(next) ? next : cityFromTimeZone(timezoneForCountry(next));
               setPreset("__custom__");
-              setCustomCity("");
-              notify(next, next);
+              setCustomCity(suggestedCity);
+              notify(suggestedCity, next);
             }
           }}
         >
+          <option value="">{t("chooseCountry")}</option>
           <optgroup label={t("countriesTerritories")}>
             {COUNTRIES.map((item) => (
               <option key={item.code} value={item.name}>
@@ -78,11 +126,11 @@ export function LocationFields({
         {presetRegions.length > 0 ? (
           <select
             className="input"
-            value={preset}
+            value={preset || presetRegions[0]}
             onChange={(event) => {
               const next = event.target.value;
               setPreset(next);
-              notify(next === "__custom__" ? customCity || country : next, country);
+              notify(next === "__custom__" ? customCity : next, country);
             }}
           >
             {presetRegions.map((item) => (
@@ -96,7 +144,11 @@ export function LocationFields({
           <input
             className="input"
             value={customCity}
-            onChange={(event) => setCustomCity(event.target.value)}
+            onChange={(event) => {
+              const next = event.target.value;
+              setCustomCity(next);
+              notify(next, country);
+            }}
             placeholder={t("cityPlaceholder")}
             required
           />
@@ -108,7 +160,11 @@ export function LocationFields({
           <input
             className="input"
             value={customCity}
-            onChange={(event) => setCustomCity(event.target.value)}
+            onChange={(event) => {
+              const next = event.target.value;
+              setCustomCity(next);
+              notify(next, country);
+            }}
             placeholder={t("enterCity")}
             required
           />
@@ -124,7 +180,7 @@ export function LocationFields({
         <select className="input" name="workMode" defaultValue={defaultWorkMode}>
           {WORK_MODES.map((mode) => (
             <option key={mode.value} value={mode.value}>
-              {mode.label}
+              {t(WORK_MODE_KEYS[mode.value] ?? "workMode")}
             </option>
           ))}
         </select>

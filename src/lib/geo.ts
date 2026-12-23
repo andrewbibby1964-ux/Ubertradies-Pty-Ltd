@@ -335,6 +335,110 @@ export function timezoneForCountry(value: string | null | undefined): string {
   return countryRecord(value)?.timezone ?? "UTC";
 }
 
+const TIMEZONE_COUNTRY = new Map<string, string>();
+for (const country of COUNTRIES) {
+  if (country.timezone && country.timezone !== "UTC" && !TIMEZONE_COUNTRY.has(country.timezone)) {
+    TIMEZONE_COUNTRY.set(country.timezone, country.name);
+  }
+}
+
+const EXTRA_TIMEZONE_COUNTRY: Record<string, string> = {
+  "America/Chicago": "United States",
+  "America/Denver": "United States",
+  "America/Los_Angeles": "United States",
+  "America/Phoenix": "United States",
+  "America/Anchorage": "United States",
+  "America/Detroit": "United States",
+  "America/Boise": "United States",
+  "America/Juneau": "United States",
+  "America/Sitka": "United States",
+  "America/Nome": "United States",
+  "America/Adak": "United States",
+  "America/Menominee": "United States",
+  "America/Metlakatla": "United States",
+  "America/Yakutat": "United States",
+  "Pacific/Honolulu": "United States",
+  "America/Indiana/Indianapolis": "United States",
+  "America/Indiana/Knox": "United States",
+  "America/Indiana/Marengo": "United States",
+  "America/Indiana/Petersburg": "United States",
+  "America/Indiana/Tell_City": "United States",
+  "America/Indiana/Vevay": "United States",
+  "America/Indiana/Vincennes": "United States",
+  "America/Indiana/Winamac": "United States",
+  "America/Kentucky/Louisville": "United States",
+  "America/Kentucky/Monticello": "United States",
+  "America/North_Dakota/Beulah": "United States",
+  "America/North_Dakota/Center": "United States",
+  "America/North_Dakota/New_Salem": "United States",
+  "America/Vancouver": "Canada",
+  "America/Edmonton": "Canada",
+  "America/Winnipeg": "Canada",
+  "America/Halifax": "Canada",
+  "America/St_Johns": "Canada",
+  "America/Regina": "Canada",
+  "America/Whitehorse": "Canada",
+  "America/Yellowknife": "Canada",
+  "America/Iqaluit": "Canada",
+  "America/Dawson": "Canada",
+  "America/Dawson_Creek": "Canada",
+  "America/Fort_Nelson": "Canada",
+  "America/Glace_Bay": "Canada",
+  "America/Goose_Bay": "Canada",
+  "America/Moncton": "Canada",
+  "America/Rankin_Inlet": "Canada",
+  "America/Resolute": "Canada",
+  "America/Swift_Current": "Canada",
+  "America/Cambridge_Bay": "Canada",
+  "America/Inuvik": "Canada",
+  "America/Blanc-Sablon": "Canada",
+  "Australia/Melbourne": "Australia",
+  "Australia/Brisbane": "Australia",
+  "Australia/Perth": "Australia",
+  "Australia/Adelaide": "Australia",
+  "Australia/Hobart": "Australia",
+  "Australia/Darwin": "Australia",
+  "Australia/Broken_Hill": "Australia",
+  "Australia/Lord_Howe": "Australia",
+  "Pacific/Auckland": "New Zealand",
+  "Pacific/Chatham": "New Zealand",
+};
+
+export type VisitorLocation = {
+  country: string;
+  city: string;
+  timezone: string;
+};
+
+export function cityFromTimeZone(timeZone: string | null | undefined): string {
+  const zone = (timeZone ?? "").trim();
+  if (!zone || zone === "UTC" || zone === "GMT") return "";
+  const city = zone.split("/").pop() ?? "";
+  return city.replace(/_/g, " ").trim();
+}
+
+export function countryFromTimeZone(timeZone: string | null | undefined): string {
+  const zone = (timeZone ?? "").trim();
+  if (!zone) return "";
+  if (EXTRA_TIMEZONE_COUNTRY[zone]) return EXTRA_TIMEZONE_COUNTRY[zone];
+  const exact = TIMEZONE_COUNTRY.get(zone);
+  if (exact) return exact;
+  if (zone.startsWith("Australia/")) return "Australia";
+  if (zone.startsWith("America/Argentina/")) return "Argentina";
+  return "";
+}
+
+export function locationFromTimeZone(timeZone: string | null | undefined): VisitorLocation | null {
+  const timezone = (timeZone ?? "").trim();
+  const country = countryFromTimeZone(timezone);
+  if (!country) return null;
+  return {
+    country,
+    city: cityFromTimeZone(timezone) || country,
+    timezone,
+  };
+}
+
 export function isRemoteWorkMode(value: string | null | undefined): boolean {
   return value === "remote" || value === "cross_border" || value === "international" || value === "hybrid";
 }

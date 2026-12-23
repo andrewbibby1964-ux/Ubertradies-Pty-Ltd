@@ -1,4 +1,5 @@
 import { productionStorageRequired, storageMode } from "@/lib/db";
+import { jobAlertProviderStatus } from "@/lib/job-alerts";
 import { marketplaceCounts } from "@/lib/queries";
 import { stripeConfigured, stripeWebhookConfigured } from "@/lib/stripe";
 import { jsonOk } from "@/lib/validate";
@@ -6,6 +7,7 @@ import { jsonOk } from "@/lib/validate";
 export async function GET() {
   const payments = stripeConfigured() ? "connected" : "disconnected";
   const webhooks = stripeWebhookConfigured() ? "connected" : "disconnected";
+  const alerts = jobAlertProviderStatus();
   const storage = storageMode() === "postgres" ? "postgres" : "ephemeral";
   const storageReady = storage === "postgres" || !productionStorageRequired();
   try {
@@ -20,6 +22,8 @@ export async function GET() {
           storage,
           payments,
           webhooks,
+          emailAlerts: alerts.email,
+          smsAlerts: alerts.sms,
           error: "Persistent marketplace storage is not connected.",
         },
         503,
@@ -33,6 +37,8 @@ export async function GET() {
       storage,
       payments,
       webhooks,
+      emailAlerts: alerts.email,
+      smsAlerts: alerts.sms,
     });
   } catch {
     return jsonOk(
@@ -44,6 +50,8 @@ export async function GET() {
         storage,
         payments,
         webhooks,
+        emailAlerts: alerts.email,
+        smsAlerts: alerts.sms,
         error: "Marketplace records are temporarily unavailable.",
       },
       503,

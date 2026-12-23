@@ -17,6 +17,7 @@ export const PUBLIC_SITEMAP_PATHS = [
   "/advertise",
   "/how-it-works",
   "/markets",
+  "/jobs",
   "/jobs/new",
   "/payments",
   "/pathways",

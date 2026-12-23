@@ -38,7 +38,7 @@ export default function TradieJobsPage() {
       const jobsRes = await fetch("/api/jobs");
       const jobsData = await jobsRes.json();
       if (!jobsRes.ok) {
-        setError(jobsData.error || "Could not load matching jobs.");
+        setError(jobsData.error || t("couldNotLoadJobs"));
         setReady(true);
         return;
       }
@@ -51,43 +51,42 @@ export default function TradieJobsPage() {
     }
     load().catch(() => {
       if (!cancelled) {
-        setError("Could not load matching jobs.");
+        setError(t("couldNotLoadJobs"));
         setReady(true);
       }
     });
     return () => {
       cancelled = true;
     };
-  }, [router]);
+  }, [router, t]);
 
   return (
     <div className="shell py-10">
       <h1 className="text-4xl">{listingModel === "directory" ? t("directoryModel") : t("matchingOpenJobs")}</h1>
       <p className="muted mt-2 leading-7">
-        {listingModel === "directory"
-          ? "Professional listings and other non-trade providers use a directory model in every region, including Australia. Clients find the listing, then send an enquiry. Review the enquiry, then respond and quote."
-          : "Matching leads for tradies, tradesmen, and builders in your categories and service areas, in Australia and every other live region. Review the job, then accept the lead and quote. Each lead can be accepted by up to 3 businesses unless the client asks for more."}{" "}
+        {listingModel === "directory" ? t("directoryJobsLead") : t("matchingJobsLead")}{" "}
         {advertising
-          ? " Business advertising covers unlimited leads."
+          ? t("advertisingUnlimited")
           : listingModel === "directory"
-            ? ` Responding to a live enquiry uses ${leadCredits} credit${leadCredits === 1 ? "" : "s"}, paid as a connection fee or from a credit pack.`
-            : ` Accepting a live lead uses ${leadCredits} credit${leadCredits === 1 ? "" : "s"}, paid per lead or from a credit pack.`}{" "}
-        Uber Tradies does not take a commission on the job. Sample jobs are never charged.
+            ? t(leadCredits === 1 ? "directoryLeadCost" : "directoryLeadCostPlural", { count: leadCredits })
+            : t(leadCredits === 1 ? "tradeLeadCost" : "tradeLeadCostPlural", { count: leadCredits })}{" "}
+        {t("noCommissionSample")}
       </p>
       <p className="mt-3 text-sm">
         <Link href="/payments">
-          {listingModel === "directory"
-            ? "Directory listing, advertising, connection fees, or credit packs"
-            : "Membership, advertising, pay per lead, or credit packs"}
+          {listingModel === "directory" ? t("directoryPaymentsLink") : t("tradePaymentsLink")}
         </Link>
       </p>
       <div className="mt-4 flex gap-3">
         <Link href="/tradie/jobs" className="btn btn-forest">
-          {listingModel === "directory" ? "Matching enquiries" : "Matching jobs"}
+          {listingModel === "directory" ? t("matchingEnquiries") : t("matchingJobsCta")}
+        </Link>
+        <Link href="/jobs" className="btn btn-ghost">
+          {t("browseOpenJobs")}
         </Link>
       </div>
       {error ? <p className="notice mt-6">{error}</p> : null}
-      {ready && !profile ? <p className="notice mt-6">Create your profile so matching can use your categories and regions.</p> : null}
+      {ready && !profile ? <p className="notice mt-6">{t("createProfileToMatch")}</p> : null}
       <div className="grid gap-3 mt-6">
         {jobs.map((job) => (
           <article key={job.id} className="card p-4">
@@ -99,22 +98,31 @@ export default function TradieJobsPage() {
             <p className="font-semibold">{job.title}</p>
             <p className="muted text-sm">
               <TradeLabel slug={job.trade_slug} fallback={tradeName(job.trade_slug)} /> · {job.suburb}, {job.region} ·{" "}
-              {job.property_kind === "commercial" ? "Commercial" : "Residential"} ·{" "}
-              {job.payment_schedule === "stages" ? "Stage payments" : "One payment"} ·{" "}
-              {moneyRange(job.budget_min, job.budget_max, job.region)}
+              {job.property_kind === "commercial" ? t("jobCommercial") : t("jobResidential")} ·{" "}
+              {job.payment_schedule === "stages" ? t("jobStagePayments") : t("jobOnePayment")} ·{" "}
+              {moneyRange(job.budget_min, job.budget_max, job.region, job.country)}
             </p>
             <p className="muted text-sm mt-1">
-              Up to {job.max_quotes ?? 3} quotes
-              {typeof job.quote_count === "number" ? ` · ${job.quote_count} received` : ""}
+              {t("upToQuotes", { count: job.max_quotes ?? 3 })}
+              {typeof job.quote_count === "number" ? ` · ${t("quotesReceived", { count: job.quote_count })}` : ""}
               {typeof job.lead_credits === "number"
                 ? job.lead_credits === 0
-                  ? " · Free lead"
-                  : ` · ${job.lead_credits} credit${job.lead_credits === 1 ? "" : "s"} to ${listingModel === "directory" ? "respond" : "accept"}`
+                  ? ` · ${t("freeLead")}`
+                  : ` · ${t(
+                      listingModel === "directory"
+                        ? job.lead_credits === 1
+                          ? "creditsToRespond"
+                          : "creditsToRespondPlural"
+                        : job.lead_credits === 1
+                          ? "creditsToAccept"
+                          : "creditsToAcceptPlural",
+                      { count: job.lead_credits },
+                    )}`
                 : ""}
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               <Link href={`/jobs/${job.id}`} className="btn btn-primary">
-                Open job
+                {t("viewOpenJob")}
               </Link>
               <Link href={`/clients/${job.customer_id}`} className="btn btn-ghost">
                 {t("viewClientInfo")}
