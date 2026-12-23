@@ -10,7 +10,7 @@ import {
   phaseLabel,
   quoteCurrencyCopy,
 } from "@/lib/constants";
-import { LICENSING_CAVEAT, OPERATOR, WORLDWIDE_LISTING_MODELS_NOTICE } from "@/lib/entity";
+import { OPERATOR } from "@/lib/entity";
 import { tradieCountsByRegion } from "@/lib/queries";
 import { pageMetadata } from "@/lib/seo";
 
@@ -34,11 +34,8 @@ export default async function MarketsPage() {
         <T k="marketsTitle" />
       </h1>
       <p className="muted mt-3 max-w-3xl leading-7">
-        Uber Tradies is operated by {OPERATOR.legalName}. Local and international live trading is open, including local
-        work in every city and region across Australia, New Zealand, and every other country, plus Remote, Cross-Border,
-        and International. Sample listings stay labelled.
-        Job settlements stay off-platform. {launchSequenceCopy()} Quotes use the job currency.{" "}
-        {WORLDWIDE_LISTING_MODELS_NOTICE} {LICENSING_CAVEAT}
+        <T k="marketsLead" vars={{ entity: OPERATOR.legalName }} /> {launchSequenceCopy()}{" "}
+        <T k="licensingCaveat" />
       </p>
       <div className="mt-6">
         <LaunchRoadmap />
@@ -50,16 +47,16 @@ export default async function MarketsPage() {
           <section key={phase} className="mt-10">
             <h2 className="text-3xl">{phaseLabel(phase)}</h2>
             <p className="muted mt-2 max-w-3xl leading-7">
-              {live
-                ? `Open for live job requests, quotes, and bookings. ${quoteCurrencyCopy(phase)}`
-                : "Held until this launch phase opens. Listings stay labelled samples and are not live trading."}
-              {phase === CURRENT_LAUNCH_PHASE ? " This is the latest opened phase." : ""}
+              {live ? (
+                <T k="marketOpenLead" vars={{ currencyCopy: quoteCurrencyCopy(phase) }} />
+              ) : (
+                <T k="marketHeldLead" />
+              )}
+              {phase === CURRENT_LAUNCH_PHASE ? <T k="latestOpenedPhase" /> : null}
             </p>
             {phase === "new_zealand" && live ? (
               <p className="notice mt-4 leading-7">
-                New Zealand licensing stays with the responsible authority. Check Licensed Building Practitioners, the
-                Electrical Workers Registration Board, the Plumbers, Gasfitters and Drainlayers Board, and WorkSafe New
-                Zealand yourself. Uber Tradies does not verify those registers automatically.
+                <T k="nzLicensingNotice" />
               </p>
             ) : null}
             <div className="grid-cards mt-5">
@@ -75,9 +72,10 @@ export default async function MarketsPage() {
                   <h3 className="text-2xl mt-1">{market.region}</h3>
                   <p className="muted text-sm mt-2 leading-6">{market.blurb}</p>
                   <p className="mt-4 text-sm font-medium">
-                    {countFor(market.region)} {countFor(market.region) === 1 ? "listing" : "listings"} ·{" "}
-                    {phaseLabel(market.phase)}
-                    {live ? " · live" : " · held"}
+                    {countFor(market.region)}{" "}
+                    <T k={countFor(market.region) === 1 ? "listingWord" : "listingsWord"} /> · {phaseLabel(market.phase)}
+                    {" · "}
+                    <T k={live ? "liveWord" : "heldWord"} />
                   </p>
                 </Link>
               ))}

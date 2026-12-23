@@ -244,7 +244,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                 <>The on-site contract follows the Fair Trading home building contract. </>
               )}
               After the quote is accepted, the provider can issue the contract on this job.{" "}
-              <Link href="/building-contracts">Building contracts</Link>
+              <Link href="/building-contracts">{t("footerContracts")}</Link>
             </p>
           );
         })()}
@@ -345,7 +345,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
 
       <section>
         <h2 className="text-2xl mb-3">Quotes</h2>
-        {quotes.length === 0 ? <p className="muted">No quotes yet.</p> : null}
+        {quotes.length === 0 ? <p className="muted">{t("noQuotesYet")}</p> : null}
         <div className="grid gap-4 md:grid-cols-2">
           {quotes.map((quote) => (
             <article key={quote.id} className="card p-5">
@@ -363,7 +363,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                 </Link>
                 {quote.website_url && quote.website_url.toUpperCase() !== "N/A" ? (
                   <a href={quote.website_url} className="btn btn-ghost" rel="noreferrer" target="_blank">
-                    Visit website
+                    {t("visitWebsite")}
                   </a>
                 ) : null}
               </div>

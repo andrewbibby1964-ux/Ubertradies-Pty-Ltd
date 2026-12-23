@@ -9,7 +9,7 @@ import { CustomerInformationForm } from "@/components/CustomerInformationForm";
 import { DemoVideos } from "@/components/DemoVideos";
 import { RecommendationsBoard } from "@/components/RecommendationsBoard";
 import { StartingPoints } from "@/components/StartingPoints";
-import { GroupLabel, TradeLabel } from "@/components/CatalogLabel";
+import { FamilyCopy, GroupLabel, TradeLabel } from "@/components/CatalogLabel";
 import { T } from "@/components/T";
 import { TradieCard } from "@/components/TradieCard";
 import {
@@ -214,8 +214,12 @@ export default async function HomePage() {
         <div className="grid-cards mt-4">
           {READINESS_PILLARS.map((pillar) => (
             <Link key={pillar.id} href={`/categories#${pillar.id}`} className="card p-5 no-underline">
-              <h3 className="text-xl">{pillar.title}</h3>
-              <p className="muted text-sm mt-2">{pillar.summary}</p>
+              <h3 className="text-xl">
+                <FamilyCopy id={pillar.id} field="title" fallback={pillar.title} />
+              </h3>
+              <p className="muted text-sm mt-2">
+                <FamilyCopy id={pillar.id} field="summary" fallback={pillar.summary} />
+              </p>
             </Link>
           ))}
         </div>

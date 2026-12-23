@@ -23,16 +23,12 @@ export default function PathwaysPage() {
         <T k="pathwaysTitle" />
       </h1>
       <p className="muted mt-3 max-w-3xl leading-7">
-        Information index for work, workers, training, insurance, licensing, and finance. Australian starting points
-        include the Fair Work Ombudsman, Australian Apprenticeships, training.gov.au and business.gov.au licences.
-        Australian national sources sit beside NSW starting points from the original launch. New Zealand licensing
-        sources include Licensed Building Practitioners, the Electrical Workers Registration Board, the Plumbers,
-        Gasfitters and Drainlayers Board, and WorkSafe New Zealand. Outside Australia, check the equivalent local
-        regulator for the job location. These links do not show that a job, course, insurer, licence outcome, or finance
-        program is currently available.
+        <T k="pathwaysLead" />
       </p>
       <p className="mt-3">
-        <Link href="/readiness">Open Readiness & Pathways</Link>
+        <Link href="/readiness">
+          <T k="openReadinessPathways" />
+        </Link>
       </p>
       <div className="mt-6">
         <LaunchRoadmap />

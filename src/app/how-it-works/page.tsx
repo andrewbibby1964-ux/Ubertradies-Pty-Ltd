@@ -5,8 +5,6 @@ import { FourStepRoute } from "@/components/FourStepRoute";
 import { RoleDistinctions } from "@/components/RoleDistinctions";
 import { StartingPoints } from "@/components/StartingPoints";
 import { T } from "@/components/T";
-import { LIVE_MARKETPLACE_NOTICE, MARKETPLACE_DISCLAIMER, WORLDWIDE_LISTING_MODELS_NOTICE } from "@/lib/entity";
-import { PLATFORM_LIMITS } from "@/lib/roadmap";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -18,23 +16,11 @@ export const metadata = pageMetadata({
 
 export default function HowItWorksPage() {
   const steps = [
-    {
-      title: "Tell us what you need",
-      body: "A customer posts a request for lawful work with category, suburb, budget, and timeframe in an opened worldwide market. Dennis Cue, the automated secretary, can draft a job from a short description. Email Dennis Cue at dennis603@bot.cue.im or call +61 420 112 731. You can ask for her or him.",
-    },
-    {
-      title: "Find a suitable provider",
-      body: "Browse listed providers by category, region, availability, and rating. Press View information to open the listing, or Visit website when a provider has registered one. Clients can also add a bio and website so contractors can open that information. Anyone offering lawful work can list a skill, trade, profession, or business. Sample listings stay labelled. Availability depends on the area and the job.",
-    },
-    {
-      title: "Talk through the work",
-      body: `${WORLDWIDE_LISTING_MODELS_NOTICE} Sample jobs are never charged. Chat, quotes, contracts, invoices, and stage payments are all done on the Uber Tradies website. Job payments are settled directly between the parties, with no commission on the job. A large job can be paid in stages rather than one full payment at the front.`,
-    },
-    {
-      title: "Complete the job",
-      body: "An accepted connection can move through In Progress and Completed, then record a review. Residential building work over the local amount needs a written contract, and that contract can be issued on the job. Clients and contractors can also get insurance or finance through a broker, insurer, or finance company registered on the site, in any country where that business is legal. Uber Tradies does not collect the job payment or hold provider payouts.",
-    },
-  ];
+    { title: "howStep1Title", body: "howStep1Body" },
+    { title: "howStep2Title", body: "howStep2Body" },
+    { title: "howStep3Title", body: "howStep3Body" },
+    { title: "howStep4Title", body: "howStep4Body" },
+  ] as const;
   return (
     <div className="shell py-10">
       <h1 className="text-4xl">
@@ -43,9 +29,15 @@ export default function HowItWorksPage() {
       <p className="muted mt-2 max-w-3xl leading-7">
         <T k="howItWorksLead" />
       </p>
-      <div className="notice mt-6">{LIVE_MARKETPLACE_NOTICE}</div>
-      <p className="muted mt-4 max-w-3xl leading-7">{MARKETPLACE_DISCLAIMER}</p>
-      <p className="notice mt-4 leading-7">{PLATFORM_LIMITS}</p>
+      <div className="notice mt-6">
+        <T k="liveTradingBody" />
+      </div>
+      <p className="muted mt-4 max-w-3xl leading-7">
+        <T k="marketplaceDisclaimer" />
+      </p>
+      <p className="notice mt-4 leading-7">
+        <T k="platformLimits" />
+      </p>
       <DemoVideos />
       <StartingPoints />
       <CustomerInformationForm />
@@ -64,8 +56,12 @@ export default function HowItWorksPage() {
               <p className="text-sm font-semibold text-[var(--forest)]">
                 <T k="stepN" vars={{ n: index + 1 }} />
               </p>
-              <h3 className="text-2xl mt-2">{step.title}</h3>
-              <p className="muted mt-2 leading-7">{step.body}</p>
+              <h3 className="text-2xl mt-2">
+                <T k={step.title} />
+              </h3>
+              <p className="muted mt-2 leading-7">
+                <T k={step.body} />
+              </p>
             </div>
           ))}
         </div>
