@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AvailabilityBadge, SampleBadge, VerificationBadge } from "@/components/Badges";
+import { T } from "@/components/T";
+import { TradeLabel } from "@/components/CatalogLabel";
 import { JobPhotoGallery } from "@/components/JobPhotoGallery";
 import { sharedCurrencyRegion, tradeName } from "@/lib/constants";
 import { credentialsForTrades, needsMedicalRegistration } from "@/lib/credentials";
@@ -52,18 +54,29 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
           <SampleBadge show={tradie.is_sample} />
           <VerificationBadge status={tradie.verification_status} />
           <AvailabilityBadge value={tradie.availability} />
-          {tradie.advertised ? <span className="badge badge-ok">Advertised</span> : null}
+          {tradie.advertised ? (
+            <span className="badge badge-ok">
+              <T k="advertised" />
+            </span>
+          ) : null}
         </div>
         {tradie.logo_url && publicWebsiteHref(tradie.logo_url) ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={tradie.logo_url} alt="" className="mt-4 h-16 w-auto" />
         ) : null}
         <h1 className="text-4xl mt-4">{tradie.business_name}</h1>
-        <p className="muted mt-2">{tradie.trades.map(tradeName).join(" · ")}</p>
+        <p className="muted mt-2">
+          {tradie.trades.map((slug, index) => (
+            <span key={slug}>
+              {index > 0 ? " · " : ""}
+              <TradeLabel slug={slug} fallback={tradeName(slug)} />
+            </span>
+          ))}
+        </p>
         <div className="mt-4 flex flex-wrap gap-2">
           {website ? (
             <a href={website} className="btn btn-primary" rel="noreferrer" target="_blank">
-              Visit website
+              <T k="visitWebsite" />
             </a>
           ) : (
             <p className="muted text-sm leading-6">No website is registered. This page is the provider information.</p>
@@ -100,20 +113,28 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
             </dd>
           </div>
           <div>
-            <dt className="muted">Legal name</dt>
-            <dd>{tradie.legal_name || tradie.owner_name || "Not supplied"}</dd>
+            <dt className="muted">
+              <T k="formName" />
+            </dt>
+            <dd>{tradie.legal_name || tradie.owner_name || <T k="notSupplied" />}</dd>
           </div>
           <div>
-            <dt className="muted">Country</dt>
-            <dd>{tradie.country || "Not supplied"}</dd>
+            <dt className="muted">
+              <T k="country" />
+            </dt>
+            <dd>{tradie.country || <T k="notSupplied" />}</dd>
           </div>
           <div>
-            <dt className="muted">Languages</dt>
-            <dd>{tradie.languages?.length ? tradie.languages.join(", ") : "Not supplied"}</dd>
+            <dt className="muted">
+              <T k="languageFilter" />
+            </dt>
+            <dd>{tradie.languages?.length ? tradie.languages.join(", ") : <T k="notSupplied" />}</dd>
           </div>
           <div>
-            <dt className="muted">Work modes</dt>
-            <dd>{tradie.work_modes?.length ? tradie.work_modes.join(", ") : "Not supplied"}</dd>
+            <dt className="muted">
+              <T k="workMode" />
+            </dt>
+            <dd>{tradie.work_modes?.length ? tradie.work_modes.join(", ") : <T k="notSupplied" />}</dd>
           </div>
           <div>
             <dt className="muted">Website</dt>
@@ -123,14 +144,14 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
                   {website}
                 </a>
               ) : (
-                "Not supplied"
+                <T k="notSupplied" />
               )}
             </dd>
           </div>
           <div>
             <dt className="muted">ABN / registration</dt>
             <dd>
-              {tradie.abn || "Not supplied"}
+              {tradie.abn || <T k="notSupplied" />}
               {abnLookup ? (
                 <>
                   {" "}

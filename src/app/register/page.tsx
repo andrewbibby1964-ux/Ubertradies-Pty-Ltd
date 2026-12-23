@@ -39,7 +39,7 @@ function RegisterForm() {
     const data = await res.json();
     setBusy(false);
     if (!res.ok) {
-      setError(data.error || "Could not create account");
+      setError(data.error || t("couldNotCreateAccount"));
       return;
     }
     const next = params.get("next");
@@ -52,30 +52,24 @@ function RegisterForm() {
     <div className="shell py-3 sm:py-10 max-w-lg">
       <h1 className="text-3xl sm:text-4xl">{t("joinTitle")}</h1>
       <p className="muted mt-1 hidden sm:mt-2 sm:block text-sm sm:text-base">{t("joinLead")}</p>
-      <p className="muted mt-2 text-sm leading-6">
-        Providers complete legal name, ABN, licence, registration, screening, and insurance details on the profile after
-        joining. Those numbers are listed so they can be cross-checked. Uber Tradies does not automatically verify them.
-        A landscaping and pool builder lists Landscaping &amp; Pools, the contractor licence, public and products
-        liability insurer and policy number, white card, and HBCF provider. The HBCF policy number is added for
-        residential jobs over $20,000. After listing, pay per lead or buy a quote pack on the payments page.
-      </p>
+      <p className="muted mt-2 text-sm leading-6">{t("joinComplianceNote")}</p>
       <form method="post" onSubmit={onSubmit} className="auth-form card p-3 sm:p-6 mt-3 sm:mt-4 grid gap-2 sm:gap-4">
         <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
           <label className="field">
-            <span>I am a</span>
+            <span>{t("iAmA")}</span>
             <select className="input" name="role" defaultValue={defaultRole}>
-              <option value="customer">Client: homeowner, business, institution, or government</option>
-              <option value="tradie">Provider: labour, trade, profession, training or business</option>
+              <option value="customer">{t("roleCustomer")}</option>
+              <option value="tradie">{t("roleProvider")}</option>
             </select>
           </label>
           <label className="field">
-            <span>Client or provider type</span>
+            <span>{t("clientOrProviderType")}</span>
             <select className="input" name="clientType" defaultValue="homeowner">
-              <option value="homeowner">Homeowner or residential client</option>
-              <option value="business">Business or corporation</option>
-              <option value="institution">Institution</option>
-              <option value="government">Government or public-sector procurement</option>
-              <option value="provider">Provider</option>
+              <option value="homeowner">{t("typeHomeowner")}</option>
+              <option value="business">{t("typeBusiness")}</option>
+              <option value="institution">{t("typeInstitution")}</option>
+              <option value="government">{t("typeGovernment")}</option>
+              <option value="provider">{t("typeProvider")}</option>
             </select>
           </label>
         </div>
@@ -96,11 +90,11 @@ function RegisterForm() {
         </label>
         <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
           <label className="field">
-            <span>Phone</span>
+            <span>{t("phone")}</span>
             <input className="input" name="phone" autoComplete="tel" required />
           </label>
           <label className="field">
-            <span>City, suburb, or area</span>
+            <span>{t("suburbArea")}</span>
             <input className="input" name="suburb" autoComplete="address-level2" />
           </label>
         </div>
@@ -109,12 +103,9 @@ function RegisterForm() {
           {busy ? "…" : t("formCreateAccount")}
         </button>
       </form>
-      <p className="muted mt-4 text-sm leading-6">
-        Tradespeople, labourers, apprentices, doctors, lawyers, engineers, trainers, RTOs, and other providers use the
-        provider account. Anyone in any country can register. Legal NDIS work can be listed for Australia.
-      </p>
+      <p className="muted mt-4 text-sm leading-6">{t("joinWhoNote")}</p>
       <p className="mt-4 text-sm">
-        Already registered? <Link href="/login">Sign in</Link>
+        {t("alreadyRegistered")} <Link href="/login">{t("formSignIn")}</Link>
       </p>
     </div>
   );

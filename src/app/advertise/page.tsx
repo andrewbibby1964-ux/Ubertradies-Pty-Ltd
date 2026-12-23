@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { T } from "@/components/T";
 import { OPERATOR, WORLDWIDE_LISTING_MODELS_NOTICE } from "@/lib/entity";
 import { pageMetadata } from "@/lib/seo";
 
@@ -31,21 +32,21 @@ export const metadata = pageMetadata({
 export default function AdvertisePage() {
   return (
     <div className="shell py-10 max-w-3xl">
-      <h1 className="text-4xl">Advertise Uber Tradies</h1>
+      <h1 className="text-4xl">
+        <T k="advertiseTitle" />
+      </h1>
       <p className="muted mt-3 leading-7">
-        The live trading site is public at https://ubertradies.site. Use these notices on free directories, community
-        boards, business networks, and other free advertising channels. {OPERATOR.legalName} does not send unsolicited
-        messages to government departments, businesses, or the public from this page.
+        <T k="advertiseLead" vars={{ entity: OPERATOR.legalName }} />
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
         <Link href="/register?role=provider" className="btn btn-primary">
-          List a skill or business
+          <T k="listSkillOrBusiness" />
         </Link>
         <Link href="/jobs/new" className="btn btn-ghost">
-          Post a job
+          <T k="postJob" />
         </Link>
         <Link href="/categories" className="btn btn-ghost">
-          Browse categories
+          <T k="navCategories" />
         </Link>
       </div>
       <div className="grid gap-4 mt-8">
@@ -57,7 +58,9 @@ export default function AdvertisePage() {
         ))}
       </div>
       <article className="card p-6 mt-8">
-        <h2 className="text-2xl">Advertise a business on Uber Tradies</h2>
+        <h2 className="text-2xl">
+          <T k="advertiseBusiness" />
+        </h2>
         <p className="mt-3 leading-7">
           Tradies, tradesmen, builders, solicitors, and other providers can pay $1,200 plus GST to advertise their
           business on the site and have unlimited quotes and leads. Otherwise, providers can pay per lead or buy a credit
@@ -67,7 +70,7 @@ export default function AdvertisePage() {
           the job.
         </p>
         <Link href="/payments" className="btn btn-primary mt-4">
-          Advertise or buy credits
+          <T k="advertiseOrBuy" />
         </Link>
       </article>
       <p className="muted mt-6 leading-7">

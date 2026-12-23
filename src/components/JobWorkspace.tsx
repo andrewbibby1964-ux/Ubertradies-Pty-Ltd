@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { FreeLeadBadge, SampleBadge, StatusBadge, VerificationBadge } from "@/components/Badges";
+import { useI18n } from "@/components/I18nProvider";
 import { currencyForRegion, isActiveRegion, tradeName } from "@/lib/constants";
 import { buildingContractForJob } from "@/lib/building-contracts";
 import { FINANCE_REFERRAL_NOTICE, INSURANCE_REFERRAL_NOTICE, REFERRAL_COMMISSION_NOTICE } from "@/lib/referrals";
@@ -15,6 +16,7 @@ type Me = { id: string; role: string; name: string; isDemo?: boolean };
 type Payment = { status: string; amount_cents: number; currency: string; payout_status: string };
 
 export function JobWorkspace({ jobId }: { jobId: string }) {
+  const { t } = useI18n();
   const [me, setMe] = useState<Me | null>(null);
   const [operator, setOperator] = useState(false);
   const [job, setJob] = useState<Job | null>(null);
@@ -40,7 +42,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
     const meRes = await fetch("/api/auth/me");
     const meData = await meRes.json();
     if (!meData.user && !meData.operator) {
-      setError("Sign in to view this job.");
+      setError(t("formSignIn"));
       return;
     }
     setMe(meData.user);
@@ -67,7 +69,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
     setQuoteLimitCopy(typeof data.quoteLimitCopy === "string" ? data.quoteLimitCopy : "");
     const firstThread = data.quotes?.[0]?.tradie_user_id || (meData.user?.role === "tradie" ? meData.user.id : "");
     setThreadId((current) => current || firstThread || "");
-  }, [jobId]);
+  }, [jobId, t]);
 
   useEffect(() => {
     load();
@@ -185,12 +187,12 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
       <div className="shell py-10">
         <p className="notice">{error}</p>
         <Link href="/login" className="btn btn-primary mt-4">
-          Sign in
+          {t("formSignIn")}
         </Link>
       </div>
     );
   }
-  if (!job || (!me && !operator)) return <div className="shell py-10 muted">Loading job…</div>;
+  if (!job || (!me && !operator)) return <div className="shell py-10 muted">{t("loadingRecords")}</div>;
 
   const isCustomer = me?.role === "customer" && job.customer_id === me.id;
   const isTradie = me?.role === "tradie";
@@ -210,7 +212,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
         {isTradie && !sampleBooking ? (
           <p className="muted mt-2 text-sm">
             {unlockCredits === 0
-              ? "Free lead"
+              ? t("freeLead")
               : `${unlockCredits} credit${unlockCredits === 1 ? "" : "s"} to ${listingModel === "directory" ? "respond" : "unlock this lead"}`}
           </p>
         ) : null}
@@ -220,8 +222,8 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           {job.country ? `, ${job.country}` : ""}
           {job.work_mode && job.work_mode !== "onsite" ? ` · ${job.work_mode.replace("_", " ")}` : ""}
           {job.timezone ? ` · ${job.timezone}` : ""} · {job.urgency.replace("_", " ")}
-          {job.property_kind === "commercial" ? " · Commercial" : " · Residential"}
-          {job.payment_schedule === "stages" ? " · Stage payments" : " · One payment"}
+          {job.property_kind === "commercial" ? ` · ${t("commercialJob")}` : ` · ${t("residentialJob")}`}
+          {job.payment_schedule === "stages" ? ` · ${t("stagePayments")}` : ` · ${t("onePayment")}`}
         </p>
         <p className="mt-4 leading-7">{job.description}</p>
         <p className="mt-3 font-medium">{moneyRange(job.budget_min, job.budget_max, job.region)}</p>
@@ -278,7 +280,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
             ) : (
               <p className="notice">
                 Phone numbers and email addresses unlock after a platform fee, credit, or credit pack is paid.{" "}
-                <Link href="/payments">Buy credits</Link>
+                <Link href="/payments">{t("buyCredits")}</Link>
               </p>
             )}
           </div>
@@ -378,7 +380,9 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
               <p className="text-2xl mt-2">{moneyForRegion(quote.price, job.region)}</p>
               <p className="muted text-sm">{quote.timeframe} · {stars(quote.rating_avg || 0)}</p>
               <ul className="mt-3 text-sm grid gap-1">
-                <li>Legal name: {quote.legal_name || "Not supplied"}</li>
+                <li>
+                  {t("formName")}: {quote.legal_name || t("notSupplied")}
+                </li>
                 <li>ABN: {quote.abn || "Not supplied"}</li>
                 <li>
                   Licence: {quote.licence_type || "Not supplied"}

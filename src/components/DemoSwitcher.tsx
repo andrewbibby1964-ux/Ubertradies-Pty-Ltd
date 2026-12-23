@@ -2,13 +2,15 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
+import { useI18n } from "./I18nProvider";
 
 const ROLES = [
-  { role: "customer", label: "Customer" },
-  { role: "tradie", label: "Tradie" },
+  { role: "customer", labelKey: "demoCustomer" },
+  { role: "tradie", labelKey: "demoTradie" },
 ] as const;
 
 export function DemoSwitcher({ currentRole }: { currentRole?: string | null }) {
+  const { t } = useI18n();
   const router = useRouter();
   const pathname = usePathname();
   const [busy, setBusy] = useState<string | null>(null);
@@ -33,7 +35,7 @@ export function DemoSwitcher({ currentRole }: { currentRole?: string | null }) {
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-soft)]">Try a demo role</span>
+      <span className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-soft)]">{t("tryDemoRole")}</span>
       {ROLES.map((item) => (
         <button
           key={item.role}
@@ -42,7 +44,7 @@ export function DemoSwitcher({ currentRole }: { currentRole?: string | null }) {
           onClick={() => switchRole(item.role)}
           disabled={busy !== null}
         >
-          {busy === item.role ? "Switching…" : item.label}
+          {busy === item.role ? t("switching") : t(item.labelKey)}
         </button>
       ))}
     </div>

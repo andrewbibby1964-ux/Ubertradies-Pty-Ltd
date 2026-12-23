@@ -4,12 +4,15 @@ export const OPERATOR = {
   acn: "702 459 256",
   brand: "Uber Tradies",
   contactEmail: "ubertradies@gmail.com",
+  backupEmail: "andybibby@ubertradies.org",
   abrUrl: "https://abr.business.gov.au/ABN/View?abn=72702459256",
 } as const;
 
 export const SECRETARY = {
-  name: "Cue",
+  name: "Dennis",
   shortName: "Q",
+  alias: "Cue",
+  displayName: "Dennis Cue",
   email: "dennis603@bot.cue.im",
   phone: "+61 420 112 731",
   phoneTel: "+61420112731",
@@ -26,7 +29,7 @@ export const ENTITY_BOUNDARY =
   "UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256) operates the Uber Tradies marketplace. It is the privacy contact and the payment recipient for platform fees and credits. It is not a party to any work contract, and it does not collect or hold job or service payments.";
 
 export const LIVE_MARKETPLACE_NOTICE =
-  "Uber Tradies is the local and international marketplace for trades, labour, training and professional services, now in worldwide live trading. Local work is listed in every city and region, and international or cross-border jobs can be posted from any country. Anyone in any country can post a job or service request, and providers in any other country can view and quote. Remote, cross-border, and international work can be listed with country, city or region, time zone, and currency. Platform credits and fees are paid to UBERTRADIES PTY LTD through Stripe Checkout in AUD or NZD. Job and service settlements happen directly between the parties. The Credits page shows whether Checkout is connected. Seeded sample listings stay labelled and are never charged.";
+  "Uber Tradies is the local and international marketplace for trades, labour, training and professional services, now in worldwide live trading. Local work is listed in every city and region, and international or cross-border jobs can be posted from any country. Anyone in any country can post a job or service request, and providers in any other country can view and quote. Remote, cross-border, and international work can be listed with country, city or region, time zone, and currency. Platform credits and fees are paid to UBERTRADIES PTY LTD through Stripe Checkout in any currency supported by Stripe, converted from AUD using daily exchange rates. Job and service settlements happen directly between the parties. The Credits page shows whether Checkout is connected. Seeded sample listings stay labelled and are never charged.";
 
 export const WORLDWIDE_LISTING_MODELS_NOTICE =
   "These listing models apply in every region worldwide, including Australia. Tradies, tradesmen, and builders use job leads. Professional listings and other providers use a directory, and clients send an enquiry. Providers can advertise, pay per lead, or buy a credit pack. Up to 3 businesses can respond unless the client asks for more.";

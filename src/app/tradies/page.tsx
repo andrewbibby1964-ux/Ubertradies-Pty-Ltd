@@ -1,5 +1,6 @@
 import { CategoryOptions } from "@/components/CategoryOptions";
 import { RegionOptions } from "@/components/RegionOptions";
+import { T } from "@/components/T";
 import { TradieCard } from "@/components/TradieCard";
 import {
   AUSTRALIAN_STATES,
@@ -81,13 +82,11 @@ export default async function TradiesPage({
 
   return (
     <div className="shell py-10">
-      <h1 className="text-4xl">Find a provider</h1>
+      <h1 className="text-4xl">
+        <T k="findProvider" />
+      </h1>
       <p className="muted mt-2 max-w-2xl leading-7">
-        Default discovery covers local listings in every city and region, plus international and cross-border work
-        worldwide. Filter by country, city or region, remote or cross-border work, category, language, availability, and
-        rating. Australia and New Zealand remain fully supported, and every other country can list and search. Anyone
-        offering lawful work can list a trade, labourer or apprentice role, licensed profession, training service, or
-        business. Sample listings stay labelled.
+        <T k="findProviderLead" />
       </p>
       {region && market ? (
         <p className="notice mt-4">
@@ -111,19 +110,27 @@ export default async function TradiesPage({
       ) : null}
       <form className="card mt-6 p-4 grid gap-3 md:grid-cols-3 lg:grid-cols-4">
         <label className="field">
-          <span>Search</span>
-          <input className="input" name="q" defaultValue={q} placeholder="Business or keyword" />
+          <span>
+            <T k="searchKeyword" />
+          </span>
+          <input className="input" name="q" defaultValue={q} />
         </label>
         <label className="field">
-          <span>Category</span>
+          <span>
+            <T k="searchCategory" />
+          </span>
           <select className="input" name="trade" defaultValue={trade}>
             <CategoryOptions includeAll />
           </select>
         </label>
         <label className="field">
-          <span>Country</span>
+          <span>
+            <T k="searchCountry" />
+          </span>
           <select className="input" name="country" defaultValue={country}>
-            <option value="">All countries</option>
+            <option value="">
+              <T k="searchAllCountries" />
+            </option>
             {LIVE_COUNTRIES.map((item) => (
               <option key={item} value={item}>
                 {item}
@@ -133,9 +140,13 @@ export default async function TradiesPage({
         </label>
         {!country || country === "Australia" ? (
           <label className="field">
-            <span>Australian state or territory</span>
+            <span>
+              <T k="australianState" />
+            </span>
             <select className="input" name="state" defaultValue={state}>
-              <option value="">All Australian states</option>
+              <option value="">
+                <T k="allAustralianStates" />
+              </option>
               {AUSTRALIAN_STATES.map((item) => (
                 <option key={item.code} value={item.code}>
                   {item.code} · {item.name}
@@ -145,15 +156,21 @@ export default async function TradiesPage({
           </label>
         ) : null}
         <label className="field">
-          <span>Region</span>
+          <span>
+            <T k="region" />
+          </span>
           <select className="input" name="region" defaultValue={region}>
             <RegionOptions includeAll />
           </select>
         </label>
         <label className="field">
-          <span>Availability</span>
+          <span>
+            <T k="availability" />
+          </span>
           <select className="input" name="availability" defaultValue={availability}>
-            <option value="">Any</option>
+            <option value="">
+              <T k="any" />
+            </option>
             {AVAILABILITY.map((item) => (
               <option key={item.value} value={item.value}>
                 {item.label}
@@ -162,42 +179,61 @@ export default async function TradiesPage({
           </select>
         </label>
         <label className="field">
-          <span>Language</span>
-          <input className="input" name="language" defaultValue={language} placeholder="e.g. English, Spanish" />
+          <span>
+            <T k="languageFilter" />
+          </span>
+          <input className="input" name="language" defaultValue={language} />
         </label>
         <label className="field">
-          <span>Work mode</span>
+          <span>
+            <T k="workModeFilter" />
+          </span>
           <select className="input" name="workMode" defaultValue={workMode}>
-            <option value="">Any</option>
-            <option value="onsite">On-site</option>
-            <option value="remote">Remote</option>
-            <option value="hybrid">Hybrid</option>
-            <option value="cross_border">Cross-border</option>
-            <option value="international">International</option>
+            <option value="">
+              <T k="any" />
+            </option>
+            <option value="onsite">
+              <T k="onsite" />
+            </option>
+            <option value="remote">
+              <T k="remote" />
+            </option>
+            <option value="hybrid">
+              <T k="hybrid" />
+            </option>
+            <option value="cross_border">
+              <T k="crossBorder" />
+            </option>
+            <option value="international">
+              <T k="international" />
+            </option>
           </select>
         </label>
         <label className="field">
-          <span>Minimum rating</span>
+          <span>
+            <T k="minRating" />
+          </span>
           <select className="input" name="minRating" defaultValue={String(minRating || "")}>
-            <option value="">Any</option>
+            <option value="">
+              <T k="any" />
+            </option>
             <option value="4">4.0+</option>
             <option value="4.5">4.5+</option>
           </select>
         </label>
         <div className="md:col-span-3 lg:col-span-4">
           <button className="btn btn-primary" type="submit">
-            Apply filters
+            <T k="applyFilters" />
           </button>
         </div>
       </form>
       <p className="mt-6 text-sm muted">
-        {tradies.length} {tradies.length === 1 ? "listing" : "listings"}
+        <T k={tradies.length === 1 ? "listingCount" : "listingCountPlural"} vars={{ count: tradies.length }} />
       </p>
       <div className="grid-cards mt-4">
         {tradies.length === 0 ? (
           <p className="notice">
-            No listings match these filters. Anyone offering lawful work can register and publish a profile, and
-            customers can post a job request.
+            <T k="noMatchingListings" />
           </p>
         ) : null}
         {tradies.map((tradie) => (

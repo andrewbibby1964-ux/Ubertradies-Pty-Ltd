@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LaunchRoadmap } from "@/components/LaunchRoadmap";
+import { T } from "@/components/T";
 import {
   CURRENT_LAUNCH_PHASE,
   LAUNCH_SEQUENCE,
@@ -26,8 +27,12 @@ export default async function MarketsPage() {
 
   return (
     <div className="shell py-10">
-      <p className="badge badge-ok">Live now · local and international</p>
-      <h1 className="text-4xl mt-4">Markets</h1>
+      <p className="badge badge-ok">
+        <T k="marketsLiveBadge" />
+      </p>
+      <h1 className="text-4xl mt-4">
+        <T k="marketsTitle" />
+      </h1>
       <p className="muted mt-3 max-w-3xl leading-7">
         Uber Tradies is operated by {OPERATOR.legalName}. Local and international live trading is open, including local
         work in every city and region across Australia, New Zealand, and every other country, plus Remote, Cross-Border,

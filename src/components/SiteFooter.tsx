@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { MARKETPLACE_DISCLAIMER, OPERATOR, SECRETARY } from "@/lib/entity";
+import { OPERATOR, SECRETARY } from "@/lib/entity";
 import { useI18n } from "./I18nProvider";
 
 export function SiteFooter() {
@@ -28,26 +28,32 @@ export function SiteFooter() {
           <Link href="/readiness">{t("trustTitle")}</Link>
           <Link href="/pathways">{t("navPathways")}</Link>
           <Link href="/secretary">{t("navSecretary")}</Link>
-          <Link href="/legal-identification">Legal identification</Link>
-          <Link href="/building-contracts">Building contracts</Link>
-          <Link href="/insurance">Insurance</Link>
-          <Link href="/finance">Finance</Link>
+          <Link href="/legal-identification">{t("footerLegalId")}</Link>
+          <Link href="/building-contracts">{t("footerContracts")}</Link>
+          <Link href="/insurance">{t("footerInsurance")}</Link>
+          <Link href="/finance">{t("footerFinance")}</Link>
           <Link href="/payments">{t("navCredits")}</Link>
+          <Link href="/recommendations">{t("navRecommendations")}</Link>
           <Link href="/launch-status">{t("footerLaunch")}</Link>
         </nav>
         <div className="text-sm grid gap-2">
           <Link href="/privacy">{t("footerPrivacy")}</Link>
           <Link href="/terms">{t("footerTerms")}</Link>
           <p className="muted leading-6">{t("footerLive")}</p>
-          <p className="muted leading-6">{OPERATOR.contactEmail}</p>
           <p className="muted leading-6">
-            {SECRETARY.name}: {SECRETARY.email}
+            <a href={`mailto:${OPERATOR.contactEmail}`}>{OPERATOR.contactEmail}</a>
           </p>
           <p className="muted leading-6">
-            {SECRETARY.name} phone: <a href={`tel:${SECRETARY.phoneTel}`}>{SECRETARY.phone}</a>
+            {t("backupContact")}: <a href={`mailto:${OPERATOR.backupEmail}`}>{OPERATOR.backupEmail}</a>
+          </p>
+          <p className="muted leading-6">
+            {SECRETARY.displayName}: {SECRETARY.email}
+          </p>
+          <p className="muted leading-6">
+            {t("secretaryPhone", { name: SECRETARY.displayName })}: <a href={`tel:${SECRETARY.phoneTel}`}>{SECRETARY.phone}</a>
           </p>
           <p className="muted leading-6">{t("licensingNotice")}</p>
-          <p className="muted leading-6">{MARKETPLACE_DISCLAIMER}</p>
+          <p className="muted leading-6">{t("marketplaceDisclaimer")}</p>
           <p className="muted leading-6">
             {OPERATOR.legalName} · ABN {OPERATOR.abn} · ACN {OPERATOR.acn}
           </p>

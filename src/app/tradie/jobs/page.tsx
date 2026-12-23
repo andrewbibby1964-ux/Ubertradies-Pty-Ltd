@@ -4,11 +4,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FreeLeadBadge, SampleBadge, StatusBadge } from "@/components/Badges";
+import { useI18n } from "@/components/I18nProvider";
+import { TradeLabel } from "@/components/CatalogLabel";
 import { tradeName } from "@/lib/constants";
 import { moneyRange } from "@/lib/format";
 import type { Job, TradieProfile } from "@/lib/types";
 
 export default function TradieJobsPage() {
+  const { t } = useI18n();
   const router = useRouter();
   const [jobs, setJobs] = useState<Job[]>([]);
   const [profile, setProfile] = useState<TradieProfile | null>(null);
@@ -59,7 +62,7 @@ export default function TradieJobsPage() {
 
   return (
     <div className="shell py-10">
-      <h1 className="text-4xl">{listingModel === "directory" ? "Client enquiries" : "Job leads"}</h1>
+      <h1 className="text-4xl">{listingModel === "directory" ? t("directoryModel") : t("matchingOpenJobs")}</h1>
       <p className="muted mt-2 leading-7">
         {listingModel === "directory"
           ? "Professional listings and other non-trade providers use a directory model in every region, including Australia. Clients find the listing, then send an enquiry. Review the enquiry, then respond and quote."
@@ -95,7 +98,7 @@ export default function TradieJobsPage() {
             </div>
             <p className="font-semibold">{job.title}</p>
             <p className="muted text-sm">
-              {tradeName(job.trade_slug)} · {job.suburb}, {job.region} ·{" "}
+              <TradeLabel slug={job.trade_slug} fallback={tradeName(job.trade_slug)} /> · {job.suburb}, {job.region} ·{" "}
               {job.property_kind === "commercial" ? "Commercial" : "Residential"} ·{" "}
               {job.payment_schedule === "stages" ? "Stage payments" : "One payment"} ·{" "}
               {moneyRange(job.budget_min, job.budget_max, job.region)}
@@ -114,7 +117,7 @@ export default function TradieJobsPage() {
                 Open job
               </Link>
               <Link href={`/clients/${job.customer_id}`} className="btn btn-ghost">
-                View client information
+                {t("viewClientInfo")}
               </Link>
             </div>
           </article>

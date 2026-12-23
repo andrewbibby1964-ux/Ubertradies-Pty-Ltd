@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import { SampleBadge, StatusBadge } from "@/components/Badges";
+import { useI18n } from "@/components/I18nProvider";
 import { tradeName } from "@/lib/constants";
 import { moneyRange } from "@/lib/format";
 import type { Job, TradieProfile } from "@/lib/types";
@@ -12,6 +13,7 @@ type Me = { id: string; role: string; name: string; email?: string; phone?: stri
 type Counts = { tradies: number; openJobs: number; activeQuotes: number; bookings: number };
 
 export default function DashboardPage() {
+  const { t } = useI18n();
   const router = useRouter();
   const [me, setMe] = useState<Me | null>(null);
   const [operator, setOperator] = useState(false);
@@ -76,8 +78,8 @@ export default function DashboardPage() {
   if (!ready) {
     return (
       <div className="shell py-10">
-        <h1 className="text-4xl">Dashboard</h1>
-        <p className="muted mt-2">Loading your marketplace records…</p>
+        <h1 className="text-4xl">{t("dashboard")}</h1>
+        <p className="muted mt-2">{t("loadingRecords")}</p>
       </div>
     );
   }
@@ -85,7 +87,7 @@ export default function DashboardPage() {
   if (error) {
     return (
       <div className="shell py-10">
-        <h1 className="text-4xl">Dashboard</h1>
+        <h1 className="text-4xl">{t("dashboard")}</h1>
         <p className="notice mt-6">{error}</p>
       </div>
     );
@@ -94,20 +96,20 @@ export default function DashboardPage() {
   if (operator && (!me || me.role === "admin") && counts) {
     return (
       <div className="shell py-10">
-        <h1 className="text-4xl">Operator dashboard</h1>
-        <p className="muted mt-2">Signed in as the administrator for UBERTRADIES PTY LTD. Sample records are synthetic.</p>
+        <h1 className="text-4xl">{t("operatorDashboard")}</h1>
+        <p className="muted mt-2">{t("operatorSignedIn")}</p>
         <div className="grid-cards mt-6">
-          <Metric label="Open jobs" value={counts.openJobs} />
-          <Metric label="Active quotes" value={counts.activeQuotes} />
-          <Metric label="Bookings" value={counts.bookings} />
-          <Metric label="Listed providers" value={counts.tradies} />
+          <Metric label={t("openJobs")} value={counts.openJobs} />
+          <Metric label={t("activeQuotes")} value={counts.activeQuotes} />
+          <Metric label={t("bookings")} value={counts.bookings} />
+          <Metric label={t("listedProviders")} value={counts.tradies} />
         </div>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link href="/admin" className="btn btn-primary">
-            Marketplace metrics
+            {t("marketplaceMetrics")}
           </Link>
           <Link href="/admin/tradies" className="btn btn-forest">
-            Review tradie compliance
+            {t("reviewCompliance")}
           </Link>
         </div>
       </div>
@@ -119,13 +121,10 @@ export default function DashboardPage() {
   if (me.role === "tradie") {
     return (
       <div className="shell py-10">
-        <h1 className="text-4xl">Provider dashboard</h1>
-        <p className="muted mt-2">
-          Signed in as {me.name}. Providers offering a lawful skill, trade, profession, or business can quote matching
-          live jobs from this dashboard. Sample jobs stay labelled.
-        </p>
+        <h1 className="text-4xl">{t("providerDashboard")}</h1>
+        <p className="muted mt-2">{t("signedInAs", { name: me.name })}</p>
         {!profile ? (
-          <div className="notice mt-6">Create your provider profile before quoting on jobs.</div>
+          <div className="notice mt-6">{t("createProviderProfile")}</div>
         ) : (
           <p className="mt-3">
             {profile.business_name} · {profile.verification_status}
@@ -133,35 +132,33 @@ export default function DashboardPage() {
         )}
         <div className="mt-5 flex flex-wrap gap-3">
           <Link href="/tradie/profile" className="btn btn-primary">
-            Edit profile & compliance
+            {t("editProfile")}
           </Link>
           {profile ? (
             <Link href={`/tradies/${profile.id}`} className="btn btn-ghost">
-              View public information
+              {t("viewPublicInfo")}
             </Link>
           ) : null}
           <Link href="/tradie/jobs" className="btn btn-ghost">
-            Browse matching jobs
+            {t("browseMatchingJobs")}
           </Link>
           <Link href="/insurance" className="btn btn-ghost">
-            Insurance
+            {t("footerInsurance")}
           </Link>
           <Link href="/finance" className="btn btn-ghost">
-            Finance
+            {t("footerFinance")}
           </Link>
         </div>
-        <JobList title="Matching open jobs" jobs={jobs} />
-        <JobList title="Your quoted and booked jobs" jobs={quotedJobs} />
+        <JobList title={t("matchingOpenJobs")} jobs={jobs} empty={t("nothingHere")} quotesLabel={(count) => t("quotesCount", { count })} />
+        <JobList title={t("quotedBookedJobs")} jobs={quotedJobs} empty={t("nothingHere")} quotesLabel={(count) => t("quotesCount", { count })} />
       </div>
     );
   }
 
   return (
     <div className="shell py-10">
-      <h1 className="text-4xl">Customer dashboard</h1>
-      <p className="muted mt-2">
-        Signed in as {me.name}. Seeded sample jobs are labelled and never charged. Live jobs use platform credits. Job payments are settled directly with the provider.
-      </p>
+      <h1 className="text-4xl">{t("customerDashboard")}</h1>
+      <p className="muted mt-2">{t("signedInAs", { name: me.name })}</p>
       <form
         className="card p-4 mt-5 grid gap-3 max-w-lg"
         onSubmit={async (event: FormEvent<HTMLFormElement>) => {
@@ -180,33 +177,35 @@ export default function DashboardPage() {
           setMe((current) => (current ? { ...current, phone: data.user?.phone || "" } : current));
         }}
       >
-        <p className="text-sm">Contact email: {me.email || "Not supplied"}</p>
+        <p className="text-sm">
+          {t("contactEmail")}: {me.email || t("notSupplied")}
+        </p>
         <label className="field">
-          <span>Contact phone number</span>
+          <span>{t("contactPhone")}</span>
           <input className="input" name="phone" required defaultValue={me.phone || ""} />
         </label>
         <button className="btn btn-ghost" type="submit">
-          Save contact phone
+          {t("saveContactPhone")}
         </button>
       </form>
       <div className="mt-5 flex flex-wrap gap-3">
         <Link href="/jobs/new" className="btn btn-primary">
-          Post a job
+          {t("postJob")}
         </Link>
         <Link href="/customer/profile" className="btn btn-ghost">
-          Edit client profile
+          {t("editClientProfile")}
         </Link>
         <Link href={`/clients/${me.id}`} className="btn btn-ghost">
-          View client information
+          {t("viewClientInfo")}
         </Link>
         <Link href="/insurance" className="btn btn-ghost">
-          Insurance
+          {t("footerInsurance")}
         </Link>
         <Link href="/finance" className="btn btn-ghost">
-          Finance
+          {t("footerFinance")}
         </Link>
       </div>
-      <JobList title="Your jobs" jobs={jobs} />
+      <JobList title={t("yourJobs")} jobs={jobs} empty={t("nothingHere")} quotesLabel={(count) => t("quotesCount", { count })} />
     </div>
   );
 }
@@ -220,12 +219,22 @@ function Metric({ label, value }: { label: string; value: number }) {
   );
 }
 
-function JobList({ title, jobs }: { title: string; jobs: Job[] }) {
+function JobList({
+  title,
+  jobs,
+  empty,
+  quotesLabel,
+}: {
+  title: string;
+  jobs: Job[];
+  empty: string;
+  quotesLabel: (count: number) => string;
+}) {
   return (
     <section className="mt-8">
       <h2 className="text-2xl">{title}</h2>
       <div className="grid gap-3 mt-4">
-        {jobs.length === 0 ? <p className="muted">Nothing here yet.</p> : null}
+        {jobs.length === 0 ? <p className="muted">{empty}</p> : null}
         {jobs.map((job) => (
           <Link key={job.id} href={`/jobs/${job.id}`} className="card p-4 no-underline flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -239,7 +248,7 @@ function JobList({ title, jobs }: { title: string; jobs: Job[] }) {
                 {job.payment_schedule === "stages" ? " · Stage payments" : ""}
               </p>
             </div>
-            {job.quote_count == null ? null : <span className="text-sm muted">{job.quote_count} quotes</span>}
+            {job.quote_count == null ? null : <span className="text-sm muted">{quotesLabel(job.quote_count)}</span>}
           </Link>
         ))}
       </div>

@@ -2,8 +2,10 @@
 
 import { FormEvent, useState } from "react";
 import { SECRETARY } from "@/lib/entity";
+import { useI18n } from "./I18nProvider";
 
 export function SecretaryContact() {
+  const { t } = useI18n();
   const [channel, setChannel] = useState<"email" | "callback">("email");
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
@@ -39,13 +41,15 @@ export function SecretaryContact() {
 
   return (
     <section className="card p-6 mt-6 grid gap-4">
-      <h2 className="text-2xl">Contact {SECRETARY.name}</h2>
+      <h2 className="text-2xl">
+        {t("contactLabel")} {SECRETARY.displayName}
+      </h2>
       <p className="muted leading-7">
-        Email {SECRETARY.name} at <a href={`mailto:${SECRETARY.email}`}>{SECRETARY.email}</a>. This is {SECRETARY.name}’s
-        own address, separate from the operator contact email. You can ask for her or him.
+        Email {SECRETARY.displayName} at <a href={`mailto:${SECRETARY.email}`}>{SECRETARY.email}</a>. This is{" "}
+        {SECRETARY.displayName}’s own address, separate from the operator contact email. You can ask for her or him.
       </p>
       <p className="leading-7">
-        Call {SECRETARY.name} on <a href={`tel:${SECRETARY.phoneTel}`}>{SECRETARY.phone}</a>.
+        Call {SECRETARY.displayName} on <a href={`tel:${SECRETARY.phoneTel}`}>{SECRETARY.phone}</a>.
       </p>
       <div className="flex flex-wrap gap-2">
         <button
@@ -65,25 +69,25 @@ export function SecretaryContact() {
       </div>
       <form onSubmit={onSubmit} className="grid gap-3">
         <label className="field">
-          <span>Your name</span>
+          <span>{t("authorName")}</span>
           <input className="input" name="name" required minLength={2} maxLength={120} />
         </label>
         <label className="field">
-          <span>Your email</span>
+          <span>{t("contactEmail")}</span>
           <input className="input" name="email" type="email" required={channel === "email"} />
         </label>
         <label className="field">
-          <span>Your phone number</span>
+          <span>{t("phone")}</span>
           <input className="input" name="phone" required={channel === "callback"} />
         </label>
         <label className="field">
-          <span>{channel === "callback" ? `What should ${SECRETARY.name} call about?` : `Message for ${SECRETARY.name}`}</span>
+          <span>{channel === "callback" ? `What should ${SECRETARY.displayName} call about?` : `Message for ${SECRETARY.displayName}`}</span>
           <textarea className="input min-h-24" name="message" required minLength={3} maxLength={2000} />
         </label>
         {error ? <p className="text-sm text-red-700">{error}</p> : null}
         {notice ? <p className="notice">{notice}</p> : null}
         <button className="btn btn-primary" disabled={busy} type="submit">
-          {busy ? "Sending…" : channel === "callback" ? "Request a callback" : `Send to ${SECRETARY.name}`}
+          {busy ? "Sending…" : channel === "callback" ? "Request a callback" : `Send to ${SECRETARY.displayName}`}
         </button>
       </form>
     </section>

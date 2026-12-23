@@ -26,7 +26,7 @@ function LoginForm() {
     const data = await res.json();
     setBusy(false);
     if (!res.ok) {
-      setError(data.error || "Could not sign in");
+      setError(data.error || t("couldNotSignIn"));
       return;
     }
     const next = params.get("next");
@@ -55,13 +55,10 @@ function LoginForm() {
       </form>
       <div className="card p-5 mt-4">
         <DemoSwitcher />
-        <p className="muted text-sm mt-3">
-          These buttons open the customer and tradie demos. Operator tools are only for the signed-in administrator of
-          UBERTRADIES PTY LTD.
-        </p>
+        <p className="muted text-sm mt-3">{t("demoHelp")}</p>
       </div>
       <p className="mt-4 text-sm">
-        New here? <Link href="/register">Create an account</Link>
+        {t("newHere")} <Link href="/register">{t("createAccount")}</Link>
       </p>
     </div>
   );

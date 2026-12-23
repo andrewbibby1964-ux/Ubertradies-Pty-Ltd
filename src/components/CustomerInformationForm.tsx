@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useI18n } from "./I18nProvider";
 
 type AccessState = {
   signedIn: boolean;
@@ -36,6 +37,7 @@ const ACTIONS = [
 ] as const;
 
 export function CustomerInformationForm() {
+  const { t } = useI18n();
   const [access, setAccess] = useState<AccessState>({
     signedIn: false,
     role: null,
@@ -74,13 +76,9 @@ export function CustomerInformationForm() {
   return (
     <section className="mt-10" id="customer-information" aria-labelledby="customer-information-heading">
       <h2 id="customer-information-heading" className="text-3xl">
-        Customer information form
+        {t("customerInformationForm")}
       </h2>
-      <p className="muted mt-2 max-w-3xl leading-7">
-        Customers request a quote, sign up for a service, or request contact. Contact opens after a platform fee,
-        commission, or credit pack is purchased. Sample and demo requests stay labelled and are never charged. Uber
-        Tradies does not employ people, automatically verify licences, or guarantee work.
-      </p>
+      <p className="muted mt-2 max-w-3xl leading-7">{t("postJobLead")}</p>
       <div className="grid-cards mt-5">
         {ACTIONS.map((action) => {
           const contactLocked = action.id === "contact" && !contactUnlocked;
@@ -94,15 +92,15 @@ export function CustomerInformationForm() {
                 : action.href;
           return (
             <article key={action.id} className="card p-5">
-              <h3 className="text-xl">{action.title}</h3>
-              <p className="muted text-sm mt-2 leading-6">{action.body}</p>
+              <h3 className="text-xl">{action.id === "quote" ? t("requestQuote") : action.id === "service" ? t("signUpService") : t("requestContact")}</h3>
+              <p className="muted text-sm mt-2 leading-6">{t("postJobLead")}</p>
               {contactLocked ? (
                 <p className="notice mt-3 text-sm leading-6">
-                  Buy a credit pack first. Contact stays closed until that platform fee is paid.
+                  {t("contactClosed")}
                 </p>
               ) : null}
               <Link href={href} className="btn btn-primary mt-4">
-                {contactLocked ? "Buy a credit pack to request contact" : action.cta}
+                {contactLocked ? t("buyCreditPack") : action.id === "quote" ? t("requestQuote") : action.id === "service" ? t("signUpService") : t("requestContact")}
               </Link>
             </article>
           );

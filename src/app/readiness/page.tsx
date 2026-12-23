@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { T } from "@/components/T";
 import { FourStepRoute } from "@/components/FourStepRoute";
 import { LaunchRoadmap } from "@/components/LaunchRoadmap";
 import { ReadinessSnapshot } from "@/components/ReadinessSnapshot";
@@ -33,8 +34,12 @@ export const metadata = pageMetadata({
 export default function ReadinessPage() {
   return (
     <div className="shell py-10">
-      <p className="badge badge-ok">Readiness & Pathways</p>
-      <h1 className="text-4xl md:text-5xl mt-4">Work is local. Capability is global.</h1>
+      <p className="badge badge-ok">
+        <T k="readinessPathways" />
+      </p>
+      <h1 className="text-4xl md:text-5xl mt-4">
+        <T k="readinessTitle" />
+      </h1>
       <p className="muted mt-4 max-w-3xl text-lg leading-8">
         An information-first hub for trades, professions, skills and pathways. Clarify the exact task, scope,
         location or jurisdiction, and safety questions before anyone commits. Readiness comes before reach.{" "}
@@ -66,8 +71,9 @@ export default function ReadinessPage() {
             <h3 className="text-xl">Entity and billing</h3>
             <p className="muted text-sm mt-2 leading-6">
               {OPERATOR.legalName}, ABN {OPERATOR.abn}, ACN {OPERATOR.acn}, receives tiered connection-credit payments
-              through Stripe Checkout. Credit packs are billed in AUD or NZD. Work, contracts, and invoices are settled
-              directly off-platform.
+              through Stripe Checkout. Uber Tradies accepts fees, commissions, and credit packs in any currency supported
+              by Stripe, converted using daily exchange rates. Work, contracts, and invoices are settled directly
+              off-platform.
             </p>
           </article>
           <article className="card p-5">

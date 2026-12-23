@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useEffect, useState } from "react";
 import { LocationFields } from "@/components/LocationFields";
 import { CategoryOptions } from "@/components/CategoryOptions";
+import { useI18n } from "@/components/I18nProvider";
 import { TRADES, URGENCY, countryForRegion, currencyForRegion, isActiveRegion } from "@/lib/constants";
 import { buildingContractForJob } from "@/lib/building-contracts";
 import { jobNeedsHbcf } from "@/lib/credentials";
@@ -26,6 +27,7 @@ type JobDraft = {
 };
 
 function NewJobForm() {
+  const { t } = useI18n();
   const router = useRouter();
   const params = useSearchParams();
   const intent = customerIntentFromSearch(params.get("intent"));
@@ -64,7 +66,7 @@ function NewJobForm() {
           const next = intent ? `/jobs/new?intent=${intent}` : "/jobs/new";
           router.push(`/login?next=${encodeURIComponent(next)}`);
         }
-        else if (data.user.role !== "customer") setError("Switch to a customer account to post a job.");
+        else if (data.user.role !== "customer") setError(t("switchToCustomer"));
         else {
           if (typeof data.user.region === "string" && isActiveRegion(data.user.region)) {
             setAccountRegion(data.user.region);
@@ -82,7 +84,7 @@ function NewJobForm() {
             .catch(() => undefined);
         }
       });
-  }, [router, intent]);
+  }, [router, intent, t]);
 
   useEffect(() => {
     if (!ready) return;
@@ -143,46 +145,41 @@ function NewJobForm() {
     <div className="shell py-10 max-w-2xl">
       <h1 className="text-4xl">
         {intent === "quote"
-          ? "Request a quote"
+          ? t("requestQuote")
           : intent === "service"
-            ? "Sign up for a service"
+            ? t("signUpService")
             : intent === "contact"
-              ? "Request contact"
-              : "Post a job"}
+              ? t("requestContact")
+              : t("postJobTitle")}
       </h1>
-      <p className="muted mt-2 leading-7">
-        Customers request a quote, sign up for a service, or request contact after a platform fee, commission, or credit
-        pack is purchased. Post a live job or service request from any country, including remote, cross-border, and
-        international work. Homeowners, businesses, institutions, and government procurement teams can ask for a
-        tradesperson, labourer, apprentice, trainer, nurse, doctor, lawyer, engineer, or another provider. Providers in
-        any other country can view and quote. Sample demo jobs are never charged. A live request uses platform credits.
-        Job payments are settled directly with the provider.
-      </p>
+      <p className="muted mt-2 leading-7">{t("postJobLead")}</p>
       {intent === "contact" && ready && !demo && !paidPack ? (
         <p className="notice mt-6">
-          Contact stays closed until a credit pack is purchased.{" "}
+          {t("contactClosed")}{" "}
           <Link href="/payments?intent=contact" className="font-semibold">
-            Buy a credit pack
+            {t("buyCreditPack")}
           </Link>
         </p>
       ) : null}
       {ready && !demo && (creditBalance ?? 0) < creditsRequired ? (
         <p className="notice mt-6">
-          This live request needs {creditsRequired} credit{creditsRequired === 1 ? "" : "s"}. Your balance is{" "}
-          {creditBalance ?? 0}.{" "}
+          {t(creditsRequired === 1 ? "liveRequestNeeds" : "liveRequestNeedsPlural", {
+            credits: creditsRequired,
+            balance: creditBalance ?? 0,
+          })}{" "}
           <Link href="/payments" className="font-semibold">
-            Buy credits
+            {t("buyCredits")}
           </Link>{" "}
           before you submit.
         </p>
       ) : null}
-      {!ready && !error ? <p className="mt-6 muted">Checking your account…</p> : null}
+      {!ready && !error ? <p className="mt-6 muted">{t("checkingAccount")}</p> : null}
       {error ? (
         <p className="notice mt-6">
           {error}{" "}
           {needsCredits ? (
             <Link href="/payments" className="font-semibold">
-              Buy credits
+              {t("buyCredits")}
             </Link>
           ) : null}
         </p>
@@ -190,17 +187,14 @@ function NewJobForm() {
       {ready ? (
         <form key={`${draft ? "draft" : "blank"}-${accountRegion}`} onSubmit={onSubmit} className="card p-6 mt-6 grid gap-4">
           {draft ? (
-            <p className="notice">
-              The secretary filled this job from your description. Check every field before you post it. Nothing is
-              sent to a tradie until you submit this form.
-            </p>
+            <p className="notice">{t("secretaryDraftNotice")}</p>
           ) : null}
           <label className="field">
-            <span>Title</span>
+            <span>{t("title")}</span>
             <input className="input" name="title" required maxLength={120} defaultValue={draft?.title ?? ""} />
           </label>
           <label className="field">
-            <span>Category</span>
+            <span>{t("category")}</span>
             <select
               className="input"
               name="trade"
@@ -208,32 +202,35 @@ function NewJobForm() {
               defaultValue={draft ? draft.trade || "" : TRADES[0].slug}
               onChange={(event) => setTrade(event.target.value)}
             >
-              {draft && !draft.trade ? <option value="">Confirm category</option> : null}
+              {draft && !draft.trade ? <option value="">{t("confirmCategory")}</option> : null}
               <CategoryOptions />
             </select>
           </label>
           <label className="field">
-            <span>Listing type</span>
+            <span>{t("listingType")}</span>
             <select
               className="input"
               name="listingKind"
               value={resolvedKind}
               onChange={(event) => setListingKind(event.target.value as ListingKind)}
             >
-              <option value="job">Request a quote — 1 credit</option>
-              <option value="service">Sign up for a service — 1 credit</option>
-              <option value="training">Training inquiry or course pathway — 6 credits</option>
-              <option value="tender">Tender, institution, or bulk workforce listing — 10 credits</option>
+              <option value="job">{t("listingJob")}</option>
+              <option value="service">{t("listingService")}</option>
+              <option value="training">{t("listingTraining")}</option>
+              <option value="tender">{t("listingTender")}</option>
             </select>
           </label>
           <p className="muted text-sm">
             {demo
-              ? "Demo accounts can post sample jobs without spending credits."
-              : `This live listing uses ${creditsRequired} credit${creditsRequired === 1 ? "" : "s"}. Balance: ${creditBalance ?? 0}.`}{" "}
-            <Link href="/payments">Buy credits</Link> if the balance is low.
+              ? t("demoJobsFree")
+              : t(creditsRequired === 1 ? "liveListingUses" : "liveListingUsesPlural", {
+                  credits: creditsRequired,
+                  balance: creditBalance ?? 0,
+                })}{" "}
+            <Link href="/payments">{t("buyCredits")}</Link>
           </p>
           <label className="field">
-            <span>Suburb, site, or street area</span>
+            <span>{t("suburbSite")}</span>
             <input className="input" name="suburb" required defaultValue={draft?.suburb ?? ""} />
           </label>
           <LocationFields
@@ -245,7 +242,7 @@ function NewJobForm() {
             }}
           />
           <label className="field">
-            <span>Description</span>
+            <span>{t("description")}</span>
             <textarea
               className="input min-h-32"
               name="description"
@@ -255,7 +252,7 @@ function NewJobForm() {
             />
           </label>
           <fieldset className="grid gap-2">
-            <legend className="label">Job type</legend>
+            <legend className="label">{t("jobType")}</legend>
             <label className="flex items-center gap-2 text-sm">
               <input
                 type="radio"
@@ -264,7 +261,7 @@ function NewJobForm() {
                 checked={propertyKind === "residential"}
                 onChange={() => setPropertyKind("residential")}
               />
-              Residential job
+              {t("residentialJob")}
             </label>
             <label className="flex items-center gap-2 text-sm">
               <input
@@ -274,15 +271,15 @@ function NewJobForm() {
                 checked={propertyKind === "commercial"}
                 onChange={() => setPropertyKind("commercial")}
               />
-              Commercial job
+              {t("commercialJob")}
             </label>
             <p className="muted text-sm leading-6">
-              HBCF applies to Australian residential building jobs over $20,000. Commercial jobs do not need HBCF.
+              {t("hbcfNote")}
             </p>
           </fieldset>
           <div className="grid gap-4 sm:grid-cols-3">
             <label className="field">
-              <span>Budget min ({currency})</span>
+              <span>{t("budgetMin", { currency })}</span>
               <input
                 className="input"
                 name="budgetMin"
@@ -296,7 +293,7 @@ function NewJobForm() {
               />
             </label>
             <label className="field">
-              <span>Budget max ({currency})</span>
+              <span>{t("budgetMax", { currency })}</span>
               <input
                 className="input"
                 name="budgetMax"
@@ -311,18 +308,18 @@ function NewJobForm() {
               />
             </label>
             <label className="field">
-              <span>Urgency</span>
+              <span>{t("urgency")}</span>
               <select className="input" name="urgency" defaultValue={draft?.urgency || "flexible"}>
                 {URGENCY.map((item) => (
                   <option key={item.value} value={item.value}>
-                    {item.label}
+                    {urgencyLabel(item.value, t)}
                   </option>
                 ))}
               </select>
             </label>
           </div>
           <fieldset className="grid gap-2">
-            <legend className="label">Payment</legend>
+            <legend className="label">{t("payment")}</legend>
             <label className="flex items-center gap-2 text-sm">
               <input
                 type="radio"
@@ -331,7 +328,7 @@ function NewJobForm() {
                 checked={paymentSchedule === "full"}
                 onChange={() => setPaymentSchedule("full")}
               />
-              One payment
+              {t("onePayment")}
             </label>
             <label className="flex items-center gap-2 text-sm">
               <input
@@ -341,11 +338,10 @@ function NewJobForm() {
                 checked={paymentSchedule === "stages"}
                 onChange={() => setPaymentSchedule("stages")}
               />
-              Stage payments
+              {t("stagePayments")}
             </label>
             <p className="muted text-sm leading-6">
-              A large job can be paid in stages, such as a deposit, progress, and completion. The full amount does not
-              have to be paid at the front. Jobs of $20,000 or more start on stage payments.
+              {t("stagePaymentsNote")}
             </p>
           </fieldset>
           <label className="flex items-center gap-2 text-sm">
@@ -355,18 +351,18 @@ function NewJobForm() {
               checked={allowMoreQuotes}
               onChange={(event) => setAllowMoreQuotes(event.target.checked)}
             />
-            I want more than 3 quotes
+            {t("moreThan3Quotes")}
           </label>
           {allowMoreQuotes ? (
             <label className="field">
-              <span>Maximum quotes</span>
+              <span>{t("maximumQuotes")}</span>
               <input className="input" name="maxQuotes" type="number" min={4} max={10} defaultValue={5} />
             </label>
           ) : (
             <input type="hidden" name="maxQuotes" value="3" />
           )}
           <p className="muted text-sm leading-6">
-            Each job accepts up to 3 quotes unless you ask for more. Providers are told about this limit.
+            {t("quoteLimitNote")}
           </p>
           {contractRule.requirement === "required" ? (
             <p className="notice text-sm leading-6">
@@ -385,17 +381,35 @@ function NewJobForm() {
           ) : null}
           <button className="btn btn-primary" type="submit" disabled={intent === "contact" && !demo && !paidPack}>
             {intent === "quote"
-              ? "Send quote request"
+              ? t("sendQuoteRequest")
               : intent === "service"
-                ? "Sign up for this service"
+                ? t("signUpThisService")
                 : intent === "contact"
-                  ? "Send contact request"
-                  : "Publish job request"}
+                  ? t("sendContactRequest")
+                  : t("publishJobRequest")}
           </button>
         </form>
       ) : null}
     </div>
   );
+}
+
+function urgencyLabel(
+  value: (typeof URGENCY)[number]["value"],
+  t: (key: "urgencyFlexible" | "urgencyWeek" | "urgencyUrgent") => string,
+) {
+  switch (value) {
+    case "flexible":
+      return t("urgencyFlexible");
+    case "this_week":
+      return t("urgencyWeek");
+    case "urgent":
+      return t("urgencyUrgent");
+    default: {
+      const exhaustive: never = value;
+      return exhaustive;
+    }
+  }
 }
 
 export default function NewJobPage() {

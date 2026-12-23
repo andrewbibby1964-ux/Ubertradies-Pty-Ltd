@@ -28,8 +28,8 @@ export async function POST(request: Request) {
       ok: true,
       notice:
         channel === "callback"
-          ? "Cue recorded your callback request. You can also call Cue on +61 420 112 731."
-          : "Cue recorded your message. You can also email Cue directly.",
+          ? "Dennis Cue recorded your callback request. You can also call Dennis Cue on +61 420 112 731."
+          : "Dennis Cue recorded your message. You can also email Dennis Cue directly.",
     });
   } catch (error) {
     return handleApiError(error);

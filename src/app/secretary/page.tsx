@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import { SecretaryContact } from "@/components/SecretaryContact";
+import { useI18n } from "@/components/I18nProvider";
 import { tradeName } from "@/lib/constants";
 import { SECRETARY, secretaryPronoun, type SecretaryVoice } from "@/lib/entity";
 
@@ -33,6 +34,7 @@ const PROMPTS = [
 ];
 
 export default function SecretaryPage() {
+  const { t } = useI18n();
   const router = useRouter();
   const [question, setQuestion] = useState("");
   const [reply, setReply] = useState<Reply | null>(null);
@@ -113,13 +115,13 @@ export default function SecretaryPage() {
 
   return (
     <div className="shell py-10 max-w-3xl">
-      <p className="badge badge-warn">AI secretary</p>
-      <h1 className="text-4xl mt-4">{SECRETARY.name}</h1>
+      <p className="badge badge-warn">{t("secretaryTitle")}</p>
+      <h1 className="text-4xl mt-4">{SECRETARY.displayName}</h1>
       <p className="muted mt-3 leading-7">
-        {SECRETARY.name}, also called {SECRETARY.shortName}, is the Uber Tradies AI secretary. {pronoun.subject === "she" ? "She" : "He"}{" "}
-        answers from the trading rules and can draft a job from what you type. {SECRETARY.name} is not a person and not
+        {SECRETARY.displayName} is the Uber Tradies AI secretary. {pronoun.subject === "she" ? "She" : "He"}{" "}
+        answers from the trading rules and can draft a job from what you type. {SECRETARY.displayName} is not a person and not
         legal advice. Email {SECRETARY.email}. Phone {SECRETARY.phone}.{" "}
-        {SECRETARY.name} does not post jobs, contact tradies, or take payments.
+        {SECRETARY.displayName} does not post jobs, contact tradies, or take payments.
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
         <button
@@ -162,7 +164,7 @@ export default function SecretaryPage() {
       </div>
       <form onSubmit={onSubmit} className="card p-6 mt-6 grid gap-3">
         <label className="field">
-          <span>Ask a question or describe a job</span>
+          <span>{t("description")}</span>
           <textarea
             className="input min-h-28"
             name="question"
@@ -175,7 +177,7 @@ export default function SecretaryPage() {
         </label>
         {error ? <p className="text-sm text-red-700">{error}</p> : null}
         <button className="btn btn-primary" disabled={busy} type="submit">
-          {busy ? "Checking…" : `Ask ${SECRETARY.name}`}
+          {busy ? "Checking…" : `Ask ${SECRETARY.displayName}`}
         </button>
       </form>
       {reply ? (
@@ -184,22 +186,22 @@ export default function SecretaryPage() {
           {reply.job && !reply.job.deferred ? (
             <dl className="mt-4 grid gap-2 text-sm">
               <div>
-                <dt className="font-semibold">Title</dt>
+                <dt className="font-semibold">{t("title")}</dt>
                 <dd>{reply.job.title}</dd>
               </div>
               <div>
-                <dt className="font-semibold">Trade</dt>
+                <dt className="font-semibold">{t("category")}</dt>
                 <dd>{reply.job.trade ? tradeName(reply.job.trade) : "Confirm on the job form"}</dd>
               </div>
               <div>
-                <dt className="font-semibold">Suburb and region</dt>
+                <dt className="font-semibold">{t("suburbSite")}</dt>
                 <dd>
                   {reply.job.suburb || "Confirm suburb"}
                   {reply.job.region ? `, ${reply.job.region}` : ""}
                 </dd>
               </div>
               <div>
-                <dt className="font-semibold">Urgency</dt>
+                <dt className="font-semibold">{t("urgency")}</dt>
                 <dd>{reply.job.urgency.replace("_", " ")}</dd>
               </div>
               <div>

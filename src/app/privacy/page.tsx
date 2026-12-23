@@ -1,4 +1,5 @@
 import { EntityBoundary } from "@/components/EntityBoundary";
+import { T } from "@/components/T";
 import { LEGAL_EFFECTIVE_DATE, OPERATOR } from "@/lib/entity";
 import { pageMetadata } from "@/lib/seo";
 
@@ -13,7 +14,9 @@ export default function PrivacyPage() {
   return (
     <div className="shell py-10 max-w-3xl">
       <p className="badge badge-ok">Effective {LEGAL_EFFECTIVE_DATE}</p>
-      <h1 className="text-4xl mt-4">Privacy Policy</h1>
+      <h1 className="text-4xl mt-4">
+        <T k="privacyTitle" />
+      </h1>
       <p className="muted mt-3 leading-7">
         This Privacy Policy explains how {OPERATOR.legalName}, ABN {OPERATOR.abn}, ACN {OPERATOR.acn}, handles personal
         information on the Uber Tradies marketplace.
@@ -35,8 +38,8 @@ export default function PrivacyPage() {
           platform, complete a booking, or review submitted compliance documents.
         </p>
         <p>
-          Privacy questions can be sent to {OPERATOR.contactEmail}. Do not send identity documents by ordinary email or
-          social media.
+          Privacy questions can be sent to {OPERATOR.contactEmail}, or to the backup contact {OPERATOR.backupEmail}. Do
+          not send identity documents by ordinary email or social media.
         </p>
       </div>
       <EntityBoundary />

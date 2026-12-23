@@ -3,21 +3,19 @@
 import Link from "next/link";
 import { useState } from "react";
 import { STARTING_POINTS } from "@/lib/roadmap";
+import { useI18n } from "./I18nProvider";
 
 export function StartingPoints() {
+  const { t } = useI18n();
   const [selected, setSelected] = useState<string | null>(null);
   const current = STARTING_POINTS.find((item) => item.id === selected) ?? null;
 
   return (
     <section className="mt-10" id="starting-points" aria-labelledby="starting-points-heading">
       <h2 id="starting-points-heading" className="text-3xl">
-        Start where you are
+        {t("startWhereYouAre")}
       </h2>
-      <p className="muted mt-2 max-w-3xl leading-7">
-        Choose the description closest to your current situation. Your choice stays on this page and is not saved or
-        sent. Each option opens public guidance and live marketplace links. This is not a skills test and it is not a
-        promise of work.
-      </p>
+      <p className="muted mt-2 max-w-3xl leading-7">{t("startWhereYouAreLead")}</p>
       <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {STARTING_POINTS.map((item) => {
           const active = selected === item.id;
@@ -40,7 +38,9 @@ export function StartingPoints() {
       <div className="card mt-5 p-6" aria-live="polite">
         {current ? (
           <>
-            <p className="text-sm font-semibold text-[var(--forest)]">{current.step} · Guidance</p>
+            <p className="text-sm font-semibold text-[var(--forest)]">
+              {current.step} · {t("guidance")}
+            </p>
             <h3 className="text-2xl mt-1">{current.heading}</h3>
             <p className="muted mt-2 leading-7">{current.body}</p>
             <div className="mt-4 flex flex-wrap gap-3">
@@ -50,14 +50,14 @@ export function StartingPoints() {
                 </Link>
               ))}
               <button type="button" className="btn btn-ghost" onClick={() => setSelected(null)}>
-                Clear choice
+                {t("clearChoice")}
               </button>
             </div>
           </>
         ) : (
           <>
-            <h3 className="text-2xl">Your public next step</h3>
-            <p className="muted mt-2 leading-7">Choose one option to reveal a starting point.</p>
+            <h3 className="text-2xl">{t("publicNextStep")}</h3>
+            <p className="muted mt-2 leading-7">{t("chooseStartingPoint")}</p>
           </>
         )}
       </div>
