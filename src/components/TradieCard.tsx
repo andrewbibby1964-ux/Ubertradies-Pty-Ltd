@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { sharedCurrencyRegion, tradeName } from "@/lib/constants";
 import { rateRange, stars } from "@/lib/format";
+import { photoPublicUrl, publicWebsiteHref } from "@/lib/photos";
 import type { TradieCard as TradieCardType } from "@/lib/types";
-import { photoPublicUrl } from "@/lib/photos";
 import { AvailabilityBadge, SampleBadge, VerificationBadge } from "./Badges";
 
 export function TradieCard({ tradie }: { tradie: TradieCardType }) {
+  const website = publicWebsiteHref(tradie.website_url);
   return (
-    <Link href={`/tradies/${tradie.id}`} className="card p-5 no-underline block hover:-translate-y-0.5 transition">
+    <article className="card p-5">
       {tradie.cover_photo_id ? (
         <>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -24,7 +25,19 @@ export function TradieCard({ tradie }: { tradie: TradieCardType }) {
         <AvailabilityBadge value={tradie.availability} />
         {tradie.advertised ? <span className="badge badge-ok">Advertised</span> : null}
       </div>
-      <h3 className="text-xl leading-tight">{tradie.business_name}</h3>
+      <h3 className="text-xl leading-tight">
+        <Link href={`/tradies/${tradie.id}`}>{tradie.business_name}</Link>
+      </h3>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Link href={`/tradies/${tradie.id}`} className="btn btn-primary">
+          View information
+        </Link>
+        {website ? (
+          <a href={website} className="btn btn-ghost" rel="noreferrer" target="_blank">
+            Visit website
+          </a>
+        ) : null}
+      </div>
       <p className="muted text-sm mt-2 line-clamp-3">{tradie.bio}</p>
       <p className="mt-3 text-sm font-medium">{tradie.trades.map(tradeName).join(" · ")}</p>
       <p className="muted text-sm mt-1">
@@ -38,6 +51,6 @@ export function TradieCard({ tradie }: { tradie: TradieCardType }) {
         </span>
         <span className="font-semibold">{stars(tradie.rating_avg)}</span>
       </div>
-    </Link>
+    </article>
   );
 }

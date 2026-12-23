@@ -1,0 +1,72 @@
+import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
+import { SampleBadge } from "@/components/Badges";
+import { getCurrentUser } from "@/lib/auth";
+import { publicWebsiteHref } from "@/lib/photos";
+import { canViewClient, getClientProfile, getTradieByUserId } from "@/lib/queries";
+import { isUuid } from "@/lib/validate";
+
+export default async function ClientInformationPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  if (!isUuid(id)) notFound();
+  const user = await getCurrentUser();
+  if (!user) redirect(`/login?next=/clients/${id}`);
+  const profile = user.role === "tradie" ? await getTradieByUserId(user.id) : null;
+  if (!(await canViewClient(id, user.id, user.role, profile?.id))) notFound();
+  const client = await getClientProfile(id);
+  if (!client) notFound();
+  const website = publicWebsiteHref(client.website_url);
+
+  return (
+    <div className="shell py-10 max-w-3xl">
+      <article className="card p-6">
+        <div className="flex flex-wrap gap-2">
+          <SampleBadge show={client.is_demo} />
+          <span className="badge badge-muted">Client</span>
+        </div>
+        <h1 className="text-4xl mt-4">{client.name}</h1>
+        <p className="muted mt-2">
+          {[client.client_type, client.suburb, client.region, client.country].filter(Boolean).join(" · ") ||
+            "Client information"}
+        </p>
+        {website ? (
+          <p className="mt-3">
+            <a href={website} rel="noreferrer" target="_blank">
+              {website}
+            </a>
+          </p>
+        ) : null}
+        <h2 className="text-2xl mt-6">About</h2>
+        <p className="mt-3 leading-7">{client.bio || "This client has not added a bio yet."}</p>
+        <dl className="mt-6 grid gap-3 sm:grid-cols-2 text-sm">
+          <div>
+            <dt className="muted">Location</dt>
+            <dd>{[client.suburb, client.region, client.country].filter(Boolean).join(", ") || "Not supplied"}</dd>
+          </div>
+          <div>
+            <dt className="muted">Website</dt>
+            <dd>
+              {website ? (
+                <a href={website} rel="noreferrer" target="_blank">
+                  {website}
+                </a>
+              ) : (
+                "Not supplied"
+              )}
+            </dd>
+          </div>
+        </dl>
+        {website ? (
+          <a href={website} className="btn btn-primary mt-6" rel="noreferrer" target="_blank">
+            Open client website
+          </a>
+        ) : (
+          <p className="muted mt-6">This page is the client information. No website has been registered.</p>
+        )}
+        <p className="mt-4">
+          <Link href="/dashboard">Back to dashboard</Link>
+        </p>
+      </article>
+    </div>
+  );
+}

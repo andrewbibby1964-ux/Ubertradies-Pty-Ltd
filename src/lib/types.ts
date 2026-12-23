@@ -12,8 +12,22 @@ export type User = {
   timezone?: string | null;
   locale?: string | null;
   client_type?: string | null;
+  bio?: string | null;
+  website_url?: string | null;
   is_demo: boolean;
   identity_sub?: string | null;
+};
+
+export type ClientProfile = {
+  id: string;
+  name: string;
+  suburb: string | null;
+  region: string | null;
+  country?: string | null;
+  client_type?: string | null;
+  bio: string;
+  website_url: string | null;
+  is_demo: boolean;
 };
 
 export type TradieCard = {
@@ -39,6 +53,7 @@ export type TradieCard = {
   rate_currency?: string | null;
   advertised?: boolean;
   cover_photo_id?: string | null;
+  website_url?: string | null;
 };
 
 export type TradiePhoto = {

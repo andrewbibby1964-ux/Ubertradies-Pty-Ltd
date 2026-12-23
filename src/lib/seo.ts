@@ -37,6 +37,7 @@ export const EXCLUDED_SITEMAP_PATHS = [
   "/secretary",
   "/dashboard",
   "/admin",
+  "/customer/profile",
 ] as const;
 
 type PageMetadataInput = {

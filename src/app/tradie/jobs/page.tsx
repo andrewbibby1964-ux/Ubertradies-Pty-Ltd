@@ -87,7 +87,7 @@ export default function TradieJobsPage() {
       {ready && !profile ? <p className="notice mt-6">Create your profile so matching can use your categories and regions.</p> : null}
       <div className="grid gap-3 mt-6">
         {jobs.map((job) => (
-          <Link key={job.id} href={`/jobs/${job.id}`} className="card p-4 no-underline">
+          <article key={job.id} className="card p-4">
             <div className="flex gap-2 mb-1">
               <SampleBadge show={job.is_sample} />
               <StatusBadge status={job.status} />
@@ -110,7 +110,15 @@ export default function TradieJobsPage() {
                   : ` · ${job.lead_credits} credit${job.lead_credits === 1 ? "" : "s"} to ${listingModel === "directory" ? "respond" : "accept"}`
                 : ""}
             </p>
-          </Link>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Link href={`/jobs/${job.id}`} className="btn btn-primary">
+                Open job
+              </Link>
+              <Link href={`/clients/${job.customer_id}`} className="btn btn-ghost">
+                View client information
+              </Link>
+            </div>
+          </article>
         ))}
       </div>
     </div>

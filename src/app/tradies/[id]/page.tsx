@@ -60,6 +60,15 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
         ) : null}
         <h1 className="text-4xl mt-4">{tradie.business_name}</h1>
         <p className="muted mt-2">{tradie.trades.map(tradeName).join(" · ")}</p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {website ? (
+            <a href={website} className="btn btn-primary" rel="noreferrer" target="_blank">
+              Visit website
+            </a>
+          ) : (
+            <p className="muted text-sm leading-6">No website is registered. This page is the provider information.</p>
+          )}
+        </div>
         {website ? (
           <p className="mt-3">
             <a href={website} rel="noreferrer" target="_blank">
@@ -265,7 +274,7 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
         </Link>
         {website ? (
           <a href={website} className="btn btn-ghost mt-3 w-full" rel="noreferrer" target="_blank">
-            Open provider website
+            Visit website
           </a>
         ) : null}
         {registerLinks.map((link) => (

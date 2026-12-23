@@ -22,7 +22,7 @@ export default function HowItWorksPage() {
     },
     {
       title: "Find a suitable provider",
-      body: "Browse listed providers by category, region, availability, and rating. Each listing can show a bio, job photos, service details, and the provider website. Anyone offering lawful work can list a skill, trade, profession, or business. Sample listings stay labelled. Availability depends on the area and the job.",
+      body: "Browse listed providers by category, region, availability, and rating. Press View information to open the listing, or Visit website when a provider has registered one. Clients can also add a bio and website so contractors can open that information. Anyone offering lawful work can list a skill, trade, profession, or business. Sample listings stay labelled. Availability depends on the area and the job.",
     },
     {
       title: "Talk through the work",

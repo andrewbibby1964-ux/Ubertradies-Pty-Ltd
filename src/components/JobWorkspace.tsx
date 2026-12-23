@@ -245,11 +245,20 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
         {quoteLimitCopy ? <p className="notice mt-4">{quoteLimitCopy}</p> : null}
         {isCustomer || isTradie ? (
           <div className="mt-4 text-sm leading-6">
+            {isTradie ? (
+              <p className="mb-2">
+                <Link href={`/clients/${job.customer_id}`} className="btn btn-ghost">
+                  View client information
+                </Link>
+              </p>
+            ) : null}
             {contactUnlocked ? (
               <>
                 <p className="font-semibold">Contact details</p>
                 {isCustomer ? (
-                  <p className="muted">Provider phone and email appear on each quote after payment. The website is public.</p>
+                  <p className="muted">
+                    Open a provider’s information or website from each quote. Phone and email appear after payment.
+                  </p>
                 ) : (
                   <p>
                     Customer: {job.customer_name || "Client"}
@@ -335,14 +344,19 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                 {quote.verification_status ? <VerificationBadge status={quote.verification_status} /> : null}
                 <span className="badge badge-muted">{quote.status}</span>
               </div>
-              <h3 className="text-xl mt-3">{quote.business_name}</h3>
-              {quote.website_url && quote.website_url.toUpperCase() !== "N/A" ? (
-                <p className="text-sm mt-2">
-                  <a href={quote.website_url} rel="noreferrer" target="_blank">
-                    {quote.website_url}
+              <h3 className="text-xl mt-3">
+                <Link href={`/tradies/${quote.tradie_id}`}>{quote.business_name}</Link>
+              </h3>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Link href={`/tradies/${quote.tradie_id}`} className="btn btn-ghost">
+                  View provider information
+                </Link>
+                {quote.website_url && quote.website_url.toUpperCase() !== "N/A" ? (
+                  <a href={quote.website_url} className="btn btn-ghost" rel="noreferrer" target="_blank">
+                    Visit website
                   </a>
-                </p>
-              ) : null}
+                ) : null}
+              </div>
               {contactUnlocked ? (
                 <p className="text-sm mt-2">
                   {quote.contact_phone || "Phone not supplied"}

@@ -135,6 +135,11 @@ export default function DashboardPage() {
           <Link href="/tradie/profile" className="btn btn-primary">
             Edit profile & compliance
           </Link>
+          {profile ? (
+            <Link href={`/tradies/${profile.id}`} className="btn btn-ghost">
+              View public information
+            </Link>
+          ) : null}
           <Link href="/tradie/jobs" className="btn btn-ghost">
             Browse matching jobs
           </Link>
@@ -187,6 +192,12 @@ export default function DashboardPage() {
       <div className="mt-5 flex flex-wrap gap-3">
         <Link href="/jobs/new" className="btn btn-primary">
           Post a job
+        </Link>
+        <Link href="/customer/profile" className="btn btn-ghost">
+          Edit client profile
+        </Link>
+        <Link href={`/clients/${me.id}`} className="btn btn-ghost">
+          View client information
         </Link>
         <Link href="/insurance" className="btn btn-ghost">
           Insurance

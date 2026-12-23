@@ -31,6 +31,16 @@ export default async function QuoteFormPage({
           <img src={quote.logo_url} alt="" className="h-16 w-auto" />
         ) : null}
         <h1 className="text-4xl">{quote.business_name}</h1>
+        <div className="flex flex-wrap gap-2">
+          <Link href={`/tradies/${quote.tradie_id}`} className="btn btn-ghost">
+            View provider information
+          </Link>
+          {quote.website_url && quote.website_url.toUpperCase() !== "N/A" ? (
+            <a href={quote.website_url} className="btn btn-ghost" rel="noreferrer" target="_blank">
+              Visit website
+            </a>
+          ) : null}
+        </div>
         <p className="muted">
           {quote.legal_name || "Legal name not supplied"}
           {quote.abn ? ` · ABN ${quote.abn}` : ""}

@@ -1,12 +1,22 @@
 import { sql, sqlOne } from "./db";
 import { coversJobLocation } from "./geo";
-import type { Job, JobDocument, Message, Quote, Review, TradieCard, TradiePhoto, TradieProfile } from "./types";
+import type {
+  ClientProfile,
+  Job,
+  JobDocument,
+  Message,
+  Quote,
+  Review,
+  TradieCard,
+  TradiePhoto,
+  TradieProfile,
+} from "./types";
 import { isUuid } from "./validate";
 
 const TRADIE_SELECT = `
   p.id, p.user_id, p.business_name, p.bio, p.hourly_rate_min, p.hourly_rate_max, p.callout_fee,
   p.verification_status, p.availability, p.rating_avg, p.review_count, p.is_sample, p.listing_status,
-  p.country, p.languages, p.work_modes, p.rate_currency,
+  p.country, p.languages, p.work_modes, p.rate_currency, p.website_url,
   exists (
     select 1 from credit_purchases cp
     where cp.user_id = p.user_id and cp.pack_id = 'advertise' and cp.status = 'paid'
@@ -170,7 +180,6 @@ export async function getTradieById(
             p.trainer_credential_number, p.training_scope, p.food_registration_number,
             p.workers_comp_insurer, p.workers_comp_policy, p.compliance_notes,
             p.logo_url, p.quote_form_mode, p.own_quote_form_url,
-            p.website_url,
             u.name as owner_name, ${includePrivate ? "u.email" : "''"} as owner_email
      from tradie_profiles p
      join users u on u.id = p.user_id
@@ -455,6 +464,32 @@ export async function tradieMatchesJob(tradieProfileId: string, job: Job): Promi
     },
     { region: job.region, country: job.country },
   );
+}
+
+export async function getClientProfile(id: string): Promise<ClientProfile | null> {
+  if (!isUuid(id)) return null;
+  return sqlOne<ClientProfile>(
+    `select id, name, suburb, region, country, client_type, bio, website_url, is_demo
+     from users
+     where id = $1 and role = 'customer'`,
+    [id],
+  );
+}
+
+export async function canViewClient(
+  clientId: string,
+  viewerId: string,
+  role: string,
+  tradieProfileId?: string | null,
+): Promise<boolean> {
+  if (!isUuid(clientId)) return false;
+  if (viewerId === clientId || role === "admin") return true;
+  if (role !== "tradie" || !tradieProfileId) return false;
+  const jobs = await sql<Job>("select * from jobs where customer_id = $1", [clientId]);
+  for (const job of jobs) {
+    if (await canAccessJob(job, viewerId, role, tradieProfileId)) return true;
+  }
+  return false;
 }
 
 export async function canAccessJob(job: Job, userId: string, role: string, tradieProfileId?: string | null): Promise<boolean> {
