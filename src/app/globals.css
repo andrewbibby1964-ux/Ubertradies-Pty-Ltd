@@ -216,6 +216,139 @@ a { color: inherit; }
 
 .muted { color: var(--ink-soft); }
 
+.voice-guide {
+  position: fixed;
+  inset-inline-end: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  justify-items: end;
+  gap: 0.75rem;
+  width: min(24.5rem, calc(100vw - 1.5rem));
+  pointer-events: none;
+}
+
+.voice-guide-fab,
+.voice-guide-panel {
+  pointer-events: auto;
+}
+
+.voice-guide-fab {
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 999px;
+  border: 0;
+  background: var(--copper);
+  color: #fffdf9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 28px rgba(18, 33, 28, 0.22);
+  cursor: pointer;
+}
+
+.voice-guide-fab:hover { background: var(--copper-deep); }
+
+.voice-guide-panel {
+  width: 100%;
+  max-height: min(40rem, calc(100vh - 6.5rem));
+  overflow: auto;
+  padding: 1rem;
+  display: grid;
+  gap: 0.85rem;
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.voice-guide-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: start;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--paper);
+  padding-bottom: 0.35rem;
+}
+
+.voice-guide-close {
+  min-height: 2.5rem;
+  padding: 0.45rem 0.8rem;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.voice-guide-listen {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.voice-guide-mic {
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 999px;
+  border: 0;
+  background: var(--forest);
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.voice-guide-mic.is-listening {
+  background: var(--copper);
+  box-shadow: 0 0 0 6px rgba(228, 87, 14, 0.18);
+}
+
+.voice-guide-pulse {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  margin-top: 0.35rem;
+  border-radius: 999px;
+  background: var(--copper);
+  animation: voice-guide-pulse 1s ease-in-out infinite;
+}
+
+.voice-guide-transcript,
+.voice-guide-reply {
+  background: #fffdf9;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  padding: 0.75rem 0.85rem;
+}
+
+.voice-guide-reply-text {
+  unicode-bidi: plaintext;
+}
+
+.voice-guide-reply-text bdi {
+  unicode-bidi: isolate;
+}
+
+.voice-guide-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.45rem;
+}
+
+@keyframes voice-guide-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.55; }
+}
+
+@media (max-width: 639px) {
+  .voice-guide {
+    inset-inline-end: 0.75rem;
+    width: min(22.5rem, calc(100vw - 1.1rem));
+  }
+}
+
 .accent-label {
   color: var(--forest);
   font-weight: 600;
