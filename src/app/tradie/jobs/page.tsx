@@ -28,7 +28,7 @@ export default function TradieJobsPage() {
       const meData = await meRes.json();
       if (cancelled) return;
       if (!meData.user) {
-        router.push("/login");
+        router.push("/login?next=/tradie/jobs");
         return;
       }
       if (meData.user.role !== "tradie") {

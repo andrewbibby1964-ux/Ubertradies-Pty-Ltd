@@ -21,6 +21,11 @@ export function SiteHeader() {
   const authPage = pathname === "/login" || pathname === "/register";
   const [user, setUser] = useState<HeaderUser | null>(null);
   const [operator, setOperator] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     let cancelled = false;
@@ -82,6 +87,15 @@ export function SiteHeader() {
           <div className="flex min-w-0 flex-wrap items-center justify-end gap-1.5 sm:gap-2">
             <LanguageSelector />
             <CurrencySelector compact />
+            <button
+              type="button"
+              className="btn btn-ghost menu-toggle !py-2 !px-3 text-sm"
+              aria-expanded={menuOpen}
+              aria-controls="site-menu"
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              {menuOpen ? t("navCloseMenu") : t("navMenu")}
+            </button>
             {operator ? (
               <Link href="/admin" className="btn btn-primary !py-2 !px-3 text-sm whitespace-nowrap">
                 {t("navOperator")}
@@ -114,10 +128,13 @@ export function SiteHeader() {
             )}
           </div>
         </div>
-        <div className={`flex flex-col gap-2 md:flex-row md:items-center md:justify-between${authPage ? " hidden" : ""}`}>
+        <div
+          id="site-menu"
+          className={`flex flex-col gap-2 md:flex-row md:items-center md:justify-between${authPage ? " hidden" : ""}${menuOpen ? "" : " max-xl:hidden"}`}
+        >
           <nav className="flex xl:hidden flex-wrap gap-3 text-sm font-medium" aria-label="Primary mobile">
             {links.map((link) => (
-              <Link key={link.href} href={link.href}>
+              <Link key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>
                 {link.label}
               </Link>
             ))}

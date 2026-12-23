@@ -30,6 +30,9 @@ describe("Full-site dictionaries", () => {
       assert.notEqual(dictionary.currencyHelp, en.currencyHelp);
       assert.notEqual(dictionary.recommendationsEmpty, en.recommendationsEmpty);
       assert.notEqual(dictionary.findProviderLead, en.findProviderLead);
+      assert.notEqual(dictionary.guideBadge, en.guideBadge);
+      assert.notEqual(dictionary.guideLead, en.guideLead);
+      assert.notEqual(dictionary.easyHeroLead, en.easyHeroLead);
     }
   });
 

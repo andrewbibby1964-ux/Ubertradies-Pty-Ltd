@@ -6,10 +6,10 @@ import { useI18n } from "./I18nProvider";
 export function LanguageSelector() {
   const { locale, setLocale, t } = useI18n();
   return (
-    <label className="field w-[8.2rem] sm:w-[10.5rem]">
+    <label className="field w-[8.4rem] sm:w-[10.5rem]">
       <span className="sr-only">{t("language")}</span>
       <select
-        className="input !py-2 !px-2 text-sm"
+        className="input !py-2.5 !px-2 text-sm"
         value={locale}
         aria-label={t("language")}
         onChange={(event) => setLocale(event.target.value)}

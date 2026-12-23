@@ -7,6 +7,7 @@ import { LaunchRoadmap } from "@/components/LaunchRoadmap";
 import { PrelaunchBanner } from "@/components/PrelaunchBanner";
 import { CustomerInformationForm } from "@/components/CustomerInformationForm";
 import { DemoVideos } from "@/components/DemoVideos";
+import { StartingGate } from "@/components/StartingGate";
 import { RecommendationsBoard } from "@/components/RecommendationsBoard";
 import { StartingPoints } from "@/components/StartingPoints";
 import { FamilyCopy, GroupLabel, TradeLabel } from "@/components/CatalogLabel";
@@ -81,7 +82,7 @@ export default async function HomePage() {
       <PrelaunchBanner />
       <section className="shell pt-10 pb-8 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] items-center">
         <HomeHeroCopy />
-        <div className="card panel-forest p-6">
+        <div className="card panel-forest hidden p-6 lg:block">
           <p className="text-sm uppercase tracking-wide opacity-80">
             <T k="marketplaceSnapshot" />
           </p>
@@ -96,6 +97,7 @@ export default async function HomePage() {
           </p>
         </div>
       </section>
+      <StartingGate />
       <HomeCategoryCards />
       <DemoVideos />
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CustomerInformationForm } from "@/components/CustomerInformationForm";
 import { DemoVideos } from "@/components/DemoVideos";
+import { StartingGate } from "@/components/StartingGate";
 import { FourStepRoute } from "@/components/FourStepRoute";
 import { RoleDistinctions } from "@/components/RoleDistinctions";
 import { StartingPoints } from "@/components/StartingPoints";
@@ -29,6 +30,9 @@ export default function HowItWorksPage() {
       <p className="muted mt-2 max-w-3xl leading-7">
         <T k="howItWorksLead" />
       </p>
+      <p className="notice mt-4 max-w-3xl leading-7">
+        <T k="guideLead" />
+      </p>
       <div className="notice mt-6">
         <T k="liveTradingBody" />
       </div>
@@ -38,6 +42,7 @@ export default function HowItWorksPage() {
       <p className="notice mt-4 leading-7">
         <T k="platformLimits" />
       </p>
+      <StartingGate />
       <DemoVideos />
       <StartingPoints />
       <CustomerInformationForm />
