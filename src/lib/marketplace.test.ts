@@ -16,7 +16,14 @@ import {
   regionsForCountry,
   stripeCurrencyForRegion,
 } from "./constants.ts";
-import { LICENSING_CAVEAT, LIVE_MARKETPLACE_NOTICE, OPERATOR } from "./entity.ts";
+import {
+  LICENSING_CAVEAT,
+  LIVE_MARKETPLACE_NOTICE,
+  OPERATOR,
+  SECRETARY,
+  WORLDWIDE_LISTING_MODELS_NOTICE,
+  secretaryPronoun,
+} from "./entity.ts";
 import { PATHWAYS } from "./pathways.ts";
 import { answerSecretary } from "./secretary.ts";
 import { isUuid } from "./validate.ts";
@@ -76,6 +83,9 @@ describe("Worldwide launch", () => {
       assert.equal(LIVE_REGIONS.includes(region), true);
     }
     assert.equal(LIVE_COUNTRIES.includes("Australia"), true);
+    assert.match(WORLDWIDE_LISTING_MODELS_NOTICE, /including Australia/);
+    assert.match(WORLDWIDE_LISTING_MODELS_NOTICE, /every region worldwide/);
+    assert.match(LICENSING_CAVEAT, /In Australia/);
     assert.equal(LIVE_COUNTRIES.includes("United Kingdom"), true);
     assert.equal(LIVE_COUNTRIES.includes("Worldwide"), true);
     assert.equal(regionsForCountry("New Zealand").includes("Auckland"), true);
@@ -84,7 +94,7 @@ describe("Worldwide launch", () => {
   });
 
   it("publishes the worldwide roadmap", () => {
-    assert.match(launchSequenceCopy(), /Worldwide live trading/);
+    assert.match(launchSequenceCopy(), /Local and international live trading/);
     assert.match(launchSequenceCopy(), /any country/);
     assert.doesNotMatch(launchSequenceCopy(), /UK next/);
     assert.equal(PUBLIC_ROADMAP.every((step) => step.status === "live"), true);
@@ -153,11 +163,14 @@ describe("Public operator copy", () => {
     assert.equal(OPERATOR.abn, "72 702 459 256");
     assert.equal(OPERATOR.acn, "702 459 256");
     assert.equal(OPERATOR.contactEmail, "ubertradies@gmail.com");
+    assert.equal(OPERATOR.abrUrl, "https://abr.business.gov.au/ABN/View?abn=72702459256");
     assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /81 849 194 804/);
     assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /59 633 765 992/);
     assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /structural1964@gmail.com/);
     assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /Structural Landscaping/);
     assert.match(LIVE_MARKETPLACE_NOTICE, /worldwide live trading/);
+    assert.match(LIVE_MARKETPLACE_NOTICE, /local and international marketplace/);
+    assert.match(LIVE_MARKETPLACE_NOTICE, /every city and region/);
     assert.match(LIVE_MARKETPLACE_NOTICE, /any country/);
     assert.match(LIVE_MARKETPLACE_NOTICE, /AUD or NZD/);
     assert.match(LIVE_MARKETPLACE_NOTICE, /directly between the parties/);
@@ -186,5 +199,36 @@ describe("Live-site guards", () => {
     assert.match(reply.answer, /Sign in as a customer/);
     assert.equal(reply.job, undefined);
     assert.equal(reply.draft, undefined);
+  });
+
+  it("gives the secretary email and legal identification path", () => {
+    assert.equal(SECRETARY.name, "Cue");
+    assert.equal(SECRETARY.shortName, "Q");
+    assert.equal(SECRETARY.email, "dennis603@bot.cue.im");
+    assert.equal(SECRETARY.phone, "+61 420 112 731");
+    assert.equal(SECRETARY.phoneTel, "+61420112731");
+    assert.equal(secretaryPronoun("her").object, "her");
+    assert.equal(secretaryPronoun("him").object, "him");
+    const email = answerSecretary("What is the secretary email?");
+    assert.match(email.answer, /Cue/);
+    assert.match(email.answer, /dennis603@bot\.cue\.im/);
+    assert.match(email.answer, /her or him/);
+    const named = answerSecretary("What is your name?");
+    assert.match(named.answer, /Cue/);
+    assert.match(named.answer, /Q/);
+    assert.match(named.answer, /\+61 420 112 731/);
+    const phone = answerSecretary("Can I call you?");
+    assert.match(phone.answer, /\+61 420 112 731/);
+    const legal = answerSecretary("Who is the legal operator?");
+    assert.match(legal.answer, /UBERTRADIES PTY LTD/);
+    assert.match(legal.answer, /ABN Lookup/);
+    const contract = answerSecretary("Do I need a building contract?");
+    assert.match(contract.answer, /Fair Trading/);
+    assert.match(contract.answer, /\$5,000/);
+    const insurance = answerSecretary("I need public liability insurance");
+    assert.match(insurance.answer, /independent broker or insurer/);
+    const finance = answerSecretary("I need finance for a home improvement");
+    assert.match(finance.answer, /finance company, broker, or lender/);
+    assert.match(finance.answer, /anywhere in the world/);
   });
 });

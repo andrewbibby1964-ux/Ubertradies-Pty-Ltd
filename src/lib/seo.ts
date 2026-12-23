@@ -6,9 +6,9 @@ export const SITE_NAME = "Uber Tradies";
 export const SITE_LAST_MODIFIED = "2026-12-23";
 
 export const HOME_TITLE =
-  "Uber Tradies — global labour, skills, trades, training and professional services marketplace";
+  "Uber Tradies — local and international marketplace for trades, labour, training and professional services";
 export const HOME_DESCRIPTION =
-  "Uber Tradies is the global labour, skills, trades, training and professional services marketplace operated by UBERTRADIES PTY LTD (ABN 72 702 459 256). Anyone in any country can post a job or list lawful work. Providers self-declare credentials. Stripe Checkout collects platform credits. Job settlements stay off-platform.";
+  "Uber Tradies is the local and international marketplace for trades, labour, training and professional services, operated by UBERTRADIES PTY LTD (ABN 72 702 459 256). Find local providers in every city and region, or post international and cross-border work worldwide. Providers self-declare credentials. Stripe Checkout collects platform credits. Job settlements stay off-platform.";
 
 export const PUBLIC_SITEMAP_PATHS = [
   "/",
@@ -24,6 +24,10 @@ export const PUBLIC_SITEMAP_PATHS = [
   "/readiness",
   "/terms",
   "/privacy",
+  "/legal-identification",
+  "/building-contracts",
+  "/insurance",
+  "/finance",
 ] as const;
 
 export const EXCLUDED_SITEMAP_PATHS = [
@@ -33,6 +37,7 @@ export const EXCLUDED_SITEMAP_PATHS = [
   "/launch-status",
   "/dashboard",
   "/admin",
+  "/customer/profile",
 ] as const;
 
 export type TradiesDirectoryFilters = {
@@ -65,19 +70,19 @@ export function tradiesDirectoryCopy(filters: TradiesDirectoryFilters): { title:
   if (filters.tradeName) {
     return {
       title: `${filters.tradeName} providers`,
-      description: `Browse ${filters.tradeName} listings on Uber Tradies. Compare lawful providers, availability, and ratings across live worldwide markets.`,
+      description: `Browse ${filters.tradeName} listings on Uber Tradies. Compare local providers in every city and region, plus international and cross-border listings.`,
     };
   }
   if (place) {
     return {
       title: `Providers in ${place}`,
-      description: `Find Uber Tradies providers in ${place}. Filter lawful skills, trades, professions, and businesses by availability and rating.`,
+      description: `Find local Uber Tradies providers in ${place}. Filter lawful skills, trades, labour, training, professions, and businesses by availability and rating.`,
     };
   }
   return {
     title: "Find a provider",
     description:
-      "Search Uber Tradies listings by category, country, state, region, availability, and rating. Lawful skills, trades, professions, and businesses are listed worldwide.",
+      "Search Uber Tradies listings by category, country, state, region, availability, and rating. Local trades, labour, training, and professional services are listed in every city and region, with international and cross-border work worldwide.",
   };
 }
 
@@ -160,7 +165,7 @@ export function homepageJsonLd() {
         "@type": "Service",
         "@id": `${SITE_URL}/#service`,
         name: "Uber Tradies marketplace",
-        serviceType: "Labour, skills, trades, training and professional services marketplace",
+        serviceType: "Local and international trades, labour, training and professional services marketplace",
         provider: { "@id": `${SITE_URL}/#organization` },
         areaServed: "Worldwide",
         url: SITE_URL,

@@ -70,6 +70,7 @@ export const OCCUPATION_FAMILIES: readonly OccupationFamily[] = [
       "accounting",
       "consulting",
       "insurance-broking",
+      "insurer",
       "money-broking",
       "lending",
       "financial-services",

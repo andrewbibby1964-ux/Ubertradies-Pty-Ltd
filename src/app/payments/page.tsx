@@ -4,9 +4,9 @@ import { stripeConfigured, stripeWebhookConfigured } from "@/lib/stripe";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Credits and platform fees",
+  title: "Business advertising, pay per lead, and credit packs",
   description:
-    "Buy Uber Tradies platform credits and pay platform fees to UBERTRADIES PTY LTD through Stripe Checkout. Job and service settlements stay off-platform.",
+    "Advertise a business for $1,200 plus GST with unlimited quotes and leads, or pay per lead or buy a credit pack through Stripe Checkout. These options apply in every region, including Australia.",
   path: "/payments",
 });
 
@@ -17,9 +17,10 @@ export default function PaymentsPage() {
     <div className="shell py-10 max-w-4xl">
       <h1 className="text-4xl">Credits & Platform Fees</h1>
       <p className="muted mt-3 leading-7">
-        Every user group is a client of {OPERATOR.legalName}, ABN {OPERATOR.abn}, ACN {OPERATOR.acn}. Registration is
-        free. Ordinary job requests and quotes are free. Training inquiries, tenders, and contact after a credit pack
-        use Stripe Checkout. Job and service settlements stay off-platform between the parties.
+        Every user group is a client of {OPERATOR.legalName}, ABN {OPERATOR.abn}, ACN {OPERATOR.acn}, and pays tiered
+        platform fees and credits through Stripe Checkout. If an open live job has no quotes for more than 7 days, the
+        lead price drops by 1 credit per full day after day 7 until it is a Free lead. Job and service settlements stay
+        off-platform between the parties.
       </p>
       <div className="mt-6">
         <CreditsHub stripeReady={ready} webhookReady={webhookReady} />

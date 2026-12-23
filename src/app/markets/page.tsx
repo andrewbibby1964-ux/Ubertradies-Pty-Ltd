@@ -9,14 +9,14 @@ import {
   phaseLabel,
   quoteCurrencyCopy,
 } from "@/lib/constants";
-import { LICENSING_CAVEAT, OPERATOR } from "@/lib/entity";
+import { LICENSING_CAVEAT, OPERATOR, WORLDWIDE_LISTING_MODELS_NOTICE } from "@/lib/entity";
 import { tradieCountsByRegion } from "@/lib/queries";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Markets",
   description:
-    "See live Uber Tradies markets worldwide, including Australia, New Zealand, and every other country. Quotes use the job currency.",
+    "See live Uber Tradies markets for local work in every city and region, plus international and cross-border jobs worldwide, including Australia, New Zealand, and every other country. Quotes use the job currency.",
   path: "/markets",
 });
 
@@ -26,12 +26,14 @@ export default async function MarketsPage() {
 
   return (
     <div className="shell py-10">
-      <p className="badge badge-ok">Live now · worldwide</p>
+      <p className="badge badge-ok">Live now · local and international</p>
       <h1 className="text-4xl mt-4">Markets</h1>
       <p className="muted mt-3 max-w-3xl leading-7">
-        Uber Tradies is operated by {OPERATOR.legalName}. Worldwide live trading is open, including Australia, New
-        Zealand, and every other country, plus Remote, Cross-Border, and International. Sample listings stay labelled.
-        Job settlements stay off-platform. {launchSequenceCopy()} Quotes use the job currency. {LICENSING_CAVEAT}
+        Uber Tradies is operated by {OPERATOR.legalName}. Local and international live trading is open, including local
+        work in every city and region across Australia, New Zealand, and every other country, plus Remote, Cross-Border,
+        and International. Sample listings stay labelled.
+        Job settlements stay off-platform. {launchSequenceCopy()} Quotes use the job currency.{" "}
+        {WORLDWIDE_LISTING_MODELS_NOTICE} {LICENSING_CAVEAT}
       </p>
       <div className="mt-6">
         <LaunchRoadmap />

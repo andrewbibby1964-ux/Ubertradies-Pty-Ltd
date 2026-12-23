@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
+import { SecretaryContact } from "@/components/SecretaryContact";
 import { tradeName } from "@/lib/constants";
+import { SECRETARY, secretaryPronoun, type SecretaryVoice } from "@/lib/entity";
 
 type JobDraft = {
   title: string;
@@ -36,8 +38,12 @@ export default function SecretaryPage() {
   const [reply, setReply] = useState<Reply | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [voice, setVoice] = useState<SecretaryVoice>("her");
+  const pronoun = secretaryPronoun(voice);
 
   useEffect(() => {
+    const savedVoice = sessionStorage.getItem("ut_secretary_voice");
+    if (savedVoice === "her" || savedVoice === "him") setVoice(savedVoice);
     const raw = sessionStorage.getItem("ut_secretary_state");
     if (!raw) return;
     try {
@@ -107,13 +113,38 @@ export default function SecretaryPage() {
 
   return (
     <div className="shell py-10 max-w-3xl">
-      <p className="badge badge-warn">Automated secretary</p>
-      <h1 className="text-4xl mt-4">Secretary</h1>
+      <p className="badge badge-warn">AI secretary</p>
+      <h1 className="text-4xl mt-4">{SECRETARY.name}</h1>
       <p className="muted mt-3 leading-7">
-        This secretary answers from the Uber Tradies trading rules and can draft a job from what you type. It is
-        not a person, not legal advice, and not a phone service. No phone line is connected. It does not post jobs,
-        contact tradies, or take payments.
+        {SECRETARY.name}, also called {SECRETARY.shortName}, is the Uber Tradies AI secretary. {pronoun.subject === "she" ? "She" : "He"}{" "}
+        answers from the trading rules and can draft a job from what you type. {SECRETARY.name} is not a person and not
+        legal advice. Email {SECRETARY.email}. Phone {SECRETARY.phone}.{" "}
+        {SECRETARY.name} does not post jobs, contact tradies, or take payments.
       </p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <button
+          className={`btn ${voice === "her" ? "btn-primary" : "btn-ghost"}`}
+          type="button"
+          aria-pressed={voice === "her"}
+          onClick={() => {
+            setVoice("her");
+            sessionStorage.setItem("ut_secretary_voice", "her");
+          }}
+        >
+          Ask her
+        </button>
+        <button
+          className={`btn ${voice === "him" ? "btn-primary" : "btn-ghost"}`}
+          type="button"
+          aria-pressed={voice === "him"}
+          onClick={() => {
+            setVoice("him");
+            sessionStorage.setItem("ut_secretary_voice", "him");
+          }}
+        >
+          Ask him
+        </button>
+      </div>
       <div className="mt-4 flex flex-wrap gap-2">
         {PROMPTS.map((prompt) => (
           <button
@@ -144,7 +175,7 @@ export default function SecretaryPage() {
         </label>
         {error ? <p className="text-sm text-red-700">{error}</p> : null}
         <button className="btn btn-primary" disabled={busy} type="submit">
-          {busy ? "Checking…" : "Ask the secretary"}
+          {busy ? "Checking…" : `Ask ${SECRETARY.name}`}
         </button>
       </form>
       {reply ? (
@@ -193,6 +224,7 @@ export default function SecretaryPage() {
           </div>
         </div>
       ) : null}
+      <SecretaryContact />
     </div>
   );
 }

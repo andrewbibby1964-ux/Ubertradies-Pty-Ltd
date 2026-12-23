@@ -6,6 +6,9 @@ import { FormEvent, Suspense, useEffect, useState } from "react";
 import { LocationFields } from "@/components/LocationFields";
 import { CategoryOptions } from "@/components/CategoryOptions";
 import { TRADES, URGENCY, countryForRegion, currencyForRegion, isActiveRegion } from "@/lib/constants";
+import { buildingContractForJob } from "@/lib/building-contracts";
+import { jobNeedsHbcf } from "@/lib/credentials";
+import { jobPrefersStagePayments } from "@/lib/quote-documents";
 import {
   customerIntentFromSearch,
   jobPostCredits,
@@ -31,8 +34,13 @@ function NewJobForm() {
   const [ready, setReady] = useState(false);
   const [draft, setDraft] = useState<JobDraft | null>(null);
   const [region, setRegion] = useState("Sydney");
+  const [country, setCountry] = useState("Australia");
   const [accountRegion, setAccountRegion] = useState("Sydney");
   const [trade, setTrade] = useState<string>(TRADES[0].slug);
+  const [budgetMax, setBudgetMax] = useState("");
+  const [propertyKind, setPropertyKind] = useState<"residential" | "commercial">("residential");
+  const [paymentSchedule, setPaymentSchedule] = useState<"full" | "stages">("full");
+  const [allowMoreQuotes, setAllowMoreQuotes] = useState(false);
   const [listingKind, setListingKind] = useState<ListingKind>(intent === "service" ? "service" : "job");
   const [creditBalance, setCreditBalance] = useState<number | null>(null);
   const [demo, setDemo] = useState(false);
@@ -40,6 +48,13 @@ function NewJobForm() {
   const currency = currencyForRegion(region);
   const resolvedKind = listingKindForTrade(trade, listingKind);
   const creditsRequired = demo ? 0 : jobPostCredits(resolvedKind);
+  const contractRule = buildingContractForJob({
+    trade,
+    budgetMax: budgetMax ? Number(budgetMax) : null,
+    country,
+    region,
+    propertyKind,
+  });
 
   useEffect(() => {
     fetch("/api/auth/me")
@@ -54,6 +69,7 @@ function NewJobForm() {
           if (typeof data.user.region === "string" && isActiveRegion(data.user.region)) {
             setAccountRegion(data.user.region);
             setRegion(data.user.region);
+            setCountry(countryForRegion(data.user.region) || "Australia");
           }
           setDemo(Boolean(data.user.isDemo));
           setReady(true);
@@ -75,7 +91,10 @@ function NewJobForm() {
     try {
       const parsed = JSON.parse(raw) as JobDraft;
       setDraft(parsed);
-      if (parsed.region) setRegion(parsed.region);
+      if (parsed.region) {
+        setRegion(parsed.region);
+        setCountry(countryForRegion(parsed.region) || "Australia");
+      }
       if (parsed.trade) setTrade(parsed.trade);
     } catch {
       sessionStorage.removeItem("ut_job_draft");
@@ -102,8 +121,12 @@ function NewJobForm() {
         budgetMin: form.get("budgetMin"),
         budgetMax: form.get("budgetMax"),
         urgency: form.get("urgency"),
+        propertyKind: form.get("propertyKind"),
+        paymentSchedule: form.get("paymentSchedule"),
         listingKind: resolvedKind,
         intent,
+        allowMoreQuotes: form.get("allowMoreQuotes") === "on",
+        maxQuotes: form.get("maxQuotes"),
       }),
     });
     const data = await res.json();
@@ -132,8 +155,7 @@ function NewJobForm() {
         pack is purchased. Post a live job or service request from any country, including remote, cross-border, and
         international work. Homeowners, businesses, institutions, and government procurement teams can ask for a
         tradesperson, labourer, apprentice, trainer, nurse, doctor, lawyer, engineer, or another provider. Providers in
-        any other country can view and quote. Sample demo jobs are never charged. Ordinary live job and quote requests
-        are free. Training inquiries and tenders use platform credits.
+        any other country can view and quote. Sample demo jobs are never charged. A live request uses platform credits.
         Job payments are settled directly with the provider.
       </p>
       {intent === "contact" && ready && !demo && !paidPack ? (
@@ -198,8 +220,8 @@ function NewJobForm() {
               value={resolvedKind}
               onChange={(event) => setListingKind(event.target.value as ListingKind)}
             >
-              <option value="job">Request a quote — free</option>
-              <option value="service">Sign up for a service — free</option>
+              <option value="job">Request a quote — 1 credit</option>
+              <option value="service">Sign up for a service — 1 credit</option>
               <option value="training">Training inquiry or course pathway — 6 credits</option>
               <option value="tender">Tender, institution, or bulk workforce listing — 10 credits</option>
             </select>
@@ -207,14 +229,8 @@ function NewJobForm() {
           <p className="muted text-sm">
             {demo
               ? "Demo accounts can post sample jobs without spending credits."
-              : creditsRequired === 0
-                ? "This ordinary live request is free."
-                : `This live listing uses ${creditsRequired} credit${creditsRequired === 1 ? "" : "s"}. Balance: ${creditBalance ?? 0}.`}{" "}
-            {creditsRequired > 0 ? (
-              <>
-                <Link href="/payments">Buy credits</Link> if the balance is low.
-              </>
-            ) : null}
+              : `This live listing uses ${creditsRequired} credit${creditsRequired === 1 ? "" : "s"}. Balance: ${creditBalance ?? 0}.`}{" "}
+            <Link href="/payments">Buy credits</Link> if the balance is low.
           </p>
           <label className="field">
             <span>Suburb, site, or street area</span>
@@ -223,7 +239,10 @@ function NewJobForm() {
           <LocationFields
             defaultCountry={countryForRegion(draft?.region || accountRegion) || "Australia"}
             defaultRegion={draft?.region || accountRegion}
-            onRegionChange={(nextRegion) => setRegion(nextRegion)}
+            onRegionChange={(nextRegion, nextCountry) => {
+              setRegion(nextRegion);
+              setCountry(nextCountry);
+            }}
           />
           <label className="field">
             <span>Description</span>
@@ -235,14 +254,61 @@ function NewJobForm() {
               defaultValue={draft?.description ?? ""}
             />
           </label>
+          <fieldset className="grid gap-2">
+            <legend className="label">Job type</legend>
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="radio"
+                name="propertyKind"
+                value="residential"
+                checked={propertyKind === "residential"}
+                onChange={() => setPropertyKind("residential")}
+              />
+              Residential job
+            </label>
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="radio"
+                name="propertyKind"
+                value="commercial"
+                checked={propertyKind === "commercial"}
+                onChange={() => setPropertyKind("commercial")}
+              />
+              Commercial job
+            </label>
+            <p className="muted text-sm leading-6">
+              HBCF applies to Australian residential building jobs over $20,000. Commercial jobs do not need HBCF.
+            </p>
+          </fieldset>
           <div className="grid gap-4 sm:grid-cols-3">
             <label className="field">
               <span>Budget min ({currency})</span>
-              <input className="input" name="budgetMin" type="number" min={0} />
+              <input
+                className="input"
+                name="budgetMin"
+                type="number"
+                min={0}
+                onChange={(event) => {
+                  if (jobPrefersStagePayments(budgetMax ? Number(budgetMax) : null, event.target.value ? Number(event.target.value) : null)) {
+                    setPaymentSchedule("stages");
+                  }
+                }}
+              />
             </label>
             <label className="field">
               <span>Budget max ({currency})</span>
-              <input className="input" name="budgetMax" type="number" min={0} />
+              <input
+                className="input"
+                name="budgetMax"
+                type="number"
+                min={0}
+                value={budgetMax}
+                onChange={(event) => {
+                  const next = event.target.value;
+                  setBudgetMax(next);
+                  if (jobPrefersStagePayments(next ? Number(next) : null)) setPaymentSchedule("stages");
+                }}
+              />
             </label>
             <label className="field">
               <span>Urgency</span>
@@ -255,6 +321,68 @@ function NewJobForm() {
               </select>
             </label>
           </div>
+          <fieldset className="grid gap-2">
+            <legend className="label">Payment</legend>
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="radio"
+                name="paymentSchedule"
+                value="full"
+                checked={paymentSchedule === "full"}
+                onChange={() => setPaymentSchedule("full")}
+              />
+              One payment
+            </label>
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="radio"
+                name="paymentSchedule"
+                value="stages"
+                checked={paymentSchedule === "stages"}
+                onChange={() => setPaymentSchedule("stages")}
+              />
+              Stage payments
+            </label>
+            <p className="muted text-sm leading-6">
+              A large job can be paid in stages, such as a deposit, progress, and completion. The full amount does not
+              have to be paid at the front. Jobs of $20,000 or more start on stage payments.
+            </p>
+          </fieldset>
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              name="allowMoreQuotes"
+              checked={allowMoreQuotes}
+              onChange={(event) => setAllowMoreQuotes(event.target.checked)}
+            />
+            I want more than 3 quotes
+          </label>
+          {allowMoreQuotes ? (
+            <label className="field">
+              <span>Maximum quotes</span>
+              <input className="input" name="maxQuotes" type="number" min={4} max={10} defaultValue={5} />
+            </label>
+          ) : (
+            <input type="hidden" name="maxQuotes" value="3" />
+          )}
+          <p className="muted text-sm leading-6">
+            Each job accepts up to 3 quotes unless you ask for more. Providers are told about this limit.
+          </p>
+          {contractRule.requirement === "required" ? (
+            <p className="notice text-sm leading-6">
+              {contractRule.summary}{" "}
+              {contractRule.jurisdiction === "New South Wales" ? null : (
+                <>The on-site contract follows the Fair Trading home building contract. </>
+              )}
+              <Link href="/building-contracts">Building contracts</Link>
+            </p>
+          ) : null}
+          {jobNeedsHbcf(trade, null, budgetMax ? Number(budgetMax) : null, null, { country, region, propertyKind }) ? (
+            <p className="notice text-sm leading-6">
+              Australian residential building jobs over $20,000 need Home Building Compensation Fund cover. Check that
+              the provider lists the HBCF provider, and the HBCF policy number for this job, before work starts.
+            </p>
+          ) : null}
           <button className="btn btn-primary" type="submit" disabled={intent === "contact" && !demo && !paidPack}>
             {intent === "quote"
               ? "Send quote request"

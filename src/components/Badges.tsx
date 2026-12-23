@@ -23,6 +23,11 @@ export function StatusBadge({ status }: { status: JobStatus | string }) {
   return <span className={`badge ${tone}`}>{status}</span>;
 }
 
+export function FreeLeadBadge({ show }: { show?: boolean }) {
+  if (!show) return null;
+  return <span className="badge badge-ok">Free lead</span>;
+}
+
 export function AvailabilityBadge({ value }: { value: string }) {
   const label = value === "limited" ? "Limited" : value === "booked" ? "Booked out" : "Available";
   const tone = value === "available" ? "badge-ok" : value === "limited" ? "badge-warn" : "badge-muted";

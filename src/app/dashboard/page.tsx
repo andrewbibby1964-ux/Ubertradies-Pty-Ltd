@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { SampleBadge, StatusBadge } from "@/components/Badges";
 import { tradeName } from "@/lib/constants";
 import { moneyRange } from "@/lib/format";
 import type { Job, TradieProfile } from "@/lib/types";
 
-type Me = { id: string; role: string; name: string };
+type Me = { id: string; role: string; name: string; email?: string; phone?: string | null };
 type Counts = { tradies: number; openJobs: number; activeQuotes: number; bookings: number };
 
 export default function DashboardPage() {
@@ -135,8 +135,19 @@ export default function DashboardPage() {
           <Link href="/tradie/profile" className="btn btn-primary">
             Edit profile & compliance
           </Link>
+          {profile ? (
+            <Link href={`/tradies/${profile.id}`} className="btn btn-ghost">
+              View public information
+            </Link>
+          ) : null}
           <Link href="/tradie/jobs" className="btn btn-ghost">
             Browse matching jobs
+          </Link>
+          <Link href="/insurance" className="btn btn-ghost">
+            Insurance
+          </Link>
+          <Link href="/finance" className="btn btn-ghost">
+            Finance
           </Link>
         </div>
         <JobList title="Matching open jobs" jobs={jobs} />
@@ -149,11 +160,52 @@ export default function DashboardPage() {
     <div className="shell py-10">
       <h1 className="text-4xl">Customer dashboard</h1>
       <p className="muted mt-2">
-        Signed in as {me.name}. Seeded sample jobs are labelled and never charged. Ordinary live jobs and quotes are free. Training inquiries and tenders use platform credits. Job payments are settled directly with the provider.
+        Signed in as {me.name}. Seeded sample jobs are labelled and never charged. Live jobs use platform credits. Job payments are settled directly with the provider.
       </p>
-      <Link href="/jobs/new" className="btn btn-primary mt-5">
-        Post a job
-      </Link>
+      <form
+        className="card p-4 mt-5 grid gap-3 max-w-lg"
+        onSubmit={async (event: FormEvent<HTMLFormElement>) => {
+          event.preventDefault();
+          const form = new FormData(event.currentTarget);
+          const res = await fetch("/api/auth/contact", {
+            method: "PATCH",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ phone: form.get("phone") }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            setError(data.error || "Could not save phone number");
+            return;
+          }
+          setMe((current) => (current ? { ...current, phone: data.user?.phone || "" } : current));
+        }}
+      >
+        <p className="text-sm">Contact email: {me.email || "Not supplied"}</p>
+        <label className="field">
+          <span>Contact phone number</span>
+          <input className="input" name="phone" required defaultValue={me.phone || ""} />
+        </label>
+        <button className="btn btn-ghost" type="submit">
+          Save contact phone
+        </button>
+      </form>
+      <div className="mt-5 flex flex-wrap gap-3">
+        <Link href="/jobs/new" className="btn btn-primary">
+          Post a job
+        </Link>
+        <Link href="/customer/profile" className="btn btn-ghost">
+          Edit client profile
+        </Link>
+        <Link href={`/clients/${me.id}`} className="btn btn-ghost">
+          View client information
+        </Link>
+        <Link href="/insurance" className="btn btn-ghost">
+          Insurance
+        </Link>
+        <Link href="/finance" className="btn btn-ghost">
+          Finance
+        </Link>
+      </div>
       <JobList title="Your jobs" jobs={jobs} />
     </div>
   );
@@ -184,6 +236,7 @@ function JobList({ title, jobs }: { title: string; jobs: Job[] }) {
               <p className="font-semibold">{job.title}</p>
               <p className="muted text-sm">
                 {tradeName(job.trade_slug)} · {job.suburb}, {job.region} · {moneyRange(job.budget_min, job.budget_max, job.region)}
+                {job.payment_schedule === "stages" ? " · Stage payments" : ""}
               </p>
             </div>
             {job.quote_count == null ? null : <span className="text-sm muted">{job.quote_count} quotes</span>}

@@ -9,7 +9,8 @@ import type { User } from "./types";
 const COOKIE = "ut_session";
 const SESSION_DAYS = 14;
 
-const USER_FIELDS = "id, email, name, role, phone, suburb, region, country, timezone, locale, client_type, is_demo, identity_sub";
+const USER_FIELDS =
+  "id, email, name, role, phone, suburb, region, country, timezone, locale, client_type, bio, website_url, is_demo, identity_sub";
 
 export type ViewerPerson = {
   sub: string;
@@ -199,6 +200,8 @@ export function publicUser(user: User) {
     timezone: user.timezone ?? null,
     locale: user.locale ?? null,
     clientType: user.client_type ?? null,
+    bio: user.bio ?? "",
+    websiteUrl: user.website_url ?? null,
     isDemo: user.is_demo,
   };
 }

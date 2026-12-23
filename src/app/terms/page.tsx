@@ -27,16 +27,17 @@ export default function TermsPage() {
       <div className="card p-6 mt-6 grid gap-4 leading-7">
         <p>{MARKETPLACE_DISCLAIMER}</p>
         <p>
-          {OPERATOR.legalName} does not perform the work, employ providers, provide medical care, arrange insurance or
-          loans, set prices, supervise work, insure the work, or guarantee availability, quality, timing, price, safety,
-          legality, or outcome.
+          {OPERATOR.legalName} does not perform the work, employ providers, provide medical care, issue insurance, lend
+          money, set prices, supervise work, insure the work, or guarantee availability, quality, timing, price, safety,
+          legality, or outcome. It can direct clients and contractors to independent insurance brokers, insurers, finance
+          brokers, and lenders registered on the site, and may receive a commission from those finance and insurance
+          companies. It does not take a commission on the job.
         </p>
         <p>
           Customers can post requests for lawful work, and providers offering a lawful skill, trade, profession, or
-          business can quote. Registration, ordinary job requests, and ordinary quotes are free. Training inquiries,
-          tenders, and contact after a credit pack use Stripe Checkout with {OPERATOR.legalName}.{" "}
-          {OFF_PLATFORM_SETTLEMENT_NOTICE} Sample jobs and sample quotes are never charged. Illegal work must not be
-          listed or requested.
+          business can quote. Every user group is a client of {OPERATOR.legalName} and pays tiered platform fees and
+          credits through Stripe Checkout. {OFF_PLATFORM_SETTLEMENT_NOTICE} Sample jobs and sample quotes are never
+          charged. Illegal work must not be listed or requested.
         </p>
         <p>
           Providers remain responsible for their licences, registrations, insurance, quotes, and work. Customers remain

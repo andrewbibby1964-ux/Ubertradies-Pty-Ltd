@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Uber Tradies — lawful work marketplace";
+export const alt = "Uber Tradies — local and international marketplace for trades, labour, training and professional services";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -52,12 +52,12 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div style={{ fontSize: "76px", lineHeight: 1.05, fontWeight: 700 }}>Uber Tradies</div>
           <div style={{ fontSize: "34px", lineHeight: 1.3, maxWidth: "920px" }}>
-            Lawful skills, trades, professions, and businesses. Live job requests, quotes, and bookings worldwide.
+            Local trades, labour, training and professional work in every city and region, plus international and cross-border jobs worldwide.
           </div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: "26px" }}>
           <div>ubertradies.site</div>
-          <div>Worldwide live trading</div>
+          <div>Local and international live trading</div>
         </div>
       </div>
     ),

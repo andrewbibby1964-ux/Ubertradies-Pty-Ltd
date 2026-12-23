@@ -188,19 +188,25 @@ export const TRADES = [
   {
     slug: "insurance-broking",
     name: "Insurance Broking",
-    blurb: "Insurance brokers arranging cover for people and businesses.",
+    blurb: "Independent insurance brokers in any country arranging lawful cover for people and businesses.",
+    group: "finance",
+  },
+  {
+    slug: "insurer",
+    name: "Insurers",
+    blurb: "Insurers in any country offering public liability, HBCF, and other lawful cover.",
     group: "finance",
   },
   {
     slug: "money-broking",
     name: "Money Broking",
-    blurb: "Money brokers and finance brokers arranging lawful finance.",
+    blurb: "Finance brokers and finance companies in any country arranging lawful finance.",
     group: "finance",
   },
   {
     slug: "lending",
     name: "Lending",
-    blurb: "Lenders and credit providers offering lawful lending services.",
+    blurb: "Lenders and finance companies in any country offering lawful lending.",
     group: "finance",
   },
   {
@@ -919,7 +925,7 @@ export function quoteCurrencyCopy(phase: MarketPhase): string {
 }
 
 export function launchSequenceCopy(): string {
-  return "Worldwide live trading. Anyone in any country can post a job or service request, and providers in any other country can view and quote.";
+  return "Local and international live trading. Local work is listed in every city and region, and anyone in any country can post a job or service request, including international and cross-border work.";
 }
 
 export function stateName(code: AustralianStateCode): string {

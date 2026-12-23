@@ -86,7 +86,7 @@ export default async function HomePage() {
           </div>
           <p className="mt-6 text-sm leading-6 opacity-90">
             Counts include labelled sample records and live marketplace activity across opened markets. Default discovery
-            shows live worldwide listings. Verification statuses are operator document checks only.
+            shows local listings in every city and region, plus international and cross-border work worldwide. Verification statuses are operator document checks only.
           </p>
         </div>
       </section>
@@ -99,11 +99,13 @@ export default async function HomePage() {
       </section>
 
       <section className="shell py-6">
-        <h2 className="text-3xl">Worldwide live trading</h2>
+        <h2 className="text-3xl">Local and international live trading</h2>
         <p className="muted mt-1 mb-5">
-          Live trading is open worldwide, including Australia, New Zealand, the United Kingdom, the United States,
-          Canada, Europe, Asia, the Middle East, Africa, Latin America, and the Pacific. Remote, cross-border, and
-          international requests are supported.
+          Live trading is open for local work in every city and region, and for international and cross-border jobs
+          worldwide, including Australia, New Zealand, the United Kingdom, the United States, Canada, Europe, Asia, the
+          Middle East, Africa, Latin America, and the Pacific. Remote, cross-border, and international requests are
+          supported. Tradies, tradesmen, and builders use job leads in every region, including Australia. Professional
+          listings and other providers use a directory in every region, including Australia.
         </p>
         <LaunchRoadmap />
       </section>

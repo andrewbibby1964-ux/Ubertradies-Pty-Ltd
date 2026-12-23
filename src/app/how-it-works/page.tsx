@@ -3,14 +3,14 @@ import { CustomerInformationForm } from "@/components/CustomerInformationForm";
 import { FourStepRoute } from "@/components/FourStepRoute";
 import { RoleDistinctions } from "@/components/RoleDistinctions";
 import { StartingPoints } from "@/components/StartingPoints";
-import { LIVE_MARKETPLACE_NOTICE, MARKETPLACE_DISCLAIMER } from "@/lib/entity";
+import { LIVE_MARKETPLACE_NOTICE, MARKETPLACE_DISCLAIMER, WORLDWIDE_LISTING_MODELS_NOTICE } from "@/lib/entity";
 import { PLATFORM_LIMITS } from "@/lib/roadmap";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "How it works",
   description:
-    "Explore occupation families, prepare with official starting points, check safety, then connect on the live worldwide marketplace. Uber Tradies does not employ people or guarantee work.",
+    "Explore occupation families, prepare with official starting points, check safety, then connect on the local and international Uber Tradies marketplace. Uber Tradies does not employ people or guarantee work.",
   path: "/how-it-works",
 });
 
@@ -18,19 +18,19 @@ export default function HowItWorksPage() {
   const steps = [
     {
       title: "Tell us what you need",
-      body: "A customer posts a request for lawful work with category, suburb, budget, and timeframe in an opened worldwide market. The automated secretary can draft a job from a short description. No phone line is connected.",
+      body: "A customer posts a request for lawful work with category, suburb, budget, and timeframe in an opened worldwide market. Cue, the automated secretary, can draft a job from a short description. Email Cue at dennis603@bot.cue.im or call +61 420 112 731. You can ask for her or him.",
     },
     {
       title: "Find a suitable provider",
-      body: "Browse listed providers by category, region, availability, and rating. Anyone offering lawful work can list a skill, trade, profession, or business. Sample listings stay labelled. Availability depends on the area and the job.",
+      body: "Browse listed providers by category, region, availability, and rating. Press View information to open the listing, or Visit website when a provider has registered one. Clients can also add a bio and website so contractors can open that information. Anyone offering lawful work can list a skill, trade, profession, or business. Sample listings stay labelled. Availability depends on the area and the job.",
     },
     {
       title: "Talk through the work",
-      body: "Quote, licences, registrations, insurance, and timing are confirmed with the provider. Ordinary job requests and quotes are free. Training inquiries and tenders use platform credits. Sample jobs are never charged. Job payments are settled directly between the parties.",
+      body: `${WORLDWIDE_LISTING_MODELS_NOTICE} Sample jobs are never charged. Chat, quotes, contracts, invoices, and stage payments are all done on the Uber Tradies website. Job payments are settled directly between the parties, with no commission on the job. A large job can be paid in stages rather than one full payment at the front.`,
     },
     {
       title: "Complete the job",
-      body: "An accepted connection can move through In Progress and Completed, then record a review. Uber Tradies does not collect the job payment or hold provider payouts.",
+      body: "An accepted connection can move through In Progress and Completed, then record a review. Residential building work over the local amount needs a written contract, and that contract can be issued on the job. Clients and contractors can also get insurance or finance through a broker, insurer, or finance company registered on the site, in any country where that business is legal. Uber Tradies does not collect the job payment or hold provider payouts.",
     },
   ];
   return (
@@ -38,7 +38,7 @@ export default function HowItWorksPage() {
       <h1 className="text-4xl">How it works</h1>
       <p className="muted mt-2 max-w-3xl leading-7">
         Live path for clients and providers offering lawful labour, skills, trades, training, and professional services.
-        Worldwide live trading is open. Quotes use the job currency. Start with Explore, Prepare and Check, then Connect
+        Local and international live trading is open. Quotes use the job currency. Start with Explore, Prepare and Check, then Connect
         on the live marketplace.
       </p>
       <div className="notice mt-6">{LIVE_MARKETPLACE_NOTICE}</div>

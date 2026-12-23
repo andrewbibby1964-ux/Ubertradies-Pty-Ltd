@@ -8,11 +8,20 @@ import {
 } from "@/lib/constants";
 import { isWorkMode, normalizeCountry } from "@/lib/geo";
 import { InsufficientCreditsError, spendCredits } from "@/lib/credit-ledger";
-import { customerIntentFromSearch, jobPostCredits, listingKindForTrade } from "@/lib/credits";
-import { hasPaidCreditPack } from "@/lib/credit-ledger";
+import { normalizeMaxQuotes } from "@/lib/contact";
+import {
+  customerIntentFromSearch,
+  jobPostCredits,
+  leadUnlockCredits,
+  leadUnlockCreditsForJob,
+  listingKindForTrade,
+  listingModelForTrades,
+} from "@/lib/credits";
+import { hasBusinessAdvertising, hasPaidCreditPack } from "@/lib/credit-ledger";
 import { sql, withTransaction } from "@/lib/db";
 import { listJobsForCustomer, listJobsForTradie, listOpenJobs } from "@/lib/queries";
 import { getTradieByUserId } from "@/lib/queries";
+import { jobPrefersStagePayments } from "@/lib/quote-documents";
 import { cleanMultiline, cleanText, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
 import type { Job } from "@/lib/types";
 
@@ -30,7 +39,19 @@ export async function GET(request: Request) {
         region: url.searchParams.get("region") || undefined,
         matchingTradieId: profile.id,
       });
-      return jsonOk({ jobs, quotedJobs: await listJobsForTradie(profile.id), profile });
+      const advertising = user.is_demo ? false : await hasBusinessAdvertising(user.id);
+      const leadCredits = advertising || user.is_demo ? 0 : leadUnlockCredits(profile.trades);
+      return jsonOk({
+        jobs: jobs.map((job) => ({
+          ...job,
+          lead_credits: advertising || user.is_demo ? 0 : leadUnlockCreditsForJob(profile.trades, job),
+        })),
+        quotedJobs: await listJobsForTradie(profile.id),
+        profile,
+        advertising,
+        leadCredits,
+        listingModel: listingModelForTrades(profile.trades),
+      });
     }
     const jobs = await sql<Job>(
       `select j.*, u.name as customer_name,
@@ -66,8 +87,17 @@ export async function POST(request: Request) {
     const urgency = body.urgency === "urgent" || body.urgency === "this_week" ? body.urgency : "flexible";
     const budgetMin = optionalNumber(body.budgetMin);
     const budgetMax = optionalNumber(body.budgetMax);
+    const propertyKind = body.propertyKind === "commercial" ? "commercial" : "residential";
+    const paymentSchedule =
+      body.paymentSchedule === "stages" || body.paymentSchedule === "full"
+        ? body.paymentSchedule
+        : jobPrefersStagePayments(budgetMax, budgetMin)
+          ? "stages"
+          : "full";
     const listingKind = listingKindForTrade(trade, typeof body.listingKind === "string" ? body.listingKind : null);
     const intent = customerIntentFromSearch(typeof body.intent === "string" ? body.intent : null);
+    const allowMoreQuotes = body.allowMoreQuotes === true;
+    const maxQuotes = normalizeMaxQuotes(allowMoreQuotes, optionalNumber(body.maxQuotes));
 
     if (!title || !isTradeSlug(trade) || !suburb || !isValidJobLocation(region, country) || description.length < 20) {
       return jsonError(
@@ -76,6 +106,9 @@ export async function POST(request: Request) {
     }
 
     const sampleJob = Boolean(user.is_demo);
+    if (!user.phone) {
+      return jsonError("Add your contact phone number before posting a job.");
+    }
     if (intent === "contact" && !sampleJob && !(await hasPaidCreditPack(user.id))) {
       return Response.json(
         {
@@ -90,8 +123,8 @@ export async function POST(request: Request) {
     try {
       const job = await withTransaction(async (query) => {
         const inserted = await query<Job>(
-          `insert into jobs (customer_id, title, trade_slug, suburb, region, country, timezone, work_mode, currency, description, budget_min, budget_max, urgency, is_sample)
-           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)
+          `insert into jobs (customer_id, title, trade_slug, suburb, region, country, timezone, work_mode, currency, property_kind, payment_schedule, description, budget_min, budget_max, urgency, is_sample, max_quotes, allow_more_quotes)
+           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)
            returning *`,
           [
             user.id,
@@ -103,11 +136,15 @@ export async function POST(request: Request) {
             timezone,
             workMode,
             currency,
+            propertyKind,
+            paymentSchedule,
             description,
             budgetMin,
             budgetMax,
             urgency,
             sampleJob,
+            maxQuotes,
+            allowMoreQuotes,
           ],
         );
         const created = inserted[0];

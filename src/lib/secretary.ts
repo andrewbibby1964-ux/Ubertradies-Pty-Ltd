@@ -1,4 +1,5 @@
 import { MARKETS, TRADES, isActiveRegion, isRegion, tradeName, type TradeSlug } from "./constants";
+import { OPERATOR, SECRETARY } from "./entity";
 
 export type JobDraft = {
   title: string;
@@ -23,10 +24,13 @@ const LINKS = {
   pathways: { href: "/pathways", label: "Pathways" },
   readiness: { href: "/readiness", label: "Readiness & Pathways" },
   safety: { href: "/safety", label: "Safety and compliance" },
+  insurance: { href: "/insurance", label: "Insurance" },
+  finance: { href: "/finance", label: "Finance" },
+  contracts: { href: "/building-contracts", label: "Building contracts" },
   how: { href: "/how-it-works", label: "How it works" },
   credits: { href: "/payments", label: "Credits & Platform Fees" },
   privacy: { href: "/privacy", label: "Privacy Policy" },
-  secretary: { href: "/secretary", label: "Ask the secretary" },
+  secretary: { href: "/secretary", label: "Ask Cue" },
 };
 
 const SUBURBS: { suburb: string; region: string }[] = [
@@ -195,9 +199,22 @@ export function answerSecretary(question: string): SecretaryReply {
 
   if (/(phone|call|telephone|sms|text me)/.test(text)) {
     return {
-      answer:
-        "No phone line or SMS service is connected, and no public number is published. This secretary answers on the website and app only. It cannot place calls or speak for a tradie.",
-      links: [LINKS.how],
+      answer: `${SECRETARY.name} can be reached on ${SECRETARY.phone}. Email ${SECRETARY.email}. You can ask for her or him. ${SECRETARY.name} cannot speak for a tradie.`,
+      links: [LINKS.secretary, LINKS.how],
+    };
+  }
+
+  if (/(your name|who are you|who is cue|who is q)\b/.test(text) || /^(cue|q)\??$/.test(text)) {
+    return {
+      answer: `I am ${SECRETARY.name}, also called ${SECRETARY.shortName}, the Uber Tradies AI secretary. You can ask for her or him. Email ${SECRETARY.email}. Phone ${SECRETARY.phone}.`,
+      links: [LINKS.secretary],
+    };
+  }
+
+  if (/(email|e-mail|inbox)/.test(text)) {
+    return {
+      answer: `${SECRETARY.name}, also called ${SECRETARY.shortName}, uses ${SECRETARY.email}. You can ask for her or him. The operator contact email is ${OPERATOR.contactEmail}.`,
+      links: [LINKS.secretary],
     };
   }
 
@@ -212,10 +229,18 @@ export function answerSecretary(question: string): SecretaryReply {
     if (/(register|join|list|profile|sign up)/.test(text)) {
       return {
         answer:
-          "Open Join, choose a client or provider account, then sign in. Providers finish the profile with a business name, category, and service area before they can quote.",
+          "Open Join, choose a client or provider account, then sign in. Providers finish the profile with a business name, bio, category, service area, website, and job photos before they can quote. Clients can add a bio and website too. On a listing, press View information, or Visit website when one is registered.",
         links: [{ href: "/register", label: "Join" }, LINKS.tradies],
       };
     }
+  }
+
+  if (/(building contract|written contract|home building contract|need a contract|building commission|qbcc)/.test(text)) {
+    return {
+      answer:
+        "Uber Tradies uses the Fair Trading home building contract because it is fair for the client and the contractor. In NSW, residential work over $5,000 needs that written contract, and work over $20,000 uses the large jobs contract. Other states, territories, and New Zealand have their own amounts. After a quote is accepted, the provider can issue the contract on the job. Uber Tradies is not a party to that contract. See the building contracts page.",
+      links: [LINKS.contracts, LINKS.safety, LINKS.how],
+    };
   }
 
   const earlyJob = draftJob(raw);
@@ -226,8 +251,24 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(pay|payment|payout|paid lead|fee|invoice)/.test(text)) {
     return {
       answer:
-        "Platform credits and fees are paid with Stripe Checkout to UBERTRADIES PTY LTD. Sample jobs are never charged. Job payments are settled directly between the parties. See the Credits page, Terms of Use, and Privacy Policy.",
+        "Platform credits and fees are paid with Stripe Checkout to UBERTRADIES PTY LTD. In every region, including Australia, providers can advertise for unlimited leads, pay per lead, or buy a credit pack. Sample jobs are never charged. Job payments are settled directly between the parties. See the Credits page, Terms of Use, and Privacy Policy.",
       links: [LINKS.credits, LINKS.how, LINKS.privacy],
+    };
+  }
+
+  if (/(public liability|hbcf|need insurance|get insurance|insurance broker|insurer)/.test(text)) {
+    return {
+      answer:
+        "Clients and contractors can get public liability insurance, HBCF cover, and other insurance through an independent broker or insurer registered on Uber Tradies. The insurer or broker can be in any country and can cover lawful work anywhere in the world, as long as they are legal where they work. Uber Tradies does not issue the policy. It may receive a commission from the insurance company. Open the Insurance page.",
+      links: [LINKS.insurance, LINKS.safety],
+    };
+  }
+
+  if (/(finance|loan|lend|funding|home improvement finance)/.test(text)) {
+    return {
+      answer:
+        "Clients and contractors can ask a finance company, broker, or lender registered on Uber Tradies about finance for home improvements or any other lawful purpose. The finance company can be anywhere in the world and can finance lawful work anywhere in the world, as long as it is legal where it works. Uber Tradies does not lend the money. It may receive a commission from the finance company. Open the Finance page.",
+      links: [LINKS.finance, LINKS.how],
     };
   }
 
@@ -256,15 +297,19 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(privacy|terms|legal|abn|operator|company)/.test(text)) {
     return {
       answer:
-        "The operator named for this app is UBERTRADIES PTY LTD, ABN 72 702 459 256, ACN 702 459 256. Privacy Policy and Terms of Use are published for the live marketplace.",
-      links: [LINKS.privacy, { href: "/terms", label: "Terms of Use" }],
+        "The operator named for this app is UBERTRADIES PTY LTD, ABN 72 702 459 256, ACN 702 459 256. Check that ABN on ABN Lookup. Listed providers must supply a legal name and ABN or local business registration so the listing can be identified. Privacy Policy, Terms of Use, and Legal identification are published for the live marketplace.",
+      links: [
+        { href: "/legal-identification", label: "Legal identification" },
+        LINKS.privacy,
+        { href: "/terms", label: "Terms of Use" },
+      ],
     };
   }
 
   if (/(international|overseas|auckland|wellington|christchurch|hamilton|tauranga|queenstown|dunedin|new zealand|london|manchester|toronto|vancouver|new york|los angeles|singapore|dubai|hong kong|canada|united states|global|cross-border|markets)/.test(text)) {
     return {
       answer:
-        "Uber Tradies is in worldwide live trading. Anyone in any country can post a job, and providers in any other country can quote. Sample listings stay labelled. Quotes use the job currency. Job settlements stay off-platform.",
+        "Uber Tradies is in worldwide live trading, including Australia. Anyone in any country can post a job, and providers in any other country can quote. Tradies, tradesmen, and builders use job leads. Professional listings and other providers use a directory. Sample listings stay labelled. Quotes use the job currency. Job settlements stay off-platform.",
       links: [{ href: "/markets", label: "Browse markets" }, LINKS.tradies],
     };
   }
@@ -279,7 +324,7 @@ export function answerSecretary(question: string): SecretaryReply {
 
   return {
     answer:
-      "I am the automated Uber Tradies secretary. I can explain the live marketplace, draft a job from what you type, and point you to listings, verification, and Readiness & Pathways. I cannot approve work, verify a licence, take a payment, or place a phone call.",
+      `I am ${SECRETARY.name}, also called ${SECRETARY.shortName}, the automated Uber Tradies secretary. You can ask for her or him. Email ${SECRETARY.email}. Phone ${SECRETARY.phone}. I can explain the live marketplace, draft a job from what you type, and point you to listings, verification, legal identification, and Readiness & Pathways. I cannot approve work, verify a licence, or take a payment.`,
     links: [LINKS.how, LINKS.safety, LINKS.readiness],
   };
 }

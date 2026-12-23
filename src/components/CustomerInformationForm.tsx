@@ -14,7 +14,7 @@ const ACTIONS = [
   {
     id: "quote",
     title: "Request a quote",
-    body: "Customers describe the work and ask providers worldwide to quote. An ordinary live quote request is free.",
+    body: "Customers describe the work and ask providers worldwide to quote. A live quote request uses platform credits.",
     href: "/jobs/new?intent=quote",
     cta: "Request a quote",
   },

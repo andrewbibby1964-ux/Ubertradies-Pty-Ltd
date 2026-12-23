@@ -36,9 +36,9 @@ export async function buildOperatorBriefing(): Promise<OperatorBriefing> {
     actions.push(`${urgent} open job${urgent === 1 ? "" : "s"} marked urgent. Review the job thread.`);
   }
 
-  actions.push("Sample jobs are never charged. Ordinary live jobs and quotes are free. Training inquiries and tenders use platform credits. Job settlements stay off-platform.");
+  actions.push("Sample jobs are never charged. Live users spend platform credits to post jobs and unlock leads. Job settlements stay off-platform.");
   actions.push("Worldwide live trading is open. Terms of Use and the Privacy Policy are live.");
-  actions.push("No phone line is connected. Website intake stays on the secretary page.");
+  actions.push("Cue answers the site phone on +61 420 112 731. Website intake stays on the secretary page.");
 
   const jobLine =
     openJobs.length === 0

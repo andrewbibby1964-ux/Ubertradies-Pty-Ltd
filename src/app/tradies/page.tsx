@@ -83,10 +83,11 @@ export default async function TradiesPage({
     <div className="shell py-10">
       <h1 className="text-4xl">Find a provider</h1>
       <p className="muted mt-2 max-w-2xl leading-7">
-        Default discovery covers live worldwide listings. Filter by country, city or region, remote or cross-border
-        work, category, language, availability, and rating. Australia and New Zealand remain fully supported, and every
-        other country can list and search. Anyone offering lawful work can list a trade, labourer or apprentice role,
-        licensed profession, training service, or business. Sample listings stay labelled.
+        Default discovery covers local listings in every city and region, plus international and cross-border work
+        worldwide. Filter by country, city or region, remote or cross-border work, category, language, availability, and
+        rating. Australia and New Zealand remain fully supported, and every other country can list and search. Anyone
+        offering lawful work can list a trade, labourer or apprentice role, licensed profession, training service, or
+        business. Sample listings stay labelled.
       </p>
       {region && market ? (
         <p className="notice mt-4">
