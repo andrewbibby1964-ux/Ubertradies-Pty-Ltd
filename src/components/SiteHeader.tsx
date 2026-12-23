@@ -85,6 +85,16 @@ export function SiteHeader() {
             ))}
           </nav>
           <div className="flex min-w-0 flex-wrap items-center justify-end gap-1.5 sm:gap-2">
+            <span className="xl:hidden">
+              <button
+                type="button"
+                className="btn btn-ghost !py-1.5 !px-3 text-sm"
+                aria-expanded={menuOpen}
+                onClick={() => setMenuOpen((open) => !open)}
+              >
+                {t("menu")}
+              </button>
+            </span>
             <LanguageSelector />
             <CurrencySelector compact />
             {operator ? (
@@ -119,21 +129,24 @@ export function SiteHeader() {
             )}
           </div>
         </div>
-        <div className={`flex flex-col gap-2 md:flex-row md:items-center md:justify-between${authPage ? " hidden" : ""}`}>
-          <details className="xl:hidden" open={menuOpen} onToggle={(event) => setMenuOpen(event.currentTarget.open)}>
-            <summary className="btn btn-ghost !py-1.5 !px-3 text-sm cursor-pointer">{t("menu")}</summary>
-            <nav className="mt-2 flex flex-wrap gap-3 text-sm font-medium" aria-label="Primary mobile">
+        {menuOpen && !authPage ? (
+          <div className="xl:hidden grid gap-3">
+            <nav className="flex flex-wrap gap-3 text-sm font-medium" aria-label="Primary mobile">
               {links.map((link) => (
                 <Link key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>
                   {link.label}
                 </Link>
               ))}
             </nav>
-          </details>
-          <div className="flex flex-wrap items-center gap-2">
-            {(!user || user.isDemo) && !authPage ? <DemoSwitcher currentRole={user?.role} /> : null}
-            {!authPage ? <PartnersMenu /> : null}
+            <div className="flex flex-wrap items-center gap-2">
+              {!user || user.isDemo ? <DemoSwitcher currentRole={user?.role} /> : null}
+              <PartnersMenu />
+            </div>
           </div>
+        ) : null}
+        <div className={`hidden md:flex md:items-center md:justify-end gap-2${authPage ? " !hidden" : ""}`}>
+          {(!user || user.isDemo) && !authPage ? <DemoSwitcher currentRole={user?.role} /> : null}
+          {!authPage ? <PartnersMenu /> : null}
         </div>
       </div>
     </header>
