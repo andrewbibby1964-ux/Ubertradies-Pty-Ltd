@@ -101,7 +101,7 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
           </div>
           <div>
             <dt className="muted">Legal name</dt>
-            <dd>{tradie.legal_name || "Not supplied"}</dd>
+            <dd>{tradie.legal_name || tradie.owner_name || "Not supplied"}</dd>
           </div>
           <div>
             <dt className="muted">Country</dt>
