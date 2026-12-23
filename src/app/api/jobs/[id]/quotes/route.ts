@@ -1,9 +1,12 @@
 import { withRole, readJson } from "@/lib/api";
-import { InsufficientCreditsError, recordLeadUnlock, spendCredits } from "@/lib/credit-ledger";
-import { leadUnlockCredits } from "@/lib/credits";
+import { hasBusinessAdvertising, InsufficientCreditsError, recordLeadUnlock, spendCredits } from "@/lib/credit-ledger";
+import { DEFAULT_MAX_QUOTES } from "@/lib/contact";
+import { isNotApplicable, missingHbcfForJob, NOT_APPLICABLE } from "@/lib/credentials";
+import { leadUnlockCreditsForJob } from "@/lib/credits";
 import { sqlOne, withTransaction } from "@/lib/db";
 import { getJob, getTradieByUserId, tradieMatchesJob } from "@/lib/queries";
-import { cleanMultiline, cleanText, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
+import { cleanStagePayments, isQuoteFormMode, quoteNeedsStagePayments, stagePaymentTotal } from "@/lib/quote-documents";
+import { cleanMultiline, cleanText, cleanWebsite, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
   return withRole(["tradie"], async (user) => {
@@ -22,12 +25,37 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     if (!(await tradieMatchesJob(profile.id, job))) {
       return jsonError("This job is outside your trade or service area.", 403);
     }
+    if (!user.phone) return jsonError("Add your contact phone number before quoting.", 400);
+    const quoteCount = job.quote_count ?? 0;
+    const maxQuotes = job.max_quotes ?? DEFAULT_MAX_QUOTES;
+    if (quoteCount >= maxQuotes) {
+      return jsonError(
+        maxQuotes === DEFAULT_MAX_QUOTES
+          ? "This job already has 3 quotes. The client can ask for more quotes if they want them."
+          : `This job already has the ${maxQuotes} quotes the client asked for.`,
+        409,
+      );
+    }
 
     const body = await readJson(request);
     if (!body) return jsonError("Invalid request");
     const price = optionalNumber(body.price);
     const timeframe = cleanText(body.timeframe, 80);
     const scopeNotes = cleanMultiline(body.scopeNotes, 2000);
+    const formMode = isQuoteFormMode(body.formMode) ? body.formMode : profile.quote_form_mode === "own" ? "own" : "standard";
+    const ownFormUrl = cleanWebsite(body.ownFormUrl) || profile.own_quote_form_url || null;
+    if (formMode === "own" && !ownFormUrl) {
+      return jsonError("Add the web address of your own quote form, or use the standard quote form.");
+    }
+    const stagePayments = cleanStagePayments(body.stagePayments);
+    if (quoteNeedsStagePayments(job.payment_schedule, price) && stagePayments.length < 2) {
+      return jsonError(
+        "This job needs stage payments. Add at least two stages. The full amount does not have to be paid at the front.",
+      );
+    }
+    if (stagePayments.length > 0 && price != null && Math.abs(stagePaymentTotal(stagePayments) - price) > 0.01) {
+      return jsonError("Stage payments must add up to the quote price.");
+    }
     const rawItems = Array.isArray(body.lineItems) ? body.lineItems.slice(0, 12) : [];
     const lineItems = rawItems
       .map((item) => {
@@ -48,17 +76,35 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     if (existing) return jsonError("You have already quoted on this job.", 409);
 
     const quoteIsSample = Boolean(job.is_sample || user.is_demo || profile.is_sample);
-    const creditsRequired = quoteIsSample ? 0 : leadUnlockCredits(profile.trades);
+    const advertising = quoteIsSample ? false : await hasBusinessAdvertising(user.id);
+    const creditsRequired = quoteIsSample || advertising ? 0 : leadUnlockCreditsForJob(profile.trades, job);
+    const hbcfPolicyRaw = cleanText(body.hbcfPolicy, 80) || profile.hbcf_policy || "";
+    const hbcfPolicy = isNotApplicable(hbcfPolicyRaw) ? NOT_APPLICABLE : hbcfPolicyRaw || null;
+    if (!quoteIsSample) {
+      const missingHbcf = missingHbcfForJob(
+        job.trade_slug,
+        job.budget_min ? Number(job.budget_min) : null,
+        job.budget_max ? Number(job.budget_max) : null,
+        price,
+        { hbcfProvider: profile.hbcf_provider, hbcfPolicy },
+        { country: job.country, region: job.region, propertyKind: job.property_kind },
+      );
+      if (missingHbcf.length > 0) {
+        return jsonError(
+          `This Australian residential job is over $20,000 and needs Home Building Compensation Fund cover. Add the ${missingHbcf.join(" and ")} before quoting.`,
+        );
+      }
+    }
 
     try {
       const quote = await withTransaction(async (query) => {
-        if (creditsRequired > 0) {
+        if (!quoteIsSample) {
           const unlocked = await recordLeadUnlock(query, {
             jobId: job.id,
             userId: user.id,
             credits: creditsRequired,
           });
-          if (unlocked) {
+          if (unlocked && creditsRequired > 0) {
             await spendCredits(query, {
               userId: user.id,
               credits: creditsRequired,
@@ -68,11 +114,29 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
             });
           }
         }
+        if (hbcfPolicy && hbcfPolicy !== profile.hbcf_policy) {
+          await query(`update tradie_profiles set hbcf_policy = $2, updated_at = now() where id = $1`, [
+            profile.id,
+            hbcfPolicy,
+          ]);
+        }
         const rows = await query(
-          `insert into quotes (job_id, tradie_id, price, timeframe, scope_notes, line_items, is_sample)
-           values ($1,$2,$3,$4,$5,$6::jsonb,$7)
+          `insert into quotes (job_id, tradie_id, price, timeframe, scope_notes, line_items, is_sample, form_mode, own_form_url, logo_url, stage_payments)
+           values ($1,$2,$3,$4,$5,$6::jsonb,$7,$8,$9,$10,$11::jsonb)
            returning *`,
-          [job.id, profile.id, price, timeframe, scopeNotes, JSON.stringify(lineItems), quoteIsSample],
+          [
+            job.id,
+            profile.id,
+            price,
+            timeframe,
+            scopeNotes,
+            JSON.stringify(lineItems),
+            quoteIsSample,
+            formMode,
+            formMode === "own" ? ownFormUrl : null,
+            profile.logo_url || null,
+            JSON.stringify(stagePayments),
+          ],
         );
         await query(`update jobs set status = 'Quoted', updated_at = now() where id = $1 and status = 'Open'`, [job.id]);
         return rows[0];

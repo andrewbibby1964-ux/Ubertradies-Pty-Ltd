@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { CATEGORY_GROUPS, TRADES, tradeName } from "@/lib/constants";
+import { credentialsForTrades } from "@/lib/credentials";
+import { legalRequirementFor } from "@/lib/legal-requirements";
 import { JURISDICTION_CAVEAT, OCCUPATION_FAMILIES, PLATFORM_LIMITS } from "@/lib/roadmap";
 import { pageMetadata } from "@/lib/seo";
 
@@ -35,6 +37,9 @@ export default function CategoriesPage() {
               <p className="mt-2">{family.examples}</p>
               <p className="muted mt-2 leading-6">{family.checks}</p>
               <p className="mt-3 text-sm">{family.trades.map((trade) => tradeName(trade)).join(", ")}</p>
+              <p className="muted mt-3 text-sm leading-6">
+                Each category below lists the credential details that apply to that work.
+              </p>
               <Link href={`/tradies?trade=${family.trades[0]}`} className="btn btn-ghost mt-4 !py-1.5 !px-3 text-sm">
                 Browse listings
               </Link>
@@ -50,6 +55,17 @@ export default function CategoriesPage() {
               <Link key={trade.slug} href={`/tradies?trade=${trade.slug}`} className="card p-6 no-underline">
                 <h3 className="text-2xl">{trade.name}</h3>
                 <p className="muted mt-2">{trade.blurb}</p>
+                <ul className="mt-3 text-sm grid gap-1">
+                  {credentialsForTrades([trade.slug]).map((item) => (
+                    <li key={`${trade.slug}-${item.field}-${item.label}`}>
+                      {item.label}
+                      {item.required ? "" : " (if it applies)"}
+                    </li>
+                  ))}
+                </ul>
+                {legalRequirementFor(trade.slug) ? (
+                  <p className="muted mt-3 text-sm leading-6">{legalRequirementFor(trade.slug)?.summary}</p>
+                ) : null}
               </Link>
             ))}
           </div>

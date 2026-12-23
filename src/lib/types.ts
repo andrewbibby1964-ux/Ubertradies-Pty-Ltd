@@ -12,8 +12,22 @@ export type User = {
   timezone?: string | null;
   locale?: string | null;
   client_type?: string | null;
+  bio?: string | null;
+  website_url?: string | null;
   is_demo: boolean;
   identity_sub?: string | null;
+};
+
+export type ClientProfile = {
+  id: string;
+  name: string;
+  suburb: string | null;
+  region: string | null;
+  country?: string | null;
+  client_type?: string | null;
+  bio: string;
+  website_url: string | null;
+  is_demo: boolean;
 };
 
 export type TradieCard = {
@@ -37,6 +51,17 @@ export type TradieCard = {
   languages?: string[];
   work_modes?: string[];
   rate_currency?: string | null;
+  advertised?: boolean;
+  cover_photo_id?: string | null;
+  website_url?: string | null;
+};
+
+export type TradiePhoto = {
+  id: string;
+  tradie_id: string;
+  caption: string;
+  content_type: string;
+  created_at: string;
 };
 
 export type TradieProfile = TradieCard & {
@@ -46,6 +71,44 @@ export type TradieProfile = TradieCard & {
   insurance_provider: string | null;
   insurance_policy: string | null;
   insurance_expiry: string | null;
+  public_liability_insurer?: string | null;
+  public_liability_policy?: string | null;
+  public_liability_expiry?: string | null;
+  hbcf_provider?: string | null;
+  hbcf_policy?: string | null;
+  qualification_name?: string | null;
+  qualification_number?: string | null;
+  qualification_institution?: string | null;
+  professional_indemnity_insurer?: string | null;
+  professional_indemnity_policy?: string | null;
+  legal_name?: string | null;
+  registration_body?: string | null;
+  registration_number?: string | null;
+  registration_profession?: string | null;
+  registration_expiry?: string | null;
+  medicare_provider_number?: string | null;
+  ndis_screening_number?: string | null;
+  ndis_screening_expiry?: string | null;
+  wwcc_number?: string | null;
+  wwcc_expiry?: string | null;
+  police_check_reference?: string | null;
+  white_card_number?: string | null;
+  arc_licence_number?: string | null;
+  practising_certificate_number?: string | null;
+  tpb_registration_number?: string | null;
+  afsl_number?: string | null;
+  credit_licence_number?: string | null;
+  rto_number?: string | null;
+  trainer_credential_name?: string | null;
+  trainer_credential_number?: string | null;
+  training_scope?: string | null;
+  food_registration_number?: string | null;
+  workers_comp_insurer?: string | null;
+  workers_comp_policy?: string | null;
+  website_url?: string | null;
+  logo_url?: string | null;
+  quote_form_mode?: "standard" | "own" | null;
+  own_quote_form_url?: string | null;
   compliance_notes: string;
   owner_name: string;
   owner_email: string;
@@ -62,6 +125,8 @@ export type Job = {
   timezone?: string | null;
   work_mode?: string | null;
   currency?: string | null;
+  property_kind?: "residential" | "commercial" | null;
+  payment_schedule?: "full" | "stages" | null;
   description: string;
   budget_min: string | null;
   budget_max: string | null;
@@ -72,7 +137,44 @@ export type Job = {
   created_at: string;
   updated_at: string;
   customer_name?: string;
+  customer_email?: string | null;
+  customer_phone?: string | null;
   quote_count?: number;
+  max_quotes?: number;
+  allow_more_quotes?: boolean;
+  lead_credits?: number;
+};
+
+export type JobDocument = {
+  id: string;
+  job_id: string;
+  quote_id: string;
+  tradie_id: string;
+  kind: "stage_payment" | "invoice" | "contract";
+  document_number: string;
+  amount: string;
+  notes: string;
+  stages: { label: string; amount: number; due: string }[];
+  details?: {
+    customerName?: string;
+    providerLegalName?: string;
+    licenceNumber?: string;
+    abn?: string;
+    workDescription?: string;
+    timeframe?: string;
+    contractName?: string;
+    ruleSummary?: string;
+    coolingOff?: string | null;
+    officialUrl?: string;
+    officialContractUrl?: string;
+    authority?: string;
+    contractStyle?: string;
+    consumerGuideUrl?: string;
+    ownerChecklistUrl?: string;
+  };
+  created_at: string;
+  business_name?: string;
+  logo_url?: string | null;
 };
 
 export type Quote = {
@@ -83,6 +185,10 @@ export type Quote = {
   timeframe: string;
   scope_notes: string;
   line_items: { label: string; amount: number }[];
+  form_mode?: "standard" | "own" | null;
+  own_form_url?: string | null;
+  logo_url?: string | null;
+  stage_payments?: { label: string; amount: number; due: string }[];
   status: "submitted" | "accepted" | "declined" | "withdrawn";
   is_sample: boolean;
   created_at: string;
@@ -90,6 +196,42 @@ export type Quote = {
   verification_status?: VerificationStatus;
   rating_avg?: string;
   tradie_user_id?: string;
+  abn?: string | null;
+  licence_type?: string | null;
+  licence_number?: string | null;
+  public_liability_insurer?: string | null;
+  public_liability_policy?: string | null;
+  hbcf_provider?: string | null;
+  hbcf_policy?: string | null;
+  qualification_name?: string | null;
+  qualification_number?: string | null;
+  qualification_institution?: string | null;
+  professional_indemnity_insurer?: string | null;
+  professional_indemnity_policy?: string | null;
+  legal_name?: string | null;
+  registration_body?: string | null;
+  registration_number?: string | null;
+  registration_profession?: string | null;
+  medicare_provider_number?: string | null;
+  ndis_screening_number?: string | null;
+  wwcc_number?: string | null;
+  police_check_reference?: string | null;
+  white_card_number?: string | null;
+  arc_licence_number?: string | null;
+  practising_certificate_number?: string | null;
+  tpb_registration_number?: string | null;
+  afsl_number?: string | null;
+  credit_licence_number?: string | null;
+  rto_number?: string | null;
+  trainer_credential_name?: string | null;
+  trainer_credential_number?: string | null;
+  training_scope?: string | null;
+  food_registration_number?: string | null;
+  workers_comp_insurer?: string | null;
+  workers_comp_policy?: string | null;
+  website_url?: string | null;
+  contact_email?: string | null;
+  contact_phone?: string | null;
 };
 
 export type Message = {

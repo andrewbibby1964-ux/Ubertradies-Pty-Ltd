@@ -118,7 +118,10 @@ export async function createCreditCheckoutSession(input: {
   body.set("line_items[0][price_data][unit_amount]", String(input.amountCents));
   body.set(
     "line_items[0][price_data][product_data][name]",
-    `Uber Tradies ${input.packName} credit pack (${input.credits} credit${input.credits === 1 ? "" : "s"})`.slice(0, 120),
+    (input.packId === "advertise"
+      ? "Uber Tradies business advertising ($1,200 + GST)"
+      : `Uber Tradies ${input.packName} credit pack (${input.credits} credit${input.credits === 1 ? "" : "s"})`
+    ).slice(0, 120),
   );
   body.set("integration_identifier", `ubertradies_credits_${randomLetters(8)}`);
   return stripeRequest("/checkout/sessions", body, `credits-${input.purchaseId}`);

@@ -89,10 +89,10 @@ export default function ReadinessPage() {
       </section>
 
       <section className="mt-10">
-        <h2 className="text-3xl">Worldwide live trading</h2>
+        <h2 className="text-3xl">Local and international live trading</h2>
         <p className="muted mt-2 max-w-3xl leading-7">
-          Live trading is open worldwide. Sample listings stay labelled. Providers remain responsible for licences in the
-          job location.
+          Live trading is open for local work in every city and region, and for international and cross-border jobs
+          worldwide. Sample listings stay labelled. Providers remain responsible for licences in the job location.
         </p>
         <div className="mt-5">
           <LaunchRoadmap />

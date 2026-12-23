@@ -6,7 +6,15 @@ import {
   createPendingPurchase,
   getPurchaseBySession,
 } from "@/lib/credit-ledger";
-import { creditPack, isCreditCurrency, isCreditPackId, packAmountCents, stripeCurrency } from "@/lib/credits";
+import {
+  ADVERTISING_PLAN,
+  advertisingAmountCents,
+  creditPack,
+  isCheckoutProductId,
+  isCreditCurrency,
+  packAmountCents,
+  stripeCurrency,
+} from "@/lib/credits";
 import {
   appOrigin,
   createCreditCheckoutSession,
@@ -29,15 +37,16 @@ export async function POST(request: Request) {
     const body = await readJson(request);
     const packId = typeof body?.packId === "string" ? body.packId : "";
     const currencyRaw = typeof body?.currency === "string" ? body.currency.toUpperCase() : "AUD";
-    if (!isCreditPackId(packId)) return jsonError("Choose a credit pack.");
+    if (!isCheckoutProductId(packId)) return jsonError("Choose a credit pack or business advertising.");
     if (!isCreditCurrency(currencyRaw)) return jsonError("Credit packs are sold in AUD or NZD.");
 
-    const pack = creditPack(packId);
-    if (!pack) return jsonError("Choose a credit pack.");
+    const advertising = packId === ADVERTISING_PLAN.id;
+    const pack = advertising ? null : creditPack(packId);
+    if (!advertising && !pack) return jsonError("Choose a credit pack.");
 
     const purchase = await createPendingPurchase({
       userId: user.id,
-      packId: pack.id,
+      packId,
       currency: currencyRaw,
     });
 
@@ -61,10 +70,10 @@ export async function POST(request: Request) {
     try {
       session = await createCreditCheckoutSession({
         purchaseId: purchase.id,
-        packId: pack.id,
-        packName: pack.name,
-        credits: pack.credits,
-        amountCents: packAmountCents(pack),
+        packId,
+        packName: advertising ? ADVERTISING_PLAN.name : pack!.name,
+        credits: advertising ? 0 : pack!.credits,
+        amountCents: advertising ? advertisingAmountCents() : packAmountCents(pack!),
         currency: stripeCurrency(currencyRaw),
         origin: appOrigin(request),
       });

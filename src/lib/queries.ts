@@ -1,14 +1,35 @@
 import { sql, sqlOne } from "./db";
-import type { Job, Message, Quote, Review, TradieCard, TradieProfile } from "./types";
+import { coversJobLocation } from "./geo";
+import type {
+  ClientProfile,
+  Job,
+  JobDocument,
+  Message,
+  Quote,
+  Review,
+  TradieCard,
+  TradiePhoto,
+  TradieProfile,
+} from "./types";
 import { isUuid } from "./validate";
 
 const TRADIE_SELECT = `
   p.id, p.user_id, p.business_name, p.bio, p.hourly_rate_min, p.hourly_rate_max, p.callout_fee,
   p.verification_status, p.availability, p.rating_avg, p.review_count, p.is_sample, p.listing_status,
-  p.country, p.languages, p.work_modes, p.rate_currency,
+  p.country, p.languages, p.work_modes, p.rate_currency, p.website_url,
+  exists (
+    select 1 from credit_purchases cp
+    where cp.user_id = p.user_id and cp.pack_id = 'advertise' and cp.status = 'paid'
+  ) as advertised,
   coalesce(array_agg(distinct t.trade_slug) filter (where t.trade_slug is not null), '{}') as trades,
   coalesce(array_agg(distinct a.region) filter (where a.region is not null), '{}') as regions,
-  coalesce(array_agg(distinct a.suburb) filter (where a.suburb is not null), '{}') as suburbs
+  coalesce(array_agg(distinct a.suburb) filter (where a.suburb is not null), '{}') as suburbs,
+  (
+    select ph.id::text from tradie_photos ph
+    where ph.tradie_id = p.id
+    order by ph.created_at asc
+    limit 1
+  ) as cover_photo_id
 `;
 
 function asStringArray(value: unknown): string[] {
@@ -130,7 +151,7 @@ export async function listTradies(filters: {
      left join tradie_service_areas a on a.tradie_id = p.id
      where ${clauses.join(" and ")}
      group by p.id
-     order by p.rating_avg desc, p.review_count desc, p.business_name asc
+     order by advertised desc, p.rating_avg desc, p.review_count desc, p.business_name asc
      limit 200`,
     params,
   );
@@ -146,7 +167,19 @@ export async function getTradieById(
   const row = await sqlOne<TradieProfile>(
     `select ${TRADIE_SELECT},
             p.abn, p.licence_number, p.licence_type, p.insurance_provider, p.insurance_policy,
-            p.insurance_expiry::text as insurance_expiry, p.compliance_notes,
+            p.insurance_expiry::text as insurance_expiry, p.public_liability_insurer, p.public_liability_policy,
+            p.public_liability_expiry::text as public_liability_expiry, p.hbcf_provider, p.hbcf_policy,
+            p.qualification_name, p.qualification_number, p.qualification_institution,
+            p.professional_indemnity_insurer, p.professional_indemnity_policy, p.legal_name,
+            p.registration_body, p.registration_number, p.registration_profession,
+            p.registration_expiry::text as registration_expiry, p.medicare_provider_number,
+            p.ndis_screening_number, p.ndis_screening_expiry::text as ndis_screening_expiry,
+            p.wwcc_number, p.wwcc_expiry::text as wwcc_expiry, p.police_check_reference,
+            p.white_card_number, p.arc_licence_number, p.practising_certificate_number, p.tpb_registration_number,
+            p.afsl_number, p.credit_licence_number, p.rto_number, p.trainer_credential_name,
+            p.trainer_credential_number, p.training_scope, p.food_registration_number,
+            p.workers_comp_insurer, p.workers_comp_policy, p.compliance_notes,
+            p.logo_url, p.quote_form_mode, p.own_quote_form_url,
             u.name as owner_name, ${includePrivate ? "u.email" : "''"} as owner_email
      from tradie_profiles p
      join users u on u.id = p.user_id
@@ -159,6 +192,39 @@ export async function getTradieById(
   return row ? ({ ...mapTradie(row), ...row } as TradieProfile) : null;
 }
 
+export async function listTradiePhotos(tradieId: string): Promise<TradiePhoto[]> {
+  if (!isUuid(tradieId)) return [];
+  return sql<TradiePhoto>(
+    `select id, tradie_id, caption, content_type, created_at::text as created_at
+     from tradie_photos
+     where tradie_id = $1
+     order by created_at asc`,
+    [tradieId],
+  );
+}
+
+export async function getTradiePhotoFile(
+  photoId: string,
+): Promise<{ content_type: string; image_bytes: Uint8Array; listing_status: string } | null> {
+  if (!isUuid(photoId)) return null;
+  const row = await sqlOne<{ content_type: string; image_bytes: Uint8Array | Buffer; listing_status: string }>(
+    `select ph.content_type, ph.image_bytes, p.listing_status
+     from tradie_photos ph
+     join tradie_profiles p on p.id = ph.tradie_id
+     where ph.id = $1`,
+    [photoId],
+  );
+  if (!row) return null;
+  const bytes = row.image_bytes instanceof Uint8Array ? row.image_bytes : new Uint8Array(row.image_bytes);
+  return { content_type: row.content_type, image_bytes: bytes, listing_status: row.listing_status };
+}
+
+export async function countTradiePhotos(tradieId: string): Promise<number> {
+  if (!isUuid(tradieId)) return 0;
+  const row = await sqlOne<{ n: string }>("select count(*)::text as n from tradie_photos where tradie_id = $1", [tradieId]);
+  return Number(row?.n ?? 0);
+}
+
 export async function getTradieByUserId(userId: string): Promise<TradieProfile | null> {
   if (!isUuid(userId)) return null;
   const row = await sqlOne<{ id: string }>("select id from tradie_profiles where user_id = $1", [userId]);
@@ -169,7 +235,7 @@ export async function getTradieByUserId(userId: string): Promise<TradieProfile |
 export async function getJob(id: string): Promise<Job | null> {
   if (!isUuid(id)) return null;
   return sqlOne<Job>(
-    `select j.*, u.name as customer_name,
+    `select j.*, u.name as customer_name, u.email as customer_email, u.phone as customer_phone,
             (select count(*)::int from quotes q where q.job_id = j.id) as quote_count
      from jobs j
      join users u on u.id = j.customer_id
@@ -209,11 +275,41 @@ export async function listOpenJobs(filters: {
   }
   if (filters.matchingTradieId) {
     params.push(filters.matchingTradieId);
-    clauses.push(`exists (select 1 from tradie_trades tt where tt.tradie_id = $${params.length} and tt.trade_slug = j.trade_slug)`);
+    const tradieParam = params.length;
+    clauses.push(`exists (select 1 from tradie_trades tt where tt.tradie_id = $${tradieParam} and tt.trade_slug = j.trade_slug)`);
+    clauses.push(`(
+      exists (
+        select 1 from tradie_service_areas aa
+        where aa.tradie_id = $${tradieParam}
+          and (
+            aa.region = j.region
+            or (coalesce(j.country, '') <> '' and (aa.country = j.country or aa.region = j.country))
+            or aa.region in ('Remote', 'Cross-Border', 'International', 'Worldwide')
+            or aa.country in ('Remote', 'Cross-Border', 'International', 'Worldwide')
+          )
+      )
+      or exists (
+        select 1 from tradie_profiles mp
+        where mp.id = $${tradieParam}
+          and coalesce(j.country, '') <> ''
+          and mp.country = j.country
+      )
+      or (
+        (j.region in ('Remote', 'Cross-Border', 'International', 'Worldwide')
+          or j.country in ('Remote', 'Cross-Border', 'International', 'Worldwide'))
+        and exists (
+          select 1 from tradie_service_areas aa
+          where aa.tradie_id = $${tradieParam}
+            and (aa.region in ('Remote', 'Cross-Border', 'International', 'Worldwide')
+              or aa.country in ('Remote', 'Cross-Border', 'International', 'Worldwide')
+              or aa.region = j.region)
+        )
+      )
+    )`);
   }
   return sql<Job>(
     `select j.*, u.name as customer_name,
-            null::int as quote_count
+            (select count(*)::int from quotes q where q.job_id = j.id) as quote_count
      from jobs j
      join users u on u.id = j.customer_id
      where ${clauses.join(" and ")}
@@ -240,9 +336,20 @@ export async function listJobsForTradie(tradieProfileId: string): Promise<Job[]>
 
 export async function listQuotesForJob(jobId: string): Promise<Quote[]> {
   const rows = await sql<Quote>(
-    `select q.*, p.business_name, p.verification_status, p.rating_avg, p.user_id as tradie_user_id
+    `select q.*, p.business_name, p.verification_status, p.rating_avg, p.user_id as tradie_user_id,
+            p.abn, p.licence_type, p.licence_number, p.public_liability_insurer, p.public_liability_policy,
+            p.hbcf_provider, p.hbcf_policy, p.qualification_name, p.qualification_number, p.qualification_institution,
+            p.professional_indemnity_insurer, p.professional_indemnity_policy, p.legal_name,
+            p.registration_body, p.registration_number, p.registration_profession, p.medicare_provider_number,
+            p.ndis_screening_number, p.wwcc_number, p.police_check_reference,
+            p.white_card_number, p.arc_licence_number, p.practising_certificate_number, p.tpb_registration_number,
+            p.afsl_number, p.credit_licence_number, p.rto_number, p.trainer_credential_name,
+            p.trainer_credential_number, p.training_scope, p.food_registration_number,
+            p.workers_comp_insurer, p.workers_comp_policy, p.website_url, p.logo_url,
+            u.email as contact_email, u.phone as contact_phone
      from quotes q
      join tradie_profiles p on p.id = q.tradie_id
+     join users u on u.id = p.user_id
      where q.job_id = $1
      order by q.price asc, q.created_at asc`,
     [jobId],
@@ -250,6 +357,23 @@ export async function listQuotesForJob(jobId: string): Promise<Quote[]> {
   return rows.map((row) => ({
     ...row,
     line_items: Array.isArray(row.line_items) ? row.line_items : [],
+    stage_payments: Array.isArray(row.stage_payments) ? row.stage_payments : [],
+  }));
+}
+
+export async function listDocumentsForJob(jobId: string): Promise<JobDocument[]> {
+  const rows = await sql<JobDocument>(
+    `select d.*, p.business_name, p.logo_url
+     from job_documents d
+     join tradie_profiles p on p.id = d.tradie_id
+     where d.job_id = $1
+     order by d.created_at desc`,
+    [jobId],
+  );
+  return rows.map((row) => ({
+    ...row,
+    stages: Array.isArray(row.stages) ? row.stages : [],
+    details: row.details && typeof row.details === "object" ? row.details : {},
   }));
 }
 
@@ -311,15 +435,61 @@ export async function marketplaceCounts() {
 }
 
 export async function tradieMatchesJob(tradieProfileId: string, job: Job): Promise<boolean> {
-  const row = await sqlOne<{ ok: number }>(
-    `select 1 as ok
+  const row = await sqlOne<{
+    listing_status: string;
+    country: string | null;
+    trades: string[] | null;
+    regions: string[] | null;
+    service_countries: string[] | null;
+  }>(
+    `select p.listing_status, p.country,
+            coalesce(array_agg(distinct t.trade_slug) filter (where t.trade_slug is not null), '{}') as trades,
+            coalesce(array_agg(distinct a.region) filter (where a.region is not null), '{}') as regions,
+            coalesce(array_agg(distinct a.country) filter (where a.country is not null), '{}') as service_countries
      from tradie_profiles p
+     left join tradie_trades t on t.tradie_id = p.id
+     left join tradie_service_areas a on a.tradie_id = p.id
      where p.id = $1
-       and p.listing_status = 'active'
-       and exists (select 1 from tradie_trades t where t.tradie_id = p.id and t.trade_slug = $2)`,
-    [tradieProfileId, job.trade_slug],
+     group by p.id`,
+    [tradieProfileId],
   );
-  return Boolean(row);
+  if (!row || row.listing_status !== "active") return false;
+  const trades = Array.isArray(row.trades) ? row.trades : [];
+  if (!trades.includes(job.trade_slug)) return false;
+  return coversJobLocation(
+    {
+      country: row.country,
+      regions: Array.isArray(row.regions) ? row.regions : [],
+      serviceCountries: Array.isArray(row.service_countries) ? row.service_countries : [],
+    },
+    { region: job.region, country: job.country },
+  );
+}
+
+export async function getClientProfile(id: string): Promise<ClientProfile | null> {
+  if (!isUuid(id)) return null;
+  return sqlOne<ClientProfile>(
+    `select id, name, suburb, region, country, client_type, bio, website_url, is_demo
+     from users
+     where id = $1 and role = 'customer'`,
+    [id],
+  );
+}
+
+export async function canViewClient(
+  clientId: string,
+  viewerId: string,
+  role: string,
+  tradieProfileId?: string | null,
+): Promise<boolean> {
+  if (!isUuid(clientId)) return false;
+  if (viewerId === clientId || role === "admin") return true;
+  if (role !== "tradie" || !tradieProfileId) return false;
+  const jobs = await sql<Job>("select * from jobs where customer_id = $1", [clientId]);
+  for (const job of jobs) {
+    if (await canAccessJob(job, viewerId, role, tradieProfileId)) return true;
+  }
+  return false;
 }
 
 export async function canAccessJob(job: Job, userId: string, role: string, tradieProfileId?: string | null): Promise<boolean> {

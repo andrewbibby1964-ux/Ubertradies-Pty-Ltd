@@ -25,11 +25,17 @@ describe("SEO metadata helpers", () => {
     assert.match(seoSource, /OPERATOR\.legalName/);
     assert.match(seoSource, /OPERATOR\.contactEmail/);
     assert.match(seoSource, /Worldwide/);
+    assert.match(seoSource, /local and international marketplace/);
+    assert.match(seoSource, /every city and region/);
   });
 
   it("keeps utility pages out of the public sitemap and adds lastmod", () => {
     assert.match(sitemapSource, /PUBLIC_SITEMAP_PATHS/);
     assert.match(sitemapSource, /lastModified/);
+    assert.match(sitemapSource, /countryEntries/);
+    assert.match(sitemapSource, /stateEntries/);
+    assert.match(sitemapSource, /regionEntries/);
+    assert.match(sitemapSource, /tradiesDirectoryPath\(\{ country \}\)/);
     assert.match(seoSource, /"\/tradies"/);
     assert.match(seoSource, /"\/markets"/);
     assert.match(seoSource, /"\/categories"/);
@@ -47,7 +53,10 @@ describe("SEO metadata helpers", () => {
   });
 
   it("keeps robots.txt focused on private areas and the public sitemap", () => {
-    assert.match(robotsSource, /disallow: \["\/admin", "\/api\/", "\/dashboard", "\/tradie\/"\]/);
+    assert.match(
+      robotsSource,
+      /disallow: \["\/admin", "\/api\/", "\/dashboard", "\/tradie\/", "\/customer\/", "\/clients\/"\]/,
+    );
     assert.match(robotsSource, /sitemap: "https:\/\/ubertradies.site\/sitemap.xml"/);
   });
 

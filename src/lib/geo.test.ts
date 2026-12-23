@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { isActiveRegion, isLiveCountry, isValidJobLocation, currencyForRegion } from "./constants.ts";
-import { COUNTRIES, currencyForCountry, normalizeCountry, timezoneForCountry } from "./geo.ts";
+import { COUNTRIES, coversJobLocation, currencyForCountry, normalizeCountry, timezoneForCountry } from "./geo.ts";
 import { LOCALES, normalizeLocale } from "./i18n/locales.ts";
 import { getDictionary } from "./i18n/dictionaries.ts";
 
@@ -18,6 +18,20 @@ describe("Worldwide geography", () => {
     assert.equal(currencyForCountry("Japan"), "JPY");
     assert.equal(currencyForRegion("Nairobi", "Kenya"), "KES");
     assert.equal(timezoneForCountry("India"), "Asia/Kolkata");
+  });
+
+  it("matches jobs to service areas in Australia and every other country", () => {
+    const sydneyBuilder = { country: "Australia", regions: ["Sydney"], serviceCountries: ["Australia"] };
+    const londonLawyer = { country: "United Kingdom", regions: ["London"], serviceCountries: ["United Kingdom"] };
+    const worldwideTrainer = { country: "Worldwide", regions: ["Worldwide"], serviceCountries: ["Worldwide"] };
+
+    assert.equal(coversJobLocation(sydneyBuilder, { region: "Sydney", country: "Australia" }), true);
+    assert.equal(coversJobLocation(sydneyBuilder, { region: "Melbourne", country: "Australia" }), true);
+    assert.equal(coversJobLocation(sydneyBuilder, { region: "London", country: "United Kingdom" }), false);
+    assert.equal(coversJobLocation(londonLawyer, { region: "London", country: "United Kingdom" }), true);
+    assert.equal(coversJobLocation(londonLawyer, { region: "Sydney", country: "Australia" }), false);
+    assert.equal(coversJobLocation(worldwideTrainer, { region: "Nairobi", country: "Kenya" }), true);
+    assert.equal(coversJobLocation(worldwideTrainer, { region: "Sydney", country: "Australia" }), true);
   });
 });
 

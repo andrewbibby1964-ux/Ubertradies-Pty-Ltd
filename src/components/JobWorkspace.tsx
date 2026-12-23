@@ -2,10 +2,14 @@
 
 import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
-import { SampleBadge, StatusBadge, VerificationBadge } from "@/components/Badges";
+import { FreeLeadBadge, SampleBadge, StatusBadge, VerificationBadge } from "@/components/Badges";
 import { currencyForRegion, isActiveRegion, tradeName } from "@/lib/constants";
+import { buildingContractForJob } from "@/lib/building-contracts";
+import { FINANCE_REFERRAL_NOTICE, INSURANCE_REFERRAL_NOTICE, REFERRAL_COMMISSION_NOTICE } from "@/lib/referrals";
+import { jobNeedsHbcf } from "@/lib/credentials";
+import { quoteNeedsStagePayments } from "@/lib/quote-documents";
 import { formatDateTime, moneyForRegion, moneyRange, stars } from "@/lib/format";
-import type { Job, Message, Quote, Review, TradieProfile } from "@/lib/types";
+import type { Job, JobDocument, Message, Quote, Review, TradieProfile } from "@/lib/types";
 
 type Me = { id: string; role: string; name: string; isDemo?: boolean };
 type Payment = { status: string; amount_cents: number; currency: string; payout_status: string };
@@ -15,6 +19,8 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
   const [operator, setOperator] = useState(false);
   const [job, setJob] = useState<Job | null>(null);
   const [quotes, setQuotes] = useState<Quote[]>([]);
+  const [documents, setDocuments] = useState<JobDocument[]>([]);
+  const [quoteFormMode, setQuoteFormMode] = useState<"standard" | "own">("standard");
   const [review, setReview] = useState<Review | null>(null);
   const [profile, setProfile] = useState<TradieProfile | null>(null);
   const [threadId, setThreadId] = useState<string>("");
@@ -24,7 +30,11 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
   const [payment, setPayment] = useState<Payment | null>(null);
   const [creditBalance, setCreditBalance] = useState<number | null>(null);
   const [unlockCredits, setUnlockCredits] = useState(0);
+  const [advertising, setAdvertising] = useState(false);
+  const [listingModel, setListingModel] = useState<"trade" | "directory">("trade");
   const [leadUnlocked, setLeadUnlocked] = useState(false);
+  const [contactUnlocked, setContactUnlocked] = useState(false);
+  const [quoteLimitCopy, setQuoteLimitCopy] = useState("");
 
   const load = useCallback(async () => {
     const meRes = await fetch("/api/auth/me");
@@ -43,12 +53,18 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
     }
     setJob(data.job);
     setQuotes(data.quotes || []);
+    setDocuments(data.documents || []);
     setReview(data.review);
     setProfile(data.profile);
+    if (data.profile?.quote_form_mode === "own") setQuoteFormMode("own");
     setPayment(data.payment || null);
     setCreditBalance(typeof data.creditBalance === "number" ? data.creditBalance : null);
     setUnlockCredits(typeof data.unlockCredits === "number" ? data.unlockCredits : 0);
+    setAdvertising(Boolean(data.advertising));
+    setListingModel(data.listingModel === "directory" ? "directory" : "trade");
     setLeadUnlocked(Boolean(data.leadUnlocked));
+    setContactUnlocked(Boolean(data.contactUnlocked));
+    setQuoteLimitCopy(typeof data.quoteLimitCopy === "string" ? data.quoteLimitCopy : "");
     const firstThread = data.quotes?.[0]?.tradie_user_id || (meData.user?.role === "tradie" ? meData.user.id : "");
     setThreadId((current) => current || firstThread || "");
   }, [jobId]);
@@ -115,6 +131,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
 
   async function submitQuote(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setError("");
     const form = new FormData(event.currentTarget);
     const res = await fetch(`/api/jobs/${jobId}/quotes`, {
       method: "POST",
@@ -126,7 +143,17 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
         lineItems: [
           { label: form.get("item1"), amount: form.get("amount1") },
           { label: form.get("item2"), amount: form.get("amount2") },
+          { label: form.get("item3"), amount: form.get("amount3") },
+          { label: form.get("item4"), amount: form.get("amount4") },
         ],
+        formMode: form.get("formMode"),
+        ownFormUrl: form.get("ownFormUrl"),
+        stagePayments: [
+          { label: form.get("stage1"), amount: form.get("stageAmount1"), due: form.get("stageDue1") },
+          { label: form.get("stage2"), amount: form.get("stageAmount2"), due: form.get("stageDue2") },
+          { label: form.get("stage3"), amount: form.get("stageAmount3"), due: form.get("stageDue3") },
+        ],
+        hbcfPolicy: form.get("hbcfPolicy"),
       }),
     });
     const data = await res.json();
@@ -134,6 +161,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
       setError(data.error || "Could not submit quote");
       if (data.buyCreditsUrl) setNotice("Buy credits, then submit the quote again.");
     } else {
+      setError("");
       setNotice("Quote submitted. Job settlement stays between you and the customer.");
       await load();
     }
@@ -177,16 +205,84 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
         <div className="flex flex-wrap gap-2">
           <SampleBadge show={job.is_sample} />
           <StatusBadge status={job.status} />
+          <FreeLeadBadge show={isTradie && !sampleBooking && unlockCredits === 0} />
         </div>
+        {isTradie && !sampleBooking ? (
+          <p className="muted mt-2 text-sm">
+            {unlockCredits === 0
+              ? "Free lead"
+              : `${unlockCredits} credit${unlockCredits === 1 ? "" : "s"} to ${listingModel === "directory" ? "respond" : "unlock this lead"}`}
+          </p>
+        ) : null}
         <h1 className="text-4xl mt-3">{job.title}</h1>
         <p className="muted mt-2">
           {tradeName(job.trade_slug)} · {job.suburb}, {job.region}
           {job.country ? `, ${job.country}` : ""}
           {job.work_mode && job.work_mode !== "onsite" ? ` · ${job.work_mode.replace("_", " ")}` : ""}
           {job.timezone ? ` · ${job.timezone}` : ""} · {job.urgency.replace("_", " ")}
+          {job.property_kind === "commercial" ? " · Commercial" : " · Residential"}
+          {job.payment_schedule === "stages" ? " · Stage payments" : " · One payment"}
         </p>
         <p className="mt-4 leading-7">{job.description}</p>
         <p className="mt-3 font-medium">{moneyRange(job.budget_min, job.budget_max, job.region)}</p>
+        {(() => {
+          const rule = buildingContractForJob({
+            trade: job.trade_slug,
+            budgetMin: job.budget_min ? Number(job.budget_min) : null,
+            budgetMax: job.budget_max ? Number(job.budget_max) : null,
+            country: job.country,
+            region: job.region,
+            propertyKind: job.property_kind,
+          });
+          if (rule.requirement !== "required") return null;
+          return (
+            <p className="notice mt-4 text-sm leading-6">
+              {rule.summary}{" "}
+              {rule.jurisdiction === "New South Wales" ? null : (
+                <>The on-site contract follows the Fair Trading home building contract. </>
+              )}
+              After the quote is accepted, the provider can issue the contract on this job.{" "}
+              <Link href="/building-contracts">Building contracts</Link>
+            </p>
+          );
+        })()}
+        <p className="notice mt-4 text-sm leading-6">
+          Chat, quotes, the Fair Trading home building contract, invoices, and stage payments are all done on this job
+          page.
+        </p>
+        {quoteLimitCopy ? <p className="notice mt-4">{quoteLimitCopy}</p> : null}
+        {isCustomer || isTradie ? (
+          <div className="mt-4 text-sm leading-6">
+            {isTradie ? (
+              <p className="mb-2">
+                <Link href={`/clients/${job.customer_id}`} className="btn btn-ghost">
+                  View client information
+                </Link>
+              </p>
+            ) : null}
+            {contactUnlocked ? (
+              <>
+                <p className="font-semibold">Contact details</p>
+                {isCustomer ? (
+                  <p className="muted">
+                    Open a provider’s information or website from each quote. Phone and email appear after payment.
+                  </p>
+                ) : (
+                  <p>
+                    Customer: {job.customer_name || "Client"}
+                    {job.customer_phone ? ` · ${job.customer_phone}` : ""}
+                    {job.customer_email ? ` · ${job.customer_email}` : ""}
+                  </p>
+                )}
+              </>
+            ) : (
+              <p className="notice">
+                Phone numbers and email addresses unlock after a platform fee, credit, or credit pack is paid.{" "}
+                <Link href="/payments">Buy credits</Link>
+              </p>
+            )}
+          </div>
+        ) : null}
         {heldMarket ? (
           <p className="notice mt-4">
             This job is in a market that is not open for live trading yet.
@@ -256,10 +352,120 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                 {quote.verification_status ? <VerificationBadge status={quote.verification_status} /> : null}
                 <span className="badge badge-muted">{quote.status}</span>
               </div>
-              <h3 className="text-xl mt-3">{quote.business_name}</h3>
+              <h3 className="text-xl mt-3">
+                <Link href={`/tradies/${quote.tradie_id}`}>{quote.business_name}</Link>
+              </h3>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Link href={`/tradies/${quote.tradie_id}`} className="btn btn-ghost">
+                  View provider information
+                </Link>
+                {quote.website_url && quote.website_url.toUpperCase() !== "N/A" ? (
+                  <a href={quote.website_url} className="btn btn-ghost" rel="noreferrer" target="_blank">
+                    Visit website
+                  </a>
+                ) : null}
+              </div>
+              {contactUnlocked ? (
+                <p className="text-sm mt-2">
+                  {quote.contact_phone || "Phone not supplied"}
+                  {quote.contact_email ? ` · ${quote.contact_email}` : ""}
+                </p>
+              ) : isTradie && quote.tradie_id === profile?.id ? (
+                <p className="muted text-sm mt-2">Phone and email unlock for the client after payment.</p>
+              ) : (
+                <p className="muted text-sm mt-2">Phone and email unlock after payment.</p>
+              )}
               <p className="text-2xl mt-2">{moneyForRegion(quote.price, job.region)}</p>
               <p className="muted text-sm">{quote.timeframe} · {stars(quote.rating_avg || 0)}</p>
+              <ul className="mt-3 text-sm grid gap-1">
+                <li>Legal name: {quote.legal_name || "Not supplied"}</li>
+                <li>ABN: {quote.abn || "Not supplied"}</li>
+                <li>
+                  Licence: {quote.licence_type || "Not supplied"}
+                  {quote.licence_number ? ` · ${quote.licence_number}` : ""}
+                </li>
+                <li>
+                  Public and products liability: {quote.public_liability_insurer || "Not supplied"}
+                  {quote.public_liability_policy ? ` · ${quote.public_liability_policy}` : ""}
+                </li>
+                {quote.hbcf_provider || quote.hbcf_policy ? (
+                  <li>
+                    HBCF: {quote.hbcf_provider || "Not supplied"}
+                    {quote.hbcf_policy ? ` · ${quote.hbcf_policy}` : ""}
+                  </li>
+                ) : null}
+                {quote.registration_body || quote.registration_number ? (
+                  <li>
+                    Medical registration: {quote.registration_body || "Not supplied"}
+                    {quote.registration_profession ? ` · ${quote.registration_profession}` : ""}
+                    {quote.registration_number ? ` · ${quote.registration_number}` : ""}
+                  </li>
+                ) : null}
+                {quote.medicare_provider_number ? <li>Medicare provider number: {quote.medicare_provider_number}</li> : null}
+                {quote.qualification_name || quote.qualification_number ? (
+                  <li>
+                    Qualification: {quote.qualification_name || "Not supplied"}
+                    {quote.qualification_institution ? ` · ${quote.qualification_institution}` : ""}
+                    {quote.qualification_number ? ` · ${quote.qualification_number}` : ""}
+                  </li>
+                ) : null}
+                {quote.ndis_screening_number ? <li>NDIS Worker Screening Check: {quote.ndis_screening_number}</li> : null}
+                {quote.wwcc_number ? <li>Working With Children Check: {quote.wwcc_number}</li> : null}
+                {quote.police_check_reference ? <li>National Police Check: {quote.police_check_reference}</li> : null}
+                {quote.white_card_number ? <li>White card: {quote.white_card_number}</li> : null}
+                {quote.arc_licence_number ? <li>ARC licence: {quote.arc_licence_number}</li> : null}
+                {quote.practising_certificate_number ? (
+                  <li>Practising certificate: {quote.practising_certificate_number}</li>
+                ) : null}
+                {quote.tpb_registration_number ? <li>TPB registration: {quote.tpb_registration_number}</li> : null}
+                {quote.afsl_number ? <li>Insurance or financial services licence: {quote.afsl_number}</li> : null}
+                {quote.credit_licence_number ? <li>Credit licence: {quote.credit_licence_number}</li> : null}
+                {quote.rto_number ? <li>RTO or training provider number: {quote.rto_number}</li> : null}
+                {quote.trainer_credential_name || quote.trainer_credential_number ? (
+                  <li>
+                    Trainer credential: {quote.trainer_credential_name || "Not supplied"}
+                    {quote.trainer_credential_number ? ` · ${quote.trainer_credential_number}` : ""}
+                  </li>
+                ) : null}
+                {quote.training_scope ? <li>Training scope: {quote.training_scope}</li> : null}
+                {quote.food_registration_number ? <li>Food registration: {quote.food_registration_number}</li> : null}
+                {quote.professional_indemnity_insurer || quote.professional_indemnity_policy ? (
+                  <li>
+                    Professional indemnity: {quote.professional_indemnity_insurer || "Not supplied"}
+                    {quote.professional_indemnity_policy ? ` · ${quote.professional_indemnity_policy}` : ""}
+                  </li>
+                ) : null}
+              </ul>
+              {quote.logo_url ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={quote.logo_url} alt="" className="mt-3 h-12 w-auto" />
+              ) : null}
               <p className="mt-3 text-sm leading-6">{quote.scope_notes}</p>
+              {quote.form_mode === "own" && quote.own_form_url ? (
+                <p className="mt-2 text-sm">
+                  <a href={quote.own_form_url} rel="noreferrer" target="_blank">
+                    Open the provider’s own quote form
+                  </a>
+                </p>
+              ) : null}
+              {(quote.stage_payments || []).length > 0 ? (
+                <ul className="mt-3 text-sm grid gap-1">
+                  {(quote.stage_payments || []).map((stage) => (
+                    <li key={`${stage.label}-${stage.amount}`} className="flex justify-between gap-3">
+                      <span>
+                        {stage.label}
+                        {stage.due ? ` · ${stage.due}` : ""}
+                      </span>
+                      <span>{moneyForRegion(stage.amount, job.region)}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              <p className="mt-3">
+                <Link href={`/jobs/${job.id}/quotes/${quote.id}`} className="btn btn-ghost">
+                  Open quote form
+                </Link>
+              </p>
               <ul className="mt-3 text-sm grid gap-1">
                 {(quote.line_items || []).map((item) => (
                   <li key={item.label} className="flex justify-between gap-3">
@@ -292,23 +498,72 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
 
       {isTradie && !myQuote && (job.status === "Open" || job.status === "Quoted") ? (
         <form onSubmit={submitQuote} className="card p-6 grid gap-3">
-          <h2 className="text-2xl">Submit an itemised quote</h2>
+          <h2 className="text-2xl">{listingModel === "directory" ? "Respond to this enquiry and quote" : "Accept this lead and quote"}</h2>
+          <p className="notice text-sm leading-6">
+            {quoteLimitCopy || "This job accepts up to 3 quotes unless the client asks for more."}
+          </p>
           {sampleBooking ? (
             <p className="muted text-sm">Sample jobs are never charged.</p>
           ) : (
             <p className="muted text-sm">
-              {unlockCredits === 0
-                ? "Quoting on this ordinary live job is free."
-                : `Unlocking this live lead uses ${unlockCredits} credit${unlockCredits === 1 ? "" : "s"}${
-                    leadUnlocked ? " and this lead is already unlocked" : ""
-                  }. Balance: ${creditBalance ?? 0}.`}{" "}
-              {unlockCredits > 0 ? (
-                <>
-                  <Link href="/payments">Buy credits</Link> if the balance is low.{" "}
-                </>
-              ) : null}
-              Quote amounts are settled directly with the customer.
+              {advertising
+                ? listingModel === "directory"
+                  ? "Business advertising covers unlimited directory enquiries."
+                  : "Business advertising covers unlimited quotes and leads on live jobs."
+                : unlockCredits === 0
+                  ? `This is a Free lead${leadUnlocked ? " and it is already unlocked" : ""}. Balance: ${creditBalance ?? 0}.`
+                  : listingModel === "directory"
+                    ? `Responding to this live enquiry uses ${unlockCredits} credit${unlockCredits === 1 ? "" : "s"}${
+                        leadUnlocked ? " and this enquiry is already unlocked" : ""
+                      }. Balance: ${creditBalance ?? 0}.`
+                    : `Unlocking this live lead uses ${unlockCredits} credit${unlockCredits === 1 ? "" : "s"}${
+                        leadUnlocked ? " and this lead is already unlocked" : ""
+                      }. Balance: ${creditBalance ?? 0}.`}{" "}
+              <Link href="/payments">
+                {listingModel === "directory"
+                  ? "Advertise, pay the connection fee, or buy a credit pack"
+                  : "Advertise, pay per lead, or buy a credit pack"}
+              </Link>{" "}
+              if needed. Quote amounts are settled directly with the customer. Uber Tradies does not take a commission.
             </p>
+          )}
+          <fieldset className="grid gap-2">
+            <legend className="label">Quote form</legend>
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="radio"
+                name="formMode"
+                value="standard"
+                checked={quoteFormMode === "standard"}
+                onChange={() => setQuoteFormMode("standard")}
+              />
+              Standard quote form with logo and business details
+            </label>
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="radio"
+                name="formMode"
+                value="own"
+                checked={quoteFormMode === "own"}
+                onChange={() => setQuoteFormMode("own")}
+              />
+              My own quote form
+            </label>
+          </fieldset>
+          {quoteFormMode === "own" ? (
+            <label className="field">
+              <span>Own quote form address</span>
+              <input
+                className="input"
+                name="ownFormUrl"
+                type="text"
+                inputMode="url"
+                defaultValue={profile?.own_quote_form_url || ""}
+                placeholder="https://example.com/my-quote.pdf"
+              />
+            </label>
+          ) : (
+            <input type="hidden" name="ownFormUrl" value="" />
           )}
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="field">
@@ -324,16 +579,172 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
             <span>Scope notes</span>
             <textarea className="input min-h-24" name="scopeNotes" />
           </label>
+          {jobNeedsHbcf(job.trade_slug, null, 20001, null, {
+            country: job.country,
+            region: job.region,
+            propertyKind: job.property_kind,
+          }) && !job.is_sample ? (
+            <label className="field">
+              <span>
+                {jobNeedsHbcf(
+                  job.trade_slug,
+                  job.budget_min ? Number(job.budget_min) : null,
+                  job.budget_max ? Number(job.budget_max) : null,
+                  null,
+                  { country: job.country, region: job.region, propertyKind: job.property_kind },
+                )
+                  ? "HBCF policy number for this residential job over $20,000"
+                  : "HBCF policy number, required if this residential quote is over $20,000"}
+              </span>
+              <input
+                className="input"
+                name="hbcfPolicy"
+                required={jobNeedsHbcf(
+                  job.trade_slug,
+                  job.budget_min ? Number(job.budget_min) : null,
+                  job.budget_max ? Number(job.budget_max) : null,
+                  null,
+                  { country: job.country, region: job.region, propertyKind: job.property_kind },
+                )}
+                defaultValue={profile?.hbcf_policy || ""}
+                placeholder="Required for residential jobs over $20,000"
+              />
+            </label>
+          ) : (
+            <input type="hidden" name="hbcfPolicy" value={profile?.hbcf_policy || ""} />
+          )}
           <div className="grid gap-3 sm:grid-cols-2">
             <input className="input" name="item1" placeholder="Line item 1" />
             <input className="input" name="amount1" type="number" placeholder="Amount" />
             <input className="input" name="item2" placeholder="Line item 2" />
             <input className="input" name="amount2" type="number" placeholder="Amount" />
+            <input className="input" name="item3" placeholder="Line item 3" />
+            <input className="input" name="amount3" type="number" placeholder="Amount" />
+            <input className="input" name="item4" placeholder="Line item 4" />
+            <input className="input" name="amount4" type="number" placeholder="Amount" />
+          </div>
+          <div className="grid gap-3">
+            <p className="font-semibold">Stage payments</p>
+            <p className="muted text-sm">
+              {quoteNeedsStagePayments(job.payment_schedule, job.budget_max ? Number(job.budget_max) : null)
+                ? "This job uses stage payments. Add at least two stages, such as a deposit and completion. The full amount does not have to be paid at the front. Stage amounts must add up to the quote price."
+                : "Add stage payments if the job is paid in stages rather than one amount. A quote of $20,000 or more needs stage payments."}
+            </p>
+            <div className="grid gap-3 sm:grid-cols-3">
+              <input className="input" name="stage1" placeholder="Deposit" />
+              <input className="input" name="stageAmount1" type="number" placeholder="Amount" />
+              <input className="input" name="stageDue1" placeholder="Due on acceptance" />
+              <input className="input" name="stage2" placeholder="Progress" />
+              <input className="input" name="stageAmount2" type="number" placeholder="Amount" />
+              <input className="input" name="stageDue2" placeholder="Due at progress" />
+              <input className="input" name="stage3" placeholder="Completion" />
+              <input className="input" name="stageAmount3" type="number" placeholder="Amount" />
+              <input className="input" name="stageDue3" placeholder="Due on completion" />
+            </div>
           </div>
           <button className="btn btn-primary" type="submit">
-            Send quote
+            {listingModel === "directory" ? "Respond and send quote" : "Accept lead and send quote"}
           </button>
         </form>
+      ) : null}
+
+      {documents.length > 0 || (isTradie && (job.status === "Booked" || job.status === "In Progress" || job.status === "Completed")) ? (
+        <section className="card p-6 grid gap-4">
+          <h2 className="text-2xl">Contract, stage payments, and invoices</h2>
+          {documents.length === 0 ? <p className="muted">No contract, stage payment, or invoice forms yet.</p> : null}
+          {documents.map((document) => (
+            <article key={document.id} className="border border-[var(--line)] rounded-xl p-4">
+              <p className="font-semibold">
+                {document.kind === "invoice" ? "Invoice" : document.kind === "contract" ? "Contract" : "Stage payment"} ·{" "}
+                {document.document_number}
+              </p>
+              <p className="muted text-sm">{moneyForRegion(document.amount, job.region)}</p>
+              <Link href={`/jobs/${job.id}/documents/${document.id}`} className="btn btn-ghost mt-3">
+                Open form
+              </Link>
+            </article>
+          ))}
+          {isTradie && (job.status === "Booked" || job.status === "In Progress" || job.status === "Completed") ? (
+            <form
+              className="grid gap-3"
+              onSubmit={async (event) => {
+                event.preventDefault();
+                const form = new FormData(event.currentTarget);
+                const res = await fetch(`/api/jobs/${jobId}/documents`, {
+                  method: "POST",
+                  headers: { "content-type": "application/json" },
+                  body: JSON.stringify({
+                    kind: form.get("kind"),
+                    amount: form.get("amount"),
+                    notes: form.get("notes"),
+                    stages: [
+                      { label: form.get("docStage1"), amount: form.get("docStageAmount1"), due: form.get("docStageDue1") },
+                      { label: form.get("docStage2"), amount: form.get("docStageAmount2"), due: form.get("docStageDue2") },
+                      { label: form.get("docStage3"), amount: form.get("docStageAmount3"), due: form.get("docStageDue3") },
+                    ],
+                  }),
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                  setError(data.error || "Could not issue that form");
+                  return;
+                }
+                setNotice("Form issued on the website.");
+                await load();
+              }}
+            >
+              <label className="field">
+                <span>Form</span>
+                <select className="input" name="kind" defaultValue="contract">
+                  <option value="contract">Fair Trading home building contract</option>
+                  <option value="stage_payment">Stage payment form</option>
+                  <option value="invoice">Invoice form</option>
+                </select>
+              </label>
+              <label className="field">
+                <span>Amount ({currency})</span>
+                <input className="input" name="amount" type="number" min={1} required />
+              </label>
+              <div className="grid gap-3 sm:grid-cols-3">
+                <input className="input" name="docStage1" placeholder="Deposit" />
+                <input className="input" name="docStageAmount1" type="number" placeholder="Amount" />
+                <input className="input" name="docStageDue1" placeholder="Due" />
+                <input className="input" name="docStage2" placeholder="Progress" />
+                <input className="input" name="docStageAmount2" type="number" placeholder="Amount" />
+                <input className="input" name="docStageDue2" placeholder="Due" />
+                <input className="input" name="docStage3" placeholder="Completion" />
+                <input className="input" name="docStageAmount3" type="number" placeholder="Amount" />
+                <input className="input" name="docStageDue3" placeholder="Due" />
+              </div>
+              <p className="muted text-sm leading-6">
+                The Fair Trading home building contract is the default. It records the parties, licence, scope, price,
+                and any stage payments, and it is meant to be fair for the client and the contractor. Large residential
+                jobs need that contract before work starts. Uber Tradies is not a party to the contract.
+              </p>
+              <textarea className="input min-h-20" name="notes" placeholder="Notes for the client" />
+              <button className="btn btn-primary" type="submit">
+                Issue form on the website
+              </button>
+            </form>
+          ) : null}
+        </section>
+      ) : null}
+
+      {isCustomer || isTradie ? (
+        <section className="card p-6 grid gap-3">
+          <h2 className="text-2xl">Insurance and finance</h2>
+          <p className="leading-7">{INSURANCE_REFERRAL_NOTICE}</p>
+          <p className="leading-7">{FINANCE_REFERRAL_NOTICE}</p>
+          <p className="muted text-sm leading-6">{REFERRAL_COMMISSION_NOTICE}</p>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/insurance" className="btn btn-primary">
+              Insurance
+            </Link>
+            <Link href="/finance" className="btn btn-ghost">
+              Finance
+            </Link>
+          </div>
+        </section>
       ) : null}
 
       {threadId ? (

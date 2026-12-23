@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { SampleBadge, StatusBadge } from "@/components/Badges";
+import { FreeLeadBadge, SampleBadge, StatusBadge } from "@/components/Badges";
 import { tradeName } from "@/lib/constants";
 import { moneyRange } from "@/lib/format";
 import type { Job, TradieProfile } from "@/lib/types";
@@ -12,6 +12,9 @@ export default function TradieJobsPage() {
   const router = useRouter();
   const [jobs, setJobs] = useState<Job[]>([]);
   const [profile, setProfile] = useState<TradieProfile | null>(null);
+  const [advertising, setAdvertising] = useState(false);
+  const [leadCredits, setLeadCredits] = useState(0);
+  const [listingModel, setListingModel] = useState<"trade" | "directory">("trade");
   const [error, setError] = useState("");
   const [ready, setReady] = useState(false);
 
@@ -38,6 +41,9 @@ export default function TradieJobsPage() {
       }
       setJobs(jobsData.jobs || []);
       setProfile(jobsData.profile || null);
+      setAdvertising(Boolean(jobsData.advertising));
+      setLeadCredits(typeof jobsData.leadCredits === "number" ? jobsData.leadCredits : 0);
+      setListingModel(jobsData.listingModel === "directory" ? "directory" : "trade");
       setReady(true);
     }
     load().catch(() => {
@@ -53,29 +59,65 @@ export default function TradieJobsPage() {
 
   return (
     <div className="shell py-10">
-      <h1 className="text-4xl">Open job requests</h1>
-      <p className="muted mt-2">
-        Matching live job and training requests for your categories and service areas. Sample jobs are synthetic and never charged. Ordinary quotes are free. Job payments are settled directly with the customer.
+      <h1 className="text-4xl">{listingModel === "directory" ? "Client enquiries" : "Job leads"}</h1>
+      <p className="muted mt-2 leading-7">
+        {listingModel === "directory"
+          ? "Professional listings and other non-trade providers use a directory model in every region, including Australia. Clients find the listing, then send an enquiry. Review the enquiry, then respond and quote."
+          : "Matching leads for tradies, tradesmen, and builders in your categories and service areas, in Australia and every other live region. Review the job, then accept the lead and quote. Each lead can be accepted by up to 3 businesses unless the client asks for more."}{" "}
+        {advertising
+          ? " Business advertising covers unlimited leads."
+          : listingModel === "directory"
+            ? ` Responding to a live enquiry uses ${leadCredits} credit${leadCredits === 1 ? "" : "s"}, paid as a connection fee or from a credit pack.`
+            : ` Accepting a live lead uses ${leadCredits} credit${leadCredits === 1 ? "" : "s"}, paid per lead or from a credit pack.`}{" "}
+        Uber Tradies does not take a commission on the job. Sample jobs are never charged.
+      </p>
+      <p className="mt-3 text-sm">
+        <Link href="/payments">
+          {listingModel === "directory"
+            ? "Directory listing, advertising, connection fees, or credit packs"
+            : "Membership, advertising, pay per lead, or credit packs"}
+        </Link>
       </p>
       <div className="mt-4 flex gap-3">
         <Link href="/tradie/jobs" className="btn btn-forest">
-          Matching jobs
+          {listingModel === "directory" ? "Matching enquiries" : "Matching jobs"}
         </Link>
       </div>
       {error ? <p className="notice mt-6">{error}</p> : null}
       {ready && !profile ? <p className="notice mt-6">Create your profile so matching can use your categories and regions.</p> : null}
       <div className="grid gap-3 mt-6">
         {jobs.map((job) => (
-          <Link key={job.id} href={`/jobs/${job.id}`} className="card p-4 no-underline">
+          <article key={job.id} className="card p-4">
             <div className="flex gap-2 mb-1">
               <SampleBadge show={job.is_sample} />
               <StatusBadge status={job.status} />
+              <FreeLeadBadge show={!job.is_sample && job.lead_credits === 0} />
             </div>
             <p className="font-semibold">{job.title}</p>
             <p className="muted text-sm">
-              {tradeName(job.trade_slug)} · {job.suburb}, {job.region} · {moneyRange(job.budget_min, job.budget_max, job.region)}
+              {tradeName(job.trade_slug)} · {job.suburb}, {job.region} ·{" "}
+              {job.property_kind === "commercial" ? "Commercial" : "Residential"} ·{" "}
+              {job.payment_schedule === "stages" ? "Stage payments" : "One payment"} ·{" "}
+              {moneyRange(job.budget_min, job.budget_max, job.region)}
             </p>
-          </Link>
+            <p className="muted text-sm mt-1">
+              Up to {job.max_quotes ?? 3} quotes
+              {typeof job.quote_count === "number" ? ` · ${job.quote_count} received` : ""}
+              {typeof job.lead_credits === "number"
+                ? job.lead_credits === 0
+                  ? " · Free lead"
+                  : ` · ${job.lead_credits} credit${job.lead_credits === 1 ? "" : "s"} to ${listingModel === "directory" ? "respond" : "accept"}`
+                : ""}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Link href={`/jobs/${job.id}`} className="btn btn-primary">
+                Open job
+              </Link>
+              <Link href={`/clients/${job.customer_id}`} className="btn btn-ghost">
+                View client information
+              </Link>
+            </div>
+          </article>
         ))}
       </div>
     </div>

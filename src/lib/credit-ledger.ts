@@ -1,9 +1,11 @@
 import {
+  ADVERTISING_PLAN,
+  advertisingAmountCents,
   creditPack,
   packAmountCents,
   stripeCurrency,
+  type CheckoutProductId,
   type CreditCurrency,
-  type CreditPackId,
 } from "./credits";
 import { sql, sqlOne, withTransaction } from "./db";
 import { paymentIntentId, retrieveCheckoutSession, stripeConfigured } from "./stripe";
@@ -65,6 +67,14 @@ export async function hasPaidCreditPack(userId: string): Promise<boolean> {
   return Boolean(row);
 }
 
+export async function hasBusinessAdvertising(userId: string): Promise<boolean> {
+  const row = await sqlOne<{ id: string }>(
+    `select id from credit_purchases where user_id = $1 and pack_id = $2 and status = 'paid' limit 1`,
+    [userId, ADVERTISING_PLAN.id],
+  );
+  return Boolean(row);
+}
+
 export async function getCreditBalance(userId: string): Promise<number> {
   const row = await sqlOne<{ n: string }>(
     `select coalesce(sum(delta_credits), 0)::text as n from credit_ledger where user_id = $1`,
@@ -90,16 +100,23 @@ export async function hasLeadUnlock(jobId: string, userId: string): Promise<bool
 
 export async function createPendingPurchase(input: {
   userId: string;
-  packId: CreditPackId;
+  packId: CheckoutProductId;
   currency: CreditCurrency;
 }): Promise<CreditPurchase> {
-  const pack = creditPack(input.packId);
-  if (!pack) throw new Error("Unknown credit pack.");
+  const advertising = input.packId === ADVERTISING_PLAN.id;
+  const pack = advertising ? null : creditPack(input.packId);
+  if (!advertising && !pack) throw new Error("Unknown credit pack.");
   const purchase = await sqlOne<CreditPurchase>(
     `insert into credit_purchases (user_id, pack_id, credits, amount_cents, currency)
      values ($1, $2, $3, $4, $5)
      returning *`,
-    [input.userId, pack.id, pack.credits, packAmountCents(pack), stripeCurrency(input.currency)],
+    [
+      input.userId,
+      advertising ? ADVERTISING_PLAN.id : pack!.id,
+      advertising ? 0 : pack!.credits,
+      advertising ? advertisingAmountCents() : packAmountCents(pack!),
+      stripeCurrency(input.currency),
+    ],
   );
   if (!purchase) throw new Error("Could not start credit checkout.");
   return purchase;
@@ -144,14 +161,16 @@ export async function fulfillCreditPurchase(
        where id = $1`,
       [purchase.id, sessionId, paymentIntent],
     );
-    await query(
-      `insert into credit_ledger (user_id, delta_credits, reason, reference_type, reference_id)
-       values ($1, $2, 'credit_pack_purchase', 'credit_purchase', $3)
-       on conflict (user_id, reference_type, reference_id)
-       where reference_type is not null and reference_id is not null
-       do nothing`,
-      [purchase.user_id, purchase.credits, purchase.id],
-    );
+    if (purchase.credits > 0) {
+      await query(
+        `insert into credit_ledger (user_id, delta_credits, reason, reference_type, reference_id)
+         values ($1, $2, 'credit_pack_purchase', 'credit_purchase', $3)
+         on conflict (user_id, reference_type, reference_id)
+         where reference_type is not null and reference_id is not null
+         do nothing`,
+        [purchase.user_id, purchase.credits, purchase.id],
+      );
+    }
     return (await query<CreditPurchase>(`select * from credit_purchases where id = $1`, [purchase.id]))[0] ?? null;
   });
 }
