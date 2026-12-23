@@ -1,12 +1,12 @@
 import {
   ADVERTISING_PLAN,
-  advertisingAmountCents,
   creditPack,
-  packAmountCents,
   stripeCurrency,
   type CheckoutProductId,
   type CreditCurrency,
 } from "./credits";
+import { convertAudAmount, type FxTable } from "./fx/convert";
+import { fallbackFxTable } from "./fx/rates";
 import { sql, sqlOne, withTransaction } from "./db";
 import { paymentIntentId, retrieveCheckoutSession, stripeConfigured } from "./stripe";
 
@@ -17,6 +17,10 @@ export type CreditPurchase = {
   credits: number;
   amount_cents: number;
   currency: string;
+  base_amount_aud?: number | string | null;
+  fx_rate?: number | string | null;
+  fx_as_of?: string | null;
+  fx_source?: string | null;
   status: "pending" | "paid" | "failed" | "cancelled";
   stripe_session_id: string | null;
   stripe_payment_intent: string | null;
@@ -102,20 +106,27 @@ export async function createPendingPurchase(input: {
   userId: string;
   packId: CheckoutProductId;
   currency: CreditCurrency;
+  fx?: FxTable;
 }): Promise<CreditPurchase> {
   const advertising = input.packId === ADVERTISING_PLAN.id;
   const pack = advertising ? null : creditPack(input.packId);
   if (!advertising && !pack) throw new Error("Unknown credit pack.");
+  const baseAmount = advertising ? ADVERTISING_PLAN.amount : pack!.amount;
+  const quote = convertAudAmount(baseAmount, input.currency, input.fx ?? fallbackFxTable());
   const purchase = await sqlOne<CreditPurchase>(
-    `insert into credit_purchases (user_id, pack_id, credits, amount_cents, currency)
-     values ($1, $2, $3, $4, $5)
+    `insert into credit_purchases (user_id, pack_id, credits, amount_cents, currency, base_amount_aud, fx_rate, fx_as_of, fx_source)
+     values ($1, $2, $3, $4, $5, $6, $7, $8, $9)
      returning *`,
     [
       input.userId,
       advertising ? ADVERTISING_PLAN.id : pack!.id,
       advertising ? 0 : pack!.credits,
-      advertising ? advertisingAmountCents() : packAmountCents(pack!),
+      quote.stripeAmount,
       stripeCurrency(input.currency),
+      quote.baseAmount,
+      quote.rate,
+      quote.asOf,
+      quote.source,
     ],
   );
   if (!purchase) throw new Error("Could not start credit checkout.");

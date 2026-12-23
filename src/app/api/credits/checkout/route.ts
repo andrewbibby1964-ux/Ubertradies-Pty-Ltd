@@ -8,13 +8,13 @@ import {
 } from "@/lib/credit-ledger";
 import {
   ADVERTISING_PLAN,
-  advertisingAmountCents,
   creditPack,
   isCheckoutProductId,
   isCreditCurrency,
-  packAmountCents,
   stripeCurrency,
 } from "@/lib/credits";
+import { convertAudAmount } from "@/lib/fx/convert";
+import { getDailyFxRates } from "@/lib/fx/rates";
 import {
   appOrigin,
   createCreditCheckoutSession,
@@ -38,16 +38,18 @@ export async function POST(request: Request) {
     const packId = typeof body?.packId === "string" ? body.packId : "";
     const currencyRaw = typeof body?.currency === "string" ? body.currency.toUpperCase() : "AUD";
     if (!isCheckoutProductId(packId)) return jsonError("Choose a credit pack or business advertising.");
-    if (!isCreditCurrency(currencyRaw)) return jsonError("Credit packs are sold in AUD or NZD.");
+    if (!isCreditCurrency(currencyRaw)) return jsonError("Choose a Stripe-supported payment currency.");
 
     const advertising = packId === ADVERTISING_PLAN.id;
     const pack = advertising ? null : creditPack(packId);
     if (!advertising && !pack) return jsonError("Choose a credit pack.");
 
+    const fx = await getDailyFxRates();
     const purchase = await createPendingPurchase({
       userId: user.id,
       packId,
       currency: currencyRaw,
+      fx,
     });
 
     if (purchase.stripe_session_id) {
@@ -57,7 +59,12 @@ export async function POST(request: Request) {
           await confirmCreditCheckoutSession(existing.id, user.id);
           return jsonError("This credit pack is already paid.", 409);
         }
-        if (existing.status === "open" && existing.url) {
+        if (
+          existing.status === "open" &&
+          existing.url &&
+          existing.currency === stripeCurrency(currencyRaw) &&
+          existing.amount_total === purchase.amount_cents
+        ) {
           return jsonOk({ url: existing.url, purchaseId: purchase.id, reused: true });
         }
       } catch {
@@ -66,6 +73,7 @@ export async function POST(request: Request) {
       await expireCheckoutSession(purchase.stripe_session_id);
     }
 
+    const quote = convertAudAmount(advertising ? ADVERTISING_PLAN.amount : pack!.amount, currencyRaw, fx);
     let session;
     try {
       session = await createCreditCheckoutSession({
@@ -73,9 +81,12 @@ export async function POST(request: Request) {
         packId,
         packName: advertising ? ADVERTISING_PLAN.name : pack!.name,
         credits: advertising ? 0 : pack!.credits,
-        amountCents: advertising ? advertisingAmountCents() : packAmountCents(pack!),
+        amountCents: quote.stripeAmount,
         currency: stripeCurrency(currencyRaw),
         origin: appOrigin(request),
+        baseAmountAud: quote.baseAmount,
+        fxRate: quote.rate,
+        fxAsOf: quote.asOf,
       });
     } catch {
       await cancelPendingPurchase(purchase.id);
