@@ -31,6 +31,24 @@ export function StartingGate() {
         {t("startGateTitle")}
       </h2>
       <p className="muted mt-2 max-w-3xl leading-7">{t("startGateLead")}</p>
+      <div className="mt-5">
+        <h3 className="text-2xl">{t("easyStartTitle")}</h3>
+        <p className="muted mt-2 max-w-3xl leading-7">{t("easyStartLead")}</p>
+        <ol className="mt-4 grid gap-3 md:grid-cols-3">
+          <li className="card p-4">
+            <p className="text-sm font-semibold text-[var(--forest)]">1</p>
+            <p className="mt-1 font-semibold">{t("easyStepLanguage")}</p>
+          </li>
+          <li className="card p-4">
+            <p className="text-sm font-semibold text-[var(--forest)]">2</p>
+            <p className="mt-1 font-semibold">{t("easyStepChoose")}</p>
+          </li>
+          <li className="card p-4">
+            <p className="text-sm font-semibold text-[var(--forest)]">3</p>
+            <p className="mt-1 font-semibold">{t("easyStepDetails")}</p>
+          </li>
+        </ol>
+      </div>
       <div className="card panel-forest mt-4 p-5">
         <h3 className="text-2xl">{t("gateIndependentTitle")}</h3>
         <p className="mt-2 leading-7 opacity-90">{t("gateIndependentBody")}</p>

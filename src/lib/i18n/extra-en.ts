@@ -490,6 +490,15 @@ export const extraEn = {
   requestQuoteOrService: "Request a quote or sign up for a service",
   gateIndependentTitle: "Everyone is independent",
   gateIndependentBody: "Everyone on Uber Tradies is independent. Customers choose who they hire. Workers choose who they work for, where they work, and the conditions that suit them. The work must be legal.",
+  navMenu: "Menu",
+  navCloseMenu: "Close menu",
+  easyHeroTitle: "Work, or get work done, anywhere",
+  easyHeroLead: "Choose your language. Then say if you need workers or you need work. Everyone is independent. The work must be legal.",
+  easyStartTitle: "Start in three taps",
+  easyStartLead: "Anyone in the world can use this site. Pick a language, choose a path, and add your details.",
+  easyStepLanguage: "Choose your language",
+  easyStepChoose: "Say if you need workers or work",
+  easyStepDetails: "Add your details and start",
 } as const;
 
 export type ExtraMessageKey = keyof typeof extraEn;
