@@ -63,7 +63,7 @@ type AlertRecipient = {
 
 async function sendEmail(to: string, subject: string, text: string): Promise<{ status: "sent" | "queued" | "failed"; detail: string }> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
-  const from = process.env.JOB_ALERT_FROM_EMAIL?.trim() || "Uber Tradies <ubertradies@gmail.com>";
+  const from = process.env.JOB_ALERT_FROM_EMAIL?.trim() || "Uber Tradies <operations@ubertradies.org>";
   if (!apiKey) return { status: "queued", detail: "Email provider is not connected. The alert was recorded." };
   try {
     const response = await fetch("https://api.resend.com/emails", {

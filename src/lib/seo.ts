@@ -25,6 +25,7 @@ export const PUBLIC_SITEMAP_PATHS = [
   "/terms",
   "/privacy",
   "/legal-identification",
+  "/contact",
   "/building-contracts",
   "/insurance",
   "/finance",
@@ -140,6 +141,7 @@ export function homepageJsonLd() {
         legalName: OPERATOR.legalName,
         url: SITE_URL,
         email: OPERATOR.contactEmail,
+        telephone: OPERATOR.phone,
         areaServed: "Worldwide",
         identifier: [
           { "@type": "PropertyValue", "name": "ABN", value: OPERATOR.abn },

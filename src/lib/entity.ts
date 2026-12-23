@@ -3,8 +3,16 @@ export const OPERATOR = {
   abn: "72 702 459 256",
   acn: "702 459 256",
   brand: "Uber Tradies",
-  contactEmail: "ubertradies@gmail.com",
-  backupEmail: "andybibby@ubertradies.org",
+  contactEmail: "enquiries@ubertradies.org",
+  phone: "+61 420 112 731",
+  phoneTel: "+61420112731",
+  emails: {
+    enquiries: "enquiries@ubertradies.org",
+    help: "help@ubertradies.org",
+    support: "support@ubertradies.org",
+    operations: "operations@ubertradies.org",
+    owner: "andybibby@ubertradies.org",
+  },
   abrUrl: "https://abr.business.gov.au/ABN/View?abn=72702459256",
 } as const;
 

@@ -532,6 +532,14 @@ export const extraEn = {
   guideWorkStep3: "Open matching jobs.",
   guideWorkStep4: "Quote only the jobs you want.",
   guideNextBody: "After you start, the same guide can point you to training, licensing information, insurance, and finance. Uber Tradies does not issue licences, enrol students, lend money, or insure the work. You choose the next step.",
+  administrationLabel: "Administration",
+  enquiriesLabel: "Enquiries",
+  helpLabel: "Help",
+  supportLabel: "Support",
+  administrationOperationsLabel: "Administration & Operations",
+  directOwnerLabel: "Direct / Owner",
+  contactPageTitle: "Contact",
+  contactPageLead: "Official Uber Tradies contacts for enquiries, help, support, administration and operations, and the owner.",
 } as const;
 
 export type ExtraMessageKey = keyof typeof extraEn;

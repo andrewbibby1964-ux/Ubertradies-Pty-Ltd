@@ -8,11 +8,11 @@ export function ContactBar() {
   return (
     <div className="border-b border-[var(--line)] bg-[var(--sand)]">
       <div className="shell py-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-        <span className="font-semibold">{t("contactLabel")}</span>
-        <a href={`mailto:${OPERATOR.contactEmail}`}>{OPERATOR.contactEmail}</a>
-        <span className="muted">
-          {t("backupContact")}: <a href={`mailto:${OPERATOR.backupEmail}`}>{OPERATOR.backupEmail}</a>
-        </span>
+        <span className="font-semibold">{t("enquiriesLabel")}</span>
+        <a href={`tel:${OPERATOR.phoneTel}`}>{OPERATOR.phone}</a>
+        <a href={`mailto:${OPERATOR.emails.enquiries}`}>{OPERATOR.emails.enquiries}</a>
+        <span className="font-semibold">{t("administrationOperationsLabel")}</span>
+        <a href={`mailto:${OPERATOR.emails.operations}`}>{OPERATOR.emails.operations}</a>
       </div>
     </div>
   );

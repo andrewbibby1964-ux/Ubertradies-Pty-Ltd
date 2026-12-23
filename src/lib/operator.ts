@@ -8,5 +8,6 @@ export async function isOperator(source?: IdentityRequest): Promise<boolean> {
   const identity = await getIdentity(source ?? (await headers()));
   if (!identity.verified || identity.kind !== "person") return false;
   if (identity.userId === OWNER_USER_ID) return true;
-  return identity.email.toLowerCase() === OPERATOR.contactEmail;
+  const email = identity.email.toLowerCase();
+  return email === OPERATOR.emails.operations || email === OPERATOR.emails.owner;
 }
