@@ -17,6 +17,7 @@ export function SiteFooter() {
           </p>
           <p className="muted text-sm leading-6">{`ACN ${OPERATOR.acn}`}</p>
           <p className="muted mt-2 text-sm leading-6">{t("footerTagline")}</p>
+          <p className="muted mt-2 text-sm leading-6">{t("guideLead")}</p>
         </div>
         <nav className="text-sm grid gap-2" aria-label="Footer">
           <Link href="/tradies">{t("navFindProviders")}</Link>

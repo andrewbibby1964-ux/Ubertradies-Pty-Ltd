@@ -25,6 +25,9 @@ export default function PathwaysPage() {
       <p className="muted mt-3 max-w-3xl leading-7">
         <T k="pathwaysLead" />
       </p>
+      <p className="notice mt-4 max-w-3xl leading-7">
+        <T k="guideLead" />
+      </p>
       <p className="mt-3">
         <Link href="/readiness">
           <T k="openReadinessPathways" />

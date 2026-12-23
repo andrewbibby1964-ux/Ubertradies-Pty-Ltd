@@ -33,11 +33,46 @@ export function StartingGate() {
   const { t } = useI18n();
   return (
     <section className="shell py-8" id="starting-gate" aria-labelledby="starting-gate-heading">
-      <p className="badge badge-ok">{t("heroOpenGate")}</p>
+      <div className="flex flex-wrap gap-2">
+        <p className="badge badge-ok">{t("heroOpenGate")}</p>
+        <p className="badge badge-muted">{t("guideBadge")}</p>
+      </div>
       <h2 id="starting-gate-heading" className="text-3xl mt-3">
         {t("startGateTitle")}
       </h2>
       <p className="muted mt-2 max-w-3xl leading-7">{t("startGateLead")}</p>
+      <div className="mt-5" id="pathway-guide">
+        <h3 className="text-2xl">{t("guideTitle")}</h3>
+        <p className="muted mt-2 max-w-3xl leading-7">{t("guideLead")}</p>
+        <div className="mt-4 grid gap-3 md:grid-cols-2">
+          <article className="card p-5">
+            <h4 className="text-xl">{t("guideNeedWorkersTitle")}</h4>
+            <p className="muted text-sm mt-2 leading-6">{t("guideNeedWorkersBody")}</p>
+            <ol className="mt-3 grid list-decimal gap-2 pl-5 text-sm leading-6">
+              <li>{t("guideWorkersStep1")}</li>
+              <li>{t("guideWorkersStep2")}</li>
+              <li>{t("guideWorkersStep3")}</li>
+              <li>{t("guideWorkersStep4")}</li>
+            </ol>
+          </article>
+          <article className="card p-5">
+            <h4 className="text-xl">{t("guideNeedWorkTitle")}</h4>
+            <p className="muted text-sm mt-2 leading-6">{t("guideNeedWorkBody")}</p>
+            <ol className="mt-3 grid list-decimal gap-2 pl-5 text-sm leading-6">
+              <li>{t("guideWorkStep1")}</li>
+              <li>{t("guideWorkStep2")}</li>
+              <li>{t("guideWorkStep3")}</li>
+              <li>{t("guideWorkStep4")}</li>
+            </ol>
+          </article>
+        </div>
+        <p className="notice mt-4 leading-7">{t("guideNextBody")}</p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Link href="/how-it-works" className="btn btn-ghost">{t("guideHowCta")}</Link>
+          <Link href="/pathways" className="btn btn-ghost">{t("guidePathwaysCta")}</Link>
+          <Link href="/readiness" className="btn btn-ghost">{t("guideReadinessCta")}</Link>
+        </div>
+      </div>
       <div className="mt-5">
         <h3 className="text-2xl">{t("easyStartTitle")}</h3>
         <p className="muted mt-2 max-w-3xl leading-7">{t("easyStartLead")}</p>

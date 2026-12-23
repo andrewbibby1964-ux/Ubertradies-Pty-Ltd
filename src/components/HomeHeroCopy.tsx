@@ -12,6 +12,7 @@ export function HomeHeroCopy() {
       <div className="mb-4 flex flex-wrap gap-2">
         <p className="badge badge-ok">{t("heroBadge")}</p>
         <p className="badge badge-info">{t("gateIndependentTitle")}</p>
+        <p className="badge badge-muted">{t("guideBadge")}</p>
       </div>
       <h1 className="text-4xl md:text-6xl leading-[1.05]">{t("easyHeroTitle")}</h1>
       <p className="mt-5 text-lg muted max-w-2xl leading-8">{t("easyHeroLead")}</p>

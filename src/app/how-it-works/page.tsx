@@ -30,6 +30,9 @@ export default function HowItWorksPage() {
       <p className="muted mt-2 max-w-3xl leading-7">
         <T k="howItWorksLead" />
       </p>
+      <p className="notice mt-4 max-w-3xl leading-7">
+        <T k="guideLead" />
+      </p>
       <div className="notice mt-6">
         <T k="liveTradingBody" />
       </div>

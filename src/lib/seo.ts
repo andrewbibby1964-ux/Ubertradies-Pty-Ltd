@@ -8,7 +8,7 @@ export const SITE_LAST_MODIFIED = "2026-12-23";
 export const HOME_TITLE =
   "Uber Tradies — local and international marketplace for trades, labour, training and professional services";
 export const HOME_DESCRIPTION =
-  "Uber Tradies is the local and international marketplace for trades, labour, training and professional services, operated by UBERTRADIES PTY LTD (ABN 72 702 459 256). Find local providers in every city and region, or post international and cross-border work worldwide. Providers self-declare credentials. Stripe Checkout collects platform credits. Job settlements stay off-platform.";
+  "Uber Tradies is a pathway and a guide, and the local and international marketplace for trades, labour, training and professional services, operated by UBERTRADIES PTY LTD (ABN 72 702 459 256). Find local providers in every city and region, or post international and cross-border work worldwide. Providers self-declare credentials. Stripe Checkout collects platform credits. Job settlements stay off-platform.";
 
 export const PUBLIC_SITEMAP_PATHS = [
   "/",
