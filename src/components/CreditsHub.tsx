@@ -170,10 +170,7 @@ export function CreditsHub({
       <section className="card p-6">
         <h2 className="text-2xl">{t("feeSchedule")}</h2>
         <p className="muted mt-2 leading-7">
-          {t("feeScheduleLead", { currency })} {t("oneCreditIs", { price: formatAud(5) })}{" "}
-          If an open live job has received no quotes for more than 7 days, its lead unlock or quote credit cost drops by 1
-          credit per full day after day 7 until it becomes a Free lead. Jobs with at least one quote keep the standard
-          credit price.
+          {t("feeScheduleLead", { currency })} {t("oneCreditIs", { price: formatAud(5) })} {t("leadPriceDecay")}
         </p>
         <div className="mt-4 grid gap-3">
           {FEE_TIERS.map((tier) => (

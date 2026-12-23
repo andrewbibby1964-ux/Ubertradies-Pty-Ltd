@@ -61,7 +61,7 @@ export function SiteHeader() {
 
   return (
     <header className="border-b border-[var(--line)] bg-[rgba(255,253,249,0.92)] backdrop-blur sticky top-0 z-30">
-      <div className={`shell flex flex-col ${authPage ? "py-2 gap-2" : "py-3 gap-3"}`}>
+      <div className={`shell flex flex-col ${authPage ? "py-2 gap-2" : "py-2 gap-2"}`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Link href="/" className="flex min-w-0 items-center gap-2 no-underline">
             <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--ink)] text-[var(--copper)] font-bold">
@@ -69,7 +69,7 @@ export function SiteHeader() {
             </span>
             <span className="min-w-0">
               <span className="display block text-lg leading-none">Uber Tradies</span>
-              <span className="hidden text-xs muted sm:inline">UBERTRADIES PTY LTD</span>
+              <span className="block text-xs muted">UBERTRADIES PTY LTD</span>
             </span>
           </Link>
           <nav className="hidden xl:flex items-center gap-3 text-sm font-medium" aria-label="Primary">
@@ -115,13 +115,16 @@ export function SiteHeader() {
           </div>
         </div>
         <div className={`flex flex-col gap-2 md:flex-row md:items-center md:justify-between${authPage ? " hidden" : ""}`}>
-          <nav className="flex xl:hidden flex-wrap gap-3 text-sm font-medium" aria-label="Primary mobile">
-            {links.map((link) => (
-              <Link key={link.href} href={link.href}>
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+          <details className="xl:hidden">
+            <summary className="btn btn-ghost !py-1.5 !px-3 text-sm cursor-pointer">{t("menu")}</summary>
+            <nav className="mt-2 flex flex-wrap gap-3 text-sm font-medium" aria-label="Primary mobile">
+              {links.map((link) => (
+                <Link key={link.href} href={link.href}>
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          </details>
           <div className="flex flex-wrap items-center gap-2">
             {(!user || user.isDemo) && !authPage ? <DemoSwitcher currentRole={user?.role} /> : null}
             {!authPage ? <PartnersMenu /> : null}

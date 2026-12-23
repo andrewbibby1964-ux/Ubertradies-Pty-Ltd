@@ -9,7 +9,7 @@ import { CustomerInformationForm } from "@/components/CustomerInformationForm";
 import { DemoVideos } from "@/components/DemoVideos";
 import { RecommendationsBoard } from "@/components/RecommendationsBoard";
 import { StartingPoints } from "@/components/StartingPoints";
-import { FamilyCopy, GroupLabel, TradeLabel } from "@/components/CatalogLabel";
+import { FamilyCopy, GroupLabel, MarketBlurb, TradeLabel } from "@/components/CatalogLabel";
 import { T } from "@/components/T";
 import { TradieCard } from "@/components/TradieCard";
 import {
@@ -311,7 +311,9 @@ export default async function HomePage() {
             >
               <p className="text-sm font-semibold text-[var(--forest)]">NZ · NZD</p>
               <h3 className="text-xl mt-1">{market.region}</h3>
-              <p className="muted text-sm mt-2">{market.blurb}</p>
+              <p className="muted text-sm mt-2">
+                <MarketBlurb region={market.region} fallback={market.blurb} />
+              </p>
             </Link>
           ))}
         </div>

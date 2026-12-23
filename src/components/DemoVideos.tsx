@@ -36,7 +36,7 @@ export function DemoVideos() {
       <p className="muted mt-2 max-w-3xl leading-7">
         <T k="demoVideosLead" />
       </p>
-      <div className="grid-cards mt-5">
+      <div className="mt-5 grid gap-4 md:grid-cols-2">
         {DEMOS.map((demo) => (
           <article key={demo.id} className="card p-4">
             <h3 className="text-xl">
