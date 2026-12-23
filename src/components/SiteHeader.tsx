@@ -21,6 +21,7 @@ export function SiteHeader() {
   const authPage = pathname === "/login" || pathname === "/register";
   const [user, setUser] = useState<HeaderUser | null>(null);
   const [operator, setOperator] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -46,6 +47,10 @@ export function SiteHeader() {
     };
   }, [pathname]);
 
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
   const links = [
     { href: "/tradies", label: t("navFindProviders") },
     { href: "/markets", label: t("navMarkets") },
@@ -61,7 +66,7 @@ export function SiteHeader() {
 
   return (
     <header className="border-b border-[var(--line)] bg-[rgba(255,253,249,0.92)] backdrop-blur sticky top-0 z-30">
-      <div className={`shell flex flex-col ${authPage ? "py-2 gap-2" : "py-3 gap-3"}`}>
+      <div className={`shell flex flex-col ${authPage ? "py-2 gap-2" : "py-2 gap-2"}`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Link href="/" className="flex min-w-0 items-center gap-2 no-underline">
             <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--ink)] text-[var(--copper)] font-bold">
@@ -69,7 +74,7 @@ export function SiteHeader() {
             </span>
             <span className="min-w-0">
               <span className="display block text-lg leading-none">Uber Tradies</span>
-              <span className="hidden text-xs muted sm:inline">UBERTRADIES PTY LTD</span>
+              <span className="block text-xs muted">UBERTRADIES PTY LTD</span>
             </span>
           </Link>
           <nav className="hidden xl:flex items-center gap-3 text-sm font-medium" aria-label="Primary">
@@ -80,6 +85,16 @@ export function SiteHeader() {
             ))}
           </nav>
           <div className="flex min-w-0 flex-wrap items-center justify-end gap-1.5 sm:gap-2">
+            <span className="xl:hidden">
+              <button
+                type="button"
+                className="btn btn-ghost !py-1.5 !px-3 text-sm"
+                aria-expanded={menuOpen}
+                onClick={() => setMenuOpen((open) => !open)}
+              >
+                {t("menu")}
+              </button>
+            </span>
             <LanguageSelector />
             <CurrencySelector compact />
             {operator ? (
@@ -114,18 +129,24 @@ export function SiteHeader() {
             )}
           </div>
         </div>
-        <div className={`flex flex-col gap-2 md:flex-row md:items-center md:justify-between${authPage ? " hidden" : ""}`}>
-          <nav className="flex xl:hidden flex-wrap gap-3 text-sm font-medium" aria-label="Primary mobile">
-            {links.map((link) => (
-              <Link key={link.href} href={link.href}>
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-          <div className="flex flex-wrap items-center gap-2">
-            {(!user || user.isDemo) && !authPage ? <DemoSwitcher currentRole={user?.role} /> : null}
-            {!authPage ? <PartnersMenu /> : null}
+        {menuOpen && !authPage ? (
+          <div className="xl:hidden grid gap-3">
+            <nav className="flex flex-wrap gap-3 text-sm font-medium" aria-label="Primary mobile">
+              {links.map((link) => (
+                <Link key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+            <div className="flex flex-wrap items-center gap-2">
+              {!user || user.isDemo ? <DemoSwitcher currentRole={user?.role} /> : null}
+              <PartnersMenu />
+            </div>
           </div>
+        ) : null}
+        <div className={`hidden md:flex md:items-center md:justify-end gap-2${authPage ? " !hidden" : ""}`}>
+          {(!user || user.isDemo) && !authPage ? <DemoSwitcher currentRole={user?.role} /> : null}
+          {!authPage ? <PartnersMenu /> : null}
         </div>
       </div>
     </header>

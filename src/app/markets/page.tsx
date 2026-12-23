@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LaunchRoadmap } from "@/components/LaunchRoadmap";
+import { MarketBlurb } from "@/components/CatalogLabel";
 import { T } from "@/components/T";
 import {
   CURRENT_LAUNCH_PHASE,
@@ -70,7 +71,9 @@ export default async function MarketsPage() {
                     {market.country} · {market.currency}
                   </p>
                   <h3 className="text-2xl mt-1">{market.region}</h3>
-                  <p className="muted text-sm mt-2 leading-6">{market.blurb}</p>
+                  <p className="muted text-sm mt-2 leading-6">
+                    <MarketBlurb region={market.region} fallback={market.blurb} />
+                  </p>
                   <p className="mt-4 text-sm font-medium">
                     {countFor(market.region)}{" "}
                     <T k={countFor(market.region) === 1 ? "listingWord" : "listingsWord"} /> · {phaseLabel(market.phase)}

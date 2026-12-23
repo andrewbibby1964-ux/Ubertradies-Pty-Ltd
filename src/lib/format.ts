@@ -37,14 +37,21 @@ export function moneyRange(
   return `Up to ${moneyForRegion(max, region)}`;
 }
 
+export function hasHourlyRates(min: string | number | null, max: string | number | null): boolean {
+  const minRate = min == null || min === "" ? null : Number(min);
+  const maxRate = max == null || max === "" ? null : Number(max);
+  return !((minRate == null || minRate === 0) && (maxRate == null || maxRate === 0));
+}
+
 export function rateRange(
   min: string | number | null,
   max: string | number | null,
   region?: string | null,
+  emptyLabel = "Rates on request",
 ): string {
   const minRate = min == null || min === "" ? null : Number(min);
   const maxRate = max == null || max === "" ? null : Number(max);
-  if ((minRate == null || minRate === 0) && (maxRate == null || maxRate === 0)) return "Rates on request";
+  if (!hasHourlyRates(min, max)) return emptyLabel;
   if (minRate != null && maxRate != null) return `${moneyForRegion(minRate, region)}–${moneyForRegion(maxRate, region)}/hr`;
   if (minRate != null) return `From ${moneyForRegion(minRate, region)}/hr`;
   return `Up to ${moneyForRegion(maxRate ?? 0, region)}/hr`;

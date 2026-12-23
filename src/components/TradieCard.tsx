@@ -53,7 +53,12 @@ export function TradieCard({ tradie }: { tradie: TradieCardType }) {
       <div className="mt-4 flex items-center justify-between text-sm">
         <span>
           {sharedCurrencyRegion(tradie.regions)
-            ? rateRange(tradie.hourly_rate_min, tradie.hourly_rate_max, sharedCurrencyRegion(tradie.regions))
+            ? rateRange(
+                tradie.hourly_rate_min,
+                tradie.hourly_rate_max,
+                sharedCurrencyRegion(tradie.regions),
+                t("ratesOnRequest"),
+              )
             : t("ratesOnRequest")}
         </span>
         <span className="font-semibold">{stars(tradie.rating_avg)}</span>

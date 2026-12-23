@@ -8,7 +8,7 @@ import { JobPhotoGallery } from "@/components/JobPhotoGallery";
 import { sharedCurrencyRegion, tradeName } from "@/lib/constants";
 import { credentialsForTrades, needsMedicalRegistration } from "@/lib/credentials";
 import { abrLookupUrl, officialRegisterLinks } from "@/lib/legal-identity";
-import { formatDate, moneyForRegion, rateRange, stars } from "@/lib/format";
+import { formatDate, hasHourlyRates, moneyForRegion, rateRange, stars } from "@/lib/format";
 import { publicWebsiteHref } from "@/lib/photos";
 import { getTradieById, listReviewsForTradie, listTradiePhotos } from "@/lib/queries";
 import { pageMetadata, truncateDescription } from "@/lib/seo";
@@ -107,11 +107,18 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
               <T k="rates" />
             </dt>
             <dd>
-              {rateRegion
-                ? `${rateRange(tradie.hourly_rate_min, tradie.hourly_rate_max, rateRegion)}${
-                    tradie.callout_fee ? ` · call-out or session ${moneyForRegion(tradie.callout_fee, rateRegion)}` : ""
-                  }`
-                : <T k="confirmRatesMultiCurrency" />}
+              {rateRegion ? (
+                <>
+                  {hasHourlyRates(tradie.hourly_rate_min, tradie.hourly_rate_max) ? (
+                    rateRange(tradie.hourly_rate_min, tradie.hourly_rate_max, rateRegion)
+                  ) : (
+                    <T k="ratesOnRequest" />
+                  )}
+                  {tradie.callout_fee ? ` · call-out or session ${moneyForRegion(tradie.callout_fee, rateRegion)}` : ""}
+                </>
+              ) : (
+                <T k="confirmRatesMultiCurrency" />
+              )}
             </dd>
           </div>
           <div>

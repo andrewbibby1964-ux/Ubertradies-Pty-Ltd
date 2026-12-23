@@ -5,6 +5,7 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
+      "media-src 'self' blob:",
       "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.stripe.com https://*.js.stripe.com https://va.vercel-scripts.com https://*.vercel-insights.com",
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https:",

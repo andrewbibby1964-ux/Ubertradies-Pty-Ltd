@@ -48,6 +48,8 @@ describe("Full-site dictionaries", () => {
       "sendRequest",
       "postJob",
       "listSkillOrBusiness",
+      "leadPriceDecay",
+      "marketBlurbAuckland",
     ] as const;
     for (const locale of LOCALES) {
       if (locale.code === "en") continue;
