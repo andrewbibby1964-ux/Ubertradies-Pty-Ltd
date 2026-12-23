@@ -25,6 +25,10 @@ export function OfficialContacts({ compact = false }: { compact?: boolean }) {
       content: <a href={`mailto:${OPERATOR.emails.support}`}>{OPERATOR.emails.support}</a>,
     },
     {
+      label: t("administrationLabel"),
+      content: <a href={`mailto:${OPERATOR.emails.admin}`}>{OPERATOR.emails.admin}</a>,
+    },
+    {
       label: t("administrationOperationsLabel"),
       content: <a href={`mailto:${OPERATOR.emails.operations}`}>{OPERATOR.emails.operations}</a>,
     },

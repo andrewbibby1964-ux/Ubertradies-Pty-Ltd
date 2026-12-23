@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Contact",
   description:
-    "Official Uber Tradies contacts: Enquiries +61 420 112 731 and enquiries@ubertradies.org, Help, Support, Administration & Operations, and Direct / Owner.",
+    "Official Uber Tradies contacts: Enquiries +61 420 112 731 and enquiries@ubertradies.org, Help, Support, Administration admin@ubertradies.org, Administration & Operations, and Direct / Owner.",
   path: "/contact",
 });
 

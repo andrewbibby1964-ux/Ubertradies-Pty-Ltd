@@ -167,6 +167,7 @@ describe("Public operator copy", () => {
     assert.equal(OPERATOR.emails.help, "help@ubertradies.org");
     assert.equal(OPERATOR.emails.support, "support@ubertradies.org");
     assert.equal(OPERATOR.emails.operations, "operations@ubertradies.org");
+    assert.equal(OPERATOR.emails.admin, "admin@ubertradies.org");
     assert.equal(OPERATOR.emails.owner, "andybibby@ubertradies.org");
     assert.equal(OPERATOR.phone, "+61 420 112 731");
     assert.equal(OPERATOR.phoneTel, "+61420112731");
@@ -189,6 +190,7 @@ describe("Public operator copy", () => {
 
   it("gates operator tools to the Uber Tradies contact email", () => {
     const operatorSource = readFileSync(new URL("./operator.ts", import.meta.url), "utf8");
+    assert.match(operatorSource, /OPERATOR\.emails\.admin/);
     assert.match(operatorSource, /OPERATOR\.emails\.operations/);
     assert.match(operatorSource, /OPERATOR\.emails\.owner/);
     assert.doesNotMatch(operatorSource, /structural1964@gmail\.com/);

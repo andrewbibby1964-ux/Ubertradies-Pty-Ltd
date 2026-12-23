@@ -213,7 +213,7 @@ export function answerSecretary(question: string): SecretaryReply {
 
   if (/(email|e-mail|inbox)/.test(text)) {
     return {
-      answer: `${SECRETARY.displayName} uses ${SECRETARY.email}. You can ask for her or him. Enquiries: ${OPERATOR.phone} or ${OPERATOR.emails.enquiries}. Administration & Operations: ${OPERATOR.emails.operations}.`,
+      answer: `${SECRETARY.displayName} uses ${SECRETARY.email}. You can ask for her or him. Enquiries: ${OPERATOR.phone} or ${OPERATOR.emails.enquiries}. Administration: ${OPERATOR.emails.admin}. Administration & Operations: ${OPERATOR.emails.operations}.`,
       links: [LINKS.secretary],
     };
   }

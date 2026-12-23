@@ -9,5 +9,5 @@ export async function isOperator(source?: IdentityRequest): Promise<boolean> {
   if (!identity.verified || identity.kind !== "person") return false;
   if (identity.userId === OWNER_USER_ID) return true;
   const email = identity.email.toLowerCase();
-  return email === OPERATOR.emails.operations || email === OPERATOR.emails.owner;
+  return email === OPERATOR.emails.admin || email === OPERATOR.emails.operations || email === OPERATOR.emails.owner;
 }

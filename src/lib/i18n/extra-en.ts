@@ -539,7 +539,7 @@ export const extraEn = {
   administrationOperationsLabel: "Administration & Operations",
   directOwnerLabel: "Direct / Owner",
   contactPageTitle: "Contact",
-  contactPageLead: "Official Uber Tradies contacts for enquiries, help, support, administration and operations, and the owner.",
+  contactPageLead: "Official Uber Tradies contacts for enquiries, help, support, administration, administration and operations, and the owner.",
 } as const;
 
 export type ExtraMessageKey = keyof typeof extraEn;

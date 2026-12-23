@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Privacy Policy",
   description:
-    "How UBERTRADIES PTY LTD handles personal information on the Uber Tradies marketplace. Privacy questions: Enquiries +61 420 112 731, enquiries@ubertradies.org, or Administration & Operations at operations@ubertradies.org.",
+    "How UBERTRADIES PTY LTD handles personal information on the Uber Tradies marketplace. Privacy questions: Enquiries +61 420 112 731, enquiries@ubertradies.org, Administration at admin@ubertradies.org, or Administration & Operations at operations@ubertradies.org.",
   path: "/privacy",
 });
 
@@ -39,9 +39,9 @@ export default function PrivacyPage() {
           platform, complete a booking, or review submitted compliance documents.
         </p>
         <p>
-          Privacy questions can be sent to Enquiries on {OPERATOR.phone} or {OPERATOR.emails.enquiries}, or to
-          Administration & Operations at {OPERATOR.emails.operations}. Do not send identity documents by ordinary email
-          or social media.
+          Privacy questions can be sent to Enquiries on {OPERATOR.phone} or {OPERATOR.emails.enquiries}, Administration
+          at {OPERATOR.emails.admin}, or Administration & Operations at {OPERATOR.emails.operations}. Do not send
+          identity documents by ordinary email or social media.
         </p>
         <OfficialContacts />
       </div>

@@ -11,6 +11,7 @@ export const OPERATOR = {
     help: "help@ubertradies.org",
     support: "support@ubertradies.org",
     operations: "operations@ubertradies.org",
+    admin: "admin@ubertradies.org",
     owner: "andybibby@ubertradies.org",
   },
   abrUrl: "https://abr.business.gov.au/ABN/View?abn=72702459256",

@@ -64,7 +64,7 @@ export default function TermsPage() {
         </p>
         <p>
           Questions about these terms can be sent to Enquiries on {OPERATOR.phone} or {OPERATOR.emails.enquiries}, or to
-          Administration & Operations at {OPERATOR.emails.operations}.
+          Administration at {OPERATOR.emails.admin}, or Administration & Operations at {OPERATOR.emails.operations}.
         </p>
         <OfficialContacts />
       </div>
