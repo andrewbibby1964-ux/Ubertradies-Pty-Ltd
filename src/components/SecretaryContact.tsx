@@ -32,10 +32,10 @@ export function SecretaryContact() {
     const payload = await res.json();
     setBusy(false);
     if (!res.ok) {
-      setError(payload.error || "Could not send that message.");
+      setError(payload.error || t("couldNotSendMessage"));
       return;
     }
-    setNotice(payload.notice || "The secretary recorded your message.");
+    setNotice(payload.notice || t("secretaryRecorded"));
     form.reset();
   }
 
@@ -45,26 +45,23 @@ export function SecretaryContact() {
         {t("contactLabel")} {SECRETARY.displayName}
       </h2>
       <p className="muted leading-7">
-        Email {SECRETARY.displayName} at <a href={`mailto:${SECRETARY.email}`}>{SECRETARY.email}</a>. This is{" "}
-        {SECRETARY.displayName}’s own address, separate from the operator contact email. You can ask for her or him.
+        {t("secretaryEmailLead", { name: SECRETARY.displayName, email: SECRETARY.email })}
       </p>
-      <p className="leading-7">
-        Call {SECRETARY.displayName} on <a href={`tel:${SECRETARY.phoneTel}`}>{SECRETARY.phone}</a>.
-      </p>
+      <p className="leading-7">{t("secretaryCallLead", { name: SECRETARY.displayName, phone: SECRETARY.phone })}</p>
       <div className="flex flex-wrap gap-2">
         <button
           className={`btn ${channel === "email" ? "btn-primary" : "btn-ghost"}`}
           type="button"
           onClick={() => setChannel("email")}
         >
-          Email message
+          {t("emailMessage")}
         </button>
         <button
           className={`btn ${channel === "callback" ? "btn-primary" : "btn-ghost"}`}
           type="button"
           onClick={() => setChannel("callback")}
         >
-          Callback request
+          {t("callbackRequest")}
         </button>
       </div>
       <form onSubmit={onSubmit} className="grid gap-3">
@@ -81,13 +78,17 @@ export function SecretaryContact() {
           <input className="input" name="phone" required={channel === "callback"} />
         </label>
         <label className="field">
-          <span>{channel === "callback" ? `What should ${SECRETARY.displayName} call about?` : `Message for ${SECRETARY.displayName}`}</span>
+          <span>
+            {channel === "callback"
+              ? t("secretaryCallbackPrompt", { name: SECRETARY.displayName })
+              : t("secretaryMessagePrompt", { name: SECRETARY.displayName })}
+          </span>
           <textarea className="input min-h-24" name="message" required minLength={3} maxLength={2000} />
         </label>
         {error ? <p className="text-sm text-red-700">{error}</p> : null}
         {notice ? <p className="notice">{notice}</p> : null}
         <button className="btn btn-primary" disabled={busy} type="submit">
-          {busy ? "Sending…" : channel === "callback" ? "Request a callback" : `Send to ${SECRETARY.displayName}`}
+          {busy ? t("sending") : channel === "callback" ? t("requestCallback") : t("sendToSecretary", { name: SECRETARY.displayName })}
         </button>
       </form>
     </section>

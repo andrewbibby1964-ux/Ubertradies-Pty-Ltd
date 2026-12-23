@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { T } from "@/components/T";
 import { getCurrentUser } from "@/lib/auth";
 import { moneyForRegion } from "@/lib/format";
 import { canAccessJob, getJob, getTradieByUserId, listQuotesForJob } from "@/lib/queries";
@@ -33,11 +34,11 @@ export default async function QuoteFormPage({
         <h1 className="text-4xl">{quote.business_name}</h1>
         <div className="flex flex-wrap gap-2">
           <Link href={`/tradies/${quote.tradie_id}`} className="btn btn-ghost">
-            View provider information
+            <T k="viewInformation" />
           </Link>
           {quote.website_url && quote.website_url.toUpperCase() !== "N/A" ? (
             <a href={quote.website_url} className="btn btn-ghost" rel="noreferrer" target="_blank">
-              Visit website
+              <T k="visitWebsite" />
             </a>
           ) : null}
         </div>

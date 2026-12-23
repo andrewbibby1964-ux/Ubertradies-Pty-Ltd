@@ -25,13 +25,7 @@ type Reply = {
   job?: JobDraft;
 };
 
-const PROMPTS = [
-  "Need a leaking kitchen mixer fixed in Bondi this week",
-  "Can I call you about a payment?",
-  "Is a tradie government verified?",
-  "Need an electrician in Melbourne this week",
-  "Can you take a job in Auckland?",
-];
+const PROMPTS = ["promptLeak", "promptPayment", "promptVerified", "promptElectrician", "promptAuckland"] as const;
 
 export default function SecretaryPage() {
   const { t } = useI18n();
@@ -76,7 +70,7 @@ export default function SecretaryPage() {
     const data = await res.json();
     setBusy(false);
     if (!res.ok) {
-      setError(data.error || "Could not answer");
+      setError(data.error || t("couldNotAnswer"));
       return;
     }
     setReply(data);
@@ -95,7 +89,7 @@ export default function SecretaryPage() {
     sessionStorage.setItem("ut_job_draft", JSON.stringify(reply.job));
     const me = await fetch("/api/auth/me").then((res) => res.json());
     if (me.user?.role === "tradie" || me.user?.role === "admin") {
-      setError("Switch to a customer account to post this draft.");
+      setError(t("switchCustomerForDraft"));
       return;
     }
     if (!me.user) {
@@ -118,10 +112,12 @@ export default function SecretaryPage() {
       <p className="badge badge-warn">{t("secretaryTitle")}</p>
       <h1 className="text-4xl mt-4">{SECRETARY.displayName}</h1>
       <p className="muted mt-3 leading-7">
-        {SECRETARY.displayName} is the Uber Tradies AI secretary. {pronoun.subject === "she" ? "She" : "He"}{" "}
-        answers from the trading rules and can draft a job from what you type. {SECRETARY.displayName} is not a person and not
-        legal advice. Email {SECRETARY.email}. Phone {SECRETARY.phone}.{" "}
-        {SECRETARY.displayName} does not post jobs, contact tradies, or take payments.
+        {t("secretaryLead", {
+          name: SECRETARY.displayName,
+          pronoun: pronoun.subject === "she" ? "She" : "He",
+          email: SECRETARY.email,
+          phone: SECRETARY.phone,
+        })}
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
         <button
@@ -133,7 +129,7 @@ export default function SecretaryPage() {
             sessionStorage.setItem("ut_secretary_voice", "her");
           }}
         >
-          Ask her
+          {t("askHer")}
         </button>
         <button
           className={`btn ${voice === "him" ? "btn-primary" : "btn-ghost"}`}
@@ -144,7 +140,7 @@ export default function SecretaryPage() {
             sessionStorage.setItem("ut_secretary_voice", "him");
           }}
         >
-          Ask him
+          {t("askHim")}
         </button>
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
@@ -154,11 +150,12 @@ export default function SecretaryPage() {
             className="btn btn-ghost !py-2 !px-3 text-sm"
             type="button"
             onClick={() => {
-              setQuestion(prompt);
-              void ask(prompt);
+              const text = t(prompt);
+              setQuestion(text);
+              void ask(text);
             }}
           >
-            {prompt}
+            {t(prompt)}
           </button>
         ))}
       </div>
@@ -177,7 +174,7 @@ export default function SecretaryPage() {
         </label>
         {error ? <p className="text-sm text-red-700">{error}</p> : null}
         <button className="btn btn-primary" disabled={busy} type="submit">
-          {busy ? "Checking…" : `Ask ${SECRETARY.displayName}`}
+          {busy ? t("checking") : t("askSecretary", { name: SECRETARY.displayName })}
         </button>
       </form>
       {reply ? (
@@ -205,7 +202,7 @@ export default function SecretaryPage() {
                 <dd>{reply.job.urgency.replace("_", " ")}</dd>
               </div>
               <div>
-                <dt className="font-semibold">Draft brief</dt>
+                <dt className="font-semibold">{t("draftBrief")}</dt>
                 <dd className="notice mt-1">{reply.job.description}</dd>
               </div>
             </dl>
@@ -215,7 +212,7 @@ export default function SecretaryPage() {
           <div className="mt-4 flex flex-wrap gap-2">
             {reply.job && !reply.job.deferred ? (
               <button className="btn btn-forest" type="button" onClick={useDraft}>
-                Open this draft on the job form
+                {t("openDraftOnJobForm")}
               </button>
             ) : null}
             {reply.links.map((link) => (
