@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ReferralRequestForm } from "@/components/ReferralRequestForm";
+import { T } from "@/components/T";
 import { TradieCard } from "@/components/TradieCard";
 import { listTradies } from "@/lib/queries";
 import { FINANCE_REFERRAL_NOTICE, REFERRAL_COMMISSION_NOTICE } from "@/lib/referrals";
@@ -18,33 +19,47 @@ export default async function FinancePage() {
 
   return (
     <div className="shell py-10">
-      <h1 className="text-4xl">Finance</h1>
+      <h1 className="text-4xl">
+        <T k="financeTitle" />
+      </h1>
       <p className="muted mt-3 max-w-3xl leading-7">{FINANCE_REFERRAL_NOTICE}</p>
       <p className="notice mt-4 leading-7">{REFERRAL_COMMISSION_NOTICE}</p>
       <div className="mt-6 flex flex-wrap gap-3">
         <Link href="/tradies?trade=money-broking" className="btn btn-primary">
-          Find a finance broker
+          <T k="findFinanceBroker" />
         </Link>
         <Link href="/tradies?trade=lending" className="btn btn-ghost">
-          Find a lender
+          <T k="findLender" />
         </Link>
         <Link href="/insurance" className="btn btn-ghost">
-          Insurance
+          <T k="insuranceTitle" />
         </Link>
       </div>
       <section className="mt-8">
-        <h2 className="text-3xl">Registered finance brokers</h2>
+        <h2 className="text-3xl">
+          <T k="registeredFinanceBrokers" />
+        </h2>
         <div className="grid gap-4 mt-4">
-          {brokers.length === 0 ? <p className="muted">No finance brokers are listed yet.</p> : null}
+          {brokers.length === 0 ? (
+            <p className="muted">
+              <T k="noFinanceBrokers" />
+            </p>
+          ) : null}
           {brokers.map((tradie) => (
             <TradieCard key={tradie.id} tradie={tradie} />
           ))}
         </div>
       </section>
       <section className="mt-8">
-        <h2 className="text-3xl">Registered lenders</h2>
+        <h2 className="text-3xl">
+          <T k="registeredLenders" />
+        </h2>
         <div className="grid gap-4 mt-4">
-          {lenders.length === 0 ? <p className="muted">No lenders are listed yet.</p> : null}
+          {lenders.length === 0 ? (
+            <p className="muted">
+              <T k="noLenders" />
+            </p>
+          ) : null}
           {lenders.map((tradie) => (
             <TradieCard key={tradie.id} tradie={tradie} />
           ))}

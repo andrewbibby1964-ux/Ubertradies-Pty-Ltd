@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LaunchRoadmap } from "@/components/LaunchRoadmap";
+import { T } from "@/components/T";
 import { LICENSING_CAVEAT, PATHWAY_DISCLAIMER } from "@/lib/entity";
 import { PATHWAYS } from "@/lib/pathways";
 import { JURISDICTION_CAVEAT, PLATFORM_LIMITS } from "@/lib/roadmap";
@@ -15,8 +16,12 @@ export const metadata = pageMetadata({
 export default function PathwaysPage() {
   return (
     <div className="shell py-10">
-      <p className="badge badge-warn">Australia and New Zealand official sources</p>
-      <h1 className="text-4xl mt-4">Pathways</h1>
+      <p className="badge badge-warn">
+        <T k="pathwaysBadge" />
+      </p>
+      <h1 className="text-4xl mt-4">
+        <T k="pathwaysTitle" />
+      </h1>
       <p className="muted mt-3 max-w-3xl leading-7">
         Information index for work, workers, training, insurance, licensing, and finance. Australian starting points
         include the Fair Work Ombudsman, Australian Apprenticeships, training.gov.au and business.gov.au licences.

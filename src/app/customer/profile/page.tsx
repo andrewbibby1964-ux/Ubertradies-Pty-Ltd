@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
+import { useI18n } from "@/components/I18nProvider";
 import { isNotApplicable, NOT_APPLICABLE } from "@/lib/credentials";
 import type { ClientProfile } from "@/lib/types";
 
 export default function CustomerProfilePage() {
+  const { t } = useI18n();
   const router = useRouter();
   const [profile, setProfile] = useState<ClientProfile | null>(null);
   const [websiteNa, setWebsiteNa] = useState(false);
@@ -59,11 +61,11 @@ export default function CustomerProfilePage() {
   }
 
   if (error && !ready) return <div className="shell py-10 notice">{error}</div>;
-  if (!ready) return <div className="shell py-10 muted">Loading profile…</div>;
+  if (!ready) return <div className="shell py-10 muted">{t("loadingRecords")}</div>;
 
   return (
     <div className="shell py-10 max-w-3xl">
-      <h1 className="text-4xl">Client profile</h1>
+      <h1 className="text-4xl">{t("editClientProfile")}</h1>
       <p className="muted mt-2 leading-7">
         Add a bio and website so contractors can get to know you. Providers on your jobs can open this information, and
         they can visit the website if you register one.
@@ -103,12 +105,12 @@ export default function CustomerProfilePage() {
         {error ? <p className="text-sm text-red-700">{error}</p> : null}
         {notice ? <p className="text-sm text-[var(--forest)]">{notice}</p> : null}
         <button className="btn btn-primary" type="submit">
-          Save profile
+          {t("editClientProfile")}
         </button>
       </form>
       {profile ? (
         <p className="mt-4 text-sm">
-          <Link href={`/clients/${profile.id}`}>View the client information page</Link>
+          <Link href={`/clients/${profile.id}`}>{t("viewClientInfo")}</Link>
         </p>
       ) : null}
     </div>

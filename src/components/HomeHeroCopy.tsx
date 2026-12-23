@@ -44,7 +44,7 @@ export function HomeHeroCopy() {
           {t("postJob")}
         </Link>
         <Link href="/#customer-information" className="btn btn-ghost">
-          Customer information form
+          {t("customerInformationForm")}
         </Link>
         <Link href="/register?role=provider" className="btn btn-ghost">
           {t("listSkill")}

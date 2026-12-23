@@ -99,6 +99,9 @@ export async function createCreditCheckoutSession(input: {
   amountCents: number;
   currency: string;
   origin?: string;
+  baseAmountAud?: number;
+  fxRate?: number;
+  fxAsOf?: string;
 }): Promise<StripeSession> {
   const origin = input.origin || appOrigin();
   const currency = input.currency.trim().toLowerCase();
@@ -113,6 +116,11 @@ export async function createCreditCheckoutSession(input: {
   body.set("metadata[kind]", "credit_pack");
   body.set("metadata[purchase_id]", input.purchaseId);
   body.set("metadata[pack_id]", input.packId);
+  body.set("metadata[base_currency]", "AUD");
+  if (input.baseAmountAud != null) body.set("metadata[base_amount_aud]", String(input.baseAmountAud));
+  if (input.fxRate != null) body.set("metadata[fx_rate]", String(input.fxRate));
+  if (input.fxAsOf) body.set("metadata[fx_as_of]", input.fxAsOf);
+  body.set("metadata[presentment_currency]", currency);
   body.set("line_items[0][quantity]", "1");
   body.set("line_items[0][price_data][currency]", currency);
   body.set("line_items[0][price_data][unit_amount]", String(input.amountCents));

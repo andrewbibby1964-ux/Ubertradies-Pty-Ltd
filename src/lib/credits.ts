@@ -1,4 +1,13 @@
 import { TRADES } from "./constants";
+import { formatConvertedMoney } from "./fx/convert";
+import {
+  BASE_CURRENCY,
+  STRIPE_CURRENCIES,
+  isStripeCurrency,
+  normalizeCurrency,
+  stripeCurrencyCode,
+  type StripeCurrency,
+} from "./fx/currencies";
 
 const TRAINING_SLUGS = [
   "nurse-education",
@@ -10,8 +19,9 @@ const TRAINING_SLUGS = [
   "other-training",
 ] as const;
 
-export const CREDIT_CURRENCIES = ["AUD", "NZD"] as const;
-export type CreditCurrency = (typeof CREDIT_CURRENCIES)[number];
+export const CREDIT_CURRENCIES = STRIPE_CURRENCIES;
+export type CreditCurrency = StripeCurrency;
+export const BASE_CREDIT_CURRENCY = BASE_CURRENCY;
 
 export const CREDIT_PACKS = [
   { id: "lead", name: "Pay per lead", credits: 2, amount: 10, perCredit: 5, group: "lead" },
@@ -103,7 +113,7 @@ const PROFESSIONAL_SLUGS = new Set<string>([
 const TRAINING_SLUG_SET = new Set<string>(TRAINING_SLUGS);
 
 export function isCreditCurrency(value: string): value is CreditCurrency {
-  return (CREDIT_CURRENCIES as readonly string[]).includes(value);
+  return isStripeCurrency(value);
 }
 
 export function isCreditPackId(value: string): value is CreditPackId {
@@ -130,17 +140,16 @@ export function packAmountCents(pack: CreditPack): number {
   return Math.round(pack.amount * 100);
 }
 
-export function stripeCurrency(currency: CreditCurrency): string {
-  return currency.toLowerCase();
+export function stripeCurrency(currency: CreditCurrency | string): string {
+  return stripeCurrencyCode(currency);
 }
 
-export function formatCreditMoney(amount: number, currency: CreditCurrency = "AUD"): string {
-  return new Intl.NumberFormat(currency === "NZD" ? "en-NZ" : "en-AU", {
-    style: "currency",
-    currency,
-    currencyDisplay: currency === "AUD" ? "symbol" : "code",
-    maximumFractionDigits: Number.isInteger(amount) ? 0 : 2,
-  }).format(amount);
+export function formatCreditMoney(
+  amount: number,
+  currency: CreditCurrency | string = "AUD",
+  rates?: Record<string, number>,
+): string {
+  return formatConvertedMoney(amount, normalizeCurrency(currency), "en-AU", rates);
 }
 
 export function listingKindForTrade(trade: string, requested?: string | null): ListingKind {

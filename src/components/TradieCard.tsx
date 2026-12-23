@@ -1,11 +1,16 @@
+"use client";
+
 import Link from "next/link";
-import { sharedCurrencyRegion, tradeName } from "@/lib/constants";
+import { sharedCurrencyRegion } from "@/lib/constants";
 import { rateRange, stars } from "@/lib/format";
+import { TRADE_KEYS } from "@/lib/i18n/catalog";
 import { photoPublicUrl, publicWebsiteHref } from "@/lib/photos";
 import type { TradieCard as TradieCardType } from "@/lib/types";
 import { AvailabilityBadge, SampleBadge, VerificationBadge } from "./Badges";
+import { useI18n } from "./I18nProvider";
 
 export function TradieCard({ tradie }: { tradie: TradieCardType }) {
+  const { t } = useI18n();
   const website = publicWebsiteHref(tradie.website_url);
   return (
     <article className="card p-5">
@@ -23,23 +28,25 @@ export function TradieCard({ tradie }: { tradie: TradieCardType }) {
         <SampleBadge show={tradie.is_sample} />
         <VerificationBadge status={tradie.verification_status} />
         <AvailabilityBadge value={tradie.availability} />
-        {tradie.advertised ? <span className="badge badge-ok">Advertised</span> : null}
+        {tradie.advertised ? <span className="badge badge-ok">{t("advertised")}</span> : null}
       </div>
       <h3 className="text-xl leading-tight">
         <Link href={`/tradies/${tradie.id}`}>{tradie.business_name}</Link>
       </h3>
       <div className="mt-3 flex flex-wrap gap-2">
         <Link href={`/tradies/${tradie.id}`} className="btn btn-primary">
-          View information
+          {t("viewInformation")}
         </Link>
         {website ? (
           <a href={website} className="btn btn-ghost" rel="noreferrer" target="_blank">
-            Visit website
+            {t("visitWebsite")}
           </a>
         ) : null}
       </div>
       <p className="muted text-sm mt-2 line-clamp-3">{tradie.bio}</p>
-      <p className="mt-3 text-sm font-medium">{tradie.trades.map(tradeName).join(" · ")}</p>
+      <p className="mt-3 text-sm font-medium">
+        {tradie.trades.map((slug) => (TRADE_KEYS[slug] ? t(TRADE_KEYS[slug]) : slug)).join(" · ")}
+      </p>
       <p className="muted text-sm mt-1">
         {[tradie.country, tradie.regions.join(" · "), tradie.languages?.slice(0, 3).join(", ")].filter(Boolean).join(" · ")}
       </p>
@@ -47,7 +54,7 @@ export function TradieCard({ tradie }: { tradie: TradieCardType }) {
         <span>
           {sharedCurrencyRegion(tradie.regions)
             ? rateRange(tradie.hourly_rate_min, tradie.hourly_rate_max, sharedCurrencyRegion(tradie.regions))
-            : "Rates on request"}
+            : t("ratesOnRequest")}
         </span>
         <span className="font-semibold">{stars(tradie.rating_avg)}</span>
       </div>

@@ -1,4 +1,5 @@
 import { EntityBoundary } from "@/components/EntityBoundary";
+import { T } from "@/components/T";
 import {
   LEGAL_EFFECTIVE_DATE,
   MARKETPLACE_DISCLAIMER,
@@ -19,7 +20,9 @@ export default function TermsPage() {
   return (
     <div className="shell py-10 max-w-3xl">
       <p className="badge badge-ok">Effective {LEGAL_EFFECTIVE_DATE}</p>
-      <h1 className="text-4xl mt-4">Terms of Use</h1>
+      <h1 className="text-4xl mt-4">
+        <T k="termsTitle" />
+      </h1>
       <p className="muted mt-3 leading-7">
         These Terms of Use apply to the Uber Tradies marketplace operated by {OPERATOR.legalName}, ABN {OPERATOR.abn},
         ACN {OPERATOR.acn}.
@@ -53,13 +56,13 @@ export default function TermsPage() {
         </p>
         <p>
           The marketplace is in worldwide live trading. Anyone in any country can post a request, and providers in any
-          other country can quote. Quotes use the job currency. Platform credits are sold in AUD and NZD. Licensing and registration remain
+          other country can quote. Quotes use the job currency. Platform credits are sold in any currency supported by Stripe, converted using daily exchange rates. Licensing and registration remain
           with the responsible authority in the job location, including New Zealand bodies such as Licensed Building
           Practitioners, the Electrical Workers Registration Board, the Plumbers, Gasfitters and Drainlayers Board, and
           WorkSafe New Zealand.
         </p>
         <p>
-          Questions about these terms can be sent to {OPERATOR.contactEmail}.
+          Questions about these terms can be sent to {OPERATOR.contactEmail} or {OPERATOR.backupEmail}.
         </p>
       </div>
       <EntityBoundary />

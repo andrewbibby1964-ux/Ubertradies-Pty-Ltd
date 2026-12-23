@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { EntityBoundary } from "@/components/EntityBoundary";
+import { T } from "@/components/T";
 import { OPERATOR, SECRETARY } from "@/lib/entity";
 import { pageMetadata } from "@/lib/seo";
 
@@ -13,7 +14,9 @@ export const metadata = pageMetadata({
 export default function LegalIdentificationPage() {
   return (
     <div className="shell py-10 max-w-3xl">
-      <h1 className="text-4xl">Legal identification</h1>
+      <h1 className="text-4xl">
+        <T k="footerLegalId" />
+      </h1>
       <p className="muted mt-3 leading-7">
         Uber Tradies identifies the marketplace operator and the legal identity details that each listed provider must
         supply. Clients can cross-check those details on the official register for the job location.
@@ -30,7 +33,12 @@ export default function LegalIdentificationPage() {
             Check {OPERATOR.legalName} on ABN Lookup
           </a>
         </p>
-        <p>Operator contact: {OPERATOR.contactEmail}</p>
+        <p>
+          Operator contact: <a href={`mailto:${OPERATOR.contactEmail}`}>{OPERATOR.contactEmail}</a>
+        </p>
+        <p>
+          Backup contact: <a href={`mailto:${OPERATOR.backupEmail}`}>{OPERATOR.backupEmail}</a>
+        </p>
       </section>
       <section className="card p-6 mt-6 grid gap-3 leading-7">
         <h2 className="text-2xl">Listed providers</h2>
@@ -59,14 +67,14 @@ export default function LegalIdentificationPage() {
       <section className="card p-6 mt-6 grid gap-3 leading-7">
         <h2 className="text-2xl">AI secretary</h2>
         <p>
-          {SECRETARY.name}, also called {SECRETARY.shortName}, is the Uber Tradies AI secretary. You can ask for her or
+          {SECRETARY.displayName} is the Uber Tradies AI secretary. You can ask for her or
           him. Email: <a href={`mailto:${SECRETARY.email}`}>{SECRETARY.email}</a>.
         </p>
         <p>
           Phone: <a href={`tel:${SECRETARY.phoneTel}`}>{SECRETARY.phone}</a>
         </p>
         <Link href="/secretary" className="btn btn-primary w-fit">
-          Open {SECRETARY.name}
+          Open {SECRETARY.displayName}
         </Link>
       </section>
     </div>

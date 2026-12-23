@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { SampleBadge } from "@/components/Badges";
+import { T } from "@/components/T";
 import { getCurrentUser } from "@/lib/auth";
 import { publicWebsiteHref } from "@/lib/photos";
 import { canViewClient, getClientProfile, getTradieByUserId } from "@/lib/queries";
@@ -22,12 +23,15 @@ export default async function ClientInformationPage({ params }: { params: Promis
       <article className="card p-6">
         <div className="flex flex-wrap gap-2">
           <SampleBadge show={client.is_demo} />
-          <span className="badge badge-muted">Client</span>
+          <span className="badge badge-muted">
+            <T k="roleCustomer" />
+          </span>
         </div>
         <h1 className="text-4xl mt-4">{client.name}</h1>
         <p className="muted mt-2">
-          {[client.client_type, client.suburb, client.region, client.country].filter(Boolean).join(" · ") ||
-            "Client information"}
+          {[client.client_type, client.suburb, client.region, client.country].filter(Boolean).join(" · ") || (
+            <T k="viewClientInfo" />
+          )}
         </p>
         {website ? (
           <p className="mt-3">
@@ -41,7 +45,9 @@ export default async function ClientInformationPage({ params }: { params: Promis
         <dl className="mt-6 grid gap-3 sm:grid-cols-2 text-sm">
           <div>
             <dt className="muted">Location</dt>
-            <dd>{[client.suburb, client.region, client.country].filter(Boolean).join(", ") || "Not supplied"}</dd>
+            <dd>
+              {[client.suburb, client.region, client.country].filter(Boolean).join(", ") || <T k="notSupplied" />}
+            </dd>
           </div>
           <div>
             <dt className="muted">Website</dt>
@@ -51,20 +57,22 @@ export default async function ClientInformationPage({ params }: { params: Promis
                   {website}
                 </a>
               ) : (
-                "Not supplied"
+                <T k="notSupplied" />
               )}
             </dd>
           </div>
         </dl>
         {website ? (
           <a href={website} className="btn btn-primary mt-6" rel="noreferrer" target="_blank">
-            Open client website
+            <T k="visitWebsite" />
           </a>
         ) : (
           <p className="muted mt-6">This page is the client information. No website has been registered.</p>
         )}
         <p className="mt-4">
-          <Link href="/dashboard">Back to dashboard</Link>
+          <Link href="/dashboard">
+            <T k="dashboard" />
+          </Link>
         </p>
       </article>
     </div>

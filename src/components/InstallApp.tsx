@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useI18n } from "./I18nProvider";
 
 type InstallPrompt = Event & {
   prompt: () => Promise<void>;
@@ -8,6 +9,7 @@ type InstallPrompt = Event & {
 };
 
 export function InstallApp() {
+  const { t } = useI18n();
   const [prompt, setPrompt] = useState<InstallPrompt | null>(null);
   const [installed, setInstalled] = useState(false);
 
@@ -43,10 +45,10 @@ export function InstallApp() {
             setPrompt(null);
           }}
         >
-          Install app
+          {t("installApp")}
         </button>
       ) : (
-        <p className="text-xs muted">Use this site in the browser, or install it as an app from your browser menu.</p>
+        <p className="text-xs muted">{t("installAppHint")}</p>
       )}
     </div>
   );

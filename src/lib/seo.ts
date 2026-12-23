@@ -28,6 +28,7 @@ export const PUBLIC_SITEMAP_PATHS = [
   "/building-contracts",
   "/insurance",
   "/finance",
+  "/recommendations",
 ] as const;
 
 export const EXCLUDED_SITEMAP_PATHS = [

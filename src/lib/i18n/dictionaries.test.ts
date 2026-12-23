@@ -1,0 +1,35 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { LOCALES } from "./locales.ts";
+import { en, getDictionary } from "./dictionaries.ts";
+import { extraEn } from "./extra-en.ts";
+
+describe("Full-site dictionaries", () => {
+  it("covers every supported language with every English key", () => {
+    const keys = Object.keys(en);
+    assert.ok(keys.length > 300);
+    assert.equal(Object.keys(extraEn).length > 200, true);
+    for (const locale of LOCALES) {
+      const dictionary = getDictionary(locale.code);
+      for (const key of keys) {
+        const value = dictionary[key as keyof typeof dictionary];
+        assert.equal(typeof value, "string");
+        assert.ok(value.length > 0, `${locale.code} missing ${key}`);
+        assert.notEqual(value, key);
+      }
+    }
+  });
+
+  it("translates homepage, currency, partners, and recommendations copy", () => {
+    for (const locale of LOCALES) {
+      if (locale.code === "en") continue;
+      const dictionary = getDictionary(locale.code);
+      assert.notEqual(dictionary.heroTitle, en.heroTitle);
+      assert.notEqual(dictionary.homeCardsTitle, en.homeCardsTitle);
+      assert.notEqual(dictionary.partnersMenu, en.partnersMenu);
+      assert.notEqual(dictionary.currencyHelp, en.currencyHelp);
+      assert.notEqual(dictionary.recommendationsEmpty, en.recommendationsEmpty);
+      assert.notEqual(dictionary.findProviderLead, en.findProviderLead);
+    }
+  });
+});

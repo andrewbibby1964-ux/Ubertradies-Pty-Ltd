@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { CurrencySelector } from "./CurrencySelector";
 import { DemoSwitcher } from "./DemoSwitcher";
 import { LanguageSelector } from "./LanguageSelector";
 import { LogoutButton } from "./LogoutButton";
+import { PartnersMenu } from "./PartnersMenu";
 import { useI18n } from "./I18nProvider";
 
 type HeaderUser = {
@@ -54,6 +56,7 @@ export function SiteHeader() {
     { href: "/pathways", label: t("navPathways") },
     { href: "/secretary", label: t("navSecretary") },
     { href: "/payments", label: t("navCredits") },
+    { href: "/recommendations", label: t("navRecommendations") },
   ];
 
   return (
@@ -76,8 +79,9 @@ export function SiteHeader() {
               </Link>
             ))}
           </nav>
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="flex min-w-0 flex-wrap items-center justify-end gap-1.5 sm:gap-2">
             <LanguageSelector />
+            <CurrencySelector compact />
             {operator ? (
               <Link href="/admin" className="btn btn-primary !py-2 !px-3 text-sm whitespace-nowrap">
                 {t("navOperator")}
@@ -118,7 +122,10 @@ export function SiteHeader() {
               </Link>
             ))}
           </nav>
-          {(!user || user.isDemo) && !authPage ? <DemoSwitcher currentRole={user?.role} /> : null}
+          <div className="flex flex-wrap items-center gap-2">
+            {(!user || user.isDemo) && !authPage ? <DemoSwitcher currentRole={user?.role} /> : null}
+            {!authPage ? <PartnersMenu /> : null}
+          </div>
         </div>
       </div>
     </header>

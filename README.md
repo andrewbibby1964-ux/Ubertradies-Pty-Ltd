@@ -2,7 +2,7 @@
 
 Uber Tradies is the local and international marketplace for trades, labour, training and professional services, operated by UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256). Local work is listed in every city and region, and anyone in any country can post a job or service request, including international and cross-border work. Providers in any other country can view and quote. Remote, Cross-Border, and International locations are supported. Australia and New Zealand remain fully covered.
 
-Local and international live trading is open. Quotes use the job currency. Platform credit packs are billed in AUD or NZD through Stripe Checkout. Providers self-declare credentials; clients and government buyers must verify licences independently. Readiness, trust, and procurement notes are at `/readiness`.
+Local and international live trading is open. Quotes use the job currency. Platform credit packs are billed in any currency supported by Stripe, converted from AUD using daily exchange rates. Providers self-declare credentials; clients and government buyers must verify licences independently. Readiness, trust, and procurement notes are at `/readiness`.
 
 The site is also an installable app. Customers can post requests for lawful work, providers can quote, and live users spend platform credits purchased with Stripe Checkout. Sample jobs and sample quotes are never charged. Job and service settlements stay off-platform. Public advertising notices are on `/advertise`.
 

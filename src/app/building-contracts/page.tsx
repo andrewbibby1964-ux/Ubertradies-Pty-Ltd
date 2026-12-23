@@ -4,6 +4,7 @@ import {
   FAIR_TRADING_CONTRACTS,
   FAIR_TRADING_STYLE_CLAUSES,
 } from "@/lib/building-contracts";
+import { T } from "@/components/T";
 import { OPERATOR } from "@/lib/entity";
 import { pageMetadata } from "@/lib/seo";
 
@@ -17,7 +18,9 @@ export const metadata = pageMetadata({
 export default function BuildingContractsPage() {
   return (
     <div className="shell py-10 max-w-3xl">
-      <h1 className="text-4xl">Building contracts</h1>
+      <h1 className="text-4xl">
+        <T k="footerContracts" />
+      </h1>
       <p className="muted mt-3 leading-7">
         Uber Tradies uses the Fair Trading home building contract because it sets out a fair deal for the client and the
         contractor. Building Commission NSW now publishes that contract. After a quote is accepted, the provider can

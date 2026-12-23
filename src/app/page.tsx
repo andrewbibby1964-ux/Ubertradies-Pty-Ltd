@@ -1,11 +1,15 @@
 import Link from "next/link";
 import { FourStepRoute } from "@/components/FourStepRoute";
+import { HomeCategoryCards } from "@/components/HomeCategoryCards";
 import { HomeHeroCopy } from "@/components/HomeHeroCopy";
 import { JsonLd } from "@/components/JsonLd";
 import { LaunchRoadmap } from "@/components/LaunchRoadmap";
 import { PrelaunchBanner } from "@/components/PrelaunchBanner";
 import { CustomerInformationForm } from "@/components/CustomerInformationForm";
+import { RecommendationsBoard } from "@/components/RecommendationsBoard";
 import { StartingPoints } from "@/components/StartingPoints";
+import { GroupLabel, TradeLabel } from "@/components/CatalogLabel";
+import { T } from "@/components/T";
 import { TradieCard } from "@/components/TradieCard";
 import {
   AU_LAUNCH_REGIONS,
@@ -26,7 +30,7 @@ import {
   WORLD_REGIONS,
   marketsForPhase,
 } from "@/lib/constants";
-import { LICENSING_CAVEAT, MARKETPLACE_DISCLAIMER, OPERATOR, SAMPLE_DATA_NOTICE } from "@/lib/entity";
+import { OPERATOR } from "@/lib/entity";
 import { READINESS_PILLARS } from "@/lib/readiness";
 import { listTradies, marketplaceCounts } from "@/lib/queries";
 import { HOME_DESCRIPTION, HOME_TITLE, homepageJsonLd, pageMetadata } from "@/lib/seo";
@@ -77,35 +81,35 @@ export default async function HomePage() {
       <section className="shell pt-10 pb-8 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] items-center">
         <HomeHeroCopy />
         <div className="card panel-forest p-6">
-          <p className="text-sm uppercase tracking-wide opacity-80">Marketplace snapshot</p>
+          <p className="text-sm uppercase tracking-wide opacity-80">
+            <T k="marketplaceSnapshot" />
+          </p>
           <div className="mt-5 grid grid-cols-2 gap-4">
-            <Stat label="Listed providers" value={counts.tradies} />
-            <Stat label="Open jobs" value={counts.openJobs} />
-            <Stat label="Active quotes" value={counts.activeQuotes} />
-            <Stat label="Bookings" value={counts.bookings} />
+            <Stat labelKey="listedProviders" value={counts.tradies} />
+            <Stat labelKey="openJobs" value={counts.openJobs} />
+            <Stat labelKey="activeQuotes" value={counts.activeQuotes} />
+            <Stat labelKey="bookings" value={counts.bookings} />
           </div>
           <p className="mt-6 text-sm leading-6 opacity-90">
-            Counts include labelled sample records and live marketplace activity across opened markets. Default discovery
-            shows local listings in every city and region, plus international and cross-border work worldwide. Verification statuses are operator document checks only.
+            <T k="snapshotNote" />
           </p>
         </div>
       </section>
+      <HomeCategoryCards />
 
       <section className="shell py-8">
         <div className="notice">
-          {SAMPLE_DATA_NOTICE} {MARKETPLACE_DISCLAIMER} {LICENSING_CAVEAT} The Customer and Tradie buttons open those
-          demos. Operator tools stay limited to the signed-in administrator of {OPERATOR.legalName}.
+          <T k="sampleDataNotice" /> <T k="marketplaceDisclaimer" /> <T k="licensingCaveat" />{" "}
+          <T k="demoNotice" vars={{ entity: OPERATOR.legalName }} />
         </div>
       </section>
 
       <section className="shell py-6">
-        <h2 className="text-3xl">Local and international live trading</h2>
+        <h2 className="text-3xl">
+          <T k="liveTradingTitle" />
+        </h2>
         <p className="muted mt-1 mb-5">
-          Live trading is open for local work in every city and region, and for international and cross-border jobs
-          worldwide, including Australia, New Zealand, the United Kingdom, the United States, Canada, Europe, Asia, the
-          Middle East, Africa, Latin America, and the Pacific. Remote, cross-border, and international requests are
-          supported. Tradies, tradesmen, and builders use job leads in every region, including Australia. Professional
-          listings and other providers use a directory in every region, including Australia.
+          <T k="liveTradingBody" />
         </p>
         <LaunchRoadmap />
       </section>
@@ -113,19 +117,22 @@ export default async function HomePage() {
       <section className="shell py-6">
         <div className="card p-6 grid gap-4 lg:grid-cols-[1.2fr_0.8fr] items-center">
           <div>
-            <p className="text-sm font-semibold text-[var(--forest)]">Readiness & Pathways</p>
-            <h2 className="text-3xl mt-1">Work is local. Capability is global.</h2>
+            <p className="text-sm font-semibold text-[var(--forest)]">
+              <T k="readinessPathways" />
+            </p>
+            <h2 className="text-3xl mt-1">
+              <T k="workLocalCapabilityGlobal" />
+            </h2>
             <p className="muted mt-2 leading-7">
-              Clarify the exact task, scope, location or jurisdiction, and safety questions before you commit. Use the
-              private 8-point readiness snapshot, then browse live worldwide listings.
+              <T k="readinessHomeBody" />
             </p>
           </div>
           <div className="flex flex-wrap gap-3 lg:justify-end">
             <Link href="/readiness" className="btn btn-primary">
-              Open Readiness & Pathways
+              <T k="openReadiness" />
             </Link>
             <Link href="/pathways" className="btn btn-ghost">
-              Official sources
+              <T k="officialSources" />
             </Link>
           </div>
         </div>
@@ -140,13 +147,15 @@ export default async function HomePage() {
       <section className="shell py-6">
         <div className="flex items-end justify-between gap-4 mb-5">
           <div>
-            <h2 className="text-3xl">Australia-wide markets</h2>
+            <h2 className="text-3xl">
+              <T k="australiaWideMarkets" />
+            </h2>
             <p className="muted mt-1">
-              Live job requests, quotes, and bookings across all eight states and territories.
+              <T k="australiaWideLead" />
             </p>
           </div>
           <Link href="/markets" className="btn btn-ghost">
-            All markets
+            <T k="allMarkets" />
           </Link>
         </div>
         <div className="grid-cards">
@@ -158,7 +167,9 @@ export default async function HomePage() {
             >
               <p className="text-sm font-semibold text-[var(--forest)]">{state.code} · AUD</p>
               <h3 className="text-xl mt-1">{state.name}</h3>
-              <p className="muted text-sm mt-2">Live Australian market for job requests, quotes, and bookings.</p>
+              <p className="muted text-sm mt-2">
+                <T k="liveAustralianMarket" />
+              </p>
             </Link>
           ))}
         </div>
@@ -167,26 +178,33 @@ export default async function HomePage() {
       <section className="shell py-6">
         <div className="flex items-end justify-between gap-4 mb-5">
           <div>
-            <h2 className="text-3xl">Browse by category</h2>
+            <h2 className="text-3xl">
+              <T k="browseByCategory" />
+            </h2>
             <p className="muted mt-1">
-              Trades, training, health, engineering, professional services, insurance, broking, lending, and other lawful
-              businesses across the live worldwide marketplace.
+              <T k="browseByCategoryLead" />
             </p>
           </div>
           <Link href="/categories" className="btn btn-ghost">
-            Full directory
+            <T k="fullDirectory" />
           </Link>
         </div>
         <div className="grid-cards">
           {CATEGORY_GROUPS.map((group) => (
             <Link key={group.id} href={`/categories#${group.id}`} className="card p-5 no-underline">
-              <h3 className="text-xl">{group.label}</h3>
+              <h3 className="text-xl">
+                <GroupLabel id={group.id} fallback={group.label} />
+              </h3>
               <p className="muted text-sm mt-2">
                 {TRADES.filter((trade) => trade.group === group.id)
                   .slice(0, 4)
-                  .map((trade) => trade.name)
-                  .join(", ")}
-                {TRADES.filter((trade) => trade.group === group.id).length > 4 ? ", and more" : ""}
+                  .map((trade, index) => (
+                    <span key={trade.slug}>
+                      {index > 0 ? ", " : ""}
+                      <TradeLabel slug={trade.slug} fallback={trade.name} />
+                    </span>
+                  ))}
+                {TRADES.filter((trade) => trade.group === group.id).length > 4 ? <T k="andMore" /> : ""}
               </p>
             </Link>
           ))}
@@ -204,11 +222,15 @@ export default async function HomePage() {
       <section className="shell py-8">
         <div className="flex items-end justify-between gap-4 mb-5">
           <div>
-            <h2 className="text-3xl">NSW tradies</h2>
-            <p className="muted mt-1">Sydney, Central Coast, Newcastle and wider NSW. Sample listings are labelled.</p>
+            <h2 className="text-3xl">
+              <T k="nswTradies" />
+            </h2>
+            <p className="muted mt-1">
+              <T k="nswTradiesLead" />
+            </p>
           </div>
           <Link href="/tradies?state=NSW" className="btn btn-ghost">
-            See NSW tradies
+            <T k="seeNswTradies" />
           </Link>
         </div>
         <div className="grid-cards">
@@ -221,14 +243,15 @@ export default async function HomePage() {
       <section className="shell py-8">
         <div className="flex items-end justify-between gap-4 mb-5">
           <div>
-            <h2 className="text-3xl">Interstate starter coverage</h2>
+            <h2 className="text-3xl">
+              <T k="interstateCoverage" />
+            </h2>
             <p className="muted mt-1">
-              Melbourne, Brisbane, Perth, Adelaide, Hobart, Canberra, Darwin, and wider Australia. Sample listings are
-              labelled.
+              <T k="interstateLead" />
             </p>
           </div>
           <Link href="/tradies?region=Melbourne" className="btn btn-ghost">
-            See Melbourne
+            <T k="seeMelbourne" />
           </Link>
         </div>
         <div className="grid-cards">
@@ -241,14 +264,15 @@ export default async function HomePage() {
       <section className="shell py-8">
         <div className="flex items-end justify-between gap-4 mb-5">
           <div>
-            <h2 className="text-3xl">New Zealand starter coverage</h2>
+            <h2 className="text-3xl">
+              <T k="nzCoverage" />
+            </h2>
             <p className="muted mt-1">
-              Auckland, Wellington, Christchurch, Hamilton, Tauranga, Queenstown, Dunedin, and wider New Zealand. Sample
-              listings are labelled. Confirm LBP, EWRB, PGDB, and WorkSafe New Zealand requirements yourself.
+              <T k="nzCoverageLead" />
             </p>
           </div>
           <Link href="/tradies?country=New%20Zealand" className="btn btn-ghost">
-            See New Zealand
+            <T k="seeNewZealand" />
           </Link>
         </div>
         <div className="grid-cards">
@@ -261,11 +285,15 @@ export default async function HomePage() {
       <section className="shell py-6">
         <div className="flex items-end justify-between gap-4 mb-5">
           <div>
-            <h2 className="text-3xl">New Zealand markets</h2>
-            <p className="muted mt-1">Live job requests, quotes, and bookings. Quotes use NZD.</p>
+            <h2 className="text-3xl">
+              <T k="nzMarkets" />
+            </h2>
+            <p className="muted mt-1">
+              <T k="nzMarketsLead" />
+            </p>
           </div>
           <Link href="/markets" className="btn btn-ghost">
-            All markets
+            <T k="allMarkets" />
           </Link>
         </div>
         <div className="grid-cards">
@@ -286,20 +314,22 @@ export default async function HomePage() {
       <section className="shell py-8">
         <div className="flex items-end justify-between gap-4 mb-5">
           <div>
-            <h2 className="text-3xl">Worldwide starter coverage</h2>
+            <h2 className="text-3xl">
+              <T k="worldwideCoverage" />
+            </h2>
             <p className="muted mt-1">
-              London, Manchester, Birmingham, Toronto, Vancouver, New York, Los Angeles, Singapore, Dubai, Hong Kong, and
-              the Worldwide region. Sample listings are labelled. Providers remain responsible for licences in the job
-              location.
+              <T k="worldwideLead" />
             </p>
           </div>
           <Link href="/tradies?region=London" className="btn btn-ghost">
-            See London
+            <T k="seeLondon" />
           </Link>
         </div>
         <div className="grid-cards">
           {featuredWorldwide.length === 0 ? (
-            <p className="muted">No worldwide listings are showing yet. Providers can register and publish a profile.</p>
+            <p className="muted">
+              <T k="noWorldwideListings" />
+            </p>
           ) : null}
           {featuredWorldwide.map((tradie) => (
             <TradieCard key={tradie.id} tradie={tradie} />
@@ -310,20 +340,21 @@ export default async function HomePage() {
       <section className="shell py-8">
         <div className="flex items-end justify-between gap-4 mb-5">
           <div>
-            <h2 className="text-3xl">Trainers and educators</h2>
+            <h2 className="text-3xl">
+              <T k="trainersEducators" />
+            </h2>
             <p className="muted mt-1">
-              Nurse educators, trade teachers, classroom teachers, English language teachers, tutors, and other trainers.
-              Sample listings are labelled.
+              <T k="trainersLead" />
             </p>
           </div>
           <Link href="/tradies?trade=english-teaching" className="btn btn-ghost">
-            See English teachers
+            <T k="seeEnglishTeachers" />
           </Link>
         </div>
         <div className="grid-cards">
           {featuredTrainers.length === 0 ? (
             <p className="muted">
-              No trainer or educator listings are showing yet. Providers can register and publish a profile.
+              <T k="noTrainers" />
             </p>
           ) : null}
           {featuredTrainers.map((tradie) => (
@@ -335,19 +366,22 @@ export default async function HomePage() {
       <section className="shell py-8">
         <div className="flex items-end justify-between gap-4 mb-5">
           <div>
-            <h2 className="text-3xl">NDIS and disability support</h2>
+            <h2 className="text-3xl">
+              <T k="ndisTitle" />
+            </h2>
             <p className="muted mt-1">
-              Legal NDIS support work, support coordination, plan management, and NDIS allied health. Sample listings are
-              labelled. Providers remain responsible for NDIS registration and worker screening where those are required.
+              <T k="ndisLead" />
             </p>
           </div>
           <Link href="/tradies?trade=ndis-support" className="btn btn-ghost">
-            See NDIS support
+            <T k="seeNdis" />
           </Link>
         </div>
         <div className="grid-cards">
           {featuredNdis.length === 0 ? (
-            <p className="muted">No NDIS listings are showing yet. Providers can register and publish a profile.</p>
+            <p className="muted">
+              <T k="noNdis" />
+            </p>
           ) : null}
           {featuredNdis.map((tradie) => (
             <TradieCard key={tradie.id} tradie={tradie} />
@@ -358,20 +392,21 @@ export default async function HomePage() {
       <section className="shell py-8">
         <div className="flex items-end justify-between gap-4 mb-5">
           <div>
-            <h2 className="text-3xl">Health, engineering, finance, and business</h2>
+            <h2 className="text-3xl">
+              <T k="widerProfessions" />
+            </h2>
             <p className="muted mt-1">
-              Nurses, doctors, engineers, insurance brokers, money brokers, lenders, and other lawful professions and
-              businesses. Sample listings are labelled.
+              <T k="widerLead" />
             </p>
           </div>
           <Link href="/tradies?trade=nursing" className="btn btn-ghost">
-            See nurses
+            <T k="seeNurses" />
           </Link>
         </div>
         <div className="grid-cards">
           {featuredWider.length === 0 ? (
             <p className="muted">
-              No wider profession or business listings are showing yet. Providers can register and publish a profile.
+              <T k="noWider" />
             </p>
           ) : null}
           {featuredWider.map((tradie) => (
@@ -379,6 +414,7 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+      <RecommendationsBoard compact />
     </div>
   );
 }
@@ -436,11 +472,13 @@ function representativeNewZealand(tradies: TradieCardData[]) {
   return picked;
 }
 
-function Stat({ label, value }: { label: string; value: number }) {
+function Stat({ labelKey, value }: { labelKey: "listedProviders" | "openJobs" | "activeQuotes" | "bookings"; value: number }) {
   return (
     <div>
       <p className="text-3xl display">{value}</p>
-      <p className="text-sm opacity-80">{label}</p>
+      <p className="text-sm opacity-80">
+        <T k={labelKey} />
+      </p>
     </div>
   );
 }

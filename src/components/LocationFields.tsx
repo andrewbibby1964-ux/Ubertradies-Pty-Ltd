@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { LIVE_REGIONS, marketForRegion } from "@/lib/constants";
 import { COUNTRIES, SPECIAL_LOCATIONS, WORK_MODES, timezoneForCountry } from "@/lib/geo";
+import { useI18n } from "./I18nProvider";
 
 export function LocationFields({
   defaultCountry = "Australia",
@@ -19,6 +20,7 @@ export function LocationFields({
   countryName?: string;
   onRegionChange?: (region: string, country: string) => void;
 }) {
+  const { t } = useI18n();
   const initialCountry = marketForRegion(defaultRegion)?.country || defaultCountry;
   const presetForDefault = LIVE_REGIONS.includes(defaultRegion);
   const [country, setCountry] = useState(initialCountry);
@@ -35,7 +37,7 @@ export function LocationFields({
   return (
     <div className="grid gap-2 sm:grid-cols-2 sm:gap-3">
       <label className="field">
-        <span>Country</span>
+        <span>{t("country")}</span>
         <select
           className="input"
           name={countryName}
@@ -55,14 +57,14 @@ export function LocationFields({
             }
           }}
         >
-          <optgroup label="Countries and territories">
+          <optgroup label={t("countriesTerritories")}>
             {COUNTRIES.map((item) => (
               <option key={item.code} value={item.name}>
                 {item.name}
               </option>
             ))}
           </optgroup>
-          <optgroup label="Remote and cross-border">
+          <optgroup label={t("remoteCrossBorder")}>
             {SPECIAL_LOCATIONS.map((item) => (
               <option key={item} value={item}>
                 {item}
@@ -72,7 +74,7 @@ export function LocationFields({
         </select>
       </label>
       <label className="field">
-        <span>City or region</span>
+        <span>{t("city")}</span>
         {presetRegions.length > 0 ? (
           <select
             className="input"
@@ -88,37 +90,37 @@ export function LocationFields({
                 {item}
               </option>
             ))}
-            <option value="__custom__">Other city or region</option>
+            <option value="__custom__">{t("otherCity")}</option>
           </select>
         ) : (
           <input
             className="input"
             value={customCity}
             onChange={(event) => setCustomCity(event.target.value)}
-            placeholder="City, town, or region"
+            placeholder={t("cityPlaceholder")}
             required
           />
         )}
       </label>
       {preset === "__custom__" && presetRegions.length > 0 ? (
         <label className="field sm:col-span-2">
-          <span>Other city or region</span>
+          <span>{t("otherCity")}</span>
           <input
             className="input"
             value={customCity}
             onChange={(event) => setCustomCity(event.target.value)}
-            placeholder="Enter the city or region"
+            placeholder={t("enterCity")}
             required
           />
         </label>
       ) : null}
       <input type="hidden" name={regionName} value={submittedRegion} />
       <label className="field">
-        <span>Time zone</span>
+        <span>{t("timezone")}</span>
         <input className="input" name="timezone" value={timezone} readOnly />
       </label>
       <label className="field">
-        <span>Work mode</span>
+        <span>{t("workMode")}</span>
         <select className="input" name="workMode" defaultValue={defaultWorkMode}>
           {WORK_MODES.map((mode) => (
             <option key={mode.value} value={mode.value}>

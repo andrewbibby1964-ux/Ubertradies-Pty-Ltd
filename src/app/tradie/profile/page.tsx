@@ -8,9 +8,12 @@ import { ACTIVE_REGIONS, AVAILABILITY, CATEGORY_GROUPS, TRADES } from "@/lib/con
 import { credentialsForTrades, isNotApplicable, NOT_APPLICABLE } from "@/lib/credentials";
 import { COUNTRIES, SPECIAL_LOCATIONS, WORK_MODES } from "@/lib/geo";
 import { LOCALES } from "@/lib/i18n/locales";
+import { TRADE_KEYS } from "@/lib/i18n/catalog";
+import { useI18n } from "@/components/I18nProvider";
 import type { TradieProfile } from "@/lib/types";
 
 export default function TradieProfilePage() {
+  const { t } = useI18n();
   const router = useRouter();
   const [profile, setProfile] = useState<TradieProfile | null>(null);
   const [error, setError] = useState("");
@@ -134,11 +137,11 @@ export default function TradieProfilePage() {
   }
 
   if (error && !ready) return <div className="shell py-10 notice">{error}</div>;
-  if (!ready) return <div className="shell py-10 muted">Loading profile…</div>;
+  if (!ready) return <div className="shell py-10 muted">{t("loadingRecords")}</div>;
 
   return (
     <div className="shell py-10 max-w-3xl">
-      <h1 className="text-4xl">Provider profile</h1>
+      <h1 className="text-4xl">{t("editProfile")}</h1>
       <p className="muted mt-2">
         Keep your details current for worldwide live jobs. Anyone offering lawful work can list a trade, labourer or
         apprentice role, licensed profession, training service, or business. You can serve more than one country and
@@ -286,7 +289,7 @@ export default function TradieProfilePage() {
                           );
                         }}
                       />
-                      {trade.name}
+                      {TRADE_KEYS[trade.slug] ? t(TRADE_KEYS[trade.slug]) : trade.name}
                     </label>
                   ))}
                 </div>

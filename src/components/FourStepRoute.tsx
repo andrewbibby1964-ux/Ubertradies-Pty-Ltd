@@ -1,16 +1,17 @@
+"use client";
+
 import Link from "next/link";
 import { FOUR_STEP_ROUTE } from "@/lib/roadmap";
+import { useI18n } from "./I18nProvider";
 
 export function FourStepRoute() {
+  const { t } = useI18n();
   return (
     <section className="mt-10" id="four-steps" aria-labelledby="four-steps-heading">
       <h2 id="four-steps-heading" className="text-3xl">
-        Four steps. One direction.
+        {t("fourStepsTitle")}
       </h2>
-      <p className="muted mt-2 max-w-3xl leading-7">
-        Explore, Prepare and Check are public guidance. Connect is live worldwide trading. A guide is not a licence, a
-        qualification, an insurance policy or a guarantee of work.
-      </p>
+      <p className="muted mt-2 max-w-3xl leading-7">{t("fourStepsLead")}</p>
       <ol className="mt-5 grid gap-4 md:grid-cols-2">
         {FOUR_STEP_ROUTE.map((step) => (
           <li key={step.id} className="card p-6">

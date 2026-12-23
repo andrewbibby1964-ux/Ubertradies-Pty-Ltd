@@ -2,6 +2,8 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { getDictionary, type Dictionary, type MessageKey } from "@/lib/i18n/dictionaries";
+import { interpolate } from "@/lib/i18n/interpolate";
+import { en } from "@/lib/i18n/dictionaries";
 import {
   DEFAULT_LOCALE,
   LOCALE_COOKIE,
@@ -16,7 +18,7 @@ type I18nContextValue = {
   locale: LocaleCode;
   dir: "ltr" | "rtl";
   htmlLang: string;
-  t: (key: MessageKey) => string;
+  t: (key: MessageKey, vars?: Record<string, string | number>) => string;
   setLocale: (locale: string) => void;
   dictionary: Dictionary;
 };
@@ -36,6 +38,11 @@ function applyDocumentLocale(locale: LocaleCode) {
   const meta = localeMeta(locale);
   document.documentElement.lang = meta.htmlLang;
   document.documentElement.dir = meta.dir;
+}
+
+function translateKey(dictionary: Dictionary, key: MessageKey, vars?: Record<string, string | number>) {
+  const value = dictionary[key] || en[key] || "";
+  return interpolate(value, vars);
 }
 
 export function I18nProvider({
@@ -77,7 +84,7 @@ export function I18nProvider({
       dir: meta.dir,
       htmlLang: meta.htmlLang,
       dictionary,
-      t: (key) => dictionary[key],
+      t: (key, vars) => translateKey(dictionary, key, vars),
       setLocale,
     };
   }, [locale, setLocale]);
@@ -94,7 +101,7 @@ export function useI18n() {
       dir: "ltr" as const,
       htmlLang: "en",
       dictionary,
-      t: (key: MessageKey) => dictionary[key],
+      t: (key: MessageKey, vars?: Record<string, string | number>) => translateKey(dictionary, key, vars),
       setLocale: () => undefined,
     };
   }

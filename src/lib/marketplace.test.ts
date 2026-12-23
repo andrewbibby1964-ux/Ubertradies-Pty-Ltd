@@ -172,7 +172,8 @@ describe("Public operator copy", () => {
     assert.match(LIVE_MARKETPLACE_NOTICE, /local and international marketplace/);
     assert.match(LIVE_MARKETPLACE_NOTICE, /every city and region/);
     assert.match(LIVE_MARKETPLACE_NOTICE, /any country/);
-    assert.match(LIVE_MARKETPLACE_NOTICE, /AUD or NZD/);
+    assert.match(LIVE_MARKETPLACE_NOTICE, /any currency supported by Stripe/);
+    assert.match(LIVE_MARKETPLACE_NOTICE, /daily exchange rates/);
     assert.match(LIVE_MARKETPLACE_NOTICE, /directly between the parties/);
     assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /once payments are connected/);
     assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /payouts stay held/);
@@ -202,20 +203,21 @@ describe("Live-site guards", () => {
   });
 
   it("gives the secretary email and legal identification path", () => {
-    assert.equal(SECRETARY.name, "Cue");
+    assert.equal(SECRETARY.name, "Dennis");
     assert.equal(SECRETARY.shortName, "Q");
+    assert.equal(SECRETARY.alias, "Cue");
+    assert.equal(SECRETARY.displayName, "Dennis Cue");
     assert.equal(SECRETARY.email, "dennis603@bot.cue.im");
     assert.equal(SECRETARY.phone, "+61 420 112 731");
     assert.equal(SECRETARY.phoneTel, "+61420112731");
     assert.equal(secretaryPronoun("her").object, "her");
     assert.equal(secretaryPronoun("him").object, "him");
     const email = answerSecretary("What is the secretary email?");
-    assert.match(email.answer, /Cue/);
+    assert.match(email.answer, /Dennis Cue/);
     assert.match(email.answer, /dennis603@bot\.cue\.im/);
     assert.match(email.answer, /her or him/);
     const named = answerSecretary("What is your name?");
-    assert.match(named.answer, /Cue/);
-    assert.match(named.answer, /Q/);
+    assert.match(named.answer, /Dennis Cue/);
     assert.match(named.answer, /\+61 420 112 731/);
     const phone = answerSecretary("Can I call you?");
     assert.match(phone.answer, /\+61 420 112 731/);
