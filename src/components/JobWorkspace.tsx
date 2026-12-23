@@ -5,6 +5,7 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { SampleBadge, StatusBadge, VerificationBadge } from "@/components/Badges";
 import { currencyForRegion, isActiveRegion, tradeName } from "@/lib/constants";
 import { buildingContractForJob } from "@/lib/building-contracts";
+import { FINANCE_REFERRAL_NOTICE, INSURANCE_REFERRAL_NOTICE, REFERRAL_COMMISSION_NOTICE } from "@/lib/referrals";
 import { jobNeedsHbcf } from "@/lib/credentials";
 import { quoteNeedsStagePayments } from "@/lib/quote-documents";
 import { formatDateTime, moneyForRegion, moneyRange, stars } from "@/lib/format";
@@ -237,6 +238,10 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
             </p>
           );
         })()}
+        <p className="notice mt-4 text-sm leading-6">
+          Chat, quotes, the Fair Trading home building contract, invoices, and stage payments are all done on this job
+          page.
+        </p>
         {quoteLimitCopy ? <p className="notice mt-4">{quoteLimitCopy}</p> : null}
         {isCustomer || isTradie ? (
           <div className="mt-4 text-sm leading-6">
@@ -704,6 +709,23 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
               </button>
             </form>
           ) : null}
+        </section>
+      ) : null}
+
+      {isCustomer || isTradie ? (
+        <section className="card p-6 grid gap-3">
+          <h2 className="text-2xl">Insurance and finance</h2>
+          <p className="leading-7">{INSURANCE_REFERRAL_NOTICE}</p>
+          <p className="leading-7">{FINANCE_REFERRAL_NOTICE}</p>
+          <p className="muted text-sm leading-6">{REFERRAL_COMMISSION_NOTICE}</p>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/insurance" className="btn btn-primary">
+              Insurance
+            </Link>
+            <Link href="/finance" className="btn btn-ghost">
+              Finance
+            </Link>
+          </div>
         </section>
       ) : null}
 

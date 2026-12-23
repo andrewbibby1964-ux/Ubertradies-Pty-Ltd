@@ -110,6 +110,7 @@ export const READINESS_PILLARS: readonly ReadinessPillar[] = [
       "accounting",
       "consulting",
       "insurance-broking",
+      "insurer",
       "money-broking",
       "lending",
       "financial-services",

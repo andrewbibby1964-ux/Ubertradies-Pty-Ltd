@@ -91,6 +91,7 @@ const PROFESSIONAL_SLUGS = new Set<string>([
   "accounting",
   "consulting",
   "insurance-broking",
+  "insurer",
   "money-broking",
   "lending",
   "financial-services",

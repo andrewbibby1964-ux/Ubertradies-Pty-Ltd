@@ -167,6 +167,7 @@ const PROFESSIONAL_INDEMNITY = new Set([
   "accounting",
   "consulting",
   "insurance-broking",
+  "insurer",
   "money-broking",
   "lending",
   "financial-services",
@@ -331,12 +332,12 @@ export function credentialsForTrades(trades: readonly string[]): CredentialRequi
     });
   }
 
-  if (selected.includes("insurance-broking") || selected.includes("financial-services")) {
+  if (selected.includes("insurance-broking") || selected.includes("insurer") || selected.includes("financial-services")) {
     requirements.push({
       field: "afsl",
       label: "AFSL or authorised representative number",
       required: true,
-      note: "Insurance broking and other financial services generally need an AFSL or authorised representative number.",
+      note: "Insurance broking, insurers, and other financial services generally need an AFSL or authorised representative number.",
     });
   }
 

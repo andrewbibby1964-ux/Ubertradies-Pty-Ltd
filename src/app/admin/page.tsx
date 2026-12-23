@@ -34,6 +34,21 @@ export default async function AdminPage() {
      order by created_at desc
      limit 12`,
   ).catch(() => []);
+  const referralRequests = await sql<{
+    id: string;
+    kind: string;
+    side: string;
+    name: string;
+    email: string | null;
+    phone: string | null;
+    message: string;
+    created_at: string;
+  }>(
+    `select id, kind, side, name, email, phone, message, created_at::text as created_at
+     from referral_requests
+     order by created_at desc
+     limit 12`,
+  ).catch(() => []);
 
   return (
     <div className="shell py-10">
@@ -81,6 +96,23 @@ export default async function AdminPage() {
             <li key={item.id} className="border-b border-[var(--line)] py-2">
               <p className="font-semibold">
                 {item.channel} · {item.name}
+              </p>
+              <p className="muted text-sm">
+                {item.email || "No email"} {item.phone ? `· ${item.phone}` : ""}
+              </p>
+              <p className="mt-1 leading-6">{item.message}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="card p-6 mt-6">
+        <h2 className="text-2xl">Insurance and finance requests</h2>
+        <ul className="mt-4 grid gap-3">
+          {referralRequests.length === 0 ? <li className="muted">No insurance or finance requests yet.</li> : null}
+          {referralRequests.map((item) => (
+            <li key={item.id} className="border-b border-[var(--line)] py-2">
+              <p className="font-semibold">
+                {item.kind} · {item.side} · {item.name}
               </p>
               <p className="muted text-sm">
                 {item.email || "No email"} {item.phone ? `· ${item.phone}` : ""}

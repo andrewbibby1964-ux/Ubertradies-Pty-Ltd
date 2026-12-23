@@ -94,6 +94,10 @@ export default function SafetyPage() {
             <Link href="/building-contracts">building contracts</Link> for the state, territory, and New Zealand rules.
           </li>
           <li>
+            Public liability, HBCF, and other insurance can be arranged through an independent broker or insurer
+            registered on the site. See <Link href="/insurance">insurance</Link>.
+          </li>
+          <li>
             Nurses, doctors, allied health, and other registered health practitioners need the qualification,
             institution, certificate number, registration body, profession, and registration number.
           </li>

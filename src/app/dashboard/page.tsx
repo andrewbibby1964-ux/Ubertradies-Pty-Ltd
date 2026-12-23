@@ -138,6 +138,12 @@ export default function DashboardPage() {
           <Link href="/tradie/jobs" className="btn btn-ghost">
             Browse matching jobs
           </Link>
+          <Link href="/insurance" className="btn btn-ghost">
+            Insurance
+          </Link>
+          <Link href="/finance" className="btn btn-ghost">
+            Finance
+          </Link>
         </div>
         <JobList title="Matching open jobs" jobs={jobs} />
         <JobList title="Your quoted and booked jobs" jobs={quotedJobs} />
@@ -178,9 +184,17 @@ export default function DashboardPage() {
           Save contact phone
         </button>
       </form>
-      <Link href="/jobs/new" className="btn btn-primary mt-5">
-        Post a job
-      </Link>
+      <div className="mt-5 flex flex-wrap gap-3">
+        <Link href="/jobs/new" className="btn btn-primary">
+          Post a job
+        </Link>
+        <Link href="/insurance" className="btn btn-ghost">
+          Insurance
+        </Link>
+        <Link href="/finance" className="btn btn-ghost">
+          Finance
+        </Link>
+      </div>
       <JobList title="Your jobs" jobs={jobs} />
     </div>
   );

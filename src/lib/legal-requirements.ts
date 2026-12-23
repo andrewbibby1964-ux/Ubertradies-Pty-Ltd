@@ -313,6 +313,14 @@ export const LEGAL_REQUIREMENTS: readonly LegalRequirement[] = [
     sourceHref: "https://www.asic.gov.au/regulatory-resources/financial-services/financial-advice/running-a-financial-advice-business/requirements-to-hold-an-afs-licence",
   },
   {
+    slug: "insurer",
+    summary: "An insurer listing cover on the site needs its ABN and the AFSL, authorised representative, or other authority that lets it offer that insurance.",
+    mustList: ["ABN", "AFSL, authorised representative, or insurer authority number", "Professional indemnity insurer and policy number"],
+    officialCheck: "Check ASIC Connect and, for HBCF, the Home Building Compensation Fund insurer list.",
+    sourceLabel: "ASIC AFS licence requirements",
+    sourceHref: "https://www.asic.gov.au/regulatory-resources/financial-services/financial-advice/running-a-financial-advice-business/requirements-to-hold-an-afs-licence",
+  },
+  {
     slug: "money-broking",
     summary: "Credit assistance and finance broking generally need an Australian Credit Licence or credit representative number.",
     mustList: ["ABN", "Australian Credit Licence or credit representative number", "Professional indemnity insurer and policy number"],

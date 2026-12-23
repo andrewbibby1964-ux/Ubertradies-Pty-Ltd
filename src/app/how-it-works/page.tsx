@@ -26,11 +26,11 @@ export default function HowItWorksPage() {
     },
     {
       title: "Talk through the work",
-      body: `${WORLDWIDE_LISTING_MODELS_NOTICE} Sample jobs are never charged. Job payments are settled directly between the parties, with no commission. A large job can be paid in stages rather than one full payment at the front.`,
+      body: `${WORLDWIDE_LISTING_MODELS_NOTICE} Sample jobs are never charged. Chat, quotes, contracts, invoices, and stage payments are all done on the Uber Tradies website. Job payments are settled directly between the parties, with no commission on the job. A large job can be paid in stages rather than one full payment at the front.`,
     },
     {
       title: "Complete the job",
-      body: "An accepted connection can move through In Progress and Completed, then record a review. Residential building work over the local amount needs a written contract, and that contract can be issued on the job. Uber Tradies does not collect the job payment or hold provider payouts.",
+      body: "An accepted connection can move through In Progress and Completed, then record a review. Residential building work over the local amount needs a written contract, and that contract can be issued on the job. Clients and contractors can also get insurance or finance through a broker, insurer, or finance company registered on the site. Uber Tradies does not collect the job payment or hold provider payouts.",
     },
   ];
   return (

@@ -223,5 +223,9 @@ describe("Live-site guards", () => {
     const contract = answerSecretary("Do I need a building contract?");
     assert.match(contract.answer, /Fair Trading/);
     assert.match(contract.answer, /\$5,000/);
+    const insurance = answerSecretary("I need public liability insurance");
+    assert.match(insurance.answer, /independent broker or insurer/);
+    const finance = answerSecretary("I need finance for a home improvement");
+    assert.match(finance.answer, /finance broker or lender/);
   });
 });

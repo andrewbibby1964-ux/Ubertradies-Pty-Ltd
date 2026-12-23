@@ -24,6 +24,8 @@ const LINKS = {
   pathways: { href: "/pathways", label: "Pathways" },
   readiness: { href: "/readiness", label: "Readiness & Pathways" },
   safety: { href: "/safety", label: "Safety and compliance" },
+  insurance: { href: "/insurance", label: "Insurance" },
+  finance: { href: "/finance", label: "Finance" },
   contracts: { href: "/building-contracts", label: "Building contracts" },
   how: { href: "/how-it-works", label: "How it works" },
   credits: { href: "/payments", label: "Credits & Platform Fees" },
@@ -251,6 +253,22 @@ export function answerSecretary(question: string): SecretaryReply {
       answer:
         "Platform credits and fees are paid with Stripe Checkout to UBERTRADIES PTY LTD. In every region, including Australia, providers can advertise for unlimited leads, pay per lead, or buy a credit pack. Sample jobs are never charged. Job payments are settled directly between the parties. See the Credits page, Terms of Use, and Privacy Policy.",
       links: [LINKS.credits, LINKS.how, LINKS.privacy],
+    };
+  }
+
+  if (/(public liability|hbcf|need insurance|get insurance|insurance broker|insurer)/.test(text)) {
+    return {
+      answer:
+        "Clients and contractors can get public liability insurance, HBCF cover, and other insurance through an independent broker or insurer registered on Uber Tradies. Uber Tradies does not issue the policy. It may receive a commission from the insurance company. Open the Insurance page.",
+      links: [LINKS.insurance, LINKS.safety],
+    };
+  }
+
+  if (/(finance|loan|lend|funding|home improvement finance)/.test(text)) {
+    return {
+      answer:
+        "Clients and contractors can ask a finance broker or lender registered on Uber Tradies about finance for home improvements or other lawful work. Uber Tradies does not lend the money. It may receive a commission from the finance company. Open the Finance page.",
+      links: [LINKS.finance, LINKS.how],
     };
   }
 
