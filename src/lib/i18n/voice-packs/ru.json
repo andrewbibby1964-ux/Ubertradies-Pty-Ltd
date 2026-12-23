@@ -38,7 +38,7 @@
   "voiceSpeakHowItWorks": "Открываю раздел как это работает и демонстрационные видео.",
   "voiceSpeakRecommendations": "Открываю рекомендации.",
   "voiceSpeakContact": "Открываю контакты для запросов.",
-  "voiceSpeakContactDetails": "Телефон для запросов {phone}. Эл. почта {email}. Полные контакты: {help}, {support}, {operations} и {backup}.",
+  "voiceSpeakContactDetails": "Телефон для запросов {phone}. Эл. почта {email}. Полные контакты: {help}, {support}, {operations}, {admin} и {backup}.",
   "voiceSpeakHome": "Перехожу на главную страницу.",
   "voiceSpeakBack": "Возвращаюсь назад.",
   "voiceSpeakLanguage": "Язык сайта теперь {language}.",

@@ -38,7 +38,7 @@
   "voiceSpeakHowItWorks": "یہ کیسے کام کرتا ہے اور ڈیمو ویڈیوز کھول رہا ہوں۔",
   "voiceSpeakRecommendations": "سفارشات کھول رہا ہوں۔",
   "voiceSpeakContact": "استفسارات کے رابطے کھول رہا ہوں۔",
-  "voiceSpeakContactDetails": "استفسارات فون {phone}۔ ای میل {email}۔ مکمل رابطے: {help}، {support}، {operations} اور {backup}۔",
+  "voiceSpeakContactDetails": "استفسارات فون {phone}۔ ای میل {email}۔ مکمل رابطے: {help}، {support}، {operations}، {admin} اور {backup}۔",
   "voiceSpeakHome": "ہوم پیج پر جا رہا ہوں۔",
   "voiceSpeakBack": "واپس جا رہا ہوں۔",
   "voiceSpeakLanguage": "سائٹ کی زبان اب {language} ہے۔",

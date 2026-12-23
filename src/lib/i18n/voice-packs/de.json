@@ -38,7 +38,7 @@
   "voiceSpeakHowItWorks": "Öffne die Erklärung und die Demovideos.",
   "voiceSpeakRecommendations": "Öffne Empfehlungen.",
   "voiceSpeakContact": "Öffne die Kontaktdaten für Anfragen.",
-  "voiceSpeakContactDetails": "Telefon für Anfragen {phone}. E-Mail {email}. Vollständige Kontakte: {help}, {support}, {operations} und {backup}.",
+  "voiceSpeakContactDetails": "Telefon für Anfragen {phone}. E-Mail {email}. Vollständige Kontakte: {help}, {support}, {operations}, {admin} und {backup}.",
   "voiceSpeakHome": "Gehe zur Startseite.",
   "voiceSpeakBack": "Gehe zurück.",
   "voiceSpeakLanguage": "Die Website-Sprache ist jetzt {language}.",

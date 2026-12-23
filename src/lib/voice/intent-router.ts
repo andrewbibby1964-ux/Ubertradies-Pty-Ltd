@@ -29,6 +29,7 @@ export const VOICE_ENQUIRIES = {
   help: "help@ubertradies.org",
   support: "support@ubertradies.org",
   operations: "operations@ubertradies.org",
+  admin: "admin@ubertradies.org",
   backup: "andybibby@ubertradies.org",
 } as const;
 
@@ -81,6 +82,7 @@ export type VoiceRouteResult =
         help: string;
         support: string;
         operations: string;
+        admin: string;
         backup: string;
       };
     }
@@ -320,6 +322,7 @@ export function routeVoiceDestination(destination: VoiceDestinationId): VoiceRou
           help: VOICE_ENQUIRIES.help,
           support: VOICE_ENQUIRIES.support,
           operations: VOICE_ENQUIRIES.operations,
+          admin: VOICE_ENQUIRIES.admin,
           backup: VOICE_ENQUIRIES.backup,
         },
       };

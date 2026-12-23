@@ -251,7 +251,7 @@ a { color: inherit; }
 
 .voice-guide-panel {
   width: 100%;
-  max-height: min(36rem, calc(100vh - 11.25rem));
+  max-height: min(38.5rem, calc(100vh - 10.5rem));
   overflow: auto;
   padding: 0.85rem;
   display: grid;

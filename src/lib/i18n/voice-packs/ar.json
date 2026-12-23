@@ -38,7 +38,7 @@
   "voiceSpeakHowItWorks": "جارٍ فتح صفحة كيف يعمل ومقاطع الفيديو التوضيحية.",
   "voiceSpeakRecommendations": "جارٍ فتح التوصيات.",
   "voiceSpeakContact": "جارٍ فتح بيانات تواصل الاستفسارات.",
-  "voiceSpeakContactDetails": "هاتف الاستفسارات {phone}. البريد {email}. جهات الاتصال الكاملة: {help}، {support}، {operations} و{backup}.",
+  "voiceSpeakContactDetails": "هاتف الاستفسارات {phone}. البريد {email}. جهات الاتصال الكاملة: {help}، {support}، {operations}، {admin} و{backup}.",
   "voiceSpeakHome": "الانتقال إلى الصفحة الرئيسية.",
   "voiceSpeakBack": "العودة إلى الخلف.",
   "voiceSpeakLanguage": "لغة الموقع الآن هي {language}.",

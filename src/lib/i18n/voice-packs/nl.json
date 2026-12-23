@@ -38,7 +38,7 @@
   "voiceSpeakHowItWorks": "Ik open hoe het werkt en de demovideo's.",
   "voiceSpeakRecommendations": "Ik open aanbevelingen.",
   "voiceSpeakContact": "Ik open de contactgegevens van Vragen.",
-  "voiceSpeakContactDetails": "Telefoon voor vragen {phone}. E-mail {email}. Volledige contacten: {help}, {support}, {operations} en {backup}.",
+  "voiceSpeakContactDetails": "Telefoon voor vragen {phone}. E-mail {email}. Volledige contacten: {help}, {support}, {operations}, {admin} en {backup}.",
   "voiceSpeakHome": "Ik ga naar de startpagina.",
   "voiceSpeakBack": "Ik ga terug.",
   "voiceSpeakLanguage": "De sitetaal is nu {language}.",

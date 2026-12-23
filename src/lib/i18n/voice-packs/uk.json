@@ -38,7 +38,7 @@
   "voiceSpeakHowItWorks": "Відкриваю розділ як це працює і демонстраційні відео.",
   "voiceSpeakRecommendations": "Відкриваю рекомендації.",
   "voiceSpeakContact": "Відкриваю контакти для запитів.",
-  "voiceSpeakContactDetails": "Телефон для запитів {phone}. Ел. пошта {email}. Повні контакти: {help}, {support}, {operations} і {backup}.",
+  "voiceSpeakContactDetails": "Телефон для запитів {phone}. Ел. пошта {email}. Повні контакти: {help}, {support}, {operations}, {admin} і {backup}.",
   "voiceSpeakHome": "Переходжу на головну сторінку.",
   "voiceSpeakBack": "Повертаюся назад.",
   "voiceSpeakLanguage": "Мова сайту тепер {language}.",

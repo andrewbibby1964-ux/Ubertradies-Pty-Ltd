@@ -157,6 +157,7 @@ describe("Voice intent router", () => {
       assert.equal(contact.spokenVars.help, "help@ubertradies.org");
       assert.equal(contact.spokenVars.support, "support@ubertradies.org");
       assert.equal(contact.spokenVars.operations, "operations@ubertradies.org");
+      assert.equal(contact.spokenVars.admin, "admin@ubertradies.org");
       assert.equal(contact.spokenVars.backup, "andybibby@ubertradies.org");
     }
   });

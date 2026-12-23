@@ -38,7 +38,7 @@
   "voiceSpeakHowItWorks": "กำลังเปิดวิธีใช้งานและวิดีโอสาธิต",
   "voiceSpeakRecommendations": "กำลังเปิดคำแนะนำ",
   "voiceSpeakContact": "กำลังเปิดข้อมูลติดต่อฝ่ายสอบถาม",
-  "voiceSpeakContactDetails": "โทรศัพท์ฝ่ายสอบถาม {phone} อีเมล {email} รายชื่อติดต่อทั้งหมด: {help}, {support}, {operations} และ {backup}",
+  "voiceSpeakContactDetails": "โทรศัพท์ฝ่ายสอบถาม {phone} อีเมล {email} รายชื่อติดต่อทั้งหมด: {help}, {support}, {operations}, {admin} และ {backup}",
   "voiceSpeakHome": "กำลังไปหน้าแรก",
   "voiceSpeakBack": "กำลังย้อนกลับ",
   "voiceSpeakLanguage": "ภาษาของเว็บไซต์ตอนนี้คือ {language}",

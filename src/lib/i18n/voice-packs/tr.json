@@ -38,7 +38,7 @@
   "voiceSpeakHowItWorks": "Nasıl çalışır sayfasını ve tanıtım videolarını açıyorum.",
   "voiceSpeakRecommendations": "Önerileri açıyorum.",
   "voiceSpeakContact": "Talepler iletişim bilgilerini açıyorum.",
-  "voiceSpeakContactDetails": "Talepler telefonu {phone}. E-posta {email}. Tüm iletişimler: {help}, {support}, {operations} ve {backup}.",
+  "voiceSpeakContactDetails": "Talepler telefonu {phone}. E-posta {email}. Tüm iletişimler: {help}, {support}, {operations}, {admin} ve {backup}.",
   "voiceSpeakHome": "Ana sayfaya gidiyorum.",
   "voiceSpeakBack": "Geri gidiyorum.",
   "voiceSpeakLanguage": "Site dili şimdi {language}.",

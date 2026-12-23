@@ -38,7 +38,7 @@
   "voiceSpeakHowItWorks": "正在打开如何运作和演示视频。",
   "voiceSpeakRecommendations": "正在打开推荐。",
   "voiceSpeakContact": "正在打开咨询联系方式。",
-  "voiceSpeakContactDetails": "咨询电话 {phone}。电子邮箱 {email}。完整联系方式：{help}、{support}、{operations} 和 {backup}。",
+  "voiceSpeakContactDetails": "咨询电话 {phone}。电子邮箱 {email}。完整联系方式：{help}、{support}、{operations}、{admin} 和 {backup}。",
   "voiceSpeakHome": "正在前往首页。",
   "voiceSpeakBack": "正在返回。",
   "voiceSpeakLanguage": "网站语言现已设为{language}。",

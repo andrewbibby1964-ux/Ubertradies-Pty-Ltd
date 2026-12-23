@@ -40,7 +40,7 @@ export const voiceEn = {
   voiceSpeakRecommendations: "Opening recommendations.",
   voiceSpeakContact: "Opening Enquiries contact details.",
   voiceSpeakContactDetails:
-    "Enquiries phone {phone}. Email {email}. Full contacts: {help}, {support}, {operations}, and {backup}.",
+    "Enquiries phone {phone}. Email {email}. Full contacts: {help}, {support}, {operations}, {admin}, and {backup}.",
   voiceSpeakHome: "Going to the home page.",
   voiceSpeakBack: "Going back.",
   voiceSpeakLanguage: "The site language is now {language}.",

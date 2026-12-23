@@ -38,7 +38,7 @@
   "voiceSpeakHowItWorks": "正在開啟如何運作和示範影片。",
   "voiceSpeakRecommendations": "正在開啟推薦。",
   "voiceSpeakContact": "正在開啟查詢聯絡方式。",
-  "voiceSpeakContactDetails": "查詢電話 {phone}。電子郵件 {email}。完整聯絡方式：{help}、{support}、{operations} 和 {backup}。",
+  "voiceSpeakContactDetails": "查詢電話 {phone}。電子郵件 {email}。完整聯絡方式：{help}、{support}、{operations}、{admin} 和 {backup}。",
   "voiceSpeakHome": "正在前往首頁。",
   "voiceSpeakBack": "正在返回。",
   "voiceSpeakLanguage": "網站語言現已設為{language}。",

@@ -38,7 +38,7 @@
   "voiceSpeakHowItWorks": "Membuka cara kerja dan video demo.",
   "voiceSpeakRecommendations": "Membuka rekomendasi.",
   "voiceSpeakContact": "Membuka kontak Pertanyaan.",
-  "voiceSpeakContactDetails": "Telepon pertanyaan {phone}. Email {email}. Kontak lengkap: {help}, {support}, {operations}, dan {backup}.",
+  "voiceSpeakContactDetails": "Telepon pertanyaan {phone}. Email {email}. Kontak lengkap: {help}, {support}, {operations}, {admin}, dan {backup}.",
   "voiceSpeakHome": "Menuju beranda.",
   "voiceSpeakBack": "Kembali.",
   "voiceSpeakLanguage": "Bahasa situs sekarang {language}.",

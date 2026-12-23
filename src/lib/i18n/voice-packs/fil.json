@@ -38,7 +38,7 @@
   "voiceSpeakHowItWorks": "Binubuksan ang paano ito gumagana at ang mga demo video.",
   "voiceSpeakRecommendations": "Binubuksan ang mga rekomendasyon.",
   "voiceSpeakContact": "Binubuksan ang contact details ng Enquiries.",
-  "voiceSpeakContactDetails": "Telepono ng Enquiries {phone}. Email {email}. Buong contacts: {help}, {support}, {operations}, at {backup}.",
+  "voiceSpeakContactDetails": "Telepono ng Enquiries {phone}. Email {email}. Buong contacts: {help}, {support}, {operations}, {admin}, at {backup}.",
   "voiceSpeakHome": "Pupunta sa home page.",
   "voiceSpeakBack": "Babalik.",
   "voiceSpeakLanguage": "Ang wika ng site ay {language} na.",

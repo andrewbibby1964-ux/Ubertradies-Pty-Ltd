@@ -38,7 +38,7 @@
   "voiceSpeakHowItWorks": "Ninafungua jinsi inavyofanya kazi na video za maonyesho.",
   "voiceSpeakRecommendations": "Ninafungua mapendekezo.",
   "voiceSpeakContact": "Ninafungua mawasiliano ya Maswali.",
-  "voiceSpeakContactDetails": "Simu ya maswali {phone}. Barua pepe {email}. Mawasiliano kamili: {help}, {support}, {operations} na {backup}.",
+  "voiceSpeakContactDetails": "Simu ya maswali {phone}. Barua pepe {email}. Mawasiliano kamili: {help}, {support}, {operations}, {admin} na {backup}.",
   "voiceSpeakHome": "Ninaenda ukurasa wa nyumbani.",
   "voiceSpeakBack": "Ninarudi nyuma.",
   "voiceSpeakLanguage": "Lugha ya tovuti sasa ni {language}.",
