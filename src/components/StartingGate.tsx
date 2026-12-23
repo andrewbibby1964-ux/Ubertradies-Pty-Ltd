@@ -15,6 +15,13 @@ const NEED_WORK = [
   { href: "/tradies?workMode=international", title: "gateWorldwideTitle", body: "gateWorldwideBody", cta: "gateWorldwideCta" },
 ] as const;
 
+const CHOICES = [
+  { href: "/tradie/jobs", title: "choiceWorkTitle", body: "choiceWorkBody", cta: "choiceWorkCta" },
+  { href: "/tradies", title: "choicePeopleTitle", body: "choicePeopleBody", cta: "choicePeopleCta" },
+  { href: "/tradie/profile", title: "choicePlaceTitle", body: "choicePlaceBody", cta: "choicePlaceCta" },
+  { href: "/tradie/profile#job-alerts", title: "choiceTermsTitle", body: "choiceTermsBody", cta: "choiceTermsCta" },
+] as const;
+
 const ONE_STOP = [
   { href: "/pathways", title: "oneStopLicenceTitle", body: "oneStopLicenceBody" },
   { href: "/categories#training", title: "oneStopTrainingTitle", body: "oneStopTrainingBody" },
@@ -54,6 +61,20 @@ export function StartingGate() {
         <p className="mt-2 leading-7 opacity-90">{t("gateIndependentBody")}</p>
       </div>
       <div className="notice mt-4 leading-7">{t("gateOwnConditions")}</div>
+
+      <div className="mt-8" id="your-choices">
+        <h3 className="text-2xl">{t("choiceTitle")}</h3>
+        <p className="muted mt-2 max-w-3xl leading-7">{t("choiceLead")}</p>
+        <div className="grid-cards mt-4">
+          {CHOICES.map((item) => (
+            <Link key={item.title} href={item.href} className="card p-5 no-underline">
+              <h4 className="text-xl">{t(item.title)}</h4>
+              <p className="muted text-sm mt-2 leading-6">{t(item.body)}</p>
+              <p className="mt-3 text-sm font-semibold text-[var(--forest)]">{t(item.cta)}</p>
+            </Link>
+          ))}
+        </div>
+      </div>
 
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         <a href="#need-workers" className="card panel-forest p-6 no-underline">

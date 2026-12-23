@@ -26,7 +26,11 @@ export function DemoSwitcher({ currentRole }: { currentRole?: string | null }) {
       });
       if (!res.ok) throw new Error("Could not switch demo role");
       window.dispatchEvent(new Event("ut-demo-switched"));
-      if (!stayHere) router.push("/dashboard");
+      if (!stayHere) {
+        const next = new URLSearchParams(window.location.search).get("next");
+        const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
+        router.push(pathname === "/login" ? safeNext : "/dashboard");
+      }
       router.refresh();
     } finally {
       setBusy(null);

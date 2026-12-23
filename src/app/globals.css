@@ -126,7 +126,9 @@ a { color: inherit; }
 #starting-gate,
 #need-workers,
 #need-work,
-#demonstration-videos {
+#your-choices,
+#demonstration-videos,
+#job-alerts {
   scroll-margin-top: 12rem;
 }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }

@@ -30,7 +30,8 @@ export default function TradieProfilePage() {
       .then((res) => res.json())
       .then(async (data) => {
         if (!data.user) {
-          router.push("/login");
+          const next = `${window.location.pathname}${window.location.hash}`;
+          router.push(`/login?next=${encodeURIComponent(next)}`);
           return;
         }
         if (data.user.role !== "tradie") {
@@ -48,6 +49,11 @@ export default function TradieProfilePage() {
         setReady(true);
       });
   }, [router]);
+
+  useEffect(() => {
+    if (!ready || window.location.hash !== "#job-alerts") return;
+    document.getElementById("job-alerts")?.scrollIntoView({ block: "start" });
+  }, [ready]);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -367,7 +373,7 @@ export default function TradieProfilePage() {
             ))}
           </div>
         </fieldset>
-        <fieldset className="grid gap-3">
+        <fieldset className="grid gap-3" id="job-alerts">
           <legend className="label">{t("jobAlertsLegend")}</legend>
           <p className="muted text-sm leading-6">{t("jobAlertsHelp")}</p>
           <label className="field">
