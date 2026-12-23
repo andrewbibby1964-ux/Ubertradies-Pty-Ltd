@@ -134,7 +134,8 @@ export async function PUT(request: Request) {
     if (profileCountry && !isSupportedCountry(profileCountry) && !isActiveRegion(profileCountry)) {
       return jsonError("Choose a supported country, or Remote, Cross-Border, or International.");
     }
-    if (abn && looksLikeAbn(abn) && !isValidAbn(abn)) {
+    const existingProfile = await getTradieByUserId(user.id);
+    if (abn && looksLikeAbn(abn) && !isValidAbn(abn) && !existingProfile?.is_sample) {
       return jsonError("Enter a valid ABN, or the local business registration number, or mark ABN N/A.");
     }
     const missing = missingProfileDetails({
@@ -179,7 +180,7 @@ export async function PUT(request: Request) {
       );
     }
 
-    const existing = await getTradieByUserId(user.id);
+    const existing = existingProfile;
     let nextStatus = existing?.verification_status ?? "Unverified";
     if (
       submitDocuments &&
