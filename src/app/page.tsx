@@ -7,6 +7,7 @@ import { LaunchRoadmap } from "@/components/LaunchRoadmap";
 import { PrelaunchBanner } from "@/components/PrelaunchBanner";
 import { CustomerInformationForm } from "@/components/CustomerInformationForm";
 import { DemoVideos } from "@/components/DemoVideos";
+import { StartingGate } from "@/components/StartingGate";
 import { RecommendationsBoard } from "@/components/RecommendationsBoard";
 import { StartingPoints } from "@/components/StartingPoints";
 import { GroupLabel, TradeLabel } from "@/components/CatalogLabel";
@@ -96,6 +97,7 @@ export default async function HomePage() {
           </p>
         </div>
       </section>
+      <StartingGate />
       <HomeCategoryCards />
       <DemoVideos />
 

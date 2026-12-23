@@ -14,6 +14,7 @@ import {
   customerIntentFromSearch,
   jobPostCredits,
   listingKindForTrade,
+  LISTING_KINDS,
   type ListingKind,
 } from "@/lib/credits";
 
@@ -43,7 +44,14 @@ function NewJobForm() {
   const [propertyKind, setPropertyKind] = useState<"residential" | "commercial">("residential");
   const [paymentSchedule, setPaymentSchedule] = useState<"full" | "stages">("full");
   const [allowMoreQuotes, setAllowMoreQuotes] = useState(false);
-  const [listingKind, setListingKind] = useState<ListingKind>(intent === "service" ? "service" : "job");
+  const requestedListing = params.get("listing");
+  const [listingKind, setListingKind] = useState<ListingKind>(
+    LISTING_KINDS.includes(requestedListing as ListingKind)
+      ? (requestedListing as ListingKind)
+      : intent === "service"
+        ? "service"
+        : "job",
+  );
   const [creditBalance, setCreditBalance] = useState<number | null>(null);
   const [demo, setDemo] = useState(false);
   const [paidPack, setPaidPack] = useState(false);
@@ -63,7 +71,8 @@ function NewJobForm() {
       .then((res) => res.json())
       .then((data) => {
         if (!data.user) {
-          const next = intent ? `/jobs/new?intent=${intent}` : "/jobs/new";
+          const query = params.toString();
+          const next = query ? `/jobs/new?${query}` : "/jobs/new";
           router.push(`/login?next=${encodeURIComponent(next)}`);
         }
         else if (data.user.role !== "customer") setError(t("switchToCustomer"));
@@ -84,7 +93,7 @@ function NewJobForm() {
             .catch(() => undefined);
         }
       });
-  }, [router, intent, t]);
+  }, [router, intent, t, params]);
 
   useEffect(() => {
     if (!ready) return;

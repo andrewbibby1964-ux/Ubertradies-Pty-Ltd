@@ -285,17 +285,17 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
           ) : null}
         </ul>
         <Link href="/jobs/new?intent=quote" className="btn btn-primary mt-6 w-full">
-          Request a quote
+          <T k="requestQuote" />
         </Link>
         <Link href="/jobs/new?intent=service" className="btn btn-ghost mt-3 w-full">
-          Sign up for a service
+          <T k="signUpService" />
         </Link>
         <Link href="/jobs/new?intent=contact" className="btn btn-ghost mt-3 w-full">
-          Request contact
+          <T k="requestContact" />
         </Link>
         {website ? (
           <a href={website} className="btn btn-ghost mt-3 w-full" rel="noreferrer" target="_blank">
-            Visit website
+            <T k="visitWebsite" />
           </a>
         ) : null}
         {registerLinks.map((link) => (

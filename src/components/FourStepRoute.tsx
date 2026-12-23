@@ -4,6 +4,13 @@ import Link from "next/link";
 import { FOUR_STEP_ROUTE } from "@/lib/roadmap";
 import { useI18n } from "./I18nProvider";
 
+const STEP_CTA = {
+  explore: "exploreOccupationFamilies",
+  prepare: "openWorkReadiness",
+  check: "useSafetyChecklist",
+  connect: "requestQuoteOrService",
+} as const;
+
 export function FourStepRoute() {
   const { t } = useI18n();
   return (
@@ -22,7 +29,7 @@ export function FourStepRoute() {
             <p className="mt-1 font-semibold">{step.heading}</p>
             <p className="muted mt-2 leading-7">{step.body}</p>
             <Link href={step.href} className="btn btn-ghost mt-4">
-              {step.label}
+              {t(STEP_CTA[step.id])}
             </Link>
           </li>
         ))}

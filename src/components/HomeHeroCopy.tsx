@@ -10,7 +10,10 @@ export function HomeHeroCopy() {
   const { t } = useI18n();
   return (
     <div>
-      <p className="badge badge-ok mb-4">{t("heroBadge")}</p>
+      <div className="mb-4 flex flex-wrap gap-2">
+        <p className="badge badge-ok">{t("heroBadge")}</p>
+        <p className="badge badge-info">{t("gateIndependentTitle")}</p>
+      </div>
       <h1 className="text-4xl md:text-6xl leading-[1.05]">{t("heroTitle")}</h1>
       <p className="mt-5 text-lg muted max-w-2xl leading-8">
         {t("heroBody")} {OPERATOR.legalName}.
@@ -40,7 +43,16 @@ export function HomeHeroCopy() {
         </div>
       </form>
       <div className="mt-5 flex flex-wrap gap-3">
-        <Link href="/jobs/new?intent=quote" className="btn btn-forest">
+        <Link href="/#starting-gate" className="btn btn-primary">
+          {t("heroOpenGate")}
+        </Link>
+        <Link href="/#need-workers" className="btn btn-forest">
+          {t("needWorkersTitle")}
+        </Link>
+        <Link href="/#need-work" className="btn btn-ghost">
+          {t("needWorkTitle")}
+        </Link>
+        <Link href="/jobs/new?intent=quote" className="btn btn-ghost">
           {t("postJob")}
         </Link>
         <Link href="/#customer-information" className="btn btn-ghost">

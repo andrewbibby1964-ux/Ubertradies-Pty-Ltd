@@ -1,0 +1,96 @@
+"use client";
+
+import Link from "next/link";
+import { useI18n } from "./I18nProvider";
+
+const NEED_WORKERS = [
+  { href: "/jobs/new", title: "gateHomeownerTitle", body: "gateHomeownerBody", cta: "gateHomeownerCta" },
+  { href: "/jobs/new?intent=quote", title: "gateBusinessTitle", body: "gateBusinessBody", cta: "gateBusinessCta" },
+  { href: "/jobs/new?listing=tender", title: "gateGovernmentTitle", body: "gateGovernmentBody", cta: "gateGovernmentCta" },
+] as const;
+
+const NEED_WORK = [
+  { href: "/register?role=provider", title: "gateWorkerTitle", body: "gateWorkerBody", cta: "gateWorkerCta" },
+  { href: "/pathways", title: "gateCareerTitle", body: "gateCareerBody", cta: "gateCareerCta" },
+  { href: "/tradies?workMode=international", title: "gateWorldwideTitle", body: "gateWorldwideBody", cta: "gateWorldwideCta" },
+] as const;
+
+const ONE_STOP = [
+  { href: "/pathways", title: "oneStopLicenceTitle", body: "oneStopLicenceBody" },
+  { href: "/categories#training", title: "oneStopTrainingTitle", body: "oneStopTrainingBody" },
+  { href: "/finance", title: "oneStopFinanceTitle", body: "oneStopFinanceBody" },
+  { href: "/insurance", title: "oneStopInsuranceTitle", body: "oneStopInsuranceBody" },
+] as const;
+
+export function StartingGate() {
+  const { t } = useI18n();
+  return (
+    <section className="shell py-8" id="starting-gate" aria-labelledby="starting-gate-heading">
+      <p className="badge badge-ok">{t("heroOpenGate")}</p>
+      <h2 id="starting-gate-heading" className="text-3xl mt-3">
+        {t("startGateTitle")}
+      </h2>
+      <p className="muted mt-2 max-w-3xl leading-7">{t("startGateLead")}</p>
+      <div className="card panel-forest mt-4 p-5">
+        <h3 className="text-2xl">{t("gateIndependentTitle")}</h3>
+        <p className="mt-2 leading-7 opacity-90">{t("gateIndependentBody")}</p>
+      </div>
+      <div className="notice mt-4 leading-7">{t("gateOwnConditions")}</div>
+
+      <div className="mt-6 grid gap-4 md:grid-cols-2">
+        <a href="#need-workers" className="card panel-forest p-6 no-underline">
+          <h3 className="text-2xl">{t("needWorkersTitle")}</h3>
+          <p className="mt-2 leading-7 opacity-90">{t("needWorkersBody")}</p>
+          <p className="mt-4 text-sm font-semibold">{t("heroOpenGate")}</p>
+        </a>
+        <a href="#need-work" className="card p-6 no-underline">
+          <h3 className="text-2xl">{t("needWorkTitle")}</h3>
+          <p className="muted mt-2 leading-7">{t("needWorkBody")}</p>
+          <p className="mt-4 text-sm font-semibold text-[var(--forest)]">{t("heroOpenGate")}</p>
+        </a>
+      </div>
+
+      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+        <div id="need-workers">
+          <h3 className="text-2xl">{t("needWorkersTitle")}</h3>
+          <p className="muted mt-2 leading-7">{t("needWorkersBody")}</p>
+          <div className="mt-4 grid gap-3">
+            {NEED_WORKERS.map((item) => (
+              <Link key={item.href} href={item.href} className="card p-5 no-underline">
+                <h4 className="text-xl">{t(item.title)}</h4>
+                <p className="muted text-sm mt-2 leading-6">{t(item.body)}</p>
+                <p className="mt-3 text-sm font-semibold text-[var(--forest)]">{t(item.cta)}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+        <div id="need-work">
+          <h3 className="text-2xl">{t("needWorkTitle")}</h3>
+          <p className="muted mt-2 leading-7">{t("needWorkBody")}</p>
+          <div className="mt-4 grid gap-3">
+            {NEED_WORK.map((item) => (
+              <Link key={item.href} href={item.href} className="card p-5 no-underline">
+                <h4 className="text-xl">{t(item.title)}</h4>
+                <p className="muted text-sm mt-2 leading-6">{t(item.body)}</p>
+                <p className="mt-3 text-sm font-semibold text-[var(--forest)]">{t(item.cta)}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-8">
+        <h3 className="text-2xl">{t("oneStopTitle")}</h3>
+        <p className="muted mt-2 max-w-3xl leading-7">{t("oneStopLead")}</p>
+        <div className="grid-cards mt-4">
+          {ONE_STOP.map((item) => (
+            <Link key={item.href} href={item.href} className="card p-5 no-underline">
+              <h4 className="text-xl">{t(item.title)}</h4>
+              <p className="muted text-sm mt-2 leading-6">{t(item.body)}</p>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
