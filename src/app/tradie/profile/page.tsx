@@ -122,6 +122,8 @@ export default function TradieProfilePage() {
         logoUrl: form.get("logoUrl"),
         quoteFormMode: form.get("quoteFormMode"),
         ownQuoteFormUrl: form.get("ownQuoteFormUrl"),
+        jobAlertChannel: form.get("jobAlertChannel"),
+        jobAlertRadiusKm: form.get("jobAlertRadiusKm"),
         professionalIndemnityInsurer: form.get("professionalIndemnityInsurer"),
         professionalIndemnityPolicy: form.get("professionalIndemnityPolicy"),
         submitDocuments: form.get("submitDocuments") === "on",
@@ -364,6 +366,29 @@ export default function TradieProfilePage() {
               </label>
             ))}
           </div>
+        </fieldset>
+        <fieldset className="grid gap-3">
+          <legend className="label">{t("jobAlertsLegend")}</legend>
+          <p className="muted text-sm leading-6">{t("jobAlertsHelp")}</p>
+          <label className="field">
+            <span>{t("jobAlertsContact")}</span>
+            <select className="input" name="jobAlertChannel" defaultValue={profile?.job_alert_channel || "email"}>
+              <option value="email">{t("jobAlertsEmail")}</option>
+              <option value="sms">{t("jobAlertsSms")}</option>
+              <option value="both">{t("jobAlertsBoth")}</option>
+              <option value="off">{t("jobAlertsOff")}</option>
+            </select>
+          </label>
+          <label className="field">
+            <span>{t("jobAlertsRadius")}</span>
+            <select className="input" name="jobAlertRadiusKm" defaultValue={String(profile?.job_alert_radius_km || 25)}>
+              <option value="10">10 km</option>
+              <option value="25">25 km</option>
+              <option value="50">50 km</option>
+              <option value="100">100 km</option>
+              <option value="250">250 km</option>
+            </select>
+          </label>
         </fieldset>
         <div className="grid gap-3 sm:grid-cols-3">
           <label className="field">
