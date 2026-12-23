@@ -226,6 +226,7 @@ describe("Live-site guards", () => {
     const insurance = answerSecretary("I need public liability insurance");
     assert.match(insurance.answer, /independent broker or insurer/);
     const finance = answerSecretary("I need finance for a home improvement");
-    assert.match(finance.answer, /finance broker or lender/);
+    assert.match(finance.answer, /finance company, broker, or lender/);
+    assert.match(finance.answer, /anywhere in the world/);
   });
 });

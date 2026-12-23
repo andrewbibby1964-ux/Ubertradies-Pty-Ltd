@@ -188,25 +188,25 @@ export const TRADES = [
   {
     slug: "insurance-broking",
     name: "Insurance Broking",
-    blurb: "Independent insurance brokers arranging cover for people and businesses.",
+    blurb: "Independent insurance brokers in any country arranging lawful cover for people and businesses.",
     group: "finance",
   },
   {
     slug: "insurer",
     name: "Insurers",
-    blurb: "Insurers offering public liability, HBCF, and other lawful cover.",
+    blurb: "Insurers in any country offering public liability, HBCF, and other lawful cover.",
     group: "finance",
   },
   {
     slug: "money-broking",
     name: "Money Broking",
-    blurb: "Money brokers and finance brokers arranging lawful finance.",
+    blurb: "Finance brokers and finance companies in any country arranging lawful finance.",
     group: "finance",
   },
   {
     slug: "lending",
     name: "Lending",
-    blurb: "Lenders and credit providers offering lawful lending services.",
+    blurb: "Lenders and finance companies in any country offering lawful lending.",
     group: "finance",
   },
   {

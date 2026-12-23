@@ -28,9 +28,9 @@ describe("Credential categories", () => {
 
   it("requires TPB, AFSL, and credit licence numbers for regulated finance and tax work", () => {
     assert.ok(credentialsForTrades(["accounting"]).some((item) => item.label === "Tax Practitioners Board registration number"));
-    assert.ok(credentialsForTrades(["insurance-broking"]).some((item) => item.label === "AFSL or authorised representative number"));
-    assert.ok(credentialsForTrades(["insurer"]).some((item) => item.label === "AFSL or authorised representative number"));
-    assert.ok(credentialsForTrades(["lending"]).some((item) => item.label === "Australian Credit Licence or credit representative number"));
+    assert.ok(credentialsForTrades(["insurance-broking"]).some((item) => item.label === "AFSL, authorised representative, or local insurance licence number"));
+    assert.ok(credentialsForTrades(["insurer"]).some((item) => item.label === "AFSL, authorised representative, or local insurance licence number"));
+    assert.ok(credentialsForTrades(["lending"]).some((item) => item.label === "Credit licence, credit representative, or local finance licence number"));
   });
 
   it("requires RTO or training provider numbers and trainer credentials", () => {

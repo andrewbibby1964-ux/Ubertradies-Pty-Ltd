@@ -768,7 +768,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       )}
       {showAfsl ? (
         <label className="field">
-          <span>AFSL or authorised representative number</span>
+          <span>AFSL, authorised representative, or local insurance licence number</span>
           <input className="input" name="afslNumber" defaultValue={profile?.afsl_number || ""} />
           <NaToggle names={["afslNumber"]} active={isNotApplicable(profile?.afsl_number)} />
         </label>
@@ -777,7 +777,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       )}
       {showCredit ? (
         <label className="field">
-          <span>Australian Credit Licence or credit representative number</span>
+          <span>Credit licence, credit representative, or local finance licence number</span>
           <input className="input" name="creditLicenceNumber" defaultValue={profile?.credit_licence_number || ""} />
           <NaToggle names={["creditLicenceNumber"]} active={isNotApplicable(profile?.credit_licence_number)} />
         </label>

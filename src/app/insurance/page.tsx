@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Insurance",
   description:
-    "Get public liability, HBCF, and other insurance through an independent broker or insurer registered on Uber Tradies.",
+    "Get public liability, HBCF, and other insurance through an independent broker or insurer registered on Uber Tradies, in any country where that cover is legal.",
   path: "/insurance",
 });
 

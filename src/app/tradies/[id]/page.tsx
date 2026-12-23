@@ -180,7 +180,7 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
             <li>Tax Practitioners Board registration: {tradie.tpb_registration_number || "Not supplied"}</li>
           ) : null}
           {requirements.some((item) => item.field === "afsl") || tradie.afsl_number ? (
-            <li>AFSL or authorised representative: {tradie.afsl_number || "Not supplied"}</li>
+            <li>Insurance or financial services licence: {tradie.afsl_number || "Not supplied"}</li>
           ) : null}
           {requirements.some((item) => item.field === "creditLicence") || tradie.credit_licence_number ? (
             <li>Credit licence or representative: {tradie.credit_licence_number || "Not supplied"}</li>

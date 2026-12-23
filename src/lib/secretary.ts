@@ -259,7 +259,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(public liability|hbcf|need insurance|get insurance|insurance broker|insurer)/.test(text)) {
     return {
       answer:
-        "Clients and contractors can get public liability insurance, HBCF cover, and other insurance through an independent broker or insurer registered on Uber Tradies. Uber Tradies does not issue the policy. It may receive a commission from the insurance company. Open the Insurance page.",
+        "Clients and contractors can get public liability insurance, HBCF cover, and other insurance through an independent broker or insurer registered on Uber Tradies. The insurer or broker can be in any country and can cover lawful work anywhere in the world, as long as they are legal where they work. Uber Tradies does not issue the policy. It may receive a commission from the insurance company. Open the Insurance page.",
       links: [LINKS.insurance, LINKS.safety],
     };
   }
@@ -267,7 +267,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(finance|loan|lend|funding|home improvement finance)/.test(text)) {
     return {
       answer:
-        "Clients and contractors can ask a finance broker or lender registered on Uber Tradies about finance for home improvements or other lawful work. Uber Tradies does not lend the money. It may receive a commission from the finance company. Open the Finance page.",
+        "Clients and contractors can ask a finance company, broker, or lender registered on Uber Tradies about finance for home improvements or any other lawful purpose. The finance company can be anywhere in the world and can finance lawful work anywhere in the world, as long as it is legal where it works. Uber Tradies does not lend the money. It may receive a commission from the finance company. Open the Finance page.",
       links: [LINKS.finance, LINKS.how],
     };
   }

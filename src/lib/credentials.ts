@@ -335,18 +335,18 @@ export function credentialsForTrades(trades: readonly string[]): CredentialRequi
   if (selected.includes("insurance-broking") || selected.includes("insurer") || selected.includes("financial-services")) {
     requirements.push({
       field: "afsl",
-      label: "AFSL or authorised representative number",
+      label: "AFSL, authorised representative, or local insurance licence number",
       required: true,
-      note: "Insurance broking, insurers, and other financial services generally need an AFSL or authorised representative number.",
+      note: "Insurance broking, insurers, and other financial services need an AFSL or authorised representative number in Australia, or the equivalent licence in the country where they work.",
     });
   }
 
   if (selected.includes("money-broking") || selected.includes("lending")) {
     requirements.push({
       field: "creditLicence",
-      label: "Australian Credit Licence or credit representative number",
+      label: "Credit licence, credit representative, or local finance licence number",
       required: true,
-      note: "Credit assistance and consumer lending generally need an Australian Credit Licence or credit representative number.",
+      note: "Finance broking and lending need an Australian Credit Licence or credit representative number in Australia, or the equivalent licence in the country where they work.",
     });
   }
 
@@ -536,8 +536,8 @@ export function missingProfileDetails(values: CredentialValues & { websiteUrl?: 
   need("ARC refrigerant handling licence number", values.arcLicenceNumber);
   need("Practising certificate number", values.practisingCertificateNumber);
   need("Tax Practitioners Board registration number", values.tpbRegistrationNumber);
-  need("AFSL or authorised representative number", values.afslNumber);
-  need("Australian Credit Licence or credit representative number", values.creditLicenceNumber);
+  need("AFSL, authorised representative, or local insurance licence number", values.afslNumber);
+  need("Credit licence, credit representative, or local finance licence number", values.creditLicenceNumber);
   need("RTO or training provider number", values.rtoNumber);
   need("Trainer and assessor credential", values.trainerCredentialName, values.trainerCredentialNumber);
   need("Training scope or units delivered", values.trainingScope);

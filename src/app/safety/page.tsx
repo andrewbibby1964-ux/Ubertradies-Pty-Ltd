@@ -111,8 +111,12 @@ export default function SafetyPage() {
             number.
           </li>
           <li>Tax and BAS agents need a Tax Practitioners Board registration number and professional indemnity cover.</li>
-          <li>Insurance brokers and financial services need an AFSL or authorised representative number.</li>
-          <li>Finance brokers and lenders need an Australian Credit Licence or credit representative number.</li>
+          <li>Insurance brokers, insurers, and financial services need an AFSL or authorised representative number in Australia, or the equivalent licence in the country where they work.</li>
+          <li>Finance brokers and lenders need an Australian Credit Licence or credit representative number in Australia, or the equivalent licence in the country where they work.</li>
+          <li>
+            Insurers and finance companies can be in any country and can cover or finance lawful work anywhere in the
+            world, as long as they are legal in the country where they work.
+          </li>
           <li>Construction trades and labourers need a white card number.</li>
           <li>
             Trainers and training providers need an RTO or training provider number, a trainer and assessor credential

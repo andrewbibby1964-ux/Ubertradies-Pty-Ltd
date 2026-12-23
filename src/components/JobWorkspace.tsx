@@ -402,7 +402,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                   <li>Practising certificate: {quote.practising_certificate_number}</li>
                 ) : null}
                 {quote.tpb_registration_number ? <li>TPB registration: {quote.tpb_registration_number}</li> : null}
-                {quote.afsl_number ? <li>AFSL or authorised representative: {quote.afsl_number}</li> : null}
+                {quote.afsl_number ? <li>Insurance or financial services licence: {quote.afsl_number}</li> : null}
                 {quote.credit_licence_number ? <li>Credit licence: {quote.credit_licence_number}</li> : null}
                 {quote.rto_number ? <li>RTO or training provider number: {quote.rto_number}</li> : null}
                 {quote.trainer_credential_name || quote.trainer_credential_number ? (
