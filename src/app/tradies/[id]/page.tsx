@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AvailabilityBadge, SampleBadge, VerificationBadge } from "@/components/Badges";
+import { JobPhotoGallery } from "@/components/JobPhotoGallery";
 import { sharedCurrencyRegion, tradeName } from "@/lib/constants";
 import { credentialsForTrades, needsMedicalRegistration } from "@/lib/credentials";
 import { abrLookupUrl, officialRegisterLinks } from "@/lib/legal-identity";
 import { formatDate, moneyForRegion, rateRange, stars } from "@/lib/format";
-import { getTradieById, listReviewsForTradie } from "@/lib/queries";
+import { publicWebsiteHref } from "@/lib/photos";
+import { getTradieById, listReviewsForTradie, listTradiePhotos } from "@/lib/queries";
 import { pageMetadata, truncateDescription } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
@@ -36,6 +38,8 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
   const tradie = await getTradieById(id);
   if (!tradie) notFound();
   const reviews = await listReviewsForTradie(tradie.id);
+  const photos = await listTradiePhotos(tradie.id);
+  const website = publicWebsiteHref(tradie.website_url);
   const rateRegion = sharedCurrencyRegion(tradie.regions);
   const requirements = credentialsForTrades(tradie.trades);
   const abnLookup = abrLookupUrl(tradie.abn);
@@ -50,9 +54,21 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
           <AvailabilityBadge value={tradie.availability} />
           {tradie.advertised ? <span className="badge badge-ok">Advertised</span> : null}
         </div>
+        {tradie.logo_url && publicWebsiteHref(tradie.logo_url) ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={tradie.logo_url} alt="" className="mt-4 h-16 w-auto" />
+        ) : null}
         <h1 className="text-4xl mt-4">{tradie.business_name}</h1>
         <p className="muted mt-2">{tradie.trades.map(tradeName).join(" · ")}</p>
-        <p className="mt-5 leading-7">{tradie.bio}</p>
+        {website ? (
+          <p className="mt-3">
+            <a href={website} rel="noreferrer" target="_blank">
+              {website}
+            </a>
+          </p>
+        ) : null}
+        <h2 className="text-2xl mt-6">About</h2>
+        <p className="mt-3 leading-7">{tradie.bio || "This provider has not added a bio yet."}</p>
         <dl className="mt-6 grid gap-3 sm:grid-cols-2 text-sm">
           <div>
             <dt className="muted">Service areas</dt>
@@ -79,6 +95,30 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
             <dd>{tradie.legal_name || "Not supplied"}</dd>
           </div>
           <div>
+            <dt className="muted">Country</dt>
+            <dd>{tradie.country || "Not supplied"}</dd>
+          </div>
+          <div>
+            <dt className="muted">Languages</dt>
+            <dd>{tradie.languages?.length ? tradie.languages.join(", ") : "Not supplied"}</dd>
+          </div>
+          <div>
+            <dt className="muted">Work modes</dt>
+            <dd>{tradie.work_modes?.length ? tradie.work_modes.join(", ") : "Not supplied"}</dd>
+          </div>
+          <div>
+            <dt className="muted">Website</dt>
+            <dd>
+              {website ? (
+                <a href={website} rel="noreferrer" target="_blank">
+                  {website}
+                </a>
+              ) : (
+                "Not supplied"
+              )}
+            </dd>
+          </div>
+          <div>
             <dt className="muted">ABN / registration</dt>
             <dd>
               {tradie.abn || "Not supplied"}
@@ -99,6 +139,7 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
             This is synthetic sample data. It does not represent a real business or a government-checked provider.
           </p>
         ) : null}
+        <JobPhotoGallery photos={photos} />
         <h2 className="text-2xl mt-8">Reviews</h2>
         <div className="mt-3 grid gap-3">
           {reviews.length === 0 ? <p className="muted">No reviews yet.</p> : null}
@@ -222,9 +263,11 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
         <Link href="/jobs/new?intent=contact" className="btn btn-ghost mt-3 w-full">
           Request contact
         </Link>
-        <p className="muted text-sm mt-3 leading-6">
-          The provider website is shown to the client only after they pay for the quote.
-        </p>
+        {website ? (
+          <a href={website} className="btn btn-ghost mt-3 w-full" rel="noreferrer" target="_blank">
+            Open provider website
+          </a>
+        ) : null}
         {registerLinks.map((link) => (
           <a key={link.href} href={link.href} className="btn btn-ghost mt-3 w-full" rel="noreferrer" target="_blank">
             Cross-check {link.label}

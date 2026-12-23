@@ -38,6 +38,15 @@ export type TradieCard = {
   work_modes?: string[];
   rate_currency?: string | null;
   advertised?: boolean;
+  cover_photo_id?: string | null;
+};
+
+export type TradiePhoto = {
+  id: string;
+  tradie_id: string;
+  caption: string;
+  content_type: string;
+  created_at: string;
 };
 
 export type TradieProfile = TradieCard & {

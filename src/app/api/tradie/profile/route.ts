@@ -20,7 +20,7 @@ export async function PUT(request: Request) {
     if (!body) return jsonError("Invalid request");
 
     const businessName = cleanText(body.businessName, 120);
-    const bio = cleanMultiline(body.bio, 2000);
+    const bio = cleanMultiline(body.bio, 4000);
     const trades = Array.isArray(body.trades)
       ? [...new Set(body.trades.filter((t): t is string => typeof t === "string" && isTradeSlug(t)))]
       : [];
@@ -127,6 +127,9 @@ export async function PUT(request: Request) {
       return jsonError(
         "Business name, at least one trade or training category, and at least one service region are required.",
       );
+    }
+    if (!bio) {
+      return jsonError("Add a bio so clients can get to know you, your work, and your business.");
     }
     if (profileCountry && !isSupportedCountry(profileCountry) && !isActiveRegion(profileCountry)) {
       return jsonError("Choose a supported country, or Remote, Cross-Border, or International.");

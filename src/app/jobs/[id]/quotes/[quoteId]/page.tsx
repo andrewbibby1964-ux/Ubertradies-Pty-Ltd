@@ -79,6 +79,15 @@ export default async function QuoteFormPage({
           Licence: {quote.licence_type || "Not supplied"} {quote.licence_number || ""}
           <br />
           Public liability: {quote.public_liability_insurer || "Not supplied"} {quote.public_liability_policy || ""}
+          {quote.website_url && quote.website_url.toUpperCase() !== "N/A" ? (
+            <>
+              <br />
+              Website:{" "}
+              <a href={quote.website_url} rel="noreferrer" target="_blank">
+                {quote.website_url}
+              </a>
+            </>
+          ) : null}
         </p>
         <Link href={`/jobs/${job.id}`} className="btn btn-ghost w-fit">
           Back to the job

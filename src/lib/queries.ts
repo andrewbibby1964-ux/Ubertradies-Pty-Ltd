@@ -1,6 +1,6 @@
 import { sql, sqlOne } from "./db";
 import { coversJobLocation } from "./geo";
-import type { Job, JobDocument, Message, Quote, Review, TradieCard, TradieProfile } from "./types";
+import type { Job, JobDocument, Message, Quote, Review, TradieCard, TradiePhoto, TradieProfile } from "./types";
 import { isUuid } from "./validate";
 
 const TRADIE_SELECT = `
@@ -13,7 +13,13 @@ const TRADIE_SELECT = `
   ) as advertised,
   coalesce(array_agg(distinct t.trade_slug) filter (where t.trade_slug is not null), '{}') as trades,
   coalesce(array_agg(distinct a.region) filter (where a.region is not null), '{}') as regions,
-  coalesce(array_agg(distinct a.suburb) filter (where a.suburb is not null), '{}') as suburbs
+  coalesce(array_agg(distinct a.suburb) filter (where a.suburb is not null), '{}') as suburbs,
+  (
+    select ph.id::text from tradie_photos ph
+    where ph.tradie_id = p.id
+    order by ph.created_at asc
+    limit 1
+  ) as cover_photo_id
 `;
 
 function asStringArray(value: unknown): string[] {
@@ -164,7 +170,7 @@ export async function getTradieById(
             p.trainer_credential_number, p.training_scope, p.food_registration_number,
             p.workers_comp_insurer, p.workers_comp_policy, p.compliance_notes,
             p.logo_url, p.quote_form_mode, p.own_quote_form_url,
-            ${includePrivate ? "p.website_url" : "null::text as website_url"},
+            p.website_url,
             u.name as owner_name, ${includePrivate ? "u.email" : "''"} as owner_email
      from tradie_profiles p
      join users u on u.id = p.user_id
@@ -175,6 +181,39 @@ export async function getTradieById(
     [id],
   );
   return row ? ({ ...mapTradie(row), ...row } as TradieProfile) : null;
+}
+
+export async function listTradiePhotos(tradieId: string): Promise<TradiePhoto[]> {
+  if (!isUuid(tradieId)) return [];
+  return sql<TradiePhoto>(
+    `select id, tradie_id, caption, content_type, created_at::text as created_at
+     from tradie_photos
+     where tradie_id = $1
+     order by created_at asc`,
+    [tradieId],
+  );
+}
+
+export async function getTradiePhotoFile(
+  photoId: string,
+): Promise<{ content_type: string; image_bytes: Uint8Array; listing_status: string } | null> {
+  if (!isUuid(photoId)) return null;
+  const row = await sqlOne<{ content_type: string; image_bytes: Uint8Array | Buffer; listing_status: string }>(
+    `select ph.content_type, ph.image_bytes, p.listing_status
+     from tradie_photos ph
+     join tradie_profiles p on p.id = ph.tradie_id
+     where ph.id = $1`,
+    [photoId],
+  );
+  if (!row) return null;
+  const bytes = row.image_bytes instanceof Uint8Array ? row.image_bytes : new Uint8Array(row.image_bytes);
+  return { content_type: row.content_type, image_bytes: bytes, listing_status: row.listing_status };
+}
+
+export async function countTradiePhotos(tradieId: string): Promise<number> {
+  if (!isUuid(tradieId)) return 0;
+  const row = await sqlOne<{ n: string }>("select count(*)::text as n from tradie_photos where tradie_id = $1", [tradieId]);
+  return Number(row?.n ?? 0);
 }
 
 export async function getTradieByUserId(userId: string): Promise<TradieProfile | null> {

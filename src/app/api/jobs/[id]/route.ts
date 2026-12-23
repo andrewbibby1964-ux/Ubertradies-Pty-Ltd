@@ -61,9 +61,6 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
       for (const quote of visibleQuotes) {
         quote.contact_email = null;
         quote.contact_phone = null;
-        if (!(tradieView && quote.tradie_id === profile?.id)) {
-          quote.website_url = null;
-        }
       }
     }
     const maxQuotes = job.max_quotes ?? DEFAULT_MAX_QUOTES;

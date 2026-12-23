@@ -2,11 +2,22 @@ import Link from "next/link";
 import { sharedCurrencyRegion, tradeName } from "@/lib/constants";
 import { rateRange, stars } from "@/lib/format";
 import type { TradieCard as TradieCardType } from "@/lib/types";
+import { photoPublicUrl } from "@/lib/photos";
 import { AvailabilityBadge, SampleBadge, VerificationBadge } from "./Badges";
 
 export function TradieCard({ tradie }: { tradie: TradieCardType }) {
   return (
     <Link href={`/tradies/${tradie.id}`} className="card p-5 no-underline block hover:-translate-y-0.5 transition">
+      {tradie.cover_photo_id ? (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={photoPublicUrl(tradie.cover_photo_id)}
+            alt=""
+            className="w-full h-36 object-cover rounded-xl mb-3"
+          />
+        </>
+      ) : null}
       <div className="flex flex-wrap gap-2 mb-3">
         <SampleBadge show={tradie.is_sample} />
         <VerificationBadge status={tradie.verification_status} />

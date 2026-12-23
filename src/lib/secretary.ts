@@ -229,7 +229,7 @@ export function answerSecretary(question: string): SecretaryReply {
     if (/(register|join|list|profile|sign up)/.test(text)) {
       return {
         answer:
-          "Open Join, choose a client or provider account, then sign in. Providers finish the profile with a business name, category, and service area before they can quote.",
+          "Open Join, choose a client or provider account, then sign in. Providers finish the profile with a business name, bio, category, service area, website, and job photos before they can quote. Clients can open the listing to read the bio, look at the photos, and visit the website.",
         links: [{ href: "/register", label: "Join" }, LINKS.tradies],
       };
     }

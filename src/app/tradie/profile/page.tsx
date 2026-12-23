@@ -1,7 +1,9 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { JobPhotoManager } from "@/components/JobPhotoManager";
 import { ACTIVE_REGIONS, AVAILABILITY, CATEGORY_GROUPS, TRADES } from "@/lib/constants";
 import { credentialsForTrades, isNotApplicable, NOT_APPLICABLE } from "@/lib/credentials";
 import { COUNTRIES, SPECIAL_LOCATIONS, WORK_MODES } from "@/lib/geo";
@@ -176,7 +178,17 @@ export default function TradieProfilePage() {
         </label>
         <label className="field">
           <span>Bio</span>
-          <textarea className="input min-h-28" name="bio" defaultValue={profile?.bio || ""} />
+          <textarea
+            className="input min-h-28"
+            name="bio"
+            required
+            maxLength={4000}
+            defaultValue={profile?.bio || ""}
+            placeholder="Tell clients who you are, the work you do, and what they can expect."
+          />
+          <span className="muted text-sm leading-6">
+            Clients see this bio on the public listing, with the rest of the profile details.
+          </span>
         </label>
         <label className="field">
           <span>Website</span>
@@ -192,8 +204,8 @@ export default function TradieProfilePage() {
             onChange={(event) => setWebsiteUrl(event.target.value)}
           />
           <span className="muted text-sm leading-6">
-            Clients see this website only after they pay for the quote. It stays hidden on the public listing. Enter the
-            website, or mark N/A if this person, company, or business does not have one.
+            Register the website here. Clients can open it from the public listing. Enter the website, or mark N/A if
+            this person, company, or business does not have one.
           </span>
         </label>
         <label className="flex items-center gap-2 text-sm">
@@ -385,6 +397,12 @@ export default function TradieProfilePage() {
           Save profile
         </button>
       </form>
+      {profile ? (
+        <p className="mt-4 text-sm">
+          <Link href={`/tradies/${profile.id}`}>View the public listing</Link>
+        </p>
+      ) : null}
+      <JobPhotoManager />
     </div>
   );
 }

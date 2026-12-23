@@ -249,7 +249,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
               <>
                 <p className="font-semibold">Contact details</p>
                 {isCustomer ? (
-                  <p className="muted">Provider phone, email, and website appear on each quote after payment.</p>
+                  <p className="muted">Provider phone and email appear on each quote after payment. The website is public.</p>
                 ) : (
                   <p>
                     Customer: {job.customer_name || "Client"}
@@ -260,7 +260,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
               </>
             ) : (
               <p className="notice">
-                Phone numbers, email addresses, and websites unlock after a platform fee, credit, or credit pack is paid.{" "}
+                Phone numbers and email addresses unlock after a platform fee, credit, or credit pack is paid.{" "}
                 <Link href="/payments">Buy credits</Link>
               </p>
             )}
@@ -336,28 +336,22 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                 <span className="badge badge-muted">{quote.status}</span>
               </div>
               <h3 className="text-xl mt-3">{quote.business_name}</h3>
-              {contactUnlocked ? (
-                <p className="text-sm mt-2">
-                  {quote.contact_phone || "Phone not supplied"}
-                  {quote.contact_email ? ` · ${quote.contact_email}` : ""}
-                  {quote.website_url ? (
-                    <>
-                      {" · "}
-                      <a href={quote.website_url} rel="noreferrer" target="_blank">
-                        {quote.website_url}
-                      </a>
-                    </>
-                  ) : null}
-                </p>
-              ) : isTradie && quote.tradie_id === profile?.id && quote.website_url ? (
+              {quote.website_url && quote.website_url.toUpperCase() !== "N/A" ? (
                 <p className="text-sm mt-2">
                   <a href={quote.website_url} rel="noreferrer" target="_blank">
                     {quote.website_url}
                   </a>
-                  <span className="muted"> · Phone, email, and website unlock for the client after payment.</span>
                 </p>
+              ) : null}
+              {contactUnlocked ? (
+                <p className="text-sm mt-2">
+                  {quote.contact_phone || "Phone not supplied"}
+                  {quote.contact_email ? ` · ${quote.contact_email}` : ""}
+                </p>
+              ) : isTradie && quote.tradie_id === profile?.id ? (
+                <p className="muted text-sm mt-2">Phone and email unlock for the client after payment.</p>
               ) : (
-                <p className="muted text-sm mt-2">Phone, email, and website unlock after payment.</p>
+                <p className="muted text-sm mt-2">Phone and email unlock after payment.</p>
               )}
               <p className="text-2xl mt-2">{moneyForRegion(quote.price, job.region)}</p>
               <p className="muted text-sm">{quote.timeframe} · {stars(quote.rating_avg || 0)}</p>
