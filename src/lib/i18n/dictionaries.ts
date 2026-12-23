@@ -1,6 +1,8 @@
 import { DEFAULT_LOCALE, type LocaleCode, normalizeLocale } from "./locales";
+import { extraEn } from "./extra-en";
+import { extraDictionaries } from "./extra-locales";
 
-export const en = {
+const enBase = {
   skipToContent: "Skip to content",
   language: "Language",
   navFindProviders: "Find providers",
@@ -62,8 +64,10 @@ export const en = {
   joinLead: "Create a client account, or list a lawful skill, trade, profession, training service, or business.",
   bannerTitle: "Local and international live trading",
   bannerBody:
-    "Find local trades, labour, training, and professional services in every city and region, or post international and cross-border work worldwide. Quotes use the job currency. Platform credit packs are billed in AUD or NZD.",
+    "Find local trades, labour, training, and professional services in every city and region, or post international and cross-border work worldwide. Quotes use the job currency. Uber Tradies accepts fees, commissions, and credit packs in any currency supported by Stripe, converted using daily exchange rates.",
 } as const;
+
+export const en = { ...enBase, ...extraEn };
 
 export type MessageKey = keyof typeof en;
 export type Dictionary = Record<MessageKey, string>;
@@ -133,7 +137,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     joinLead: "Cree una cuenta de cliente o publique un oficio, profesión, formación o empresa lícita.",
     bannerTitle: "Comercio mundial en vivo",
     bannerBody:
-      "Cualquier persona en cualquier país puede publicar un trabajo, y los proveedores de otro país pueden verlo y cotizar. Los presupuestos usan la moneda del trabajo. Los paquetes de créditos se cobran en AUD o NZD.",
+      "Cualquier persona en cualquier país puede publicar un trabajo, y los proveedores de otro país pueden verlo y cotizar. Los presupuestos usan la moneda del trabajo. Uber Tradies acepta tarifas, comisiones y paquetes de créditos en cualquier moneda compatible con Stripe, convertida con los tipos de cambio diarios.",
   },
   fr: {
     ...en,
@@ -183,6 +187,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     remote: "À distance",
     crossBorder: "Transfrontalier",
     international: "International",
+    bannerTitle: "Commerce local et international en direct",
+    bannerBody:
+      "Trouvez des métiers, de la main-d'œuvre, de la formation et des services professionnels locaux dans chaque ville et région, ou publiez un travail international et transfrontalier dans le monde entier. Les devis utilisent la devise du travail. Uber Tradies accepte les frais, commissions et packs de crédits dans toute devise prise en charge par Stripe, convertie selon les taux de change quotidiens.",
   },
   de: {
     ...en,
@@ -232,6 +239,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     remote: "Remote",
     crossBorder: "Grenzüberschreitend",
     international: "International",
+    bannerTitle: "Lokaler und internationaler Live-Handel",
+    bannerBody:
+      "Finden Sie lokale Handwerke, Arbeit, Ausbildung und professionelle Dienste in jeder Stadt und Region, oder veröffentlichen Sie internationale und grenzüberschreitende Arbeit weltweit. Angebote verwenden die Währung des Auftrags. Uber Tradies akzeptiert Gebühren, Provisionen und Credit-Pakete in jeder von Stripe unterstützten Währung, umgerechnet mit den täglichen Wechselkursen.",
   },
   pt: {
     ...en,
@@ -281,6 +291,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     remote: "Remoto",
     crossBorder: "Transfronteiriço",
     international: "Internacional",
+    bannerTitle: "Comércio local e internacional em direto",
+    bannerBody:
+      "Encontre ofícios, trabalho, formação e serviços profissionais locais em cada cidade e região, ou publique trabalho internacional e transfronteiriço em todo o mundo. Os orçamentos usam a moeda do trabalho. A Uber Tradies aceita taxas, comissões e pacotes de créditos em qualquer moeda suportada pelo Stripe, convertida com as taxas de câmbio diárias.",
   },
   it: {
     ...en,
@@ -330,6 +343,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     remote: "Da remoto",
     crossBorder: "Transfrontaliero",
     international: "Internazionale",
+    bannerTitle: "Scambi locali e internazionali attivi",
+    bannerBody:
+      "Trova mestieri, lavoro, formazione e servizi professionali locali in ogni città e regione, oppure pubblica lavoro internazionale e transfrontaliero in tutto il mondo. I preventivi usano la valuta del lavoro. Uber Tradies accetta commissioni, provvigioni e pacchetti di crediti in qualsiasi valuta supportata da Stripe, convertita con i tassi di cambio giornalieri.",
   },
   nl: {
     ...en,
@@ -379,6 +395,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     remote: "Op afstand",
     crossBorder: "Grensoverschrijdend",
     international: "Internationaal",
+    bannerTitle: "Lokale en internationale live handel",
+    bannerBody:
+      "Vind lokale vakken, arbeid, opleiding en professionele diensten in elke stad en regio, of plaats internationaal en grensoverschrijdend werk wereldwijd. Offertes gebruiken de valuta van de klus. Uber Tradies accepteert kosten, commissies en creditpakketten in elke door Stripe ondersteunde valuta, omgerekend met de dagelijkse wisselkoersen.",
   },
   pl: {
     ...en,
@@ -428,6 +447,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     remote: "Zdalnie",
     crossBorder: "Transgranicznie",
     international: "Międzynarodowo",
+    bannerTitle: "Lokalny i międzynarodowy handel na żywo",
+    bannerBody:
+      "Znajdź lokalne zawody, pracę, szkolenia i usługi profesjonalne w każdym mieście i regionie albo opublikuj pracę międzynarodową i transgraniczną na całym świecie. Wyceny używają waluty zlecenia. Uber Tradies przyjmuje opłaty, prowizje i pakiety kredytów w każdej walucie obsługiwanej przez Stripe, przeliczonej według dziennych kursów.",
   },
   tr: {
     ...en,
@@ -477,6 +499,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     remote: "Uzaktan",
     crossBorder: "Sınır ötesi",
     international: "Uluslararası",
+    bannerTitle: "Yerel ve uluslararası canlı ticaret",
+    bannerBody:
+      "Her şehir ve bölgede yerel meslek, işgücü, eğitim ve profesyonel hizmetleri bulun veya dünya çapında uluslararası ve sınır ötesi iş yayınlayın. Teklifler işin para birimini kullanır. Uber Tradies, Stripe tarafından desteklenen herhangi bir para biriminde ücret, komisyon ve kredi paketlerini günlük döviz kurlarıyla kabul eder.",
   },
   ar: {
     ...en,
@@ -541,7 +566,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     joinLead: "أنشئ حساب عميل أو أدرج مهارة أو حرفة أو مهنة أو خدمة تدريب أو نشاطاً مشروعاً.",
     bannerTitle: "تداول عالمي مباشر",
     bannerBody:
-      "يمكن لأي شخص في أي بلد نشر طلب عمل، ويمكن لمقدمي الخدمات في بلد آخر مشاهدته وتقديم عرض. تستخدم العروض عملة العمل. تُحصَّل باقات الأرصدة بالدولار الأسترالي أو النيوزيلندي.",
+      "يمكن لأي شخص في أي بلد نشر طلب عمل، ويمكن لمقدمي الخدمات في بلد آخر مشاهدته وتقديم عرض. تستخدم العروض عملة العمل. تقبل أوبر تريدز الرسوم والعمولات وباقات الأرصدة بأي عملة يدعمها Stripe، بعد التحويل بأسعار الصرف اليومية.",
   },
   hi: {
     ...en,
@@ -591,6 +616,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     remote: "दूरस्थ",
     crossBorder: "सीमा-पार",
     international: "अंतरराष्ट्रीय",
+    bannerTitle: "स्थानीय और अंतरराष्ट्रीय लाइव व्यापार",
+    bannerBody:
+      "हर शहर और क्षेत्र में स्थानीय ट्रेड, श्रम, प्रशिक्षण और पेशेवर सेवाएँ खोजें, या दुनिया भर में अंतरराष्ट्रीय और सीमा-पार काम पोस्ट करें। कोटेशन काम की मुद्रा का उपयोग करते हैं। Uber Tradies Stripe द्वारा समर्थित किसी भी मुद्रा में शुल्क, कमीशन और क्रेडिट पैक स्वीकार करता है, जिन्हें दैनिक विनिमय दरों से बदला जाता है।",
   },
   "zh-Hans": {
     ...en,
@@ -637,6 +665,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     remote: "远程",
     crossBorder: "跨境",
     international: "国际",
+    bannerTitle: "本地与国际实时交易",
+    bannerBody:
+      "在每个城市和地区查找本地工种、劳务、培训和专业服务，或在全球发布国际与跨境工作。报价使用工作货币。Uber Tradies 接受 Stripe 支持的任何货币支付费用、佣金和积分套餐，并按每日汇率换算。",
   },
   "zh-Hant": {
     ...en,
@@ -683,6 +714,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     remote: "遠端",
     crossBorder: "跨境",
     international: "國際",
+    bannerTitle: "本地與國際即時交易",
+    bannerBody:
+      "在每個城市和地區尋找本地工種、勞務、培訓和專業服務，或在全球發布國際與跨境工作。報價使用工作貨幣。Uber Tradies 接受 Stripe 支援的任何貨幣支付費用、佣金和點數套餐，並按每日匯率換算。",
   },
   ja: {
     ...en,
@@ -730,6 +764,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     remote: "リモート",
     crossBorder: "越境",
     international: "国際",
+    bannerTitle: "地域および国際のライブ取引",
+    bannerBody:
+      "各都市と地域で地元の職種、労働、研修、専門サービスを探すか、世界中で国際および越境の仕事を投稿できます。見積は仕事の通貨を使います。Uber Tradies は Stripe が対応する任意の通貨で手数料、コミッション、クレジットパックを受け付け、日次為替レートで換算します。",
   },
   ko: {
     ...en,
@@ -777,6 +814,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     remote: "원격",
     crossBorder: "국경 간",
     international: "국제",
+    bannerTitle: "지역 및 국제 실시간 거래",
+    bannerBody:
+      "모든 도시와 지역에서 현지 직종, 노동, 교육, 전문 서비스를 찾거나 전 세계 국제 및 국경 간 작업을 게시하세요. 견적은 작업 통화를 사용합니다. Uber Tradies는 Stripe가 지원하는 모든 통화로 수수료, 커미션, 크레딧 팩을 받으며 일일 환율로 환산합니다.",
   },
   vi: {
     ...en,
@@ -826,6 +866,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     remote: "Từ xa",
     crossBorder: "Xuyên biên giới",
     international: "Quốc tế",
+    bannerTitle: "Giao dịch địa phương và quốc tế trực tiếp",
+    bannerBody:
+      "Tìm ngành nghề, lao động, đào tạo và dịch vụ chuyên môn địa phương ở mọi thành phố và khu vực, hoặc đăng việc quốc tế và xuyên biên giới trên toàn thế giới. Báo giá dùng tiền tệ của công việc. Uber Tradies chấp nhận phí, hoa hồng và gói tín dụng bằng mọi loại tiền Stripe hỗ trợ, quy đổi theo tỷ giá hàng ngày.",
   },
   id: {
     ...en,
@@ -875,6 +918,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     remote: "Jarak jauh",
     crossBorder: "Lintas batas",
     international: "Internasional",
+    bannerTitle: "Perdagangan lokal dan internasional langsung",
+    bannerBody:
+      "Temukan jasa, tenaga kerja, pelatihan, dan layanan profesional lokal di setiap kota dan wilayah, atau posting pekerjaan internasional dan lintas batas di seluruh dunia. Penawaran memakai mata uang pekerjaan. Uber Tradies menerima biaya, komisi, dan paket kredit dalam mata uang apa pun yang didukung Stripe, dikonversi dengan kurs harian.",
   },
   th: {
     ...en,
@@ -922,6 +968,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     remote: "ทางไกล",
     crossBorder: "ข้ามพรมแดน",
     international: "ระหว่างประเทศ",
+    bannerTitle: "การซื้อขายท้องถิ่นและระหว่างประเทศแบบสด",
+    bannerBody:
+      "ค้นหางานช่าง แรงงาน การฝึกอบรม และบริการวิชาชีพในทุกเมืองและภูมิภาค หรือโพสต์งานระหว่างประเทศและข้ามพรมแดนทั่วโลก ใบเสนอราคาใช้สกุลเงินของงาน Uber Tradies รับค่าธรรมเนียม ค่านายหน้า และแพ็กเครดิตในสกุลเงินที่ Stripe รองรับ โดยแปลงตามอัตราแลกเปลี่ยนรายวัน",
   },
   fil: {
     ...en,
@@ -971,6 +1020,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     remote: "Remote",
     crossBorder: "Cross-border",
     international: "Internasyonal",
+    bannerTitle: "Lokal at internasyonal na live na kalakalan",
+    bannerBody:
+      "Maghanap ng lokal na trades, paggawa, pagsasanay, at propesyonal na serbisyo sa bawat lungsod at rehiyon, o mag-post ng internasyonal at cross-border na trabaho sa buong mundo. Ginagamit ng mga quote ang pera ng trabaho. Tumatanggap ang Uber Tradies ng bayarin, komisyon, at credit pack sa anumang perang sinusuportahan ng Stripe, na kino-convert gamit ang araw-araw na palitan.",
   },
   ru: {
     ...en,
@@ -1020,6 +1072,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     remote: "Удалённо",
     crossBorder: "Трансгранично",
     international: "Международно",
+    bannerTitle: "Местная и международная торговля в реальном времени",
+    bannerBody:
+      "Найдите местные специальности, труд, обучение и профессиональные услуги в каждом городе и регионе или разместите международную и трансграничную работу по всему миру. Сметы используют валюту работы. Uber Tradies принимает сборы, комиссии и пакеты кредитов в любой валюте, поддерживаемой Stripe, с пересчётом по ежедневным курсам.",
   },
   uk: {
     ...en,
@@ -1069,6 +1124,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     remote: "Віддалено",
     crossBorder: "Транскордонно",
     international: "Міжнародно",
+    bannerTitle: "Місцева та міжнародна торгівля наживо",
+    bannerBody:
+      "Знайдіть місцеві спеціальності, працю, навчання та професійні послуги в кожному місті й регіоні або опублікуйте міжнародну та транскордонну роботу в усьому світі. Кошториси використовують валюту роботи. Uber Tradies приймає збори, комісії та пакети кредитів у будь-якій валюті, яку підтримує Stripe, з перерахунком за щоденними курсами.",
   },
   sw: {
     ...en,
@@ -1118,6 +1176,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     remote: "Mbali",
     crossBorder: "Kuvuka mipaka",
     international: "Kimataifa",
+    bannerTitle: "Biashara hai ya ndani na kimataifa",
+    bannerBody:
+      "Tafuta kazi za ufundi, ajira, mafunzo na huduma za kitaalamu za ndani katika kila jiji na eneo, au chapisha kazi ya kimataifa na kuvuka mipaka duniani kote. Nukuu hutumia sarafu ya kazi. Uber Tradies inakubali ada, kamisheni na vifurushi vya mikopo kwa sarafu yoyote inayoungwa mkono na Stripe, ikibadilishwa kwa viwango vya kila siku.",
   },
   he: {
     ...en,
@@ -1165,6 +1226,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     remote: "מרחוק",
     crossBorder: "חוצה גבולות",
     international: "בינלאומי",
+    bannerTitle: "מסחר מקומי ובינלאומי חי",
+    bannerBody:
+      "מצאו מקצועות, עבודה, הכשרה ושירותים מקצועיים מקומיים בכל עיר ואזור, או פרסמו עבודה בינלאומית וחוצת גבולות ברחבי העולם. הצעות המחיר משתמשות במטבע העבודה. Uber Tradies מקבלת עמלות, דמי תיווך וחבילות קרדיט בכל מטבע שנתמך ב-Stripe, בהמרה לפי שערי החליפין היומיים.",
   },
   ur: {
     ...en,
@@ -1213,12 +1277,17 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     remote: "دور سے",
     crossBorder: "سرحد پار",
     international: "بین الاقوامی",
+    bannerTitle: "مقامی اور بین الاقوامی براہ راست تجارت",
+    bannerBody:
+      "ہر شہر اور علاقے میں مقامی پیشے، محنت، تربیت اور پیشہ ورانہ خدمات تلاش کریں، یا دنیا بھر میں بین الاقوامی اور سرحد پار کام شائع کریں۔ نرخ کام کی کرنسی استعمال کرتے ہیں۔ اوبر ٹریڈیز Stripe کی حمایت یافتہ کسی بھی کرنسی میں فیس، کمیشن اور کریڈٹ پیک قبول کرتا ہے، جنہیں روزانہ شرح تبادلہ سے تبدیل کیا جاتا ہے۔",
   },
 };
 
 export function getDictionary(locale: string | null | undefined): Dictionary {
   const code = normalizeLocale(locale);
-  return dictionaries[code] ?? dictionaries[DEFAULT_LOCALE];
+  const base = dictionaries[code] ?? dictionaries[DEFAULT_LOCALE];
+  if (code === "en") return { ...en, ...base };
+  return { ...en, ...base, ...extraDictionaries[code] };
 }
 
 export function translate(locale: string | null | undefined, key: MessageKey): string {
