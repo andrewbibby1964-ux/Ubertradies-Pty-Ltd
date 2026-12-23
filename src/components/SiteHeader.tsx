@@ -21,6 +21,7 @@ export function SiteHeader() {
   const authPage = pathname === "/login" || pathname === "/register";
   const [user, setUser] = useState<HeaderUser | null>(null);
   const [operator, setOperator] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -44,6 +45,10 @@ export function SiteHeader() {
       cancelled = true;
       window.removeEventListener("ut-demo-switched", load);
     };
+  }, [pathname]);
+
+  useEffect(() => {
+    setMenuOpen(false);
   }, [pathname]);
 
   const links = [
@@ -115,11 +120,11 @@ export function SiteHeader() {
           </div>
         </div>
         <div className={`flex flex-col gap-2 md:flex-row md:items-center md:justify-between${authPage ? " hidden" : ""}`}>
-          <details className="xl:hidden">
+          <details className="xl:hidden" open={menuOpen} onToggle={(event) => setMenuOpen(event.currentTarget.open)}>
             <summary className="btn btn-ghost !py-1.5 !px-3 text-sm cursor-pointer">{t("menu")}</summary>
             <nav className="mt-2 flex flex-wrap gap-3 text-sm font-medium" aria-label="Primary mobile">
               {links.map((link) => (
-                <Link key={link.href} href={link.href}>
+                <Link key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>
                   {link.label}
                 </Link>
               ))}
