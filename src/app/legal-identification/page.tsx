@@ -18,63 +18,64 @@ export default function LegalIdentificationPage() {
         <T k="footerLegalId" />
       </h1>
       <p className="muted mt-3 leading-7">
-        Uber Tradies identifies the marketplace operator and the legal identity details that each listed provider must
-        supply. Clients can cross-check those details on the official register for the job location.
+        <T k="legalIdLead" />
       </p>
       <EntityBoundary />
       <section className="card p-6 mt-6 grid gap-3 leading-7">
-        <h2 className="text-2xl">Marketplace operator</h2>
+        <h2 className="text-2xl">
+          <T k="marketplaceOperator" />
+        </h2>
         <p>
-          {OPERATOR.legalName} operates Uber Tradies. ABN {OPERATOR.abn}. ACN {OPERATOR.acn}. The Australian Business
-          Register lists this ABN as an active Australian private company.
+          <T k="operatorOperates" vars={{ entity: OPERATOR.legalName, abn: OPERATOR.abn, acn: OPERATOR.acn }} />
         </p>
         <p>
           <a href={OPERATOR.abrUrl} rel="noreferrer" target="_blank">
-            Check {OPERATOR.legalName} on ABN Lookup
+            <T k="checkEntityOnAbr" vars={{ entity: OPERATOR.legalName }} />
           </a>
         </p>
         <p>
-          Operator contact: <a href={`mailto:${OPERATOR.contactEmail}`}>{OPERATOR.contactEmail}</a>
+          <T k="operatorContact" />: <a href={`mailto:${OPERATOR.contactEmail}`}>{OPERATOR.contactEmail}</a>
         </p>
         <p>
-          Backup contact: <a href={`mailto:${OPERATOR.backupEmail}`}>{OPERATOR.backupEmail}</a>
+          <T k="backupContact" />: <a href={`mailto:${OPERATOR.backupEmail}`}>{OPERATOR.backupEmail}</a>
         </p>
       </section>
       <section className="card p-6 mt-6 grid gap-3 leading-7">
-        <h2 className="text-2xl">Listed providers</h2>
+        <h2 className="text-2xl">
+          <T k="listedProviders" />
+        </h2>
         <p>
-          Every live listing must include a legal name and an ABN or local business registration number, or mark a
-          section N/A where it does not apply. Trade, building, health, legal, tax, finance, training, screening, and
-          insurance details are collected so the listing can be identified and cross-checked.
+          <T k="listedProvidersLead" />
         </p>
         <p>
-          Those details are self-declared. Uber Tradies does not automatically approve a licence, registration, or
-          insurance policy. Open a listing to see the supplied identity details and the official register links for that
-          category.
+          <T k="listedProvidersSelfDeclared" />
         </p>
         <p>
-          An Australian ABN on a listing can be checked on{" "}
+          <T k="listedProvidersAbnCheck" />{" "}
           <a href="https://abr.business.gov.au/" rel="noreferrer" target="_blank">
             ABN Lookup
           </a>
-          . Sample listings stay labelled and are not real businesses.
         </p>
         <p>
-          Residential building work over the local amount needs a written contract.{" "}
-          <Link href="/building-contracts">Building contracts</Link> lists the official regulator rules.
+          <T k="listedProvidersContract" />{" "}
+          <Link href="/building-contracts">
+            <T k="footerContracts" />
+          </Link>
         </p>
       </section>
       <section className="card p-6 mt-6 grid gap-3 leading-7">
-        <h2 className="text-2xl">AI secretary</h2>
+        <h2 className="text-2xl">
+          <T k="aiSecretary" />
+        </h2>
         <p>
-          {SECRETARY.displayName} is the Uber Tradies AI secretary. You can ask for her or
-          him. Email: <a href={`mailto:${SECRETARY.email}`}>{SECRETARY.email}</a>.
+          <T k="secretaryIsAi" vars={{ name: SECRETARY.displayName }} /> Email:{" "}
+          <a href={`mailto:${SECRETARY.email}`}>{SECRETARY.email}</a>.
         </p>
         <p>
           Phone: <a href={`tel:${SECRETARY.phoneTel}`}>{SECRETARY.phone}</a>
         </p>
         <Link href="/secretary" className="btn btn-primary w-fit">
-          Open {SECRETARY.displayName}
+          <T k="openSecretary" vars={{ name: SECRETARY.displayName }} />
         </Link>
       </section>
     </div>

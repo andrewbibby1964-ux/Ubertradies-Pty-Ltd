@@ -377,9 +377,11 @@ function NewJobForm() {
             <p className="notice text-sm leading-6">
               {contractRule.summary}{" "}
               {contractRule.jurisdiction === "New South Wales" ? null : (
-                <>The on-site contract follows the Fair Trading home building contract. </>
+                <>
+                  {t("onsiteContractNote")}{" "}
+                </>
               )}
-              <Link href="/building-contracts">Building contracts</Link>
+              <Link href="/building-contracts">{t("footerContracts")}</Link>
             </p>
           ) : null}
           {jobNeedsHbcf(trade, null, budgetMax ? Number(budgetMax) : null, null, { country, region, propertyKind }) ? (

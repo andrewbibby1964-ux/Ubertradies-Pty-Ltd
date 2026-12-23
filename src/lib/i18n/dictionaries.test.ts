@@ -32,4 +32,29 @@ describe("Full-site dictionaries", () => {
       assert.notEqual(dictionary.findProviderLead, en.findProviderLead);
     }
   });
+
+  it("translates leftover homepage and listing buttons in every language", () => {
+    const buttonKeys = [
+      "exploreCta",
+      "prepareCta",
+      "checkCta",
+      "connectCta",
+      "browseListings",
+      "seeCategories",
+      "requestQuote",
+      "signUpService",
+      "requestContact",
+      "visitWebsite",
+      "sendRequest",
+      "postJob",
+      "listSkillOrBusiness",
+    ] as const;
+    for (const locale of LOCALES) {
+      if (locale.code === "en") continue;
+      const dictionary = getDictionary(locale.code);
+      for (const key of buttonKeys) {
+        assert.notEqual(dictionary[key], en[key], `${locale.code} still English for ${key}`);
+      }
+    }
+  });
 });

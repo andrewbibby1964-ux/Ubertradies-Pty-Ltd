@@ -79,7 +79,9 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
               <T k="visitWebsite" />
             </a>
           ) : (
-            <p className="muted text-sm leading-6">No website is registered. This page is the provider information.</p>
+            <p className="muted text-sm leading-6">
+              <T k="noWebsiteRegistered" />
+            </p>
           )}
         </div>
         {website ? (
@@ -89,27 +91,35 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
             </a>
           </p>
         ) : null}
-        <h2 className="text-2xl mt-6">About</h2>
-        <p className="mt-3 leading-7">{tradie.bio || "This provider has not added a bio yet."}</p>
+        <h2 className="text-2xl mt-6">
+          <T k="about" />
+        </h2>
+        <p className="mt-3 leading-7">{tradie.bio || <T k="noBio" />}</p>
         <dl className="mt-6 grid gap-3 sm:grid-cols-2 text-sm">
           <div>
-            <dt className="muted">Service areas</dt>
+            <dt className="muted">
+              <T k="serviceAreas" />
+            </dt>
             <dd>{tradie.regions.join(", ")}</dd>
           </div>
           <div>
-            <dt className="muted">Rates</dt>
+            <dt className="muted">
+              <T k="rates" />
+            </dt>
             <dd>
               {rateRegion
                 ? `${rateRange(tradie.hourly_rate_min, tradie.hourly_rate_max, rateRegion)}${
                     tradie.callout_fee ? ` · call-out or session ${moneyForRegion(tradie.callout_fee, rateRegion)}` : ""
                   }`
-                : "Confirm rates with the provider. This listing covers more than one currency."}
+                : <T k="confirmRatesMultiCurrency" />}
             </dd>
           </div>
           <div>
-            <dt className="muted">Rating</dt>
+            <dt className="muted">
+              <T k="rating" />
+            </dt>
             <dd>
-              {stars(tradie.rating_avg)} · {tradie.review_count} reviews
+              {stars(tradie.rating_avg)} · <T k="reviewsCount" vars={{ count: tradie.review_count }} />
             </dd>
           </div>
           <div>
@@ -137,7 +147,9 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
             <dd>{tradie.work_modes?.length ? tradie.work_modes.join(", ") : <T k="notSupplied" />}</dd>
           </div>
           <div>
-            <dt className="muted">Website</dt>
+            <dt className="muted">
+              <T k="website" />
+            </dt>
             <dd>
               {website ? (
                 <a href={website} rel="noreferrer" target="_blank">
@@ -149,7 +161,9 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
             </dd>
           </div>
           <div>
-            <dt className="muted">ABN / registration</dt>
+            <dt className="muted">
+              <T k="abnRegistration" />
+            </dt>
             <dd>
               {tradie.abn || <T k="notSupplied" />}
               {abnLookup ? (
@@ -157,7 +171,7 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
                   {" "}
                   ·{" "}
                   <a href={abnLookup} rel="noreferrer" target="_blank">
-                    Check ABN Lookup
+                    <T k="checkAbnLookup" />
                   </a>
                 </>
               ) : null}
@@ -166,13 +180,19 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
         </dl>
         {tradie.is_sample ? (
           <p className="notice mt-6">
-            This is synthetic sample data. It does not represent a real business or a government-checked provider.
+            <T k="sampleListingNotice" />
           </p>
         ) : null}
         <JobPhotoGallery photos={photos} />
-        <h2 className="text-2xl mt-8">Reviews</h2>
+        <h2 className="text-2xl mt-8">
+          <T k="reviews" />
+        </h2>
         <div className="mt-3 grid gap-3">
-          {reviews.length === 0 ? <p className="muted">No reviews yet.</p> : null}
+          {reviews.length === 0 ? (
+            <p className="muted">
+              <T k="noReviews" />
+            </p>
+          ) : null}
           {reviews.map((review) => (
             <div key={review.id} className="border border-[var(--line)] rounded-xl p-4">
               <p className="font-semibold">
@@ -185,101 +205,131 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
         </div>
       </article>
       <aside className="card p-6 h-fit">
-        <h2 className="text-2xl">Compliance snapshot</h2>
+        <h2 className="text-2xl">
+          <T k="complianceSnapshot" />
+        </h2>
         <p className="muted text-sm mt-2 leading-6">
-          These identity and credential details are self-declared so the listing can be legally identified and
-          cross-checked. Statuses are operator document checks only. Compliance Checked is not automatic government
-          verification.
+          <T k="complianceSnapshotLead" />
         </p>
         <ul className="mt-4 text-sm grid gap-2">
-          <li>Legal name: {tradie.legal_name || tradie.owner_name || "Not supplied"}</li>
-          <li>ABN or business registration: {tradie.abn || "Not supplied"}</li>
+          <li>
+            <T k="legalName" />: {tradie.legal_name || tradie.owner_name || <T k="notSupplied" />}
+          </li>
+          <li>
+            <T k="abnOrRegistration" />: {tradie.abn || <T k="notSupplied" />}
+          </li>
           {requirements.some((item) => item.field === "licence") || tradie.licence_number ? (
             <li>
-              Licence or registration: {tradie.licence_type || "Not supplied"}{" "}
+              <T k="licenceOrRegistration" />: {tradie.licence_type || <T k="notSupplied" />}{" "}
               {tradie.licence_number ? `· ${tradie.licence_number}` : ""}
             </li>
           ) : null}
           {needsMedicalRegistration(tradie.trades) ? (
             <li>
-              Medical registration: {tradie.registration_body || "Not supplied"}
+              <T k="medicalRegistration" />: {tradie.registration_body || <T k="notSupplied" />}
               {tradie.registration_profession ? ` · ${tradie.registration_profession}` : ""}
               {tradie.registration_number ? ` · ${tradie.registration_number}` : ""}
             </li>
           ) : null}
           {requirements.some((item) => item.field === "medicareProvider") || tradie.medicare_provider_number ? (
-            <li>Medicare provider number: {tradie.medicare_provider_number || "Not supplied"}</li>
+            <li>
+              <T k="medicareProviderNumber" />: {tradie.medicare_provider_number || <T k="notSupplied" />}
+            </li>
           ) : null}
           <li>
-            Public and products liability: {tradie.public_liability_insurer || tradie.insurance_provider || "Not supplied"}
+            <T k="publicLiability" />: {tradie.public_liability_insurer || tradie.insurance_provider || <T k="notSupplied" />}
             {tradie.public_liability_policy || tradie.insurance_policy
               ? ` · ${tradie.public_liability_policy || tradie.insurance_policy}`
               : ""}
           </li>
           {requirements.some((item) => item.field === "hbcf") || tradie.hbcf_policy ? (
             <li>
-              HBCF for residential jobs over $20,000: {tradie.hbcf_provider || "Not supplied"}
+              <T k="hbcfResidential" />: {tradie.hbcf_provider || <T k="notSupplied" />}
               {tradie.hbcf_policy ? ` · ${tradie.hbcf_policy}` : ""}
             </li>
           ) : null}
           {requirements.some((item) => item.field === "qualification") || tradie.qualification_name ? (
             <li>
-              Qualification: {tradie.qualification_name || "Not supplied"}
+              <T k="qualification" />: {tradie.qualification_name || <T k="notSupplied" />}
               {tradie.qualification_institution ? ` · ${tradie.qualification_institution}` : ""}
               {tradie.qualification_number ? ` · ${tradie.qualification_number}` : ""}
             </li>
           ) : null}
           {requirements.some((item) => item.field === "ndisScreening") || tradie.ndis_screening_number ? (
-            <li>NDIS Worker Screening Check: {tradie.ndis_screening_number || "Not supplied"}</li>
+            <li>
+              <T k="ndisScreening" />: {tradie.ndis_screening_number || <T k="notSupplied" />}
+            </li>
           ) : null}
           {requirements.some((item) => item.field === "wwcc") || tradie.wwcc_number ? (
-            <li>Working With Children Check: {tradie.wwcc_number || "Not supplied"}</li>
+            <li>
+              <T k="wwcc" />: {tradie.wwcc_number || <T k="notSupplied" />}
+            </li>
           ) : null}
           {requirements.some((item) => item.field === "policeCheck") || tradie.police_check_reference ? (
-            <li>National Police Check: {tradie.police_check_reference || "Not supplied"}</li>
+            <li>
+              <T k="policeCheck" />: {tradie.police_check_reference || <T k="notSupplied" />}
+            </li>
           ) : null}
           {requirements.some((item) => item.field === "whiteCard") || tradie.white_card_number ? (
-            <li>White card: {tradie.white_card_number || "Not supplied"}</li>
+            <li>
+              <T k="whiteCard" />: {tradie.white_card_number || <T k="notSupplied" />}
+            </li>
           ) : null}
           {requirements.some((item) => item.field === "arcLicence") || tradie.arc_licence_number ? (
-            <li>ARC refrigerant handling licence: {tradie.arc_licence_number || "Not supplied"}</li>
+            <li>
+              <T k="arcLicence" />: {tradie.arc_licence_number || <T k="notSupplied" />}
+            </li>
           ) : null}
           {requirements.some((item) => item.field === "practisingCertificate") || tradie.practising_certificate_number ? (
-            <li>Practising certificate: {tradie.practising_certificate_number || "Not supplied"}</li>
+            <li>
+              <T k="practisingCertificate" />: {tradie.practising_certificate_number || <T k="notSupplied" />}
+            </li>
           ) : null}
           {requirements.some((item) => item.field === "tpbRegistration") || tradie.tpb_registration_number ? (
-            <li>Tax Practitioners Board registration: {tradie.tpb_registration_number || "Not supplied"}</li>
+            <li>
+              <T k="tpbRegistration" />: {tradie.tpb_registration_number || <T k="notSupplied" />}
+            </li>
           ) : null}
           {requirements.some((item) => item.field === "afsl") || tradie.afsl_number ? (
-            <li>Insurance or financial services licence: {tradie.afsl_number || "Not supplied"}</li>
+            <li>
+              <T k="afslLicence" />: {tradie.afsl_number || <T k="notSupplied" />}
+            </li>
           ) : null}
           {requirements.some((item) => item.field === "creditLicence") || tradie.credit_licence_number ? (
-            <li>Credit licence or representative: {tradie.credit_licence_number || "Not supplied"}</li>
+            <li>
+              <T k="creditLicence" />: {tradie.credit_licence_number || <T k="notSupplied" />}
+            </li>
           ) : null}
           {requirements.some((item) => item.field === "rtoNumber") || tradie.rto_number ? (
-            <li>RTO or training provider number: {tradie.rto_number || "Not supplied"}</li>
+            <li>
+              <T k="rtoNumber" />: {tradie.rto_number || <T k="notSupplied" />}
+            </li>
           ) : null}
           {requirements.some((item) => item.field === "trainerCredential") || tradie.trainer_credential_name ? (
             <li>
-              Trainer credential: {tradie.trainer_credential_name || "Not supplied"}
+              <T k="trainerCredential" />: {tradie.trainer_credential_name || <T k="notSupplied" />}
               {tradie.trainer_credential_number ? ` · ${tradie.trainer_credential_number}` : ""}
             </li>
           ) : null}
           {requirements.some((item) => item.field === "trainingScope") || tradie.training_scope ? (
-            <li>Training scope: {tradie.training_scope || "Not supplied"}</li>
+            <li>
+              <T k="trainingScope" />: {tradie.training_scope || <T k="notSupplied" />}
+            </li>
           ) : null}
           {requirements.some((item) => item.field === "foodRegistration") || tradie.food_registration_number ? (
-            <li>Food business registration: {tradie.food_registration_number || "Not supplied"}</li>
+            <li>
+              <T k="foodRegistration" />: {tradie.food_registration_number || <T k="notSupplied" />}
+            </li>
           ) : null}
           {tradie.workers_comp_insurer || tradie.workers_comp_policy ? (
             <li>
-              Workers compensation: {tradie.workers_comp_insurer || "Not supplied"}
+              <T k="workersComp" />: {tradie.workers_comp_insurer || <T k="notSupplied" />}
               {tradie.workers_comp_policy ? ` · ${tradie.workers_comp_policy}` : ""}
             </li>
           ) : null}
           {requirements.some((item) => item.field === "professionalIndemnity") || tradie.professional_indemnity_policy ? (
             <li>
-              Professional indemnity: {tradie.professional_indemnity_insurer || "Not supplied"}
+              <T k="professionalIndemnity" />: {tradie.professional_indemnity_insurer || <T k="notSupplied" />}
               {tradie.professional_indemnity_policy ? ` · ${tradie.professional_indemnity_policy}` : ""}
             </li>
           ) : null}
@@ -300,14 +350,14 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
         ) : null}
         {registerLinks.map((link) => (
           <a key={link.href} href={link.href} className="btn btn-ghost mt-3 w-full" rel="noreferrer" target="_blank">
-            Cross-check {link.label}
+            <T k="crossCheck" vars={{ label: link.label }} />
           </a>
         ))}
         <Link href="/legal-identification" className="btn btn-ghost mt-3 w-full">
-          Legal identification
+          <T k="footerLegalId" />
         </Link>
         <Link href="/safety" className="btn btn-ghost mt-3 w-full">
-          Verification guide
+          <T k="verificationGuide" />
         </Link>
       </aside>
     </div>

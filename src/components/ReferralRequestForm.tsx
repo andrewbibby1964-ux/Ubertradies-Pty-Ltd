@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import type { ReferralKind, ReferralSide } from "@/lib/referrals";
+import { useI18n } from "./I18nProvider";
 
 export function ReferralRequestForm({
   defaultKind,
@@ -12,6 +13,7 @@ export function ReferralRequestForm({
   defaultSide?: ReferralSide;
   jobId?: string;
 }) {
+  const { t } = useI18n();
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
 
@@ -36,52 +38,52 @@ export function ReferralRequestForm({
     });
     const data = await res.json();
     if (!res.ok) {
-      setError(data.error || "Could not send that request.");
+      setError(data.error || t("couldNotSendRequest"));
       return;
     }
-    setNotice(data.notice || "Request recorded.");
+    setNotice(data.notice || t("requestRecorded"));
     formEl.reset();
   }
 
   return (
     <form onSubmit={onSubmit} className="card p-6 grid gap-3">
-      <h2 className="text-2xl">Ask Uber Tradies to direct you</h2>
+      <h2 className="text-2xl">{t("askDirectTitle")}</h2>
       <label className="field">
-        <span>I am the</span>
+        <span>{t("iAmThe")}</span>
         <select className="input" name="side" defaultValue={defaultSide}>
-          <option value="client">Client</option>
-          <option value="contractor">Contractor</option>
+          <option value="client">{t("client")}</option>
+          <option value="contractor">{t("contractor")}</option>
         </select>
       </label>
       <label className="field">
-        <span>I need</span>
+        <span>{t("iNeed")}</span>
         <select className="input" name="kind" defaultValue={defaultKind}>
-          <option value="public_liability">Public liability insurance</option>
-          <option value="hbcf">HBCF insurance</option>
-          <option value="insurance">Other insurance</option>
-          <option value="finance">Finance</option>
+          <option value="public_liability">{t("publicLiabilityInsurance")}</option>
+          <option value="hbcf">{t("hbcfInsurance")}</option>
+          <option value="insurance">{t("otherInsurance")}</option>
+          <option value="finance">{t("finance")}</option>
         </select>
       </label>
       <label className="field">
-        <span>Name</span>
+        <span>{t("formName")}</span>
         <input className="input" name="name" required />
       </label>
       <label className="field">
-        <span>Email</span>
+        <span>{t("formEmail")}</span>
         <input className="input" name="email" type="email" />
       </label>
       <label className="field">
-        <span>Phone</span>
+        <span>{t("phone")}</span>
         <input className="input" name="phone" />
       </label>
       <label className="field">
-        <span>What do you need?</span>
+        <span>{t("whatDoYouNeed")}</span>
         <textarea className="input min-h-24" name="message" required />
       </label>
       {error ? <p className="text-sm text-red-700">{error}</p> : null}
       {notice ? <p className="text-sm text-[var(--forest)]">{notice}</p> : null}
       <button className="btn btn-primary" type="submit">
-        Send request
+        {t("sendRequest")}
       </button>
     </form>
   );

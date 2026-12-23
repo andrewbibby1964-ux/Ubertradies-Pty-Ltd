@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { GroupLabel, TradeLabel } from "@/components/CatalogLabel";
+import { FamilyCopy, GroupLabel, TradeBlurb, TradeLabel } from "@/components/CatalogLabel";
 import { T } from "@/components/T";
 import { CATEGORY_GROUPS, TRADES, tradeName } from "@/lib/constants";
 import { credentialsForTrades } from "@/lib/credentials";
 import { legalRequirementFor } from "@/lib/legal-requirements";
-import { JURISDICTION_CAVEAT, OCCUPATION_FAMILIES, PLATFORM_LIMITS } from "@/lib/roadmap";
+import { OCCUPATION_FAMILIES } from "@/lib/roadmap";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -23,7 +23,9 @@ export default function CategoriesPage() {
       <p className="muted mt-2 max-w-3xl leading-7">
         <T k="categoriesLead" />
       </p>
-      <p className="notice mt-4 leading-7">{PLATFORM_LIMITS}</p>
+      <p className="notice mt-4 leading-7">
+        <T k="platformLimits" />
+      </p>
       <section className="mt-8">
         <h2 className="text-2xl">
           <T k="occupationFamilies" />
@@ -34,9 +36,15 @@ export default function CategoriesPage() {
         <div className="grid-cards mt-4">
           {OCCUPATION_FAMILIES.map((family) => (
             <article key={family.id} id={family.id} className="card p-6">
-              <h3 className="text-2xl">{family.title}</h3>
-              <p className="mt-2">{family.examples}</p>
-              <p className="muted mt-2 leading-6">{family.checks}</p>
+              <h3 className="text-2xl">
+                <FamilyCopy id={family.id} field="title" fallback={family.title} />
+              </h3>
+              <p className="mt-2">
+                <FamilyCopy id={family.id} field="examples" fallback={family.examples} />
+              </p>
+              <p className="muted mt-2 leading-6">
+                <FamilyCopy id={family.id} field="checks" fallback={family.checks} />
+              </p>
               <p className="mt-3 text-sm">
                 {family.trades.map((trade, index) => (
                   <span key={trade}>
@@ -66,7 +74,9 @@ export default function CategoriesPage() {
                 <h3 className="text-2xl">
                   <TradeLabel slug={trade.slug} fallback={trade.name} />
                 </h3>
-                <p className="muted mt-2">{trade.blurb}</p>
+                <p className="muted mt-2">
+                  <TradeBlurb slug={trade.slug} fallback={trade.blurb} />
+                </p>
                 <ul className="mt-3 text-sm grid gap-1">
                   {credentialsForTrades([trade.slug]).map((item) => (
                     <li key={`${trade.slug}-${item.field}-${item.label}`}>
@@ -83,7 +93,9 @@ export default function CategoriesPage() {
           </div>
         </section>
       ))}
-      <p className="notice mt-8 leading-7">{JURISDICTION_CAVEAT}</p>
+      <p className="notice mt-8 leading-7">
+        <T k="jurisdictionCaveat" />
+      </p>
     </div>
   );
 }
