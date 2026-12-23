@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { OPERATOR } from "./entity.ts";
+import { tradiesDirectoryCopy, tradiesDirectoryPath } from "./seo.ts";
 
 const seoSource = readFileSync(new URL("./seo.ts", import.meta.url), "utf8");
 const layoutSource = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
@@ -36,8 +37,7 @@ describe("SEO metadata helpers", () => {
     assert.match(seoSource, /"\/how-it-works"/);
     assert.match(seoSource, /"\/safety"/);
     assert.match(seoSource, /"\/pathways"/);
-    assert.match(seoSource, /"\/launch-status"/);
-    for (const path of ["/login", "/register", "/secretary"]) {
+    for (const path of ["/login", "/register", "/secretary", "/launch-status"]) {
       assert.match(seoSource, new RegExp(`"${path}"`));
       assert.doesNotMatch(
         seoSource.slice(seoSource.indexOf("PUBLIC_SITEMAP_PATHS"), seoSource.indexOf("EXCLUDED_SITEMAP_PATHS")),
@@ -62,5 +62,18 @@ describe("SEO metadata helpers", () => {
     assert.doesNotMatch(seoSource, /Structural Landscaping/);
     assert.doesNotMatch(seoSource, /Swimming Pool Builders/);
     assert.doesNotMatch(homeSource, /structural1964@gmail.com/);
+  });
+
+  it("builds self-referencing directory canonicals for location filters", () => {
+    assert.equal(tradiesDirectoryPath({ country: "New Zealand" }), "/tradies?country=New+Zealand");
+    assert.equal(
+      tradiesDirectoryPath({ trade: "electrical", region: "Auckland" }),
+      "/tradies?trade=electrical&region=Auckland",
+    );
+    assert.equal(tradiesDirectoryCopy({ country: "New Zealand" }).title, "Providers in New Zealand");
+    assert.equal(
+      tradiesDirectoryCopy({ tradeName: "Electrical", region: "Auckland" }).title,
+      "Electrical providers in Auckland",
+    );
   });
 });

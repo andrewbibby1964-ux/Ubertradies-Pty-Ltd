@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
-import { TRADES } from "@/lib/constants";
+import { AUSTRALIAN_STATES, LIVE_COUNTRIES, LIVE_REGIONS, TRADES } from "@/lib/constants";
 import { listTradies } from "@/lib/queries";
-import { PUBLIC_SITEMAP_PATHS, SITE_LAST_MODIFIED, SITE_URL } from "@/lib/seo";
+import { PUBLIC_SITEMAP_PATHS, SITE_LAST_MODIFIED, SITE_URL, tradiesDirectoryPath } from "@/lib/seo";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date(SITE_LAST_MODIFIED);
@@ -12,10 +12,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: path === "/" ? 1 : 0.7,
   }));
   const tradeEntries: MetadataRoute.Sitemap = TRADES.map((trade) => ({
-    url: `${SITE_URL}/tradies?trade=${trade.slug}`,
+    url: `${SITE_URL}${tradiesDirectoryPath({ trade: trade.slug })}`,
     lastModified,
     changeFrequency: "weekly",
     priority: 0.6,
+  }));
+  const countryEntries: MetadataRoute.Sitemap = LIVE_COUNTRIES.map((country) => ({
+    url: `${SITE_URL}${tradiesDirectoryPath({ country })}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.55,
+  }));
+  const stateEntries: MetadataRoute.Sitemap = AUSTRALIAN_STATES.map((state) => ({
+    url: `${SITE_URL}${tradiesDirectoryPath({ country: "Australia", state: state.code })}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.55,
+  }));
+  const regionEntries: MetadataRoute.Sitemap = LIVE_REGIONS.map((region) => ({
+    url: `${SITE_URL}${tradiesDirectoryPath({ region })}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.55,
   }));
 
   let profileEntries: MetadataRoute.Sitemap = [];
@@ -31,5 +49,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     profileEntries = [];
   }
 
-  return [...staticEntries, ...tradeEntries, ...profileEntries];
+  return [...staticEntries, ...tradeEntries, ...countryEntries, ...stateEntries, ...regionEntries, ...profileEntries];
 }
