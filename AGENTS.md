@@ -25,7 +25,7 @@ curl -sS http://127.0.0.1:3000/api/health
 A usable work site lets anyone:
 
 1. Open `/` and choose language, then need workers or need work.
-2. Browse open jobs at `/jobs` without signing in. Country and category filters stay in the URL, including `?country=Kenya`.
+2. Browse open jobs at `/jobs` without signing in. Country and category filters stay in the URL, including `?country=Kenya`. Edinburgh, Glasgow, Belfast, and Cardiff jobs belong under United Kingdom.
 3. Open a public job at `/jobs/{id}` and sign in only to quote.
 4. Register or post a job with a country other than Australia. Forms should not force Sydney. After a country is chosen, the city field should show a real city, not stay blank.
 5. Find providers at `/tradies` in any country.

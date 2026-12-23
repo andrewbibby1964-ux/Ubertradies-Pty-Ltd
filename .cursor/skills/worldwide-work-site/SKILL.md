@@ -17,7 +17,7 @@ Use this when making Uber Tradies usable for anyone who needs workers or needs w
 ## Check the live flows
 
 1. Open the homepage. Confirm language choice, starting gate, and both paths: need workers, need work.
-2. Open `/jobs`. Confirm open jobs are visible without signing in, including sample labels. Filter by Kenya and confirm the URL keeps `country=Kenya`.
+2. Open `/jobs`. Confirm open jobs are visible without signing in, including sample labels. Filter by Kenya and confirm the URL keeps `country=Kenya`. On the shared production database, confirm the Nairobi sample is present after migrations.
 3. Open one job. A guest should see the public listing and a sign-in path to quote. A Nairobi sample job should show KES, not AUD.
 4. Open `/register` and `/jobs/new`. Confirm the country is not forced to Australia for a visitor whose time zone is elsewhere. After choosing Kenya, the city should suggest Nairobi.
 5. Open `/tradies` and search a non-Australian country.

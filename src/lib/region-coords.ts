@@ -55,6 +55,14 @@ export const REGION_COORDS: Record<string, Coord> = {
   Istanbul: { lat: 41.0082, lng: 28.9784 },
   "Buenos Aires": { lat: -34.6037, lng: -58.3816 },
   Chicago: { lat: 41.8781, lng: -87.6298 },
+  Edinburgh: { lat: 55.9533, lng: -3.1883 },
+  Glasgow: { lat: 55.8642, lng: -4.2518 },
+  Belfast: { lat: 54.5973, lng: -5.9301 },
+  Cardiff: { lat: 51.4816, lng: -3.1791 },
+  Leith: { lat: 55.976, lng: -3.17 },
+  Finnieston: { lat: 55.864, lng: -4.292 },
+  Canton: { lat: 51.48, lng: -3.2 },
+  "Titanic Quarter": { lat: 54.608, lng: -5.91 },
 };
 
 export function coordsForPlace(place: string | null | undefined): Coord | null {
