@@ -173,7 +173,7 @@ export default async function TradiesPage({
             </option>
             {AVAILABILITY.map((item) => (
               <option key={item.value} value={item.value}>
-                {item.label}
+                <T k={item.value === "limited" ? "limited" : item.value === "booked" ? "bookedOut" : "available"} />
               </option>
             ))}
           </select>
