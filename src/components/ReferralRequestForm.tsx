@@ -19,7 +19,8 @@ export function ReferralRequestForm({
     event.preventDefault();
     setError("");
     setNotice("");
-    const form = new FormData(event.currentTarget);
+    const formEl = event.currentTarget;
+    const form = new FormData(formEl);
     const res = await fetch("/api/referrals", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -39,7 +40,7 @@ export function ReferralRequestForm({
       return;
     }
     setNotice(data.notice || "Request recorded.");
-    event.currentTarget.reset();
+    formEl.reset();
   }
 
   return (
