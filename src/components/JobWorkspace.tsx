@@ -229,9 +229,9 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           return (
             <p className="notice mt-4 text-sm leading-6">
               {rule.summary}{" "}
-              {rule.jurisdiction === "New South Wales"
-                ? "Use the Fair Trading home building contract. "
-                : "The on-site contract follows the Fair Trading home building contract. "}
+              {rule.jurisdiction === "New South Wales" ? null : (
+                <>The on-site contract follows the Fair Trading home building contract. </>
+              )}
               After the quote is accepted, the provider can issue the contract on this job.{" "}
               <Link href="/building-contracts">Building contracts</Link>
             </p>
