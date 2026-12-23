@@ -12,6 +12,7 @@ export const metadata = pageMetadata({
   description:
     "Operational status for the Uber Tradies marketplace operated by UBERTRADIES PTY LTD, including live trading and Checkout connectivity.",
   path: "/launch-status",
+  index: false,
 });
 
 export default function LaunchStatusPage() {

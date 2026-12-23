@@ -3,7 +3,7 @@ import { OPERATOR } from "./entity";
 
 export const SITE_URL = "https://ubertradies.site";
 export const SITE_NAME = "Uber Tradies";
-export const SITE_LAST_MODIFIED = "2026-12-20";
+export const SITE_LAST_MODIFIED = "2026-12-23";
 
 export const HOME_TITLE =
   "Uber Tradies — global labour, skills, trades, training and professional services marketplace";
@@ -22,7 +22,6 @@ export const PUBLIC_SITEMAP_PATHS = [
   "/pathways",
   "/safety",
   "/readiness",
-  "/launch-status",
   "/terms",
   "/privacy",
 ] as const;
@@ -31,9 +30,56 @@ export const EXCLUDED_SITEMAP_PATHS = [
   "/login",
   "/register",
   "/secretary",
+  "/launch-status",
   "/dashboard",
   "/admin",
 ] as const;
+
+export type TradiesDirectoryFilters = {
+  trade?: string;
+  tradeName?: string;
+  country?: string;
+  state?: string;
+  stateName?: string;
+  region?: string;
+};
+
+export function tradiesDirectoryPath(filters: TradiesDirectoryFilters): string {
+  const params = new URLSearchParams();
+  if (filters.trade) params.set("trade", filters.trade);
+  if (filters.country) params.set("country", filters.country);
+  if (filters.state) params.set("state", filters.state);
+  if (filters.region) params.set("region", filters.region);
+  const query = params.toString();
+  return query ? `/tradies?${query}` : "/tradies";
+}
+
+export function tradiesDirectoryCopy(filters: TradiesDirectoryFilters): { title: string; description: string } {
+  const place = filters.region || filters.stateName || filters.country || "";
+  if (filters.tradeName && place) {
+    return {
+      title: `${filters.tradeName} providers in ${place}`,
+      description: `Browse ${filters.tradeName} listings in ${place} on Uber Tradies. Compare lawful providers, availability, and ratings.`,
+    };
+  }
+  if (filters.tradeName) {
+    return {
+      title: `${filters.tradeName} providers`,
+      description: `Browse ${filters.tradeName} listings on Uber Tradies. Compare lawful providers, availability, and ratings across live worldwide markets.`,
+    };
+  }
+  if (place) {
+    return {
+      title: `Providers in ${place}`,
+      description: `Find Uber Tradies providers in ${place}. Filter lawful skills, trades, professions, and businesses by availability and rating.`,
+    };
+  }
+  return {
+    title: "Find a provider",
+    description:
+      "Search Uber Tradies listings by category, country, state, region, availability, and rating. Lawful skills, trades, professions, and businesses are listed worldwide.",
+  };
+}
 
 type PageMetadataInput = {
   title: string;

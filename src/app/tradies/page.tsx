@@ -8,6 +8,7 @@ import {
   isActiveRegion,
   isAustralianStateCode,
   isLiveCountry,
+  isRegion,
   isTradeSlug,
   marketForRegion,
   regionsForState,
@@ -15,29 +16,37 @@ import {
   tradeName,
 } from "@/lib/constants";
 import { listTradies } from "@/lib/queries";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, tradiesDirectoryCopy, tradiesDirectoryPath } from "@/lib/seo";
 import type { Metadata } from "next";
+
+function directoryFilters(params: Record<string, string | string[] | undefined>) {
+  const trade = typeof params.trade === "string" && isTradeSlug(params.trade) ? params.trade : "";
+  const region = typeof params.region === "string" && isRegion(params.region) ? params.region : "";
+  const country = typeof params.country === "string" && isLiveCountry(params.country) ? params.country : "";
+  const state = typeof params.state === "string" && isAustralianStateCode(params.state) ? params.state : "";
+  return {
+    trade,
+    tradeName: trade ? tradeName(trade) : "",
+    country,
+    state,
+    stateName: state ? stateName(state) : "",
+    region,
+    q: typeof params.q === "string" ? params.q.trim() : "",
+  };
+}
 
 export async function generateMetadata({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }): Promise<Metadata> {
-  const params = await searchParams;
-  const trade = typeof params.trade === "string" && isTradeSlug(params.trade) ? params.trade : "";
-  if (trade) {
-    const name = tradeName(trade);
-    return pageMetadata({
-      title: `${name} providers`,
-      description: `Browse ${name} listings on Uber Tradies. Compare lawful providers, availability, and ratings across live worldwide markets.`,
-      path: `/tradies?trade=${trade}`,
-    });
-  }
+  const filters = directoryFilters(await searchParams);
+  const copy = tradiesDirectoryCopy(filters);
   return pageMetadata({
-    title: "Find a provider",
-    description:
-      "Search Uber Tradies listings by category, country, state, region, availability, and rating. Lawful skills, trades, professions, and businesses are listed worldwide.",
-    path: "/tradies",
+    title: copy.title,
+    description: copy.description,
+    path: tradiesDirectoryPath(filters),
+    index: filters.q === "",
   });
 }
 
