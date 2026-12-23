@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { buildingContractForJob, jobNeedsBuildingContract } from "./building-contracts.ts";
+import {
+  buildingContractForJob,
+  fairTradingContractForAmount,
+  jobNeedsBuildingContract,
+} from "./building-contracts.ts";
 
 describe("Building contracts", () => {
   it("requires the NSW small and large job contracts at the published amounts", () => {
@@ -12,7 +16,8 @@ describe("Building contracts", () => {
       propertyKind: "residential",
     });
     assert.equal(small.requirement, "required");
-    assert.match(small.contractName, /Small jobs/);
+    assert.match(small.contractName, /Fair Trading/);
+    assert.match(small.contractName, /\$5,000/);
 
     const large = buildingContractForJob({
       trade: "building",
@@ -22,8 +27,11 @@ describe("Building contracts", () => {
       propertyKind: "residential",
     });
     assert.equal(large.requirement, "required");
-    assert.match(large.contractName, /Large jobs/);
+    assert.match(large.contractName, /Fair Trading/);
+    assert.match(large.contractName, /\$20,000/);
     assert.equal(large.needsStageSchedule, true);
+    assert.equal(fairTradingContractForAmount(8000).size, "small");
+    assert.equal(fairTradingContractForAmount(25000).size, "large");
   });
 
   it("uses the Victorian, Queensland, and New Zealand thresholds", () => {

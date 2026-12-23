@@ -1,5 +1,5 @@
 import { withUser, readJson } from "@/lib/api";
-import { buildingContractForJob } from "@/lib/building-contracts";
+import { FAIR_TRADING_CONTRACTS, buildingContractForJob, fairTradingContractForAmount } from "@/lib/building-contracts";
 import { sql } from "@/lib/db";
 import { cleanStagePayments, isJobDocumentKind, stagePaymentTotal } from "@/lib/quote-documents";
 import { canAccessJob, getJob, getTradieByUserId, listDocumentsForJob } from "@/lib/queries";
@@ -63,6 +63,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     if (body.kind === "contract" && stages.length > 0 && Math.abs(stagePaymentTotal(stages) - amount) > 0.01) {
       return jsonError("Contract stage payments must add up to the contract price.");
     }
+    const fairTrading = fairTradingContractForAmount(amount);
     const details =
       body.kind === "contract"
         ? {
@@ -76,8 +77,11 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
             ruleSummary: rule.summary,
             coolingOff: rule.coolingOff,
             officialUrl: rule.officialUrl,
-            officialContractUrl: rule.officialContractUrl,
+            officialContractUrl: rule.jurisdiction === "New South Wales" ? fairTrading.href : rule.officialContractUrl,
             authority: rule.authority,
+            contractStyle: "fair_trading",
+            consumerGuideUrl: FAIR_TRADING_CONTRACTS.consumerGuide,
+            ownerChecklistUrl: FAIR_TRADING_CONTRACTS.ownerChecklist,
           }
         : {};
     const documentNumber =

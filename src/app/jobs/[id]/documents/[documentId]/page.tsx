@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
+import { FAIR_TRADING_STYLE_CLAUSES } from "@/lib/building-contracts";
 import { moneyForRegion } from "@/lib/format";
 import { canAccessJob, getJob, getTradieByUserId, listDocumentsForJob } from "@/lib/queries";
 import { isUuid } from "@/lib/validate";
@@ -22,7 +23,11 @@ export default async function JobDocumentPage({
   if (!document) notFound();
   const details = document.details || {};
   const heading =
-    document.kind === "invoice" ? "Invoice form" : document.kind === "contract" ? "Building contract" : "Stage payment form";
+    document.kind === "invoice"
+      ? "Invoice form"
+      : document.kind === "contract"
+        ? "Fair Trading home building contract"
+        : "Stage payment form";
 
   return (
     <div className="shell py-10 max-w-3xl">
@@ -52,6 +57,39 @@ export default async function JobDocumentPage({
             {details.workDescription ? <p className="leading-7">{details.workDescription}</p> : null}
             {details.ruleSummary ? <p className="leading-7">{details.ruleSummary}</p> : null}
             {details.coolingOff ? <p>Cooling-off: {details.coolingOff}.</p> : null}
+            {details.officialContractUrl ? (
+              <p>
+                <a href={details.officialContractUrl} rel="noreferrer" target="_blank">
+                  {details.authority?.includes("Fair Trading") || details.authority?.includes("Building Commission NSW")
+                    ? "Download the official Fair Trading contract"
+                    : "Open the official contract or guide"}
+                </a>
+              </p>
+            ) : null}
+            {details.consumerGuideUrl ? (
+              <p>
+                <a href={details.consumerGuideUrl} rel="noreferrer" target="_blank">
+                  Consumer Building Guide
+                </a>
+                {details.ownerChecklistUrl ? (
+                  <>
+                    {" · "}
+                    <a href={details.ownerChecklistUrl} rel="noreferrer" target="_blank">
+                      Owner checklist
+                    </a>
+                  </>
+                ) : null}
+              </p>
+            ) : null}
+            <div className="grid gap-3">
+              <h2 className="text-2xl">Contract terms</h2>
+              {FAIR_TRADING_STYLE_CLAUSES.map((clause) => (
+                <article key={clause.title}>
+                  <h3 className="text-lg">{clause.title}</h3>
+                  <p className="muted leading-7">{clause.body}</p>
+                </article>
+              ))}
+            </div>
           </>
         ) : (
           <>

@@ -236,7 +236,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(building contract|written contract|home building contract|need a contract|building commission|qbcc)/.test(text)) {
     return {
       answer:
-        "Residential building work can need a written contract once the job passes the local amount. In NSW that is over $5,000, with a large jobs contract over $20,000. Victoria uses $10,000 for a major domestic building contract. Queensland uses $3,300. Other states, territories, and New Zealand have their own amounts. After a quote is accepted, the provider can issue the contract on the job. Uber Tradies is not a party to that contract. See the building contracts page.",
+        "Uber Tradies uses the Fair Trading home building contract because it is fair for the client and the contractor. In NSW, residential work over $5,000 needs that written contract, and work over $20,000 uses the large jobs contract. Other states, territories, and New Zealand have their own amounts. After a quote is accepted, the provider can issue the contract on the job. Uber Tradies is not a party to that contract. See the building contracts page.",
       links: [LINKS.contracts, LINKS.safety, LINKS.how],
     };
   }

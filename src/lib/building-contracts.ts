@@ -33,14 +33,96 @@ const NSW_CONTRACTS = "https://www.nsw.gov.au/housing-and-construction/building-
 const NSW_DOWNLOADS =
   "https://www.nsw.gov.au/housing-and-construction/building-or-renovating-a-home/preparing/contracts/download";
 
+export const FAIR_TRADING_CONTRACTS = {
+  downloads: NSW_DOWNLOADS,
+  smallJobs:
+    "https://www.nsw.gov.au/housing-and-construction/building-or-renovating-a-home/preparing/contracts/download/work-between-5000-and-20000",
+  largeJobs:
+    "https://www.nsw.gov.au/housing-and-construction/building-or-renovating-a-home/preparing/contracts/download/work-over-20000",
+  consumerGuide:
+    "https://www.nsw.gov.au/housing-and-construction/compliance-and-regulation/your-obligations-to-your-customers/how-to-use-consumer-building-guide/guide",
+  ownerChecklist:
+    "https://www.nsw.gov.au/housing-and-construction/building-or-renovating-a-home/preparing/contracts/owner-checklist",
+} as const;
+
+export const FAIR_TRADING_STYLE_CLAUSES: readonly { title: string; body: string }[] = [
+  {
+    title: "The parties",
+    body: "The contract names the client and the contractor, including the name on the contractor licence and the licence number. Both parties date and sign it.",
+  },
+  {
+    title: "The work",
+    body: "The contract describes the work and attaches any plans or specifications. Those documents form part of the contract.",
+  },
+  {
+    title: "The price",
+    body: "The contract price is shown clearly. If the price can change, or is not yet known, the contract says so and explains why.",
+  },
+  {
+    title: "Quality of construction",
+    body: "The work must comply with the Building Code of Australia where the law requires it, and with the other codes, standards, and approvals that apply to the job.",
+  },
+  {
+    title: "Statutory warranties",
+    body: "The Home Building Act warranties apply even if they are not written out again. The work is to be done with due care and skill, with suitable materials, and in line with the contract and the law.",
+  },
+  {
+    title: "Deposit and progress payments",
+    body: "A large job is paid in stages that match work actually done. The full amount does not have to be paid at the front. In NSW the deposit is limited to 10 percent.",
+  },
+  {
+    title: "Variations",
+    body: "Any change to the work, plans, price, or time must be in writing and signed by both the client and the contractor before that extra work starts, unless urgent safety work is needed.",
+  },
+  {
+    title: "Cooling-off and copies",
+    body: "For NSW residential work over $20,000, the client has 5 clear business days to cool off after receiving the contract. The contractor must give the client a copy of the signed contract within 5 business days.",
+  },
+  {
+    title: "Insurance and the Consumer Building Guide",
+    body: "For NSW residential work over $5,000, the contractor must give the Consumer Building Guide before signing. For work over $20,000, Home Building Compensation cover is required and the client should see the certificate before paying a deposit.",
+  },
+  {
+    title: "Disputes",
+    body: "If a dispute arises, the parties should first try to resolve it between themselves, then use NSW Fair Trading or the local building regulator. Uber Tradies is not a party to the contract and does not decide the dispute.",
+  },
+];
+
+export function fairTradingContractForAmount(amount?: number | null): {
+  name: string;
+  href: string;
+  size: "small" | "large" | "recommended";
+} {
+  const value = amount ?? 0;
+  if (value > 20000) {
+    return {
+      name: "Fair Trading home building contract for work over $20,000",
+      href: FAIR_TRADING_CONTRACTS.largeJobs,
+      size: "large",
+    };
+  }
+  if (value > 5000) {
+    return {
+      name: "Fair Trading home building contract for work over $5,000 and up to $20,000",
+      href: FAIR_TRADING_CONTRACTS.smallJobs,
+      size: "small",
+    };
+  }
+  return {
+    name: "Fair Trading home building contracts",
+    href: FAIR_TRADING_CONTRACTS.downloads,
+    size: "recommended",
+  };
+}
+
 export const BUILDING_CONTRACT_RULES: readonly BuildingContractRule[] = [
   {
     jurisdiction: "New South Wales",
-    authority: "Building Commission NSW",
+    authority: "Building Commission NSW, formerly NSW Fair Trading",
     requirement: "required",
-    contractName: "Small jobs contract over $5,000, large jobs contract over $20,000",
+    contractName: "Fair Trading home building contract: small jobs over $5,000, large jobs over $20,000",
     summary:
-      "Residential building work over $5,000 needs a written contract. Work from $5,000 to $20,000 uses a small jobs contract. Work over $20,000 uses a large jobs contract with a progress payment schedule, a 5 business day cooling-off period, and Home Building Compensation cover.",
+      "Residential building work over $5,000 needs a written contract. Work from $5,000 to $20,000 uses the Fair Trading small jobs contract. Work over $20,000 uses the Fair Trading large jobs contract with a progress payment schedule, a 5 business day cooling-off period, and Home Building Compensation cover.",
     officialUrl: NSW_CONTRACTS,
     officialContractUrl: NSW_DOWNLOADS,
     coolingOff: "5 clear business days for residential work over $20,000",
@@ -229,18 +311,20 @@ export function buildingContractForJob(input: JobContractInput): BuildingContrac
       if (amount > 20000) {
         return {
           ...rule,
-          contractName: "Large jobs home building contract",
+          contractName: "Fair Trading home building contract for work over $20,000",
+          officialContractUrl: FAIR_TRADING_CONTRACTS.largeJobs,
           summary:
-            "This NSW residential job is over $20,000. Building Commission NSW requires a large jobs contract with the contract price, progress payment schedule, statutory warranties, 5 business day cooling-off period, and Home Building Compensation certificate.",
+            "This NSW residential job is over $20,000. Use the Fair Trading home building contract for work over $20,000. It sets out the contract price, progress payment schedule, statutory warranties, 5 business day cooling-off period, and Home Building Compensation certificate.",
           needsStageSchedule: true,
         };
       }
       if (amount > 5000) {
         return {
           ...rule,
-          contractName: "Small jobs home building contract",
+          contractName: "Fair Trading home building contract for work over $5,000 and up to $20,000",
+          officialContractUrl: FAIR_TRADING_CONTRACTS.smallJobs,
           summary:
-            "This NSW residential job is over $5,000. Building Commission NSW requires a written small jobs contract with the parties, contractor licence number, description of work, plans or specifications, and the contract price if known.",
+            "This NSW residential job is over $5,000. Use the Fair Trading home building contract for work over $5,000 and up to $20,000. It names the parties, contractor licence number, description of work, plans or specifications, and the contract price if known.",
           needsStageSchedule: false,
           coolingOff: null,
         };

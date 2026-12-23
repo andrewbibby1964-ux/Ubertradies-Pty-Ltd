@@ -144,6 +144,9 @@ export type JobDocument = {
     officialUrl?: string;
     officialContractUrl?: string;
     authority?: string;
+    contractStyle?: string;
+    consumerGuideUrl?: string;
+    ownerChecklistUrl?: string;
   };
   created_at: string;
   business_name?: string;

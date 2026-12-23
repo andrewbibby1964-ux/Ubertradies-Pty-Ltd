@@ -371,6 +371,9 @@ function NewJobForm() {
           {contractRule.requirement === "required" ? (
             <p className="notice text-sm leading-6">
               {contractRule.summary}{" "}
+              {contractRule.jurisdiction === "New South Wales"
+                ? "Use the Fair Trading home building contract. "
+                : "The on-site contract follows the Fair Trading home building contract. "}
               <Link href="/building-contracts">Building contracts</Link>
             </p>
           ) : null}

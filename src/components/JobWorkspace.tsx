@@ -228,7 +228,11 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           if (rule.requirement !== "required") return null;
           return (
             <p className="notice mt-4 text-sm leading-6">
-              {rule.summary} After the quote is accepted, the provider can issue the contract on this job.{" "}
+              {rule.summary}{" "}
+              {rule.jurisdiction === "New South Wales"
+                ? "Use the Fair Trading home building contract. "
+                : "The on-site contract follows the Fair Trading home building contract. "}
+              After the quote is accepted, the provider can issue the contract on this job.{" "}
               <Link href="/building-contracts">Building contracts</Link>
             </p>
           );
@@ -669,7 +673,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
               <label className="field">
                 <span>Form</span>
                 <select className="input" name="kind" defaultValue="contract">
-                  <option value="contract">Building contract</option>
+                  <option value="contract">Fair Trading home building contract</option>
                   <option value="stage_payment">Stage payment form</option>
                   <option value="invoice">Invoice form</option>
                 </select>
@@ -690,7 +694,8 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                 <input className="input" name="docStageDue3" placeholder="Due" />
               </div>
               <p className="muted text-sm leading-6">
-                A building contract records the parties, licence, scope, price, and any stage payments. Large residential
+                The Fair Trading home building contract is the default. It records the parties, licence, scope, price,
+                and any stage payments, and it is meant to be fair for the client and the contractor. Large residential
                 jobs need that contract before work starts. Uber Tradies is not a party to the contract.
               </p>
               <textarea className="input min-h-20" name="notes" placeholder="Notes for the client" />
