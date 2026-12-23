@@ -1,0 +1,80 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { jobMatchesWorkArea, normalizeJobAlertChannel, normalizeJobAlertRadius } from "./job-alerts.ts";
+import { distanceKm, coordsForPlace } from "./region-coords.ts";
+
+describe("Job area alerts", () => {
+  it("matches a job in the same named work area", () => {
+    assert.equal(
+      jobMatchesWorkArea({
+        jobRegion: "Sydney",
+        serviceRegions: ["Sydney"],
+        radiusKm: 25,
+      }),
+      true,
+    );
+  });
+
+  it("matches a nearby job inside the chosen radius", () => {
+    const sydney = coordsForPlace("Sydney");
+    const centralCoast = coordsForPlace("Central Coast");
+    assert.ok(sydney && centralCoast);
+    assert.ok(distanceKm(sydney, centralCoast) < 80);
+    assert.equal(
+      jobMatchesWorkArea({
+        jobRegion: "Central Coast",
+        serviceRegions: ["Sydney"],
+        radiusKm: 100,
+      }),
+      true,
+    );
+    assert.equal(
+      jobMatchesWorkArea({
+        jobRegion: "Central Coast",
+        serviceRegions: ["Sydney"],
+        radiusKm: 25,
+      }),
+      false,
+    );
+  });
+
+  it("does not match a distant city outside the radius", () => {
+    assert.equal(
+      jobMatchesWorkArea({
+        jobRegion: "Perth",
+        serviceRegions: ["Sydney"],
+        radiusKm: 250,
+      }),
+      false,
+    );
+  });
+
+  it("matches remote jobs only when the provider works that way", () => {
+    assert.equal(
+      jobMatchesWorkArea({
+        jobRegion: "Remote",
+        jobWorkMode: "remote",
+        serviceRegions: ["Remote"],
+        radiusKm: 25,
+      }),
+      true,
+    );
+    assert.equal(
+      jobMatchesWorkArea({
+        jobRegion: "Remote",
+        jobWorkMode: "remote",
+        serviceRegions: ["Sydney"],
+        radiusKm: 25,
+      }),
+      false,
+    );
+  });
+
+  it("normalises alert channel and radius", () => {
+    assert.equal(normalizeJobAlertChannel("sms"), "sms");
+    assert.equal(normalizeJobAlertChannel("fax"), "email");
+    assert.equal(normalizeJobAlertRadius(50), 50);
+    assert.equal(normalizeJobAlertRadius(2), 5);
+    assert.equal(normalizeJobAlertRadius(900), 250);
+  });
+});

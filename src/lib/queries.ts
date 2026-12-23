@@ -17,6 +17,7 @@ const TRADIE_SELECT = `
   p.id, p.user_id, p.business_name, p.bio, p.hourly_rate_min, p.hourly_rate_max, p.callout_fee,
   p.verification_status, p.availability, p.rating_avg, p.review_count, p.is_sample, p.listing_status,
   p.country, p.languages, p.work_modes, p.rate_currency, p.website_url,
+  p.job_alert_channel, p.job_alert_radius_km,
   exists (
     select 1 from credit_purchases cp
     where cp.user_id = p.user_id and cp.pack_id = 'advertise' and cp.status = 'paid'

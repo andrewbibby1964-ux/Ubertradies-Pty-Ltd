@@ -21,6 +21,7 @@ import { hasBusinessAdvertising, hasPaidCreditPack } from "@/lib/credit-ledger";
 import { sql, withTransaction } from "@/lib/db";
 import { listJobsForCustomer, listJobsForTradie, listOpenJobs } from "@/lib/queries";
 import { getTradieByUserId } from "@/lib/queries";
+import { notifyMatchingProviders } from "@/lib/job-alerts";
 import { jobPrefersStagePayments } from "@/lib/quote-documents";
 import { cleanMultiline, cleanText, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
 import type { Job } from "@/lib/types";
@@ -171,6 +172,7 @@ export async function POST(request: Request) {
         }
         return created;
       });
+      await notifyMatchingProviders(job).catch(() => 0);
       return jsonOk({ job, creditsSpent: creditsRequired }, 201);
     } catch (error) {
       if (error instanceof InsufficientCreditsError) {

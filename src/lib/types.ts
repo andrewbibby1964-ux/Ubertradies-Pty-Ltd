@@ -106,6 +106,8 @@ export type TradieProfile = TradieCard & {
   workers_comp_insurer?: string | null;
   workers_comp_policy?: string | null;
   website_url?: string | null;
+  job_alert_channel?: "off" | "email" | "sms" | "both" | null;
+  job_alert_radius_km?: number | null;
   logo_url?: string | null;
   quote_form_mode?: "standard" | "own" | null;
   own_quote_form_url?: string | null;

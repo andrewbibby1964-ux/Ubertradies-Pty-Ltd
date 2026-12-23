@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CustomerInformationForm } from "@/components/CustomerInformationForm";
+import { DemoVideos } from "@/components/DemoVideos";
 import { FourStepRoute } from "@/components/FourStepRoute";
 import { RoleDistinctions } from "@/components/RoleDistinctions";
 import { StartingPoints } from "@/components/StartingPoints";
@@ -37,6 +38,7 @@ export default function HowItWorksPage() {
       <p className="notice mt-4 leading-7">
         <T k="platformLimits" />
       </p>
+      <DemoVideos />
       <StartingPoints />
       <CustomerInformationForm />
       <FourStepRoute />
