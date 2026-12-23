@@ -564,5 +564,10 @@
   "marketBlurbRemote": "場所や時間帯をまたいで提供できるリモートワーク。",
   "marketBlurbCrossBorder": "別の国から閲覧・見積もりできる越境の依頼。",
   "marketBlurbInternational": "どの国の提供者にも開かれた国際的な依頼。",
-  "marketBlurbWorldwide": "掲載都市以外の仕事依頼に使える世界規模のライブ対応。"
+  "marketBlurbWorldwide": "掲載都市以外の仕事依頼に使える世界規模のライブ対応。",
+  "playDemo": "デモを再生",
+  "playingDemo": "デモを再生中",
+  "demoVideoFailed": "このデモを再生できませんでした。MP4か別のブラウザをお試しください。",
+  "downloadDemo": "MP4をダウンロード",
+  "pauseDemo": "デモを一時停止"
 }

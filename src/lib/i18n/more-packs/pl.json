@@ -564,5 +564,10 @@
   "marketBlurbRemote": "Praca zdalna, którą można wykonać między lokalizacjami i strefami czasowymi.",
   "marketBlurbCrossBorder": "Zlecenia transgraniczne, które można przeglądać i wyceniać z innego kraju.",
   "marketBlurbInternational": "Zlecenia międzynarodowe otwarte dla wykonawców z dowolnego kraju.",
-  "marketBlurbWorldwide": "Aktywny światowy zasięg dla zleceń spoza wymienionych miast."
+  "marketBlurbWorldwide": "Aktywny światowy zasięg dla zleceń spoza wymienionych miast.",
+  "playDemo": "Odtwórz demonstrację",
+  "playingDemo": "Odtwarzanie demonstracji",
+  "demoVideoFailed": "Nie udało się odtworzyć tej demonstracji. Spróbuj pliku MP4 lub innej przeglądarki.",
+  "downloadDemo": "Pobierz MP4",
+  "pauseDemo": "Wstrzymaj demonstrację"
 }

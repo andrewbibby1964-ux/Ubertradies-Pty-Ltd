@@ -564,5 +564,10 @@
   "marketBlurbRemote": "Trabajo remoto que puede prestarse entre ubicaciones y husos horarios.",
   "marketBlurbCrossBorder": "Solicitudes transfronterizas que pueden verse y cotizarse desde otro país.",
   "marketBlurbInternational": "Solicitudes internacionales abiertas a proveedores de cualquier país.",
-  "marketBlurbWorldwide": "Cobertura mundial en vivo para solicitudes de trabajo fuera de las ciudades listadas."
+  "marketBlurbWorldwide": "Cobertura mundial en vivo para solicitudes de trabajo fuera de las ciudades listadas.",
+  "playDemo": "Reproducir demostración",
+  "playingDemo": "Reproduciendo demostración",
+  "demoVideoFailed": "Esta demostración no se pudo reproducir. Pruebe el MP4 u otro navegador.",
+  "downloadDemo": "Descargar MP4",
+  "pauseDemo": "Pausar demostración"
 }

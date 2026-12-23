@@ -564,5 +564,10 @@
   "marketBlurbRemote": "עבודה מרחוק שניתן לבצע בין מקומות ואזורי זמן.",
   "marketBlurbCrossBorder": "בקשות חוצות גבולות שניתן לראות ולהציע עליהן מחיר ממדינה אחרת.",
   "marketBlurbInternational": "בקשות בינלאומיות הפתוחות לספקים בכל מדינה.",
-  "marketBlurbWorldwide": "כיסוי עולמי חי לבקשות עבודה מחוץ לערים הרשומות."
+  "marketBlurbWorldwide": "כיסוי עולמי חי לבקשות עבודה מחוץ לערים הרשומות.",
+  "playDemo": "הפעל הדגמה",
+  "playingDemo": "ההדגמה פועלת",
+  "demoVideoFailed": "לא ניתן להפעיל את ההדגמה. נסו את קובץ ה-MP4 או דפדפן אחר.",
+  "downloadDemo": "הורדת MP4",
+  "pauseDemo": "השהה הדגמה"
 }

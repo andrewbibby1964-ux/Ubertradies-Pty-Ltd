@@ -605,6 +605,11 @@ export const moreEn = {
   marketBlurbCrossBorder: "Cross-border requests that can be viewed and quoted from another country.",
   marketBlurbInternational: "International requests open to providers in any country.",
   marketBlurbWorldwide: "Live worldwide coverage for job requests outside the listed cities.",
+  playDemo: "Play demonstration",
+  playingDemo: "Playing demonstration",
+  pauseDemo: "Pause demonstration",
+  downloadDemo: "Download MP4",
+  demoVideoFailed: "This demonstration could not play. Download the MP4 or try another browser.",
 } as const;
 
 export type MoreMessageKey = keyof typeof moreEn;

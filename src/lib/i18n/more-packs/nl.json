@@ -564,5 +564,10 @@
   "marketBlurbRemote": "Werk op afstand dat over locaties en tijdzones kan worden geleverd.",
   "marketBlurbCrossBorder": "Grensoverschrijdende aanvragen die vanuit een ander land bekeken en geoffreerd kunnen worden.",
   "marketBlurbInternational": "Internationale aanvragen open voor aanbieders in elk land.",
-  "marketBlurbWorldwide": "Live wereldwijde dekking voor werkaanvragen buiten de genoemde steden."
+  "marketBlurbWorldwide": "Live wereldwijde dekking voor werkaanvragen buiten de genoemde steden.",
+  "playDemo": "Demonstratie afspelen",
+  "playingDemo": "Demonstratie wordt afgespeeld",
+  "demoVideoFailed": "Deze demonstratie kon niet worden afgespeeld. Probeer de MP4 of een andere browser.",
+  "downloadDemo": "MP4 downloaden",
+  "pauseDemo": "Demonstratie pauzeren"
 }

@@ -564,5 +564,10 @@
   "marketBlurbRemote": "Konumlar ve saat dilimleri arasında sunulabilen uzaktan çalışma.",
   "marketBlurbCrossBorder": "Başka bir ülkeden görüntülenip teklif verilebilen sınır ötesi talepler.",
   "marketBlurbInternational": "Herhangi bir ülkedeki sağlayıcılara açık uluslararası talepler.",
-  "marketBlurbWorldwide": "Listelenen kentler dışındaki iş talepleri için canlı dünya çapında kapsam."
+  "marketBlurbWorldwide": "Listelenen kentler dışındaki iş talepleri için canlı dünya çapında kapsam.",
+  "playDemo": "Tanıtımı oynat",
+  "playingDemo": "Tanıtım oynatılıyor",
+  "demoVideoFailed": "Bu tanıtım oynatılamadı. MP4 dosyasını veya başka bir tarayıcıyı deneyin.",
+  "downloadDemo": "MP4 indir",
+  "pauseDemo": "Tanıtımı duraklat"
 }

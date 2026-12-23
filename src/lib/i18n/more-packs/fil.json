@@ -564,5 +564,10 @@
   "marketBlurbRemote": "Remote na trabaho na maaaring gawin sa iba't ibang lokasyon at time zone.",
   "marketBlurbCrossBorder": "Mga kahilingang cross-border na maaaring tingnan at i-quote mula sa ibang bansa.",
   "marketBlurbInternational": "Mga internasyonal na kahilingang bukas sa mga provider sa anumang bansa.",
-  "marketBlurbWorldwide": "Live na pandaigdigang saklaw para sa mga kahilingan sa trabaho sa labas ng mga nakalistang lungsod."
+  "marketBlurbWorldwide": "Live na pandaigdigang saklaw para sa mga kahilingan sa trabaho sa labas ng mga nakalistang lungsod.",
+  "playDemo": "I-play ang demonstrasyon",
+  "playingDemo": "Pinapatugtog ang demonstrasyon",
+  "demoVideoFailed": "Hindi ma-play ang demonstrasyong ito. Subukan ang MP4 o ibang browser.",
+  "downloadDemo": "I-download ang MP4",
+  "pauseDemo": "I-pause ang demonstrasyon"
 }

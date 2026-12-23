@@ -1,3 +1,4 @@
+import { DemoVideoPlayer } from "@/components/DemoVideoPlayer";
 import { T } from "@/components/T";
 
 const DEMOS = [
@@ -45,16 +46,7 @@ export function DemoVideos() {
             <p className="muted text-sm mt-2 leading-6">
               <T k={demo.body} />
             </p>
-            <video
-              className="mt-4 w-full rounded-xl bg-black"
-              controls
-              preload="metadata"
-              playsInline
-              poster={`${demo.src}.jpg`}
-            >
-              <source src={`${demo.src}.webm`} type="video/webm" />
-              <source src={`${demo.src}.mp4`} type="video/mp4" />
-            </video>
+            <DemoVideoPlayer src={demo.src} titleKey={demo.title} />
           </article>
         ))}
       </div>

@@ -564,5 +564,10 @@
   "marketBlurbRemote": "可跨地点和时区交付的远程工作。",
   "marketBlurbCrossBorder": "可从另一国家查看并报价的跨境需求。",
   "marketBlurbInternational": "向任何国家的服务商开放的国际需求。",
-  "marketBlurbWorldwide": "所列城市以外工作需求的实时全球覆盖。"
+  "marketBlurbWorldwide": "所列城市以外工作需求的实时全球覆盖。",
+  "playDemo": "播放演示",
+  "playingDemo": "正在播放演示",
+  "demoVideoFailed": "无法播放此演示。请尝试 MP4 或其他浏览器。",
+  "downloadDemo": "下载 MP4",
+  "pauseDemo": "暂停演示"
 }

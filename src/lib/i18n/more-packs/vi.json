@@ -564,5 +564,10 @@
   "marketBlurbRemote": "Việc làm từ xa có thể thực hiện qua nhiều địa điểm và múi giờ.",
   "marketBlurbCrossBorder": "Yêu cầu xuyên biên giới có thể xem và báo giá từ quốc gia khác.",
   "marketBlurbInternational": "Yêu cầu quốc tế mở cho nhà cung cấp ở bất kỳ quốc gia nào.",
-  "marketBlurbWorldwide": "Phạm vi toàn cầu trực tiếp cho yêu cầu việc làm ngoài các thành phố đã liệt kê."
+  "marketBlurbWorldwide": "Phạm vi toàn cầu trực tiếp cho yêu cầu việc làm ngoài các thành phố đã liệt kê.",
+  "playDemo": "Phát bản trình diễn",
+  "playingDemo": "Đang phát bản trình diễn",
+  "demoVideoFailed": "Không phát được bản trình diễn này. Hãy thử tệp MP4 hoặc trình duyệt khác.",
+  "downloadDemo": "Tải MP4",
+  "pauseDemo": "Tạm dừng bản trình diễn"
 }

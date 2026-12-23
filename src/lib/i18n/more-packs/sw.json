@@ -564,5 +564,10 @@
   "marketBlurbRemote": "Kazi ya mbali inayoweza kufanywa katika maeneo na kanda za saa tofauti.",
   "marketBlurbCrossBorder": "Maombi ya kuvuka mpaka yanayoweza kuonekana na kunukuliwa kutoka nchi nyingine.",
   "marketBlurbInternational": "Maombi ya kimataifa yaliyo wazi kwa watoa huduma katika nchi yoyote.",
-  "marketBlurbWorldwide": "Ufikiaji hai wa dunia kwa maombi ya kazi nje ya miji iliyoorodheshwa."
+  "marketBlurbWorldwide": "Ufikiaji hai wa dunia kwa maombi ya kazi nje ya miji iliyoorodheshwa.",
+  "playDemo": "Cheza onyesho",
+  "playingDemo": "Inacheza onyesho",
+  "demoVideoFailed": "Onyesho hili halikuweza kuchezwa. Jaribu MP4 au kivinjari kingine.",
+  "downloadDemo": "Pakua MP4",
+  "pauseDemo": "Sitisha onyesho"
 }

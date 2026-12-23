@@ -564,5 +564,10 @@
   "marketBlurbRemote": "Kerja jarak jauh yang dapat dikerjakan lintas lokasi dan zona waktu.",
   "marketBlurbCrossBorder": "Permintaan lintas batas yang dapat dilihat dan ditawar dari negara lain.",
   "marketBlurbInternational": "Permintaan internasional yang terbuka bagi penyedia di negara mana pun.",
-  "marketBlurbWorldwide": "Cakupan seluruh dunia langsung untuk permintaan kerja di luar kota yang tercantum."
+  "marketBlurbWorldwide": "Cakupan seluruh dunia langsung untuk permintaan kerja di luar kota yang tercantum.",
+  "playDemo": "Putar demonstrasi",
+  "playingDemo": "Memutar demonstrasi",
+  "demoVideoFailed": "Demonstrasi ini tidak dapat diputar. Coba berkas MP4 atau peramban lain.",
+  "downloadDemo": "Unduh MP4",
+  "pauseDemo": "Jeda demonstrasi"
 }

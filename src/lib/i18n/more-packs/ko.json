@@ -564,5 +564,10 @@
   "marketBlurbRemote": "위치와 시간대를 넘어 제공할 수 있는 원격 근무.",
   "marketBlurbCrossBorder": "다른 나라에서 보고 견적할 수 있는 국경 간 요청.",
   "marketBlurbInternational": "어느 나라의 제공자에게나 열린 국제 요청.",
-  "marketBlurbWorldwide": "나열된 도시 밖의 작업 요청을 위한 실시간 전 세계 범위."
+  "marketBlurbWorldwide": "나열된 도시 밖의 작업 요청을 위한 실시간 전 세계 범위.",
+  "playDemo": "시연 재생",
+  "playingDemo": "시연 재생 중",
+  "demoVideoFailed": "이 시연을 재생할 수 없습니다. MP4 또는 다른 브라우저를 사용해 보세요.",
+  "downloadDemo": "MP4 다운로드",
+  "pauseDemo": "시연 일시정지"
 }

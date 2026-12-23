@@ -564,5 +564,10 @@
   "marketBlurbRemote": "Travail à distance pouvant être réalisé entre lieux et fuseaux horaires.",
   "marketBlurbCrossBorder": "Demandes transfrontalières visibles et chiffrables depuis un autre pays.",
   "marketBlurbInternational": "Demandes internationales ouvertes aux prestataires de tout pays.",
-  "marketBlurbWorldwide": "Couverture mondiale en direct pour les demandes hors des villes listées."
+  "marketBlurbWorldwide": "Couverture mondiale en direct pour les demandes hors des villes listées.",
+  "playDemo": "Lire la démonstration",
+  "playingDemo": "Lecture de la démonstration",
+  "demoVideoFailed": "Cette démonstration n’a pas pu être lue. Essayez le MP4 ou un autre navigateur.",
+  "downloadDemo": "Télécharger le MP4",
+  "pauseDemo": "Mettre la démonstration en pause"
 }
