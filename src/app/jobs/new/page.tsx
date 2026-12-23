@@ -36,9 +36,10 @@ function NewJobForm() {
   const [needsCredits, setNeedsCredits] = useState(false);
   const [ready, setReady] = useState(false);
   const [draft, setDraft] = useState<JobDraft | null>(null);
-  const [region, setRegion] = useState("Sydney");
-  const [country, setCountry] = useState("Australia");
-  const [accountRegion, setAccountRegion] = useState("Sydney");
+  const [region, setRegion] = useState("");
+  const [country, setCountry] = useState("");
+  const [accountRegion, setAccountRegion] = useState("");
+  const [accountCountry, setAccountCountry] = useState("");
   const [trade, setTrade] = useState<string>(TRADES[0].slug);
   const [budgetMax, setBudgetMax] = useState("");
   const [propertyKind, setPropertyKind] = useState<"residential" | "commercial">("residential");
@@ -55,7 +56,7 @@ function NewJobForm() {
   const [creditBalance, setCreditBalance] = useState<number | null>(null);
   const [demo, setDemo] = useState(false);
   const [paidPack, setPaidPack] = useState(false);
-  const currency = currencyForRegion(region);
+  const currency = currencyForRegion(region, country);
   const resolvedKind = listingKindForTrade(trade, listingKind);
   const creditsRequired = demo ? 0 : jobPostCredits(resolvedKind);
   const contractRule = buildingContractForJob({
@@ -78,9 +79,14 @@ function NewJobForm() {
         else if (data.user.role !== "customer") setError(t("switchToCustomer"));
         else {
           if (typeof data.user.region === "string" && isActiveRegion(data.user.region)) {
+            const nextCountry =
+              (typeof data.user.country === "string" && data.user.country) ||
+              countryForRegion(data.user.region, data.user.country) ||
+              "";
             setAccountRegion(data.user.region);
+            setAccountCountry(nextCountry);
             setRegion(data.user.region);
-            setCountry(countryForRegion(data.user.region) || "Australia");
+            setCountry(nextCountry);
           }
           setDemo(Boolean(data.user.isDemo));
           setReady(true);
@@ -104,7 +110,7 @@ function NewJobForm() {
       setDraft(parsed);
       if (parsed.region) {
         setRegion(parsed.region);
-        setCountry(countryForRegion(parsed.region) || "Australia");
+        setCountry(countryForRegion(parsed.region) || "");
       }
       if (parsed.trade) setTrade(parsed.trade);
     } catch {
@@ -142,7 +148,7 @@ function NewJobForm() {
     });
     const data = await res.json();
     if (!res.ok) {
-      setError(data.error || "Could not post job");
+      setError(data.error || t("couldNotPostJob"));
       setNeedsCredits(Boolean(data.buyCreditsUrl));
       return;
     }
@@ -179,7 +185,7 @@ function NewJobForm() {
           <Link href="/payments" className="font-semibold">
             {t("buyCredits")}
           </Link>{" "}
-          before you submit.
+          {t("beforeYouSubmit")}
         </p>
       ) : null}
       {!ready && !error ? <p className="mt-6 muted">{t("checkingAccount")}</p> : null}
@@ -243,8 +249,12 @@ function NewJobForm() {
             <input className="input" name="suburb" required defaultValue={draft?.suburb ?? ""} />
           </label>
           <LocationFields
-            defaultCountry={countryForRegion(draft?.region || accountRegion) || "Australia"}
-            defaultRegion={draft?.region || accountRegion}
+            defaultCountry={
+              draft?.region || accountRegion
+                ? countryForRegion(draft?.region || accountRegion, accountCountry) || accountCountry || undefined
+                : undefined
+            }
+            defaultRegion={draft?.region || accountRegion || undefined}
             onRegionChange={(nextRegion, nextCountry) => {
               setRegion(nextRegion);
               setCountry(nextCountry);

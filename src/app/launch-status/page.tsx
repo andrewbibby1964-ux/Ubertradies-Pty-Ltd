@@ -3,6 +3,7 @@ import { T } from "@/components/T";
 import { CURRENT_LAUNCH_PHASE, launchSequenceCopy, phaseLabel } from "@/lib/constants";
 import { storageMode } from "@/lib/db";
 import { OPERATOR } from "@/lib/entity";
+import { jobAlertProviderStatus } from "@/lib/job-alerts";
 import { stripeConfigured, stripeWebhookConfigured } from "@/lib/stripe";
 import { pageMetadata } from "@/lib/seo";
 
@@ -20,6 +21,7 @@ export default function LaunchStatusPage() {
   const checkoutReady = stripeConfigured();
   const webhookReady = stripeWebhookConfigured();
   const persistentStorage = storageMode() === "postgres";
+  const alerts = jobAlertProviderStatus();
 
   return (
     <div className="shell py-10 max-w-3xl">
@@ -52,6 +54,12 @@ export default function LaunchStatusPage() {
           <T k={webhookReady ? "webhookConnectedLaunch" : "webhookNotConnectedLaunch"} />
         </p>
         <p>
+          <T k={alerts.email === "connected" ? "emailAlertsConnected" : "emailAlertsQueued"} />
+        </p>
+        <p>
+          <T k={alerts.sms === "connected" ? "smsAlertsConnected" : "smsAlertsQueued"} />
+        </p>
+        <p>
           <T k="noJobPayments" />
         </p>
         <p>{launchSequenceCopy()}</p>
@@ -61,6 +69,10 @@ export default function LaunchStatusPage() {
         <p>
           <Link href="/jobs/new">
             <T k="postJob" />
+          </Link>
+          {" · "}
+          <Link href="/jobs">
+            <T k="browseOpenJobs" />
           </Link>
           {" · "}
           <Link href="/register?role=provider">

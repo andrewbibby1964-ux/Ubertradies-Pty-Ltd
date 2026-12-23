@@ -1,7 +1,16 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { isActiveRegion, isLiveCountry, isValidJobLocation, currencyForRegion } from "./constants.ts";
-import { COUNTRIES, coversJobLocation, currencyForCountry, normalizeCountry, timezoneForCountry } from "./geo.ts";
+import {
+  COUNTRIES,
+  cityFromTimeZone,
+  coversJobLocation,
+  countryFromTimeZone,
+  currencyForCountry,
+  locationFromTimeZone,
+  normalizeCountry,
+  timezoneForCountry,
+} from "./geo.ts";
 import { LOCALES, normalizeLocale } from "./i18n/locales.ts";
 import { getDictionary } from "./i18n/dictionaries.ts";
 
@@ -18,6 +27,16 @@ describe("Worldwide geography", () => {
     assert.equal(currencyForCountry("Japan"), "JPY");
     assert.equal(currencyForRegion("Nairobi", "Kenya"), "KES");
     assert.equal(timezoneForCountry("India"), "Asia/Kolkata");
+    assert.equal(countryFromTimeZone("Africa/Nairobi"), "Kenya");
+    assert.equal(countryFromTimeZone("America/Sao_Paulo"), "Brazil");
+    assert.equal(countryFromTimeZone("America/Los_Angeles"), "United States");
+    assert.equal(countryFromTimeZone("Australia/Melbourne"), "Australia");
+    assert.equal(cityFromTimeZone("Africa/Nairobi"), "Nairobi");
+    assert.deepEqual(locationFromTimeZone("Europe/Berlin"), {
+      country: "Germany",
+      city: "Berlin",
+      timezone: "Europe/Berlin",
+    });
   });
 
   it("matches jobs to service areas in Australia and every other country", () => {

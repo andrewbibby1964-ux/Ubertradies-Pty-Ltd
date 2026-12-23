@@ -33,6 +33,9 @@ describe("Full-site dictionaries", () => {
       assert.notEqual(dictionary.guideBadge, en.guideBadge);
       assert.notEqual(dictionary.guideLead, en.guideLead);
       assert.notEqual(dictionary.easyHeroLead, en.easyHeroLead);
+      assert.notEqual(dictionary.openJobsTitle, en.openJobsTitle);
+      assert.notEqual(dictionary.chooseCountry, en.chooseCountry);
+      assert.notEqual(dictionary.profileWorldwideLead, en.profileWorldwideLead);
     }
   });
 
@@ -51,6 +54,10 @@ describe("Full-site dictionaries", () => {
       "sendRequest",
       "postJob",
       "listSkillOrBusiness",
+      "browseOpenJobs",
+      "navOpenJobs",
+      "signInToQuote",
+      "couldNotPostJob",
     ] as const;
     for (const locale of LOCALES) {
       if (locale.code === "en") continue;

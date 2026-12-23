@@ -10,6 +10,7 @@ import { FINANCE_REFERRAL_NOTICE, INSURANCE_REFERRAL_NOTICE, REFERRAL_COMMISSION
 import { jobNeedsHbcf } from "@/lib/credentials";
 import { quoteNeedsStagePayments } from "@/lib/quote-documents";
 import { formatDateTime, moneyForRegion, moneyRange, stars } from "@/lib/format";
+import { PublicJobPreview } from "@/components/PublicJobPreview";
 import type { Job, JobDocument, Message, Quote, Review, TradieProfile } from "@/lib/types";
 
 type Me = { id: string; role: string; name: string; isDemo?: boolean };
@@ -37,14 +38,16 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
   const [leadUnlocked, setLeadUnlocked] = useState(false);
   const [contactUnlocked, setContactUnlocked] = useState(false);
   const [quoteLimitCopy, setQuoteLimitCopy] = useState("");
+  const [guest, setGuest] = useState(false);
 
   const load = useCallback(async () => {
     const meRes = await fetch("/api/auth/me");
     const meData = await meRes.json();
     if (!meData.user && !meData.operator) {
-      setError(t("formSignIn"));
+      setGuest(true);
       return;
     }
+    setGuest(false);
     setMe(meData.user);
     setOperator(Boolean(meData.operator));
     const res = await fetch(`/api/jobs/${jobId}`);
@@ -182,6 +185,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
     else await load();
   }
 
+  if (guest) return <PublicJobPreview jobId={jobId} />;
   if (error && !job) {
     return (
       <div className="shell py-10">
@@ -226,7 +230,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           {job.payment_schedule === "stages" ? ` · ${t("stagePayments")}` : ` · ${t("onePayment")}`}
         </p>
         <p className="mt-4 leading-7">{job.description}</p>
-        <p className="mt-3 font-medium">{moneyRange(job.budget_min, job.budget_max, job.region)}</p>
+        <p className="mt-3 font-medium">{moneyRange(job.budget_min, job.budget_max, job.region, job.country)}</p>
         {(() => {
           const rule = buildingContractForJob({
             trade: job.trade_slug,

@@ -23,7 +23,7 @@ The on-site secretary can answer marketplace questions and draft a job. It is no
 
 Seeded listings, quotes, and jobs marked Sample are synthetic demonstration records. They stay labelled and do not block real customers or tradies from signing up, posting jobs, quoting, booking, and paying.
 
-Health check: `GET /api/health` returns `{"status":"ok"}` with marketplace counts. On Vercel production, the same route returns HTTP 503 while marketplace storage is still ephemeral.
+Health check: `GET /api/health` returns `{"status":"ok"}` with marketplace counts, payment status, and job-alert provider status. On Vercel production, the same route returns HTTP 503 while marketplace storage is still ephemeral. Open jobs can be browsed at `/jobs` without signing in. Job-alert email needs `RESEND_API_KEY`. Job-alert SMS needs `INFOBIP_API_KEY` and `INFOBIP_BASE_URL`. If those values are missing, matching alerts are recorded as queued.
 
 ## Vercel deployment
 
@@ -37,7 +37,7 @@ This repository is the Next.js 15 marketplace export for Vercel. Use:
 
 The production host `https://ubertradies.site` must be attached to the Vercel project that has the persistent Postgres database. Alias domains should 308-redirect to `ubertradies.site`. At GoDaddy or SiteGround, point each alias apex to Vercel with A records `216.150.1.1` and `216.150.16.1`, and point `www` with CNAME `cname.vercel-dns.com`. If the domain is served by a different Vercel project, copy `DATABASE_URL` and `DATABASE_URL_UNPOOLED` onto that project or move the domain, then redeploy. If the database password rotates, update those values on the Vercel project that serves the domain, then redeploy. Production `GET /api/health` returns HTTP 503 while storage is still ephemeral.
 
-Set `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` in Vercel for Checkout and webhook confirmation. Use live restricted keys that start with `rk_live_` for real charges. Test keys stay off the live trading host. Restricted keys that start with `rk_` are accepted. If either value is missing, the matching Stripe route fails safely and no charge is taken. Point the Stripe webhook at `https://ubertradies.site/api/stripe/webhook` and enable `checkout.session.completed` and `checkout.session.async_payment_succeeded`.
+Set `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` in Vercel for Checkout and webhook confirmation. Set `RESEND_API_KEY` and `JOB_ALERT_FROM_EMAIL` to send job-alert email, and `INFOBIP_API_KEY`, `INFOBIP_BASE_URL`, and `INFOBIP_SMS_FROM` to send job-alert SMS. Do not invent or commit those values. Use live restricted keys that start with `rk_live_` for real charges. Test keys stay off the live trading host. Restricted keys that start with `rk_` are accepted. If either value is missing, the matching Stripe route fails safely and no charge is taken. Point the Stripe webhook at `https://ubertradies.site/api/stripe/webhook` and enable `checkout.session.completed` and `checkout.session.async_payment_succeeded`.
 
 Existing `.github/workflows` files for DNS, HTTPS, secret preflight, and domain monitoring are preserved in this repository.
 For GitHub Actions deployment, repository secrets `VERCEL_TOKEN`, `VERCEL_ORG_ID`, and `VERCEL_PROJECT_ID` are required. Slack/email alert secrets are optional and only used when configured.

@@ -26,7 +26,7 @@ export default function CustomerProfilePage() {
           return;
         }
         if (data.user.role !== "customer") {
-          setError("Switch to a client account to edit this profile.");
+          setError(t("switchClientAccount"));
           return;
         }
         const res = await fetch("/api/customer/profile");
@@ -36,7 +36,7 @@ export default function CustomerProfilePage() {
         setWebsiteUrl(isNotApplicable(payload.profile?.website_url) ? "" : payload.profile?.website_url || "");
         setReady(true);
       });
-  }, [router]);
+  }, [router, t]);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -53,11 +53,11 @@ export default function CustomerProfilePage() {
     });
     const data = await res.json();
     if (!res.ok) {
-      setError(data.error || "Could not save profile");
+      setError(data.error || t("saveProfileFailed"));
       return;
     }
     setProfile(data.profile);
-    setNotice("Profile saved.");
+    setNotice(t("profileSaved"));
   }
 
   if (error && !ready) return <div className="shell py-10 notice">{error}</div>;
@@ -66,23 +66,20 @@ export default function CustomerProfilePage() {
   return (
     <div className="shell py-10 max-w-3xl">
       <h1 className="text-4xl">{t("editClientProfile")}</h1>
-      <p className="muted mt-2 leading-7">
-        Add a bio and website so contractors can get to know you. Providers on your jobs can open this information, and
-        they can visit the website if you register one.
-      </p>
+      <p className="muted mt-2 leading-7">{t("clientBioLead")}</p>
       <form onSubmit={onSubmit} className="card p-6 mt-6 grid gap-4">
         <label className="field">
-          <span>Bio</span>
+          <span>{t("bio")}</span>
           <textarea
             className="input min-h-28"
             name="bio"
             maxLength={4000}
             defaultValue={profile?.bio || ""}
-            placeholder="Tell contractors who you are and what you need help with."
+            placeholder={t("clientBioPlaceholder")}
           />
         </label>
         <label className="field">
-          <span>Website</span>
+          <span>{t("website")}</span>
           <input
             className="input"
             name="websiteUrl"
@@ -93,14 +90,11 @@ export default function CustomerProfilePage() {
             disabled={websiteNa}
             onChange={(event) => setWebsiteUrl(event.target.value)}
           />
-          <span className="muted text-sm leading-6">
-            Contractors can open this website from your client information. Enter the website, or mark N/A if you do not
-            have one.
-          </span>
+          <span className="muted text-sm leading-6">{t("clientWebsiteHelp")}</span>
         </label>
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" checked={websiteNa} onChange={(event) => setWebsiteNa(event.target.checked)} />
-          N/A — website not applicable
+          {t("websiteNa")}
         </label>
         {error ? <p className="text-sm text-red-700">{error}</p> : null}
         {notice ? <p className="text-sm text-[var(--forest)]">{notice}</p> : null}
