@@ -1,13 +1,15 @@
 # Ubertradies domain monitor
 
-`monitor_domain.py` is a read-only, dependency-free checker for `ubertradies.site`. It queries DNS over HTTPS and checks:
+`monitor_domain.py` is a read-only, dependency-free checker for the live website and official mail domain. It queries DNS over HTTPS and checks:
 
-- root A/AAAA records and the `www` CNAME
-- Zoho MX records
-- exactly one Zoho SPF record
-- exactly one DMARC record
+- root A/AAAA records and the `www` CNAME for `ubertradies.site`
+- Google Workspace MX (`smtp.google.com`) on `ubertradies.org`
+- exactly one Google Workspace SPF record on `ubertradies.org`
+- exactly one DMARC record on `ubertradies.org`
 - HTTPS reachability for root and `www`
 - TLS certificate validity and days remaining
+
+Official public email uses `@ubertradies.org`. Website HTTPS stays on `ubertradies.site`.
 
 It prints JSON and exits with `0` when healthy, `1` for warnings, and `2` for errors.
 
@@ -17,15 +19,15 @@ It prints JSON and exits with `0` when healthy, `1` for warnings, and `2` for er
 python3 scripts/monitor_domain.py
 ```
 
-To detect web/DNS drift after Manus gives you the final custom-domain values, set the expected web records:
+To detect web/DNS drift after the final custom-domain values are known, set the expected web records:
 
 ```sh
-export EXPECTED_WWW_CNAME="exact-target-from-Manus"
+export EXPECTED_WWW_CNAME="exact-target-from-dns"
 export EXPECTED_ROOT_A="203.0.113.10,203.0.113.11"
 python3 scripts/monitor_domain.py
 ```
 
-Do not use example IPs. Replace them with the exact values supplied by Manus.
+Do not use example IPs. Replace them with the exact live values.
 
 ## Run on a schedule
 
@@ -39,24 +41,6 @@ For alerting, run it from a CI system or monitoring host and notify when the pro
 
 ## GitHub Actions option
 
-Copy the following into `.github/workflows/domain-monitor.yml` in the repository that should own the automation:
-
-```yaml
-name: Monitor Ubertradies domain
-on:
-  schedule:
-    - cron: "17 */6 * * *"
-  workflow_dispatch:
-jobs:
-  monitor:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Run DNS and TLS monitor
-        env:
-          EXPECTED_WWW_CNAME: ${{ secrets.EXPECTED_WWW_CNAME }}
-          EXPECTED_ROOT_A: ${{ secrets.EXPECTED_ROOT_A }}
-        run: python3 scripts/monitor_domain.py
-```
+The repository workflow `.github/workflows/domain-monitor.yml` runs this checker on a schedule.
 
 A failed job is the alert. Add a notification action only after choosing the destination (email, Slack, Teams, etc.).

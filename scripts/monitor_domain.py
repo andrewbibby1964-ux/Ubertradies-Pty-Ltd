@@ -11,7 +11,8 @@ Optional environment variables:
   WEB_HOSTS=ubertradies.site,www.ubertradies.site
   EXPECTED_WWW_CNAME=the-exact-target-from-Manus
   EXPECTED_ROOT_A=1.2.3.4,5.6.7.8
-  EXPECTED_MX=mx.zoho.com,mx2.zoho.com,mx3.zoho.com
+  MAIL_DOMAIN=ubertradies.org
+  EXPECTED_MX=smtp.google.com
   CERT_WARN_DAYS=30
   DNS_RESOLVER=https://dns.google/resolve
 """
@@ -29,13 +30,14 @@ from datetime import datetime, timezone
 from typing import Any
 
 DOMAIN = os.getenv("DOMAIN", "ubertradies.site").strip().lower().rstrip(".")
+MAIL_DOMAIN = os.getenv("MAIL_DOMAIN", "ubertradies.org").strip().lower().rstrip(".")
 WEB_HOSTS = [x.strip().lower().rstrip(".") for x in os.getenv(
     "WEB_HOSTS", f"{DOMAIN},www.{DOMAIN}"
 ).split(",") if x.strip()]
 EXPECTED_WWW_CNAME = os.getenv("EXPECTED_WWW_CNAME", "").strip().lower().rstrip(".")
 EXPECTED_ROOT_A = {x.strip() for x in os.getenv("EXPECTED_ROOT_A", "").split(",") if x.strip()}
 EXPECTED_MX = {x.strip().lower().rstrip(".") for x in os.getenv(
-    "EXPECTED_MX", "mx.zoho.com,mx2.zoho.com,mx3.zoho.com"
+    "EXPECTED_MX", "smtp.google.com"
 ).split(",") if x.strip()}
 CERT_WARN_DAYS = int(os.getenv("CERT_WARN_DAYS", "30"))
 DNS_RESOLVER = os.getenv("DNS_RESOLVER", "https://dns.google/resolve")
@@ -55,6 +57,26 @@ def dns(name: str, record_type: str) -> list[str]:
     return [str(item["data"]).rstrip(".").lower() for item in payload.get("Answer", []) if "data" in item]
 
 
+def spf_includes_google(record: str, domain: str) -> bool:
+    if "include:_spf.google.com" in record:
+        return True
+    for token in record.split():
+        if not token.startswith("include:"):
+            continue
+        included = token.split(":", 1)[1].strip().lower().rstrip(".")
+        if not included:
+            continue
+        try:
+            nested = [item for item in dns(included, "TXT") if item.startswith("v=spf1")]
+        except Exception:
+            continue
+        if any("include:_spf.google.com" in item for item in nested):
+            return True
+        if included.endswith(f"._spfm.{domain}") and nested:
+            return True
+    return False
+
+
 def check_dns_records() -> None:
     try:
         root_a = set(dns(DOMAIN, "A"))
@@ -62,10 +84,10 @@ def check_dns_records() -> None:
         www_cname = set(dns(f"www.{DOMAIN}", "CNAME"))
         mx = {
             item.split(maxsplit=1)[1] if " " in item else item
-            for item in dns(DOMAIN, "MX")
+            for item in dns(MAIL_DOMAIN, "MX")
         }
-        txt = dns(DOMAIN, "TXT")
-        dmarc = dns(f"_dmarc.{DOMAIN}", "TXT")
+        txt = dns(MAIL_DOMAIN, "TXT")
+        dmarc = dns(f"_dmarc.{MAIL_DOMAIN}", "TXT")
     except Exception as exc:
         add("dns-query", "ERROR", f"DNS-over-HTTPS query failed: {exc}")
         return
@@ -97,14 +119,14 @@ def check_dns_records() -> None:
         add("MX", "ERROR", f"actual={sorted(mx)} expected_at_least_one_of={sorted(EXPECTED_MX)}")
 
     spf = [record for record in txt if record.startswith("v=spf1")]
-    if len(spf) == 1 and "include:zohomail.com" in spf[0]:
-        add("SPF", "OK", spf[0])
-    elif len(spf) > 1:
+    if len(spf) > 1:
         add("SPF", "ERROR", f"multiple SPF records: {spf}")
+    elif len(spf) == 1 and spf_includes_google(spf[0], MAIL_DOMAIN):
+        add("SPF", "OK", spf[0])
     else:
-        add("SPF", "ERROR", f"Zoho SPF not found: {spf or 'none'}")
+        add("SPF", "ERROR", f"Google Workspace SPF not found: {spf or 'none'}")
 
-    dmarc_records = [record for record in dmarc if record.startswith("v=DMARC1")]
+    dmarc_records = [record for record in dmarc if record.lower().startswith("v=dmarc1")]
     if len(dmarc_records) == 1:
         add("DMARC", "OK", dmarc_records[0])
     elif len(dmarc_records) > 1:

@@ -517,5 +517,9 @@
   "credentialTrainer": "Kredensyal ng trainer at assessor",
   "credentialScope": "Saklaw ng pagsasanay",
   "credentialFood": "Rehistro ng negosyong pagkain",
-  "credentialWorkers": "Workers compensation"
+  "credentialWorkers": "Workers compensation",
+  "errorTitle": "May nangyaring mali",
+  "errorLead": "Hindi ma-load ang pahinang ito. Subukan muli, o bumalik sa marketplace.",
+  "tryAgain": "Subukan muli",
+  "officialContactsNav": "Opisyal na contact"
 }

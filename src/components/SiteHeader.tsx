@@ -66,10 +66,10 @@ export function SiteHeader() {
 
   return (
     <header className="border-b border-[var(--line)] bg-[rgba(255,253,249,0.92)] backdrop-blur sticky top-0 z-30">
-      <div className={`shell flex flex-col ${authPage ? "py-2 gap-2" : "py-3 gap-3"}`}>
+      <div className={`shell flex flex-col ${authPage ? "py-2 gap-2" : "py-2 gap-2 sm:py-3 sm:gap-3"}`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Link href="/" className="flex min-w-0 items-center gap-2 no-underline">
-            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--ink)] text-[var(--copper)] font-bold">
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--ink)] text-[var(--copper)] font-bold">
               UT
             </span>
             <span className="min-w-0">
@@ -79,7 +79,7 @@ export function SiteHeader() {
           </Link>
           <nav className="hidden xl:flex items-center gap-3 text-sm font-medium" aria-label="Primary">
             {links.map((link) => (
-              <Link key={link.href} href={link.href} className="whitespace-nowrap">
+              <Link key={link.href} href={link.href} className="site-nav-link whitespace-nowrap">
                 {link.label}
               </Link>
             ))}
@@ -89,7 +89,7 @@ export function SiteHeader() {
             <CurrencySelector compact />
             <button
               type="button"
-              className="btn btn-ghost menu-toggle !py-2 !px-3 text-sm"
+              className="btn btn-ghost menu-toggle text-sm"
               aria-expanded={menuOpen}
               aria-controls="site-menu"
               onClick={() => setMenuOpen((open) => !open)}
@@ -134,7 +134,7 @@ export function SiteHeader() {
         >
           <nav className="flex xl:hidden flex-wrap gap-3 text-sm font-medium" aria-label="Primary mobile">
             {links.map((link) => (
-              <Link key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>
+              <Link key={link.href} href={link.href} className="site-nav-link" onClick={() => setMenuOpen(false)}>
                 {link.label}
               </Link>
             ))}

@@ -1,7 +1,8 @@
 import { EntityBoundary } from "@/components/EntityBoundary";
+import { JsonLd } from "@/components/JsonLd";
 import { OfficialContacts } from "@/components/OfficialContacts";
 import { T } from "@/components/T";
-import { pageMetadata } from "@/lib/seo";
+import { contactPageJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Contact",
@@ -13,6 +14,7 @@ export const metadata = pageMetadata({
 export default function ContactPage() {
   return (
     <div className="shell py-10 max-w-3xl">
+      <JsonLd data={contactPageJsonLd()} />
       <h1 className="text-4xl">
         <T k="contactPageTitle" />
       </h1>

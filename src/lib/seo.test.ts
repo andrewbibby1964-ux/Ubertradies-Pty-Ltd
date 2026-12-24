@@ -25,6 +25,9 @@ describe("SEO metadata helpers", () => {
     assert.match(seoSource, /OPERATOR\.legalName/);
     assert.match(seoSource, /OPERATOR\.contactEmail/);
     assert.match(seoSource, /Worldwide/);
+    assert.match(seoSource, /alternateLocale: OG_ALTERNATE_LOCALES/);
+    assert.match(layoutSource, /alternateLocale: OG_ALTERNATE_LOCALES/);
+    assert.match(layoutSource, /apple-touch-icon\.png/);
     assert.match(seoSource, /local and international marketplace/);
     assert.match(seoSource, /every city and region/);
   });
@@ -43,7 +46,14 @@ describe("SEO metadata helpers", () => {
     assert.match(seoSource, /"\/how-it-works"/);
     assert.match(seoSource, /"\/safety"/);
     assert.match(seoSource, /"\/pathways"/);
-    for (const path of ["/login", "/register", "/secretary", "/launch-status"]) {
+    assert.match(seoSource, /"\/contact"/);
+    assert.match(seoSource, /"\/recommendations"/);
+    assert.match(seoSource, /"\/jobs\/new"/);
+    assert.match(seoSource, /"\/register"/);
+    assert.match(seoSource, /"\/payments"/);
+    assert.match(seoSource, /"\/privacy"/);
+    assert.match(seoSource, /"\/terms"/);
+    for (const path of ["/login", "/launch-status"]) {
       assert.match(seoSource, new RegExp(`"${path}"`));
       assert.doesNotMatch(
         seoSource.slice(seoSource.indexOf("PUBLIC_SITEMAP_PATHS"), seoSource.indexOf("EXCLUDED_SITEMAP_PATHS")),

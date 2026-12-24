@@ -517,5 +517,9 @@
   "credentialTrainer": "Sifa ya mkufunzi na mtathmini",
   "credentialScope": "Wigo wa mafunzo",
   "credentialFood": "Usajili wa biashara ya chakula",
-  "credentialWorkers": "Fidia ya wafanyakazi"
+  "credentialWorkers": "Fidia ya wafanyakazi",
+  "errorTitle": "Hitilafu imetokea",
+  "errorLead": "Ukurasa huu haukuweza kupakiwa. Jaribu tena, au rudi sokoni.",
+  "tryAgain": "Jaribu tena",
+  "officialContactsNav": "Anwani rasmi"
 }

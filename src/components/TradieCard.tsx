@@ -20,6 +20,10 @@ export function TradieCard({ tradie }: { tradie: TradieCardType }) {
           <img
             src={photoPublicUrl(tradie.cover_photo_id)}
             alt=""
+            width={640}
+            height={144}
+            loading="lazy"
+            decoding="async"
             className="w-full h-36 object-cover rounded-xl mb-3"
           />
         </>

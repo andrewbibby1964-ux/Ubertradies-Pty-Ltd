@@ -517,5 +517,9 @@
   "credentialScope": "Portée de la formation",
   "credentialFood": "Enregistrement d'une entreprise alimentaire",
   "credentialWorkers": "Indemnisation des accidents du travail",
-  "listedProviders": "Fournisseurs répertoriés"
+  "listedProviders": "Fournisseurs répertoriés",
+  "errorTitle": "Une erreur s’est produite",
+  "errorLead": "Cette page n’a pas pu être chargée. Réessayez ou revenez à la place de marché.",
+  "tryAgain": "Réessayer",
+  "officialContactsNav": "Contacts officiels"
 }

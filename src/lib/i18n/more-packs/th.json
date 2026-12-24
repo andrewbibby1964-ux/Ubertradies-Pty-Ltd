@@ -517,5 +517,9 @@
   "credentialTrainer": "คุณสมบัติผู้ฝึกสอนและผู้ประเมิน",
   "credentialScope": "ขอบเขตการฝึกอบรม",
   "credentialFood": "การจดทะเบียนธุรกิจอาหาร",
-  "credentialWorkers": "เงินทดแทนแรงงาน"
+  "credentialWorkers": "เงินทดแทนแรงงาน",
+  "errorTitle": "เกิดข้อผิดพลาด",
+  "errorLead": "โหลดหน้านี้ไม่ได้ ลองอีกครั้ง หรือกลับไปที่ตลาด",
+  "tryAgain": "ลองอีกครั้ง",
+  "officialContactsNav": "ช่องทางติดต่ออย่างเป็นทางการ"
 }

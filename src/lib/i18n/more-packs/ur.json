@@ -517,5 +517,9 @@
   "credentialTrainer": "تربیت کار اور جائزہ کار کی سند",
   "credentialScope": "تربیت کا دائرہ",
   "credentialFood": "خوراک کے کاروبار کی رجسٹریشن",
-  "credentialWorkers": "ورکرز کمپنسیشن"
+  "credentialWorkers": "ورکرز کمپنسیشن",
+  "errorTitle": "کچھ غلط ہو گیا",
+  "errorLead": "یہ صفحہ لوڈ نہیں ہو سکا۔ دوبارہ کوشش کریں یا مارکیٹ پر واپس جائیں۔",
+  "tryAgain": "دوبارہ کوشش کریں",
+  "officialContactsNav": "سرکاری رابطے"
 }

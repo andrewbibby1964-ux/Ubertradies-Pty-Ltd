@@ -5,8 +5,9 @@ import { StartingGate } from "@/components/StartingGate";
 import { FourStepRoute } from "@/components/FourStepRoute";
 import { RoleDistinctions } from "@/components/RoleDistinctions";
 import { StartingPoints } from "@/components/StartingPoints";
+import { JsonLd } from "@/components/JsonLd";
 import { T } from "@/components/T";
-import { pageMetadata } from "@/lib/seo";
+import { howItWorksFaqJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "How it works",
@@ -24,6 +25,7 @@ export default function HowItWorksPage() {
   ] as const;
   return (
     <div className="shell py-10">
+      <JsonLd data={howItWorksFaqJsonLd()} />
       <h1 className="text-4xl">
         <T k="howItWorksTitle" />
       </h1>

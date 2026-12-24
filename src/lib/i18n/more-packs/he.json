@@ -517,5 +517,9 @@
   "credentialTrainer": "הסמכת מדריך ומעריך",
   "credentialScope": "היקף ההכשרה",
   "credentialFood": "רישום עסק מזון",
-  "credentialWorkers": "ביטוח תאונות עבודה"
+  "credentialWorkers": "ביטוח תאונות עבודה",
+  "errorTitle": "משהו השתבש",
+  "errorLead": "לא ניתן לטעון את הדף הזה. נסו שוב או חזרו לשוק.",
+  "tryAgain": "נסו שוב",
+  "officialContactsNav": "אנשי קשר רשמיים"
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AvailabilityBadge, SampleBadge, VerificationBadge } from "@/components/Badges";
+import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
 import { TradeLabel } from "@/components/CatalogLabel";
 import { JobPhotoGallery } from "@/components/JobPhotoGallery";
@@ -49,6 +50,13 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
 
   return (
     <div className="shell py-10 grid gap-6 lg:grid-cols-[1.3fr_0.7fr]">
+      <PublicJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Find providers", path: "/tradies" },
+          { name: tradie.business_name, path: `/tradies/${tradie.id}` },
+        ]}
+      />
       <article className="card p-6">
         <div className="flex flex-wrap gap-2">
           <SampleBadge show={tradie.is_sample} />

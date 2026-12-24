@@ -517,5 +517,9 @@
   "credentialTrainer": "트레이너 및 평가자 자격",
   "credentialScope": "교육 범위",
   "credentialFood": "식품 사업 등록",
-  "credentialWorkers": "산재 보상"
+  "credentialWorkers": "산재 보상",
+  "errorTitle": "문제가 발생했습니다",
+  "errorLead": "이 페이지를 불러올 수 없습니다. 다시 시도하거나 마켓플레이스로 돌아가십시오.",
+  "tryAgain": "다시 시도",
+  "officialContactsNav": "공식 연락처"
 }

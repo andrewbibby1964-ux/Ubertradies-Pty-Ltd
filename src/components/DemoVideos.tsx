@@ -40,6 +40,8 @@ export function DemoVideos() {
                 preload="metadata"
                 playsInline
                 poster={`${src}.jpg`}
+                width={640}
+                height={360}
                 onError={(event) => {
                   const video = event.currentTarget;
                   if (video.dataset.fallback === "en" || locale === "en") return;

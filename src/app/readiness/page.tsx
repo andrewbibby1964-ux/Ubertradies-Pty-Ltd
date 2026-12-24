@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
 import { FourStepRoute } from "@/components/FourStepRoute";
 import { LaunchRoadmap } from "@/components/LaunchRoadmap";
@@ -129,6 +130,7 @@ export const metadata = pageMetadata({
 export default function ReadinessPage() {
   return (
     <div className="shell py-10">
+      <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Readiness", path: "/readiness" }]} />
       <p className="badge badge-ok">
         <T k="readinessPathways" />
       </p>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { EntityBoundary } from "@/components/EntityBoundary";
+import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
 import { OPERATOR, TRUST_READINESS_NOTICE } from "@/lib/entity";
 import { LEGAL_REQUIREMENTS } from "@/lib/legal-requirements";
@@ -26,6 +27,7 @@ export const metadata = pageMetadata({
 export default function SafetyPage() {
   return (
     <div className="shell py-10 max-w-3xl">
+      <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Safety", path: "/safety" }]} />
       <h1 className="text-4xl">
         <T k="safetyTitle" />
       </h1>

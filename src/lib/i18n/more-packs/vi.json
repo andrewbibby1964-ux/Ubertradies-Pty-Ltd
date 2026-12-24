@@ -517,5 +517,9 @@
   "credentialTrainer": "Chứng chỉ giảng viên và người đánh giá",
   "credentialScope": "Phạm vi đào tạo",
   "credentialFood": "Đăng ký cơ sở thực phẩm",
-  "credentialWorkers": "Bồi thường tai nạn lao động"
+  "credentialWorkers": "Bồi thường tai nạn lao động",
+  "errorTitle": "Đã xảy ra lỗi",
+  "errorLead": "Không thể tải trang này. Hãy thử lại hoặc quay lại thị trường.",
+  "tryAgain": "Thử lại",
+  "officialContactsNav": "Liên hệ chính thức"
 }

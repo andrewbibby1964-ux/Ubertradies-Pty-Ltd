@@ -14,12 +14,23 @@ export default function NotFound() {
       <h1 className="text-4xl">
         <T k="pageNotFound" />
       </h1>
-      <p className="muted mt-3">
+      <p className="muted mt-3 leading-7">
         <T k="pageNotFoundLead" />
       </p>
-      <Link href="/" className="btn btn-primary mt-6">
-        <T k="backToMarketplace" />
-      </Link>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <Link href="/" className="btn btn-primary">
+          <T k="backToMarketplace" />
+        </Link>
+        <Link href="/tradies" className="btn btn-forest">
+          <T k="navFindProviders" />
+        </Link>
+        <Link href="/jobs/new" className="btn btn-ghost">
+          <T k="postJob" />
+        </Link>
+        <Link href="/contact" className="btn btn-ghost">
+          <T k="contactPageTitle" />
+        </Link>
+      </div>
     </div>
   );
 }

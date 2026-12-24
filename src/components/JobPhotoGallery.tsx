@@ -17,6 +17,10 @@ export function JobPhotoGallery({ photos }: { photos: TradiePhoto[] }) {
             <img
               src={photoPublicUrl(photo.id)}
               alt={photo.caption || t("jobPhoto")}
+              width={640}
+              height={192}
+              loading="lazy"
+              decoding="async"
               className="w-full h-48 object-cover"
             />
             {photo.caption ? <figcaption className="p-3 text-sm">{photo.caption}</figcaption> : null}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ReferralRequestForm } from "@/components/ReferralRequestForm";
+import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
 import { TradieCard } from "@/components/TradieCard";
 import { listTradies } from "@/lib/queries";
@@ -19,6 +20,7 @@ export default async function FinancePage() {
 
   return (
     <div className="shell py-10">
+      <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Finance", path: "/finance" }]} />
       <h1 className="text-4xl">
         <T k="financeTitle" />
       </h1>

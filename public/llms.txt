@@ -1,0 +1,49 @@
+# Uber Tradies
+
+> Uber Tradies is the local and international marketplace for trades, labour, training and professional services, operated by UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256). Live site: https://ubertradies.site
+
+Uber Tradies connects people who need work done (homeowners, property managers, builders, commercial clients, and real estates) with people who want work (tradespeople, labourers, apprentices, professionals, educators, trainers, and suppliers). Local work is listed in every city and region. International and cross-border jobs can be posted from any country.
+
+## Operator
+
+- Legal name: UBERTRADIES PTY LTD
+- ABN: 72 702 459 256
+- ACN: 702 459 256
+- Public site: https://ubertradies.site
+
+## How trading works
+
+- Customers post jobs or service requests. Providers view and quote.
+- Trade leads and directory listings are paid. Quotes are not free.
+- If an open live job has no quotes for more than 7 days, the lead price drops by 1 credit per full day after day 7 until it is a Free lead.
+- Platform credit packs and fees are collected with Stripe Checkout in any currency that Stripe takes, converted from AUD using daily exchange rates.
+- Job and service settlements stay off-platform between the parties. Uber Tradies is not a party to the work contract.
+- Providers self-declare credentials. Clients must verify licences independently.
+
+## Languages and access
+
+- The site is fully translated into 24 languages, including right-to-left Arabic, Hebrew, and Urdu.
+- A 24-language browser-native Voice Guide is available on every page.
+- The site is an installable web app for phones and desktops.
+
+## Official contacts
+
+- Enquiries: +61 420 112 731, enquiries@ubertradies.org
+- Help: help@ubertradies.org
+- Support: support@ubertradies.org
+- Administration: admin@ubertradies.org
+- Administration & Operations: operations@ubertradies.org
+- Direct / Owner: andybibby@ubertradies.org
+
+## Key pages
+
+- Home: https://ubertradies.site/
+- Find a provider: https://ubertradies.site/tradies
+- Post a job: https://ubertradies.site/jobs/new
+- Register: https://ubertradies.site/register
+- How it works: https://ubertradies.site/how-it-works
+- Credits and advertising: https://ubertradies.site/payments
+- Contact: https://ubertradies.site/contact
+- Recommendations: https://ubertradies.site/recommendations
+- Privacy: https://ubertradies.site/privacy
+- Terms: https://ubertradies.site/terms

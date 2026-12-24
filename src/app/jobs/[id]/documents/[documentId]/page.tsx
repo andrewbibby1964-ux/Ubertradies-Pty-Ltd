@@ -1,10 +1,26 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
+import { pageMetadata } from "@/lib/seo";
 import { FAIR_TRADING_STYLE_CLAUSES } from "@/lib/building-contracts";
 import { moneyForRegion } from "@/lib/format";
 import { canAccessJob, getJob, getTradieByUserId, listDocumentsForJob } from "@/lib/queries";
 import { isUuid } from "@/lib/validate";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string; documentId: string }>;
+}): Promise<Metadata> {
+  const { id, documentId } = await params;
+  return pageMetadata({
+    title: "Job document",
+    description: "Private Uber Tradies job document for an accepted quote or building contract.",
+    path: `/jobs/${id}/documents/${documentId}`,
+    index: false,
+  });
+}
 
 export default async function JobDocumentPage({
   params,

@@ -517,5 +517,9 @@
   "credentialTrainer": "اعتماد المدرب والمقيّم",
   "credentialScope": "نطاق التدريب",
   "credentialFood": "تسجيل نشاط الأغذية",
-  "credentialWorkers": "تعويض العمال"
+  "credentialWorkers": "تعويض العمال",
+  "errorTitle": "حدث خطأ ما",
+  "errorLead": "تعذر تحميل هذه الصفحة. حاول مرة أخرى أو عد إلى السوق.",
+  "tryAgain": "حاول مرة أخرى",
+  "officialContactsNav": "جهات الاتصال الرسمية"
 }

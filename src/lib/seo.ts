@@ -1,14 +1,49 @@
 import type { Metadata } from "next";
 import { OPERATOR } from "./entity";
+import { LOCALES } from "./i18n/locales";
+import { moreEn } from "./i18n/more-en";
 
 export const SITE_URL = "https://ubertradies.site";
 export const SITE_NAME = "Uber Tradies";
-export const SITE_LAST_MODIFIED = "2026-12-23";
+export const SITE_LAST_MODIFIED = "2026-12-24";
 
 export const HOME_TITLE =
   "Uber Tradies — local and international marketplace for trades, labour, training and professional services";
 export const HOME_DESCRIPTION =
   "Uber Tradies is a pathway and a guide, and the local and international marketplace for trades, labour, training and professional services, operated by UBERTRADIES PTY LTD (ABN 72 702 459 256). Find local providers in every city and region, or post international and cross-border work worldwide. Providers self-declare credentials. Stripe Checkout collects platform credits. Job settlements stay off-platform.";
+
+export const OG_LOCALE_BY_CODE: Record<(typeof LOCALES)[number]["code"], string> = {
+  en: "en_AU",
+  es: "es_ES",
+  fr: "fr_FR",
+  de: "de_DE",
+  pt: "pt_PT",
+  it: "it_IT",
+  nl: "nl_NL",
+  pl: "pl_PL",
+  tr: "tr_TR",
+  ar: "ar_SA",
+  hi: "hi_IN",
+  "zh-Hans": "zh_CN",
+  "zh-Hant": "zh_TW",
+  ja: "ja_JP",
+  ko: "ko_KR",
+  vi: "vi_VN",
+  id: "id_ID",
+  th: "th_TH",
+  fil: "fil_PH",
+  ru: "ru_RU",
+  uk: "uk_UA",
+  sw: "sw_KE",
+  he: "he_IL",
+  ur: "ur_PK",
+};
+
+export const OG_ALTERNATE_LOCALES = LOCALES.filter((locale) => locale.code !== "en").map(
+  (locale) => OG_LOCALE_BY_CODE[locale.code],
+);
+
+export const HTML_LANGUAGES = LOCALES.map((locale) => locale.htmlLang);
 
 export const PUBLIC_SITEMAP_PATHS = [
   "/",
@@ -30,12 +65,36 @@ export const PUBLIC_SITEMAP_PATHS = [
   "/insurance",
   "/finance",
   "/recommendations",
+  "/register",
+  "/secretary",
 ] as const;
+
+export const SITEMAP_PRIORITIES: Record<(typeof PUBLIC_SITEMAP_PATHS)[number], number> = {
+  "/": 1,
+  "/tradies": 0.9,
+  "/jobs/new": 0.9,
+  "/register": 0.85,
+  "/how-it-works": 0.85,
+  "/contact": 0.8,
+  "/categories": 0.8,
+  "/markets": 0.75,
+  "/payments": 0.75,
+  "/pathways": 0.7,
+  "/safety": 0.7,
+  "/readiness": 0.7,
+  "/recommendations": 0.7,
+  "/advertise": 0.65,
+  "/secretary": 0.65,
+  "/legal-identification": 0.6,
+  "/building-contracts": 0.55,
+  "/insurance": 0.55,
+  "/finance": 0.55,
+  "/privacy": 0.4,
+  "/terms": 0.4,
+};
 
 export const EXCLUDED_SITEMAP_PATHS = [
   "/login",
-  "/register",
-  "/secretary",
   "/launch-status",
   "/dashboard",
   "/admin",
@@ -121,6 +180,7 @@ export function pageMetadata({
       siteName: SITE_NAME,
       type: "website",
       locale: "en_AU",
+      alternateLocale: OG_ALTERNATE_LOCALES,
     },
     twitter: {
       card: "summary_large_image",
@@ -130,62 +190,192 @@ export function pageMetadata({
   };
 }
 
+function organizationContactPoints() {
+  return [
+    {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      email: OPERATOR.emails.enquiries,
+      telephone: OPERATOR.phone,
+      areaServed: ["Worldwide", "AU"],
+      availableLanguage: HTML_LANGUAGES,
+    },
+    {
+      "@type": "ContactPoint",
+      contactType: "help",
+      email: OPERATOR.emails.help,
+      areaServed: ["Worldwide", "AU"],
+      availableLanguage: HTML_LANGUAGES,
+    },
+    {
+      "@type": "ContactPoint",
+      contactType: "technical support",
+      email: OPERATOR.emails.support,
+      areaServed: ["Worldwide", "AU"],
+      availableLanguage: HTML_LANGUAGES,
+    },
+    {
+      "@type": "ContactPoint",
+      contactType: "administration",
+      email: OPERATOR.emails.admin,
+      areaServed: ["Worldwide", "AU"],
+      availableLanguage: HTML_LANGUAGES,
+    },
+    {
+      "@type": "ContactPoint",
+      contactType: "operations",
+      email: OPERATOR.emails.operations,
+      areaServed: ["Worldwide", "AU"],
+      availableLanguage: HTML_LANGUAGES,
+    },
+    {
+      "@type": "ContactPoint",
+      contactType: "owner",
+      email: OPERATOR.emails.owner,
+      areaServed: ["Worldwide", "AU"],
+      availableLanguage: HTML_LANGUAGES,
+    },
+  ];
+}
+
+export function organizationJsonLd() {
+  return {
+    "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
+    name: OPERATOR.legalName,
+    legalName: OPERATOR.legalName,
+    url: SITE_URL,
+    email: OPERATOR.contactEmail,
+    telephone: OPERATOR.phone,
+    areaServed: ["Worldwide", "Australia"],
+    contactPoint: organizationContactPoints(),
+    identifier: [
+      { "@type": "PropertyValue", name: "ABN", value: OPERATOR.abn },
+      { "@type": "PropertyValue", name: "ACN", value: OPERATOR.acn },
+    ],
+  };
+}
+
+export function websiteJsonLd() {
+  return {
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: SITE_NAME,
+    url: SITE_URL,
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    inLanguage: HTML_LANGUAGES,
+    potentialAction: {
+      "@type": "SearchAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: `${SITE_URL}/tradies?q={search_term_string}`,
+      },
+      "query-input": "required name=search_term_string",
+    },
+  };
+}
+
 export function homepageJsonLd() {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${SITE_URL}/#organization`,
-        name: OPERATOR.legalName,
-        legalName: OPERATOR.legalName,
-        url: SITE_URL,
-        email: OPERATOR.contactEmail,
-        telephone: OPERATOR.phone,
-        areaServed: "Worldwide",
-        identifier: [
-          { "@type": "PropertyValue", "name": "ABN", value: OPERATOR.abn },
-          { "@type": "PropertyValue", "name": "ACN", value: OPERATOR.acn },
-        ],
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${SITE_URL}/#website`,
-        name: SITE_NAME,
-        url: SITE_URL,
-        publisher: { "@id": `${SITE_URL}/#organization` },
-        inLanguage: ["en", "es", "fr", "de", "pt", "ar", "zh-Hans", "hi", "ja"],
-        potentialAction: {
-          "@type": "SearchAction",
-          target: {
-            "@type": "EntryPoint",
-            urlTemplate: `${SITE_URL}/tradies?q={search_term_string}`,
-          },
-          "query-input": "required name=search_term_string",
-        },
-      },
+      organizationJsonLd(),
+      websiteJsonLd(),
       {
         "@type": "Service",
         "@id": `${SITE_URL}/#service`,
         name: "Uber Tradies marketplace",
         serviceType: "Local and international trades, labour, training and professional services marketplace",
         provider: { "@id": `${SITE_URL}/#organization` },
-        areaServed: "Worldwide",
+        areaServed: ["Worldwide", "Australia"],
         url: SITE_URL,
         description: HOME_DESCRIPTION,
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${SITE_URL}/#breadcrumb`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-          { "@type": "ListItem", position: 2, name: "Find providers", item: `${SITE_URL}/tradies` },
-          { "@type": "ListItem", position: 3, name: "Occupation families", item: `${SITE_URL}/categories` },
-          { "@type": "ListItem", position: 4, name: "How it works", item: `${SITE_URL}/how-it-works` },
-          { "@type": "ListItem", position: 5, name: "Readiness", item: `${SITE_URL}/readiness` },
-        ],
-      },
+      breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Find providers", path: "/tradies" },
+        { name: "Occupation families", path: "/categories" },
+        { name: "How it works", path: "/how-it-works" },
+        { name: "Readiness", path: "/readiness" },
+      ]),
     ],
+  };
+}
+
+export type BreadcrumbItem = {
+  name: string;
+  path: string;
+};
+
+export function breadcrumbJsonLd(items: BreadcrumbItem[]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  };
+}
+
+export function contactPageJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      organizationJsonLd(),
+      {
+        "@type": "ContactPage",
+        "@id": `${SITE_URL}/contact#contact`,
+        name: "Contact Uber Tradies",
+        url: `${SITE_URL}/contact`,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/#organization` },
+        mainEntity: { "@id": `${SITE_URL}/#organization` },
+      },
+      breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Contact", path: "/contact" },
+      ]),
+    ],
+  };
+}
+
+export function howItWorksFaqJsonLd() {
+  const faqs = [
+    { question: moreEn.howStep1Title, answer: moreEn.howStep1Body },
+    { question: moreEn.howStep2Title, answer: moreEn.howStep2Body },
+    { question: moreEn.howStep3Title, answer: moreEn.howStep3Body },
+    { question: moreEn.howStep4Title, answer: moreEn.howStep4Body },
+  ];
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}/how-it-works#faq`,
+        url: `${SITE_URL}/how-it-works`,
+        mainEntity: faqs.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer,
+          },
+        })),
+      },
+      breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "How it works", path: "/how-it-works" },
+      ]),
+    ],
+  };
+}
+
+export function publicPageJsonLd(items: BreadcrumbItem[]) {
+  return {
+    "@context": "https://schema.org",
+    ...breadcrumbJsonLd(items),
   };
 }
 

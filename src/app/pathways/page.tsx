@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LaunchRoadmap } from "@/components/LaunchRoadmap";
+import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
 import { LICENSING_CAVEAT, PATHWAY_DISCLAIMER } from "@/lib/entity";
 import { PATHWAYS } from "@/lib/pathways";
@@ -16,6 +17,7 @@ export const metadata = pageMetadata({
 export default function PathwaysPage() {
   return (
     <div className="shell py-10">
+      <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Pathways", path: "/pathways" }]} />
       <p className="badge badge-warn">
         <T k="pathwaysBadge" />
       </p>

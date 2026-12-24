@@ -517,5 +517,9 @@
   "credentialTrainer": "培训师与评估员资质",
   "credentialScope": "培训范围",
   "credentialFood": "食品经营登记",
-  "credentialWorkers": "工伤保险"
+  "credentialWorkers": "工伤保险",
+  "errorTitle": "出现了问题",
+  "errorLead": "无法加载此页面。请重试，或返回市场。",
+  "tryAgain": "重试",
+  "officialContactsNav": "官方联系方式"
 }

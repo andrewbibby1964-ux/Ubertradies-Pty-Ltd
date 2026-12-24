@@ -4,6 +4,7 @@ import {
   FAIR_TRADING_CONTRACTS,
   FAIR_TRADING_STYLE_CLAUSES,
 } from "@/lib/building-contracts";
+import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
 import { OPERATOR } from "@/lib/entity";
 import { pageMetadata } from "@/lib/seo";
@@ -18,6 +19,7 @@ export const metadata = pageMetadata({
 export default function BuildingContractsPage() {
   return (
     <div className="shell py-10 max-w-3xl">
+      <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Building contracts", path: "/building-contracts" }]} />
       <h1 className="text-4xl">
         <T k="footerContracts" />
       </h1>

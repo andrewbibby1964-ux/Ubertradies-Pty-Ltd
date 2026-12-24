@@ -38,7 +38,7 @@ export function PartnersMenu() {
     <div className="relative" ref={rootRef}>
       <button
         type="button"
-        className="btn btn-ghost !py-1.5 !px-3 text-sm"
+        className="btn btn-ghost text-sm"
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((value) => !value)}
@@ -56,7 +56,7 @@ export function PartnersMenu() {
               key={item.href}
               href={item.href}
               role="menuitem"
-              className="block rounded-lg px-3 py-2 text-sm no-underline hover:bg-[var(--sand)]"
+              className="partners-menu-item flex items-center rounded-lg px-3 py-2 text-sm no-underline hover:bg-[var(--sand)]"
               onClick={() => setOpen(false)}
             >
               {t(item.key)}

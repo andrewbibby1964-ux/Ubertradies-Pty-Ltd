@@ -1,3 +1,4 @@
+import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -8,5 +9,10 @@ export const metadata = pageMetadata({
 });
 
 export default function NewJobLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Post a job", path: "/jobs/new" }]} />
+      {children}
+    </>
+  );
 }
