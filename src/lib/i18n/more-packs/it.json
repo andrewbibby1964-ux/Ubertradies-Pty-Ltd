@@ -517,5 +517,9 @@
   "credentialTrainer": "Credenziale di formatore e valutatore",
   "credentialScope": "Ambito della formazione",
   "credentialFood": "Registrazione di attività alimentare",
-  "credentialWorkers": "Assicurazione infortuni sul lavoro"
+  "credentialWorkers": "Assicurazione infortuni sul lavoro",
+  "errorTitle": "Si è verificato un errore",
+  "errorLead": "Impossibile caricare questa pagina. Riprovare o tornare al mercato.",
+  "tryAgain": "Riprova",
+  "officialContactsNav": "Contatti ufficiali"
 }

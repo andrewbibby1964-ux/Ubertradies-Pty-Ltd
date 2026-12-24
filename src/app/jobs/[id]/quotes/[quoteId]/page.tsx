@@ -1,10 +1,26 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { T } from "@/components/T";
 import { getCurrentUser } from "@/lib/auth";
+import { pageMetadata } from "@/lib/seo";
 import { moneyForRegion } from "@/lib/format";
 import { canAccessJob, getJob, getTradieByUserId, listQuotesForJob } from "@/lib/queries";
 import { isUuid } from "@/lib/validate";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string; quoteId: string }>;
+}): Promise<Metadata> {
+  const { id, quoteId } = await params;
+  return pageMetadata({
+    title: "Quote form",
+    description: "Private Uber Tradies quote form for a listed job.",
+    path: `/jobs/${id}/quotes/${quoteId}`,
+    index: false,
+  });
+}
 
 export default async function QuoteFormPage({
   params,

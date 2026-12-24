@@ -517,5 +517,9 @@
   "credentialTrainer": "प्रशिक्षक और मूल्यांकनकर्ता प्रमाण-पत्र",
   "credentialScope": "प्रशिक्षण क्षेत्र",
   "credentialFood": "खाद्य व्यवसाय पंजीकरण",
-  "credentialWorkers": "श्रमिक मुआवजा"
+  "credentialWorkers": "श्रमिक मुआवजा",
+  "errorTitle": "कुछ गलत हो गया",
+  "errorLead": "यह पृष्ठ लोड नहीं हो सका। फिर कोशिश करें या बाज़ार पर वापस जाएँ।",
+  "tryAgain": "फिर कोशिश करें",
+  "officialContactsNav": "आधिकारिक संपर्क"
 }

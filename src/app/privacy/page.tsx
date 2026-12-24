@@ -1,5 +1,6 @@
 import { EntityBoundary } from "@/components/EntityBoundary";
 import { OfficialContacts } from "@/components/OfficialContacts";
+import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
 import { LEGAL_EFFECTIVE_DATE, OPERATOR } from "@/lib/entity";
 import { pageMetadata } from "@/lib/seo";
@@ -14,6 +15,7 @@ export const metadata = pageMetadata({
 export default function PrivacyPage() {
   return (
     <div className="shell py-10 max-w-3xl">
+      <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Privacy", path: "/privacy" }]} />
       <p className="badge badge-ok">Effective {LEGAL_EFFECTIVE_DATE}</p>
       <h1 className="text-4xl mt-4">
         <T k="privacyTitle" />

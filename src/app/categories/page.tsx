@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FamilyCopy, GroupLabel, TradeBlurb, TradeLabel } from "@/components/CatalogLabel";
+import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
 import { CATEGORY_GROUPS, TRADES, tradeName } from "@/lib/constants";
 import { credentialsForTrades } from "@/lib/credentials";
@@ -17,6 +18,7 @@ export const metadata = pageMetadata({
 export default function CategoriesPage() {
   return (
     <div className="shell py-10">
+      <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Categories", path: "/categories" }]} />
       <h1 className="text-4xl">
         <T k="categoriesTitle" />
       </h1>

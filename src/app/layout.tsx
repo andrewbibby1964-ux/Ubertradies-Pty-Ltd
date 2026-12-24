@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, Outfit } from "next/font/google";
 import { cookies } from "next/headers";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -13,18 +13,26 @@ import { VoiceGuide } from "@/components/VoiceGuide";
 import { CURRENCY_COOKIE, normalizeCurrency } from "@/lib/fx/currencies";
 import { getDailyFxRates } from "@/lib/fx/rates";
 import { LOCALE_COOKIE, localeMeta, normalizeLocale } from "@/lib/i18n/locales";
-import { HOME_DESCRIPTION, HOME_TITLE, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { HOME_DESCRIPTION, HOME_TITLE, OG_ALTERNATE_LOCALES, SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const outfit = Outfit({
   variable: "--font-outfit",
   subsets: ["latin", "latin-ext"],
+  display: "swap",
 });
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin", "latin-ext"],
+  display: "swap",
 });
+
+export const viewport: Viewport = {
+  themeColor: "#1b5e45",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -40,6 +48,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     type: "website",
     locale: "en_AU",
+    alternateLocale: OG_ALTERNATE_LOCALES,
   },
   twitter: {
     card: "summary_large_image",
@@ -49,7 +58,14 @@ export const metadata: Metadata = {
   },
   applicationName: SITE_NAME,
   appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "default" },
-  icons: { icon: "/icon.svg", apple: "/icon.svg" },
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
 };
 
 export const dynamic = "force-dynamic";
@@ -70,7 +86,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             <ContactBar />
             <SiteHeader />
             <InstallAppBar />
-            <main id="main-content">{children}</main>
+            <main id="main-content" className="pb-24">{children}</main>
             <SiteFooter />
             <VoiceGuide />
             <SpeedInsights />

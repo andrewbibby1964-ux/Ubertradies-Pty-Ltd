@@ -23,6 +23,12 @@ const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=(), payment=(self)" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
+  { key: "X-DNS-Prefetch-Control", value: "on" },
+];
+
+const staticCacheHeaders = [
+  { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
 ];
 
 const nextConfig: NextConfig = {
@@ -35,6 +41,14 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: securityHeaders,
+      },
+      {
+        source: "/demos/:path*",
+        headers: staticCacheHeaders,
+      },
+      {
+        source: "/:file(icon-192.png|icon-512.png|icon-512-maskable.png|apple-touch-icon.png|icon.svg|llms.txt)",
+        headers: staticCacheHeaders,
       },
     ];
   },

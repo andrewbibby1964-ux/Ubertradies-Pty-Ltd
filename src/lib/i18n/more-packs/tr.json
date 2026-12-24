@@ -517,5 +517,9 @@
   "credentialTrainer": "Eğitmen ve değerlendirici yeterliliği",
   "credentialScope": "Eğitim kapsamı",
   "credentialFood": "Gıda işletmesi kaydı",
-  "credentialWorkers": "İşçi tazminatı"
+  "credentialWorkers": "İşçi tazminatı",
+  "errorTitle": "Bir şeyler ters gitti",
+  "errorLead": "Bu sayfa yüklenemedi. Yeniden deneyin veya pazaryerine dönün.",
+  "tryAgain": "Yeniden dene",
+  "officialContactsNav": "Resmi iletişim"
 }

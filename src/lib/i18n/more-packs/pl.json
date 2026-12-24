@@ -517,5 +517,9 @@
   "credentialTrainer": "Uprawnienie trenera i asesora",
   "credentialScope": "Zakres szkolenia",
   "credentialFood": "Rejestracja działalności spożywczej",
-  "credentialWorkers": "Ubezpieczenie od wypadków przy pracy"
+  "credentialWorkers": "Ubezpieczenie od wypadków przy pracy",
+  "errorTitle": "Coś poszło nie tak",
+  "errorLead": "Nie udało się wczytać tej strony. Spróbuj ponownie albo wróć do rynku.",
+  "tryAgain": "Spróbuj ponownie",
+  "officialContactsNav": "Oficjalne kontakty"
 }

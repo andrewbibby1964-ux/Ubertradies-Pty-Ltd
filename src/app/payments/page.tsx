@@ -1,4 +1,5 @@
 import { CreditsHub } from "@/components/CreditsHub";
+import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
 import { OPERATOR } from "@/lib/entity";
 import { stripeConfigured, stripeWebhookConfigured } from "@/lib/stripe";
@@ -16,6 +17,7 @@ export default function PaymentsPage() {
   const webhookReady = stripeWebhookConfigured();
   return (
     <div className="shell py-10 max-w-4xl">
+      <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Credits", path: "/payments" }]} />
       <h1 className="text-4xl">
         <T k="creditsTitle" />
       </h1>

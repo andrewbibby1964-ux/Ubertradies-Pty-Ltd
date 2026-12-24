@@ -13,6 +13,7 @@ export function LanguageSelector() {
         value={locale}
         aria-label={t("language")}
         onChange={(event) => setLocale(event.target.value)}
+        aria-live="polite"
       >
         {LOCALES.map((item) => (
           <option key={item.code} value={item.code}>

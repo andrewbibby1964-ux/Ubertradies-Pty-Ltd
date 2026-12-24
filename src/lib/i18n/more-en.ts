@@ -558,6 +558,10 @@ export const moreEn = {
   credentialScope: "Training scope",
   credentialFood: "Food business registration",
   credentialWorkers: "Workers compensation",
+  errorTitle: "Something went wrong",
+  errorLead: "This page could not be loaded. Try again, or go back to the marketplace.",
+  tryAgain: "Try again",
+  officialContactsNav: "Official contacts",
 } as const;
 
 export type MoreMessageKey = keyof typeof moreEn;

@@ -1,15 +1,21 @@
 import type { MetadataRoute } from "next";
 import { AUSTRALIAN_STATES, LIVE_COUNTRIES, LIVE_REGIONS, TRADES } from "@/lib/constants";
 import { listTradies } from "@/lib/queries";
-import { PUBLIC_SITEMAP_PATHS, SITE_LAST_MODIFIED, SITE_URL, tradiesDirectoryPath } from "@/lib/seo";
+import {
+  PUBLIC_SITEMAP_PATHS,
+  SITEMAP_PRIORITIES,
+  SITE_LAST_MODIFIED,
+  SITE_URL,
+  tradiesDirectoryPath,
+} from "@/lib/seo";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date(SITE_LAST_MODIFIED);
   const staticEntries: MetadataRoute.Sitemap = PUBLIC_SITEMAP_PATHS.map((path) => ({
     url: path === "/" ? SITE_URL : `${SITE_URL}${path}`,
     lastModified,
-    changeFrequency: path === "/" ? "daily" : "weekly",
-    priority: path === "/" ? 1 : 0.7,
+    changeFrequency: path === "/" || path === "/tradies" || path === "/jobs/new" ? "daily" : "weekly",
+    priority: SITEMAP_PRIORITIES[path],
   }));
   const tradeEntries: MetadataRoute.Sitemap = TRADES.map((trade) => ({
     url: `${SITE_URL}${tradiesDirectoryPath({ trade: trade.slug })}`,

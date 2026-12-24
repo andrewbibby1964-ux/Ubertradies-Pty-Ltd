@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LaunchRoadmap } from "@/components/LaunchRoadmap";
+import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
 import {
   CURRENT_LAUNCH_PHASE,
@@ -27,6 +28,7 @@ export default async function MarketsPage() {
 
   return (
     <div className="shell py-10">
+      <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Markets", path: "/markets" }]} />
       <p className="badge badge-ok">
         <T k="marketsLiveBadge" />
       </p>

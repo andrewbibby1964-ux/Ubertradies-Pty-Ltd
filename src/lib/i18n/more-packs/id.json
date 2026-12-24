@@ -517,5 +517,9 @@
   "credentialTrainer": "Kredensial pelatih dan penilai",
   "credentialScope": "Cakupan pelatihan",
   "credentialFood": "Pendaftaran usaha pangan",
-  "credentialWorkers": "Kompensasi pekerja"
+  "credentialWorkers": "Kompensasi pekerja",
+  "errorTitle": "Terjadi kesalahan",
+  "errorLead": "Halaman ini tidak dapat dimuat. Coba lagi atau kembali ke pasar.",
+  "tryAgain": "Coba lagi",
+  "officialContactsNav": "Kontak resmi"
 }

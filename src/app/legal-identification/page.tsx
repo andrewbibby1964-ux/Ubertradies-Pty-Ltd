@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { EntityBoundary } from "@/components/EntityBoundary";
 import { OfficialContacts } from "@/components/OfficialContacts";
+import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
 import { OPERATOR, SECRETARY } from "@/lib/entity";
 import { pageMetadata } from "@/lib/seo";
@@ -15,6 +16,7 @@ export const metadata = pageMetadata({
 export default function LegalIdentificationPage() {
   return (
     <div className="shell py-10 max-w-3xl">
+      <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Legal identification", path: "/legal-identification" }]} />
       <h1 className="text-4xl">
         <T k="footerLegalId" />
       </h1>

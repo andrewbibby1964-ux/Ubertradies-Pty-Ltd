@@ -1,11 +1,23 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { SampleBadge } from "@/components/Badges";
 import { T } from "@/components/T";
 import { getCurrentUser } from "@/lib/auth";
+import { pageMetadata } from "@/lib/seo";
 import { publicWebsiteHref } from "@/lib/photos";
 import { canViewClient, getClientProfile, getTradieByUserId } from "@/lib/queries";
 import { isUuid } from "@/lib/validate";
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params;
+  return pageMetadata({
+    title: "Client information",
+    description: "Private Uber Tradies client information for a connected job.",
+    path: `/clients/${id}`,
+    index: false,
+  });
+}
 
 export default async function ClientInformationPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

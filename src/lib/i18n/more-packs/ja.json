@@ -517,5 +517,9 @@
   "credentialTrainer": "トレーナーおよび評価者の資格",
   "credentialScope": "研修範囲",
   "credentialFood": "食品事業登録",
-  "credentialWorkers": "労働者災害補償"
+  "credentialWorkers": "労働者災害補償",
+  "errorTitle": "問題が発生しました",
+  "errorLead": "このページを読み込めませんでした。もう一度試すか、マーケットプレイスに戻ってください。",
+  "tryAgain": "再試行",
+  "officialContactsNav": "公式連絡先"
 }

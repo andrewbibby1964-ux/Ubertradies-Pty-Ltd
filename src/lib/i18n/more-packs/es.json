@@ -517,5 +517,9 @@
   "credentialScope": "Alcance de la formación",
   "credentialFood": "registro de empresas alimentarias",
   "credentialWorkers": "Compensación de trabajadores",
-  "listedProviders": "Proveedores listados"
+  "listedProviders": "Proveedores listados",
+  "errorTitle": "Algo salió mal",
+  "errorLead": "No se pudo cargar esta página. Inténtelo de nuevo o vuelva al mercado.",
+  "tryAgain": "Intentar de nuevo",
+  "officialContactsNav": "Contactos oficiales"
 }

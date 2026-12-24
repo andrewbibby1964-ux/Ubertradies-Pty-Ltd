@@ -1,5 +1,6 @@
 import { CategoryOptions } from "@/components/CategoryOptions";
 import { RegionOptions } from "@/components/RegionOptions";
+import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
 import { TradieCard } from "@/components/TradieCard";
 import {
@@ -82,6 +83,7 @@ export default async function TradiesPage({
 
   return (
     <div className="shell py-10">
+      <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Find providers", path: "/tradies" }]} />
       <h1 className="text-4xl">
         <T k="findProvider" />
       </h1>
@@ -108,7 +110,7 @@ export default async function TradiesPage({
           Showing live listings for {stateName(state)} ({state}). Sample listings stay labelled.
         </p>
       ) : null}
-      <form className="card mt-6 p-4 grid gap-3 md:grid-cols-3 lg:grid-cols-4">
+      <form className="card mt-6 p-4 grid gap-3 md:grid-cols-3 lg:grid-cols-4" aria-label="Filter listings">
         <label className="field">
           <span>
             <T k="searchKeyword" />

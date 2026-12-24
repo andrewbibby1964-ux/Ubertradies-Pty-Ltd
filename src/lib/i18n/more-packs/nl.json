@@ -517,5 +517,9 @@
   "credentialTrainer": "Trainers- en assessorkwalificatie",
   "credentialScope": "Opleidingsbereik",
   "credentialFood": "Registratie van een voedselbedrijf",
-  "credentialWorkers": "Werknemersverzekering"
+  "credentialWorkers": "Werknemersverzekering",
+  "errorTitle": "Er is iets misgegaan",
+  "errorLead": "Deze pagina kon niet worden geladen. Probeer het opnieuw of ga terug naar de marktplaats.",
+  "tryAgain": "Opnieuw proberen",
+  "officialContactsNav": "Officiële contacten"
 }

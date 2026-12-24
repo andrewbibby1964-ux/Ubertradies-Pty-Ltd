@@ -44,7 +44,7 @@ export function DemoSwitcher({ currentRole }: { currentRole?: string | null }) {
         <button
           key={item.role}
           type="button"
-          className={`btn ${currentRole === item.role ? "btn-forest" : "btn-ghost"} !py-1.5 !px-3 text-sm`}
+          className={`btn ${currentRole === item.role ? "btn-forest" : "btn-ghost"} text-sm`}
           onClick={() => switchRole(item.role)}
           disabled={busy !== null}
         >

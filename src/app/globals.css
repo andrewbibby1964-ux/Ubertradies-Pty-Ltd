@@ -52,7 +52,8 @@ body {
   border-radius: 0.6rem;
 }
 
-.skip-link:focus {
+.skip-link:focus,
+.skip-link:focus-visible {
   top: 0.75rem;
 }
 
@@ -69,8 +70,49 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid rgba(27, 94, 69, 0.55);
-  outline-offset: 2px;
+  outline: 3px solid #124233;
+  outline-offset: 3px;
+}
+
+.tap-target,
+.btn,
+.menu-toggle,
+.voice-guide-fab,
+.voice-guide-mic,
+.voice-guide-chip,
+.voice-guide-close,
+.site-nav-link,
+.contact-bar a,
+.footer-nav a,
+.partners-menu-item {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+}
+
+.site-nav-link,
+.contact-bar a,
+.footer-nav a {
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .btn:hover {
+    transform: none;
+  }
+
+  .voice-guide-pulse {
+    animation: none;
+  }
 }
 
 html[dir="rtl"] body {
@@ -275,7 +317,7 @@ a { color: inherit; }
 }
 
 .voice-guide-close {
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding: 0.45rem 0.8rem;
   white-space: nowrap;
   flex: 0 0 auto;
@@ -339,7 +381,7 @@ a { color: inherit; }
 }
 
 .voice-guide-chip {
-  min-height: 2.25rem;
+  min-height: 2.75rem;
   padding: 0.35rem 0.75rem;
   font-size: 0.85rem;
 }
