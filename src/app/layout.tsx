@@ -9,6 +9,7 @@ import { InstallAppBar } from "@/components/InstallAppBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SkipLink } from "@/components/SkipLink";
+import { VoiceGuide } from "@/components/VoiceGuide";
 import { CURRENCY_COOKIE, normalizeCurrency } from "@/lib/fx/currencies";
 import { getDailyFxRates } from "@/lib/fx/rates";
 import { LOCALE_COOKIE, localeMeta, normalizeLocale } from "@/lib/i18n/locales";
@@ -71,6 +72,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             <InstallAppBar />
             <main id="main-content">{children}</main>
             <SiteFooter />
+            <VoiceGuide />
             <SpeedInsights />
           </CurrencyProvider>
         </I18nProvider>
