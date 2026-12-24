@@ -1,4 +1,5 @@
 import { EntityBoundary } from "@/components/EntityBoundary";
+import { OfficialContacts } from "@/components/OfficialContacts";
 import { T } from "@/components/T";
 import {
   LEGAL_EFFECTIVE_DATE,
@@ -62,8 +63,10 @@ export default function TermsPage() {
           WorkSafe New Zealand.
         </p>
         <p>
-          Questions about these terms can be sent to {OPERATOR.contactEmail} or {OPERATOR.backupEmail}.
+          Questions about these terms can be sent to Enquiries on {OPERATOR.phone} or {OPERATOR.emails.enquiries}, or to
+          Administration at {OPERATOR.emails.admin}, or Administration & Operations at {OPERATOR.emails.operations}.
         </p>
+        <OfficialContacts />
       </div>
       <EntityBoundary />
     </div>

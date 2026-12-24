@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { OPERATOR, SECRETARY } from "@/lib/entity";
+import { OfficialContacts } from "./OfficialContacts";
 import { useI18n } from "./I18nProvider";
 
 export function SiteFooter() {
@@ -29,6 +30,7 @@ export function SiteFooter() {
           <Link href="/readiness">{t("trustTitle")}</Link>
           <Link href="/pathways">{t("navPathways")}</Link>
           <Link href="/secretary">{t("navSecretary")}</Link>
+          <Link href="/contact">{t("contactPageTitle")}</Link>
           <Link href="/legal-identification">{t("footerLegalId")}</Link>
           <Link href="/building-contracts">{t("footerContracts")}</Link>
           <Link href="/insurance">{t("footerInsurance")}</Link>
@@ -41,12 +43,7 @@ export function SiteFooter() {
           <Link href="/privacy">{t("footerPrivacy")}</Link>
           <Link href="/terms">{t("footerTerms")}</Link>
           <p className="muted leading-6">{t("footerLive")}</p>
-          <p className="muted leading-6">
-            <a href={`mailto:${OPERATOR.contactEmail}`}>{OPERATOR.contactEmail}</a>
-          </p>
-          <p className="muted leading-6">
-            {t("backupContact")}: <a href={`mailto:${OPERATOR.backupEmail}`}>{OPERATOR.backupEmail}</a>
-          </p>
+          <OfficialContacts compact />
           <p className="muted leading-6">
             {SECRETARY.displayName}: {SECRETARY.email}
           </p>
