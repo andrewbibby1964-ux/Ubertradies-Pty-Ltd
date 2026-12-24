@@ -65,7 +65,8 @@ describe("SEO metadata helpers", () => {
     assert.equal(OPERATOR.legalName, "UBERTRADIES PTY LTD");
     assert.equal(OPERATOR.abn, "72 702 459 256");
     assert.equal(OPERATOR.acn, "702 459 256");
-    assert.equal(OPERATOR.contactEmail, "ubertradies@gmail.com");
+    assert.equal(OPERATOR.contactEmail, "enquiries@ubertradies.org");
+    assert.equal(OPERATOR.phone, "+61 420 112 731");
     assert.doesNotMatch(seoSource, /structural1964@gmail.com/);
     assert.doesNotMatch(seoSource, /81 849 194 804/);
     assert.doesNotMatch(seoSource, /Structural Landscaping/);

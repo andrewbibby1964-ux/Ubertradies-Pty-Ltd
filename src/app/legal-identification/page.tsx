@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { EntityBoundary } from "@/components/EntityBoundary";
+import { OfficialContacts } from "@/components/OfficialContacts";
 import { T } from "@/components/T";
 import { OPERATOR, SECRETARY } from "@/lib/entity";
 import { pageMetadata } from "@/lib/seo";
@@ -33,12 +34,7 @@ export default function LegalIdentificationPage() {
             <T k="checkEntityOnAbr" vars={{ entity: OPERATOR.legalName }} />
           </a>
         </p>
-        <p>
-          <T k="operatorContact" />: <a href={`mailto:${OPERATOR.contactEmail}`}>{OPERATOR.contactEmail}</a>
-        </p>
-        <p>
-          <T k="backupContact" />: <a href={`mailto:${OPERATOR.backupEmail}`}>{OPERATOR.backupEmail}</a>
-        </p>
+        <OfficialContacts />
       </section>
       <section className="card p-6 mt-6 grid gap-3 leading-7">
         <h2 className="text-2xl">
