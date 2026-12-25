@@ -289,9 +289,10 @@ export function catalogSlugToSeoTrade(catalogSlug: string): SeoTradeLanding | un
   );
 }
 
-export function jobPostPath(options: { trade?: string | null; region?: string | null }): string {
+export function jobPostPath(options: { trade?: string | null; specialty?: string | null; region?: string | null }): string {
   const params = new URLSearchParams();
   if (options.trade) params.set("trade", options.trade);
+  if (options.specialty) params.set("specialty", options.specialty);
   if (options.region) params.set("region", options.region);
   const query = params.toString();
   return query ? `/jobs/new?${query}` : "/jobs/new";

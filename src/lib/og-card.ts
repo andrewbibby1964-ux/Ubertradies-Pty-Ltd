@@ -1,5 +1,6 @@
 import { OPERATOR } from "./entity";
 import { seoRegionLanding, seoTradeLanding } from "./seo-landings";
+import { specialtyBySlug } from "./specialties";
 
 export const OG_SIZE = { width: 1200, height: 630 } as const;
 export const OG_CONTENT_TYPE = "image/png";
@@ -40,11 +41,19 @@ export function promoteOgCard(): OgCardModel {
 
 export function tradeOgCard(slug: string): OgCardModel | null {
   const landing = seoTradeLanding(slug);
-  if (!landing) return null;
+  if (landing) {
+    return {
+      headline: landing.name,
+      kicker: "Trade guide",
+      alt: `${landing.name} on ${OG_SITE} — ${OG_TAGLINE}`,
+    };
+  }
+  const specialty = specialtyBySlug(slug);
+  if (!specialty) return null;
   return {
-    headline: landing.name,
+    headline: specialty.name,
     kicker: "Trade guide",
-    alt: `${landing.name} on ${OG_SITE} — ${OG_TAGLINE}`,
+    alt: `${specialty.name} on ${OG_SITE} — ${OG_TAGLINE}`,
   };
 }
 

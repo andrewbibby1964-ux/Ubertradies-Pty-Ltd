@@ -9,6 +9,7 @@ import {
   tradiesDirectoryPath,
 } from "@/lib/seo";
 import { SEO_REGION_LANDINGS, SEO_TRADE_LANDINGS, seoRegionPath, seoTradePath } from "@/lib/seo-landings";
+import { SPECIALTIES, specialtyPath } from "@/lib/specialties";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date(SITE_LAST_MODIFIED);
@@ -23,6 +24,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified,
     changeFrequency: "weekly",
     priority: 0.75,
+  }));
+  const specialtyEntries: MetadataRoute.Sitemap = SPECIALTIES.filter(
+    (item) => !SEO_TRADE_LANDINGS.some((landing) => landing.slug === item.slug),
+  ).map((item) => ({
+    url: `${SITE_URL}${specialtyPath(item.slug)}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.7,
   }));
   const seoRegionEntries: MetadataRoute.Sitemap = SEO_REGION_LANDINGS.map((landing) => ({
     url: `${SITE_URL}${seoRegionPath(landing.slug)}`,
@@ -71,6 +80,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...staticEntries,
     ...seoTradeEntries,
+    ...specialtyEntries,
     ...seoRegionEntries,
     ...tradeEntries,
     ...countryEntries,
