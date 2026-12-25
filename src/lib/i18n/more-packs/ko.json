@@ -611,5 +611,16 @@
   "leadPackBuyerDiscountNote": "리드 팩을 구매한 사람은 30분 우선 시간과 견적 우선순위에 더해, 게시된 리드당 결제 가격보다 10% 낮은 리드 견적을 받습니다.",
   "payPerLeadGuidePackRate": "리드 팩 보유자 요금(10% 할인, GST 별도)",
   "payPerLeadStandardLabel": "표준",
-  "payPerLeadMajorLabel": "대형"
+  "payPerLeadMajorLabel": "대형",
+  "openJobsTitle": "전 세계 열린 일자리",
+  "openJobsLead": "어떤 도시, 국가 또는 원격 위치에 등록된 합법적인 일을 살펴보세요. 고객 이름과 연락처는 비공개로 유지됩니다. 선택한 일에 견적하려면 제공자로 로그인하세요.",
+  "openJobsEmpty": "이 필터와 맞는 열린 일이 아직 없습니다.",
+  "openJobsFilterCountry": "국가로 필터",
+  "viewOpenJob": "일 보기",
+  "signInToQuote": "견적하려면 로그인",
+  "publicJobLead": "이 일의 공개 목록입니다. 고객 이름, 이메일, 전화번호는 비공개로 유지됩니다.",
+  "publicJobMissing": "이 일은 열려 있지 않습니다.",
+  "couldNotLoadJobs": "열린 일을 불러오지 못했습니다.",
+  "loadingOpenJobs": "열린 일을 불러오는 중…",
+  "browseOpenJobs": "열린 일 둘러보기"
 }

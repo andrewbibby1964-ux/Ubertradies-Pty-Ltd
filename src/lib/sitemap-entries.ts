@@ -16,7 +16,7 @@ export async function buildSitemapEntries(): Promise<SitemapXmlEntry[]> {
   const staticEntries: SitemapXmlEntry[] = PUBLIC_SITEMAP_PATHS.map((path) => ({
     url: path === "/" ? SITE_URL : `${SITE_URL}${path}`,
     lastModified,
-    changeFrequency: path === "/" || path === "/tradies" || path === "/jobs/new" ? "daily" : "weekly",
+    changeFrequency: path === "/" || path === "/tradies" || path === "/jobs" || path === "/jobs/new" ? "daily" : "weekly",
     priority: SITEMAP_PRIORITIES[path],
   }));
   const seoTradeEntries: SitemapXmlEntry[] = SEO_TRADE_LANDINGS.map((landing) => ({

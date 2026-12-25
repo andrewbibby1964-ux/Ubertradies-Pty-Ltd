@@ -611,5 +611,16 @@
   "leadPackBuyerDiscountNote": "Wer ein Lead-Paket kauft, erhält Lead-Angebote 10 % günstiger als den angegebenen Preis pro Lead, zusätzlich zum 30-minütigen Vorrangfenster und Angebotsvorrang.",
   "payPerLeadGuidePackRate": "Preis für Paketkäufer (10 % weniger, ohne GST)",
   "payPerLeadStandardLabel": "Standard",
-  "payPerLeadMajorLabel": "groß"
+  "payPerLeadMajorLabel": "groß",
+  "openJobsTitle": "Offene Aufträge weltweit",
+  "openJobsLead": "Durchsuchen Sie rechtmäßige Arbeiten in jeder Stadt, jedem Land oder an einem entfernten Ort. Namen und Kontaktdaten der Kunden bleiben privat. Melden Sie sich als Anbieter an, um die gewählten Aufträge anzubieten.",
+  "openJobsEmpty": "Noch keine offenen Aufträge entsprechen diesen Filtern.",
+  "openJobsFilterCountry": "Nach Land filtern",
+  "viewOpenJob": "Auftrag ansehen",
+  "signInToQuote": "Anmelden, um anzubieten",
+  "publicJobLead": "Dies ist eine öffentliche Auflistung der Arbeit. Namen, E-Mails und Telefonnummern der Kunden bleiben privat.",
+  "publicJobMissing": "Dieser Auftrag ist nicht offen.",
+  "couldNotLoadJobs": "Offene Aufträge konnten nicht geladen werden.",
+  "loadingOpenJobs": "Offene Aufträge werden geladen…",
+  "browseOpenJobs": "Offene Aufträge durchsuchen"
 }

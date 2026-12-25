@@ -611,5 +611,16 @@
   "leadPackBuyerDiscountNote": "Ai mua gói lead sẽ nhận báo giá lead thấp hơn 10% so với giá trả theo lead đã công bố, ngoài cửa sổ ưu tiên 30 phút và ưu tiên báo giá.",
   "payPerLeadGuidePackRate": "Giá dành cho người giữ gói lead (thấp hơn 10%, chưa gồm GST)",
   "payPerLeadStandardLabel": "tiêu chuẩn",
-  "payPerLeadMajorLabel": "lớn"
+  "payPerLeadMajorLabel": "lớn",
+  "openJobsTitle": "Việc làm đang mở trên toàn thế giới",
+  "openJobsLead": "Xem việc làm hợp pháp được đăng ở bất kỳ thành phố, quốc gia hoặc địa điểm từ xa nào. Tên và thông tin liên hệ của khách hàng được giữ riêng tư. Đăng nhập với tư cách nhà cung cấp để báo giá những việc bạn chọn.",
+  "openJobsEmpty": "Chưa có việc đang mở nào khớp với các bộ lọc này.",
+  "openJobsFilterCountry": "Lọc theo quốc gia",
+  "viewOpenJob": "Xem việc",
+  "signInToQuote": "Đăng nhập để báo giá",
+  "publicJobLead": "Đây là danh sách công khai của công việc. Tên, email và số điện thoại của khách hàng được giữ riêng tư.",
+  "publicJobMissing": "Việc này không còn mở.",
+  "couldNotLoadJobs": "Không thể tải các việc đang mở.",
+  "loadingOpenJobs": "Đang tải việc đang mở…",
+  "browseOpenJobs": "Xem việc đang mở"
 }

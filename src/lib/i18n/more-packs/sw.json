@@ -611,5 +611,16 @@
   "leadPackBuyerDiscountNote": "Yeyote anayenunua pakiti ya lead hupata nukuu za lead kwa bei ya chini kwa 10% kuliko bei iliyotangazwa ya kulipa kwa kila lead, pamoja na dirisha la kipaumbele la dakika 30 na kipaumbele cha nukuu.",
   "payPerLeadGuidePackRate": "Kiwango cha mwenye pakiti ya lead (chini kwa 10%, bila GST)",
   "payPerLeadStandardLabel": "kawaida",
-  "payPerLeadMajorLabel": "kubwa"
+  "payPerLeadMajorLabel": "kubwa",
+  "openJobsTitle": "Kazi zilizo wazi duniani kote",
+  "openJobsLead": "Vinjari kazi halali zilizoorodheshwa katika jiji, nchi, au eneo la mbali lolote. Majina na maelezo ya mawasiliano ya wateja yanabaki faragha. Ingia kama mtoa huduma ili kunukuu kazi unazochagua.",
+  "openJobsEmpty": "Hakuna kazi zilizo wazi zinazolingana na vichujio hivi bado.",
+  "openJobsFilterCountry": "Chuja kwa nchi",
+  "viewOpenJob": "Tazama kazi",
+  "signInToQuote": "Ingia ili kunukuu",
+  "publicJobLead": "Hii ni orodha ya umma ya kazi. Majina, barua pepe na simu za wateja zinabaki faragha.",
+  "publicJobMissing": "Kazi hii haijafunguliwa.",
+  "couldNotLoadJobs": "Imeshindikana kupakia kazi zilizo wazi.",
+  "loadingOpenJobs": "Inapakia kazi zilizo wazi…",
+  "browseOpenJobs": "Vinjari kazi zilizo wazi"
 }

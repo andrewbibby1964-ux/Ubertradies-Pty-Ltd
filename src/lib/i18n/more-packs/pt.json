@@ -611,5 +611,16 @@
   "leadPackBuyerDiscountNote": "Quem compra um pacote de contactos obtém orçamentos de contactos 10% mais baratos do que o preço anunciado de pagamento por contacto, além da janela de prioridade de 30 minutos e da prioridade de orçamento.",
   "payPerLeadGuidePackRate": "Tarifa para detentores de pacote (10% menos, sem GST)",
   "payPerLeadStandardLabel": "padrão",
-  "payPerLeadMajorLabel": "maior"
+  "payPerLeadMajorLabel": "maior",
+  "openJobsTitle": "Trabalhos abertos em todo o mundo",
+  "openJobsLead": "Veja trabalhos lícitos publicados em qualquer cidade, país ou local remoto. Os nomes e contactos dos clientes permanecem privados. Inicie sessão como prestador para orçamentar os trabalhos que escolher.",
+  "openJobsEmpty": "Ainda não há trabalhos abertos que correspondam a estes filtros.",
+  "openJobsFilterCountry": "Filtrar por país",
+  "viewOpenJob": "Ver trabalho",
+  "signInToQuote": "Iniciar sessão para orçamentar",
+  "publicJobLead": "Este é um anúncio público do trabalho. Nomes, emails e telefones dos clientes permanecem privados.",
+  "publicJobMissing": "Este trabalho não está aberto.",
+  "couldNotLoadJobs": "Não foi possível carregar os trabalhos abertos.",
+  "loadingOpenJobs": "A carregar trabalhos abertos…",
+  "browseOpenJobs": "Ver trabalhos abertos"
 }

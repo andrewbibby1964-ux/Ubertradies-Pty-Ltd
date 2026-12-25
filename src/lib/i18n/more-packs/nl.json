@@ -611,5 +611,16 @@
   "leadPackBuyerDiscountNote": "Iedereen die een leadpakket koopt, krijgt leadoffertes 10% goedkoper dan de gepubliceerde prijs voor betalen per lead, naast het voorrangsvenster van 30 minuten en offertevoorrang.",
   "payPerLeadGuidePackRate": "Tarief voor pakkethouders (10% minder, excl. GST)",
   "payPerLeadStandardLabel": "standaard",
-  "payPerLeadMajorLabel": "groot"
+  "payPerLeadMajorLabel": "groot",
+  "openJobsTitle": "Openstaande klussen wereldwijd",
+  "openJobsLead": "Bekijk rechtmatig werk in elke stad, elk land of op een externe locatie. Namen en contactgegevens van klanten blijven privé. Meld u aan als aanbieder om te offreren op de klussen die u kiest.",
+  "openJobsEmpty": "Er zijn nog geen openstaande klussen die bij deze filters passen.",
+  "openJobsFilterCountry": "Filteren op land",
+  "viewOpenJob": "Klus bekijken",
+  "signInToQuote": "Aanmelden om te offreren",
+  "publicJobLead": "Dit is een openbare vermelding van het werk. Namen, e-mails en telefoonnummers van klanten blijven privé.",
+  "publicJobMissing": "Deze klus is niet open.",
+  "couldNotLoadJobs": "Openstaande klussen konden niet worden geladen.",
+  "loadingOpenJobs": "Openstaande klussen laden…",
+  "browseOpenJobs": "Openstaande klussen bekijken"
 }

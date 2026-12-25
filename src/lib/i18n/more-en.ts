@@ -682,6 +682,19 @@ export const moreEn = {
   payPerLeadMajorLabel: "major",
   payPerLeadGuideNote:
     "Credit-pack holders (Annual Unlimited A$1,200 + GST/12 months or monthly Lite/Starter/Advanced/Premium/Platinum packs, all with unlimited postcodes) get the first 30-minute priority window and quote priority. After that, unclaimed leads open to pay-per-lead at these published category rates. Any open job with no quotes after 7 days scales down by 1 credit per day until free.",
+  openJobsTitle: "Open jobs worldwide",
+  openJobsLead:
+    "Browse lawful work listed in any city, country, or remote location. Customer names and contact details stay private. Sign in as a provider to quote the jobs you choose.",
+  openJobsEmpty: "No open jobs match these filters yet.",
+  openJobsFilterCountry: "Filter by country",
+  viewOpenJob: "View job",
+  signInToQuote: "Sign in to quote",
+  publicJobLead:
+    "This is a public listing of the work. Customer names, emails, and phone numbers stay private.",
+  publicJobMissing: "This job is not open.",
+  couldNotLoadJobs: "Could not load open jobs.",
+  loadingOpenJobs: "Loading open jobs…",
+  browseOpenJobs: "Browse open jobs",
 } as const;
 
 export type MoreMessageKey = keyof typeof moreEn;

@@ -611,5 +611,16 @@
   "leadPackBuyerDiscountNote": "Chiunque acquisti un pacchetto di contatti ottiene preventivi di contatto il 10% in meno rispetto al prezzo pubblicato di pagamento per contatto, oltre alla finestra di priorità di 30 minuti e alla priorità di preventivo.",
   "payPerLeadGuidePackRate": "Tariffa per titolari di pacchetto (10% in meno, GST esclusa)",
   "payPerLeadStandardLabel": "standard",
-  "payPerLeadMajorLabel": "maggiore"
+  "payPerLeadMajorLabel": "maggiore",
+  "openJobsTitle": "Lavori aperti in tutto il mondo",
+  "openJobsLead": "Sfoglia i lavori leciti pubblicati in qualsiasi città, paese o località remota. Nomi e recapiti dei clienti restano privati. Accedi come fornitore per preventivare i lavori che scegli.",
+  "openJobsEmpty": "Nessun lavoro aperto corrisponde ancora a questi filtri.",
+  "openJobsFilterCountry": "Filtra per paese",
+  "viewOpenJob": "Vedi lavoro",
+  "signInToQuote": "Accedi per preventivare",
+  "publicJobLead": "Questo è un annuncio pubblico del lavoro. Nomi, email e telefoni dei clienti restano privati.",
+  "publicJobMissing": "Questo lavoro non è aperto.",
+  "couldNotLoadJobs": "Impossibile caricare i lavori aperti.",
+  "loadingOpenJobs": "Caricamento dei lavori aperti…",
+  "browseOpenJobs": "Sfoglia i lavori aperti"
 }
