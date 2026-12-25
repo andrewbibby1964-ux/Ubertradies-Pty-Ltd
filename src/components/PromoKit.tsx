@@ -24,9 +24,8 @@ export function PromoKit() {
       <ShareUberTradies />
       <section aria-labelledby="promo-kit-title">
         <h2 id="promo-kit-title" className="text-3xl">
-          {t("promoKitTitle")}
+          {t("promoAnnouncementsTitle")}
         </h2>
-        <p className="muted mt-2 leading-7">{t("promoKitLead")}</p>
         <div className="grid gap-4 mt-6">
           {ANNOUNCEMENTS.map((item) => (
             <article key={item.title} className="card p-6">

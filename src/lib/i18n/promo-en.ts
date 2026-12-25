@@ -36,6 +36,7 @@ export const promoEn = {
   seoRegionLead: "{summary}",
   footerPromote: "Free promotion kit",
   promoKitTitle: "Free Worldwide Promotion & Media Kit",
+  promoAnnouncementsTitle: "Ready-to-copy announcements",
   promoKitLead:
     "Copy a ready announcement for community radio, local papers, social groups, noticeboards, or LinkedIn. Print the QR flyer for hardware stores, community boards, TAFE and trade schools, and real estate offices. Every notice uses UBERTRADIES PTY LTD, ABN 72 702 459 256, ACN 702 459 256, https://ubertradies.site, +61 420 112 731, and enquiries@ubertradies.org.",
   promoCopy: "Copy",
