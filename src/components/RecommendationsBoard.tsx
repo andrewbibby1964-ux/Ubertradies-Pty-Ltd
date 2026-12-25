@@ -66,9 +66,15 @@ export function RecommendationsBoard({ compact = false }: { compact?: boolean })
   return (
     <section className={compact ? "shell py-8" : "grid gap-6"} aria-labelledby="recommendations-heading">
       <div>
-        <h2 id="recommendations-heading" className="text-3xl">
-          {t("recommendationsTitle")}
-        </h2>
+        {compact ? (
+          <h2 id="recommendations-heading" className="text-3xl">
+            {t("recommendationsTitle")}
+          </h2>
+        ) : (
+          <h1 id="recommendations-heading" className="text-4xl">
+            {t("recommendationsTitle")}
+          </h1>
+        )}
         <p className="muted mt-2 max-w-3xl leading-7">{t("recommendationsLead")}</p>
       </div>
       <div className="grid gap-4">

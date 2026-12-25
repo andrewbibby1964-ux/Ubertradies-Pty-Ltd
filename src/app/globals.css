@@ -119,6 +119,12 @@ html[dir="rtl"] body {
   text-align: right;
 }
 
+a[href^="tel:"],
+.ltr-isolate {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
 h1, h2, h3, .display {
   font-family: var(--font-fraunces), Georgia, serif;
 }
@@ -201,6 +207,15 @@ a { color: inherit; }
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--ink-soft);
+}
+
+.input,
+select.input,
+textarea.input,
+.field,
+.privacy-consent,
+.auth-form .input {
+  scroll-margin-top: 12.5rem;
 }
 
 .input, select.input, textarea.input {
@@ -304,6 +319,22 @@ a { color: inherit; }
 
   .specialty-letter-section {
     scroll-margin-top: 11.5rem;
+  }
+
+  .contact-bar .contact-extra,
+  .contact-bar a.contact-extra {
+    display: none;
+  }
+
+  .privacy-notice {
+    padding: 0.65rem 0.85rem calc(0.65rem + env(safe-area-inset-bottom));
+    padding-inline-end: 4.75rem;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .privacy-notice-copy {
+    font-size: 0.85rem;
+    line-height: 1.4;
   }
 }
 
@@ -482,9 +513,9 @@ a { color: inherit; }
 }
 
 .privacy-consent input {
-  width: 1.25rem;
-  height: 1.25rem;
-  margin-top: 0.2rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.15rem;
   flex: 0 0 auto;
   accent-color: var(--forest);
 }

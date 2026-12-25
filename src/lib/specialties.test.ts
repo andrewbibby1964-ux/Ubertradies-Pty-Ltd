@@ -26,7 +26,7 @@ import {
   specialtyRegisterPath,
 } from "./specialties.ts";
 
-const sitemapSource = readFileSync(new URL("../app/sitemap.ts", import.meta.url), "utf8");
+const sitemapSource = readFileSync(new URL("./sitemap-entries.ts", import.meta.url), "utf8");
 const tradesPageSource = readFileSync(new URL("../app/trades/page.tsx", import.meta.url), "utf8");
 const categoriesPageSource = readFileSync(new URL("../app/categories/page.tsx", import.meta.url), "utf8");
 const pathwaysPageSource = readFileSync(new URL("../app/pathways/page.tsx", import.meta.url), "utf8");
