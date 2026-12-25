@@ -682,9 +682,9 @@ export const moreEn = {
   payPerLeadMajorLabel: "major",
   payPerLeadGuideNote:
     "Credit-pack holders (Annual Unlimited A$1,200 + GST/12 months or monthly Lite/Starter/Advanced/Premium/Platinum packs, all with unlimited postcodes) get the first 30-minute priority window and quote priority. After that, unclaimed leads open to pay-per-lead at these published category rates. Any open job with no quotes after 7 days scales down by 1 credit per day until free.",
-  legalReviewStatus: "Currently under legal review",
+  legalReviewStatus: "Currently under Australian and international legal review by an international legal firm",
   legalReviewNotice:
-    "Notice: ubertradies.site is currently under legal review. Platform terms, policies, and features may be updated as part of this review.",
+    "Notice: ubertradies.site is currently under Australian and international legal review by an international legal firm. Platform terms, policies, and features may be updated as part of this review.",
   verifySectionTitle: "What Uber Tradies Can & Cannot Verify",
   verifySectionLead:
     "Uber Tradies can review operator documents and publicly searchable registers. Customers must still verify live cover, identity, and current suitability before hiring.",

@@ -175,8 +175,8 @@ describe("Compliance, pricing, and language coverage", () => {
   });
 
   it("publishes a site-wide legal review notice on the banner, footer, and legal pages", () => {
-    assert.match(moreEn.legalReviewStatus, /Currently under legal review/);
-    assert.match(moreEn.legalReviewNotice, /ubertradies\.site is currently under legal review/);
+    assert.match(moreEn.legalReviewStatus, /Australian and international legal review by an international legal firm/);
+    assert.match(moreEn.legalReviewNotice, /ubertradies\.site is currently under Australian and international legal review by an international legal firm/);
     assert.match(layout, /LegalReviewNotice/);
     assert.match(layout, /<ContactBar \/>[\s\S]*<LegalReviewNotice \/>[\s\S]*<SiteHeader \/>/);
     assert.match(legalReviewNotice, /role="status"/);
