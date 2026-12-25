@@ -27,12 +27,10 @@ from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 DEFAULT_URL = "https://ubertradies.site/"
-# The custom domain currently redirects to this exact Manus deployment alias.
-# Keep this allowlist explicit; do not allow arbitrary *.manus.space hosts.
+# Keep this allowlist explicit so smoke tests only accept the live hosts.
 DEFAULT_HOSTS = {
     "ubertradies.site",
     "www.ubertradies.site",
-    "ubertradies-pcrm9hzf.manus.space",
 }
 USER_AGENT = "ubertradies-https-smoke-test/1.0"
 
