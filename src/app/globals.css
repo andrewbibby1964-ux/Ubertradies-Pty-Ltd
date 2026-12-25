@@ -262,11 +262,24 @@ a { color: inherit; }
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
-  position: sticky;
-  top: 0.5rem;
-  z-index: 20;
-  background: color-mix(in srgb, var(--paper) 92%, white);
   padding: 0.5rem 0;
+}
+
+.specialty-letter-section {
+  scroll-margin-top: 12rem;
+}
+
+@media (max-width: 639px) {
+  .az-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.75rem;
+  }
+
+  .specialty-letter-section {
+    scroll-margin-top: 11.5rem;
+  }
 }
 
 .az-letter {

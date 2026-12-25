@@ -8,6 +8,7 @@ import { getDictionary } from "./i18n/dictionaries.ts";
 import { SEO_TRADE_SLUGS, seoTradeLanding } from "./seo-landings.ts";
 import {
   SPECIALTIES,
+  SPECIALTY_LETTERS,
   SPECIALTY_SLUGS,
   TRADE_LANDING_SLUGS,
   relatedSpecialties,
@@ -85,6 +86,7 @@ describe("A-Z specialty catalog", () => {
     assert.equal(searchSpecialties("waterproof").some((item) => item.slug === "waterproofing"), true);
     assert.equal(searchSpecialties("Plumbing").some((item) => item.slug === "plumber"), true);
     assert.equal(searchSpecialties("ndis").length >= 3, true);
+    assert.equal(SPECIALTY_LETTERS.join(""), "ABCDEFGHIJKLMNOPQRSTUVWXYZ");
   });
 
   it("resolves specialty and trade query params onto parent categories", () => {

@@ -224,7 +224,7 @@ export function specialtyLetter(name: string): string {
   return /[A-Z]/.test(letter) ? letter : "#";
 }
 
-export const SPECIALTY_LETTERS = [...new Set(SPECIALTIES.map((item) => specialtyLetter(item.name)))].sort();
+export const SPECIALTY_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
 export function specialtiesGroupedByLetter(items: readonly Specialty[] = SPECIALTIES): { letter: string; items: Specialty[] }[] {
   const groups = new Map<string, Specialty[]>();

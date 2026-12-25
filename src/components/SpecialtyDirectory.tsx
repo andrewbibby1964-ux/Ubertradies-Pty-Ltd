@@ -56,7 +56,7 @@ export function SpecialtyDirectory() {
         <p className="notice mt-6">{t("specialtyNoResults")}</p>
       ) : (
         groups.map((group) => (
-          <section key={group.letter} id={`specialty-letter-${group.letter}`} className="mt-8">
+          <section key={group.letter} id={`specialty-letter-${group.letter}`} className="specialty-letter-section mt-8">
             <h3 className="text-xl">{group.letter}</h3>
             <div className="grid-cards mt-3">
               {group.items.map((item) => (
