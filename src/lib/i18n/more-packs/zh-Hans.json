@@ -611,5 +611,16 @@
   "leadPackBuyerDiscountNote": "凡购买线索包的用户，除 30 分钟优先窗口和报价优先外，线索报价可比公布的按线索付费价格低 10%。",
   "payPerLeadGuidePackRate": "线索包持有者价格（低 10%，不含 GST）",
   "payPerLeadStandardLabel": "标准",
-  "payPerLeadMajorLabel": "大型"
+  "payPerLeadMajorLabel": "大型",
+  "openJobsTitle": "全球开放工作",
+  "openJobsLead": "浏览任何城市、国家或远程地点发布的合法工作。客户姓名和联系方式保持私密。以服务商身份登录后，可为您选择的工作报价。",
+  "openJobsEmpty": "目前没有符合这些筛选条件的开放工作。",
+  "openJobsFilterCountry": "按国家筛选",
+  "viewOpenJob": "查看工作",
+  "signInToQuote": "登录后报价",
+  "publicJobLead": "这是该工作的公开列表。客户姓名、电子邮件和电话保持私密。",
+  "publicJobMissing": "该工作未开放。",
+  "couldNotLoadJobs": "无法加载开放工作。",
+  "loadingOpenJobs": "正在加载开放工作…",
+  "browseOpenJobs": "浏览开放工作"
 }

@@ -611,5 +611,16 @@
   "leadPackBuyerDiscountNote": "جو بھی لیڈ پیک خریدتا ہے اسے 30 منٹ کی ترجیحی ونڈو اور نرخ کی ترجیح کے علاوہ اشتہاری فی لیڈ ادائیگی قیمت سے 10% کم پر لیڈ نرخ ملتے ہیں۔",
   "payPerLeadGuidePackRate": "لیڈ پیک ہولڈر نرخ (10% کم، GST کے بغیر)",
   "payPerLeadStandardLabel": "معیاری",
-  "payPerLeadMajorLabel": "بڑا"
+  "payPerLeadMajorLabel": "بڑا",
+  "openJobsTitle": "دنیا بھر میں کھلے کام",
+  "openJobsLead": "کسی بھی شہر، ملک یا دور مقام پر درج جائز کام دیکھیں۔ گاہک کے نام اور رابطے کی تفصیلات نجی رہتی ہیں۔ منتخب کاموں کا نرخ دینے کے لیے فراہم کنندہ کے طور پر سائن ان کریں۔",
+  "openJobsEmpty": "ان فلٹرز سے مماثل کوئی کھلا کام ابھی نہیں ہے۔",
+  "openJobsFilterCountry": "ملک کے مطابق فلٹر کریں",
+  "viewOpenJob": "کام دیکھیں",
+  "signInToQuote": "نرخ دینے کے لیے سائن ان کریں",
+  "publicJobLead": "یہ کام کی عوامی فہرست ہے۔ گاہک کے نام، ای میل اور فون نجی رہتے ہیں۔",
+  "publicJobMissing": "یہ کام کھلا نہیں ہے۔",
+  "couldNotLoadJobs": "کھلے کام لوڈ نہیں ہو سکے۔",
+  "loadingOpenJobs": "کھلے کام لوڈ ہو رہے ہیں…",
+  "browseOpenJobs": "کھلے کام دیکھیں"
 }

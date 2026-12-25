@@ -611,5 +611,16 @@
   "leadPackBuyerDiscountNote": "リードパックを購入した人は、30分の優先枠と見積優先に加えて、公開されているリードごと支払い価格より10%安いリード見積を受けられます。",
   "payPerLeadGuidePackRate": "リードパック保有者料金（10%引き、GST別）",
   "payPerLeadStandardLabel": "標準",
-  "payPerLeadMajorLabel": "大型"
+  "payPerLeadMajorLabel": "大型",
+  "openJobsTitle": "世界の公開中の仕事",
+  "openJobsLead": "どの都市、国、遠隔地でも掲載された合法な仕事を閲覧できます。顧客の氏名と連絡先は非公開のままです。選んだ仕事に見積もるには、提供者としてサインインしてください。",
+  "openJobsEmpty": "これらの条件に合う公開中の仕事はまだありません。",
+  "openJobsFilterCountry": "国で絞り込む",
+  "viewOpenJob": "仕事を見る",
+  "signInToQuote": "見積もるにはサインイン",
+  "publicJobLead": "これは仕事の公開掲載です。顧客の氏名、メール、電話番号は非公開のままです。",
+  "publicJobMissing": "この仕事は公開されていません。",
+  "couldNotLoadJobs": "公開中の仕事を読み込めませんでした。",
+  "loadingOpenJobs": "公開中の仕事を読み込んでいます…",
+  "browseOpenJobs": "公開中の仕事を見る"
 }

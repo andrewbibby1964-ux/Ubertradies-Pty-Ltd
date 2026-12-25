@@ -69,6 +69,9 @@ describe("Full-site dictionaries", () => {
       "sendRequest",
       "postJob",
       "listSkillOrBusiness",
+      "browseOpenJobs",
+      "viewOpenJob",
+      "signInToQuote",
     ] as const;
     for (const locale of LOCALES) {
       if (locale.code === "en") continue;

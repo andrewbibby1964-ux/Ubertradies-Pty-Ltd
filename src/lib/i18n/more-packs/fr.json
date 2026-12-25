@@ -611,5 +611,16 @@
   "leadPackBuyerDiscountNote": "Toute personne qui achète un pack de contacts obtient des devis de contacts 10 % moins chers que le prix annoncé de paiement par contact, en plus de la fenêtre de priorité de 30 minutes et de la priorité de devis.",
   "payPerLeadGuidePackRate": "Tarif détenteur de pack (10 % de moins, hors GST)",
   "payPerLeadStandardLabel": "standard",
-  "payPerLeadMajorLabel": "majeur"
+  "payPerLeadMajorLabel": "majeur",
+  "openJobsTitle": "Offres d’emploi ouvertes dans le monde",
+  "openJobsLead": "Parcourez les travaux licites publiés dans n’importe quelle ville, pays ou lieu à distance. Les noms et coordonnées des clients restent privés. Connectez-vous en tant que prestataire pour chiffrer les offres de votre choix.",
+  "openJobsEmpty": "Aucune offre ouverte ne correspond encore à ces filtres.",
+  "openJobsFilterCountry": "Filtrer par pays",
+  "viewOpenJob": "Voir l’offre",
+  "signInToQuote": "Se connecter pour chiffrer",
+  "publicJobLead": "Ceci est une annonce publique du travail. Les noms, e-mails et téléphones des clients restent privés.",
+  "publicJobMissing": "Cette offre n’est pas ouverte.",
+  "couldNotLoadJobs": "Impossible de charger les offres ouvertes.",
+  "loadingOpenJobs": "Chargement des offres ouvertes…",
+  "browseOpenJobs": "Parcourir les offres ouvertes"
 }

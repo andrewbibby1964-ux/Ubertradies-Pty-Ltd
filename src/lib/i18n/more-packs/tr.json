@@ -611,5 +611,16 @@
   "leadPackBuyerDiscountNote": "Lead paketi satın alan herkes, 30 dakikalık öncelik penceresi ve teklif önceliğine ek olarak, ilan edilen lead başına ödeme fiyatından %10 daha düşük lead teklifleri alır.",
   "payPerLeadGuidePackRate": "Paket sahibi ücreti (%10 daha az, GST hariç)",
   "payPerLeadStandardLabel": "standart",
-  "payPerLeadMajorLabel": "büyük"
+  "payPerLeadMajorLabel": "büyük",
+  "openJobsTitle": "Dünya genelinde açık işler",
+  "openJobsLead": "Herhangi bir şehir, ülke veya uzaktan konumda yayımlanan yasal işlere bakın. Müşteri adları ve iletişim bilgileri gizli kalır. Seçtiğiniz işlere teklif vermek için sağlayıcı olarak giriş yapın.",
+  "openJobsEmpty": "Bu filtrelere uyan açık iş henüz yok.",
+  "openJobsFilterCountry": "Ülkeye göre filtrele",
+  "viewOpenJob": "İşi görüntüle",
+  "signInToQuote": "Teklif vermek için giriş yap",
+  "publicJobLead": "Bu, işin herkese açık bir listesidir. Müşteri adları, e-postaları ve telefonları gizli kalır.",
+  "publicJobMissing": "Bu iş açık değil.",
+  "couldNotLoadJobs": "Açık işler yüklenemedi.",
+  "loadingOpenJobs": "Açık işler yükleniyor…",
+  "browseOpenJobs": "Açık işlere göz at"
 }

@@ -48,6 +48,7 @@ export const HTML_LANGUAGES = LOCALES.map((locale) => locale.htmlLang);
 export const PUBLIC_SITEMAP_PATHS = [
   "/",
   "/tradies",
+  "/jobs",
   "/categories",
   "/advertise",
   "/promote",
@@ -76,6 +77,7 @@ export const PUBLIC_SITEMAP_PATHS = [
 export const SITEMAP_PRIORITIES: Record<(typeof PUBLIC_SITEMAP_PATHS)[number], number> = {
   "/": 1,
   "/tradies": 0.9,
+  "/jobs": 0.9,
   "/jobs/new": 0.9,
   "/register": 0.85,
   "/how-it-works": 0.85,

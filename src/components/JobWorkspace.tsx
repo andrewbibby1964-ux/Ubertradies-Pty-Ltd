@@ -186,9 +186,20 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
     return (
       <div className="shell py-10">
         <p className="notice">{error}</p>
-        <Link href="/login" className="btn btn-primary mt-4">
-          {t("formSignIn")}
-        </Link>
+        {me || operator ? (
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Link href="/jobs" className="btn btn-primary">
+              {t("browseOpenJobs")}
+            </Link>
+            <Link href={me?.role === "tradie" ? "/tradie/jobs" : "/dashboard"} className="btn btn-ghost">
+              {me?.role === "tradie" ? t("matchingOpenJobs") : t("navDashboard")}
+            </Link>
+          </div>
+        ) : (
+          <Link href="/login" className="btn btn-primary mt-4">
+            {t("formSignIn")}
+          </Link>
+        )}
       </div>
     );
   }
