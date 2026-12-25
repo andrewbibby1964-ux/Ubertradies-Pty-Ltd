@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { AdCampaignPack } from "@/components/AdCampaignPack";
+import { CampaignBuilder } from "@/components/CampaignBuilder";
 import { PromoKit } from "@/components/PromoKit";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
@@ -14,7 +16,7 @@ export const metadata = pageMetadata({
 
 export default function PromotePage() {
   return (
-    <div className="shell py-10 pb-24 max-w-3xl">
+    <div className="shell py-10 pb-24 max-w-5xl">
       <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Promote", path: "/promote" }]} />
       <h1 className="text-4xl">
         <T k="promoKitTitle" />
@@ -36,8 +38,10 @@ export default function PromotePage() {
           <T k="seoRegisterWork" />
         </Link>
       </div>
-      <div className="mt-8">
+      <div className="mt-8 grid gap-8">
         <PromoKit />
+        <CampaignBuilder />
+        <AdCampaignPack />
       </div>
     </div>
   );

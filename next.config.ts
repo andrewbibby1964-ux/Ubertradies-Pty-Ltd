@@ -34,7 +34,7 @@ const staticCacheHeaders = [
 const nextConfig: NextConfig = {
   serverExternalPackages: ["@electric-sql/pglite", "pg", "bcryptjs"],
   outputFileTracingIncludes: {
-    "/*": ["./migrations/*.sql"],
+    "/*": ["./migrations/*.sql", "./src/fonts/*.ttf"],
   },
   async headers() {
     return [
