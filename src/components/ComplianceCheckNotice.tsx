@@ -7,7 +7,7 @@ export function ComplianceCheckNotice() {
       <T k="operatorDocumentCheckNote" />{" "}
       <T k="confirmLicencesNote" />{" "}
       <Link href="/safety">
-        <T k="navSafety" />
+        <T k="safetyDetailsLink" />
       </Link>
     </p>
   );

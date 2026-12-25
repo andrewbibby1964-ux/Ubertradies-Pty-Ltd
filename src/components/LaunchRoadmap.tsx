@@ -23,7 +23,7 @@ export function LaunchRoadmap() {
 
 function roadmapLabel(
   id: (typeof PUBLIC_ROADMAP)[number]["id"],
-  t: (key: "liveTradingTitle" | "remoteCrossBorder" | "language") => string,
+  t: (key: "liveTradingTitle" | "remoteCrossBorder" | "multilingualAccess") => string,
 ) {
   switch (id) {
     case "worldwide_live":
@@ -31,7 +31,7 @@ function roadmapLabel(
     case "cross_border":
       return t("remoteCrossBorder");
     case "multilingual":
-      return t("language");
+      return t("multilingualAccess");
     default: {
       const exhaustive: never = id;
       return exhaustive;

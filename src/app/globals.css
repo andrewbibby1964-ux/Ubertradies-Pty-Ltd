@@ -39,6 +39,7 @@ body {
   font-family: var(--font-outfit), "Segoe UI", "Noto Sans", "Noto Sans Arabic", "Noto Sans Hebrew",
     "Noto Sans Devanagari", "Noto Sans SC", "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", "Noto Sans Thai",
     sans-serif;
+  padding-bottom: 5.5rem;
 }
 
 .skip-link {
@@ -562,6 +563,10 @@ textarea.input,
 
 body.has-privacy-notice .voice-guide {
   bottom: calc(var(--privacy-notice-height, 6.5rem) + 0.75rem);
+}
+
+body.has-privacy-notice {
+  padding-bottom: calc(var(--privacy-notice-height, 6.5rem) + 5.5rem);
 }
 
 body.has-privacy-notice main {

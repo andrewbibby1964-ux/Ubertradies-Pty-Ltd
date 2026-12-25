@@ -26,6 +26,7 @@ import {
 } from "./entity.ts";
 import { PATHWAYS } from "./pathways.ts";
 import { answerSecretary } from "./secretary.ts";
+import { extraEn } from "./i18n/extra-en.ts";
 import { isUuid } from "./validate.ts";
 import { CLARITY_CARDS, READINESS_CHECKS, READINESS_PILLARS, completedReadinessCount, emptyReadinessState } from "./readiness.ts";
 import {
@@ -98,6 +99,9 @@ describe("Worldwide launch", () => {
     assert.match(launchSequenceCopy(), /any country/);
     assert.doesNotMatch(launchSequenceCopy(), /UK next/);
     assert.equal(PUBLIC_ROADMAP.every((step) => step.status === "live"), true);
+    assert.equal(PUBLIC_ROADMAP[2]?.label, "Multilingual marketplace access");
+    assert.equal(extraEn.multilingualAccess, "Multilingual marketplace access");
+    assert.equal(extraEn.safetyDetailsLink, "See safety and compliance.");
     assert.doesNotMatch(launchSequenceCopy(), /Next: United Kingdom/);
   });
 
