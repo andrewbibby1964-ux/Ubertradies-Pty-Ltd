@@ -63,7 +63,7 @@ function NewJobForm() {
   const [creditBalance, setCreditBalance] = useState<number | null>(null);
   const [demo, setDemo] = useState(false);
   const [paidPack, setPaidPack] = useState(false);
-  const currency = currencyForRegion(region);
+  const currency = currencyForRegion(region, country);
   const resolvedKind = listingKindForTrade(trade, listingKind);
   const creditsRequired = demo ? 0 : jobPostCredits(resolvedKind);
   const contractRule = buildingContractForJob({

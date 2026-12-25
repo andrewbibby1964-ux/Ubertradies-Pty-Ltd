@@ -67,7 +67,7 @@ export const extraEn = {
   nzMarkets: "New Zealand markets",
   nzMarketsLead: "Live job requests, quotes, and bookings. Quotes use NZD.",
   worldwideCoverage: "Worldwide starter coverage",
-  worldwideLead: "London, Manchester, Birmingham, Toronto, Vancouver, New York, Los Angeles, Singapore, Dubai, Hong Kong, and the Worldwide region. Sample listings are labelled. Providers remain responsible for licences in the job location.",
+  worldwideLead: "London, Manchester, Birmingham, Edinburgh, Glasgow, Cardiff, Belfast, Toronto, Vancouver, New York, Los Angeles, Singapore, Dubai, Hong Kong, and the Worldwide region. Sample listings are labelled. Providers remain responsible for licences in the job location.",
   seeLondon: "See London",
   noWorldwideListings: "No worldwide listings are showing yet. Providers can register and publish a profile.",
   trainersEducators: "Trainers and educators",

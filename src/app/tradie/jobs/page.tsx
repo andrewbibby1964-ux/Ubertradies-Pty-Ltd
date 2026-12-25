@@ -101,7 +101,7 @@ export default function TradieJobsPage() {
               <TradeLabel slug={job.trade_slug} fallback={tradeName(job.trade_slug)} /> · {job.suburb}, {job.region} ·{" "}
               {job.property_kind === "commercial" ? "Commercial" : "Residential"} ·{" "}
               {job.payment_schedule === "stages" ? "Stage payments" : "One payment"} ·{" "}
-              {moneyRange(job.budget_min, job.budget_max, job.region)}
+              {moneyRange(job.budget_min, job.budget_max, job.region, job.country)}
             </p>
             <p className="muted text-sm mt-1">
               Up to {job.max_quotes ?? 3} quotes

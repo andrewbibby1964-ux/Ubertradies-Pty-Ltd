@@ -539,13 +539,49 @@ export const MARKETS: readonly Market[] = [
     blurb: "Live Midlands market for job requests, quotes, and bookings.",
   },
   {
+    region: "Edinburgh",
+    country: "United Kingdom",
+    currency: "GBP",
+    locale: "en-GB",
+    timezone: "Europe/London",
+    phase: "united_kingdom",
+    blurb: "Live Scotland market covering Edinburgh and nearby suburbs.",
+  },
+  {
+    region: "Glasgow",
+    country: "United Kingdom",
+    currency: "GBP",
+    locale: "en-GB",
+    timezone: "Europe/London",
+    phase: "united_kingdom",
+    blurb: "Live Scotland market covering Glasgow and nearby suburbs.",
+  },
+  {
+    region: "Cardiff",
+    country: "United Kingdom",
+    currency: "GBP",
+    locale: "en-GB",
+    timezone: "Europe/London",
+    phase: "united_kingdom",
+    blurb: "Live Wales market covering Cardiff and nearby suburbs.",
+  },
+  {
+    region: "Belfast",
+    country: "United Kingdom",
+    currency: "GBP",
+    locale: "en-GB",
+    timezone: "Europe/London",
+    phase: "united_kingdom",
+    blurb: "Live Northern Ireland market covering Belfast and nearby suburbs.",
+  },
+  {
     region: "Wider United Kingdom",
     country: "United Kingdom",
     currency: "GBP",
     locale: "en-GB",
     timezone: "Europe/London",
     phase: "united_kingdom",
-    blurb: "United Kingdom coverage beyond London, Manchester, and Birmingham.",
+    blurb: "United Kingdom coverage beyond London, Manchester, Birmingham, Edinburgh, Glasgow, Cardiff, and Belfast.",
   },
   {
     region: "Toronto",
@@ -885,16 +921,16 @@ export function timezoneForRegion(region: string | null | undefined, country?: s
   return timezoneForCountry(countryForRegion(region, country) || country);
 }
 
-export function currenciesForRegions(regions: readonly string[]): CurrencyCode[] {
-  return [...new Set(regions.map((region) => currencyForRegion(region)))];
+export function currenciesForRegions(regions: readonly string[], country?: string | null): CurrencyCode[] {
+  return [...new Set(regions.map((region) => currencyForRegion(region, country)))];
 }
 
-export function hasSingleCurrency(regions: readonly string[]): boolean {
-  return currenciesForRegions(regions).length <= 1;
+export function hasSingleCurrency(regions: readonly string[], country?: string | null): boolean {
+  return currenciesForRegions(regions, country).length <= 1;
 }
 
-export function sharedCurrencyRegion(regions: readonly string[]): string | undefined {
-  if (regions.length === 0 || !hasSingleCurrency(regions)) return undefined;
+export function sharedCurrencyRegion(regions: readonly string[], country?: string | null): string | undefined {
+  if (regions.length === 0 || !hasSingleCurrency(regions, country)) return undefined;
   return regions[0];
 }
 

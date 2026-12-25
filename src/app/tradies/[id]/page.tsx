@@ -43,7 +43,7 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
   const reviews = await listReviewsForTradie(tradie.id);
   const photos = await listTradiePhotos(tradie.id);
   const website = publicWebsiteHref(tradie.website_url);
-  const rateRegion = sharedCurrencyRegion(tradie.regions);
+  const rateRegion = sharedCurrencyRegion(tradie.regions, tradie.country);
   const requirements = credentialsForTrades(tradie.trades);
   const abnLookup = abrLookupUrl(tradie.abn);
   const registerLinks = officialRegisterLinks(tradie.trades);
@@ -116,8 +116,10 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
             </dt>
             <dd>
               {rateRegion
-                ? `${rateRange(tradie.hourly_rate_min, tradie.hourly_rate_max, rateRegion)}${
-                    tradie.callout_fee ? ` · call-out or session ${moneyForRegion(tradie.callout_fee, rateRegion)}` : ""
+                ? `${rateRange(tradie.hourly_rate_min, tradie.hourly_rate_max, rateRegion, tradie.country)}${
+                    tradie.callout_fee
+                      ? ` · call-out or session ${moneyForRegion(tradie.callout_fee, rateRegion, tradie.country)}`
+                      : ""
                   }`
                 : <T k="confirmRatesMultiCurrency" />}
             </dd>
