@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DisabilitySchemesNotice } from "@/components/DisabilitySchemesNotice";
 import { LaunchRoadmap } from "@/components/LaunchRoadmap";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
@@ -44,6 +45,7 @@ export default function PathwaysPage() {
           {PATHWAY_DISCLAIMER} {LICENSING_CAVEAT} {JURISDICTION_CAVEAT} {PLATFORM_LIMITS}
         </p>
       </div>
+      <DisabilitySchemesNotice />
       <nav className="mt-6 flex flex-wrap gap-2 text-sm" aria-label="Pathway sections">
         {PATHWAYS.map((pathway) => (
           <a key={pathway.id} href={`#${pathway.id}`} className="btn btn-ghost !py-1.5 !px-3">

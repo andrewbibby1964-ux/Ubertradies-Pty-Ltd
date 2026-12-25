@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FamilyCopy, GroupLabel, TradeBlurb, TradeLabel } from "@/components/CatalogLabel";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
+import { DisabilitySchemesNotice } from "@/components/DisabilitySchemesNotice";
 import { SpecialtyDirectory } from "@/components/SpecialtyDirectory";
 import { T } from "@/components/T";
 import { ShareUberTradies } from "@/components/ShareUberTradies";
@@ -14,7 +15,7 @@ import { SEO_REGION_LANDINGS, SEO_TRADE_LANDINGS, catalogSlugToSeoTrade, seoRegi
 export const metadata = pageMetadata({
   title: "Skills, professions, and business directory",
   description:
-    "Browse every live Uber Tradies occupation family and category, including trades, labour, apprenticeships, training, health, engineering, technology, professional services, creative work, and hospitality.",
+    "Browse every live Uber Tradies occupation family and category, including trades, labour, medical and health, disability and support schemes, professions, training, engineering, technology, and hospitality.",
   path: "/categories",
 });
 
@@ -31,6 +32,7 @@ export default function CategoriesPage() {
       <p className="notice mt-4 leading-7">
         <T k="platformLimits" />
       </p>
+      <DisabilitySchemesNotice />
       <SpecialtyDirectory />
       <section className="mt-8">
         <h2 className="text-2xl">

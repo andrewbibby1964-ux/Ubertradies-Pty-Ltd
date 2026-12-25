@@ -258,6 +258,31 @@ a { color: inherit; }
 
 .muted { color: var(--ink-soft); }
 
+.sector-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sector-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.sector-pill.is-selected {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #fff;
+}
+
 .az-bar {
   display: flex;
   flex-wrap: wrap;

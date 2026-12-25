@@ -7,13 +7,17 @@ import { promoEn } from "./i18n/promo-en.ts";
 import { getDictionary } from "./i18n/dictionaries.ts";
 import { SEO_TRADE_SLUGS, seoTradeLanding } from "./seo-landings.ts";
 import {
+  CORE_SPECIALTIES,
+  CORE_SPECIALTY_SLUGS,
   SPECIALTIES,
   SPECIALTY_LETTERS,
+  SPECIALTY_SECTOR_IDS,
   SPECIALTY_SLUGS,
   TRADE_LANDING_SLUGS,
   relatedSpecialties,
   resolveTradeSelection,
   searchSpecialties,
+  specialtiesForSector,
   specialtyBySlug,
   specialtyJobPath,
   specialtyLandingJsonLd,
@@ -25,7 +29,10 @@ import {
 const sitemapSource = readFileSync(new URL("../app/sitemap.ts", import.meta.url), "utf8");
 const tradesPageSource = readFileSync(new URL("../app/trades/page.tsx", import.meta.url), "utf8");
 const categoriesPageSource = readFileSync(new URL("../app/categories/page.tsx", import.meta.url), "utf8");
+const pathwaysPageSource = readFileSync(new URL("../app/pathways/page.tsx", import.meta.url), "utf8");
 const tradeSlugSource = readFileSync(new URL("../app/trades/[slug]/page.tsx", import.meta.url), "utf8");
+const directorySource = readFileSync(new URL("../components/SpecialtyDirectory.tsx", import.meta.url), "utf8");
+const pickerSource = readFileSync(new URL("../components/SpecialtyPicker.tsx", import.meta.url), "utf8");
 
 const FORBIDDEN = [
   "ubertradies@gmail.com",
@@ -48,9 +55,13 @@ function walk(dir: URL, files: URL[] = []): URL[] {
 }
 
 describe("A-Z specialty catalog", () => {
-  it("lists 150+ unique specialties mapped to existing parent categories", () => {
-    assert.equal(SPECIALTIES.length >= 150, true);
+  it("lists 280+ unique specialties mapped to existing parent categories", () => {
+    assert.equal(CORE_SPECIALTIES.length, 170);
+    assert.equal(SPECIALTIES.length >= 280, true);
     assert.equal(new Set(SPECIALTY_SLUGS).size, SPECIALTY_SLUGS.length);
+    for (const slug of CORE_SPECIALTY_SLUGS) {
+      assert.ok(specialtyBySlug(slug), slug);
+    }
     for (const item of SPECIALTIES) {
       assert.equal(isTradeSlug(item.parentCategory), true, item.slug);
       assert.ok(item.name.length > 0, item.slug);
@@ -58,6 +69,7 @@ describe("A-Z specialty catalog", () => {
       assert.ok(item.keywords.length > 0, item.slug);
       assert.ok(item.jobExamples.length > 0, item.slug);
       assert.equal(typeof item.licenceReminder, "boolean");
+      assert.equal(SPECIALTY_SECTOR_IDS.includes(item.sector), true, item.slug);
     }
     for (const required of [
       "bricklaying-blocklaying",
@@ -67,9 +79,28 @@ describe("A-Z specialty catalog", () => {
       "other-lawful-skill",
       "registered-nurse",
       "ndis-support-worker",
+      "ndis-positive-behaviour-support",
+      "first-aid-cpr-training",
+      "general-practitioner-family-medicine",
+      "solicitor-commercial-lawyer",
     ]) {
       assert.ok(specialtyBySlug(required), required);
     }
+  });
+
+  it("covers medical, disability, professions, and training sectors", () => {
+    assert.equal(specialtiesForSector("medical").length >= 30, true);
+    assert.equal(specialtiesForSector("disability").length >= 15, true);
+    assert.equal(specialtiesForSector("professions").length >= 40, true);
+    assert.equal(specialtiesForSector("training").length >= 20, true);
+    assert.equal(specialtiesForSector("trades").length >= 70, true);
+    assert.equal(specialtiesForSector("labour").length >= 20, true);
+    assert.equal(specialtyBySlug("ndis-positive-behaviour-support")?.sector, "disability");
+    assert.equal(specialtyBySlug("first-aid-cpr-training")?.sector, "training");
+    assert.equal(specialtyBySlug("cardiology")?.sector, "medical");
+    assert.equal(specialtyBySlug("architect")?.sector, "professions");
+    assert.equal(searchSpecialties("ndis", SPECIALTIES, "disability").length >= 5, true);
+    assert.equal(searchSpecialties("physio", SPECIALTIES, "medical").some((item) => item.slug === "physiotherapy"), true);
   });
 
   it("keeps every existing parent category slug and the original 17 trade guides", () => {
@@ -96,6 +127,7 @@ describe("A-Z specialty catalog", () => {
     });
     assert.equal(resolveTradeSelection({ trade: "bricklaying-blocklaying" }).trade, "building");
     assert.equal(resolveTradeSelection({ trade: "plumbing" }).trade, "plumbing");
+    assert.equal(resolveTradeSelection({ specialty: "ndis-positive-behaviour-support" }).trade, "ndis-allied-health");
     assert.equal(specialtyJobPath(specialtyBySlug("waterproofing")!), "/jobs/new?trade=building&specialty=waterproofing");
     assert.equal(
       specialtyRegisterPath(specialtyBySlug("bricklaying-blocklaying")!),
@@ -117,6 +149,10 @@ describe("A-Z specialty catalog", () => {
     assert.doesNotMatch(encoded, /gmail\.com/);
     assert.equal(relatedSpecialties(waterproofing).every((item) => item.parentCategory === "building"), true);
     assert.equal(specialtyPath("bricklaying-blocklaying"), "/trades/bricklaying-blocklaying");
+    const pbs = specialtyBySlug("ndis-positive-behaviour-support");
+    assert.ok(pbs);
+    assert.equal(specialtyLandingMetadata(pbs).alternates?.canonical, "/trades/ndis-positive-behaviour-support");
+    assert.match(JSON.stringify(specialtyLandingJsonLd(pbs)), /UBERTRADIES PTY LTD/);
   });
 
   it("includes specialty landing pages in the sitemap and directory UI", () => {
@@ -124,8 +160,17 @@ describe("A-Z specialty catalog", () => {
     assert.match(sitemapSource, /SPECIALTIES/);
     assert.match(tradesPageSource, /SpecialtyDirectory/);
     assert.match(categoriesPageSource, /SpecialtyDirectory/);
+    assert.match(categoriesPageSource, /DisabilitySchemesNotice/);
+    assert.match(pathwaysPageSource, /DisabilitySchemesNotice/);
     assert.match(tradeSlugSource, /TRADE_LANDING_SLUGS/);
     assert.match(tradeSlugSource, /specialtyBySlug/);
+    assert.match(directorySource, /sector-pills/);
+    assert.match(directorySource, /searchSpecialties\(query, SPECIALTIES, sector\)/);
+    assert.match(pickerSource, /specialtiesGroupedBySector/);
+    for (const item of SPECIALTIES) {
+      assert.equal(TRADE_LANDING_SLUGS.includes(item.slug), true, item.slug);
+      assert.equal(specialtyPath(item.slug), `/trades/${item.slug}`);
+    }
   });
 
   it("localizes new specialty UI labels in all 24 languages", () => {
@@ -134,6 +179,13 @@ describe("A-Z specialty catalog", () => {
       "specialtySearchLabel",
       "specialtyPickerLabel",
       "registerSpecialtyLead",
+      "sectorFilterLabel",
+      "sectorAll",
+      "sectorMedical",
+      "sectorDisability",
+      "disabilitySchemesTitle",
+      "disabilitySchemesDisclaimer",
+      "specialtyCount",
     ] as const;
     for (const locale of LOCALES) {
       const dictionary = getDictionary(locale.code);
@@ -144,6 +196,11 @@ describe("A-Z specialty catalog", () => {
       if (locale.code === "en") continue;
       assert.notEqual(dictionary.specialtyDirectoryTitle, promoEn.specialtyDirectoryTitle, locale.code);
       assert.notEqual(dictionary.specialtySearchLabel, promoEn.specialtySearchLabel, locale.code);
+      assert.notEqual(dictionary.sectorMedical, promoEn.sectorMedical, locale.code);
+      assert.notEqual(dictionary.sectorDisability, promoEn.sectorDisability, locale.code);
+      assert.notEqual(dictionary.disabilitySchemesTitle, promoEn.disabilitySchemesTitle, locale.code);
+      assert.match(dictionary.specialtyCount, /\{count\}/);
+      assert.match(dictionary.specialtyCount, /\{total\}/);
     }
   });
 

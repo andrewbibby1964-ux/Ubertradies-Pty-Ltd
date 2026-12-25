@@ -88,7 +88,7 @@ export const promoEn = {
   seoWorldwide: "Worldwide",
   specialtyDirectoryTitle: "A–Z trade and specialty directory",
   specialtyDirectoryLead:
-    "Search more than 150 specialties by name, parent category, or keywords. Jump by letter, then open a specialty page to post a job, register for work, or browse listings.",
+    "Search more than 280 specialties by name, parent category, sector, or keywords. Filter by sector, jump by letter, then open a specialty page to post a job, register for work, or browse listings.",
   specialtySearchLabel: "Search specialties",
   specialtySearchPlaceholder: "Search by specialty, category, or keyword",
   specialtyAzJump: "Jump to letter",
@@ -100,12 +100,37 @@ export const promoEn = {
   specialtyKeywords: "Keywords",
   specialtyRelated: "Related specialties",
   specialtyPickerLabel: "Search or pick a specialty",
-  specialtyPickerPlaceholder: "Type a specialty, such as waterproofing or bricklaying",
+  specialtyPickerPlaceholder: "Type a specialty, such as waterproofing, physiotherapy, NDIS, or first aid",
   specialtyOtherSkillsHelp:
     "Pick a listed specialty to fill the parent category, or keep Other Skills and describe any other lawful work.",
   specialtySelected: "Selected specialty",
   specialtyClear: "Clear specialty",
-  specialtyCount: "{count} of {total} specialties",
+  specialtyCount: "Showing {count} of {total} specialties",
+  sectorFilterLabel: "Filter by sector or occupation family",
+  sectorAll: "All",
+  sectorTrades: "Trades & Construction",
+  sectorMedical: "Medical & Health",
+  sectorDisability: "Disability & Support Schemes",
+  sectorProfessions: "Professions",
+  sectorTraining: "Training & Trainers",
+  sectorLabour: "Labour & Services",
+  specialtySectorLabel: "Sector",
+  disabilitySchemesTitle: "Worldwide Disability & Support Schemes (NDIS & Global Equivalents)",
+  disabilitySchemesLead:
+    "Uber Tradies lists lawful providers who self-declare disability, aged-care, and community-support work. These starting points name public schemes. They are not eligibility decisions, referrals, or Uber Tradies services.",
+  disabilitySchemesAustralia:
+    "Australia: NDIS, My Aged Care and Home Care Packages, DVA veterans care, and WorkCover or injury rehabilitation.",
+  disabilitySchemesUk: "United Kingdom: NHS and CQC social care, plus Direct Payments support.",
+  disabilitySchemesUs: "United States: Medicaid HCBS, Medicare home health, and VA community care.",
+  disabilitySchemesCanada: "Canada: provincial disability and home-care support.",
+  disabilitySchemesNz: "New Zealand: Whaikaha / Enabling Good Lives (EGL) and ACC support.",
+  disabilitySchemesInternational: "International: disability and independent-living support in other countries.",
+  disabilitySchemesDisclaimer:
+    "Uber Tradies is a neutral marketplace and pathway. It does not provide medical care or NDIS or other government scheme supports, does not verify government registrations automatically, and providers self-declare credentials that clients and funders must verify independently.",
+  medicalMarketplaceDisclaimer:
+    "Uber Tradies does not provide medical, nursing, or allied-health care. Providers self-declare registration. Clients must verify Ahpra or the local health regulator independently.",
+  disabilityMarketplaceDisclaimer:
+    "Uber Tradies does not provide NDIS or other government scheme supports and does not verify NDIS, CQC, Medicaid, VA, ACC, or similar registrations automatically. Clients and funders must verify credentials independently.",
   specialtyBrowseAll: "Browse the A–Z directory",
   registerSpecialtyLead:
     "Search a specialty to preselect its parent category on your provider profile. Other Skills stays available for any lawful work that is not listed.",

@@ -9,13 +9,26 @@ import {
   searchSpecialties,
   specialtiesGroupedByLetter,
   specialtyPath,
+  type SpecialtySectorFilter,
 } from "@/lib/specialties";
 import { useI18n } from "./I18nProvider";
+import type { MessageKey } from "@/lib/i18n/dictionaries";
+
+const SECTOR_PILLS: { id: SpecialtySectorFilter; labelKey: MessageKey }[] = [
+  { id: "all", labelKey: "sectorAll" },
+  { id: "trades", labelKey: "sectorTrades" },
+  { id: "medical", labelKey: "sectorMedical" },
+  { id: "disability", labelKey: "sectorDisability" },
+  { id: "professions", labelKey: "sectorProfessions" },
+  { id: "training", labelKey: "sectorTraining" },
+  { id: "labour", labelKey: "sectorLabour" },
+];
 
 export function SpecialtyDirectory() {
   const { t } = useI18n();
   const [query, setQuery] = useState("");
-  const matches = useMemo(() => searchSpecialties(query), [query]);
+  const [sector, setSector] = useState<SpecialtySectorFilter>("all");
+  const matches = useMemo(() => searchSpecialties(query, SPECIALTIES, sector), [query, sector]);
   const groups = useMemo(() => specialtiesGroupedByLetter(matches), [matches]);
   const visibleLetters = new Set(groups.map((group) => group.letter));
 
@@ -35,6 +48,22 @@ export function SpecialtyDirectory() {
           enterKeyHint="search"
         />
       </label>
+      <div className="sector-pills mt-4" role="group" aria-label={t("sectorFilterLabel")}>
+        {SECTOR_PILLS.map((pill) => {
+          const selected = sector === pill.id;
+          return (
+            <button
+              key={pill.id}
+              type="button"
+              className={`sector-pill tap-target${selected ? " is-selected" : ""}`}
+              aria-pressed={selected}
+              onClick={() => setSector(pill.id)}
+            >
+              {t(pill.labelKey)}
+            </button>
+          );
+        })}
+      </div>
       <p className="muted mt-2 text-sm" aria-live="polite">
         {t("specialtyCount", { count: matches.length, total: SPECIALTIES.length })}
       </p>
@@ -66,6 +95,9 @@ export function SpecialtyDirectory() {
                   <p className="mt-3 text-sm">
                     {t("specialtyParentCategory")}: {tradeName(item.parentCategory)}
                   </p>
+                  <p className="muted mt-1 text-sm">
+                    {t("specialtySectorLabel")}: {t(sectorLabelKey(item.sector))}
+                  </p>
                   {item.licenceReminder ? (
                     <p className="muted mt-2 text-sm leading-6">{t("specialtyLicenceReminder")}</p>
                   ) : null}
@@ -77,4 +109,25 @@ export function SpecialtyDirectory() {
       )}
     </section>
   );
+}
+
+function sectorLabelKey(sector: Exclude<SpecialtySectorFilter, "all">): MessageKey {
+  switch (sector) {
+    case "trades":
+      return "sectorTrades";
+    case "medical":
+      return "sectorMedical";
+    case "disability":
+      return "sectorDisability";
+    case "professions":
+      return "sectorProfessions";
+    case "training":
+      return "sectorTraining";
+    case "labour":
+      return "sectorLabour";
+    default: {
+      const exhaustive: never = sector;
+      return exhaustive;
+    }
+  }
 }
