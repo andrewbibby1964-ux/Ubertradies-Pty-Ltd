@@ -53,6 +53,7 @@ export function SiteHeader() {
 
   const links = [
     { href: "/tradies", label: t("navFindProviders") },
+    { href: "/jobs", label: t("openJobs") },
     { href: "/markets", label: t("navMarkets") },
     { href: "/categories", label: t("navCategories") },
     { href: "/how-it-works", label: t("navHowItWorks") },

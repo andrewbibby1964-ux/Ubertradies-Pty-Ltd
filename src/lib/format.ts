@@ -30,11 +30,14 @@ export function moneyRange(
   min: string | number | null,
   max: string | number | null,
   region?: string | null,
+  country?: string | null,
 ): string {
   if (min == null && max == null) return "Budget on request";
-  if (min != null && max != null) return `${moneyForRegion(min, region)} – ${moneyForRegion(max, region)}`;
-  if (min != null) return `From ${moneyForRegion(min, region)}`;
-  return `Up to ${moneyForRegion(max, region)}`;
+  if (min != null && max != null) {
+    return `${moneyForRegion(min, region, country)} – ${moneyForRegion(max, region, country)}`;
+  }
+  if (min != null) return `From ${moneyForRegion(min, region, country)}`;
+  return `Up to ${moneyForRegion(max, region, country)}`;
 }
 
 export function rateRange(
