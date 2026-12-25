@@ -117,7 +117,9 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
             <dd>
               {rateRegion
                 ? `${rateRange(tradie.hourly_rate_min, tradie.hourly_rate_max, rateRegion)}${
-                    tradie.callout_fee ? ` · call-out or session ${moneyForRegion(tradie.callout_fee, rateRegion)}` : ""
+                    Number(tradie.callout_fee) > 0
+                      ? ` · call-out or session ${moneyForRegion(tradie.callout_fee, rateRegion)}`
+                      : ""
                   }`
                 : <T k="confirmRatesMultiCurrency" />}
             </dd>
@@ -127,7 +129,13 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
               <T k="rating" />
             </dt>
             <dd>
-              {stars(tradie.rating_avg)} · <T k="reviewsCount" vars={{ count: tradie.review_count }} />
+              {reviews.length > 0 ? (
+                <>
+                  {stars(tradie.rating_avg)} · <T k="reviewsCount" vars={{ count: reviews.length }} />
+                </>
+              ) : (
+                <T k="noReviews" />
+              )}
             </dd>
           </div>
           <div>

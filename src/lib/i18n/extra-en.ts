@@ -540,6 +540,8 @@ export const extraEn = {
   directOwnerLabel: "Direct / Owner",
   contactPageTitle: "Contact",
   contactPageLead: "Official Uber Tradies contacts for enquiries, help, support, administration, administration and operations, and the owner.",
+  multilingualAccess: "Multilingual marketplace access",
+  safetyDetailsLink: "See safety and compliance.",
 } as const;
 
 export type ExtraMessageKey = keyof typeof extraEn;
