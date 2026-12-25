@@ -7,6 +7,7 @@ import { RoleDistinctions } from "@/components/RoleDistinctions";
 import { StartingPoints } from "@/components/StartingPoints";
 import { JsonLd } from "@/components/JsonLd";
 import { T } from "@/components/T";
+import { UponPledgeNotice } from "@/components/UponPledgeNotice";
 import { howItWorksFaqJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -44,6 +45,7 @@ export default function HowItWorksPage() {
       <p className="notice mt-4 leading-7">
         <T k="platformLimits" />
       </p>
+      <UponPledgeNotice k="uponHowNote" />
       <StartingGate />
       <DemoVideos />
       <StartingPoints />

@@ -53,6 +53,7 @@ describe("SEO metadata helpers", () => {
     assert.match(seoSource, /"\/payments"/);
     assert.match(seoSource, /"\/privacy"/);
     assert.match(seoSource, /"\/terms"/);
+    assert.match(seoSource, /"\/upon"/);
     for (const path of ["/login", "/launch-status"]) {
       assert.match(seoSource, new RegExp(`"${path}"`));
       assert.doesNotMatch(

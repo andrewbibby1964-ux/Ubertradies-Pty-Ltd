@@ -70,6 +70,7 @@ export const PUBLIC_SITEMAP_PATHS = [
   "/recommendations",
   "/register",
   "/secretary",
+  "/upon",
 ] as const;
 
 export const SITEMAP_PRIORITIES: Record<(typeof PUBLIC_SITEMAP_PATHS)[number], number> = {
@@ -97,6 +98,7 @@ export const SITEMAP_PRIORITIES: Record<(typeof PUBLIC_SITEMAP_PATHS)[number], n
   "/finance": 0.55,
   "/privacy": 0.4,
   "/terms": 0.4,
+  "/upon": 0.7,
 };
 
 export const EXCLUDED_SITEMAP_PATHS = [

@@ -38,6 +38,8 @@ describe("Full-site dictionaries", () => {
       assert.notEqual(dictionary.privacyConsentRequired, en.privacyConsentRequired);
       assert.notEqual(dictionary.termsOfUse, en.termsOfUse);
       assert.notEqual(dictionary.termsTitle, en.termsTitle);
+      assert.notEqual(dictionary.uponHomeTitle, en.uponHomeTitle);
+      assert.notEqual(dictionary.uponIndependenceBody, en.uponIndependenceBody);
     }
   });
 

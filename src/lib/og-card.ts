@@ -39,6 +39,14 @@ export function promoteOgCard(): OgCardModel {
   };
 }
 
+export function uponOgCard(): OgCardModel {
+  return {
+    headline: "10% of proceeds to UPON",
+    kicker: "Community pledge",
+    alt: `10% of Uber Tradies proceeds to UPON — ${OG_OPERATOR}`,
+  };
+}
+
 export function tradeOgCard(slug: string): OgCardModel | null {
   const landing = seoTradeLanding(slug);
   if (landing) {

@@ -1,6 +1,7 @@
 import { CreditsHub } from "@/components/CreditsHub";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
+import { UponPledgeNotice } from "@/components/UponPledgeNotice";
 import { OPERATOR } from "@/lib/entity";
 import { stripeConfigured, stripeWebhookConfigured } from "@/lib/stripe";
 import { pageMetadata } from "@/lib/seo";
@@ -24,6 +25,7 @@ export default function PaymentsPage() {
       <p className="muted mt-3 leading-7">
         <T k="creditsLead" vars={{ entity: OPERATOR.legalName, abn: OPERATOR.abn, acn: OPERATOR.acn }} />
       </p>
+      <UponPledgeNotice k="uponCreditsNote" />
       <div className="mt-6">
         <CreditsHub stripeReady={ready} webhookReady={webhookReady} />
       </div>

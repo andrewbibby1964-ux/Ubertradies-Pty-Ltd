@@ -34,6 +34,7 @@ import {
   promoteOgCard,
   regionOgCard,
   tradeOgCard,
+  uponOgCard,
 } from "./og-card.ts";
 import { renderOgImage } from "./og-image.ts";
 import { qrSvg } from "./qr-svg.ts";
@@ -57,6 +58,7 @@ const ogImageSource = readFileSync(new URL("./og-image.ts", import.meta.url), "u
 const homeOgSource = readFileSync(new URL("../app/opengraph-image.tsx", import.meta.url), "utf8");
 const advertiseOgSource = readFileSync(new URL("../app/advertise/opengraph-image.tsx", import.meta.url), "utf8");
 const promoteOgSource = readFileSync(new URL("../app/promote/opengraph-image.tsx", import.meta.url), "utf8");
+const uponOgSource = readFileSync(new URL("../app/upon/opengraph-image.tsx", import.meta.url), "utf8");
 const tradeOgSource = readFileSync(new URL("../app/trades/[slug]/opengraph-image.tsx", import.meta.url), "utf8");
 const regionOgSource = readFileSync(new URL("../app/regions/[slug]/opengraph-image.tsx", import.meta.url), "utf8");
 
@@ -195,6 +197,7 @@ describe("Open Graph image cards and routes", () => {
       homeOgCard(),
       advertiseOgCard(),
       promoteOgCard(),
+      uponOgCard(),
       tradeOgCard("plumber"),
       regionOgCard("sydney"),
     ];
@@ -218,7 +221,7 @@ describe("Open Graph image cards and routes", () => {
     assert.match(ogImageSource, /Outfit-Bold\.ttf/);
     assert.doesNotMatch(ogImageSource, /fonts\.google/);
     assert.doesNotMatch(ogImageSource, /fetch\(/);
-    for (const source of [homeOgSource, advertiseOgSource, promoteOgSource, tradeOgSource, regionOgSource]) {
+    for (const source of [homeOgSource, advertiseOgSource, promoteOgSource, uponOgSource, tradeOgSource, regionOgSource]) {
       assert.match(source, /renderOgImage/);
       assert.match(source, /runtime = "nodejs"/);
     }
@@ -228,6 +231,7 @@ describe("Open Graph image cards and routes", () => {
     await pngBytes(await renderOgImage(homeOgCard()));
     await pngBytes(await renderOgImage(advertiseOgCard()));
     await pngBytes(await renderOgImage(promoteOgCard()));
+    await pngBytes(await renderOgImage(uponOgCard()));
     const trade = tradeOgCard("electrician");
     const region = regionOgCard("newcastle");
     assert.ok(trade && region);

@@ -10,6 +10,7 @@ import { DemoVideos } from "@/components/DemoVideos";
 import { StartingGate } from "@/components/StartingGate";
 import { RecommendationsBoard } from "@/components/RecommendationsBoard";
 import { StartingPoints } from "@/components/StartingPoints";
+import { UponHighlight } from "@/components/UponHighlight";
 import { FamilyCopy, GroupLabel, TradeLabel } from "@/components/CatalogLabel";
 import { T } from "@/components/T";
 import { TradieCard } from "@/components/TradieCard";
@@ -97,6 +98,7 @@ export default async function HomePage() {
           </p>
         </div>
       </section>
+      <UponHighlight />
       <StartingGate />
       <HomeCategoryCards />
       <DemoVideos />
