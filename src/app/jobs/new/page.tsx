@@ -7,7 +7,7 @@ import { LocationFields } from "@/components/LocationFields";
 import { CategoryOptions } from "@/components/CategoryOptions";
 import { PrivacyConsentField, privacyAcceptedFromForm } from "@/components/PrivacyConsentField";
 import { useI18n } from "@/components/I18nProvider";
-import { TRADES, URGENCY, countryForRegion, currencyForRegion, isActiveRegion } from "@/lib/constants";
+import { TRADES, URGENCY, countryForRegion, currencyForRegion, isActiveRegion, isTradeSlug } from "@/lib/constants";
 import { buildingContractForJob } from "@/lib/building-contracts";
 import { jobNeedsHbcf } from "@/lib/credentials";
 import { jobPrefersStagePayments } from "@/lib/quote-documents";
@@ -46,6 +46,8 @@ function NewJobForm() {
   const [paymentSchedule, setPaymentSchedule] = useState<"full" | "stages">("full");
   const [allowMoreQuotes, setAllowMoreQuotes] = useState(false);
   const requestedListing = params.get("listing");
+  const requestedTrade = params.get("trade") ?? "";
+  const requestedRegion = params.get("region") ?? "";
   const [listingKind, setListingKind] = useState<ListingKind>(
     LISTING_KINDS.includes(requestedListing as ListingKind)
       ? (requestedListing as ListingKind)
@@ -83,6 +85,12 @@ function NewJobForm() {
             setRegion(data.user.region);
             setCountry(countryForRegion(data.user.region) || "Australia");
           }
+          if (isTradeSlug(requestedTrade)) setTrade(requestedTrade);
+          if (isActiveRegion(requestedRegion)) {
+            setAccountRegion(requestedRegion);
+            setRegion(requestedRegion);
+            setCountry(countryForRegion(requestedRegion) || "Australia");
+          }
           setDemo(Boolean(data.user.isDemo));
           setReady(true);
           fetch("/api/credits")
@@ -94,7 +102,7 @@ function NewJobForm() {
             .catch(() => undefined);
         }
       });
-  }, [router, intent, t, params]);
+  }, [router, intent, t, params, requestedRegion, requestedTrade]);
 
   useEffect(() => {
     if (!ready) return;
@@ -103,15 +111,15 @@ function NewJobForm() {
     try {
       const parsed = JSON.parse(raw) as JobDraft;
       setDraft(parsed);
-      if (parsed.region) {
+      if (parsed.region && !isActiveRegion(requestedRegion)) {
         setRegion(parsed.region);
         setCountry(countryForRegion(parsed.region) || "Australia");
       }
-      if (parsed.trade) setTrade(parsed.trade);
+      if (parsed.trade && !isTradeSlug(requestedTrade)) setTrade(parsed.trade);
     } catch {
       sessionStorage.removeItem("ut_job_draft");
     }
-  }, [ready]);
+  }, [ready, requestedRegion, requestedTrade]);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -200,7 +208,7 @@ function NewJobForm() {
         </p>
       ) : null}
       {ready ? (
-        <form key={`${draft ? "draft" : "blank"}-${accountRegion}`} onSubmit={onSubmit} className="card p-6 mt-6 grid gap-4">
+        <form key={`${draft ? "draft" : "blank"}-${accountRegion}-${trade}`} onSubmit={onSubmit} className="card p-6 mt-6 grid gap-4">
           {draft ? (
             <p className="notice">{t("secretaryDraftNotice")}</p>
           ) : null}
@@ -214,7 +222,7 @@ function NewJobForm() {
               className="input"
               name="trade"
               required
-              defaultValue={draft ? draft.trade || "" : TRADES[0].slug}
+              defaultValue={draft && !isTradeSlug(requestedTrade) ? draft.trade || "" : trade}
               onChange={(event) => setTrade(event.target.value)}
             >
               {draft && !draft.trade ? <option value="">{t("confirmCategory")}</option> : null}

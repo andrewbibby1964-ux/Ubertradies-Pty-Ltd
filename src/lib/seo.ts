@@ -5,7 +5,7 @@ import { moreEn } from "./i18n/more-en";
 
 export const SITE_URL = "https://ubertradies.site";
 export const SITE_NAME = "Uber Tradies";
-export const SITE_LAST_MODIFIED = "2026-12-24";
+export const SITE_LAST_MODIFIED = "2026-12-25";
 
 export const HOME_TITLE =
   "Uber Tradies — local and international marketplace for trades, labour, training and professional services";
@@ -50,6 +50,9 @@ export const PUBLIC_SITEMAP_PATHS = [
   "/tradies",
   "/categories",
   "/advertise",
+  "/promote",
+  "/trades",
+  "/regions",
   "/how-it-works",
   "/markets",
   "/jobs/new",
@@ -84,6 +87,9 @@ export const SITEMAP_PRIORITIES: Record<(typeof PUBLIC_SITEMAP_PATHS)[number], n
   "/readiness": 0.7,
   "/recommendations": 0.7,
   "/advertise": 0.65,
+  "/promote": 0.7,
+  "/trades": 0.8,
+  "/regions": 0.8,
   "/secretary": 0.65,
   "/legal-identification": 0.6,
   "/building-contracts": 0.55,

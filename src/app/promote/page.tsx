@@ -1,0 +1,44 @@
+import Link from "next/link";
+import { PromoKit } from "@/components/PromoKit";
+import { PublicJsonLd } from "@/components/PublicJsonLd";
+import { T } from "@/components/T";
+import { OPERATOR } from "@/lib/entity";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Free worldwide promotion and media kit",
+  description:
+    "Copy free Uber Tradies announcements and print a QR flyer. Operated by UBERTRADIES PTY LTD, ABN 72 702 459 256.",
+  path: "/promote",
+});
+
+export default function PromotePage() {
+  return (
+    <div className="shell py-10 pb-24 max-w-3xl">
+      <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Promote", path: "/promote" }]} />
+      <h1 className="text-4xl">
+        <T k="promoKitTitle" />
+      </h1>
+      <p className="muted mt-3 leading-7">
+        <T k="promoKitLead" />
+      </p>
+      <p className="muted mt-2 leading-7">
+        {OPERATOR.legalName} · ABN {OPERATOR.abn} · ACN {OPERATOR.acn}
+      </p>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <Link href="/advertise" className="btn btn-ghost">
+          <T k="footerAdvertise" />
+        </Link>
+        <Link href="/jobs/new" className="btn btn-primary">
+          <T k="postJob" />
+        </Link>
+        <Link href="/register?role=provider" className="btn btn-forest">
+          <T k="seoRegisterWork" />
+        </Link>
+      </div>
+      <div className="mt-8">
+        <PromoKit />
+      </div>
+    </div>
+  );
+}

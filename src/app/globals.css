@@ -469,3 +469,56 @@ body.has-privacy-notice .voice-guide {
 body.has-privacy-notice main {
   padding-bottom: calc(var(--privacy-notice-height, 6.5rem) + 6.5rem);
 }
+
+.share-bar-compact {
+  margin-top: 0.75rem;
+}
+
+.share-bar .btn,
+.share-bar a.btn,
+.share-bar button.btn {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+}
+
+.print-flyer {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  padding-bottom: 4.5rem;
+  background: white;
+}
+
+.print-flyer-qr svg {
+  width: min(16rem, 100%);
+  height: auto;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #print-flyer,
+  #print-flyer * {
+    visibility: visible;
+  }
+
+  #print-flyer {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    padding: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .no-print,
+  .voice-guide,
+  .privacy-notice,
+  header,
+  footer,
+  .contact-bar,
+  .install-app-bar {
+    display: none !important;
+  }
+}

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { OPERATOR, SECRETARY } from "@/lib/entity";
 import { OfficialContacts } from "./OfficialContacts";
+import { ShareUberTradies } from "./ShareUberTradies";
 import { useI18n } from "./I18nProvider";
 
 export function SiteFooter() {
@@ -25,6 +26,9 @@ export function SiteFooter() {
           <Link href="/markets">{t("navMarkets")}</Link>
           <Link href="/categories">{t("footerDirectory")}</Link>
           <Link href="/advertise">{t("footerAdvertise")}</Link>
+          <Link href="/promote">{t("footerPromote")}</Link>
+          <Link href="/trades">{t("seoTradeGuides")}</Link>
+          <Link href="/regions">{t("seoRegionGuides")}</Link>
           <Link href="/how-it-works">{t("navHowItWorks")}</Link>
           <Link href="/safety">{t("footerSafety")}</Link>
           <Link href="/readiness">{t("trustTitle")}</Link>
@@ -55,6 +59,7 @@ export function SiteFooter() {
           <p className="muted leading-6">
             {OPERATOR.legalName} · ABN {OPERATOR.abn} · ACN {OPERATOR.acn}
           </p>
+          <ShareUberTradies compact />
         </div>
       </div>
     </footer>
