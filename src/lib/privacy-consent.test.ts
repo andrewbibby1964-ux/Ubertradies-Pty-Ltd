@@ -150,6 +150,9 @@ describe("Privacy policy, consent, and notice", () => {
 
   it("ships an accessible cookie notice that stays clear of the Voice Guide", () => {
     assert.match(layout, /PrivacyNotice/);
+    assert.match(layout, /GoogleTagManager/);
+    assert.match(en.privacyCookiesBody, /Google Tag Manager/);
+    assert.match(en.privacyNoticeText, /Google Tag Manager/);
     assert.match(notice, /ut_privacy_notice/);
     assert.match(notice, /localStorage/);
     assert.match(notice, /privacyNoticeAccept/);

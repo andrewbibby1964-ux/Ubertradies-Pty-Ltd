@@ -129,6 +129,15 @@ describe("Worldwide best-practice surfaces", () => {
     assert.match(middlewareSource, /X-DNS-Prefetch-Control", "on"/);
     assert.match(nextConfigSource, /https:\/\/js.stripe.com/);
     assert.match(nextConfigSource, /https:\/\/checkout.stripe.com/);
+    assert.match(layoutSource, /GoogleTagManager/);
+    assert.match(layoutSource, /<Analytics \/>/);
+    assert.match(layoutSource, /<SpeedInsights \/>/);
+    for (const source of [nextConfigSource, middlewareSource]) {
+      assert.match(source, /https:\/\/www\.googletagmanager\.com/);
+      assert.match(source, /https:\/\/www\.google-analytics\.com/);
+      assert.match(source, /https:\/\/\*\.google-analytics\.com/);
+      assert.match(source, /https:\/\/\*\.analytics\.google\.com/);
+    }
   });
 
   it("gives the recommendations page a top-level heading and a credits alias", () => {
