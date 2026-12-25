@@ -39,8 +39,8 @@ export function optionalNumber(value: unknown): number | null {
   return Math.round(n * 100) / 100;
 }
 
-export function jsonError(message: string, status = 400): Response {
-  return Response.json({ error: message }, { status, headers: { "cache-control": "no-store" } });
+export function jsonError(message: string, status = 400, extra?: Record<string, unknown>): Response {
+  return Response.json({ error: message, ...(extra ?? {}) }, { status, headers: { "cache-control": "no-store" } });
 }
 
 export function jsonOk(data: unknown, status = 200): Response {

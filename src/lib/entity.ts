@@ -64,4 +64,5 @@ export const LICENSING_CAVEAT =
 export const TRUST_READINESS_NOTICE =
   "UBERTRADIES PTY LTD operates Uber Tradies with HTTPS, security headers, session sign-in, a Postgres credit ledger, and Stripe Checkout for platform credit packs. The platform is ready for government and institutional buyers to discover providers and post tenders, but it does not replace each agency's own procurement, probity, insurance, and credential checks.";
 
-export const LEGAL_EFFECTIVE_DATE = "20 December 2026";
+export const LEGAL_EFFECTIVE_DATE = "25 December 2026";
+export const PRIVACY_EFFECTIVE_DATE = "25 December 2026";

@@ -562,6 +562,46 @@ export const moreEn = {
   errorLead: "This page could not be loaded. Try again, or go back to the marketplace.",
   tryAgain: "Try again",
   officialContactsNav: "Official contacts",
+  privacyEffective: "Effective {date}",
+  privacyLead:
+    "This Privacy Policy explains how {operator}, ABN {abn}, ACN {acn}, handles personal information on the Uber Tradies marketplace.",
+  privacyOperatorBody:
+    "The operator is {operator}. Account details, job requests, quotes, messages, and compliance details entered in this app are used to run the marketplace, match jobs, process bookings, and complete operator document review. The marketplace is in worldwide live trading. The Readiness Snapshot checklist stays in the browser session and is not sent to {operator}.",
+  privacyStripeBody:
+    "Card payments for platform fees and credit packs are processed by Stripe for {operator}. Uber Tradies stores credit purchase status and the credit ledger. Job and service payments are settled directly between the parties and are not collected by Uber Tradies.",
+  privacyNoSellBody:
+    "Uber Tradies does not sell personal information. Access is limited to people who need it to operate the platform, complete a booking, or review submitted compliance documents.",
+  privacyQuestionsBody:
+    "Privacy questions can be sent to Enquiries on {phone} or {enquiries}, Administration at {admin}, or Administration & Operations at {operations}. Do not send identity documents by ordinary email or social media.",
+  privacyVoiceTitle: "Voice Guide and microphone",
+  privacyVoiceBody:
+    "The browser-native Voice Guide turns on the microphone only when you click Start listening. It uses your browser's speech recognition. {operator} does not record or store voice audio on its servers.",
+  privacyAlertsTitle: "Job alerts and recommendations",
+  privacyAlertsBody:
+    "If you subscribe to work-area job alerts, Uber Tradies stores your chosen alert channel, work radius, and the contact details already on your provider account so matching job notices can be sent. If you submit a recommendation, we store the name, role, optional location and trade, recommendation text, and optional rating you enter. You can unsubscribe from job alerts or ask for a recommendation to be removed at any time.",
+  privacyCookiesTitle: "Cookies, local storage, and analytics",
+  privacyCookiesBody:
+    "Uber Tradies uses essential cookies and browser storage for sign-in sessions, language preference, currency preference, this privacy notice acknowledgement, and the Readiness Snapshot in the browser session. Stripe may set cookies to process platform fee and credit payments. Vercel provides hosting and web analytics that help us understand site performance.",
+  privacyOverseasTitle: "Overseas and cross-border processing",
+  privacyOverseasBody:
+    "Platform hosting (Vercel), payment processing (Stripe), and business email (Google Workspace) may process personal information outside Australia.",
+  privacyRetentionTitle: "Data retention and security",
+  privacyRetentionBody:
+    "Account, job, compliance, and Stripe credit ledger records are kept only as long as needed to operate the marketplace and meet legal and tax obligations. Access is restricted to the operator and people who need it for those purposes.",
+  privacyRightsTitle: "Your privacy rights in Australia and worldwide",
+  privacyRightsBody:
+    "You can ask to access, correct, or delete your personal information by contacting Enquiries at {enquiries}, Administration at {admin}, or {phone}.",
+  privacyComplaintsTitle: "Privacy complaints",
+  privacyComplaintsBody:
+    "Please contact {operator} first about a privacy complaint. If a complaint is not resolved, you may escalate it to the Office of the Australian Information Commissioner (OAIC) in Australia, or to your local data protection authority if you are overseas.",
+  consentAgreeBefore: "I agree to the",
+  consentAgreeJoin: "and",
+  consentAgreeAfter: ".",
+  termsLead:
+    "This Platform Services Agreement applies to the Uber Tradies marketplace operated by {operator}, ABN {abn}, ACN {acn}.",
+  privacyConsentRequired: "Please agree to the Privacy Policy and Platform Services Agreement before submitting.",
+  privacyNoticeText: "Uber Tradies uses essential cookies, such as language and login, plus Stripe and Vercel services.",
+  privacyNoticeAccept: "Accept / Got it",
 } as const;
 
 export type MoreMessageKey = keyof typeof moreEn;

@@ -10,6 +10,7 @@ import { COUNTRIES, SPECIAL_LOCATIONS, WORK_MODES } from "@/lib/geo";
 import { LOCALES } from "@/lib/i18n/locales";
 import { TRADE_KEYS } from "@/lib/i18n/catalog";
 import { useI18n } from "@/components/I18nProvider";
+import { PrivacyConsentField, privacyAcceptedFromForm } from "@/components/PrivacyConsentField";
 import type { TradieProfile } from "@/lib/types";
 
 export default function TradieProfilePage() {
@@ -60,6 +61,11 @@ export default function TradieProfilePage() {
     setError("");
     setNotice("");
     const form = new FormData(event.currentTarget);
+    const jobAlertChannel = String(form.get("jobAlertChannel") || "email");
+    if (jobAlertChannel !== "off" && !privacyAcceptedFromForm(form)) {
+      setError(t("privacyConsentRequired"));
+      return;
+    }
     const regions = form.getAll("regions").filter((region): region is string => typeof region === "string");
     const phoneRes = await fetch("/api/auth/contact", {
       method: "PATCH",
@@ -130,6 +136,7 @@ export default function TradieProfilePage() {
         ownQuoteFormUrl: form.get("ownQuoteFormUrl"),
         jobAlertChannel: form.get("jobAlertChannel"),
         jobAlertRadiusKm: form.get("jobAlertRadiusKm"),
+        privacyAccepted: jobAlertChannel === "off" ? undefined : true,
         professionalIndemnityInsurer: form.get("professionalIndemnityInsurer"),
         professionalIndemnityPolicy: form.get("professionalIndemnityPolicy"),
         submitDocuments: form.get("submitDocuments") === "on",
@@ -137,7 +144,7 @@ export default function TradieProfilePage() {
     });
     const data = await res.json();
     if (!res.ok) {
-      setError(data.error || "Could not save profile");
+      setError(data.code === "privacy_consent_required" ? t("privacyConsentRequired") : data.error || "Could not save profile");
       return;
     }
     setProfile(data.profile);
@@ -395,6 +402,7 @@ export default function TradieProfilePage() {
               <option value="250">250 km</option>
             </select>
           </label>
+          <PrivacyConsentField id="jobAlertsPrivacyAccepted" />
         </fieldset>
         <div className="grid gap-3 sm:grid-cols-3">
           <label className="field">

@@ -3,6 +3,7 @@ import { Fraunces, Outfit } from "next/font/google";
 import { cookies } from "next/headers";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ContactBar } from "@/components/ContactBar";
+import { PrivacyNotice } from "@/components/PrivacyNotice";
 import { CurrencyProvider } from "@/components/CurrencyProvider";
 import { I18nProvider } from "@/components/I18nProvider";
 import { InstallAppBar } from "@/components/InstallAppBar";
@@ -89,6 +90,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             <main id="main-content" className="pb-24">{children}</main>
             <SiteFooter />
             <VoiceGuide />
+            <PrivacyNotice />
             <SpeedInsights />
           </CurrencyProvider>
         </I18nProvider>

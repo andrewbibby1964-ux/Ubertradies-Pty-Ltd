@@ -1,5 +1,4 @@
 import { EntityBoundary } from "@/components/EntityBoundary";
-import { OfficialContacts } from "@/components/OfficialContacts";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
 import {
@@ -12,23 +11,24 @@ import {
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Terms of Use",
+  title: "Platform Services Agreement",
   description:
-    "Terms of Use for the Uber Tradies marketplace operated by UBERTRADIES PTY LTD, ABN 72 702 459 256, ACN 702 459 256.",
+    "Platform Services Agreement for the Uber Tradies marketplace operated by UBERTRADIES PTY LTD, ABN 72 702 459 256, ACN 702 459 256.",
   path: "/terms",
 });
 
 export default function TermsPage() {
   return (
     <div className="shell py-10 max-w-3xl">
-      <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Terms", path: "/terms" }]} />
-      <p className="badge badge-ok">Effective {LEGAL_EFFECTIVE_DATE}</p>
+      <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Platform Services Agreement", path: "/terms" }]} />
+      <p className="badge badge-ok">
+        <T k="effectiveDate" vars={{ date: LEGAL_EFFECTIVE_DATE }} />
+      </p>
       <h1 className="text-4xl mt-4">
         <T k="termsTitle" />
       </h1>
       <p className="muted mt-3 leading-7">
-        These Terms of Use apply to the Uber Tradies marketplace operated by {OPERATOR.legalName}, ABN {OPERATOR.abn},
-        ACN {OPERATOR.acn}.
+        <T k="termsLead" vars={{ operator: OPERATOR.legalName, abn: OPERATOR.abn, acn: OPERATOR.acn }} />
       </p>
       <div className="card p-6 mt-6 grid gap-4 leading-7">
         <p>{MARKETPLACE_DISCLAIMER}</p>
@@ -68,7 +68,6 @@ export default function TermsPage() {
           Questions about these terms can be sent to Enquiries on {OPERATOR.phone} or {OPERATOR.emails.enquiries}, or to
           Administration at {OPERATOR.emails.admin}, or Administration & Operations at {OPERATOR.emails.operations}.
         </p>
-        <OfficialContacts />
       </div>
       <EntityBoundary />
     </div>
