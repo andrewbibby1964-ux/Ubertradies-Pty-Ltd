@@ -43,5 +43,7 @@
   "voiceSpeakBack": "Đang quay lại.",
   "voiceSpeakLanguage": "Ngôn ngữ trang web hiện là {language}.",
   "voiceSpeakUnclear": "Tôi chưa hiểu. Hãy thử Tìm thợ, Đăng việc, Đăng ký làm thợ, Cảnh báo việc, Giá và thanh toán, hoặc Cách hoạt động.",
-  "voiceSpeakMicError": "Tôi không nghe được. Hãy thử lại hoặc nhập lệnh."
+  "voiceSpeakMicError": "Tôi không nghe được. Hãy thử lại hoặc nhập lệnh.",
+  "voiceGuideVoiceFallback": "Trình duyệt này không có giọng nói gốc cho {language}. Câu trả lời nói có thể dùng giọng khác hiện có, hoặc bạn có thể đọc câu trả lời trên màn hình.",
+  "voiceGuideVoiceReady": "Có giọng nói gốc cho {language}."
 }

@@ -43,5 +43,7 @@
   "voiceSpeakBack": "Babalik.",
   "voiceSpeakLanguage": "Ang wika ng site ay {language} na.",
   "voiceSpeakUnclear": "Hindi ko naintindihan. Subukan ang Maghanap ng tradie, Mag-post ng trabaho, Magrehistro bilang tradie, Alerto sa trabaho, Presyo at bayad, o Paano ito gumagana.",
-  "voiceSpeakMicError": "Hindi ko iyon narinig. Subukan ulit o mag-type ng utos."
+  "voiceSpeakMicError": "Hindi ko iyon narinig. Subukan ulit o mag-type ng utos.",
+  "voiceGuideVoiceFallback": "Walang native na boses ang browser na ito para sa {language}. Maaaring gumamit ang mga sinasalitang sagot ng ibang available na boses, o mababasa mo ang sagot sa screen.",
+  "voiceGuideVoiceReady": "May available na native na boses para sa {language}."
 }

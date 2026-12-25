@@ -43,5 +43,7 @@
   "voiceSpeakBack": "Retour en arrière.",
   "voiceSpeakLanguage": "La langue du site est maintenant {language}.",
   "voiceSpeakUnclear": "Je n'ai pas compris. Essayez Trouver un artisan, Publier un travail, S'inscrire comme artisan, Alertes emploi, Tarifs et paiements, ou Comment ça marche.",
-  "voiceSpeakMicError": "Je n'ai pas pu entendre. Réessayez ou tapez une commande."
+  "voiceSpeakMicError": "Je n'ai pas pu entendre. Réessayez ou tapez une commande.",
+  "voiceGuideVoiceFallback": "Ce navigateur n’a pas de voix native pour {language}. Les réponses parlées peuvent utiliser une autre voix disponible, ou vous pouvez lire la réponse à l’écran.",
+  "voiceGuideVoiceReady": "Une voix native est disponible pour {language}."
 }

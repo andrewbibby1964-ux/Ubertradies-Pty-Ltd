@@ -1,5 +1,6 @@
 import { withRole, readJson } from "@/lib/api";
-import { hasBusinessAdvertising, InsufficientCreditsError, recordLeadUnlock, spendCredits } from "@/lib/credit-ledger";
+import { hasBusinessAdvertising, hasLeadCreditPack, InsufficientCreditsError, recordLeadUnlock, spendCredits } from "@/lib/credit-ledger";
+import { canReceivePriorityLead } from "@/lib/credits";
 import { DEFAULT_MAX_QUOTES } from "@/lib/contact";
 import { isNotApplicable, missingHbcfForJob, NOT_APPLICABLE } from "@/lib/credentials";
 import { leadUnlockCreditsForJob } from "@/lib/credits";
@@ -24,6 +25,19 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     }
     if (!(await tradieMatchesJob(profile.id, job))) {
       return jsonError("This job is outside your trade or service area.", 403);
+    }
+    const holdsLeadCreditPack = user.is_demo ? false : await hasLeadCreditPack(user.id);
+    if (
+      !canReceivePriorityLead({
+        createdAt: job.created_at,
+        isSample: job.is_sample,
+        holdsLeadCreditPack,
+      })
+    ) {
+      return jsonError(
+        "This new lead is in the first 30 minutes and is released first to providers who hold an Annual Unlimited Lead Pack or a monthly lead credit pack.",
+        403,
+      );
     }
     if (!user.phone) return jsonError("Add your contact phone number before quoting.", 400);
     const quoteCount = job.quote_count ?? 0;
@@ -77,7 +91,8 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
 
     const quoteIsSample = Boolean(job.is_sample || user.is_demo || profile.is_sample);
     const advertising = quoteIsSample ? false : await hasBusinessAdvertising(user.id);
-    const creditsRequired = quoteIsSample || advertising ? 0 : leadUnlockCreditsForJob(profile.trades, job);
+    const creditsRequired =
+      quoteIsSample || advertising ? 0 : leadUnlockCreditsForJob(profile.trades, job, undefined, holdsLeadCreditPack);
     const hbcfPolicyRaw = cleanText(body.hbcfPolicy, 80) || profile.hbcf_policy || "";
     const hbcfPolicy = isNotApplicable(hbcfPolicyRaw) ? NOT_APPLICABLE : hbcfPolicyRaw || null;
     if (!quoteIsSample) {

@@ -1,5 +1,8 @@
 import {
   ADVERTISING_PLAN,
+  LEAD_CREDIT_PACK_IDS,
+  MONTHLY_LEAD_PACKS,
+  checkoutBaseAmountAud,
   creditPack,
   stripeCurrency,
   type CheckoutProductId,
@@ -73,10 +76,32 @@ export async function hasPaidCreditPack(userId: string): Promise<boolean> {
 
 export async function hasBusinessAdvertising(userId: string): Promise<boolean> {
   const row = await sqlOne<{ id: string }>(
-    `select id from credit_purchases where user_id = $1 and pack_id = $2 and status = 'paid' limit 1`,
+    `select id from credit_purchases
+     where user_id = $1 and pack_id = $2 and status = 'paid'
+       and paid_at >= now() - interval '12 months'
+     limit 1`,
     [userId, ADVERTISING_PLAN.id],
   );
   return Boolean(row);
+}
+
+export async function hasLeadCreditPack(userId: string): Promise<boolean> {
+  const monthlyIds = MONTHLY_LEAD_PACKS.map((pack) => pack.id);
+  const row = await sqlOne<{ id: string }>(
+    `select id from credit_purchases
+     where user_id = $1 and status = 'paid'
+       and (
+         (pack_id = $2 and paid_at >= now() - interval '12 months')
+         or (pack_id = any($3::text[]) and paid_at >= now() - interval '31 days')
+       )
+     limit 1`,
+    [userId, ADVERTISING_PLAN.id, monthlyIds],
+  );
+  return Boolean(row);
+}
+
+export function isLeadCreditPackId(packId: string): boolean {
+  return (LEAD_CREDIT_PACK_IDS as readonly string[]).includes(packId);
 }
 
 export async function getCreditBalance(userId: string): Promise<number> {
@@ -111,7 +136,8 @@ export async function createPendingPurchase(input: {
   const advertising = input.packId === ADVERTISING_PLAN.id;
   const pack = advertising ? null : creditPack(input.packId);
   if (!advertising && !pack) throw new Error("Unknown credit pack.");
-  const baseAmount = advertising ? ADVERTISING_PLAN.amount : pack!.amount;
+  const holdsLeadCreditPack = advertising ? false : await hasLeadCreditPack(input.userId);
+  const baseAmount = advertising ? ADVERTISING_PLAN.amount : checkoutBaseAmountAud(pack!, holdsLeadCreditPack);
   const quote = convertAudAmount(baseAmount, input.currency, input.fx ?? fallbackFxTable());
   const purchase = await sqlOne<CreditPurchase>(
     `insert into credit_purchases (user_id, pack_id, credits, amount_cents, currency, base_amount_aud, fx_rate, fx_as_of, fx_source)

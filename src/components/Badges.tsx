@@ -23,7 +23,12 @@ export function VerificationBadge({ status }: { status: VerificationStatus | str
           : status === "Unverified"
             ? t("statusUnverified")
             : status;
-  return <span className={`badge ${tone}`}>{label}</span>;
+  const hint = status === "Compliance Checked" ? t("operatorDocumentCheckHint") : undefined;
+  return (
+    <span className={`badge ${tone}`} title={hint}>
+      {label}
+    </span>
+  );
 }
 
 export function StatusBadge({ status }: { status: JobStatus | string }) {

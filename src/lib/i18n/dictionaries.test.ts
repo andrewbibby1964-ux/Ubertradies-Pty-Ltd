@@ -40,6 +40,17 @@ describe("Full-site dictionaries", () => {
       assert.notEqual(dictionary.termsTitle, en.termsTitle);
       assert.notEqual(dictionary.uponHomeTitle, en.uponHomeTitle);
       assert.notEqual(dictionary.uponIndependenceBody, en.uponIndependenceBody);
+      assert.notEqual(dictionary.formEmail, en.formEmail);
+      assert.notEqual(dictionary.footerAdvertise, en.footerAdvertise);
+      assert.notEqual(dictionary.loginLead, en.loginLead);
+      assert.notEqual(dictionary.pricingChoiceLead, en.pricingChoiceLead);
+      assert.notEqual(dictionary.priorityWindowStep1, en.priorityWindowStep1);
+      assert.notEqual(dictionary.payPerLeadGuideTitle, en.payPerLeadGuideTitle);
+      assert.notEqual(dictionary.payPerLeadCatCleaning, en.payPerLeadCatCleaning);
+      assert.notEqual(dictionary.payPerLeadGuideNote, en.payPerLeadGuideNote);
+      assert.equal(dictionary.payPerLeadRateCleaning, en.payPerLeadRateCleaning);
+      assert.notEqual(dictionary.leadPackBuyerDiscountNote, en.leadPackBuyerDiscountNote);
+      assert.notEqual(dictionary.payPerLeadGuidePackRate, en.payPerLeadGuidePackRate);
     }
   });
 

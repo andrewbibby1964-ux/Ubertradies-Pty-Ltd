@@ -43,5 +43,7 @@
   "voiceSpeakBack": "Voltando.",
   "voiceSpeakLanguage": "O idioma do site agora é {language}.",
   "voiceSpeakUnclear": "Não entendi. Tente Encontrar um profissional, Publicar um trabalho, Cadastrar-se como profissional, Alertas de trabalho, Preços e pagamentos, ou Como funciona.",
-  "voiceSpeakMicError": "Não consegui ouvir. Tente de novo ou digite um comando."
+  "voiceSpeakMicError": "Não consegui ouvir. Tente de novo ou digite um comando.",
+  "voiceGuideVoiceFallback": "Este navegador não tem uma voz nativa para {language}. As respostas faladas podem usar outra voz disponível, ou pode ler a resposta no ecrã.",
+  "voiceGuideVoiceReady": "Está disponível uma voz nativa para {language}."
 }

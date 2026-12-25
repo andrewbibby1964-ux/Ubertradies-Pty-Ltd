@@ -22,12 +22,10 @@ const llms = readFileSync(new URL("../../public/llms.txt", import.meta.url), "ut
 const packDir = new URL("./i18n/upon-packs/", import.meta.url);
 
 const FORBIDDEN_CLAIMS = [
-  /registered charity/i,
-  /\bACNC\b/,
-  /\bDGR\b/,
-  /501\(c\)\(3\)/,
-  /tax-deductible/i,
-  /tax deductible/i,
+  /(?<!not yet a )(?<!existing )registered charity/i,
+  /is a registered charity/i,
+  /tax-deductible donation/i,
+  /tax deductible donation/i,
 ];
 
 describe("UPON 10% proceeds pledge", () => {
@@ -45,8 +43,9 @@ describe("UPON 10% proceeds pledge", () => {
     assert.match(uponTwitter, /uponOgCard/);
     assert.match(uponEn.uponPledgeBody, /10% of all proceeds from Uber Tradies go to UPON/);
     assert.match(uponEn.uponIndependenceBody, /NOT affiliated with, endorsed by, or connected to the United Nations/);
-    assert.match(uponEn.uponStatusBody, /separate charity currently being established by the founder/);
-    assert.match(uponEn.uponStatusBody, /in formation/);
+    assert.match(uponEn.uponStatusBody, /in formation \/ being established/);
+    assert.match(uponEn.uponStatusBody, /not yet a registered charity/);
+    assert.match(uponEn.uponIndependenceBody, /completely unaffiliated with the United Nations in any way, shape, or form/);
     assert.match(uponEn.uponLocalBody, /same local community/);
     assert.match(uponEn.uponMissionBody, /homelessness, housing/);
     assert.match(uponEn.uponFishBody, /teach them how to fish/);

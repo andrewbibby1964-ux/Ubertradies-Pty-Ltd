@@ -43,5 +43,7 @@
   "voiceSpeakBack": "前のページに戻ります。",
   "voiceSpeakLanguage": "サイトの言語は{language}になりました。",
   "voiceSpeakUnclear": "聞き取れませんでした。職人を探す、仕事を投稿、職人として登録、仕事アラート、料金と支払い、使い方のいずれかを試してください。",
-  "voiceSpeakMicError": "聞き取れませんでした。もう一度試すか、コマンドを入力してください。"
+  "voiceSpeakMicError": "聞き取れませんでした。もう一度試すか、コマンドを入力してください。",
+  "voiceGuideVoiceFallback": "このブラウザには {language} のネイティブ音声がありません。音声返信は別の利用可能な音声を使うか、画面で返信を読めます。",
+  "voiceGuideVoiceReady": "{language} のネイティブ音声が利用できます。"
 }

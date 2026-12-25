@@ -198,6 +198,7 @@ export type Quote = {
   verification_status?: VerificationStatus;
   rating_avg?: string;
   tradie_user_id?: string;
+  lead_pack_priority?: boolean;
   abn?: string | null;
   licence_type?: string | null;
   licence_number?: string | null;

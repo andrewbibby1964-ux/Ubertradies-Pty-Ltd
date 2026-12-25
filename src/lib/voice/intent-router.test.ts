@@ -31,6 +31,9 @@ describe("Voice speech locales", () => {
     assert.equal(speechLocaleFor("hi"), "hi-IN");
     for (const locale of LOCALES) {
       assert.match(SPEECH_LOCALES[locale.code], /^[a-z]{2,3}-[A-Z]{2}$/);
+      const dictionary = getDictionary(locale.code);
+      assert.ok(dictionary.voiceGuideVoiceFallback.includes("{language}"));
+      assert.ok(dictionary.voiceGuideVoiceReady.includes("{language}"));
     }
   });
 });

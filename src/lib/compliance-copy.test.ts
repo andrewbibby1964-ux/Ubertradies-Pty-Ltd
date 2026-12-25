@@ -1,0 +1,148 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { describe, it } from "node:test";
+import { MONTHLY_LEAD_PACKS, ADVERTISING_PLAN } from "./credits.ts";
+import { OPERATOR } from "./entity.ts";
+import { LOCALES } from "./i18n/locales.ts";
+import { en, getDictionary } from "./i18n/dictionaries.ts";
+import { moreEn } from "./i18n/more-en.ts";
+import { SPEECH_LOCALES, allSpeechLocalesMapped } from "./voice/speech-locales.ts";
+
+const payments = readFileSync(new URL("../app/payments/page.tsx", import.meta.url), "utf8");
+const advertise = readFileSync(new URL("../app/advertise/page.tsx", import.meta.url), "utf8");
+const how = readFileSync(new URL("../app/how-it-works/page.tsx", import.meta.url), "utf8");
+const register = readFileSync(new URL("../app/register/page.tsx", import.meta.url), "utf8");
+const home = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
+const creditsPage = readFileSync(new URL("../app/credits/page.tsx", import.meta.url), "utf8");
+const safety = readFileSync(new URL("../app/safety/page.tsx", import.meta.url), "utf8");
+const llms = readFileSync(new URL("../../public/llms.txt", import.meta.url), "utf8");
+const sitemapTest = readFileSync(new URL("./sitemap-xml.test.ts", import.meta.url), "utf8");
+const contactBar = readFileSync(new URL("../components/ContactBar.tsx", import.meta.url), "utf8");
+
+describe("Compliance, pricing, and language coverage", () => {
+  it("publishes the final monthly packs, annual unlimited pack, and 30-minute priority sequence", () => {
+    assert.deepEqual(
+      MONTHLY_LEAD_PACKS.map((pack) => [pack.id, pack.amountExGst, pack.credits, pack.unlimitedPostcodes]),
+      [
+        ["monthly-lite", 30, 55, true],
+        ["monthly-starter", 80, 155, true],
+        ["monthly-advanced", 200, 310, true],
+        ["monthly-premium", 400, 595, true],
+        ["monthly-platinum", 600, 850, true],
+      ],
+    );
+    assert.equal(ADVERTISING_PLAN.amountExGst, 1200);
+    assert.equal(ADVERTISING_PLAN.durationMonths, 12);
+    assert.match(moreEn.priorityWindowStep1, /First 30 minutes/);
+    assert.match(moreEn.priorityWindowStep2, /After 30 minutes/);
+    assert.match(moreEn.priorityWindowStep3, /After 7 days/);
+    assert.match(moreEn.monthlyPackUnlimitedPostcodes, /any postcode/);
+    assert.match(moreEn.pricingUnlimitedBody, /unlimited service radiuses/);
+    for (const source of [payments, advertise, how, register, home, llms]) {
+      assert.match(source, /PricingChoice|Annual Unlimited Lead Pack|30 minutes|monthly lead credit pack/i);
+    }
+    assert.match(creditsPage, /PaymentsPage/);
+    assert.doesNotMatch(llms, /1 postcode/);
+    assert.doesNotMatch(llms, /hipages/i);
+    assert.match(llms, /A\$30 \+ GST/);
+    assert.match(llms, /55 lead credits/);
+    assert.match(llms, /A\$80 \+ GST/);
+    assert.match(moreEn.leadPackBuyerDiscountNote, /10% less/);
+    assert.match(moreEn.priorityWindowStep1, /Lite/);
+    assert.match(llms, /A\$200 \+ GST/);
+    assert.match(llms, /A\$400 \+ GST/);
+    assert.match(llms, /A\$600 \+ GST/);
+  });
+
+  it("publishes the Pay-Per-Lead Category Guide on the requested pages", () => {
+    assert.equal(moreEn.payPerLeadRateCleaning, "A$4 – A$18");
+    assert.equal(moreEn.payPerLeadRateHandyman, "A$6 – A$25");
+    assert.equal(moreEn.payPerLeadRateTrades, "A$12 – A$38");
+    assert.equal(moreEn.payPerLeadRateSpecialist, "A$28 – A$65");
+    assert.equal(moreEn.payPerLeadRateOutdoor, "A$28 – A$78");
+    assert.equal(moreEn.payPerLeadRateMajor, "A$42 – A$95");
+    assert.equal(moreEn.payPerLeadRateProfessional, "A$15 – A$45 (standard) / A$45 – A$85 (major)");
+    assert.match(moreEn.payPerLeadGuideLead, /ex GST/);
+    assert.match(moreEn.payPerLeadGuideLead, /Stripe-supported currency/);
+    assert.match(moreEn.payPerLeadGuideNote, /first 30-minute priority window/);
+    assert.match(moreEn.payPerLeadGuideNote, /unlimited postcodes/);
+    assert.match(moreEn.payPerLeadGuideNote, /1 credit per day until free/);
+    assert.match(moreEn.payPerLeadGuideNote, /10% less/);
+    assert.match(moreEn.leadPackBuyerDiscountNote, /30-minute priority window/);
+    const pricingChoice = readFileSync(new URL("../components/PricingChoice.tsx", import.meta.url), "utf8");
+    const guide = readFileSync(new URL("../components/PayPerLeadCategoryGuide.tsx", import.meta.url), "utf8");
+    assert.match(pricingChoice, /PayPerLeadCategoryGuide/);
+    assert.match(pricingChoice, /leadPackBuyerDiscountNote/);
+    assert.match(guide, /payPerLeadGuideTitle/);
+    assert.match(guide, /leadPackBuyerDiscountNote/);
+    assert.match(guide, /payPerLeadGuidePackRate/);
+    for (const source of [payments, advertise, how, creditsPage]) {
+      assert.match(source, /PricingChoice|PaymentsPage/);
+    }
+    assert.match(llms, /Pay-Per-Lead Category Guide/);
+    assert.match(llms, /A\$4 – A\$18/);
+    assert.match(llms, /A\$42 – A\$95/);
+    assert.match(llms, /A\$15 – A\$45 \(standard\) \/ A\$45 – A\$85 \(major\)/);
+    assert.doesNotMatch(llms, /hipages/i);
+    assert.doesNotMatch(guide, /hipages/i);
+    assert.doesNotMatch(moreEn.payPerLeadGuideNote, /hipages/i);
+  });
+
+  it("separates Sample / Demo records from verified live totals and clarifies operator document checks", () => {
+    assert.equal(en.sampleBadge, "Sample / Demo");
+    assert.match(moreEn.sampleDemoNote, /not verified live marketplace activity/);
+    assert.match(home, /counts\.live/);
+    assert.match(home, /counts\.sample/);
+    assert.match(moreEn.operatorDocumentCheckNote, /not automatic government verification/);
+    assert.match(safety, /ComplianceCheckNotice/);
+    assert.match(moreEn.confirmLicencesNote, /relevant authority/);
+  });
+
+  it("keeps the official enquiry phone route and sitemap XML escaping tests", () => {
+    assert.equal(OPERATOR.phone, "+61 420 112 731");
+    assert.equal(OPERATOR.phoneTel, "+61420112731");
+    assert.match(contactBar, /tel:\$\{OPERATOR\.phoneTel\}/);
+    assert.match(contactBar, /bdi dir="ltr"/);
+    assert.match(sitemapTest, /serializeSitemapXml/);
+  });
+
+  it("covers every new pricing, sample, compliance, and voice key in all 24 languages", () => {
+    const keys = [
+      "pricingChoiceLead",
+      "monthlyPacksLead",
+      "monthlyPackUnlimitedPostcodes",
+      "priorityWindowStep1",
+      "priorityWindowStep2",
+      "priorityWindowStep3",
+      "sampleDemoNote",
+      "operatorDocumentCheckNote",
+      "voiceGuideVoiceFallback",
+      "uponHomeBody",
+      "payPerLeadGuideTitle",
+      "payPerLeadGuideLead",
+      "payPerLeadCatCleaning",
+      "payPerLeadCatHandyman",
+      "payPerLeadCatTrades",
+      "payPerLeadCatSpecialist",
+      "payPerLeadCatOutdoor",
+      "payPerLeadCatMajor",
+      "payPerLeadCatProfessional",
+      "payPerLeadGuideNote",
+      "leadPackBuyerDiscountNote",
+      "payPerLeadGuidePackRate",
+    ] as const;
+    assert.equal(LOCALES.length, 24);
+    assert.equal(allSpeechLocalesMapped(), true);
+    for (const locale of LOCALES) {
+      const dictionary = getDictionary(locale.code);
+      for (const key of keys) {
+        assert.equal(typeof dictionary[key], "string");
+        assert.ok(dictionary[key].length > 0, `${locale.code} missing ${key}`);
+        if (locale.code !== "en") {
+          assert.notEqual(dictionary[key], en[key], `${locale.code} still English for ${key}`);
+        }
+      }
+      assert.match(SPEECH_LOCALES[locale.code], /^[a-z]{2,3}-[A-Z]{2}$/);
+    }
+  });
+});

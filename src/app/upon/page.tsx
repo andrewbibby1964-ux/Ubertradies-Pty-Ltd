@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "10% of proceeds to UPON",
   description:
-    "Uber Tradies pledges 10% of all proceeds to UPON (United People of Nations), a separate charity currently being established by the founder. UPON is independent and is not affiliated with the United Nations.",
+    "Uber Tradies pledges 10% of all proceeds to UPON (United People of Nations), a separate organisation in formation / being established by the founder. UPON is not yet a registered charity and is completely unaffiliated with the United Nations in any way, shape, or form.",
   path: "/upon",
 });
 

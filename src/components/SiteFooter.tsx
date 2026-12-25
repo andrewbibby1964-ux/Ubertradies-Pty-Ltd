@@ -57,7 +57,10 @@ export function SiteFooter() {
             {SECRETARY.displayName}: {SECRETARY.email}
           </p>
           <p className="muted leading-6">
-            {t("secretaryPhone", { name: SECRETARY.displayName })}: <a href={`tel:${SECRETARY.phoneTel}`}>{SECRETARY.phone}</a>
+            {t("secretaryPhone", { name: SECRETARY.displayName })}:{" "}
+            <a href={`tel:${SECRETARY.phoneTel}`}>
+              <bdi dir="ltr">{SECRETARY.phone}</bdi>
+            </a>
           </p>
           <p className="muted leading-6">{t("licensingNotice")}</p>
           <p className="muted leading-6">{t("marketplaceDisclaimer")}</p>

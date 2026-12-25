@@ -1,3 +1,5 @@
+import { canReceivePriorityLead } from "./credits";
+import { hasLeadCreditPack } from "./credit-ledger";
 import { sql, sqlOne } from "./db";
 import { coversJobLocation } from "./geo";
 import type {
@@ -259,9 +261,13 @@ export async function listOpenJobs(filters: {
   region?: string;
   country?: string;
   matchingTradieId?: string;
+  holdsLeadCreditPack?: boolean;
 }): Promise<Job[]> {
   const clauses = ["j.status in ('Open', 'Quoted')"];
   const params: unknown[] = [];
+  if (filters.matchingTradieId && filters.holdsLeadCreditPack === false) {
+    clauses.push(`(j.is_sample = true or j.created_at <= now() - interval '30 minutes')`);
+  }
   if (filters.trade) {
     params.push(filters.trade);
     clauses.push(`j.trade_slug = $${params.length}`);
@@ -347,12 +353,22 @@ export async function listQuotesForJob(jobId: string): Promise<Quote[]> {
             p.afsl_number, p.credit_licence_number, p.rto_number, p.trainer_credential_name,
             p.trainer_credential_number, p.training_scope, p.food_registration_number,
             p.workers_comp_insurer, p.workers_comp_policy, p.website_url, p.logo_url,
-            u.email as contact_email, u.phone as contact_phone
+            u.email as contact_email, u.phone as contact_phone,
+            exists (
+              select 1 from credit_purchases cp
+              where cp.user_id = p.user_id
+                and cp.status = 'paid'
+                and (
+                  (cp.pack_id = 'advertise' and cp.paid_at >= now() - interval '12 months')
+                  or (cp.pack_id in ('monthly-lite', 'monthly-starter', 'monthly-advanced', 'monthly-premium', 'monthly-platinum')
+                      and cp.paid_at >= now() - interval '31 days')
+                )
+            ) as lead_pack_priority
      from quotes q
      join tradie_profiles p on p.id = q.tradie_id
      join users u on u.id = p.user_id
      where q.job_id = $1
-     order by q.price asc, q.created_at asc`,
+     order by lead_pack_priority desc, q.price asc, q.created_at asc`,
     [jobId],
   );
   return rows.map((row) => ({
@@ -420,18 +436,51 @@ export async function tradieCountsByRegion(): Promise<{ region: string; n: numbe
   return rows.map((row) => ({ region: row.region, n: Number(row.n) }));
 }
 
-export async function marketplaceCounts() {
+export type MarketplaceActivityCounts = {
+  tradies: number;
+  openJobs: number;
+  activeQuotes: number;
+  bookings: number;
+};
+
+export type MarketplaceCounts = MarketplaceActivityCounts & {
+  live: MarketplaceActivityCounts;
+  sample: MarketplaceActivityCounts;
+};
+
+async function activityCounts(sample: boolean): Promise<MarketplaceActivityCounts> {
   const [tradies, jobs, quotes, bookings] = await Promise.all([
-    sqlOne<{ n: string }>("select count(*)::text as n from tradie_profiles where listing_status = 'active'"),
-    sqlOne<{ n: string }>("select count(*)::text as n from jobs where status in ('Open','Quoted')"),
-    sqlOne<{ n: string }>("select count(*)::text as n from quotes where status = 'submitted'"),
-    sqlOne<{ n: string }>("select count(*)::text as n from jobs where status in ('Booked','In Progress')"),
+    sqlOne<{ n: string }>(
+      "select count(*)::text as n from tradie_profiles where listing_status = 'active' and is_sample = $1",
+      [sample],
+    ),
+    sqlOne<{ n: string }>(
+      "select count(*)::text as n from jobs where status in ('Open','Quoted') and is_sample = $1",
+      [sample],
+    ),
+    sqlOne<{ n: string }>(
+      "select count(*)::text as n from quotes where status = 'submitted' and is_sample = $1",
+      [sample],
+    ),
+    sqlOne<{ n: string }>(
+      "select count(*)::text as n from jobs where status in ('Booked','In Progress') and is_sample = $1",
+      [sample],
+    ),
   ]);
   return {
     tradies: Number(tradies?.n ?? 0),
     openJobs: Number(jobs?.n ?? 0),
     activeQuotes: Number(quotes?.n ?? 0),
     bookings: Number(bookings?.n ?? 0),
+  };
+}
+
+export async function marketplaceCounts(): Promise<MarketplaceCounts> {
+  const [live, sample] = await Promise.all([activityCounts(false), activityCounts(true)]);
+  return {
+    ...live,
+    live,
+    sample,
   };
 }
 
@@ -500,7 +549,11 @@ export async function canAccessJob(job: Job, userId: string, role: string, tradi
     const quote = await sqlOne("select id from quotes where job_id = $1 and tradie_id = $2", [job.id, tradieProfileId]);
     if (quote) return true;
     if ((job.status === "Open" || job.status === "Quoted") && (await tradieMatchesJob(tradieProfileId, job))) {
-      return true;
+      return canReceivePriorityLead({
+        createdAt: job.created_at,
+        isSample: job.is_sample,
+        holdsLeadCreditPack: await hasLeadCreditPack(userId),
+      });
     }
   }
   return false;

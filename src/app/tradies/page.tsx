@@ -5,6 +5,7 @@ import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { ShareUberTradies } from "@/components/ShareUberTradies";
 import { T } from "@/components/T";
 import { TradieCard } from "@/components/TradieCard";
+import { ComplianceCheckNotice } from "@/components/ComplianceCheckNotice";
 import {
   AUSTRALIAN_STATES,
   AVAILABILITY,
@@ -92,6 +93,12 @@ export default async function TradiesPage({
       </h1>
       <p className="muted mt-2 max-w-2xl leading-7">
         <T k="findProviderLead" />
+      </p>
+      <div className="mt-4">
+        <ComplianceCheckNotice />
+      </div>
+      <p className="notice mt-4 leading-7">
+        <T k="sampleDemoNote" />
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
         {SEO_TRADE_LANDINGS.slice(0, 8).map((landing) => (
@@ -248,7 +255,15 @@ export default async function TradiesPage({
         </div>
       </form>
       <p className="mt-6 text-sm muted">
-        <T k={tradies.length === 1 ? "listingCount" : "listingCountPlural"} vars={{ count: tradies.length }} />
+        <T
+          k={tradies.filter((tradie) => !tradie.is_sample).length === 1 ? "listingCountLive" : "listingCountLivePlural"}
+          vars={{ count: tradies.filter((tradie) => !tradie.is_sample).length }}
+        />
+        {" · "}
+        <T
+          k={tradies.filter((tradie) => tradie.is_sample).length === 1 ? "listingCountSample" : "listingCountSamplePlural"}
+          vars={{ count: tradies.filter((tradie) => tradie.is_sample).length }}
+        />
       </p>
       <div className="grid-cards mt-4">
         {tradies.length === 0 ? (

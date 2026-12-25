@@ -1,7 +1,7 @@
 import { withUser, readJson } from "@/lib/api";
 import { sqlOne } from "@/lib/db";
 import { isOperator } from "@/lib/operator";
-import { getCreditBalance, hasBusinessAdvertising, hasLeadUnlock, hasPaidCreditPack } from "@/lib/credit-ledger";
+import { getCreditBalance, hasBusinessAdvertising, hasLeadCreditPack, hasLeadUnlock, hasPaidCreditPack } from "@/lib/credit-ledger";
 import { DEFAULT_MAX_QUOTES, quoteLimitCopy } from "@/lib/contact";
 import { leadUnlockCreditsForJob, listingModelForTrades } from "@/lib/credits";
 import { getPaymentForJob } from "@/lib/payments";
@@ -45,7 +45,11 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
     const payment = isOwnerPayment(user.id, job.customer_id) || user.role === "admin" ? await getPaymentForJob(job.id) : null;
     const quoteIsSample = Boolean(job.is_sample || user.is_demo || profile?.is_sample);
     const advertising = profile && !quoteIsSample ? await hasBusinessAdvertising(user.id) : false;
-    const unlockCredits = profile && !quoteIsSample && !advertising ? leadUnlockCreditsForJob(profile.trades, job) : 0;
+    const holdsLeadCreditPack = profile && !quoteIsSample ? await hasLeadCreditPack(user.id) : false;
+    const unlockCredits =
+      profile && !quoteIsSample && !advertising
+        ? leadUnlockCreditsForJob(profile.trades, job, undefined, holdsLeadCreditPack)
+        : 0;
     const leadUnlocked = profile ? await hasLeadUnlock(job.id, user.id) : false;
     const creditBalance = user.is_demo ? null : await getCreditBalance(user.id);
     const paidPack = user.is_demo ? true : await hasPaidCreditPack(user.id);

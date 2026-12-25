@@ -43,5 +43,7 @@
   "voiceSpeakBack": "Ik ga terug.",
   "voiceSpeakLanguage": "De sitetaal is nu {language}.",
   "voiceSpeakUnclear": "Dat begreep ik niet. Probeer Vind een vakman, Plaats een klus, Registreer als vakman, Werkmeldingen, Prijzen en betalingen, of Hoe het werkt.",
-  "voiceSpeakMicError": "Dat kon ik niet horen. Probeer het opnieuw of typ een opdracht."
+  "voiceSpeakMicError": "Dat kon ik niet horen. Probeer het opnieuw of typ een opdracht.",
+  "voiceGuideVoiceFallback": "Deze browser heeft geen native stem voor {language}. Gesproken antwoorden kunnen een andere beschikbare stem gebruiken, of u kunt het antwoord op het scherm lezen.",
+  "voiceGuideVoiceReady": "Er is een native stem beschikbaar voor {language}."
 }

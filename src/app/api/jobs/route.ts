@@ -12,12 +12,13 @@ import { normalizeMaxQuotes } from "@/lib/contact";
 import {
   customerIntentFromSearch,
   jobPostCredits,
+  discountedLeadUnlockCredits,
   leadUnlockCredits,
   leadUnlockCreditsForJob,
   listingKindForTrade,
   listingModelForTrades,
 } from "@/lib/credits";
-import { hasBusinessAdvertising, hasPaidCreditPack } from "@/lib/credit-ledger";
+import { hasBusinessAdvertising, hasLeadCreditPack, hasPaidCreditPack } from "@/lib/credit-ledger";
 import { sql, withTransaction } from "@/lib/db";
 import { listJobsForCustomer, listJobsForTradie, listOpenJobs } from "@/lib/queries";
 import { getTradieByUserId } from "@/lib/queries";
@@ -36,17 +37,23 @@ export async function GET(request: Request) {
     if (user.role === "tradie") {
       const profile = await getTradieByUserId(user.id);
       if (!profile) return jsonOk({ jobs: [], profile: null });
+      const holdsLeadCreditPack = user.is_demo ? false : await hasLeadCreditPack(user.id);
       const jobs = await listOpenJobs({
         trade: url.searchParams.get("trade") || undefined,
         region: url.searchParams.get("region") || undefined,
         matchingTradieId: profile.id,
+        holdsLeadCreditPack,
       });
       const advertising = user.is_demo ? false : await hasBusinessAdvertising(user.id);
-      const leadCredits = advertising || user.is_demo ? 0 : leadUnlockCredits(profile.trades);
+      const leadCredits =
+        advertising || user.is_demo ? 0 : discountedLeadUnlockCredits(leadUnlockCredits(profile.trades), holdsLeadCreditPack);
       return jsonOk({
         jobs: jobs.map((job) => ({
           ...job,
-          lead_credits: advertising || user.is_demo ? 0 : leadUnlockCreditsForJob(profile.trades, job),
+          lead_credits:
+            advertising || user.is_demo
+              ? 0
+              : leadUnlockCreditsForJob(profile.trades, job, undefined, holdsLeadCreditPack),
         })),
         quotedJobs: await listJobsForTradie(profile.id),
         profile,

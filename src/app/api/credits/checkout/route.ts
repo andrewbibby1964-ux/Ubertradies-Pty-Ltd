@@ -5,9 +5,11 @@ import {
   confirmCreditCheckoutSession,
   createPendingPurchase,
   getPurchaseBySession,
+  hasLeadCreditPack,
 } from "@/lib/credit-ledger";
 import {
   ADVERTISING_PLAN,
+  checkoutBaseAmountAud,
   creditPack,
   isCheckoutProductId,
   isCreditCurrency,
@@ -73,7 +75,12 @@ export async function POST(request: Request) {
       await expireCheckoutSession(purchase.stripe_session_id);
     }
 
-    const quote = convertAudAmount(advertising ? ADVERTISING_PLAN.amount : pack!.amount, currencyRaw, fx);
+    const holdsLeadCreditPack = advertising ? false : await hasLeadCreditPack(user.id);
+    const quote = convertAudAmount(
+      advertising ? ADVERTISING_PLAN.amount : checkoutBaseAmountAud(pack!, holdsLeadCreditPack),
+      currencyRaw,
+      fx,
+    );
     let session;
     try {
       session = await createCreditCheckoutSession({
