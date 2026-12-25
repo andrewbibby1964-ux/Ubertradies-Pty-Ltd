@@ -39,6 +39,9 @@ Uber Tradies connects people who need work done (homeowners, property managers, 
 
 - Home: https://ubertradies.site/
 - Find a provider: https://ubertradies.site/tradies
+- Trade guides: https://ubertradies.site/trades
+- Region guides: https://ubertradies.site/regions
+- Free promotion kit: https://ubertradies.site/promote
 - Post a job: https://ubertradies.site/jobs/new
 - Register: https://ubertradies.site/register
 - How it works: https://ubertradies.site/how-it-works

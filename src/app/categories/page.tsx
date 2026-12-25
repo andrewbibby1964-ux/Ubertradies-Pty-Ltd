@@ -2,11 +2,13 @@ import Link from "next/link";
 import { FamilyCopy, GroupLabel, TradeBlurb, TradeLabel } from "@/components/CatalogLabel";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
+import { ShareUberTradies } from "@/components/ShareUberTradies";
 import { CATEGORY_GROUPS, TRADES, tradeName } from "@/lib/constants";
 import { credentialsForTrades } from "@/lib/credentials";
 import { legalRequirementFor } from "@/lib/legal-requirements";
 import { OCCUPATION_FAMILIES } from "@/lib/roadmap";
 import { pageMetadata } from "@/lib/seo";
+import { SEO_REGION_LANDINGS, SEO_TRADE_LANDINGS, catalogSlugToSeoTrade, seoRegionPath, seoTradePath } from "@/lib/seo-landings";
 
 export const metadata = pageMetadata({
   title: "Skills, professions, and business directory",
@@ -28,6 +30,30 @@ export default function CategoriesPage() {
       <p className="notice mt-4 leading-7">
         <T k="platformLimits" />
       </p>
+      <section className="mt-8">
+        <h2 className="text-2xl">
+          <T k="seoTradeGuides" />
+        </h2>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {SEO_TRADE_LANDINGS.map((landing) => (
+            <Link key={landing.slug} href={seoTradePath(landing.slug)} className="btn btn-ghost tap-target">
+              {landing.name}
+            </Link>
+          ))}
+        </div>
+      </section>
+      <section className="mt-8">
+        <h2 className="text-2xl">
+          <T k="seoRegionGuides" />
+        </h2>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {SEO_REGION_LANDINGS.map((landing) => (
+            <Link key={landing.slug} href={seoRegionPath(landing.slug)} className="btn btn-ghost tap-target">
+              {landing.name}
+            </Link>
+          ))}
+        </div>
+      </section>
       <section className="mt-8">
         <h2 className="text-2xl">
           <T k="occupationFamilies" />
@@ -71,8 +97,11 @@ export default function CategoriesPage() {
             <GroupLabel id={group.id} fallback={group.label} />
           </h2>
           <div className="grid-cards mt-4">
-            {TRADES.filter((trade) => trade.group === group.id).map((trade) => (
-              <Link key={trade.slug} href={`/tradies?trade=${trade.slug}`} className="card p-6 no-underline">
+            {TRADES.filter((trade) => trade.group === group.id).map((trade) => {
+              const guide = catalogSlugToSeoTrade(trade.slug);
+              return (
+              <article key={trade.slug} className="card p-6">
+              <Link href={`/tradies?trade=${trade.slug}`} className="no-underline">
                 <h3 className="text-2xl">
                   <TradeLabel slug={trade.slug} fallback={trade.name} />
                 </h3>
@@ -91,13 +120,23 @@ export default function CategoriesPage() {
                   <p className="muted mt-3 text-sm leading-6">{legalRequirementFor(trade.slug)?.summary}</p>
                 ) : null}
               </Link>
-            ))}
+              {guide ? (
+                <Link href={seoTradePath(guide.slug)} className="btn btn-ghost mt-4 !py-1.5 !px-3 text-sm">
+                  <T k="seoOpenGuide" />
+                </Link>
+              ) : null}
+              </article>
+              );
+            })}
           </div>
         </section>
       ))}
       <p className="notice mt-8 leading-7">
         <T k="jurisdictionCaveat" />
       </p>
+      <div className="mt-8">
+        <ShareUberTradies />
+      </div>
     </div>
   );
 }

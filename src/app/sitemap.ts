@@ -8,6 +8,7 @@ import {
   SITE_URL,
   tradiesDirectoryPath,
 } from "@/lib/seo";
+import { SEO_REGION_LANDINGS, SEO_TRADE_LANDINGS, seoRegionPath, seoTradePath } from "@/lib/seo-landings";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date(SITE_LAST_MODIFIED);
@@ -16,6 +17,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified,
     changeFrequency: path === "/" || path === "/tradies" || path === "/jobs/new" ? "daily" : "weekly",
     priority: SITEMAP_PRIORITIES[path],
+  }));
+  const seoTradeEntries: MetadataRoute.Sitemap = SEO_TRADE_LANDINGS.map((landing) => ({
+    url: `${SITE_URL}${seoTradePath(landing.slug)}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.75,
+  }));
+  const seoRegionEntries: MetadataRoute.Sitemap = SEO_REGION_LANDINGS.map((landing) => ({
+    url: `${SITE_URL}${seoRegionPath(landing.slug)}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.75,
   }));
   const tradeEntries: MetadataRoute.Sitemap = TRADES.map((trade) => ({
     url: `${SITE_URL}${tradiesDirectoryPath({ trade: trade.slug })}`,
@@ -55,5 +68,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     profileEntries = [];
   }
 
-  return [...staticEntries, ...tradeEntries, ...countryEntries, ...stateEntries, ...regionEntries, ...profileEntries];
+  return [
+    ...staticEntries,
+    ...seoTradeEntries,
+    ...seoRegionEntries,
+    ...tradeEntries,
+    ...countryEntries,
+    ...stateEntries,
+    ...regionEntries,
+    ...profileEntries,
+  ];
 }

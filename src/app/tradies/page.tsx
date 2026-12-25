@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { CategoryOptions } from "@/components/CategoryOptions";
 import { RegionOptions } from "@/components/RegionOptions";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
+import { ShareUberTradies } from "@/components/ShareUberTradies";
 import { T } from "@/components/T";
 import { TradieCard } from "@/components/TradieCard";
 import {
@@ -19,6 +21,7 @@ import {
 } from "@/lib/constants";
 import { listTradies } from "@/lib/queries";
 import { pageMetadata, tradiesDirectoryCopy, tradiesDirectoryPath } from "@/lib/seo";
+import { SEO_REGION_LANDINGS, SEO_TRADE_LANDINGS, seoRegionPath, seoTradePath } from "@/lib/seo-landings";
 import type { Metadata } from "next";
 
 function directoryFilters(params: Record<string, string | string[] | undefined>) {
@@ -90,6 +93,21 @@ export default async function TradiesPage({
       <p className="muted mt-2 max-w-2xl leading-7">
         <T k="findProviderLead" />
       </p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        {SEO_TRADE_LANDINGS.slice(0, 8).map((landing) => (
+          <Link key={landing.slug} href={seoTradePath(landing.slug)} className="btn btn-ghost tap-target text-sm">
+            {landing.name}
+          </Link>
+        ))}
+        <Link href="/trades" className="btn btn-ghost tap-target text-sm">
+          <T k="seoTradeGuides" />
+        </Link>
+        {SEO_REGION_LANDINGS.map((landing) => (
+          <Link key={landing.slug} href={seoRegionPath(landing.slug)} className="btn btn-ghost tap-target text-sm">
+            {landing.name}
+          </Link>
+        ))}
+      </div>
       {region && market ? (
         <p className="notice mt-4">
           {region} ({market.country}, {market.currency}) is{" "}
@@ -241,6 +259,9 @@ export default async function TradiesPage({
         {tradies.map((tradie) => (
           <TradieCard key={tradie.id} tradie={tradie} />
         ))}
+      </div>
+      <div className="mt-8">
+        <ShareUberTradies />
       </div>
     </div>
   );

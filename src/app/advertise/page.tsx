@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PromoKit } from "@/components/PromoKit";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
 import { OPERATOR, WORLDWIDE_LISTING_MODELS_NOTICE } from "@/lib/entity";
@@ -32,7 +33,7 @@ export const metadata = pageMetadata({
 
 export default function AdvertisePage() {
   return (
-    <div className="shell py-10 max-w-3xl">
+    <div className="shell py-10 pb-24 max-w-3xl">
       <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Advertise", path: "/advertise" }]} />
       <h1 className="text-4xl">
         <T k="advertiseTitle" />
@@ -50,6 +51,12 @@ export default function AdvertisePage() {
         <Link href="/categories" className="btn btn-ghost">
           <T k="navCategories" />
         </Link>
+        <Link href="/promote" className="btn btn-ghost">
+          <T k="promoOpenKit" />
+        </Link>
+      </div>
+      <div className="mt-8">
+        <PromoKit />
       </div>
       <div className="grid gap-4 mt-8">
         {notices.map((notice) => (
