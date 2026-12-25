@@ -9,6 +9,7 @@ import { PENDING_SPECIALTY_KEY, SpecialtyPicker } from "@/components/SpecialtyPi
 import { useI18n } from "@/components/I18nProvider";
 import { PricingChoice } from "@/components/PricingChoice";
 import { ComplianceCheckNotice } from "@/components/ComplianceCheckNotice";
+import { VerifyScopeSummary } from "@/components/VerifyScopeNotice";
 import { resolveTradeSelection } from "@/lib/specialties";
 
 function RegisterForm() {
@@ -88,6 +89,7 @@ function RegisterForm() {
       <div className="mt-4 grid gap-3">
         <PricingChoice compact />
         <ComplianceCheckNotice />
+        <VerifyScopeSummary />
       </div>
       <form method="post" onSubmit={onSubmit} className="auth-form card p-3 sm:p-6 mt-3 sm:mt-4 grid gap-2 sm:gap-4">
         <div className="grid grid-cols-2 gap-2.5 sm:gap-4">

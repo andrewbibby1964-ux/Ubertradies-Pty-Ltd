@@ -2,6 +2,7 @@ import { EntityBoundary } from "@/components/EntityBoundary";
 import { LegalReviewPageNotice } from "@/components/LegalReviewNotice";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
+import { VerifyScopeSummary } from "@/components/VerifyScopeNotice";
 import {
   LEGAL_EFFECTIVE_DATE,
   MARKETPLACE_DISCLAIMER,
@@ -32,6 +33,7 @@ export default function TermsPage() {
         <T k="termsLead" vars={{ operator: OPERATOR.legalName, abn: OPERATOR.abn, acn: OPERATOR.acn }} />
       </p>
       <LegalReviewPageNotice />
+      <VerifyScopeSummary />
       <div className="card p-6 mt-6 grid gap-4 leading-7">
         <p>{MARKETPLACE_DISCLAIMER}</p>
         <p>

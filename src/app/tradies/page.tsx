@@ -6,6 +6,7 @@ import { ShareUberTradies } from "@/components/ShareUberTradies";
 import { T } from "@/components/T";
 import { TradieCard } from "@/components/TradieCard";
 import { ComplianceCheckNotice } from "@/components/ComplianceCheckNotice";
+import { VerifyScopeSummary } from "@/components/VerifyScopeNotice";
 import {
   AUSTRALIAN_STATES,
   AVAILABILITY,
@@ -96,6 +97,7 @@ export default async function TradiesPage({
       </p>
       <div className="mt-4">
         <ComplianceCheckNotice />
+        <VerifyScopeSummary />
       </div>
       <p className="notice mt-4 leading-7">
         <T k="sampleDemoNote" />

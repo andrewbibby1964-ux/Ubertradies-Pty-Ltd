@@ -24,6 +24,8 @@ const terms = readFileSync(new URL("../app/terms/page.tsx", import.meta.url), "u
 const privacy = readFileSync(new URL("../components/PrivacyPolicyBody.tsx", import.meta.url), "utf8");
 const readiness = readFileSync(new URL("../app/readiness/page.tsx", import.meta.url), "utf8");
 const legalReviewNotice = readFileSync(new URL("../components/LegalReviewNotice.tsx", import.meta.url), "utf8");
+const tradies = readFileSync(new URL("../app/tradies/page.tsx", import.meta.url), "utf8");
+const verifyScope = readFileSync(new URL("../components/VerifyScopeNotice.tsx", import.meta.url), "utf8");
 
 describe("Compliance, pricing, and language coverage", () => {
   it("publishes the final monthly packs, annual unlimited pack, and 30-minute priority sequence", () => {
@@ -138,6 +140,24 @@ describe("Compliance, pricing, and language coverage", () => {
       "payPerLeadGuidePackRate",
       "legalReviewStatus",
       "legalReviewNotice",
+      "verifySectionTitle",
+      "verifySectionLead",
+      "verifyCanTitle",
+      "verifyCanBusinessTitle",
+      "verifyCanBusinessBody",
+      "verifyCanRegistersTitle",
+      "verifyCanRegistersBody",
+      "verifyCanDocumentsTitle",
+      "verifyCanDocumentsBody",
+      "verifyCannotTitle",
+      "verifyCannotInsuranceTitle",
+      "verifyCannotInsuranceBody",
+      "verifyCannotIdentityTitle",
+      "verifyCannotIdentityBody",
+      "verifyCannotSuitabilityTitle",
+      "verifyCannotSuitabilityBody",
+      "verifySummary",
+      "verifyReadFull",
     ] as const;
     assert.equal(LOCALES.length, 24);
     assert.equal(allSpeechLocalesMapped(), true);
@@ -167,4 +187,20 @@ describe("Compliance, pricing, and language coverage", () => {
     assert.match(readiness, /LegalReviewPageNotice/);
   });
 
+  it("publishes what Uber Tradies can and cannot verify on safety and related pages", () => {
+    assert.match(moreEn.verifySectionTitle, /What Uber Tradies Can & Cannot Verify/);
+    assert.match(moreEn.verifyCanBusinessBody, /Australian Business Register \(ABR\)/);
+    assert.match(moreEn.verifyCanRegistersBody, /Verify\.licence NSW/);
+    assert.match(moreEn.verifyCanRegistersBody, /AHPRA/);
+    assert.match(moreEn.verifyCanRegistersBody, /NDIS Commission/);
+    assert.match(moreEn.verifyCanDocumentsBody, /Certificates of Currency/);
+    assert.match(moreEn.verifyCannotInsuranceBody, /Certificate of Currency only shows cover on the date issued/);
+    assert.match(moreEn.verifyCannotIdentityBody, /Working With Children Checks|WWCC/);
+    assert.match(moreEn.verifyCannotSuitabilityBody, /independently confirming current licences/);
+    assert.match(safety, /VerifyScopeSection/);
+    assert.match(verifyScope, /what-we-can-verify/);
+    assert.match(terms, /VerifyScopeSummary/);
+    assert.match(register, /VerifyScopeSummary/);
+    assert.match(tradies, /VerifyScopeSummary/);
+  });
 });

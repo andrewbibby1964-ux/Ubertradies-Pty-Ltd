@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ComplianceCheckNotice } from "@/components/ComplianceCheckNotice";
 import { EntityBoundary } from "@/components/EntityBoundary";
+import { VerifyScopeSection } from "@/components/VerifyScopeNotice";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
 import { OPERATOR, TRUST_READINESS_NOTICE } from "@/lib/entity";
@@ -45,6 +46,7 @@ export default function SafetyPage() {
       <div className="mt-4">
         <ComplianceCheckNotice />
       </div>
+      <VerifyScopeSection />
 
       <section className="mt-8" id="checklist">
         <h2 className="text-3xl">
