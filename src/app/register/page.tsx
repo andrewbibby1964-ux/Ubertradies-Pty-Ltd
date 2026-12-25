@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useState } from "react";
 import { LocationFields } from "@/components/LocationFields";
+import { PrivacyConsentField, privacyAcceptedFromForm } from "@/components/PrivacyConsentField";
 import { useI18n } from "@/components/I18nProvider";
 
 function RegisterForm() {
@@ -20,6 +21,11 @@ function RegisterForm() {
     setBusy(true);
     setError("");
     const form = new FormData(event.currentTarget);
+    if (!privacyAcceptedFromForm(form)) {
+      setBusy(false);
+      setError(t("privacyConsentRequired"));
+      return;
+    }
     const res = await fetch("/api/auth/register", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -34,12 +40,13 @@ function RegisterForm() {
         country: form.get("country"),
         timezone: form.get("timezone"),
         clientType: form.get("clientType"),
+        privacyAccepted: true,
       }),
     });
     const data = await res.json();
     setBusy(false);
     if (!res.ok) {
-      setError(data.error || t("couldNotCreateAccount"));
+      setError(data.code === "privacy_consent_required" ? t("privacyConsentRequired") : data.error || t("couldNotCreateAccount"));
       return;
     }
     const next = params.get("next");
@@ -98,6 +105,7 @@ function RegisterForm() {
             <input className="input" name="suburb" autoComplete="address-level2" />
           </label>
         </div>
+        <PrivacyConsentField id="registerPrivacyAccepted" />
         {error ? <p className="text-sm text-red-700">{error}</p> : null}
         <button className="btn btn-primary" disabled={busy} type="submit">
           {busy ? "…" : t("formCreateAccount")}

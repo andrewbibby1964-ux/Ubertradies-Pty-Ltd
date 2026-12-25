@@ -23,6 +23,7 @@ import { listJobsForCustomer, listJobsForTradie, listOpenJobs } from "@/lib/quer
 import { getTradieByUserId } from "@/lib/queries";
 import { notifyMatchingProviders } from "@/lib/job-alerts";
 import { jobPrefersStagePayments } from "@/lib/quote-documents";
+import { requirePrivacyConsent } from "@/lib/privacy-consent";
 import { cleanMultiline, cleanText, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
 import type { Job } from "@/lib/types";
 
@@ -68,6 +69,8 @@ export async function POST(request: Request) {
   return withRole(["customer"], async (user) => {
     const body = await readJson(request);
     if (!body) return jsonError("Invalid request");
+    const consent = requirePrivacyConsent(body);
+    if (!consent.ok) return jsonError(consent.error, 400, { code: consent.code });
     const title = cleanText(body.title, 120);
     const trade = typeof body.trade === "string" ? body.trade : "";
     const suburb = cleanText(body.suburb, 80);
@@ -124,8 +127,8 @@ export async function POST(request: Request) {
     try {
       const job = await withTransaction(async (query) => {
         const inserted = await query<Job>(
-          `insert into jobs (customer_id, title, trade_slug, suburb, region, country, timezone, work_mode, currency, property_kind, payment_schedule, description, budget_min, budget_max, urgency, is_sample, max_quotes, allow_more_quotes)
-           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)
+          `insert into jobs (customer_id, title, trade_slug, suburb, region, country, timezone, work_mode, currency, property_kind, payment_schedule, description, budget_min, budget_max, urgency, is_sample, max_quotes, allow_more_quotes, privacy_accepted_at)
+           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19)
            returning *`,
           [
             user.id,
@@ -146,6 +149,7 @@ export async function POST(request: Request) {
             sampleJob,
             maxQuotes,
             allowMoreQuotes,
+            consent.privacyAcceptedAt,
           ],
         );
         const created = inserted[0];
@@ -173,7 +177,7 @@ export async function POST(request: Request) {
         return created;
       });
       await notifyMatchingProviders(job).catch(() => 0);
-      return jsonOk({ job, creditsSpent: creditsRequired }, 201);
+      return jsonOk({ job, creditsSpent: creditsRequired, privacyAcceptedAt: consent.privacyAcceptedAt }, 201);
     } catch (error) {
       if (error instanceof InsufficientCreditsError) {
         return Response.json(

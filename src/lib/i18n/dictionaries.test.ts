@@ -33,6 +33,9 @@ describe("Full-site dictionaries", () => {
       assert.notEqual(dictionary.guideBadge, en.guideBadge);
       assert.notEqual(dictionary.guideLead, en.guideLead);
       assert.notEqual(dictionary.easyHeroLead, en.easyHeroLead);
+      assert.notEqual(dictionary.privacyLead, en.privacyLead);
+      assert.notEqual(dictionary.privacyNoticeAccept, en.privacyNoticeAccept);
+      assert.notEqual(dictionary.privacyConsentRequired, en.privacyConsentRequired);
     }
   });
 

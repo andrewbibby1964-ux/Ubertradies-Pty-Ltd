@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useEffect, useState } from "react";
 import { LocationFields } from "@/components/LocationFields";
 import { CategoryOptions } from "@/components/CategoryOptions";
+import { PrivacyConsentField, privacyAcceptedFromForm } from "@/components/PrivacyConsentField";
 import { useI18n } from "@/components/I18nProvider";
 import { TRADES, URGENCY, countryForRegion, currencyForRegion, isActiveRegion } from "@/lib/constants";
 import { buildingContractForJob } from "@/lib/building-contracts";
@@ -117,6 +118,10 @@ function NewJobForm() {
     setError("");
     setNeedsCredits(false);
     const form = new FormData(event.currentTarget);
+    if (!privacyAcceptedFromForm(form)) {
+      setError(t("privacyConsentRequired"));
+      return;
+    }
     const res = await fetch("/api/jobs", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -138,11 +143,12 @@ function NewJobForm() {
         intent,
         allowMoreQuotes: form.get("allowMoreQuotes") === "on",
         maxQuotes: form.get("maxQuotes"),
+        privacyAccepted: true,
       }),
     });
     const data = await res.json();
     if (!res.ok) {
-      setError(data.error || "Could not post job");
+      setError(data.code === "privacy_consent_required" ? t("privacyConsentRequired") : data.error || "Could not post job");
       setNeedsCredits(Boolean(data.buyCreditsUrl));
       return;
     }
@@ -390,6 +396,7 @@ function NewJobForm() {
               the provider lists the HBCF provider, and the HBCF policy number for this job, before work starts.
             </p>
           ) : null}
+          <PrivacyConsentField id="jobPrivacyAccepted" />
           <button className="btn btn-primary" type="submit" disabled={intent === "contact" && !demo && !paidPack}>
             {intent === "quote"
               ? t("sendQuoteRequest")

@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import type { Recommendation } from "@/lib/recommendations";
+import { PrivacyConsentField, privacyAcceptedFromForm } from "./PrivacyConsentField";
 import { useI18n } from "./I18nProvider";
 
 export function RecommendationsBoard({ compact = false }: { compact?: boolean }) {
@@ -31,6 +32,11 @@ export function RecommendationsBoard({ compact = false }: { compact?: boolean })
     setError("");
     setNotice("");
     const form = new FormData(event.currentTarget);
+    if (!privacyAcceptedFromForm(form)) {
+      setBusy(false);
+      setError(t("privacyConsentRequired"));
+      return;
+    }
     const res = await fetch("/api/recommendations", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -42,12 +48,13 @@ export function RecommendationsBoard({ compact = false }: { compact?: boolean })
         body: form.get("body"),
         rating: form.get("rating"),
         companyWebsite: form.get("companyWebsite"),
+        privacyAccepted: true,
       }),
     });
     const payload = await res.json();
     setBusy(false);
     if (!res.ok) {
-      setError(payload.error || t("recommendationError"));
+      setError(payload.code === "privacy_consent_required" ? t("privacyConsentRequired") : payload.error || t("recommendationError"));
       return;
     }
     setNotice(t("recommendationThanks"));
@@ -125,6 +132,7 @@ export function RecommendationsBoard({ compact = false }: { compact?: boolean })
           {t("honeypotLabel")}
           <input tabIndex={-1} autoComplete="off" name="companyWebsite" />
         </label>
+        <PrivacyConsentField id="recommendationPrivacyAccepted" />
         <button className="btn btn-primary" type="submit" disabled={busy}>
           {busy ? "…" : t("submitRecommendation")}
         </button>

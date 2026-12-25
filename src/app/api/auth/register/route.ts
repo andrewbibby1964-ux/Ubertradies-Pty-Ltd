@@ -3,6 +3,7 @@ import { sqlOne } from "@/lib/db";
 import { countryForRegion, isValidJobLocation, timezoneForRegion } from "@/lib/constants";
 import { normalizeCountry } from "@/lib/geo";
 import { handleApiError, rateLimit, readJson } from "@/lib/api";
+import { requirePrivacyConsent } from "@/lib/privacy-consent";
 import { cleanEmail, cleanText, jsonError, jsonOk } from "@/lib/validate";
 import type { User } from "@/lib/types";
 
@@ -13,6 +14,8 @@ export async function POST(request: Request) {
 
     const body = await readJson(request);
     if (!body) return jsonError("Invalid request");
+    const consent = requirePrivacyConsent(body);
+    if (!consent.ok) return jsonError(consent.error, 400, { code: consent.code });
 
     const name = cleanText(body.name, 80);
     const email = cleanEmail(body.email);
@@ -39,14 +42,28 @@ export async function POST(request: Request) {
     const viewer = await resolveSessionViewer(request);
     const passwordHash = await hashPassword(password);
     const user = await sqlOne<User>(
-      `insert into users (email, password_hash, name, role, phone, suburb, region, country, timezone, locale, client_type, identity_sub)
-       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+      `insert into users (email, password_hash, name, role, phone, suburb, region, country, timezone, locale, client_type, identity_sub, privacy_accepted_at)
+       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
        returning id, email, name, role, phone, suburb, region, country, timezone, locale, client_type, is_demo`,
-      [email, passwordHash, name, role, phone, suburb, region, country, timezone, locale, clientType, viewer?.sub ?? null],
+      [
+        email,
+        passwordHash,
+        name,
+        role,
+        phone,
+        suburb,
+        region,
+        country,
+        timezone,
+        locale,
+        clientType,
+        viewer?.sub ?? null,
+        consent.privacyAcceptedAt,
+      ],
     );
     if (!user) return jsonError("Could not create account", 500);
     await createSession(user.id, request);
-    return jsonOk({ user: publicUser(user) }, 201);
+    return jsonOk({ user: publicUser(user), privacyAcceptedAt: consent.privacyAcceptedAt }, 201);
   } catch (error) {
     return handleApiError(error);
   }

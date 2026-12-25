@@ -6,6 +6,7 @@ import { isSupportedCountry, isWorkMode, normalizeCountry } from "@/lib/geo";
 import { withTransaction } from "@/lib/db";
 import { getTradieByUserId } from "@/lib/queries";
 import { normalizeJobAlertChannel, normalizeJobAlertRadius } from "@/lib/job-alerts";
+import { requirePrivacyConsent } from "@/lib/privacy-consent";
 import { cleanMultiline, cleanText, cleanWebsite, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
 
 export async function GET() {
@@ -106,6 +107,9 @@ export async function PUT(request: Request) {
     const workersCompPolicy = cleanText(body.workersCompPolicy, 80) || null;
     const jobAlertChannel = normalizeJobAlertChannel(body.jobAlertChannel);
     const jobAlertRadiusKm = normalizeJobAlertRadius(body.jobAlertRadiusKm);
+    const consent = jobAlertChannel === "off" ? null : requirePrivacyConsent(body);
+    if (consent && !consent.ok) return jsonError(consent.error, 400, { code: consent.code });
+    const privacyAcceptedAt = consent && consent.ok ? consent.privacyAcceptedAt : null;
     const websiteRaw = typeof body.websiteUrl === "string" ? body.websiteUrl.trim() : "";
     const websiteUrl = isNotApplicable(websiteRaw) ? NOT_APPLICABLE : websiteRaw ? cleanWebsite(websiteRaw) : null;
     if (websiteRaw && !websiteUrl) {
@@ -353,9 +357,10 @@ export async function PUT(request: Request) {
       await query(
         `update tradie_profiles
          set logo_url = $2, quote_form_mode = $3, own_quote_form_url = $4,
-             job_alert_channel = $5, job_alert_radius_km = $6, updated_at = now()
+             job_alert_channel = $5, job_alert_radius_km = $6,
+             privacy_accepted_at = coalesce($7, privacy_accepted_at), updated_at = now()
          where id = $1`,
-        [tradieId, logoUrl, quoteFormMode, ownQuoteFormUrl, jobAlertChannel, jobAlertRadiusKm],
+        [tradieId, logoUrl, quoteFormMode, ownQuoteFormUrl, jobAlertChannel, jobAlertRadiusKm, privacyAcceptedAt],
       );
       await query("delete from tradie_trades where tradie_id = $1", [tradieId]);
       for (const trade of trades) {
