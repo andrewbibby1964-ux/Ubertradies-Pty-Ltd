@@ -19,7 +19,8 @@ export function PrivacyConsentField({ id = "privacyAccepted" }: { id?: string })
         >
           {t("privacyPolicy")}
         </a>{" "}
-        {t("consentAgreeJoin")}{" "}
+        {t("consentAgreeJoin")}
+        {/[’']$/.test(t("consentAgreeJoin")) ? "" : " "}
         <a href="/terms" target="_blank" rel="noopener noreferrer" onClick={(event) => event.stopPropagation()}>
           {t("termsOfUse")}
         </a>

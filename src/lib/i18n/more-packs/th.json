@@ -545,7 +545,8 @@
   "consentAgreeBefore": "ฉันยอมรับ",
   "consentAgreeJoin": "และ",
   "consentAgreeAfter": ".",
-  "privacyConsentRequired": "โปรดยอมรับนโยบายความเป็นส่วนตัวและข้อกำหนดก่อนส่ง",
+  "privacyConsentRequired": "โปรดยอมรับนโยบายความเป็นส่วนตัวและข้อตกลงบริการแพลตฟอร์มก่อนส่ง",
   "privacyNoticeText": "Uber Tradies ใช้คุกกี้ที่จำเป็น เช่น ภาษาและการเข้าสู่ระบบ รวมถึงบริการ Stripe และ Vercel",
-  "privacyNoticeAccept": "ยอมรับ / เข้าใจแล้ว"
+  "privacyNoticeAccept": "ยอมรับ / เข้าใจแล้ว",
+  "termsLead": "ข้อตกลงบริการแพลตฟอร์มนี้ใช้กับตลาด Uber Tradies ที่ดำเนินการโดย {operator} ABN {abn} ACN {acn}"
 }

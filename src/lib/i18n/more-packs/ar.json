@@ -545,7 +545,8 @@
   "consentAgreeBefore": "أوافق على",
   "consentAgreeJoin": "و",
   "consentAgreeAfter": ".",
-  "privacyConsentRequired": "يرجى الموافقة على سياسة الخصوصية والشروط قبل الإرسال.",
+  "privacyConsentRequired": "يرجى الموافقة على سياسة الخصوصية واتفاقية خدمات المنصة قبل الإرسال.",
   "privacyNoticeText": "يستخدم Uber Tradies ملفات تعريف ارتباط أساسية مثل اللغة وتسجيل الدخول، إضافة إلى خدمات Stripe وVercel.",
-  "privacyNoticeAccept": "موافق / فهمت"
+  "privacyNoticeAccept": "موافق / فهمت",
+  "termsLead": "تنطبق اتفاقية خدمات المنصة هذه على سوق Uber Tradies الذي تشغّله {operator}، رقم الأعمال الأسترالي {abn}، رقم الشركة {acn}."
 }

@@ -545,7 +545,8 @@
   "consentAgreeBefore": "Sumasang-ayon ako sa",
   "consentAgreeJoin": "at",
   "consentAgreeAfter": ".",
-  "privacyConsentRequired": "Pakisang-ayunan ang Patakaran sa Privacy at Mga Tuntunin bago isumite.",
+  "privacyConsentRequired": "Pakisang-ayunan ang Patakaran sa Privacy at Kasunduan sa Mga Serbisyo ng Platform bago isumite.",
   "privacyNoticeText": "Gumagamit ang Uber Tradies ng mahahalagang cookie gaya ng wika at pag-login, kasama ang mga serbisyo ng Stripe at Vercel.",
-  "privacyNoticeAccept": "Tanggapin / Naiintindihan"
+  "privacyNoticeAccept": "Tanggapin / Naiintindihan",
+  "termsLead": "Nalalapat ang Kasunduan sa Mga Serbisyo ng Platform na ito sa marketplace ng Uber Tradies na pinamamahalaan ng {operator}, ABN {abn}, ACN {acn}."
 }

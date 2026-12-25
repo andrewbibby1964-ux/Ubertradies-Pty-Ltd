@@ -545,7 +545,8 @@
   "consentAgreeBefore": "다음에 동의합니다:",
   "consentAgreeJoin": "및",
   "consentAgreeAfter": ".",
-  "privacyConsentRequired": "제출하기 전에 개인정보 처리방침과 이용약관에 동의해 주세요.",
+  "privacyConsentRequired": "제출하기 전에 개인정보 처리방침과 플랫폼 서비스 계약에 동의해 주세요.",
   "privacyNoticeText": "Uber Tradies는 언어와 로그인 같은 필수 쿠키와 Stripe 및 Vercel 서비스를 사용합니다.",
-  "privacyNoticeAccept": "동의 / 확인"
+  "privacyNoticeAccept": "동의 / 확인",
+  "termsLead": "이 플랫폼 서비스 계약은 {operator}(ABN {abn}, ACN {acn})가 운영하는 Uber Tradies 마켓플레이스에 적용됩니다."
 }

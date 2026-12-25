@@ -545,7 +545,8 @@
   "consentAgreeBefore": "次に同意します：",
   "consentAgreeJoin": "および",
   "consentAgreeAfter": "。",
-  "privacyConsentRequired": "送信する前にプライバシーポリシーと利用規約に同意してください。",
+  "privacyConsentRequired": "送信する前にプライバシーポリシーとプラットフォームサービス契約に同意してください。",
   "privacyNoticeText": "Uber Tradies は言語やログインなどの必要な Cookie と、Stripe および Vercel のサービスを使用します。",
-  "privacyNoticeAccept": "同意する / 了解"
+  "privacyNoticeAccept": "同意する / 了解",
+  "termsLead": "このプラットフォームサービス契約は、{operator}（ABN {abn}、ACN {acn}）が運営する Uber Tradies マーケットプレイスに適用されます。"
 }

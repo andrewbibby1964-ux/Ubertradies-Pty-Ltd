@@ -37,7 +37,7 @@ export async function buildOperatorBriefing(): Promise<OperatorBriefing> {
   }
 
   actions.push("Sample jobs are never charged. Live users spend platform credits to post jobs and unlock leads. Job settlements stay off-platform.");
-  actions.push("Worldwide live trading is open. Terms of Use and the Privacy Policy are live.");
+  actions.push("Worldwide live trading is open. The Platform Services Agreement and the Privacy Policy are live.");
   actions.push("Dennis Cue answers the site phone on +61 420 112 731. Website intake stays on the secretary page.");
 
   const jobLine =

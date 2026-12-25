@@ -545,7 +545,8 @@
   "consentAgreeBefore": "Akceptuję",
   "consentAgreeJoin": "oraz",
   "consentAgreeAfter": ".",
-  "privacyConsentRequired": "Zaakceptuj Politykę prywatności i Regulamin przed wysłaniem.",
+  "privacyConsentRequired": "Zaakceptuj Politykę prywatności i Umowę o świadczenie usług platformy przed wysłaniem.",
   "privacyNoticeText": "Uber Tradies używa niezbędnych plików cookie, takich jak język i logowanie, oraz usług Stripe i Vercel.",
-  "privacyNoticeAccept": "Akceptuję / Rozumiem"
+  "privacyNoticeAccept": "Akceptuję / Rozumiem",
+  "termsLead": "Niniejsza Umowa o świadczenie usług platformy dotyczy rynku Uber Tradies prowadzonego przez {operator}, ABN {abn}, ACN {acn}."
 }

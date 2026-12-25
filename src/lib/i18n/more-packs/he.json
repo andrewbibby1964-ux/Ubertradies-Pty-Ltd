@@ -545,7 +545,8 @@
   "consentAgreeBefore": "אני מסכים/ה ל",
   "consentAgreeJoin": "ול",
   "consentAgreeAfter": ".",
-  "privacyConsentRequired": "יש לאשר את מדיניות הפרטיות ואת התנאים לפני השליחה.",
+  "privacyConsentRequired": "יש לאשר את מדיניות הפרטיות ואת הסכם שירותי הפלטפורמה לפני השליחה.",
   "privacyNoticeText": "Uber Tradies משתמשת בעוגיות חיוניות כמו שפה והתחברות, וכן בשירותי Stripe ו-Vercel.",
-  "privacyNoticeAccept": "אישור / הבנתי"
+  "privacyNoticeAccept": "אישור / הבנתי",
+  "termsLead": "הסכם שירותי הפלטפורמה הזה חל על שוק Uber Tradies המופעל על ידי {operator}, ABN {abn}, ACN {acn}."
 }

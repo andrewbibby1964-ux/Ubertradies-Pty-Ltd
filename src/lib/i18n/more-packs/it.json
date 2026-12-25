@@ -543,9 +543,10 @@
   "privacyComplaintsTitle": "Reclami sulla privacy",
   "privacyComplaintsBody": "Contatta prima {operator} per un reclamo sulla privacy. Se il reclamo non viene risolto, puoi rivolgerlo all'Office of the Australian Information Commissioner (OAIC) in Australia, oppure all'autorità locale per la protezione dei dati se ti trovi all'estero.",
   "consentAgreeBefore": "Accetto l'",
-  "consentAgreeJoin": "e i",
+  "consentAgreeJoin": "e l'",
   "consentAgreeAfter": ".",
-  "privacyConsentRequired": "Accetta l'Informativa sulla privacy e i Termini prima di inviare.",
+  "privacyConsentRequired": "Accetta l’Informativa sulla privacy e l’Accordo di servizi della piattaforma prima di inviare.",
   "privacyNoticeText": "Uber Tradies usa cookie essenziali, come lingua e accesso, oltre ai servizi Stripe e Vercel.",
-  "privacyNoticeAccept": "Accetta / Ho capito"
+  "privacyNoticeAccept": "Accetta / Ho capito",
+  "termsLead": "Questo Accordo di servizi della piattaforma si applica al marketplace Uber Tradies gestito da {operator}, ABN {abn}, ACN {acn}."
 }

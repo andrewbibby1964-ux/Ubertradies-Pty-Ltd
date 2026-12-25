@@ -251,7 +251,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(pay|payment|payout|paid lead|fee|invoice)/.test(text)) {
     return {
       answer:
-        "Platform credits and fees are paid with Stripe Checkout to UBERTRADIES PTY LTD. In every region, including Australia, providers can advertise for unlimited leads, pay per lead, or buy a credit pack. Sample jobs are never charged. Job payments are settled directly between the parties. See the Credits page, Terms of Use, and Privacy Policy.",
+        "Platform credits and fees are paid with Stripe Checkout to UBERTRADIES PTY LTD. In every region, including Australia, providers can advertise for unlimited leads, pay per lead, or buy a credit pack. Sample jobs are never charged. Job payments are settled directly between the parties. See the Credits page, Platform Services Agreement, and Privacy Policy.",
       links: [LINKS.credits, LINKS.how, LINKS.privacy],
     };
   }
@@ -297,11 +297,11 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(privacy|terms|legal|abn|operator|company)/.test(text)) {
     return {
       answer:
-        "The operator named for this app is UBERTRADIES PTY LTD, ABN 72 702 459 256, ACN 702 459 256. Check that ABN on ABN Lookup. Listed providers must supply a legal name and ABN or local business registration so the listing can be identified. Privacy Policy, Terms of Use, and Legal identification are published for the live marketplace.",
+        "The operator named for this app is UBERTRADIES PTY LTD, ABN 72 702 459 256, ACN 702 459 256. Check that ABN on ABN Lookup. Listed providers must supply a legal name and ABN or local business registration so the listing can be identified. Privacy Policy, Platform Services Agreement, and Legal identification are published for the live marketplace.",
       links: [
         { href: "/legal-identification", label: "Legal identification" },
         LINKS.privacy,
-        { href: "/terms", label: "Terms of Use" },
+        { href: "/terms", label: "Platform Services Agreement" },
       ],
     };
   }

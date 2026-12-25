@@ -545,7 +545,8 @@
   "consentAgreeBefore": "我同意",
   "consentAgreeJoin": "和",
   "consentAgreeAfter": "。",
-  "privacyConsentRequired": "提交前请同意隐私政策和使用条款。",
+  "privacyConsentRequired": "提交前请同意隐私政策和平台服务协议。",
   "privacyNoticeText": "Uber Tradies 使用语言和登录等必要 Cookie，以及 Stripe 和 Vercel 服务。",
-  "privacyNoticeAccept": "接受 / 知道了"
+  "privacyNoticeAccept": "接受 / 知道了",
+  "termsLead": "本平台服务协议适用于由 {operator}（ABN {abn}，ACN {acn}）运营的 Uber Tradies 市场。"
 }

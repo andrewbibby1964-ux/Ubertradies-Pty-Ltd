@@ -545,7 +545,8 @@
   "consentAgreeBefore": "Şunları kabul ediyorum:",
   "consentAgreeJoin": "ve",
   "consentAgreeAfter": ".",
-  "privacyConsentRequired": "Göndermeden önce Gizlilik Politikası'nı ve Koşulları kabul edin.",
+  "privacyConsentRequired": "Göndermeden önce Gizlilik Politikası’nı ve Platform Hizmetleri Sözleşmesi’ni kabul edin.",
   "privacyNoticeText": "Uber Tradies; dil ve oturum gibi gerekli çerezleri ile Stripe ve Vercel hizmetlerini kullanır.",
-  "privacyNoticeAccept": "Kabul et / Anladım"
+  "privacyNoticeAccept": "Kabul et / Anladım",
+  "termsLead": "Bu Platform Hizmetleri Sözleşmesi, {operator}, ABN {abn}, ACN {acn} tarafından işletilen Uber Tradies pazar yeri için geçerlidir."
 }

@@ -545,7 +545,8 @@
   "consentAgreeBefore": "Tôi đồng ý với",
   "consentAgreeJoin": "và",
   "consentAgreeAfter": ".",
-  "privacyConsentRequired": "Vui lòng đồng ý với Chính sách quyền riêng tư và Điều khoản trước khi gửi.",
+  "privacyConsentRequired": "Vui lòng đồng ý với Chính sách quyền riêng tư và Thỏa thuận dịch vụ nền tảng trước khi gửi.",
   "privacyNoticeText": "Uber Tradies dùng cookie thiết yếu như ngôn ngữ và đăng nhập, cùng dịch vụ Stripe và Vercel.",
-  "privacyNoticeAccept": "Chấp nhận / Đã hiểu"
+  "privacyNoticeAccept": "Chấp nhận / Đã hiểu",
+  "termsLead": "Thỏa thuận dịch vụ nền tảng này áp dụng cho thị trường Uber Tradies do {operator}, ABN {abn}, ACN {acn} vận hành."
 }

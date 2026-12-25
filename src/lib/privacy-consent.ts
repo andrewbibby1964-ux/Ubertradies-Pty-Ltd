@@ -1,4 +1,4 @@
-export const PRIVACY_CONSENT_ERROR = "Please agree to the Privacy Policy and Terms before submitting.";
+export const PRIVACY_CONSENT_ERROR = "Please agree to the Privacy Policy and Platform Services Agreement before submitting.";
 export const PRIVACY_CONSENT_CODE = "privacy_consent_required";
 
 export function isPrivacyAccepted(value: unknown): boolean {

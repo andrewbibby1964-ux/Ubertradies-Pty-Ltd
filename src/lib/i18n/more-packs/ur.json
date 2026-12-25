@@ -545,7 +545,8 @@
   "consentAgreeBefore": "میں متفق ہوں",
   "consentAgreeJoin": "اور",
   "consentAgreeAfter": " سے۔",
-  "privacyConsentRequired": "جمع کرانے سے پہلے رازداری کی پالیسی اور شرائط سے اتفاق کریں۔",
+  "privacyConsentRequired": "جمع کرانے سے پہلے رازداری کی پالیسی اور پلیٹ فارم سروسز کے معاہدے سے اتفاق کریں۔",
   "privacyNoticeText": "Uber Tradies زبان اور لاگ ان جیسی ضروری کوکیز کے ساتھ Stripe اور Vercel خدمات استعمال کرتا ہے۔",
-  "privacyNoticeAccept": "قبول کریں / سمجھ گیا"
+  "privacyNoticeAccept": "قبول کریں / سمجھ گیا",
+  "termsLead": "یہ پلیٹ فارم سروسز کا معاہدہ {operator}، ABN {abn}، ACN {acn} کے زیر انتظام Uber Tradies مارکیٹ پر لاگو ہوتا ہے۔"
 }

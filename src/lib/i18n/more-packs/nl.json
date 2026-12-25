@@ -545,7 +545,8 @@
   "consentAgreeBefore": "Ik ga akkoord met het",
   "consentAgreeJoin": "en de",
   "consentAgreeAfter": ".",
-  "privacyConsentRequired": "Ga akkoord met het privacybeleid en de voorwaarden voordat u verzendt.",
+  "privacyConsentRequired": "Ga akkoord met het privacybeleid en de Platformdienstenovereenkomst voordat u verzendt.",
   "privacyNoticeText": "Uber Tradies gebruikt essentiële cookies, zoals taal en aanmelding, plus diensten van Stripe en Vercel.",
-  "privacyNoticeAccept": "Accepteren / Begrepen"
+  "privacyNoticeAccept": "Accepteren / Begrepen",
+  "termsLead": "Deze Platformdienstenovereenkomst geldt voor de marktplaats Uber Tradies die wordt beheerd door {operator}, ABN {abn}, ACN {acn}."
 }

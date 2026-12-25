@@ -545,7 +545,8 @@
   "consentAgreeBefore": "Saya menyetujui",
   "consentAgreeJoin": "dan",
   "consentAgreeAfter": ".",
-  "privacyConsentRequired": "Harap setujui Kebijakan Privasi dan Ketentuan sebelum mengirim.",
+  "privacyConsentRequired": "Harap setujui Kebijakan Privasi dan Perjanjian Layanan Platform sebelum mengirim.",
   "privacyNoticeText": "Uber Tradies menggunakan cookie penting seperti bahasa dan masuk, serta layanan Stripe dan Vercel.",
-  "privacyNoticeAccept": "Terima / Mengerti"
+  "privacyNoticeAccept": "Terima / Mengerti",
+  "termsLead": "Perjanjian Layanan Platform ini berlaku untuk pasar Uber Tradies yang dioperasikan oleh {operator}, ABN {abn}, ACN {acn}."
 }

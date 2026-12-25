@@ -543,9 +543,10 @@
   "privacyComplaintsTitle": "Datenschutzbeschwerden",
   "privacyComplaintsBody": "Wenden Sie sich bei einer Datenschutzbeschwerde zuerst an {operator}. Wird die Beschwerde nicht gelöst, können Sie sie in Australien an das Office of the Australian Information Commissioner (OAIC) oder im Ausland an Ihre örtliche Datenschutzbehörde weiterleiten.",
   "consentAgreeBefore": "Ich stimme der",
-  "consentAgreeJoin": "und den",
+  "consentAgreeJoin": "und der",
   "consentAgreeAfter": " zu.",
-  "privacyConsentRequired": "Bitte stimmen Sie der Datenschutzerklärung und den Nutzungsbedingungen zu, bevor Sie absenden.",
+  "privacyConsentRequired": "Bitte stimmen Sie der Datenschutzerklärung und der Plattform-Dienstleistungsvereinbarung zu, bevor Sie absenden.",
   "privacyNoticeText": "Uber Tradies verwendet notwendige Cookies, etwa für Sprache und Anmeldung, sowie Dienste von Stripe und Vercel.",
-  "privacyNoticeAccept": "Akzeptieren / Verstanden"
+  "privacyNoticeAccept": "Akzeptieren / Verstanden",
+  "termsLead": "Diese Plattform-Dienstleistungsvereinbarung gilt für den von {operator}, ABN {abn}, ACN {acn}, betriebenen Marktplatz Uber Tradies."
 }

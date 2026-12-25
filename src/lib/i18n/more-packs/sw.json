@@ -545,7 +545,8 @@
   "consentAgreeBefore": "Ninakubali",
   "consentAgreeJoin": "na",
   "consentAgreeAfter": ".",
-  "privacyConsentRequired": "Tafadhali kubali Sera ya Faragha na Masharti kabla ya kutuma.",
+  "privacyConsentRequired": "Tafadhali kubali Sera ya Faragha na Makubaliano ya Huduma za Jukwaa kabla ya kutuma.",
   "privacyNoticeText": "Uber Tradies hutumia vidakuzi muhimu kama lugha na kuingia, pamoja na huduma za Stripe na Vercel.",
-  "privacyNoticeAccept": "Kubali / Nimeelewa"
+  "privacyNoticeAccept": "Kubali / Nimeelewa",
+  "termsLead": "Makubaliano haya ya Huduma za Jukwaa yanatumika kwa soko la Uber Tradies linaloendeshwa na {operator}, ABN {abn}, ACN {acn}."
 }

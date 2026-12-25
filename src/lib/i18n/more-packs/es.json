@@ -543,9 +543,10 @@
   "privacyComplaintsTitle": "Reclamaciones de privacidad",
   "privacyComplaintsBody": "Contacte primero a {operator} sobre una reclamación de privacidad. Si no se resuelve, puede elevarla a la Oficina del Comisionado Australiano de Información (OAIC) en Australia, o a su autoridad local de protección de datos si está en el extranjero.",
   "consentAgreeBefore": "Acepto la",
-  "consentAgreeJoin": "y los",
+  "consentAgreeJoin": "y el",
   "consentAgreeAfter": ".",
-  "privacyConsentRequired": "Acepte la Política de privacidad y los Términos antes de enviar.",
+  "privacyConsentRequired": "Acepte la Política de privacidad y el Acuerdo de servicios de la plataforma antes de enviar.",
   "privacyNoticeText": "Uber Tradies usa cookies esenciales, como el idioma y el inicio de sesión, además de los servicios de Stripe y Vercel.",
-  "privacyNoticeAccept": "Aceptar / Entendido"
+  "privacyNoticeAccept": "Aceptar / Entendido",
+  "termsLead": "Este Acuerdo de servicios de la plataforma se aplica al mercado Uber Tradies operado por {operator}, ABN {abn}, ACN {acn}."
 }

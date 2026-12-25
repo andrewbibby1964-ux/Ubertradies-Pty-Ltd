@@ -545,7 +545,8 @@
   "consentAgreeBefore": "Я принимаю",
   "consentAgreeJoin": "и",
   "consentAgreeAfter": ".",
-  "privacyConsentRequired": "Перед отправкой примите Политику конфиденциальности и Условия.",
+  "privacyConsentRequired": "Перед отправкой примите Политику конфиденциальности и Соглашение об услугах платформы.",
   "privacyNoticeText": "Uber Tradies использует необходимые файлы cookie, например для языка и входа, а также сервисы Stripe и Vercel.",
-  "privacyNoticeAccept": "Принять / Понятно"
+  "privacyNoticeAccept": "Принять / Понятно",
+  "termsLead": "Настоящее Соглашение об услугах платформы применяется к площадке Uber Tradies, которой управляет {operator}, ABN {abn}, ACN {acn}."
 }

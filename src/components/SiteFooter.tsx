@@ -41,7 +41,7 @@ export function SiteFooter() {
         </nav>
         <div className="text-sm grid gap-2">
           <Link href="/privacy">{t("footerPrivacy")}</Link>
-          <Link href="/terms">{t("footerTerms")}</Link>
+          <Link href="/terms">{t("termsOfUse")}</Link>
           <p className="muted leading-6">{t("footerLive")}</p>
           <OfficialContacts compact />
           <p className="muted leading-6">

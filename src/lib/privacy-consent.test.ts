@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
-import { PRIVACY_EFFECTIVE_DATE } from "./entity.ts";
+import { LEGAL_EFFECTIVE_DATE, PRIVACY_EFFECTIVE_DATE } from "./entity.ts";
 import { LOCALES } from "./i18n/locales.ts";
 import { en, getDictionary } from "./i18n/dictionaries.ts";
 import {
@@ -25,6 +25,9 @@ const notice = readFileSync(new URL("../components/PrivacyNotice.tsx", import.me
 const consentField = readFileSync(new URL("../components/PrivacyConsentField.tsx", import.meta.url), "utf8");
 const layout = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
 const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
+const termsPage = readFileSync(new URL("../app/terms/page.tsx", import.meta.url), "utf8");
+const footer = readFileSync(new URL("../components/SiteFooter.tsx", import.meta.url), "utf8");
+const llms = readFileSync(new URL("../../public/llms.txt", import.meta.url), "utf8");
 
 const PRIVACY_KEYS = [
   "privacyEffective",
@@ -53,6 +56,10 @@ const PRIVACY_KEYS = [
   "privacyConsentRequired",
   "privacyNoticeText",
   "privacyNoticeAccept",
+  "termsTitle",
+  "termsOfUse",
+  "termsLead",
+  "seeTermsPrivacy",
 ] as const;
 
 describe("Privacy policy, consent, and notice", () => {
@@ -75,6 +82,23 @@ describe("Privacy policy, consent, and notice", () => {
     assert.match(en.privacyOperatorBody, /Readiness Snapshot/);
     assert.match(en.privacyQuestionsBody, /Do not send identity documents/);
     assert.match(en.privacyStripeBody, /settled directly between the parties/);
+    assert.equal(en.termsOfUse, "Platform Services Agreement");
+    assert.equal(en.termsTitle, "Platform Services Agreement");
+    assert.match(en.privacyConsentRequired, /Platform Services Agreement/);
+  });
+
+  it("renames Terms of Use to Platform Services Agreement and keeps one contact block on /terms", () => {
+    assert.equal(LEGAL_EFFECTIVE_DATE, "25 December 2026");
+    assert.match(termsPage, /title: "Platform Services Agreement"/);
+    assert.match(termsPage, /path: "\/terms"/);
+    assert.match(termsPage, /termsLead/);
+    assert.match(termsPage, /LEGAL_EFFECTIVE_DATE/);
+    assert.match(termsPage, /EntityBoundary/);
+    assert.doesNotMatch(termsPage, /OfficialContacts/);
+    assert.doesNotMatch(termsPage, /Terms of Use/);
+    assert.match(footer, /termsOfUse/);
+    assert.match(llms, /Platform Services Agreement: https:\/\/ubertradies.site\/terms/);
+    assert.doesNotMatch(llms, /Terms of Use/);
   });
 
   it("translates privacy, consent, and cookie notice copy in every language", () => {

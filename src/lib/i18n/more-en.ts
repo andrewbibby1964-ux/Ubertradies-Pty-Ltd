@@ -597,7 +597,9 @@ export const moreEn = {
   consentAgreeBefore: "I agree to the",
   consentAgreeJoin: "and",
   consentAgreeAfter: ".",
-  privacyConsentRequired: "Please agree to the Privacy Policy and Terms before submitting.",
+  termsLead:
+    "This Platform Services Agreement applies to the Uber Tradies marketplace operated by {operator}, ABN {abn}, ACN {acn}.",
+  privacyConsentRequired: "Please agree to the Privacy Policy and Platform Services Agreement before submitting.",
   privacyNoticeText: "Uber Tradies uses essential cookies, such as language and login, plus Stripe and Vercel services.",
   privacyNoticeAccept: "Accept / Got it",
 } as const;
