@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FamilyCopy, GroupLabel, TradeBlurb, TradeLabel } from "@/components/CatalogLabel";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
+import { SpecialtyDirectory } from "@/components/SpecialtyDirectory";
 import { T } from "@/components/T";
 import { ShareUberTradies } from "@/components/ShareUberTradies";
 import { CATEGORY_GROUPS, TRADES, tradeName } from "@/lib/constants";
@@ -30,6 +31,7 @@ export default function CategoriesPage() {
       <p className="notice mt-4 leading-7">
         <T k="platformLimits" />
       </p>
+      <SpecialtyDirectory />
       <section className="mt-8">
         <h2 className="text-2xl">
           <T k="seoTradeGuides" />

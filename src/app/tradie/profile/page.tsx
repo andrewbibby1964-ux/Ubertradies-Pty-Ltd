@@ -11,6 +11,8 @@ import { LOCALES } from "@/lib/i18n/locales";
 import { TRADE_KEYS } from "@/lib/i18n/catalog";
 import { useI18n } from "@/components/I18nProvider";
 import { PrivacyConsentField, privacyAcceptedFromForm } from "@/components/PrivacyConsentField";
+import { PENDING_SPECIALTY_KEY } from "@/components/SpecialtyPicker";
+import { resolveTradeSelection } from "@/lib/specialties";
 import type { TradieProfile } from "@/lib/types";
 
 export default function TradieProfilePage() {
@@ -44,7 +46,25 @@ export default function TradieProfilePage() {
         const res = await fetch("/api/tradie/profile");
         const payload = await res.json();
         setProfile(payload.profile);
-        setSelectedTrades(payload.profile?.trades ?? []);
+        const existingTrades = payload.profile?.trades ?? [];
+        const params = new URLSearchParams(window.location.search);
+        let pendingTrade = "";
+        try {
+          const raw = sessionStorage.getItem(PENDING_SPECIALTY_KEY);
+          if (raw) {
+            const pending = JSON.parse(raw) as { trade?: string; specialty?: string };
+            pendingTrade = resolveTradeSelection(pending).trade;
+            sessionStorage.removeItem(PENDING_SPECIALTY_KEY);
+          }
+        } catch {
+          sessionStorage.removeItem(PENDING_SPECIALTY_KEY);
+        }
+        const fromQuery = resolveTradeSelection({
+          trade: params.get("trade"),
+          specialty: params.get("specialty"),
+        }).trade;
+        const nextTrade = fromQuery || pendingTrade;
+        setSelectedTrades(nextTrade ? [...new Set([...existingTrades, nextTrade])] : existingTrades);
         setWebsiteNa(isNotApplicable(payload.profile?.website_url));
         setWebsiteUrl(isNotApplicable(payload.profile?.website_url) ? "" : payload.profile?.website_url || "");
         setReady(true);
@@ -296,7 +316,7 @@ export default function TradieProfilePage() {
                         type="checkbox"
                         name="trades"
                         value={trade.slug}
-                        defaultChecked={profile?.trades.includes(trade.slug)}
+                        defaultChecked={selectedTrades.includes(trade.slug)}
                         onChange={(event) => {
                           const slug = trade.slug;
                           setSelectedTrades((current) =>

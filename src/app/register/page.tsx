@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { FormEvent, Suspense, useState } from "react";
+import { FormEvent, Suspense, useMemo, useState } from "react";
 import { LocationFields } from "@/components/LocationFields";
 import { PrivacyConsentField, privacyAcceptedFromForm } from "@/components/PrivacyConsentField";
+import { PENDING_SPECIALTY_KEY, SpecialtyPicker } from "@/components/SpecialtyPicker";
 import { useI18n } from "@/components/I18nProvider";
+import { resolveTradeSelection } from "@/lib/specialties";
 
 function RegisterForm() {
   const router = useRouter();
@@ -13,8 +15,15 @@ function RegisterForm() {
   const params = useSearchParams();
   const requestedRole = params.get("role");
   const defaultRole = requestedRole && requestedRole !== "customer" ? "tradie" : "customer";
+  const initialSelection = useMemo(
+    () => resolveTradeSelection({ trade: params.get("trade"), specialty: params.get("specialty") }),
+    [params],
+  );
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [role, setRole] = useState(defaultRole);
+  const [specialtySlug, setSpecialtySlug] = useState(initialSelection.specialty?.slug ?? "");
+  const [trade, setTrade] = useState(initialSelection.trade);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -49,9 +58,23 @@ function RegisterForm() {
       setError(data.code === "privacy_consent_required" ? t("privacyConsentRequired") : data.error || t("couldNotCreateAccount"));
       return;
     }
+    if (trade || specialtySlug) {
+      try {
+        sessionStorage.setItem(
+          PENDING_SPECIALTY_KEY,
+          JSON.stringify({ trade, specialty: specialtySlug }),
+        );
+      } catch {
+        // Ignore private-mode storage failures.
+      }
+    }
     const next = params.get("next");
     const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
-    router.push(safeNext || (data.user.role === "tradie" ? "/tradie/profile" : "/dashboard"));
+    const profileQuery = new URLSearchParams();
+    if (trade) profileQuery.set("trade", trade);
+    if (specialtySlug) profileQuery.set("specialty", specialtySlug);
+    const profilePath = profileQuery.size ? `/tradie/profile?${profileQuery.toString()}` : "/tradie/profile";
+    router.push(safeNext || (data.user.role === "tradie" ? profilePath : "/dashboard"));
     router.refresh();
   }
 
@@ -64,7 +87,12 @@ function RegisterForm() {
         <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
           <label className="field">
             <span>{t("iAmA")}</span>
-            <select className="input" name="role" defaultValue={defaultRole}>
+            <select
+              className="input"
+              name="role"
+              defaultValue={defaultRole}
+              onChange={(event) => setRole(event.target.value)}
+            >
               <option value="customer">{t("roleCustomer")}</option>
               <option value="tradie">{t("roleProvider")}</option>
             </select>
@@ -80,6 +108,21 @@ function RegisterForm() {
             </select>
           </label>
         </div>
+        {role !== "customer" ? (
+          <div className="grid gap-2">
+            <p className="muted text-sm leading-6">{t("registerSpecialtyLead")}</p>
+            <SpecialtyPicker
+              specialtySlug={specialtySlug}
+              onSelect={(specialty) => {
+                setSpecialtySlug(specialty.slug);
+                setTrade(specialty.parentCategory);
+              }}
+              onClear={() => {
+                setSpecialtySlug("");
+              }}
+            />
+          </div>
+        ) : null}
         <LocationFields />
         <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
           <label className="field">

@@ -6,8 +6,10 @@ import { FormEvent, Suspense, useEffect, useState } from "react";
 import { LocationFields } from "@/components/LocationFields";
 import { CategoryOptions } from "@/components/CategoryOptions";
 import { PrivacyConsentField, privacyAcceptedFromForm } from "@/components/PrivacyConsentField";
+import { SpecialtyPicker } from "@/components/SpecialtyPicker";
 import { useI18n } from "@/components/I18nProvider";
 import { TRADES, URGENCY, countryForRegion, currencyForRegion, isActiveRegion, isTradeSlug } from "@/lib/constants";
+import { resolveTradeSelection } from "@/lib/specialties";
 import { buildingContractForJob } from "@/lib/building-contracts";
 import { jobNeedsHbcf } from "@/lib/credentials";
 import { jobPrefersStagePayments } from "@/lib/quote-documents";
@@ -41,12 +43,15 @@ function NewJobForm() {
   const [country, setCountry] = useState("Australia");
   const [accountRegion, setAccountRegion] = useState("Sydney");
   const [trade, setTrade] = useState<string>(TRADES[0].slug);
+  const [specialtySlug, setSpecialtySlug] = useState("");
+  const [jobTitle, setJobTitle] = useState("");
   const [budgetMax, setBudgetMax] = useState("");
   const [propertyKind, setPropertyKind] = useState<"residential" | "commercial">("residential");
   const [paymentSchedule, setPaymentSchedule] = useState<"full" | "stages">("full");
   const [allowMoreQuotes, setAllowMoreQuotes] = useState(false);
   const requestedListing = params.get("listing");
   const requestedTrade = params.get("trade") ?? "";
+  const requestedSpecialty = params.get("specialty") ?? "";
   const requestedRegion = params.get("region") ?? "";
   const [listingKind, setListingKind] = useState<ListingKind>(
     LISTING_KINDS.includes(requestedListing as ListingKind)
@@ -85,7 +90,13 @@ function NewJobForm() {
             setRegion(data.user.region);
             setCountry(countryForRegion(data.user.region) || "Australia");
           }
-          if (isTradeSlug(requestedTrade)) setTrade(requestedTrade);
+          const resolved = resolveTradeSelection({ trade: requestedTrade, specialty: requestedSpecialty });
+          if (resolved.trade) setTrade(resolved.trade);
+          else if (isTradeSlug(requestedTrade)) setTrade(requestedTrade);
+          if (resolved.specialty) {
+            setSpecialtySlug(resolved.specialty.slug);
+            setJobTitle((current) => current || resolved.specialty?.name || "");
+          }
           if (isActiveRegion(requestedRegion)) {
             setAccountRegion(requestedRegion);
             setRegion(requestedRegion);
@@ -102,7 +113,7 @@ function NewJobForm() {
             .catch(() => undefined);
         }
       });
-  }, [router, intent, t, params, requestedRegion, requestedTrade]);
+  }, [router, intent, t, params, requestedRegion, requestedTrade, requestedSpecialty]);
 
   useEffect(() => {
     if (!ready) return;
@@ -115,11 +126,12 @@ function NewJobForm() {
         setRegion(parsed.region);
         setCountry(countryForRegion(parsed.region) || "Australia");
       }
-      if (parsed.trade && !isTradeSlug(requestedTrade)) setTrade(parsed.trade);
+      if (parsed.title) setJobTitle(parsed.title);
+      if (parsed.trade && !isTradeSlug(requestedTrade) && !requestedSpecialty) setTrade(parsed.trade);
     } catch {
       sessionStorage.removeItem("ut_job_draft");
     }
-  }, [ready, requestedRegion, requestedTrade]);
+  }, [ready, requestedRegion, requestedTrade, requestedSpecialty]);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -208,27 +220,47 @@ function NewJobForm() {
         </p>
       ) : null}
       {ready ? (
-        <form key={`${draft ? "draft" : "blank"}-${accountRegion}-${trade}`} onSubmit={onSubmit} className="card p-6 mt-6 grid gap-4">
+        <form key={`${draft ? "draft" : "blank"}-${accountRegion}`} onSubmit={onSubmit} className="card p-6 mt-6 grid gap-4">
           {draft ? (
             <p className="notice">{t("secretaryDraftNotice")}</p>
           ) : null}
           <label className="field">
             <span>{t("title")}</span>
-            <input className="input" name="title" required maxLength={120} defaultValue={draft?.title ?? ""} />
+            <input
+              className="input"
+              name="title"
+              required
+              maxLength={120}
+              value={jobTitle}
+              onChange={(event) => setJobTitle(event.target.value)}
+            />
           </label>
+          <SpecialtyPicker
+            specialtySlug={specialtySlug}
+            onSelect={(specialty) => {
+              setSpecialtySlug(specialty.slug);
+              setTrade(specialty.parentCategory);
+              setJobTitle((current) => current || specialty.name);
+            }}
+            onClear={() => setSpecialtySlug("")}
+          />
           <label className="field">
             <span>{t("category")}</span>
             <select
               className="input"
               name="trade"
               required
-              defaultValue={draft && !isTradeSlug(requestedTrade) ? draft.trade || "" : trade}
-              onChange={(event) => setTrade(event.target.value)}
+              value={draft && !isTradeSlug(requestedTrade) && !requestedSpecialty ? draft.trade || trade : trade}
+              onChange={(event) => {
+                setTrade(event.target.value);
+                setSpecialtySlug("");
+              }}
             >
               {draft && !draft.trade ? <option value="">{t("confirmCategory")}</option> : null}
               <CategoryOptions />
             </select>
           </label>
+          {specialtySlug ? <input type="hidden" name="specialty" value={specialtySlug} /> : null}
           <label className="field">
             <span>{t("listingType")}</span>
             <select

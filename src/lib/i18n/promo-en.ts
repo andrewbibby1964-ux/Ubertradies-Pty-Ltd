@@ -86,6 +86,29 @@ export const promoEn = {
   seoUnitedStates: "United States",
   seoCanada: "Canada",
   seoWorldwide: "Worldwide",
+  specialtyDirectoryTitle: "A–Z trade and specialty directory",
+  specialtyDirectoryLead:
+    "Search more than 150 specialties by name, parent category, or keywords. Jump by letter, then open a specialty page to post a job, register for work, or browse listings.",
+  specialtySearchLabel: "Search specialties",
+  specialtySearchPlaceholder: "Search by specialty, category, or keyword",
+  specialtyAzJump: "Jump to letter",
+  specialtyNoResults: "No specialties match that search. Try another name, category, or keyword, or use Other Skills for any lawful work.",
+  specialtyLicenceReminder:
+    "This specialty often needs a regulated licence or registration. Providers self-declare credentials. Clients must verify licences independently.",
+  specialtyParentCategory: "Parent category",
+  specialtyJobExamples: "Common job examples",
+  specialtyKeywords: "Keywords",
+  specialtyRelated: "Related specialties",
+  specialtyPickerLabel: "Search or pick a specialty",
+  specialtyPickerPlaceholder: "Type a specialty, such as waterproofing or bricklaying",
+  specialtyOtherSkillsHelp:
+    "Pick a listed specialty to fill the parent category, or keep Other Skills and describe any other lawful work.",
+  specialtySelected: "Selected specialty",
+  specialtyClear: "Clear specialty",
+  specialtyCount: "{count} of {total} specialties",
+  specialtyBrowseAll: "Browse the A–Z directory",
+  registerSpecialtyLead:
+    "Search a specialty to preselect its parent category on your provider profile. Other Skills stays available for any lawful work that is not listed.",
 } as const;
 
 export type PromoMessageKey = keyof typeof promoEn;

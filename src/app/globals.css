@@ -258,6 +258,35 @@ a { color: inherit; }
 
 .muted { color: var(--ink-soft); }
 
+.az-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  position: sticky;
+  top: 0.5rem;
+  z-index: 20;
+  background: color-mix(in srgb, var(--paper) 92%, white);
+  padding: 0.5rem 0;
+}
+
+.az-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.az-letter.is-disabled {
+  opacity: 0.35;
+}
+
 .voice-guide {
   position: fixed;
   inset-inline-end: 1rem;
