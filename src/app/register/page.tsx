@@ -81,15 +81,11 @@ function RegisterForm() {
   }
 
   return (
-    <div className="shell py-3 sm:py-10 max-w-4xl">
-      <h1 className="text-3xl sm:text-4xl">{t("joinTitle")}</h1>
-      <p className="muted mt-1 hidden sm:mt-2 sm:block text-sm sm:text-base">{t("joinLead")}</p>
-      <p className="muted mt-2 text-sm leading-6">{t("joinComplianceNote")}</p>
-      <div className="mt-4 grid gap-3">
-        <PricingChoice compact />
-        <ComplianceCheckNotice />
-      </div>
-      <form method="post" onSubmit={onSubmit} className="auth-form card p-3 sm:p-6 mt-3 sm:mt-4 grid gap-2 sm:gap-4">
+    <div className="shell py-2 sm:py-10">
+      <div className="max-w-lg">
+        <h1 className="text-2xl sm:text-4xl">{t("joinTitle")}</h1>
+        <p className="muted mt-1 hidden sm:mt-2 sm:block text-sm sm:text-base">{t("joinLead")}</p>
+        <form method="post" onSubmit={onSubmit} className="auth-form card p-3 sm:p-6 mt-2 sm:mt-4 grid gap-2 sm:gap-4">
         <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
           <label className="field">
             <span>{t("iAmA")}</span>
@@ -129,7 +125,7 @@ function RegisterForm() {
             />
           </div>
         ) : null}
-        <LocationFields />
+        <LocationFields compact />
         <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
           <label className="field">
             <span>{t("formName")}</span>
@@ -160,10 +156,16 @@ function RegisterForm() {
           {busy ? "…" : t("formCreateAccount")}
         </button>
       </form>
-      <p className="muted mt-4 text-sm leading-6">{t("joinWhoNote")}</p>
       <p className="mt-4 text-sm">
         {t("alreadyRegistered")} <Link href="/login">{t("formSignIn")}</Link>
       </p>
+      </div>
+      <div className="mt-6 grid max-w-4xl gap-3">
+        <p className="muted text-sm leading-6">{t("joinComplianceNote")}</p>
+        <PricingChoice compact />
+        <ComplianceCheckNotice />
+        <p className="muted text-sm leading-6">{t("joinWhoNote")}</p>
+      </div>
     </div>
   );
 }

@@ -11,6 +11,7 @@ export function LocationFields({
   defaultWorkMode = "onsite",
   regionName = "region",
   countryName = "country",
+  compact = false,
   onRegionChange,
 }: {
   defaultCountry?: string;
@@ -18,6 +19,7 @@ export function LocationFields({
   defaultWorkMode?: string;
   regionName?: string;
   countryName?: string;
+  compact?: boolean;
   onRegionChange?: (region: string, country: string) => void;
 }) {
   const { t } = useI18n();
@@ -35,7 +37,7 @@ export function LocationFields({
   }
 
   return (
-    <div className="grid gap-2 sm:grid-cols-2 sm:gap-3">
+    <div className="grid grid-cols-2 gap-2 sm:gap-3">
       <label className="field">
         <span>{t("country")}</span>
         <select
@@ -103,7 +105,7 @@ export function LocationFields({
         )}
       </label>
       {preset === "__custom__" && presetRegions.length > 0 ? (
-        <label className="field sm:col-span-2">
+        <label className="field col-span-2">
           <span>{t("otherCity")}</span>
           <input
             className="input"
@@ -115,20 +117,29 @@ export function LocationFields({
         </label>
       ) : null}
       <input type="hidden" name={regionName} value={submittedRegion} />
-      <label className="field">
-        <span>{t("timezone")}</span>
-        <input className="input" name="timezone" value={timezone} readOnly />
-      </label>
-      <label className="field">
-        <span>{t("workMode")}</span>
-        <select className="input" name="workMode" defaultValue={defaultWorkMode}>
-          {WORK_MODES.map((mode) => (
-            <option key={mode.value} value={mode.value}>
-              {mode.label}
-            </option>
-          ))}
-        </select>
-      </label>
+      {compact ? (
+        <>
+          <input type="hidden" name="timezone" value={timezone} />
+          <input type="hidden" name="workMode" value={defaultWorkMode} />
+        </>
+      ) : (
+        <>
+          <label className="field">
+            <span>{t("timezone")}</span>
+            <input className="input" name="timezone" value={timezone} readOnly />
+          </label>
+          <label className="field">
+            <span>{t("workMode")}</span>
+            <select className="input" name="workMode" defaultValue={defaultWorkMode}>
+              {WORK_MODES.map((mode) => (
+                <option key={mode.value} value={mode.value}>
+                  {mode.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </>
+      )}
     </div>
   );
 }
