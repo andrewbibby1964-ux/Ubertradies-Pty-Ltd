@@ -43,5 +43,7 @@
   "voiceSpeakBack": "正在返回。",
   "voiceSpeakLanguage": "網站語言現已設為{language}。",
   "voiceSpeakUnclear": "我沒有聽清楚。請嘗試尋找技工、刊登工作、註冊成為技工、工作通知、價格與付款，或如何運作。",
-  "voiceSpeakMicError": "我沒能聽清楚。請再試一次或輸入指令。"
+  "voiceSpeakMicError": "我沒能聽清楚。請再試一次或輸入指令。",
+  "voiceGuideVoiceFallback": "此瀏覽器沒有 {language} 的本機語音。語音回覆可能使用其他可用語音，或者您可以在畫面上閱讀回覆。",
+  "voiceGuideVoiceReady": "{language} 有可用的本機語音。"
 }

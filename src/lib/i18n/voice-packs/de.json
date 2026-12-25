@@ -43,5 +43,7 @@
   "voiceSpeakBack": "Gehe zurück.",
   "voiceSpeakLanguage": "Die Website-Sprache ist jetzt {language}.",
   "voiceSpeakUnclear": "Das habe ich nicht verstanden. Versuchen Sie Handwerker finden, Auftrag einstellen, Als Handwerker registrieren, Job-Benachrichtigungen, Preise und Zahlungen oder So funktioniert es.",
-  "voiceSpeakMicError": "Das konnte ich nicht hören. Bitte versuchen Sie es erneut oder geben Sie einen Befehl ein."
+  "voiceSpeakMicError": "Das konnte ich nicht hören. Bitte versuchen Sie es erneut oder geben Sie einen Befehl ein.",
+  "voiceGuideVoiceFallback": "Dieser Browser hat keine native Stimme für {language}. Gesprochene Antworten können eine andere verfügbare Stimme verwenden, oder Sie können die Antwort auf dem Bildschirm lesen.",
+  "voiceGuideVoiceReady": "Für {language} ist eine native Stimme verfügbar."
 }

@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import {
   ADVERTISING_PLAN,
   CREDIT_PACKS,
+  MONTHLY_LEAD_PACKS,
   FEE_TIERS,
   advertisingAmountCents,
   formatCreditMoney,
@@ -10,6 +11,11 @@ import {
   decayedLeadUnlockCredits,
   leadCreditLabel,
   leadUnlockCredits,
+  discountedLeadUnlockCredits,
+  applyLeadPackBuyerDiscount,
+  checkoutBaseAmountAud,
+  canReceivePriorityLead,
+  leadIsInPriorityWindow,
   leadUnlockCreditsForJob,
   listingKindForTrade,
   listingModelForTrades,
@@ -30,6 +36,21 @@ describe("Credit packs and fee tiers", () => {
         ["pro", 20, 70, "credit"],
         ["business", 50, 150, "credit"],
         ["enterprise", 200, 500, "credit"],
+        ["monthly-lite", 55, 33, "monthly"],
+        ["monthly-starter", 155, 88, "monthly"],
+        ["monthly-advanced", 310, 220, "monthly"],
+        ["monthly-premium", 595, 440, "monthly"],
+        ["monthly-platinum", 850, 660, "monthly"],
+      ],
+    );
+    assert.deepEqual(
+      MONTHLY_LEAD_PACKS.map((pack) => [pack.id, pack.amountExGst, pack.credits, pack.unlimitedPostcodes]),
+      [
+        ["monthly-lite", 30, 55, true],
+        ["monthly-starter", 80, 155, true],
+        ["monthly-advanced", 200, 310, true],
+        ["monthly-premium", 400, 595, true],
+        ["monthly-platinum", 600, 850, true],
       ],
     );
     assert.equal(packAmountCents(CREDIT_PACKS.find((pack) => pack.id === "starter")!), 500);
@@ -39,6 +60,9 @@ describe("Credit packs and fee tiers", () => {
     assert.match(formatCreditMoney(3.5, "AUD"), /3\.50/);
     assert.equal(ADVERTISING_PLAN.amountExGst, 1200);
     assert.equal(ADVERTISING_PLAN.amount, 1320);
+    assert.equal(ADVERTISING_PLAN.durationMonths, 12);
+    assert.equal(ADVERTISING_PLAN.unlimitedPostcodes, true);
+    assert.equal(ADVERTISING_PLAN.unlimitedServiceRadius, true);
     assert.equal(advertisingAmountCents(), 132000);
   });
 
@@ -109,5 +133,45 @@ describe("Credit packs and fee tiers", () => {
       leadUnlockCreditsForJob(["electrical"], { created_at: postedAt, quote_count: 0, is_sample: true }, dayTwelve),
       0,
     );
+  });
+
+  it("holds new leads for lead-credit-pack providers for the first 30 minutes", () => {
+    const postedAt = "2026-12-25T00:00:00.000Z";
+    const atMinute = (minutes: number) => new Date(Date.parse(postedAt) + minutes * 60 * 1000);
+    assert.equal(leadIsInPriorityWindow(postedAt, atMinute(0)), true);
+    assert.equal(leadIsInPriorityWindow(postedAt, atMinute(29)), true);
+    assert.equal(leadIsInPriorityWindow(postedAt, atMinute(30)), false);
+    assert.equal(
+      canReceivePriorityLead({ createdAt: postedAt, holdsLeadCreditPack: true, now: atMinute(5) }),
+      true,
+    );
+    assert.equal(
+      canReceivePriorityLead({ createdAt: postedAt, holdsLeadCreditPack: false, now: atMinute(5) }),
+      false,
+    );
+    assert.equal(
+      canReceivePriorityLead({ createdAt: postedAt, holdsLeadCreditPack: false, now: atMinute(30) }),
+      true,
+    );
+    assert.equal(
+      canReceivePriorityLead({ createdAt: postedAt, isSample: true, holdsLeadCreditPack: false, now: atMinute(5) }),
+      true,
+    );
+  });
+
+  it("gives lead-pack buyers 10% off advertised pay-per-lead prices", () => {
+    assert.equal(applyLeadPackBuyerDiscount(10), 9);
+    assert.equal(applyLeadPackBuyerDiscount(4), 3.6);
+    assert.equal(applyLeadPackBuyerDiscount(18), 16.2);
+    assert.equal(discountedLeadUnlockCredits(2, true), 1.8);
+    assert.equal(discountedLeadUnlockCredits(2, false), 2);
+    assert.equal(discountedLeadUnlockCredits(0, true), 0);
+    assert.equal(
+      leadUnlockCreditsForJob(["electrical"], { created_at: "2026-12-25T00:00:00.000Z", quote_count: 0 }, undefined, true),
+      1.8,
+    );
+    const leadPack = CREDIT_PACKS.find((pack) => pack.id === "lead")!;
+    assert.equal(checkoutBaseAmountAud(leadPack, true), 9);
+    assert.equal(checkoutBaseAmountAud(leadPack, false), 10);
   });
 });

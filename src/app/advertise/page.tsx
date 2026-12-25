@@ -3,6 +3,7 @@ import { AdCampaignPack } from "@/components/AdCampaignPack";
 import { CampaignBuilder } from "@/components/CampaignBuilder";
 import { PromoKit } from "@/components/PromoKit";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
+import { PricingChoice } from "@/components/PricingChoice";
 import { T } from "@/components/T";
 import { OPERATOR, WORLDWIDE_LISTING_MODELS_NOTICE } from "@/lib/entity";
 import { pageMetadata } from "@/lib/seo";
@@ -70,25 +71,34 @@ export default function AdvertisePage() {
           </article>
         ))}
       </div>
+      <div className="mt-8">
+        <PricingChoice />
+      </div>
       <article className="card p-6 mt-8">
         <h2 className="text-2xl">
           <T k="advertiseBusiness" />
         </h2>
         <p className="mt-3 leading-7">
-          Tradies, tradesmen, builders, solicitors, and other providers can pay $1,200 plus GST to advertise their
-          business on the site and have unlimited quotes and leads. Otherwise, providers can pay per lead or buy a credit
-          pack, which gives slightly cheaper leads. Each job lead can be accepted by up to 3 businesses unless the client
-          asks for more. Professional listings and other non-trade providers use a directory model, where clients find
-          the listing and send an enquiry. {WORLDWIDE_LISTING_MODELS_NOTICE} Uber Tradies does not take a commission on
-          the job.
+          Providers can choose the Annual Unlimited Lead Pack at $1,200 + GST for 12 months with unlimited lead releases,
+          unlimited postcodes, and unlimited service radiuses, a monthly lead credit pack, or pay per lead. Monthly packs
+          are Lite A$30 + GST for 55 credits, Starter A$80 + GST, Advanced A$200 + GST, Premium A$400 + GST, and Platinum
+          A$600 + GST, all with unlimited postcodes. Anyone who buys a lead pack gets lead quotes at 10% less than the
+          advertised pay-per-lead price, in addition to the 30-minute priority window and quote priority. In the first 30
+          minutes every new lead goes first to lead-credit-pack holders, and priority is given to their quotes. After 30
+          minutes the lead is released to pay-per-lead providers. After 7 days with no quotes,
+          the lead scales down by 1 credit per day until it is free. Each job lead can be
+          accepted by up to 3 businesses unless the client asks for more. Professional listings and other non-trade
+          providers use a directory model, where clients find the listing and send an enquiry. {WORLDWIDE_LISTING_MODELS_NOTICE}{" "}
+          Uber Tradies does not take a commission on the job.
         </p>
         <Link href="/payments" className="btn btn-primary mt-4">
           <T k="advertiseOrBuy" />
         </Link>
       </article>
       <p className="muted mt-6 leading-7">
-        Sample listings stay labelled and are not real providers. Platform credits are purchased with Stripe Checkout.
-        Job payments are settled directly between the parties. Only lawful work may be listed.
+        Sample / Demo listings stay labelled and are not real providers or verified live activity. Platform credits are
+        purchased with Stripe Checkout in any currency supported by Stripe with daily exchange-rate conversion. Job
+        payments are settled directly between the parties. Only lawful work may be listed.
       </p>
     </div>
   );

@@ -46,7 +46,7 @@ export async function buildOperatorBriefing(): Promise<OperatorBriefing> {
       : `Open jobs include ${openJobs.map((job) => `${job.title} (${job.region})`).join("; ")}.`;
 
   return {
-    summary: `Automated operator briefing for UBERTRADIES PTY LTD. ${counts.tradies} listed tradies, ${counts.openJobs} open jobs, ${counts.activeQuotes} active quotes, and ${counts.bookings} bookings. ${jobLine}`,
+    summary: `Automated operator briefing for UBERTRADIES PTY LTD. Verified live activity: ${counts.live.tradies} listed tradies, ${counts.live.openJobs} open jobs, ${counts.live.activeQuotes} active quotes, and ${counts.live.bookings} bookings. Sample / Demo records (illustrative seed data, not live activity): ${counts.sample.tradies} providers, ${counts.sample.openJobs} open jobs, ${counts.sample.activeQuotes} quotes, and ${counts.sample.bookings} bookings. ${jobLine}`,
     actions,
   };
 }

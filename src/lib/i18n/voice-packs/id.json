@@ -43,5 +43,7 @@
   "voiceSpeakBack": "Kembali.",
   "voiceSpeakLanguage": "Bahasa situs sekarang {language}.",
   "voiceSpeakUnclear": "Saya tidak menangkapnya. Coba Cari tukang, Pasang pekerjaan, Daftar sebagai tukang, Peringatan kerja, Harga dan pembayaran, atau Cara kerja.",
-  "voiceSpeakMicError": "Saya tidak dapat mendengarnya. Coba lagi atau ketik perintah."
+  "voiceSpeakMicError": "Saya tidak dapat mendengarnya. Coba lagi atau ketik perintah.",
+  "voiceGuideVoiceFallback": "Browser ini tidak memiliki suara asli untuk {language}. Jawaban lisan dapat memakai suara lain yang tersedia, atau Anda dapat membaca jawaban di layar.",
+  "voiceGuideVoiceReady": "Tersedia suara asli untuk {language}."
 }

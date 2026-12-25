@@ -130,6 +130,15 @@ export async function notifyMatchingProviders(job: Job): Promise<number> {
        and p.is_sample = false
        and u.is_demo = false
        and p.job_alert_channel <> 'off'
+       and exists (
+         select 1 from credit_purchases cp
+         where cp.user_id = u.id and cp.status = 'paid'
+           and (
+             (cp.pack_id = 'advertise' and cp.paid_at >= now() - interval '12 months')
+             or (cp.pack_id in ('monthly-lite', 'monthly-starter', 'monthly-advanced', 'monthly-premium', 'monthly-platinum')
+                 and cp.paid_at >= now() - interval '31 days')
+           )
+       )
      group by p.id, u.email, u.phone`,
   );
 

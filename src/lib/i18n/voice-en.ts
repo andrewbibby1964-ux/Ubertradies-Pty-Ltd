@@ -47,6 +47,9 @@ export const voiceEn = {
   voiceSpeakUnclear:
     "I did not catch that. Try Find a tradie, Post a job, Register as a tradie, Job alerts, Pricing and payments, or How it works.",
   voiceSpeakMicError: "I could not hear that. Please try again or type a command.",
+  voiceGuideVoiceFallback:
+    "This browser has no native voice for {language}. Spoken replies may use another available voice, or you can read the reply on screen.",
+  voiceGuideVoiceReady: "A native voice is available for {language}.",
 } as const;
 
 export type VoiceMessageKey = keyof typeof voiceEn;

@@ -43,5 +43,7 @@
   "voiceSpeakBack": "Wracam.",
   "voiceSpeakLanguage": "Język witryny to teraz {language}.",
   "voiceSpeakUnclear": "Nie zrozumiałem. Spróbuj Znajdź fachowca, Dodaj zlecenie, Zarejestruj się jako fachowiec, Alerty pracy, Ceny i płatności albo Jak to działa.",
-  "voiceSpeakMicError": "Nie usłyszałem tego. Spróbuj ponownie albo wpisz polecenie."
+  "voiceSpeakMicError": "Nie usłyszałem tego. Spróbuj ponownie albo wpisz polecenie.",
+  "voiceGuideVoiceFallback": "Ta przeglądarka nie ma natywnego głosu dla {language}. Odpowiedzi mówione mogą użyć innego dostępnego głosu albo można przeczytać odpowiedź na ekranie.",
+  "voiceGuideVoiceReady": "Dla {language} jest dostępny natywny głos."
 }

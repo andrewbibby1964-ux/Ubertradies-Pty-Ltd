@@ -58,7 +58,11 @@ function speakText(text: string, locale: LocaleCode, muted: boolean) {
   const voices = window.speechSynthesis.getVoices();
   const match =
     voices.find((voice) => voice.lang === tag) ??
-    voices.find((voice) => voice.lang.toLowerCase().startsWith(tag.slice(0, 2).toLowerCase()));
+    voices.find((voice) => {
+      const language = tag.split("-")[0]?.toLowerCase() ?? "";
+      const voiceLang = voice.lang.toLowerCase();
+      return voiceLang === language || voiceLang.startsWith(`${language}-`);
+    });
   if (match) utterance.voice = match;
   window.speechSynthesis.speak(utterance);
 }
@@ -101,10 +105,32 @@ export function VoiceGuide() {
   const [lastResult, setLastResult] = useState<VoiceRouteResult | null>(null);
   const [suggestions, setSuggestions] = useState<VoiceSuggestion[]>(VOICE_EXAMPLE_SUGGESTIONS);
   const [busy, setBusy] = useState(false);
+  const [voiceFallback, setVoiceFallback] = useState(false);
 
   useEffect(() => {
     setSupported(Boolean(getSpeechRecognition()));
   }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.speechSynthesis) {
+      setVoiceFallback(true);
+      return;
+    }
+    const tag = speechLocaleFor(locale);
+    const language = tag.split("-")[0]?.toLowerCase() ?? locale.toLowerCase();
+    function refreshVoices() {
+      const voices = window.speechSynthesis.getVoices();
+      if (voices.length === 0) return;
+      const native = voices.some((voice) => {
+        const voiceLang = voice.lang.toLowerCase();
+        return voiceLang === tag.toLowerCase() || voiceLang === language || voiceLang.startsWith(`${language}-`);
+      });
+      setVoiceFallback(!native);
+    }
+    refreshVoices();
+    window.speechSynthesis.addEventListener("voiceschanged", refreshVoices);
+    return () => window.speechSynthesis.removeEventListener("voiceschanged", refreshVoices);
+  }, [locale]);
 
   useEffect(() => {
     if (!lastResult) return;
@@ -289,6 +315,13 @@ export function VoiceGuide() {
           </div>
 
           {!supported ? <p className="notice text-sm leading-6">{t("voiceGuideMicUnsupported")}</p> : null}
+          {voiceFallback ? (
+            <p className="notice text-sm leading-6" data-testid="voice-guide-fallback">
+              {t("voiceGuideVoiceFallback", { language: localeMeta(locale).label })}
+            </p>
+          ) : (
+            <p className="muted text-sm leading-6">{t("voiceGuideVoiceReady", { language: localeMeta(locale).label })}</p>
+          )}
 
           <div className="voice-guide-examples">
             <p className="label">{t("voiceGuideExamples")}</p>

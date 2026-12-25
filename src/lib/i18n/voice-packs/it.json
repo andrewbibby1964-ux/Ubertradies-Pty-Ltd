@@ -43,5 +43,7 @@
   "voiceSpeakBack": "Torno indietro.",
   "voiceSpeakLanguage": "La lingua del sito ora è {language}.",
   "voiceSpeakUnclear": "Non ho capito. Provi Trova un professionista, Pubblica un lavoro, Registrati come professionista, Avvisi di lavoro, Prezzi e pagamenti, oppure Come funziona.",
-  "voiceSpeakMicError": "Non sono riuscito a sentire. Riprovi o scriva un comando."
+  "voiceSpeakMicError": "Non sono riuscito a sentire. Riprovi o scriva un comando.",
+  "voiceGuideVoiceFallback": "Questo browser non ha una voce nativa per {language}. Le risposte parlate possono usare un’altra voce disponibile, oppure può leggere la risposta sullo schermo.",
+  "voiceGuideVoiceReady": "È disponibile una voce nativa per {language}."
 }

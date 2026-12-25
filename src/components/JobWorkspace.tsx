@@ -352,6 +352,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
               <div className="flex flex-wrap gap-2">
                 <SampleBadge show={quote.is_sample} />
                 {quote.verification_status ? <VerificationBadge status={quote.verification_status} /> : null}
+                {quote.lead_pack_priority ? <span className="badge badge-ok">{t("leadPackPriorityBadge")}</span> : null}
                 <span className="badge badge-muted">{quote.status}</span>
               </div>
               <h3 className="text-xl mt-3">

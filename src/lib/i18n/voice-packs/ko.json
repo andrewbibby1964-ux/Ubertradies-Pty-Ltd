@@ -43,5 +43,7 @@
   "voiceSpeakBack": "이전 페이지로 돌아갑니다.",
   "voiceSpeakLanguage": "사이트 언어가 이제 {language}입니다.",
   "voiceSpeakUnclear": "이해하지 못했습니다. 기술자 찾기, 일 올리기, 기술자로 등록, 일자리 알림, 가격 및 결제, 이용 방법을 시도하세요.",
-  "voiceSpeakMicError": "듣지 못했습니다. 다시 시도하거나 명령을 입력하세요."
+  "voiceSpeakMicError": "듣지 못했습니다. 다시 시도하거나 명령을 입력하세요.",
+  "voiceGuideVoiceFallback": "이 브라우저에는 {language}용 기본 음성이 없습니다. 음성 답변은 다른 사용 가능한 음성을 쓰거나 화면에서 답변을 읽을 수 있습니다.",
+  "voiceGuideVoiceReady": "{language}용 기본 음성을 사용할 수 있습니다."
 }

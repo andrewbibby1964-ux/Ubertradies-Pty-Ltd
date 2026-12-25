@@ -10,7 +10,9 @@ export function OfficialContacts({ compact = false }: { compact?: boolean }) {
       label: t("enquiriesLabel"),
       content: (
         <>
-          <a href={`tel:${OPERATOR.phoneTel}`}>{OPERATOR.phone}</a>
+          <a href={`tel:${OPERATOR.phoneTel}`}>
+            <bdi dir="ltr">{OPERATOR.phone}</bdi>
+          </a>
           {" · "}
           <a href={`mailto:${OPERATOR.emails.enquiries}`}>{OPERATOR.emails.enquiries}</a>
         </>

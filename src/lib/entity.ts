@@ -47,7 +47,7 @@ export const OFF_PLATFORM_SETTLEMENT_NOTICE =
   "Uber Tradies does not collect or hold full job or service payments, does not hold provider payouts, and is not a party to any work contract. Customers, tradies, professionals, educators, institutions, corporations, and government organisations agree on scope, invoicing, and payment directly between themselves.";
 
 export const SAMPLE_DATA_NOTICE =
-  "Seeded listings, quotes, and jobs marked Sample are synthetic demonstration records. They are not real providers, customers, or live marketplace activity, and they are never charged.";
+  "Listings, quotes, and jobs marked Sample / Demo are illustrative seed records. They are not real providers, customers, or verified live marketplace activity, and they are never charged.";
 
 export const MARKETPLACE_DISCLAIMER =
   "Uber Tradies is a marketplace platform. It does not perform the work, employ providers, provide medical care or NDIS supports, issue insurance, or lend money. It can direct clients and contractors to independent insurance brokers, insurers, finance brokers, and lenders registered on the site. Uber Tradies may receive a commission from those finance and insurance companies. It does not take a commission on the job. Providers self-declare credentials and remain responsible for holding the licences, registrations, worker screening, and insurance required for their lawful work in the job location. Clients and government buyers must independently verify licences, registrations, insurance, and local regulatory compliance before engaging. Listings are not medical, legal, insurance, credit, NDIS, or financial advice.";

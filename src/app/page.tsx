@@ -11,6 +11,8 @@ import { StartingGate } from "@/components/StartingGate";
 import { RecommendationsBoard } from "@/components/RecommendationsBoard";
 import { StartingPoints } from "@/components/StartingPoints";
 import { UponHighlight } from "@/components/UponHighlight";
+import { PricingChoice } from "@/components/PricingChoice";
+import { ComplianceCheckNotice } from "@/components/ComplianceCheckNotice";
 import { FamilyCopy, GroupLabel, TradeLabel } from "@/components/CatalogLabel";
 import { T } from "@/components/T";
 import { TradieCard } from "@/components/TradieCard";
@@ -85,20 +87,54 @@ export default async function HomePage() {
         <HomeHeroCopy />
         <div className="card panel-forest hidden p-6 lg:block">
           <p className="text-sm uppercase tracking-wide opacity-80">
-            <T k="marketplaceSnapshot" />
+            <T k="liveActivityTitle" />
           </p>
           <div className="mt-5 grid grid-cols-2 gap-4">
-            <Stat labelKey="listedProviders" value={counts.tradies} />
-            <Stat labelKey="openJobs" value={counts.openJobs} />
-            <Stat labelKey="activeQuotes" value={counts.activeQuotes} />
-            <Stat labelKey="bookings" value={counts.bookings} />
+            <Stat labelKey="listedProviders" value={counts.live.tradies} />
+            <Stat labelKey="openJobs" value={counts.live.openJobs} />
+            <Stat labelKey="activeQuotes" value={counts.live.activeQuotes} />
+            <Stat labelKey="bookings" value={counts.live.bookings} />
           </div>
-          <p className="mt-6 text-sm leading-6 opacity-90">
+          <p className="mt-4 text-sm leading-6 opacity-90">
+            <T k="verifiedLiveNote" />
+          </p>
+          <p className="mt-6 text-sm uppercase tracking-wide opacity-80">
+            <T k="sampleDemoTitle" />
+          </p>
+          <div className="mt-3 grid grid-cols-2 gap-4">
+            <Stat labelKey="listedProviders" value={counts.sample.tradies} sample />
+            <Stat labelKey="openJobs" value={counts.sample.openJobs} sample />
+            <Stat labelKey="activeQuotes" value={counts.sample.activeQuotes} sample />
+            <Stat labelKey="bookings" value={counts.sample.bookings} sample />
+          </div>
+          <p className="mt-4 text-sm leading-6 opacity-90">
+            <T k="sampleDemoNote" />
+          </p>
+          <p className="mt-4 text-sm leading-6 opacity-90">
             <T k="snapshotNote" />
           </p>
         </div>
       </section>
       <UponHighlight />
+      <section className="shell py-6">
+        <PricingChoice />
+      </section>
+      <section className="shell py-2">
+        <ComplianceCheckNotice />
+      </section>
+      <section className="shell py-6">
+        <h2 className="text-3xl">
+          <T k="homepagePricingFaqTitle" />
+        </h2>
+        <p className="muted mt-2 max-w-3xl leading-7">
+          <T k="homepagePricingFaqLead" />
+        </p>
+        <p className="mt-3">
+          <Link href="/payments" className="btn btn-primary">
+            <T k="pricingOpenFees" />
+          </Link>
+        </p>
+      </section>
       <StartingGate />
       <HomeCategoryCards />
       <DemoVideos />
@@ -482,12 +518,26 @@ function representativeNewZealand(tradies: TradieCardData[]) {
   return picked;
 }
 
-function Stat({ labelKey, value }: { labelKey: "listedProviders" | "openJobs" | "activeQuotes" | "bookings"; value: number }) {
+function Stat({
+  labelKey,
+  value,
+  sample = false,
+}: {
+  labelKey: "listedProviders" | "openJobs" | "activeQuotes" | "bookings";
+  value: number;
+  sample?: boolean;
+}) {
   return (
     <div>
       <p className="text-3xl display">{value}</p>
       <p className="text-sm opacity-80">
         <T k={labelKey} />
+        {sample ? (
+          <>
+            {" · "}
+            <T k="sampleDemoTitle" />
+          </>
+        ) : null}
       </p>
     </div>
   );

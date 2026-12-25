@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ComplianceCheckNotice } from "@/components/ComplianceCheckNotice";
 import { EntityBoundary } from "@/components/EntityBoundary";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
@@ -20,7 +21,7 @@ const SCAM_KEYS = ["scam1", "scam2", "scam3", "scam4", "scam5", "scam6"] as cons
 export const metadata = pageMetadata({
   title: "Safety and compliance",
   description:
-    "Check the business, job-specific authority, insurance and warning signs before work starts. Uber Tradies records operator document checks only and does not automatically verify licences.",
+    "Check the business, job-specific authority, insurance and warning signs before work starts. Compliance Checked is an operator document check of documents submitted by the provider, not automatic government verification. Confirm licences with the relevant authority where required.",
   path: "/safety",
 });
 
@@ -41,6 +42,9 @@ export default function SafetyPage() {
       <p className="notice mt-4 leading-7">
         <T k="platformLimits" />
       </p>
+      <div className="mt-4">
+        <ComplianceCheckNotice />
+      </div>
 
       <section className="mt-8" id="checklist">
         <h2 className="text-3xl">

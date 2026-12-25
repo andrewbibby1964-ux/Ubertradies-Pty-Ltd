@@ -15,11 +15,18 @@ Uber Tradies connects people who need work done (homeowners, property managers, 
 
 - Customers post jobs or service requests. Providers view and quote.
 - Trade leads and directory listings are paid. Quotes are not free.
-- If an open live job has no quotes for more than 7 days, the lead price drops by 1 credit per full day after day 7 until it is a Free lead.
-- Platform credit packs and fees are collected with Stripe Checkout in any currency that Stripe takes, converted from AUD using daily exchange rates.
+- Providers can choose the Annual Unlimited Lead Pack at A$1,200 + GST for 12 months with unlimited lead releases, unlimited postcodes, and unlimited service radiuses, a monthly lead credit pack, or pay per lead.
+- Monthly lead credit packs, all plus GST and all with unlimited postcodes: Lite A$30 + GST / month for 55 lead credits; Starter A$80 + GST / month for 155 lead credits; Advanced A$200 + GST / month for 310 lead credits; Premium A$400 + GST / month for 595 lead credits; Platinum A$600 + GST / month for 850 lead credits.
+- Anyone who buys a lead pack gets lead quotes at 10% less than the advertised pay-per-lead price, in addition to the 30-minute priority window and quote priority.
+- Step 1 (First 30 minutes): Every new lead goes first to providers who hold a lead credit pack (Annual Unlimited or monthly Lite/Starter/Advanced/Premium/Platinum packs), and priority is given to their quotes.
+- Step 2 (After 30 minutes): If credit-pack holders haven't taken it within 30 minutes, the lead is released to everyone else who wants to buy leads (pay per lead).
+- Pay-Per-Lead Category Guide (all prices ex GST, payable in any Stripe-supported currency with daily conversion): Cleaning, gardening, pest & light services A$4 – A$18; Handyman, locksmith, appliance repair & small jobs A$6 – A$25; Plumbing call-outs, general electrical & standard trades A$12 – A$38; Hot water, switchboards, air-con, solar & specialist installs A$28 – A$65; Roofing, decking, fencing, concreting & landscaping A$28 – A$78; Renovations, pools, structural builds & major projects A$42 – A$95; Medical, NDIS/disability, professions & training enquiries A$15 – A$45 (standard) / A$45 – A$85 (major).
+- Step 3 (After 7 days): Any open job with no quotes after 7 days scales down by 1 credit per day until it becomes a free lead.
+- Platform credit packs and fees are collected with Stripe Checkout in any currency supported by Stripe with daily exchange-rate conversion from AUD.
 - Job and service settlements stay off-platform between the parties. Uber Tradies is not a party to the work contract.
-- Providers self-declare credentials. Clients must verify licences independently.
-- 10% of all proceeds from Uber Tradies go to UPON (United People of Nations), a separate charity currently being established by the founder. UPON is independent and is not affiliated with the United Nations. Details: https://ubertradies.site/upon
+- Providers self-declare credentials. Compliance Checked is an operator document check of documents submitted by the provider, not automatic government verification. Clients must verify licences independently with the relevant authority where required.
+- Homepage and directory totals distinguish verified live marketplace activity from labelled Sample / Demo seed records.
+- 10% of all proceeds from Uber Tradies go to UPON (United People of Nations), a separate organisation in formation / being established by the founder. UPON is not yet a registered charity and is completely unaffiliated with the United Nations in any way, shape, or form. UPON is not affiliated with the United Nations. Details: https://ubertradies.site/upon
 
 ## Languages and access
 
@@ -47,6 +54,7 @@ Uber Tradies connects people who need work done (homeowners, property managers, 
 - Register: https://ubertradies.site/register
 - How it works: https://ubertradies.site/how-it-works
 - Credits and advertising: https://ubertradies.site/payments
+- Credits alias: https://ubertradies.site/credits
 - UPON 10% proceeds pledge: https://ubertradies.site/upon
 - Contact: https://ubertradies.site/contact
 - Recommendations: https://ubertradies.site/recommendations

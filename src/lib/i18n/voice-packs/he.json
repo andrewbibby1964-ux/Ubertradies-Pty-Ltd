@@ -43,5 +43,7 @@
   "voiceSpeakBack": "חוזר אחורה.",
   "voiceSpeakLanguage": "שפת האתר היא כעת {language}.",
   "voiceSpeakUnclear": "לא הבנתי. נסו מצא בעל מקצוע, פרסם עבודה, הירשם כבעל מקצוע, התראות עבודה, מחירים ותשלומים, או איך זה עובד.",
-  "voiceSpeakMicError": "לא הצלחתי לשמוע. נסו שוב או הקלידו פקודה."
+  "voiceSpeakMicError": "לא הצלחתי לשמוע. נסו שוב או הקלידו פקודה.",
+  "voiceGuideVoiceFallback": "בדפדפן זה אין קול מקורי עבור {language}. תשובות מדוברות יכולות להשתמש בקול זמין אחר, או שאפשר לקרוא את התשובה על המסך.",
+  "voiceGuideVoiceReady": "יש קול מקורי זמין עבור {language}."
 }

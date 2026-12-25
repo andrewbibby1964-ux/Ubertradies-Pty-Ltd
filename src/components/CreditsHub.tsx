@@ -6,6 +6,7 @@ import {
   ADVERTISING_PLAN,
   CREDIT_PACKS,
   FEE_TIERS,
+  MONTHLY_LEAD_PACKS,
   type CreditPackId,
   type FeeTierId,
 } from "@/lib/credits";
@@ -168,12 +169,42 @@ export function CreditsHub({
       </section>
 
       <section className="card p-6">
+        <h2 className="text-2xl">{t("monthlyPacksTitle")}</h2>
+        <p className="muted mt-2 leading-7">{t("monthlyPacksLead")}</p>
+        <p className="mt-2 leading-7">{t("leadPackBuyerDiscountNote")}</p>
+        <p className="mt-2 leading-7">{t("quotePriorityNote")}</p>
+        <ol className="mt-3 grid gap-2 leading-7">
+          <li>{t("priorityWindowStep1")}</li>
+          <li>{t("priorityWindowStep2")}</li>
+          <li>{t("priorityWindowStep3")}</li>
+        </ol>
+        <div className="grid-cards mt-4">
+          {MONTHLY_LEAD_PACKS.map((pack) => (
+            <article key={pack.id} className="card p-5">
+              <p className="text-sm font-semibold text-[var(--forest)]">{packLabel(pack.id, t)}</p>
+              <h3 className="text-2xl mt-1">{pack.credits}</h3>
+              <p className="mt-2 text-xl">{t("monthlyPackPrice", { price: pack.amountExGst })}</p>
+              <p className="muted text-sm mt-1">
+                {t("monthlyPackCredits", { credits: pack.credits })} · {t("monthlyPackUnlimitedPostcodes")}
+              </p>
+              <p className="muted text-sm mt-1">{t("monthlyPackCheckout", { price: formatAud(pack.amount) })}</p>
+              <button
+                className="btn btn-primary mt-4"
+                type="button"
+                disabled={!data?.signedIn || Boolean(data.demo) || !stripeReady || busyPack === pack.id}
+                onClick={() => buyPack(pack.id)}
+              >
+                {busyPack === pack.id ? t("startingCheckout") : t("buyWithStripe", { currency })}
+              </button>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="card p-6">
         <h2 className="text-2xl">{t("feeSchedule")}</h2>
         <p className="muted mt-2 leading-7">
-          {t("feeScheduleLead", { currency })} {t("oneCreditIs", { price: formatAud(5) })}{" "}
-          If an open live job has received no quotes for more than 7 days, its lead unlock or quote credit cost drops by 1
-          credit per full day after day 7 until it becomes a Free lead. Jobs with at least one quote keep the standard
-          credit price.
+          {t("feeScheduleLead", { currency })} {t("oneCreditIs", { price: formatAud(5) })} {t("leadDecayNote")}
         </p>
         <div className="mt-4 grid gap-3">
           {FEE_TIERS.map((tier) => (
@@ -325,6 +356,16 @@ function packLabel(id: CreditPackId, t: (key: MessageKey) => string) {
       return t("packBusiness");
     case "enterprise":
       return t("packEnterprise");
+    case "monthly-lite":
+      return t("monthlyPackLite");
+    case "monthly-starter":
+      return t("monthlyPackStarter");
+    case "monthly-advanced":
+      return t("monthlyPackAdvanced");
+    case "monthly-premium":
+      return t("monthlyPackPremium");
+    case "monthly-platinum":
+      return t("monthlyPackPlatinum");
     default: {
       const exhaustive: never = id;
       return exhaustive;

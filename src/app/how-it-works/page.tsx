@@ -8,6 +8,8 @@ import { StartingPoints } from "@/components/StartingPoints";
 import { JsonLd } from "@/components/JsonLd";
 import { T } from "@/components/T";
 import { UponPledgeNotice } from "@/components/UponPledgeNotice";
+import { PricingChoice } from "@/components/PricingChoice";
+import { ComplianceCheckNotice } from "@/components/ComplianceCheckNotice";
 import { howItWorksFaqJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -46,6 +48,12 @@ export default function HowItWorksPage() {
         <T k="platformLimits" />
       </p>
       <UponPledgeNotice k="uponHowNote" />
+      <div className="mt-6">
+        <PricingChoice />
+      </div>
+      <div className="mt-4">
+        <ComplianceCheckNotice />
+      </div>
       <StartingGate />
       <DemoVideos />
       <StartingPoints />

@@ -43,5 +43,7 @@
   "voiceSpeakBack": "Geri gidiyorum.",
   "voiceSpeakLanguage": "Site dili şimdi {language}.",
   "voiceSpeakUnclear": "Anlayamadım. Usta bul, İş ilanı ver, Usta olarak kaydol, İş uyarıları, Fiyatlar ve ödemeler veya Nasıl çalışır deneyin.",
-  "voiceSpeakMicError": "Bunu duyamadım. Lütfen yeniden deneyin veya bir komut yazın."
+  "voiceSpeakMicError": "Bunu duyamadım. Lütfen yeniden deneyin veya bir komut yazın.",
+  "voiceGuideVoiceFallback": "Bu tarayıcıda {language} için yerel bir ses yok. Sesli yanıtlar başka bir mevcut sesi kullanabilir veya yanıtı ekranda okuyabilirsiniz.",
+  "voiceGuideVoiceReady": "{language} için yerel bir ses kullanılabilir."
 }

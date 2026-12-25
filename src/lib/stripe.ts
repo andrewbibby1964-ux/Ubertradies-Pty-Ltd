@@ -127,7 +127,7 @@ export async function createCreditCheckoutSession(input: {
   body.set(
     "line_items[0][price_data][product_data][name]",
     (input.packId === "advertise"
-      ? "Uber Tradies business advertising ($1,200 + GST)"
+      ? "Uber Tradies Annual Unlimited Lead Pack ($1,200 + GST / 12 months)"
       : `Uber Tradies ${input.packName} credit pack (${input.credits} credit${input.credits === 1 ? "" : "s"})`
     ).slice(0, 120),
   );

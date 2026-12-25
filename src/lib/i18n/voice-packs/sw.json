@@ -43,5 +43,7 @@
   "voiceSpeakBack": "Ninarudi nyuma.",
   "voiceSpeakLanguage": "Lugha ya tovuti sasa ni {language}.",
   "voiceSpeakUnclear": "Sikuelewa. Jaribu Tafuta fundi, Chapisha kazi, Jisajili kama fundi, Arifa za kazi, Bei na malipo, au Jinsi inavyofanya kazi.",
-  "voiceSpeakMicError": "Sikuweza kusikia. Tafadhali jaribu tena au andika amri."
+  "voiceSpeakMicError": "Sikuweza kusikia. Tafadhali jaribu tena au andika amri.",
+  "voiceGuideVoiceFallback": "Kivinjari hiki hakina sauti asilia ya {language}. Majibu yanayozungumzwa yanaweza kutumia sauti nyingine inayopatikana, au unaweza kusoma jibu kwenye skrini.",
+  "voiceGuideVoiceReady": "Sauti asilia inapatikana kwa {language}."
 }

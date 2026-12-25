@@ -66,11 +66,21 @@ export default async function AdminPage() {
           ))}
         </ul>
       </section>
-      <div className="grid-cards mt-6">
-        <Metric label="Open jobs" value={counts.openJobs} />
-        <Metric label="Active quotes" value={counts.activeQuotes} />
-        <Metric label="Bookings" value={counts.bookings} />
-        <Metric label="Listed tradies" value={counts.tradies} />
+      <h2 className="text-2xl mt-6">Verified live activity</h2>
+      <p className="muted mt-1">These totals exclude Sample / Demo seed records.</p>
+      <div className="grid-cards mt-4">
+        <Metric label="Live open jobs" value={counts.live.openJobs} />
+        <Metric label="Live active quotes" value={counts.live.activeQuotes} />
+        <Metric label="Live bookings" value={counts.live.bookings} />
+        <Metric label="Live listed tradies" value={counts.live.tradies} />
+      </div>
+      <h2 className="text-2xl mt-8">Sample / Demo records</h2>
+      <p className="muted mt-1">Illustrative seed records. These are not verified live marketplace activity.</p>
+      <div className="grid-cards mt-4">
+        <Metric label="Sample / Demo open jobs" value={counts.sample.openJobs} />
+        <Metric label="Sample / Demo quotes" value={counts.sample.activeQuotes} />
+        <Metric label="Sample / Demo bookings" value={counts.sample.bookings} />
+        <Metric label="Sample / Demo providers" value={counts.sample.tradies} />
       </div>
       <div className="mt-6 flex gap-3">
         <Link href="/admin/tradies" className="btn btn-primary">

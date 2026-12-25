@@ -23,6 +23,59 @@ export const CREDIT_CURRENCIES = STRIPE_CURRENCIES;
 export type CreditCurrency = StripeCurrency;
 export const BASE_CREDIT_CURRENCY = BASE_CURRENCY;
 
+export const MONTHLY_LEAD_PACKS = [
+  {
+    id: "monthly-lite",
+    name: "Lite monthly lead pack",
+    credits: 55,
+    amountExGst: 30,
+    amount: 33,
+    perCredit: 30 / 55,
+    unlimitedPostcodes: true,
+    group: "monthly",
+  },
+  {
+    id: "monthly-starter",
+    name: "Starter monthly lead pack",
+    credits: 155,
+    amountExGst: 80,
+    amount: 88,
+    perCredit: 80 / 155,
+    unlimitedPostcodes: true,
+    group: "monthly",
+  },
+  {
+    id: "monthly-advanced",
+    name: "Advanced monthly lead pack",
+    credits: 310,
+    amountExGst: 200,
+    amount: 220,
+    perCredit: 200 / 310,
+    unlimitedPostcodes: true,
+    group: "monthly",
+  },
+  {
+    id: "monthly-premium",
+    name: "Premium monthly lead pack",
+    credits: 595,
+    amountExGst: 400,
+    amount: 440,
+    perCredit: 400 / 595,
+    unlimitedPostcodes: true,
+    group: "monthly",
+  },
+  {
+    id: "monthly-platinum",
+    name: "Platinum monthly lead pack",
+    credits: 850,
+    amountExGst: 600,
+    amount: 660,
+    perCredit: 600 / 850,
+    unlimitedPostcodes: true,
+    group: "monthly",
+  },
+] as const;
+
 export const CREDIT_PACKS = [
   { id: "lead", name: "Pay per lead", credits: 2, amount: 10, perCredit: 5, group: "lead" },
   { id: "quotes5", name: "5-quote pack", credits: 10, amount: 40, perCredit: 4, group: "quote" },
@@ -32,18 +85,61 @@ export const CREDIT_PACKS = [
   { id: "pro", name: "Pro", credits: 20, amount: 70, perCredit: 3.5, group: "credit" },
   { id: "business", name: "Business", credits: 50, amount: 150, perCredit: 3, group: "credit" },
   { id: "enterprise", name: "Enterprise / Institutional", credits: 200, amount: 500, perCredit: 2.5, group: "credit" },
+  ...MONTHLY_LEAD_PACKS,
 ] as const;
 
 export type CreditPackId = (typeof CREDIT_PACKS)[number]["id"];
 export type CreditPack = (typeof CREDIT_PACKS)[number];
+export type MonthlyLeadPackId = (typeof MONTHLY_LEAD_PACKS)[number]["id"];
 
 export const ADVERTISING_PLAN = {
   id: "advertise",
-  name: "Business advertising",
+  name: "Annual Unlimited Lead Pack",
   amountExGst: 1200,
   gstRate: 0.1,
   amount: 1320,
+  durationMonths: 12,
+  unlimitedPostcodes: true,
+  unlimitedServiceRadius: true,
 } as const;
+
+export const LEAD_CREDIT_PACK_IDS = [ADVERTISING_PLAN.id, ...MONTHLY_LEAD_PACKS.map((pack) => pack.id)] as const;
+
+export const LEAD_PACK_PRIORITY_MINUTES = 30;
+export const LEAD_PACK_BUYER_DISCOUNT_RATE = 0.1;
+
+export function applyLeadPackBuyerDiscount(amount: number): number {
+  return Math.round(amount * (1 - LEAD_PACK_BUYER_DISCOUNT_RATE) * 100) / 100;
+}
+
+export function discountedLeadUnlockCredits(credits: number, holdsLeadCreditPack = false): number {
+  if (!holdsLeadCreditPack || credits <= 0) return credits;
+  return Math.round(credits * (1 - LEAD_PACK_BUYER_DISCOUNT_RATE) * 10) / 10;
+}
+
+export function checkoutBaseAmountAud(pack: CreditPack, holdsLeadCreditPack = false): number {
+  if (pack.id === "lead" && holdsLeadCreditPack) return applyLeadPackBuyerDiscount(pack.amount);
+  return pack.amount;
+}
+
+const MINUTE_MS = 60 * 1000;
+
+export function leadIsInPriorityWindow(createdAt: string | Date, now: Date = new Date()): boolean {
+  const created = createdAt instanceof Date ? createdAt : new Date(createdAt);
+  const elapsed = now.getTime() - created.getTime();
+  return Number.isFinite(elapsed) && elapsed >= 0 && elapsed < LEAD_PACK_PRIORITY_MINUTES * MINUTE_MS;
+}
+
+export function canReceivePriorityLead(input: {
+  createdAt: string | Date;
+  isSample?: boolean;
+  holdsLeadCreditPack?: boolean;
+  alreadyQuoted?: boolean;
+  now?: Date;
+}): boolean {
+  if (input.isSample || input.holdsLeadCreditPack || input.alreadyQuoted) return true;
+  return !leadIsInPriorityWindow(input.createdAt, input.now ?? new Date());
+}
 
 export type CheckoutProductId = CreditPackId | typeof ADVERTISING_PLAN.id;
 
@@ -223,19 +319,24 @@ export function leadUnlockCreditsForJob(
   trades: readonly string[],
   job: { created_at: string | Date; quote_count?: number | null; is_sample?: boolean },
   now?: Date,
+  holdsLeadCreditPack = false,
 ): number {
-  return decayedLeadUnlockCredits({
-    baseCredits: leadUnlockCredits(trades),
-    postedAt: job.created_at,
-    quoteCount: job.quote_count ?? 0,
-    isSample: job.is_sample,
-    now,
-  });
+  return discountedLeadUnlockCredits(
+    decayedLeadUnlockCredits({
+      baseCredits: leadUnlockCredits(trades),
+      postedAt: job.created_at,
+      quoteCount: job.quote_count ?? 0,
+      isSample: job.is_sample,
+      now,
+    }),
+    holdsLeadCreditPack,
+  );
 }
 
 export function leadCreditLabel(credits: number): string {
   if (credits <= 0) return "Free lead";
-  return `${credits} credit${credits === 1 ? "" : "s"}`;
+  const rounded = Math.round(credits * 10) / 10;
+  return `${rounded} credit${rounded === 1 ? "" : "s"}`;
 }
 
 export function feeTierLabel(tier: FeeTierId): string {

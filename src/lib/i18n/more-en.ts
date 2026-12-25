@@ -13,10 +13,10 @@ export const moreEn = {
   website: "Website",
   abnRegistration: "ABN / registration",
   checkAbnLookup: "Check ABN Lookup",
-  sampleListingNotice: "This is synthetic sample data. It does not represent a real business or a government-checked provider.",
+  sampleListingNotice: "This is a Sample / Demo record. It is illustrative seed data, not a real business, not verified live marketplace activity, and not a government-checked provider.",
   complianceSnapshot: "Compliance snapshot",
   complianceSnapshotLead:
-    "These identity and credential details are self-declared so the listing can be legally identified and cross-checked. Statuses are operator document checks only. Compliance Checked is not automatic government verification.",
+    "These identity and credential details are self-declared so the listing can be legally identified and cross-checked. Statuses are operator document checks only: a review of documents submitted by the provider. Compliance Checked is not automatic government verification. Customers should still confirm licences and registrations with the relevant authority where required.",
   legalName: "Legal name",
   abnOrRegistration: "ABN or business registration",
   licenceOrRegistration: "Licence or registration",
@@ -160,7 +160,7 @@ export const moreEn = {
   pathwaysLead:
     "Information index for work, workers, training, insurance, licensing, and finance. Australian starting points include the Fair Work Ombudsman, Australian Apprenticeships, training.gov.au and business.gov.au licences. Australian national sources sit beside NSW starting points from the original launch. New Zealand licensing sources include Licensed Building Practitioners, the Electrical Workers Registration Board, the Plumbers, Gasfitters and Drainlayers Board, and WorkSafe New Zealand. Outside Australia, check the equivalent local regulator for the job location. These links do not show that a job, course, insurer, licence outcome, or finance program is currently available.",
   safetyOperatorLead:
-    "{entity} uses operator document-check statuses only. A listing is never described as checked by a government register. Automated checks against government registers are not enabled. A status applies only to the documents reviewed for this marketplace. It is not a global credential, licence decision, or insurance decision.",
+    "{entity} uses operator document-check statuses only. Compliance Checked means an operator reviewed documents submitted by the provider. It is not automatic government verification. A listing is never described as checked by a government register. Automated checks against government registers are not enabled. A status applies only to the documents reviewed for this marketplace. It is not a global credential, licence decision, or insurance decision. Customers should still confirm licences and registrations with the relevant authority where required.",
   checkBeforeWork: "Check before work starts",
   checkBeforeWorkLead:
     "Use these checks before engaging a business directly. Pause and verify with the relevant authority when the exact job, licence, insurance or contract role is unclear.",
@@ -169,7 +169,7 @@ export const moreEn = {
   statusDocumentsBody: "ABN or business registration, licence and/or insurance details have been supplied for review. Submission is not approval.",
   statusReviewBody: "An operator is checking the submitted documents for completeness and consistency. Review is incomplete while this status remains.",
   statusCheckedBody:
-    "An operator has recorded that the submitted documents were reviewed. This is an operator document check only, not an automatic check against a government register.",
+    "An operator has recorded that the documents submitted by the provider were reviewed. This is an operator document check only, not automatic government verification. Customers should still confirm licences and registrations with the relevant authority where required.",
   reviewDoesNotGuarantee:
     "A review does not guarantee licensing, registration, employment, insurance, work, immigration status, or international recognition. The regulator, issuing body, employer, or insurer makes the final decision. Confirm licences, insurance, and identity directly with the tradesperson before work starts, and check the relevant local register yourself. Do not send identity documents through ordinary email or social media.",
   documentReadiness: "Document readiness",
@@ -602,6 +602,86 @@ export const moreEn = {
   privacyConsentRequired: "Please agree to the Privacy Policy and Platform Services Agreement before submitting.",
   privacyNoticeText: "Uber Tradies uses essential cookies, such as language and login, plus Stripe and Vercel services.",
   privacyNoticeAccept: "Accept / Got it",
+  liveActivityTitle: "Verified live activity",
+  sampleDemoTitle: "Sample / Demo records",
+  sampleDemoNote:
+    "These Sample / Demo figures are illustrative seed records. They are not verified live marketplace activity and must not be read as live provider, job, quote, or booking totals.",
+  verifiedLiveNote: "Verified live totals exclude Sample / Demo seed records.",
+  listingCountLive: "{count} verified live listing",
+  listingCountLivePlural: "{count} verified live listings",
+  listingCountSample: "{count} Sample / Demo listing",
+  listingCountSamplePlural: "{count} Sample / Demo listings",
+  pricingChoiceTitle: "Provider pricing: choose the option that suits you",
+  pricingChoiceLead:
+    "It is the provider's choice whether to buy the Annual Unlimited Lead Pack at A$1,200 + GST for 12 months with unlimited lead releases, unlimited postcodes, and unlimited service radiuses, a monthly lead credit pack, or pay per lead.",
+  pricingUnlimitedKicker: "Annual Unlimited Lead Pack",
+  pricingUnlimitedTitle: "A$1,200 + GST for 12 months, unlimited lead releases",
+  pricingUnlimitedBody:
+    "Buy the Annual Unlimited Lead Pack for A$1,200 + GST for 12 months. It includes unlimited lead releases, unlimited postcodes, and unlimited service radiuses. Checkout is A$1,320 including GST.",
+  pricingPayPerLeadKicker: "Pay Per Lead",
+  pricingPayPerLeadTitle: "Pay Per Lead",
+  pricingPayPerLeadBody:
+    "Pay Per Lead is also available. Current fees, quote packs, and credit packs are listed on the Fees & credits page.",
+  pricingOpenFees: "See current fees and credit packs",
+  monthlyPacksTitle: "Monthly lead credit packs",
+  monthlyPacksLead:
+    "Uber Tradies monthly lead credit packs. Prices are in Australian dollars plus GST. Each pack includes the stated lead credits for one month and unlimited postcodes, so providers can work in any postcode.",
+  monthlyPackLite: "Lite",
+  monthlyPackStarter: "Starter",
+  monthlyPackAdvanced: "Advanced",
+  monthlyPackPremium: "Premium",
+  monthlyPackPlatinum: "Platinum",
+  monthlyPackPrice: "A${price} + GST / month",
+  monthlyPackCheckout: "{price} including GST",
+  monthlyPackCredits: "{credits} lead credits",
+  monthlyPackUnlimitedPostcodes: "Unlimited postcodes (any postcode)",
+  quotePriorityNote:
+    "Priority is given to quotes from providers who hold a lead credit pack, including the Annual Unlimited Lead Pack and monthly Lite, Starter, Advanced, Premium, and Platinum packs.",
+  leadPackBuyerDiscountNote:
+    "Anyone who buys a lead pack gets lead quotes at 10% less than the advertised pay-per-lead price, in addition to the 30-minute priority window and quote priority.",
+  leadPackPriorityBadge: "Lead pack priority",
+  priorityWindowTitle: "30-minute priority window and scaling model",
+  priorityWindowStep1:
+    "Step 1 (First 30 minutes): Every new lead goes first to providers who hold a lead credit pack (Annual Unlimited or monthly Lite, Starter, Advanced, Premium, or Platinum packs), and priority is given to their quotes.",
+  priorityWindowStep2:
+    "Step 2 (After 30 minutes): If credit-pack holders haven't taken it within 30 minutes, the lead is released to everyone else who wants to buy leads (pay per lead).",
+  priorityWindowStep3:
+    "Step 3 (After 7 days): Any open job with no quotes after 7 days scales down by 1 credit per day until it becomes a free lead.",
+  leadDecayNote:
+    "If an open live job has no quotes after 7 days, its lead credit cost drops by 1 credit per day until the lead is free.",
+  operatorDocumentCheckNote:
+    "Compliance Checked describes an operator document check: a review of documents submitted by the provider. It is not automatic government verification.",
+  operatorDocumentCheckHint:
+    "Operator document check only. Not automatic government verification. Confirm licences with the relevant authority.",
+  confirmLicencesNote:
+    "Customers should still confirm licences and registrations with the relevant authority where required.",
+  homepagePricingFaqTitle: "Pricing and fees FAQ",
+  homepagePricingFaqLead:
+    "Current fees, the Annual Unlimited Lead Pack, monthly lead credit packs with unlimited postcodes, Pay Per Lead, the 30-minute priority window, the 7-day decaying lead credit model, and Stripe multi-currency checkout are listed on Fees & credits.",
+  payPerLeadGuideTitle: "Pay-Per-Lead Category Guide",
+  payPerLeadGuideLead:
+    "Published pay-per-lead category rates. All prices are ex GST and payable in any Stripe-supported currency with daily conversion.",
+  payPerLeadGuideCategory: "Category",
+  payPerLeadGuideRate: "Pay-per-lead rate (ex GST)",
+  payPerLeadGuidePackRate: "Lead-pack holder rate (10% less, ex GST)",
+  payPerLeadCatCleaning: "Cleaning, gardening, pest & light services",
+  payPerLeadRateCleaning: "A$4 – A$18",
+  payPerLeadCatHandyman: "Handyman, locksmith, appliance repair & small jobs",
+  payPerLeadRateHandyman: "A$6 – A$25",
+  payPerLeadCatTrades: "Plumbing call-outs, general electrical & standard trades",
+  payPerLeadRateTrades: "A$12 – A$38",
+  payPerLeadCatSpecialist: "Hot water, switchboards, air-con, solar & specialist installs",
+  payPerLeadRateSpecialist: "A$28 – A$65",
+  payPerLeadCatOutdoor: "Roofing, decking, fencing, concreting & landscaping",
+  payPerLeadRateOutdoor: "A$28 – A$78",
+  payPerLeadCatMajor: "Renovations, pools, structural builds & major projects",
+  payPerLeadRateMajor: "A$42 – A$95",
+  payPerLeadCatProfessional: "Medical, NDIS/disability, professions & training enquiries",
+  payPerLeadRateProfessional: "A$15 – A$45 (standard) / A$45 – A$85 (major)",
+  payPerLeadStandardLabel: "standard",
+  payPerLeadMajorLabel: "major",
+  payPerLeadGuideNote:
+    "Credit-pack holders (Annual Unlimited A$1,200 + GST/12 months or monthly Lite/Starter/Advanced/Premium/Platinum packs, all with unlimited postcodes) get the first 30-minute priority window and quote priority. After that, unclaimed leads open to pay-per-lead at these published category rates. Any open job with no quotes after 7 days scales down by 1 credit per day until free.",
 } as const;
 
 export type MoreMessageKey = keyof typeof moreEn;

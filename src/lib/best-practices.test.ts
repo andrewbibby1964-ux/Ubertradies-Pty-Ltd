@@ -112,7 +112,7 @@ describe("Worldwide best-practice surfaces", () => {
     assert.match(llms, /UBERTRADIES PTY LTD/);
     assert.match(llms, /7 days/);
     assert.match(llms, /24 languages/);
-    assert.match(llms, /any currency that Stripe takes/);
+    assert.match(llms, /any currency supported by Stripe with daily exchange-rate conversion/);
     assert.match(llms, /https:\/\/ubertradies.site\/upon/);
     assert.match(llms, /enquiries@ubertradies.org/);
     assert.doesNotMatch(llms, /gmail\.com/);
