@@ -19,6 +19,7 @@ Uber Tradies connects people who need work done (homeowners, property managers, 
 - Platform credit packs and fees are collected with Stripe Checkout in any currency that Stripe takes, converted from AUD using daily exchange rates.
 - Job and service settlements stay off-platform between the parties. Uber Tradies is not a party to the work contract.
 - Providers self-declare credentials. Clients must verify licences independently.
+- 10% of all proceeds from Uber Tradies go to UPON (United People of Nations), a separate charity currently being established by the founder. UPON is independent and is not affiliated with the United Nations. Details: https://ubertradies.site/upon
 
 ## Languages and access
 
@@ -46,6 +47,7 @@ Uber Tradies connects people who need work done (homeowners, property managers, 
 - Register: https://ubertradies.site/register
 - How it works: https://ubertradies.site/how-it-works
 - Credits and advertising: https://ubertradies.site/payments
+- UPON 10% proceeds pledge: https://ubertradies.site/upon
 - Contact: https://ubertradies.site/contact
 - Recommendations: https://ubertradies.site/recommendations
 - Privacy: https://ubertradies.site/privacy

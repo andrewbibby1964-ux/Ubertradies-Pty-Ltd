@@ -20,6 +20,10 @@ export function SiteFooter() {
           <p className="muted text-sm leading-6">{`ACN ${OPERATOR.acn}`}</p>
           <p className="muted mt-2 text-sm leading-6">{t("footerTagline")}</p>
           <p className="muted mt-2 text-sm leading-6">{t("guideLead")}</p>
+          <p className="muted mt-2 text-sm leading-6">
+            {t("uponFooterPledge")}{" "}
+            <Link href="/upon">{t("uponReadMore")}</Link>
+          </p>
         </div>
         <nav className="footer-nav text-sm grid gap-2" aria-label="Footer">
           <Link href="/tradies">{t("navFindProviders")}</Link>
@@ -40,6 +44,7 @@ export function SiteFooter() {
           <Link href="/insurance">{t("footerInsurance")}</Link>
           <Link href="/finance">{t("footerFinance")}</Link>
           <Link href="/payments">{t("navCredits")}</Link>
+          <Link href="/upon">{t("uponFooterLink")}</Link>
           <Link href="/recommendations">{t("navRecommendations")}</Link>
           <Link href="/launch-status">{t("footerLaunch")}</Link>
         </nav>

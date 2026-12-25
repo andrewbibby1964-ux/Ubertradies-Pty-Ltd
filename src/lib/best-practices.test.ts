@@ -35,6 +35,7 @@ describe("Worldwide best-practice surfaces", () => {
       "/privacy",
       "/terms",
       "/how-it-works",
+      "/upon",
     ]) {
       assert.equal(PUBLIC_SITEMAP_PATHS.includes(path as (typeof PUBLIC_SITEMAP_PATHS)[number]), true, path);
     }
@@ -112,6 +113,7 @@ describe("Worldwide best-practice surfaces", () => {
     assert.match(llms, /7 days/);
     assert.match(llms, /24 languages/);
     assert.match(llms, /any currency that Stripe takes/);
+    assert.match(llms, /https:\/\/ubertradies.site\/upon/);
     assert.match(llms, /enquiries@ubertradies.org/);
     assert.doesNotMatch(llms, /gmail\.com/);
     assert.doesNotMatch(securityTxt, /gmail\.com/);

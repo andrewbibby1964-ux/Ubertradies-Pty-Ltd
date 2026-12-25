@@ -1,0 +1,44 @@
+export const uponEn = {
+  uponFooterLink: "10% of proceeds to UPON",
+  uponFooterPledge:
+    "10% of all proceeds from Uber Tradies go to UPON (United People of Nations). UPON is independent and is not affiliated with the United Nations.",
+  uponHomeBadge: "10% of all proceeds",
+  uponHomeTitle: "10% of all proceeds go to UPON",
+  uponHomeBody:
+    "Uber Tradies pledges 10% of all proceeds to UPON (United People of Nations), a separate charity currently being established by the founder. Funds go back into the same local community where the money is collected, to help people become self-sustainable.",
+  uponHomeCta: "Read the UPON commitment",
+  uponHomeDisclaimer:
+    "UPON (United People of Nations) is completely independent and is not affiliated with, endorsed by, or connected to the United Nations in any way, shape, or form.",
+  uponPageTitle: "10% of proceeds to UPON (United People of Nations)",
+  uponPageLead:
+    "Uber Tradies pledges that 10% of all proceeds go to UPON (United People of Nations). UPON is a separate charity currently being established by the founder. It is in formation.",
+  uponPledgeTitle: "The 10% proceeds pledge",
+  uponPledgeBody:
+    "10% of all proceeds from Uber Tradies go to UPON (United People of Nations). This is a public commitment by UBERTRADIES PTY LTD, the operator of the Uber Tradies marketplace. Job and service settlements stay between the parties and are not Uber Tradies proceeds.",
+  uponIndependenceTitle: "Independent of the United Nations",
+  uponIndependenceBody:
+    "UPON (United People of Nations) is completely independent and is NOT affiliated with, endorsed by, or connected to the United Nations in any way, shape, or form.",
+  uponStatusTitle: "Current formation status",
+  uponStatusBody:
+    "UPON (United People of Nations) is a separate charity currently being established by the founder. It is in formation. Uber Tradies does not claim that UPON is an existing registered charity, and does not claim ACNC registration, Deductible Gift Recipient (DGR) status, 501(c)(3) status, or that any payment is tax-deductible.",
+  uponLocalTitle: "Local reinvestment",
+  uponLocalBody:
+    "Funds go back into the same part of the world and the same local community where the money is collected. Proceeds raised in a community are directed back to people in that community.",
+  uponMissionTitle: "Self-sustainability, housing, and food",
+  uponMissionBody:
+    "The focus is helping people in that community become self-sustainable. That includes helping with homelessness, housing, and enabling people to feed themselves.",
+  uponFishTitle: "Teach people how to fish",
+  uponFishBody:
+    "The core philosophy is empowering people to feed and house themselves long-term: teach them how to fish, instead of having to feed them fish all the time.",
+  uponOperatorNote:
+    "Uber Tradies is operated by {entity}, ABN {abn}, ACN {acn}. UPON is a separate organisation in formation. Platform fees and credit packs remain payable to {entity}.",
+  uponCreditsNote:
+    "10% of all proceeds from Uber Tradies go to UPON (United People of Nations). UPON is independent and is not affiliated with the United Nations.",
+  uponHowNote:
+    "Uber Tradies also makes a public commitment: 10% of all proceeds go to UPON (United People of Nations), a separate charity currently being established by the founder.",
+  uponTrustNote:
+    "Trust includes a public proceeds pledge: 10% of all proceeds from Uber Tradies go to UPON (United People of Nations). UPON is in formation and is not affiliated with the United Nations.",
+  uponReadMore: "Read the UPON commitment",
+} as const;
+
+export type UponMessageKey = keyof typeof uponEn;

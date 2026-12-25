@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
+import { UponPledgeNotice } from "@/components/UponPledgeNotice";
 import { FourStepRoute } from "@/components/FourStepRoute";
 import { LaunchRoadmap } from "@/components/LaunchRoadmap";
 import { ReadinessSnapshot } from "@/components/ReadinessSnapshot";
@@ -164,6 +165,7 @@ export default function ReadinessPage() {
           <T k="trustTitle" />
         </h2>
         <p className="muted mt-2 max-w-3xl leading-7">{TRUST_READINESS_NOTICE}</p>
+        <UponPledgeNotice k="uponTrustNote" />
         <div className="grid-cards mt-5">
           <article className="card p-5">
             <h3 className="text-xl">
