@@ -1,10 +1,16 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { OPERATOR } from "@/lib/entity";
 import { useI18n } from "./I18nProvider";
 
+const AUTH_PATHS = new Set(["/login", "/register"]);
+
 export function ContactBar() {
   const { t } = useI18n();
+  const pathname = usePathname();
+  if (AUTH_PATHS.has(pathname)) return null;
+
   return (
     <nav className="contact-bar border-b border-[var(--line)] bg-[var(--sand)]" aria-label={t("officialContactsNav")}>
       <div className="shell py-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs sm:text-sm">

@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useId, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { interpolate } from "@/lib/i18n/interpolate";
 import { localeMeta, type LocaleCode } from "@/lib/i18n/locales";
@@ -92,6 +92,7 @@ function ReplyText({ text }: { text: string }) {
 export function VoiceGuide() {
   const { locale, dir, t, setLocale } = useI18n();
   const router = useRouter();
+  const pathname = usePathname();
   const panelId = useId();
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const panelRef = useRef<HTMLElement | null>(null);
@@ -263,6 +264,8 @@ export function VoiceGuide() {
     const result = routeVoiceDestination(destination);
     applyResult(result, locale);
   }
+
+  if (pathname === "/login" || pathname === "/register") return null;
 
   return (
     <div className="voice-guide" dir={dir} data-testid="voice-guide">

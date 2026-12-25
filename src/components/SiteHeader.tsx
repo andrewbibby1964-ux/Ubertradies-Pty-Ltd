@@ -86,17 +86,21 @@ export function SiteHeader() {
             ))}
           </nav>
           <div className="flex min-w-0 flex-wrap items-center justify-end gap-1.5 sm:gap-2">
-            <LanguageSelector />
-            <CurrencySelector compact />
-            <button
-              type="button"
-              className="btn btn-ghost menu-toggle text-sm"
-              aria-expanded={menuOpen}
-              aria-controls="site-menu"
-              onClick={() => setMenuOpen((open) => !open)}
-            >
-              {menuOpen ? t("navCloseMenu") : t("navMenu")}
-            </button>
+            {authPage ? null : (
+              <>
+                <LanguageSelector />
+                <CurrencySelector compact />
+                <button
+                  type="button"
+                  className="btn btn-ghost menu-toggle text-sm"
+                  aria-expanded={menuOpen}
+                  aria-controls="site-menu"
+                  onClick={() => setMenuOpen((open) => !open)}
+                >
+                  {menuOpen ? t("navCloseMenu") : t("navMenu")}
+                </button>
+              </>
+            )}
             {operator ? (
               <Link href="/admin" className="btn btn-primary !py-2 !px-3 text-sm whitespace-nowrap">
                 {t("navOperator")}
@@ -129,9 +133,24 @@ export function SiteHeader() {
             )}
           </div>
         </div>
+        {authPage ? (
+          <div className="flex flex-wrap items-center gap-1.5 auth-toolbar">
+            <LanguageSelector />
+            <CurrencySelector compact />
+            <button
+              type="button"
+              className="btn btn-ghost menu-toggle text-sm"
+              aria-expanded={menuOpen}
+              aria-controls="site-menu"
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              {menuOpen ? t("navCloseMenu") : t("navMenu")}
+            </button>
+          </div>
+        ) : null}
         <div
           id="site-menu"
-          className={`flex flex-col gap-2 md:flex-row md:items-center md:justify-between${authPage ? " hidden" : ""}${menuOpen ? "" : " max-xl:hidden"}`}
+          className={`flex flex-col gap-2 md:flex-row md:items-center md:justify-between${authPage && !menuOpen ? " hidden" : ""}${menuOpen ? "" : " max-xl:hidden"}`}
         >
           <nav className="flex xl:hidden flex-wrap gap-3 text-sm font-medium" aria-label="Primary mobile">
             {links.map((link) => (

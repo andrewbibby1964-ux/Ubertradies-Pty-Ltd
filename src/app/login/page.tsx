@@ -36,7 +36,7 @@ function LoginForm() {
   }
 
   return (
-    <div className="shell py-5 sm:py-10 max-w-lg">
+    <div className="shell py-3 sm:py-10 max-w-lg">
       <h1 className="text-3xl sm:text-4xl">{t("signInTitle")}</h1>
       <p className="muted mt-2">{t("loginLead")}</p>
       <form method="post" onSubmit={onSubmit} className="auth-form card p-4 sm:p-6 mt-4 grid gap-3 sm:gap-4">

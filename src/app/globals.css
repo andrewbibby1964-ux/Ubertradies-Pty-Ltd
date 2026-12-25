@@ -233,6 +233,18 @@ textarea.input,
   .auth-form select.input {
     padding: 0.55rem 0.7rem;
   }
+
+  .auth-form .privacy-consent {
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    line-height: 1.35;
+    min-height: 2.5rem;
+  }
+
+  .auth-toolbar .input {
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+  }
 }
 
 .input:focus, textarea.input:focus, select.input:focus {
