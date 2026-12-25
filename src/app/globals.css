@@ -326,16 +326,6 @@ textarea.input,
     display: none;
   }
 
-  .privacy-notice {
-    padding: 0.65rem 0.85rem calc(0.65rem + env(safe-area-inset-bottom));
-    padding-inline-end: 4.75rem;
-    gap: 0.5rem 0.75rem;
-  }
-
-  .privacy-notice-copy {
-    font-size: 0.85rem;
-    line-height: 1.4;
-  }
 }
 
 .az-letter {
@@ -566,6 +556,35 @@ body.has-privacy-notice .voice-guide {
 
 body.has-privacy-notice main {
   padding-bottom: calc(var(--privacy-notice-height, 6.5rem) + 6.5rem);
+}
+
+@media (max-width: 639px) {
+  .privacy-notice {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 0.45rem 0.7rem calc(0.45rem + env(safe-area-inset-bottom));
+    padding-inline-end: 4.1rem;
+    gap: 0.4rem 0.55rem;
+  }
+
+  .privacy-notice-copy {
+    font-size: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .privacy-notice-accept {
+    min-height: 2.25rem;
+    min-width: 0;
+    padding: 0.35rem 0.7rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .voice-guide-fab {
+    width: 3rem;
+    height: 3rem;
+  }
 }
 
 .share-bar-compact {

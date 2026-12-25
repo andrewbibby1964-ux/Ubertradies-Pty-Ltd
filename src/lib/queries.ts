@@ -78,6 +78,8 @@ export async function listTradies(filters: {
         and p.business_name not ilike '%public check%'
         and p.business_name not ilike '%status check%'
         and p.business_name not ilike '%worldwide check%'
+        and p.business_name not ilike '%site test%'
+        and p.bio not ilike '%live-site test%'
       )
     )`);
   }
@@ -188,7 +190,18 @@ export async function getTradieById(
      join users u on u.id = p.user_id
      left join tradie_trades t on t.tradie_id = p.id
      left join tradie_service_areas a on a.tradie_id = p.id
-     where p.id = $1 ${includeHidden ? "" : "and p.listing_status = 'active'"}
+     where p.id = $1 ${
+       includeHidden
+         ? ""
+         : `and p.listing_status = 'active'
+            and (
+              p.is_sample = true
+              or (
+                p.business_name not ilike '%site test%'
+                and p.bio not ilike '%live-site test%'
+              )
+            )`
+     }
      group by p.id, u.name, u.email`,
     [id],
   );
