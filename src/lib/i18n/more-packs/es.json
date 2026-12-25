@@ -611,5 +611,7 @@
   "leadPackBuyerDiscountNote": "Cualquiera que compre un paquete de contactos obtiene presupuestos de contactos un 10% más baratos que el precio anunciado de pago por contacto, además de la ventana de prioridad de 30 minutos y la prioridad de presupuesto.",
   "payPerLeadGuidePackRate": "Tarifa para titulares de paquete (10% menos, sin GST)",
   "payPerLeadStandardLabel": "estándar",
-  "payPerLeadMajorLabel": "mayor"
+  "payPerLeadMajorLabel": "mayor",
+  "legalReviewStatus": "Actualmente en revisión legal",
+  "legalReviewNotice": "Aviso: ubertradies.site está actualmente en revisión legal. Los términos, las políticas y las funciones de la plataforma pueden actualizarse como parte de esta revisión."
 }

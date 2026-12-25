@@ -611,5 +611,7 @@
   "leadPackBuyerDiscountNote": "Siapa pun yang membeli paket lead mendapat penawaran lead 10% lebih murah daripada harga bayar per lead yang diiklankan, selain jendela prioritas 30 menit dan prioritas penawaran.",
   "payPerLeadGuidePackRate": "Tarif pemegang paket lead (10% lebih murah, belum termasuk GST)",
   "payPerLeadStandardLabel": "standar",
-  "payPerLeadMajorLabel": "besar"
+  "payPerLeadMajorLabel": "besar",
+  "legalReviewStatus": "Saat ini sedang dalam tinjauan hukum",
+  "legalReviewNotice": "Pemberitahuan: ubertradies.site saat ini sedang dalam tinjauan hukum. Ketentuan, kebijakan, dan fitur platform dapat diperbarui sebagai bagian dari tinjauan ini."
 }

@@ -611,5 +611,7 @@
   "leadPackBuyerDiscountNote": "凡购买线索包的用户，除 30 分钟优先窗口和报价优先外，线索报价可比公布的按线索付费价格低 10%。",
   "payPerLeadGuidePackRate": "线索包持有者价格（低 10%，不含 GST）",
   "payPerLeadStandardLabel": "标准",
-  "payPerLeadMajorLabel": "大型"
+  "payPerLeadMajorLabel": "大型",
+  "legalReviewStatus": "目前正在进行法律审查",
+  "legalReviewNotice": "通知：ubertradies.site 目前正在进行法律审查。作为此次审查的一部分，平台条款、政策和功能可能会更新。"
 }

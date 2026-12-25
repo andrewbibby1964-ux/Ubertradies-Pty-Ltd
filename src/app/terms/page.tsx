@@ -1,4 +1,5 @@
 import { EntityBoundary } from "@/components/EntityBoundary";
+import { LegalReviewPageNotice } from "@/components/LegalReviewNotice";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
 import {
@@ -30,6 +31,7 @@ export default function TermsPage() {
       <p className="muted mt-3 leading-7">
         <T k="termsLead" vars={{ operator: OPERATOR.legalName, abn: OPERATOR.abn, acn: OPERATOR.acn }} />
       </p>
+      <LegalReviewPageNotice />
       <div className="card p-6 mt-6 grid gap-4 leading-7">
         <p>{MARKETPLACE_DISCLAIMER}</p>
         <p>

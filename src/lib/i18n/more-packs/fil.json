@@ -611,5 +611,7 @@
   "leadPackBuyerDiscountNote": "Ang sinumang bumili ng lead pack ay makakakuha ng mga lead quote na 10% na mas mura kaysa sa nai-publish na presyo ng bayad bawat lead, bilang karagdagan sa 30-minutong priority window at priyoridad ng quote.",
   "payPerLeadGuidePackRate": "Rate para sa may hawak ng lead pack (10% na mas mababa, hindi kasama ang GST)",
   "payPerLeadStandardLabel": "standard",
-  "payPerLeadMajorLabel": "major"
+  "payPerLeadMajorLabel": "major",
+  "legalReviewStatus": "Kasalukuyang nasa legal na pagsusuri",
+  "legalReviewNotice": "Paunawa: Ang ubertradies.site ay kasalukuyang nasa legal na pagsusuri. Maaaring i-update ang mga tuntunin, patakaran, at tampok ng platform bilang bahagi ng pagsusuring ito."
 }

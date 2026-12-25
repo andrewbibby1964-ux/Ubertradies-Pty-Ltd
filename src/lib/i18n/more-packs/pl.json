@@ -611,5 +611,7 @@
   "leadPackBuyerDiscountNote": "Każdy, kto kupi pakiet leadów, otrzymuje oferty leadów o 10% taniej niż ogłoszona cena płatności za lead, oprócz 30-minutowego okna pierwszeństwa i pierwszeństwa ofert.",
   "payPerLeadGuidePackRate": "Stawka dla posiadaczy pakietu (10% mniej, bez GST)",
   "payPerLeadStandardLabel": "standard",
-  "payPerLeadMajorLabel": "duże"
+  "payPerLeadMajorLabel": "duże",
+  "legalReviewStatus": "Obecnie w trakcie przeglądu prawnego",
+  "legalReviewNotice": "Uwaga: ubertradies.site jest obecnie w trakcie przeglądu prawnego. Warunki, zasady i funkcje platformy mogą zostać zaktualizowane w ramach tego przeglądu."
 }

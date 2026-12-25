@@ -611,5 +611,7 @@
   "leadPackBuyerDiscountNote": "リードパックを購入した人は、30分の優先枠と見積優先に加えて、公開されているリードごと支払い価格より10%安いリード見積を受けられます。",
   "payPerLeadGuidePackRate": "リードパック保有者料金（10%引き、GST別）",
   "payPerLeadStandardLabel": "標準",
-  "payPerLeadMajorLabel": "大型"
+  "payPerLeadMajorLabel": "大型",
+  "legalReviewStatus": "現在、法的審査中です",
+  "legalReviewNotice": "お知らせ：ubertradies.site は現在、法的審査中です。この審査の一環として、プラットフォームの利用規約、ポリシー、機能が更新される場合があります。"
 }

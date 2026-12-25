@@ -18,6 +18,12 @@ const safety = readFileSync(new URL("../app/safety/page.tsx", import.meta.url), 
 const llms = readFileSync(new URL("../../public/llms.txt", import.meta.url), "utf8");
 const sitemapTest = readFileSync(new URL("./sitemap-xml.test.ts", import.meta.url), "utf8");
 const contactBar = readFileSync(new URL("../components/ContactBar.tsx", import.meta.url), "utf8");
+const layout = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
+const footer = readFileSync(new URL("../components/SiteFooter.tsx", import.meta.url), "utf8");
+const terms = readFileSync(new URL("../app/terms/page.tsx", import.meta.url), "utf8");
+const privacy = readFileSync(new URL("../components/PrivacyPolicyBody.tsx", import.meta.url), "utf8");
+const readiness = readFileSync(new URL("../app/readiness/page.tsx", import.meta.url), "utf8");
+const legalReviewNotice = readFileSync(new URL("../components/LegalReviewNotice.tsx", import.meta.url), "utf8");
 
 describe("Compliance, pricing, and language coverage", () => {
   it("publishes the final monthly packs, annual unlimited pack, and 30-minute priority sequence", () => {
@@ -130,6 +136,8 @@ describe("Compliance, pricing, and language coverage", () => {
       "payPerLeadGuideNote",
       "leadPackBuyerDiscountNote",
       "payPerLeadGuidePackRate",
+      "legalReviewStatus",
+      "legalReviewNotice",
     ] as const;
     assert.equal(LOCALES.length, 24);
     assert.equal(allSpeechLocalesMapped(), true);
@@ -145,4 +153,18 @@ describe("Compliance, pricing, and language coverage", () => {
       assert.match(SPEECH_LOCALES[locale.code], /^[a-z]{2,3}-[A-Z]{2}$/);
     }
   });
+
+  it("publishes a site-wide legal review notice on the banner, footer, and legal pages", () => {
+    assert.match(moreEn.legalReviewStatus, /Currently under legal review/);
+    assert.match(moreEn.legalReviewNotice, /ubertradies\.site is currently under legal review/);
+    assert.match(layout, /LegalReviewNotice/);
+    assert.match(layout, /<ContactBar \/>[\s\S]*<LegalReviewNotice \/>[\s\S]*<SiteHeader \/>/);
+    assert.match(legalReviewNotice, /role="status"/);
+    assert.match(legalReviewNotice, /role="note"/);
+    assert.match(footer, /legalReviewStatus/);
+    assert.match(terms, /LegalReviewPageNotice/);
+    assert.match(privacy, /LegalReviewPageNotice/);
+    assert.match(readiness, /LegalReviewPageNotice/);
+  });
+
 });

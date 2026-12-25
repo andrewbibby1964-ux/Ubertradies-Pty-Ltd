@@ -611,5 +611,7 @@
   "leadPackBuyerDiscountNote": "Toute personne qui achète un pack de contacts obtient des devis de contacts 10 % moins chers que le prix annoncé de paiement par contact, en plus de la fenêtre de priorité de 30 minutes et de la priorité de devis.",
   "payPerLeadGuidePackRate": "Tarif détenteur de pack (10 % de moins, hors GST)",
   "payPerLeadStandardLabel": "standard",
-  "payPerLeadMajorLabel": "majeur"
+  "payPerLeadMajorLabel": "majeur",
+  "legalReviewStatus": "Actuellement en cours d'examen juridique",
+  "legalReviewNotice": "Avis : ubertradies.site fait actuellement l'objet d'un examen juridique. Les conditions, politiques et fonctionnalités de la plateforme peuvent être mises à jour dans le cadre de cet examen."
 }

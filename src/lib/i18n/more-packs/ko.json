@@ -611,5 +611,7 @@
   "leadPackBuyerDiscountNote": "리드 팩을 구매한 사람은 30분 우선 시간과 견적 우선순위에 더해, 게시된 리드당 결제 가격보다 10% 낮은 리드 견적을 받습니다.",
   "payPerLeadGuidePackRate": "리드 팩 보유자 요금(10% 할인, GST 별도)",
   "payPerLeadStandardLabel": "표준",
-  "payPerLeadMajorLabel": "대형"
+  "payPerLeadMajorLabel": "대형",
+  "legalReviewStatus": "현재 법적 검토 중",
+  "legalReviewNotice": "안내: ubertradies.site는 현재 법적 검토 중입니다. 이번 검토의 일환으로 플랫폼 약관, 정책 및 기능이 업데이트될 수 있습니다."
 }

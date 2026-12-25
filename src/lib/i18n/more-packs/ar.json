@@ -611,5 +611,7 @@
   "leadPackBuyerDiscountNote": "أي شخص يشتري حزمة عملاء محتملين يحصل على عروض العملاء المحتملين بنسبة أقل 10٪ من سعر الدفع لكل عميل محتمل المعلن، إضافة إلى نافذة الأولوية لمدة 30 دقيقة وأولوية العرض.",
   "payPerLeadGuidePackRate": "سعر حامل الحزمة (أقل بنسبة 10٪، غير شامل GST)",
   "payPerLeadStandardLabel": "قياسي",
-  "payPerLeadMajorLabel": "كبير"
+  "payPerLeadMajorLabel": "كبير",
+  "legalReviewStatus": "قيد المراجعة القانونية حالياً",
+  "legalReviewNotice": "إشعار: موقع ubertradies.site قيد المراجعة القانونية حالياً. قد يتم تحديث شروط المنصة وسياساتها وميزاتها كجزء من هذه المراجعة."
 }

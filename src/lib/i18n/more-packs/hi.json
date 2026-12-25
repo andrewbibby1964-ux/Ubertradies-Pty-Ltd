@@ -611,5 +611,7 @@
   "leadPackBuyerDiscountNote": "जो भी लीड पैक खरीदता है, उसे 30 मिनट की प्राथमिकता विंडो और उद्धरण प्राथमिकता के अलावा विज्ञापित प्रति-लीड भुगतान मूल्य से 10% कम पर लीड उद्धरण मिलते हैं।",
   "payPerLeadGuidePackRate": "लीड-पैक धारक दर (10% कम, GST रहित)",
   "payPerLeadStandardLabel": "मानक",
-  "payPerLeadMajorLabel": "बड़ा"
+  "payPerLeadMajorLabel": "बड़ा",
+  "legalReviewStatus": "वर्तमान में कानूनी समीक्षा के अधीन",
+  "legalReviewNotice": "सूचना: ubertradies.site वर्तमान में कानूनी समीक्षा के अधीन है। इस समीक्षा के भाग के रूप में प्लेटफ़ॉर्म की शर्तें, नीतियाँ और सुविधाएँ अद्यतन की जा सकती हैं।"
 }

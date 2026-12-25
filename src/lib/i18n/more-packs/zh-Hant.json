@@ -611,5 +611,7 @@
   "leadPackBuyerDiscountNote": "凡購買線索包的使用者，除 30 分鐘優先窗口和報價優先外，線索報價可比公布的按線索付費價格低 10%。",
   "payPerLeadGuidePackRate": "線索包持有者價格（低 10%，不含 GST）",
   "payPerLeadStandardLabel": "標準",
-  "payPerLeadMajorLabel": "大型"
+  "payPerLeadMajorLabel": "大型",
+  "legalReviewStatus": "目前正在進行法律審查",
+  "legalReviewNotice": "通知：ubertradies.site 目前正在進行法律審查。作為此次審查的一部分，平台條款、政策和功能可能會更新。"
 }

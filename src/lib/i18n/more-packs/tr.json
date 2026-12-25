@@ -611,5 +611,7 @@
   "leadPackBuyerDiscountNote": "Lead paketi satın alan herkes, 30 dakikalık öncelik penceresi ve teklif önceliğine ek olarak, ilan edilen lead başına ödeme fiyatından %10 daha düşük lead teklifleri alır.",
   "payPerLeadGuidePackRate": "Paket sahibi ücreti (%10 daha az, GST hariç)",
   "payPerLeadStandardLabel": "standart",
-  "payPerLeadMajorLabel": "büyük"
+  "payPerLeadMajorLabel": "büyük",
+  "legalReviewStatus": "Şu anda hukuki incelemede",
+  "legalReviewNotice": "Bildirim: ubertradies.site şu anda hukuki incelemededir. Platform şartları, politikaları ve özellikleri bu incelemenin parçası olarak güncellenebilir."
 }

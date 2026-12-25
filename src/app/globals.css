@@ -326,6 +326,17 @@ textarea.input,
     display: none;
   }
 
+  .legal-review-notice-inner {
+    padding-block: 0.55rem;
+    gap: 0.15rem;
+  }
+
+  .legal-review-notice-status,
+  .legal-review-notice-copy {
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+
   .privacy-notice {
     padding: 0.65rem 0.85rem calc(0.65rem + env(safe-area-inset-bottom));
     padding-inline-end: 4.75rem;
@@ -525,6 +536,50 @@ textarea.input,
   font-weight: 600;
 }
 
+.legal-review-notice {
+  border-bottom: 1px solid #c9a227;
+  background: #fff4d6;
+  color: #12211c;
+}
+
+.legal-review-notice-inner {
+  display: grid;
+  gap: 0.2rem;
+  padding-block: 0.7rem;
+  max-width: 100%;
+}
+
+.legal-review-notice-status,
+.legal-review-notice-copy,
+.legal-review-page-notice,
+.legal-review-footer {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.legal-review-notice-status {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.legal-review-notice-copy {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.legal-review-page-notice {
+  border-color: #c9a227;
+  background: #fff4d6;
+  color: #12211c;
+}
+
+.legal-review-footer {
+  color: #7a4d08;
+}
+
 .privacy-notice {
   position: fixed;
   inset-inline: 0;
@@ -692,6 +747,7 @@ body.has-privacy-notice main {
   header,
   footer,
   .contact-bar,
+  .legal-review-notice,
   .install-app-bar,
   .skip-link {
     display: none !important;

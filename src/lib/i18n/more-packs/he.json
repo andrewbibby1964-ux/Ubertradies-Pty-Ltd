@@ -611,5 +611,7 @@
   "leadPackBuyerDiscountNote": "כל מי שקונה חבילת לידים מקבל הצעות לידים ב-10% פחות מהמחיר שפורסם לתשלום לפי ליד, בנוסף לחלון העדיפות של 30 דקות ולעדיפות להצעות.",
   "payPerLeadGuidePackRate": "תעריף למחזיקי חבילת לידים (10% פחות, לפני GST)",
   "payPerLeadStandardLabel": "רגיל",
-  "payPerLeadMajorLabel": "גדול"
+  "payPerLeadMajorLabel": "גדול",
+  "legalReviewStatus": "נמצא כעת בבדיקה משפטית",
+  "legalReviewNotice": "הודעה: ubertradies.site נמצא כעת בבדיקה משפטית. תנאי הפלטפורמה, המדיניות והתכונות עשויים להתעדכן כחלק מבדיקה זו."
 }

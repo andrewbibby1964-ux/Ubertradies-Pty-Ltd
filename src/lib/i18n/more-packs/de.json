@@ -611,5 +611,7 @@
   "leadPackBuyerDiscountNote": "Wer ein Lead-Paket kauft, erhält Lead-Angebote 10 % günstiger als den angegebenen Preis pro Lead, zusätzlich zum 30-minütigen Vorrangfenster und Angebotsvorrang.",
   "payPerLeadGuidePackRate": "Preis für Paketkäufer (10 % weniger, ohne GST)",
   "payPerLeadStandardLabel": "Standard",
-  "payPerLeadMajorLabel": "groß"
+  "payPerLeadMajorLabel": "groß",
+  "legalReviewStatus": "Derzeit in rechtlicher Prüfung",
+  "legalReviewNotice": "Hinweis: ubertradies.site wird derzeit rechtlich geprüft. Die Nutzungsbedingungen, Richtlinien und Funktionen der Plattform können im Rahmen dieser Prüfung aktualisiert werden."
 }

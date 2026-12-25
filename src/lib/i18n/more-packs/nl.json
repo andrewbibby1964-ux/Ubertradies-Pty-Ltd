@@ -611,5 +611,7 @@
   "leadPackBuyerDiscountNote": "Iedereen die een leadpakket koopt, krijgt leadoffertes 10% goedkoper dan de gepubliceerde prijs voor betalen per lead, naast het voorrangsvenster van 30 minuten en offertevoorrang.",
   "payPerLeadGuidePackRate": "Tarief voor pakkethouders (10% minder, excl. GST)",
   "payPerLeadStandardLabel": "standaard",
-  "payPerLeadMajorLabel": "groot"
+  "payPerLeadMajorLabel": "groot",
+  "legalReviewStatus": "Momenteel in juridische beoordeling",
+  "legalReviewNotice": "Kennisgeving: ubertradies.site is momenteel in juridische beoordeling. Platformvoorwaarden, beleidsregels en functies kunnen als onderdeel van deze beoordeling worden bijgewerkt."
 }

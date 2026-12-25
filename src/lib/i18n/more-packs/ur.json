@@ -611,5 +611,7 @@
   "leadPackBuyerDiscountNote": "جو بھی لیڈ پیک خریدتا ہے اسے 30 منٹ کی ترجیحی ونڈو اور نرخ کی ترجیح کے علاوہ اشتہاری فی لیڈ ادائیگی قیمت سے 10% کم پر لیڈ نرخ ملتے ہیں۔",
   "payPerLeadGuidePackRate": "لیڈ پیک ہولڈر نرخ (10% کم، GST کے بغیر)",
   "payPerLeadStandardLabel": "معیاری",
-  "payPerLeadMajorLabel": "بڑا"
+  "payPerLeadMajorLabel": "بڑا",
+  "legalReviewStatus": "اس وقت قانونی جائزے کے تحت",
+  "legalReviewNotice": "اطلاع: ubertradies.site اس وقت قانونی جائزے کے تحت ہے۔ اس جائزے کے حصے کے طور پر پلیٹ فارم کی شرائط، پالیسیاں اور خصوصیات اپ ڈیٹ کی جا سکتی ہیں۔"
 }

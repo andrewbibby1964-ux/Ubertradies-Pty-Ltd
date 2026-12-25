@@ -1,6 +1,7 @@
 "use client";
 
 import { EntityBoundary } from "@/components/EntityBoundary";
+import { LegalReviewPageNotice } from "@/components/LegalReviewNotice";
 import { T } from "@/components/T";
 import { useI18n } from "@/components/I18nProvider";
 import { OPERATOR, PRIVACY_EFFECTIVE_DATE } from "@/lib/entity";
@@ -25,6 +26,7 @@ export function PrivacyPolicyBody() {
         <T k="privacyTitle" />
       </h1>
       <p className="muted mt-3 leading-7">{t("privacyLead", vars)}</p>
+      <LegalReviewPageNotice />
       <div className="card p-6 mt-6 grid gap-4 leading-7">
         <p>{t("privacyOperatorBody", vars)}</p>
         <p>{t("privacyStripeBody", vars)}</p>
