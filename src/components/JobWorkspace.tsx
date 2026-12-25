@@ -207,7 +207,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
 
   const isCustomer = me?.role === "customer" && job.customer_id === me.id;
   const isTradie = me?.role === "tradie";
-  const currency = currencyForRegion(job.region);
+  const currency = currencyForRegion(job.region, job.country);
   const heldMarket = !isActiveRegion(job.region);
   const sampleBooking = job.is_sample || Boolean(me?.isDemo) || heldMarket;
   const accepted = job.status === "Booked" || job.status === "In Progress" || job.status === "Completed";
@@ -237,7 +237,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           {job.payment_schedule === "stages" ? ` · ${t("stagePayments")}` : ` · ${t("onePayment")}`}
         </p>
         <p className="mt-4 leading-7">{job.description}</p>
-        <p className="mt-3 font-medium">{moneyRange(job.budget_min, job.budget_max, job.region)}</p>
+        <p className="mt-3 font-medium">{moneyRange(job.budget_min, job.budget_max, job.region, job.country)}</p>
         {(() => {
           const rule = buildingContractForJob({
             trade: job.trade_slug,
@@ -389,7 +389,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
               ) : (
                 <p className="muted text-sm mt-2">Phone and email unlock after payment.</p>
               )}
-              <p className="text-2xl mt-2">{moneyForRegion(quote.price, job.region)}</p>
+              <p className="text-2xl mt-2">{moneyForRegion(quote.price, job.region, job.country)}</p>
               <p className="muted text-sm">{quote.timeframe} · {stars(quote.rating_avg || 0)}</p>
               <ul className="mt-3 text-sm grid gap-1">
                 <li>
@@ -472,7 +472,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                         {stage.label}
                         {stage.due ? ` · ${stage.due}` : ""}
                       </span>
-                      <span>{moneyForRegion(stage.amount, job.region)}</span>
+                      <span>{moneyForRegion(stage.amount, job.region, job.country)}</span>
                     </li>
                   ))}
                 </ul>
@@ -486,7 +486,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                 {(quote.line_items || []).map((item) => (
                   <li key={item.label} className="flex justify-between gap-3">
                     <span>{item.label}</span>
-                    <span>{moneyForRegion(item.amount, job.region)}</span>
+                    <span>{moneyForRegion(item.amount, job.region, job.country)}</span>
                   </li>
                 ))}
               </ul>
@@ -674,7 +674,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                 {document.kind === "invoice" ? "Invoice" : document.kind === "contract" ? "Contract" : "Stage payment"} ·{" "}
                 {document.document_number}
               </p>
-              <p className="muted text-sm">{moneyForRegion(document.amount, job.region)}</p>
+              <p className="muted text-sm">{moneyForRegion(document.amount, job.region, job.country)}</p>
               <Link href={`/jobs/${job.id}/documents/${document.id}`} className="btn btn-ghost mt-3">
                 Open form
               </Link>
