@@ -678,6 +678,8 @@ export const moreEn = {
   payPerLeadRateMajor: "A$42 – A$95",
   payPerLeadCatProfessional: "Medical, NDIS/disability, professions & training enquiries",
   payPerLeadRateProfessional: "A$15 – A$45 (standard) / A$45 – A$85 (major)",
+  payPerLeadStandardLabel: "standard",
+  payPerLeadMajorLabel: "major",
   payPerLeadGuideNote:
     "Credit-pack holders (Annual Unlimited A$1,200 + GST/12 months or monthly Lite/Starter/Advanced/Premium/Platinum packs, all with unlimited postcodes) get the first 30-minute priority window and quote priority. Anyone who buys a lead pack also gets lead quotes at 10% less than the advertised pay-per-lead price. After that, unclaimed leads open to pay-per-lead at these published category rates. Any open job with no quotes after 7 days scales down by 1 credit per day until free.",
 } as const;

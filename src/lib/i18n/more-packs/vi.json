@@ -609,5 +609,7 @@
   "payPerLeadGuideNote": "Người giữ gói tín dụng (Annual Unlimited A$1,200 + GST/12 tháng hoặc gói hàng tháng Lite/Starter/Advanced/Premium/Platinum, đều không giới hạn mã bưu chính) được cửa sổ ưu tiên 30 phút đầu và ưu tiên báo giá. Ai mua gói lead cũng nhận báo giá lead thấp hơn 10% so với giá trả theo lead đã công bố. Sau đó, lead chưa được nhận mở cho trả theo lead theo các mức giá danh mục đã công bố này. Mọi việc đang mở không có báo giá sau 7 ngày giảm 1 tín dụng mỗi ngày cho đến khi miễn phí.",
   "monthlyPackLite": "Lite",
   "leadPackBuyerDiscountNote": "Ai mua gói lead sẽ nhận báo giá lead thấp hơn 10% so với giá trả theo lead đã công bố, ngoài cửa sổ ưu tiên 30 phút và ưu tiên báo giá.",
-  "payPerLeadGuidePackRate": "Giá dành cho người giữ gói lead (thấp hơn 10%, chưa gồm GST)"
+  "payPerLeadGuidePackRate": "Giá dành cho người giữ gói lead (thấp hơn 10%, chưa gồm GST)",
+  "payPerLeadStandardLabel": "tiêu chuẩn",
+  "payPerLeadMajorLabel": "lớn"
 }

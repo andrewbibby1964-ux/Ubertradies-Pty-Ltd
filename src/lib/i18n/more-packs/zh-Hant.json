@@ -609,5 +609,7 @@
   "payPerLeadGuideNote": "積分包持有者（Annual Unlimited A$1,200 + GST/12 個月，或每月 Lite/Starter/Advanced/Premium/Platinum 包，均不限郵遞區號）獲得最初 30 分鐘優先窗口和報價優先。凡購買線索包的使用者，線索報價也可比公布的按線索付費價格低 10%。之後，未被認領的線索按這些已公布的類別價格向按線索付費開放。任何開放工作在 7 天後仍無報價，則每天減少 1 個積分，直到免費。",
   "monthlyPackLite": "Lite",
   "leadPackBuyerDiscountNote": "凡購買線索包的使用者，除 30 分鐘優先窗口和報價優先外，線索報價可比公布的按線索付費價格低 10%。",
-  "payPerLeadGuidePackRate": "線索包持有者價格（低 10%，不含 GST）"
+  "payPerLeadGuidePackRate": "線索包持有者價格（低 10%，不含 GST）",
+  "payPerLeadStandardLabel": "標準",
+  "payPerLeadMajorLabel": "大型"
 }

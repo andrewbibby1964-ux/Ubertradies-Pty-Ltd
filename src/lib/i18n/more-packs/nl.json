@@ -609,5 +609,7 @@
   "payPerLeadGuideNote": "Houders van een creditpakket (Annual Unlimited A$1,200 + GST/12 maanden of maandelijkse pakketten Lite/Starter/Advanced/Premium/Platinum, allemaal met onbeperkte postcodes) krijgen het voorrangsvenster van de eerste 30 minuten en offertevoorrang. Wie een leadpakket koopt, krijgt ook leadoffertes 10% goedkoper dan de gepubliceerde prijs voor betalen per lead. Daarna gaan niet-geclaimde leads open voor betalen per lead tegen deze gepubliceerde categorietarieven. Elke open klus zonder offertes na 7 dagen daalt met 1 credit per dag tot hij gratis is.",
   "monthlyPackLite": "Lite",
   "leadPackBuyerDiscountNote": "Iedereen die een leadpakket koopt, krijgt leadoffertes 10% goedkoper dan de gepubliceerde prijs voor betalen per lead, naast het voorrangsvenster van 30 minuten en offertevoorrang.",
-  "payPerLeadGuidePackRate": "Tarief voor pakkethouders (10% minder, excl. GST)"
+  "payPerLeadGuidePackRate": "Tarief voor pakkethouders (10% minder, excl. GST)",
+  "payPerLeadStandardLabel": "standaard",
+  "payPerLeadMajorLabel": "groot"
 }

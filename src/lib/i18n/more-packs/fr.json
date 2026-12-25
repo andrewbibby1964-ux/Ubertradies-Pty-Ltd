@@ -609,5 +609,7 @@
   "payPerLeadGuideNote": "Les détenteurs d’un pack de crédits (Annual Unlimited A$1,200 + GST/12 mois ou packs mensuels Lite/Starter/Advanced/Premium/Platinum, tous avec codes postaux illimités) bénéficient de la fenêtre de priorité des 30 premières minutes et de la priorité de devis. Toute personne qui achète un pack de contacts obtient aussi des devis de contacts 10 % moins chers que le prix annoncé de paiement par contact. Ensuite, les contacts non réclamés s’ouvrent au paiement par contact selon ces tarifs publiés par catégorie. Tout travail ouvert sans devis après 7 jours baisse de 1 crédit par jour jusqu’à devenir gratuit.",
   "monthlyPackLite": "Lite",
   "leadPackBuyerDiscountNote": "Toute personne qui achète un pack de contacts obtient des devis de contacts 10 % moins chers que le prix annoncé de paiement par contact, en plus de la fenêtre de priorité de 30 minutes et de la priorité de devis.",
-  "payPerLeadGuidePackRate": "Tarif détenteur de pack (10 % de moins, hors GST)"
+  "payPerLeadGuidePackRate": "Tarif détenteur de pack (10 % de moins, hors GST)",
+  "payPerLeadStandardLabel": "standard",
+  "payPerLeadMajorLabel": "majeur"
 }

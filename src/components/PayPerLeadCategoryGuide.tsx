@@ -1,5 +1,8 @@
+"use client";
+
 import { applyLeadPackBuyerDiscount } from "@/lib/credits";
 import { T } from "@/components/T";
+import { useI18n } from "@/components/I18nProvider";
 
 const ROWS = [
   { category: "payPerLeadCatCleaning", rate: "payPerLeadRateCleaning", min: 4, max: 18 },
@@ -24,6 +27,7 @@ function formatAudRange(min: number, max: number): string {
 }
 
 export function PayPerLeadCategoryGuide() {
+  const { t } = useI18n();
   return (
     <section className="grid gap-3" id="pay-per-lead-guide">
       <h3 className="text-xl">
@@ -58,7 +62,7 @@ export function PayPerLeadCategoryGuide() {
                 </td>
                 <td className="py-2 leading-6 whitespace-nowrap">
                   {"majorMin" in row
-                    ? `${formatAudRange(applyLeadPackBuyerDiscount(row.min), applyLeadPackBuyerDiscount(row.max))} / ${formatAudRange(applyLeadPackBuyerDiscount(row.majorMin), applyLeadPackBuyerDiscount(row.majorMax))}`
+                    ? `${formatAudRange(applyLeadPackBuyerDiscount(row.min), applyLeadPackBuyerDiscount(row.max))} (${t("payPerLeadStandardLabel")}) / ${formatAudRange(applyLeadPackBuyerDiscount(row.majorMin), applyLeadPackBuyerDiscount(row.majorMax))} (${t("payPerLeadMajorLabel")})`
                     : formatAudRange(applyLeadPackBuyerDiscount(row.min), applyLeadPackBuyerDiscount(row.max))}
                 </td>
               </tr>

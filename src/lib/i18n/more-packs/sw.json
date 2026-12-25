@@ -609,5 +609,7 @@
   "payPerLeadGuideNote": "Wenye pakiti za mikopo (Annual Unlimited A$1,200 + GST/miezi 12 au pakiti za kila mwezi za Lite/Starter/Advanced/Premium/Platinum, zote zikiwa na postikodi bila kikomo) hupata dirisha la kipaumbele la dakika 30 za kwanza na kipaumbele cha nukuu. Yeyote anayenunua pakiti ya lead pia hupata nukuu za lead kwa bei ya chini kwa 10% kuliko bei iliyotangazwa ya kulipa kwa kila lead. Baada ya hapo, lead ambazo hazijachukuliwa hufunguliwa kwa kulipa kwa kila lead kwa viwango hivi vya kategoria vilivyochapishwa. Kazi yoyote iliyo wazi bila nukuu baada ya siku 7 hushuka krediti 1 kwa siku hadi iwe bure.",
   "monthlyPackLite": "Lite",
   "leadPackBuyerDiscountNote": "Yeyote anayenunua pakiti ya lead hupata nukuu za lead kwa bei ya chini kwa 10% kuliko bei iliyotangazwa ya kulipa kwa kila lead, pamoja na dirisha la kipaumbele la dakika 30 na kipaumbele cha nukuu.",
-  "payPerLeadGuidePackRate": "Kiwango cha mwenye pakiti ya lead (chini kwa 10%, bila GST)"
+  "payPerLeadGuidePackRate": "Kiwango cha mwenye pakiti ya lead (chini kwa 10%, bila GST)",
+  "payPerLeadStandardLabel": "kawaida",
+  "payPerLeadMajorLabel": "kubwa"
 }

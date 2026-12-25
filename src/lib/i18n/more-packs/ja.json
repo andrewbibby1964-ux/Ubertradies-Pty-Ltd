@@ -609,5 +609,7 @@
   "payPerLeadGuideNote": "クレジットパック保有者（Annual Unlimited A$1,200 + GST/12か月、または月額 Lite/Starter/Advanced/Premium/Platinum パック。いずれも郵便番号無制限）は最初の30分の優先枠と見積優先を受けます。リードパックを購入した人は、公開されているリードごと支払い価格より10%安いリード見積も受けられます。その後、未取得のリードはこれらの公開カテゴリ料金でリードごと支払いに開放されます。7日後も見積がない公開案件は、無料になるまで1日あたり1クレジット下がります。",
   "monthlyPackLite": "Lite",
   "leadPackBuyerDiscountNote": "リードパックを購入した人は、30分の優先枠と見積優先に加えて、公開されているリードごと支払い価格より10%安いリード見積を受けられます。",
-  "payPerLeadGuidePackRate": "リードパック保有者料金（10%引き、GST別）"
+  "payPerLeadGuidePackRate": "リードパック保有者料金（10%引き、GST別）",
+  "payPerLeadStandardLabel": "標準",
+  "payPerLeadMajorLabel": "大型"
 }

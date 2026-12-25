@@ -609,5 +609,7 @@
   "payPerLeadGuideNote": "Pemegang paket kredit (Annual Unlimited A$1,200 + GST/12 bulan atau paket bulanan Lite/Starter/Advanced/Premium/Platinum, semuanya dengan kode pos tanpa batas) mendapat jendela prioritas 30 menit pertama dan prioritas penawaran. Siapa pun yang membeli paket lead juga mendapat penawaran lead 10% lebih murah daripada harga bayar per lead yang diiklankan. Setelah itu, lead yang belum diambil dibuka untuk bayar per lead dengan tarif kategori yang dipublikasikan ini. Setiap pekerjaan terbuka tanpa penawaran setelah 7 hari turun 1 kredit per hari sampai gratis.",
   "monthlyPackLite": "Lite",
   "leadPackBuyerDiscountNote": "Siapa pun yang membeli paket lead mendapat penawaran lead 10% lebih murah daripada harga bayar per lead yang diiklankan, selain jendela prioritas 30 menit dan prioritas penawaran.",
-  "payPerLeadGuidePackRate": "Tarif pemegang paket lead (10% lebih murah, belum termasuk GST)"
+  "payPerLeadGuidePackRate": "Tarif pemegang paket lead (10% lebih murah, belum termasuk GST)",
+  "payPerLeadStandardLabel": "standar",
+  "payPerLeadMajorLabel": "besar"
 }
