@@ -5,6 +5,7 @@ import { UponPledgeNotice } from "@/components/UponPledgeNotice";
 import { ComplianceCheckNotice } from "@/components/ComplianceCheckNotice";
 import { FourStepRoute } from "@/components/FourStepRoute";
 import { LaunchRoadmap } from "@/components/LaunchRoadmap";
+import { LegalReviewPageNotice } from "@/components/LegalReviewNotice";
 import { ReadinessSnapshot } from "@/components/ReadinessSnapshot";
 import { RoleDistinctions } from "@/components/RoleDistinctions";
 import { CustomerInformationForm } from "@/components/CustomerInformationForm";
@@ -142,6 +143,7 @@ export default function ReadinessPage() {
       <p className="muted mt-4 max-w-3xl text-lg leading-8">
         <T k="readinessLead" vars={{ entity: OPERATOR.legalName }} />
       </p>
+      <LegalReviewPageNotice />
       <div className="mt-6 flex flex-wrap gap-3">
         <Link href="/tradies" className="btn btn-primary">
           <T k="browseLiveWorldwide" />

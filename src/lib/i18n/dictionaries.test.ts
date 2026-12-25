@@ -51,6 +51,11 @@ describe("Full-site dictionaries", () => {
       assert.equal(dictionary.payPerLeadRateCleaning, en.payPerLeadRateCleaning);
       assert.notEqual(dictionary.leadPackBuyerDiscountNote, en.leadPackBuyerDiscountNote);
       assert.notEqual(dictionary.payPerLeadGuidePackRate, en.payPerLeadGuidePackRate);
+      assert.notEqual(dictionary.legalReviewStatus, en.legalReviewStatus);
+      assert.notEqual(dictionary.legalReviewNotice, en.legalReviewNotice);
+      assert.notEqual(dictionary.verifySectionTitle, en.verifySectionTitle);
+      assert.notEqual(dictionary.verifySummary, en.verifySummary);
+      assert.notEqual(dictionary.verifyReadFull, en.verifyReadFull);
     }
   });
 

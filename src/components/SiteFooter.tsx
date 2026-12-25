@@ -18,6 +18,7 @@ export function SiteFooter() {
             <a href={OPERATOR.abrUrl} rel="noreferrer" target="_blank">{`ABN ${OPERATOR.abn}`}</a>
           </p>
           <p className="muted text-sm leading-6">{`ACN ${OPERATOR.acn}`}</p>
+          <p className="legal-review-footer mt-2 text-sm font-semibold leading-6">{t("legalReviewStatus")}</p>
           <p className="muted mt-2 text-sm leading-6">{t("footerTagline")}</p>
           <p className="muted mt-2 text-sm leading-6">{t("guideLead")}</p>
           <p className="muted mt-2 text-sm leading-6">

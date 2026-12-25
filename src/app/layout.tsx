@@ -7,6 +7,7 @@ import { PrivacyNotice } from "@/components/PrivacyNotice";
 import { CurrencyProvider } from "@/components/CurrencyProvider";
 import { I18nProvider } from "@/components/I18nProvider";
 import { InstallAppBar } from "@/components/InstallAppBar";
+import { LegalReviewNotice } from "@/components/LegalReviewNotice";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SkipLink } from "@/components/SkipLink";
@@ -85,6 +86,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           <CurrencyProvider initialCurrency={currency} initialFx={fx}>
             <SkipLink />
             <ContactBar />
+            <LegalReviewNotice />
             <SiteHeader />
             <InstallAppBar />
             <main id="main-content" className="pb-24">{children}</main>

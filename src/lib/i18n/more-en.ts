@@ -695,6 +695,35 @@ export const moreEn = {
   couldNotLoadJobs: "Could not load open jobs.",
   loadingOpenJobs: "Loading open jobs…",
   browseOpenJobs: "Browse open jobs",
+  legalReviewStatus: "Currently under Australian and international legal review by an international legal firm",
+  legalReviewNotice:
+    "Notice: ubertradies.site is currently under Australian and international legal review by an international legal firm. Platform terms, policies, and features may be updated as part of this review.",
+  verifySectionTitle: "What Uber Tradies Can & Cannot Verify",
+  verifySectionLead:
+    "Uber Tradies can review operator documents and publicly searchable registers. Customers must still verify live cover, identity, and current suitability before hiring.",
+  verifyCanTitle: "What Uber Tradies can review (operator document & public-register checks)",
+  verifyCanBusinessTitle: "Business & company details",
+  verifyCanBusinessBody:
+    "Checking ABN and GST status on the Australian Business Register (ABR), ACN on ASIC, and publicly searchable business registers overseas where available.",
+  verifyCanRegistersTitle: "Public trade, medical & support registers",
+  verifyCanRegistersBody:
+    "Checking publicly searchable licence and registration records such as Verify.licence NSW, QBCC (QLD), VBA (VIC), AHPRA (health practitioners), the NDIS Commission register, and public overseas equivalents where available.",
+  verifyCanDocumentsTitle: "Uploaded documents",
+  verifyCanDocumentsBody:
+    "Reviewing provider-supplied documents (such as insurance Certificates of Currency and licence copies) for matching business names, licence classes, cover limits, and stated expiry dates.",
+  verifyCannotTitle: "What Uber Tradies cannot verify — what customers must verify themselves before hiring",
+  verifyCannotInsuranceTitle: "Live insurance status",
+  verifyCannotInsuranceBody:
+    "A Certificate of Currency only shows cover on the date issued. Uber Tradies cannot query an insurer's private database to confirm a policy has not since been cancelled or lapsed.",
+  verifyCannotIdentityTitle: "Identity, Police Checks & Working With Children Checks (WWCC)",
+  verifyCannotIdentityBody:
+    "Uber Tradies does not perform automatic government biometric ID checks or real-time criminal/WWCC clearances — customers should request and verify these directly where relevant to the job.",
+  verifyCannotSuitabilityTitle: "Current licensing, workmanship & suitability",
+  verifyCannotSuitabilityBody:
+    "Customers are responsible for independently confirming current licences, live insurance cover, references, written quotes, and suitability directly with the provider and the relevant authority before hiring.",
+  verifySummary:
+    "Uber Tradies can review ABN, GST, ACN, public licence registers, and uploaded documents. It cannot confirm live insurance, identity, Police Checks, WWCC, or current workmanship. Customers must verify those themselves before hiring.",
+  verifyReadFull: "Read what Uber Tradies can and cannot verify",
 } as const;
 
 export type MoreMessageKey = keyof typeof moreEn;
