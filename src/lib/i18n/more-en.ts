@@ -581,10 +581,10 @@ export const moreEn = {
     "If you subscribe to work-area job alerts, Uber Tradies stores your chosen alert channel, work radius, and the contact details already on your provider account so matching job notices can be sent. If you submit a recommendation, we store the name, role, optional location and trade, recommendation text, and optional rating you enter. You can unsubscribe from job alerts or ask for a recommendation to be removed at any time.",
   privacyCookiesTitle: "Cookies, local storage, and analytics",
   privacyCookiesBody:
-    "Uber Tradies uses essential cookies and browser storage for sign-in sessions, language preference, currency preference, this privacy notice acknowledgement, and the Readiness Snapshot in the browser session. Stripe may set cookies to process platform fee and credit payments. Vercel provides hosting and web analytics that help us understand site performance.",
+    "Uber Tradies uses essential cookies and browser storage for sign-in sessions, language preference, currency preference, this privacy notice acknowledgement, and the Readiness Snapshot in the browser session. Stripe may set cookies to process platform fee and credit payments. Vercel provides hosting and web analytics that help us understand site performance. Google Tag Manager may set cookies and collect usage information so we can understand how the site is used.",
   privacyOverseasTitle: "Overseas and cross-border processing",
   privacyOverseasBody:
-    "Platform hosting (Vercel), payment processing (Stripe), and business email (Google Workspace) may process personal information outside Australia.",
+    "Platform hosting (Vercel), payment processing (Stripe), business email (Google Workspace), and Google Tag Manager may process personal information outside Australia.",
   privacyRetentionTitle: "Data retention and security",
   privacyRetentionBody:
     "Account, job, compliance, and Stripe credit ledger records are kept only as long as needed to operate the marketplace and meet legal and tax obligations. Access is restricted to the operator and people who need it for those purposes.",
@@ -600,7 +600,7 @@ export const moreEn = {
   termsLead:
     "This Platform Services Agreement applies to the Uber Tradies marketplace operated by {operator}, ABN {abn}, ACN {acn}.",
   privacyConsentRequired: "Please agree to the Privacy Policy and Platform Services Agreement before submitting.",
-  privacyNoticeText: "Uber Tradies uses essential cookies, such as language and login, plus Stripe and Vercel services.",
+  privacyNoticeText: "Uber Tradies uses essential cookies, such as language and login, plus Stripe, Vercel, and Google Tag Manager services.",
   privacyNoticeAccept: "Accept / Got it",
   liveActivityTitle: "Verified live activity",
   sampleDemoTitle: "Sample / Demo records",
