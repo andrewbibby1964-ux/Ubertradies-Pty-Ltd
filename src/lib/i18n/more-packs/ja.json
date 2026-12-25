@@ -606,7 +606,7 @@
   "payPerLeadCatMajor": "改装、プール、構造建築、大型案件",
   "payPerLeadCatProfessional": "医療、NDIS/障害、専門職、研修の問い合わせ",
   "payPerLeadRateProfessional": "A$15 – A$45（標準） / A$45 – A$85（大型）",
-  "payPerLeadGuideNote": "クレジットパック保有者（Annual Unlimited A$1,200 + GST/12か月、または月額 Lite/Starter/Advanced/Premium/Platinum パック。いずれも郵便番号無制限）は最初の30分の優先枠と見積優先を受けます。リードパックを購入した人は、公開されているリードごと支払い価格より10%安いリード見積も受けられます。その後、未取得のリードはこれらの公開カテゴリ料金でリードごと支払いに開放されます。7日後も見積がない公開案件は、無料になるまで1日あたり1クレジット下がります。",
+  "payPerLeadGuideNote": "クレジットパック保有者（Annual Unlimited A$1,200 + GST/12か月、または月額 Lite/Starter/Advanced/Premium/Platinum パック。いずれも郵便番号無制限）は最初の30分の優先枠と見積優先を受けます。その後、未取得のリードはこれらの公開カテゴリ料金でリードごと支払いに開放されます。7日後も見積がない公開案件は、無料になるまで1日あたり1クレジット下がります。",
   "monthlyPackLite": "Lite",
   "leadPackBuyerDiscountNote": "リードパックを購入した人は、30分の優先枠と見積優先に加えて、公開されているリードごと支払い価格より10%安いリード見積を受けられます。",
   "payPerLeadGuidePackRate": "リードパック保有者料金（10%引き、GST別）",

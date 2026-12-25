@@ -67,15 +67,15 @@ describe("Compliance, pricing, and language coverage", () => {
     assert.match(moreEn.payPerLeadGuideNote, /first 30-minute priority window/);
     assert.match(moreEn.payPerLeadGuideNote, /unlimited postcodes/);
     assert.match(moreEn.payPerLeadGuideNote, /1 credit per day until free/);
-    assert.match(moreEn.payPerLeadGuideNote, /10% less/);
+    assert.match(moreEn.leadPackBuyerDiscountNote, /10% less/);
     assert.match(moreEn.leadPackBuyerDiscountNote, /30-minute priority window/);
     const pricingChoice = readFileSync(new URL("../components/PricingChoice.tsx", import.meta.url), "utf8");
     const guide = readFileSync(new URL("../components/PayPerLeadCategoryGuide.tsx", import.meta.url), "utf8");
     assert.match(pricingChoice, /PayPerLeadCategoryGuide/);
-    assert.match(pricingChoice, /leadPackBuyerDiscountNote/);
     assert.match(guide, /payPerLeadGuideTitle/);
     assert.match(guide, /leadPackBuyerDiscountNote/);
     assert.match(guide, /payPerLeadGuidePackRate/);
+    assert.equal((guide.match(/leadPackBuyerDiscountNote/g) || []).length, 1);
     for (const source of [payments, advertise, how, creditsPage]) {
       assert.match(source, /PricingChoice|PaymentsPage/);
     }

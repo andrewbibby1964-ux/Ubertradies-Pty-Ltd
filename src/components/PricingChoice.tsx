@@ -91,9 +91,6 @@ export function PricingChoice({ compact = false }: { compact?: boolean }) {
       </div>
       <PayPerLeadCategoryGuide />
       <p className="leading-7">
-        <T k="leadPackBuyerDiscountNote" />
-      </p>
-      <p className="leading-7">
         <T k="quotePriorityNote" />
       </p>
       <p className="muted leading-7">

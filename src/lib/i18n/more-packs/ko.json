@@ -606,7 +606,7 @@
   "payPerLeadCatMajor": "리모델링, 수영장, 구조 건축 및 대형 프로젝트",
   "payPerLeadCatProfessional": "의료, NDIS/장애, 전문직 및 교육 문의",
   "payPerLeadRateProfessional": "A$15 – A$45(표준) / A$45 – A$85(대형)",
-  "payPerLeadGuideNote": "크레딧 팩 보유자(Annual Unlimited A$1,200 + GST/12개월 또는 월간 Lite/Starter/Advanced/Premium/Platinum 팩, 모두 우편번호 무제한)는 처음 30분 우선 시간과 견적 우선순위를 받습니다. 리드 팩을 구매한 사람은 게시된 리드당 결제 가격보다 10% 낮은 리드 견적도 받습니다. 그 후 미청구 리드는 이 게시된 카테고리 요금으로 리드당 결제에 공개됩니다. 7일 후에도 견적이 없는 공개 작업은 무료가 될 때까지 하루 1크레딧씩 내려갑니다.",
+  "payPerLeadGuideNote": "크레딧 팩 보유자(Annual Unlimited A$1,200 + GST/12개월 또는 월간 Lite/Starter/Advanced/Premium/Platinum 팩, 모두 우편번호 무제한)는 처음 30분 우선 시간과 견적 우선순위를 받습니다. 그 후 미청구 리드는 이 게시된 카테고리 요금으로 리드당 결제에 공개됩니다. 7일 후에도 견적이 없는 공개 작업은 무료가 될 때까지 하루 1크레딧씩 내려갑니다.",
   "monthlyPackLite": "Lite",
   "leadPackBuyerDiscountNote": "리드 팩을 구매한 사람은 30분 우선 시간과 견적 우선순위에 더해, 게시된 리드당 결제 가격보다 10% 낮은 리드 견적을 받습니다.",
   "payPerLeadGuidePackRate": "리드 팩 보유자 요금(10% 할인, GST 별도)",

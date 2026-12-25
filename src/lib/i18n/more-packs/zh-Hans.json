@@ -606,7 +606,7 @@
   "payPerLeadCatMajor": "翻新、泳池、结构建筑和大型项目",
   "payPerLeadCatProfessional": "医疗、NDIS/残障、专业服务和培训咨询",
   "payPerLeadRateProfessional": "A$15 – A$45（标准） / A$45 – A$85（大型）",
-  "payPerLeadGuideNote": "积分包持有者（Annual Unlimited A$1,200 + GST/12 个月，或每月 Lite/Starter/Advanced/Premium/Platinum 包，均不限邮编）获得最初 30 分钟优先窗口和报价优先。凡购买线索包的用户，线索报价也可比公布的按线索付费价格低 10%。之后，未被认领的线索按这些已公布的类别价格向按线索付费开放。任何开放工作在 7 天后仍无报价，则每天减少 1 个积分，直到免费。",
+  "payPerLeadGuideNote": "积分包持有者（Annual Unlimited A$1,200 + GST/12 个月，或每月 Lite/Starter/Advanced/Premium/Platinum 包，均不限邮编）获得最初 30 分钟优先窗口和报价优先。之后，未被认领的线索按这些已公布的类别价格向按线索付费开放。任何开放工作在 7 天后仍无报价，则每天减少 1 个积分，直到免费。",
   "monthlyPackLite": "Lite",
   "leadPackBuyerDiscountNote": "凡购买线索包的用户，除 30 分钟优先窗口和报价优先外，线索报价可比公布的按线索付费价格低 10%。",
   "payPerLeadGuidePackRate": "线索包持有者价格（低 10%，不含 GST）",

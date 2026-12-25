@@ -19,7 +19,7 @@ export default function PaymentsPage() {
   const ready = stripeConfigured();
   const webhookReady = stripeWebhookConfigured();
   return (
-    <div className="shell py-10 max-w-4xl">
+    <div className="shell py-10 max-w-5xl">
       <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Credits", path: "/payments" }]} />
       <h1 className="text-4xl">
         <T k="creditsTitle" />

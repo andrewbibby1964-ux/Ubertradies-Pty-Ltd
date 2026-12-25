@@ -37,16 +37,16 @@ export function PayPerLeadCategoryGuide() {
         <T k="payPerLeadGuideLead" />
       </p>
       <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+        <table className="w-full min-w-[40rem] text-sm">
           <thead>
             <tr className="border-b border-[var(--line)] text-left">
-              <th className="py-2 pr-3 font-semibold">
+              <th className="py-2 pr-4 font-semibold">
                 <T k="payPerLeadGuideCategory" />
               </th>
-              <th className="py-2 pr-3 font-semibold">
+              <th className="py-2 pr-4 font-semibold whitespace-nowrap">
                 <T k="payPerLeadGuideRate" />
               </th>
-              <th className="py-2 font-semibold">
+              <th className="py-2 pl-2 font-semibold">
                 <T k="payPerLeadGuidePackRate" />
               </th>
             </tr>
@@ -54,13 +54,13 @@ export function PayPerLeadCategoryGuide() {
           <tbody>
             {ROWS.map((row) => (
               <tr key={row.category} className="border-b border-[var(--line)]">
-                <td className="py-2 pr-3 leading-6">
+                <td className="py-2 pr-4 leading-6">
                   <T k={row.category} />
                 </td>
-                <td className="py-2 pr-3 leading-6 whitespace-nowrap">
+                <td className="py-2 pr-4 leading-6">
                   <T k={row.rate} />
                 </td>
-                <td className="py-2 leading-6 whitespace-nowrap">
+                <td className="py-2 pl-2 leading-6">
                   {"majorMin" in row
                     ? `${formatAudRange(applyLeadPackBuyerDiscount(row.min), applyLeadPackBuyerDiscount(row.max))} (${t("payPerLeadStandardLabel")}) / ${formatAudRange(applyLeadPackBuyerDiscount(row.majorMin), applyLeadPackBuyerDiscount(row.majorMax))} (${t("payPerLeadMajorLabel")})`
                     : formatAudRange(applyLeadPackBuyerDiscount(row.min), applyLeadPackBuyerDiscount(row.max))}
