@@ -47,7 +47,15 @@ export function PromoKit() {
             </h2>
             <p className="muted mt-2 leading-7">{t("promoFlyerLead")}</p>
           </div>
-          <button type="button" className="btn btn-primary tap-target no-print" onClick={() => window.print()}>
+          <button
+            type="button"
+            className="btn btn-primary tap-target no-print"
+            onClick={() => {
+              document.body.dataset.printTarget = "flyer";
+              window.print();
+              delete document.body.dataset.printTarget;
+            }}
+          >
             {t("promoPrintFlyer")}
           </button>
         </div>

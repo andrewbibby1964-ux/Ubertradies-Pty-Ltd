@@ -523,7 +523,8 @@ body.has-privacy-notice main {
   min-width: 2.75rem;
 }
 
-.print-flyer {
+.print-flyer,
+.print-sheet {
   border: 1px solid var(--line);
   border-radius: 1rem;
   padding: 1.25rem;
@@ -536,22 +537,97 @@ body.has-privacy-notice main {
   height: auto;
 }
 
+.campaign-builder-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+.campaign-field {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+
+.campaign-input {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  padding: 0.65rem 0.8rem;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+
+.campaign-url {
+  overflow-wrap: break-word;
+  word-break: normal;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  padding: 0.85rem 1rem;
+  background: var(--sand);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+}
+
+.ad-copy {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.print-poster .print-flyer-qr svg,
+.print-pocket .print-flyer-qr svg {
+  width: min(18rem, 100%);
+}
+
 @media print {
   body * {
     visibility: hidden;
   }
 
   #print-flyer,
-  #print-flyer * {
+  #print-flyer *,
+  #print-campaign-card,
+  #print-campaign-card *,
+  #print-poster,
+  #print-poster *,
+  #print-pocket,
+  #print-pocket * {
     visibility: visible;
   }
 
-  #print-flyer {
+  body:not([data-print-target]) #print-flyer,
+  body[data-print-target="flyer"] #print-flyer,
+  body[data-print-target="campaign-card"] #print-campaign-card,
+  body[data-print-target="poster"] #print-poster,
+  body[data-print-target="pocket"] #print-pocket {
     position: absolute;
     inset: 0;
     border: 0;
     padding: 1.5rem;
     padding-bottom: 1.5rem;
+  }
+
+  body[data-print-target="campaign-card"] #print-flyer,
+  body[data-print-target="poster"] #print-flyer,
+  body[data-print-target="pocket"] #print-flyer,
+  body[data-print-target="flyer"] #print-campaign-card,
+  body[data-print-target="poster"] #print-campaign-card,
+  body[data-print-target="pocket"] #print-campaign-card,
+  body[data-print-target="flyer"] #print-poster,
+  body[data-print-target="campaign-card"] #print-poster,
+  body[data-print-target="pocket"] #print-poster,
+  body[data-print-target="flyer"] #print-pocket,
+  body[data-print-target="campaign-card"] #print-pocket,
+  body[data-print-target="poster"] #print-pocket,
+  body:not([data-print-target]) #print-campaign-card,
+  body:not([data-print-target]) #print-poster,
+  body:not([data-print-target]) #print-pocket {
+    visibility: hidden;
   }
 
   .no-print,
@@ -560,7 +636,8 @@ body.has-privacy-notice main {
   header,
   footer,
   .contact-bar,
-  .install-app-bar {
+  .install-app-bar,
+  .skip-link {
     display: none !important;
   }
 }

@@ -39,6 +39,8 @@ const FORBIDDEN = [
   "structural1964@gmail.com",
   "81 849 194 804",
   "59 633 765 992",
+  "633 765 992",
+  "350632C",
   "Structural Landscaping",
 ];
 
@@ -126,6 +128,8 @@ describe("SEO trade and region landings", () => {
     assert.match(tradiesSource, /seoTradePath/);
     assert.match(advertiseSource, /PromoKit/);
     assert.match(promoteSource, /PromoKit/);
+    assert.match(advertiseSource, /CampaignBuilder/);
+    assert.match(promoteSource, /AdCampaignPack/);
     assert.match(footerSource, /\/promote/);
     assert.equal(SEO_TRADE_LANDINGS.length >= 17, true);
     assert.equal(SEO_REGION_LANDINGS.length, 9);
