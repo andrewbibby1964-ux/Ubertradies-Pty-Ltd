@@ -10,6 +10,18 @@ import {
 } from "./seo";
 import { SEO_TRADE_SLUGS, seoTradeLanding, seoTradePath } from "./seo-landings";
 
+export const SPECIALTY_SECTOR_IDS = [
+  "trades",
+  "medical",
+  "disability",
+  "professions",
+  "training",
+  "labour",
+] as const;
+
+export type SpecialtySector = (typeof SPECIALTY_SECTOR_IDS)[number];
+export type SpecialtySectorFilter = SpecialtySector | "all";
+
 export type Specialty = {
   slug: string;
   name: string;
@@ -18,7 +30,92 @@ export type Specialty = {
   keywords: readonly string[];
   jobExamples: readonly string[];
   licenceReminder: boolean;
+  sector: SpecialtySector;
 };
+
+const PARENT_SECTOR: Record<TradeSlug, SpecialtySector> = {
+  electrical: "trades",
+  plumbing: "trades",
+  carpentry: "trades",
+  "landscaping-pools": "trades",
+  building: "trades",
+  roofing: "trades",
+  painting: "trades",
+  hvac: "trades",
+  solar: "trades",
+  civil: "trades",
+  mechanics: "trades",
+  welding: "trades",
+  "general-labour": "labour",
+  apprentices: "labour",
+  "nurse-education": "training",
+  "trade-education": "training",
+  teaching: "training",
+  "english-teaching": "training",
+  tutoring: "training",
+  "workplace-training": "training",
+  "other-training": "training",
+  nursing: "medical",
+  medicine: "medical",
+  "allied-health": "medical",
+  "care-support": "disability",
+  "ndis-support": "disability",
+  "ndis-coordination": "disability",
+  "ndis-plan-management": "disability",
+  "ndis-allied-health": "disability",
+  engineering: "professions",
+  "architecture-design": "professions",
+  surveying: "professions",
+  "legal-services": "professions",
+  accounting: "professions",
+  consulting: "professions",
+  "it-technology": "professions",
+  "creative-media": "professions",
+  "insurance-broking": "professions",
+  insurer: "professions",
+  "money-broking": "professions",
+  lending: "professions",
+  "financial-services": "professions",
+  cleaning: "labour",
+  hospitality: "labour",
+  "transport-logistics": "labour",
+  "other-skill": "labour",
+  "other-business": "labour",
+};
+
+const SECTOR_OVERRIDES: Record<string, SpecialtySector> = {
+  "nurse-educator": "medical",
+  "doctor-gp": "medical",
+  "registered-nurse": "medical",
+  "enrolled-nurse": "medical",
+  "allied-health-physio": "medical",
+};
+
+export function sectorForParent(parentCategory: TradeSlug): SpecialtySector {
+  return PARENT_SECTOR[parentCategory];
+}
+
+export function defineSpecialty(
+  slug: string,
+  name: string,
+  parentCategory: TradeSlug,
+  description: string,
+  keywords: readonly string[],
+  jobExamples: readonly string[],
+  licenceReminder: boolean,
+  sector?: SpecialtySector,
+): Specialty {
+  return {
+    slug,
+    name,
+    parentCategory,
+    description,
+    keywords,
+    jobExamples,
+    licenceReminder,
+    sector: sector ?? SECTOR_OVERRIDES[slug] ?? sectorForParent(parentCategory),
+  };
+}
 
 function specialty(
   slug: string,
@@ -28,11 +125,12 @@ function specialty(
   keywords: readonly string[],
   jobExamples: readonly string[],
   licenceReminder: boolean,
+  sector?: SpecialtySector,
 ): Specialty {
-  return { slug, name, parentCategory, description, keywords, jobExamples, licenceReminder };
+  return defineSpecialty(slug, name, parentCategory, description, keywords, jobExamples, licenceReminder, sector);
 }
 
-export const SPECIALTIES: readonly Specialty[] = [
+export const CORE_SPECIALTIES: readonly Specialty[] = [
   specialty("air-conditioning", "Air Conditioning", "hvac", "Split systems, ducted air, servicing, and replacement for homes and workplaces.", ["air con", "split system", "ducted", "hvac", "refrigeration"], ["Install a split system", "Service ducted air conditioning", "Replace an outdoor unit"], true),
   specialty("alarm-security-systems", "Alarm & Security Systems", "electrical", "Intruder alarms, CCTV, access control, and monitored security for homes and businesses.", ["alarm", "cctv", "security", "access control", "cameras"], ["Install a home alarm", "Fit CCTV cameras", "Upgrade access control"], true),
   specialty("antenna-tv-services", "Antenna & TV Services", "electrical", "TV antennas, satellite dishes, wall mounts, and reception fault finding.", ["antenna", "tv", "satellite", "reception", "wall mount"], ["Install a TV antenna", "Fix poor reception", "Mount a television"], true),
@@ -205,6 +303,126 @@ export const SPECIALTIES: readonly Specialty[] = [
   specialty("other-business-service", "Other Business Service", "other-business", "Any other lawful business offering goods or services.", ["other business", "supplier", "service business"], ["Local business service", "Supply and install", "Specialist business task"], false),
 ] as const;
 
+export const CORE_SPECIALTY_SLUGS = CORE_SPECIALTIES.map((item) => item.slug);
+
+export const WORLDWIDE_SPECIALTIES: readonly Specialty[] = [
+  specialty("general-practitioner-family-medicine", "General Practitioner & Family Medicine", "medicine", "GPs and family medicine practitioners listing lawful primary-care services. Uber Tradies does not provide medical care.", ["gp", "family medicine", "general practitioner", "primary care"], ["Family medicine consult", "Chronic-care review", "Workplace GP service"], true, "medical"),
+  specialty("medical-specialists-surgeons", "Medical Specialists & Surgeons", "medicine", "Medical specialists and surgeons listing lawful specialist services. Clients must verify registration independently.", ["specialist", "surgeon", "consultant physician"], ["Specialist opinion", "Surgical consult", "Post-operative review"], true, "medical"),
+  specialty("emergency-critical-care-medicine", "Emergency & Critical Care Medicine", "medicine", "Emergency and critical-care clinicians listing lawful acute-care services.", ["emergency medicine", "icu", "critical care", "ed doctor"], ["Emergency medicine cover", "ICU locum", "Critical-care review"], true, "medical"),
+  specialty("anaesthetics", "Anaesthetics", "medicine", "Anaesthetists listing lawful anaesthetic and perioperative services.", ["anaesthetist", "anesthesiologist", "anaesthetics"], ["Anaesthetic consult", "Perioperative cover", "Pain-procedure support"], true, "medical"),
+  specialty("cardiology", "Cardiology", "medicine", "Cardiologists listing lawful cardiac assessment and specialist services.", ["cardiologist", "cardiology", "heart specialist"], ["Cardiology consult", "ECG review", "Cardiac follow-up"], true, "medical"),
+  specialty("dermatology", "Dermatology", "medicine", "Dermatologists listing lawful skin specialist services.", ["dermatologist", "dermatology", "skin specialist"], ["Skin check", "Dermatology consult", "Lesion review"], true, "medical"),
+  specialty("obstetrics-gynaecology", "Obstetrics & Gynaecology", "medicine", "Obstetricians and gynaecologists listing lawful women's health services.", ["obstetrician", "gynaecologist", "obgyn", "maternity"], ["Antenatal consult", "Gynaecology review", "Postnatal specialist visit"], true, "medical"),
+  specialty("paediatrics", "Paediatrics", "medicine", "Paediatricians listing lawful child-health specialist services.", ["paediatrician", "pediatrician", "child specialist"], ["Paediatric consult", "Child development review", "Paediatric follow-up"], true, "medical"),
+  specialty("psychiatry", "Psychiatry", "medicine", "Psychiatrists listing lawful mental-health medical services.", ["psychiatrist", "psychiatry", "mental health doctor"], ["Psychiatric assessment", "Medication review", "Telehealth psychiatry"], true, "medical"),
+  specialty("radiology-medical-imaging", "Radiology & Medical Imaging", "medicine", "Radiologists and medical imaging providers listing lawful imaging services.", ["radiologist", "medical imaging", "xray", "mri", "ultrasound"], ["Imaging report", "Ultrasound booking support", "Radiology consult"], true, "medical"),
+  specialty("pathology-lab-medicine", "Pathology & Lab Medicine", "medicine", "Pathologists and laboratory medicine providers listing lawful diagnostic services.", ["pathology", "lab medicine", "blood test", "laboratory"], ["Pathology collection support", "Lab result review", "Diagnostic pathology service"], true, "medical"),
+  specialty("dentistry-orthodontics", "Dentistry & Orthodontics", "allied-health", "Dentists and orthodontists listing lawful dental services.", ["dentist", "orthodontist", "dentistry", "braces"], ["Dental check-up", "Orthodontic consult", "Emergency dental visit"], true, "medical"),
+  specialty("optometry", "Optometry", "allied-health", "Optometrists listing lawful eye-care and vision services.", ["optometrist", "optometry", "eye test"], ["Eye examination", "Contact lens review", "Vision assessment"], true, "medical"),
+  specialty("pharmacy-pharmacists", "Pharmacy & Pharmacists", "allied-health", "Pharmacists and pharmacies listing lawful medicines advice and dispensing support.", ["pharmacist", "pharmacy", "chemist"], ["Medication review", "Pharmacy consult", "Webster-pack support"], true, "medical"),
+  specialty("midwifery", "Midwifery", "nursing", "Midwives listing lawful pregnancy, birth, and postnatal care.", ["midwife", "midwifery", "antenatal"], ["Antenatal midwife visit", "Postnatal home visit", "Lactation support"], true, "medical"),
+  specialty("nurse-practitioner", "Nurse Practitioner", "nursing", "Nurse practitioners listing lawful advanced nursing services.", ["nurse practitioner", "np", "advanced practice nurse"], ["NP clinic consult", "Chronic-disease review", "Community NP visit"], true, "medical"),
+  specialty("nurse-educator-clinical-facilitator", "Nurse Educator & Clinical Facilitator", "nurse-education", "Nurse educators and clinical facilitators listing lawful clinical teaching.", ["nurse educator", "clinical facilitator", "clinical educator"], ["Student nurse facilitation", "Ward orientation", "Clinical skills teaching"], true, "medical"),
+  specialty("paramedic-patient-transport", "Paramedic & Patient Transport", "care-support", "Paramedics and patient-transport providers listing lawful pre-hospital and transfer services.", ["paramedic", "ambulance", "patient transport", "nets"], ["Non-emergency patient transfer", "Event paramedic cover", "Clinic transport assist"], true, "medical"),
+  specialty("physiotherapy", "Physiotherapy", "allied-health", "Physiotherapists listing lawful assessment, rehabilitation, and mobility services.", ["physiotherapist", "physiotherapy", "physio"], ["Musculoskeletal assessment", "Post-op rehab", "Home physio visit"], true, "medical"),
+  specialty("occupational-therapy", "Occupational Therapy", "allied-health", "Occupational therapists listing lawful functional assessment and daily-living support.", ["occupational therapist", "ot", "occupational therapy"], ["Home OT assessment", "Functional capacity review", "Equipment prescription support"], true, "medical"),
+  specialty("speech-pathology", "Speech Pathology", "allied-health", "Speech pathologists listing lawful communication and swallowing services.", ["speech pathologist", "speech therapy", "slt"], ["Speech assessment", "Swallowing review", "Paediatric speech session"], true, "medical"),
+  specialty("psychology-mental-health-counselling", "Psychology & Mental Health Counselling", "allied-health", "Psychologists and mental-health counsellors listing lawful talking-therapy services.", ["psychologist", "counsellor", "mental health", "therapy"], ["Psychology session", "Counselling appointment", "Workplace mental-health support"], true, "medical"),
+  specialty("social-work", "Social Work", "care-support", "Social workers listing lawful psychosocial assessment and support.", ["social worker", "social work", "case work"], ["Psychosocial assessment", "Family support planning", "Hospital discharge social work"], true, "medical"),
+  specialty("dietetics-nutrition", "Dietetics & Nutrition", "allied-health", "Dietitians and nutrition professionals listing lawful dietary advice.", ["dietitian", "nutritionist", "dietetics"], ["Dietitian consult", "Nutrition plan", "Aged-care menu review"], true, "medical"),
+  specialty("podiatry", "Podiatry", "allied-health", "Podiatrists listing lawful foot-care and mobility services.", ["podiatrist", "podiatry", "foot care"], ["Podiatry assessment", "Diabetic foot review", "Home podiatry visit"], true, "medical"),
+  specialty("chiropractic-osteopathy", "Chiropractic & Osteopathy", "allied-health", "Chiropractors and osteopaths listing lawful musculoskeletal services.", ["chiropractor", "osteopath", "chiropractic"], ["Chiropractic consult", "Osteopathy session", "Musculoskeletal review"], true, "medical"),
+  specialty("audiology", "Audiology", "allied-health", "Audiologists listing lawful hearing assessment and rehabilitation.", ["audiologist", "audiology", "hearing"], ["Hearing test", "Hearing-aid review", "Paediatric audiology"], true, "medical"),
+  specialty("aged-care-palliative-care", "Aged Care & Palliative Care", "care-support", "Aged-care and palliative-care providers listing lawful later-life and end-of-life support. Uber Tradies does not provide care.", ["aged care", "palliative", "elder care"], ["In-home aged care", "Palliative support visit", "Residential aged-care cover"], true, "medical"),
+  specialty("home-health-community-nursing", "Home Health & Community Nursing", "nursing", "Home-health and community nurses listing lawful in-home clinical care.", ["home health", "community nurse", "district nurse"], ["Wound-care home visit", "Community nursing round", "Post-discharge home check"], true, "medical"),
+  specialty("dental-hygienist-prosthetist", "Dental Hygienist & Prosthetist", "allied-health", "Dental hygienists, therapists, and prosthetists listing lawful oral-health services.", ["dental hygienist", "prosthetist", "oral health therapist"], ["Scale and clean", "Denture review", "Oral-health education"], true, "medical"),
+  specialty("veterinary-animal-health", "Veterinary & Animal Health", "allied-health", "Veterinarians and animal-health providers listing lawful animal-care services.", ["veterinarian", "vet", "animal health"], ["Companion animal consult", "Farm animal visit", "Vaccination clinic"], true, "medical"),
+  specialty("ndis-positive-behaviour-support", "NDIS Positive Behaviour Support", "ndis-allied-health", "Positive behaviour support practitioners listing lawful NDIS behaviour-support work. Uber Tradies is not an NDIS provider and does not verify NDIS registration.", ["pbs", "positive behaviour support", "ndis behaviour", "bsp"], ["Behaviour support plan", "PBS practitioner consult", "Restrictive-practice review support"], true, "disability"),
+  specialty("ndis-supported-independent-living-sda", "NDIS Supported Independent Living (SIL) & SDA", "ndis-support", "SIL and SDA providers listing lawful supported-accommodation pathways. Clients and funders must verify registration independently.", ["sil", "sda", "supported independent living", "ndis housing"], ["SIL roster enquiry", "SDA vacancy pathway", "Independent-living support"], true, "disability"),
+  specialty("my-aged-care-home-care-packages", "My Aged Care & Home Care Packages (Australia)", "care-support", "Providers listing lawful Australian My Aged Care and Home Care Package support. Uber Tradies does not administer government aged-care packages.", ["my aged care", "home care package", "hcp", "chsp"], ["Home Care Package support", "Aged-care assessment pathway", "In-home package services"], true, "disability"),
+  specialty("dva-veterans-care-support", "DVA & Veterans Care Support", "care-support", "Providers listing lawful Australian DVA and veterans care support. Clients must verify DVA arrangements independently.", ["dva", "veterans", "veteran care"], ["Veteran home support", "DVA community nursing pathway", "Veterans transport assist"], true, "disability"),
+  specialty("workcover-injury-rehabilitation", "WorkCover & Injury Rehabilitation", "allied-health", "Providers listing lawful workplace-injury rehabilitation and return-to-work support.", ["workcover", "workers compensation", "injury rehab", "return to work"], ["Workplace rehab assessment", "Return-to-work plan", "Injury physiotherapy"], true, "disability"),
+  specialty("uk-nhs-cqc-social-care-direct-payments", "UK NHS & CQC Social Care / Direct Payments Support", "care-support", "UK providers listing lawful NHS, CQC social-care, and Direct Payments support. Uber Tradies does not provide NHS or council care.", ["nhs", "cqc", "direct payments", "uk social care"], ["Direct Payments support worker", "CQC-regulated care enquiry", "UK home-care visit"], true, "disability"),
+  specialty("us-medicaid-hcbs-medicare-home-health", "US Medicaid HCBS & Medicare Home Health Support", "care-support", "US providers listing lawful Medicaid HCBS and Medicare home-health support. Clients must verify payer and licence rules independently.", ["medicaid", "hcbs", "medicare home health", "us home care"], ["HCBS personal care", "Medicare home-health visit", "Community waiver support"], true, "disability"),
+  specialty("us-veterans-va-community-care", "US Veterans (VA) Community Care", "care-support", "US providers listing lawful VA community-care and veteran support pathways.", ["va community care", "us veterans", "veteran home care"], ["Veteran community care", "VA home-support enquiry", "Veteran transport assist"], true, "disability"),
+  specialty("canada-provincial-disability-home-care", "Canada Provincial Disability & Home Care Support", "care-support", "Canadian providers listing lawful provincial disability and home-care support.", ["canada disability", "provincial home care", "odsp", "clbc"], ["Provincial home-care visit", "Disability support worker", "Community living support"], true, "disability"),
+  specialty("nz-whaikaha-egl-acc-support", "New Zealand Whaikaha / Enabling Good Lives (EGL) & ACC Support", "care-support", "New Zealand providers listing lawful Whaikaha, EGL, and ACC support. Clients must verify scheme eligibility independently.", ["whaikaha", "egl", "acc", "enabling good lives"], ["EGL support worker", "ACC rehabilitation assist", "Whaikaha community support"], true, "disability"),
+  specialty("international-disability-independent-living", "International Disability & Independent Living Support", "care-support", "Providers listing lawful disability and independent-living support outside a named national scheme.", ["independent living", "disability support", "international disability"], ["Independent-living support", "Community access assistance", "Cross-border disability enquiry"], true, "disability"),
+  specialty("respite-carer-support", "Respite & Carer Support", "care-support", "Respite and carer-support providers listing lawful short-break and family-carer assistance.", ["respite", "carer support", "short break"], ["In-home respite", "Carer relief shift", "Overnight respite enquiry"], true, "disability"),
+  specialty("assistive-technology-home-modifications", "Assistive Technology & Home Modifications", "ndis-support", "Providers listing lawful assistive technology advice and home-modification pathways.", ["assistive technology", "home modifications", "at", "ramps"], ["Home modification assessment", "Assistive technology trial", "Ramp and rail enquiry"], true, "disability"),
+  specialty("solicitor-commercial-lawyer", "Solicitor & Commercial Lawyer", "legal-services", "Solicitors and commercial lawyers listing lawful legal work.", ["solicitor", "commercial lawyer", "corporate lawyer"], ["Commercial contract review", "Business legal advice", "Shareholder agreement"], true, "professions"),
+  specialty("barrister-litigation-counsel", "Barrister & Litigation Counsel", "legal-services", "Barristers and litigation counsel listing lawful advocacy and advice.", ["barrister", "litigation counsel", "advocate"], ["Court advocacy brief", "Litigation advice", "Appeal opinion"], true, "professions"),
+  specialty("family-lawyer", "Family Lawyer", "legal-services", "Family lawyers listing lawful family-law services.", ["family lawyer", "divorce lawyer", "parenting"], ["Parenting advice", "Property settlement consult", "Family mediation support"], true, "professions"),
+  specialty("immigration-migration-lawyer-agent", "Immigration & Migration Lawyer/Agent", "legal-services", "Immigration lawyers and registered migration agents listing lawful migration services.", ["immigration lawyer", "migration agent", "visa"], ["Visa pathway advice", "Sponsorship consult", "Review application support"], true, "professions"),
+  specialty("property-conveyancing-lawyer", "Property & Conveyancing Lawyer", "legal-services", "Property and conveyancing lawyers listing lawful property legal work.", ["property lawyer", "conveyancing lawyer"], ["Contract of sale review", "Property settlement", "Title advice"], true, "professions"),
+  specialty("employment-workplace-lawyer", "Employment & Workplace Lawyer", "legal-services", "Employment and workplace lawyers listing lawful workplace legal services.", ["employment lawyer", "workplace lawyer", "unfair dismissal"], ["Employment contract review", "Workplace investigation advice", "Unfair dismissal consult"], true, "professions"),
+  specialty("intellectual-property-patent-attorney", "Intellectual Property & Patent Attorney", "legal-services", "IP lawyers and patent attorneys listing lawful intellectual-property services.", ["patent attorney", "ip lawyer", "trademark"], ["Patent filing advice", "Trade mark search", "IP licence review"], true, "professions"),
+  specialty("notary-public-mediator", "Notary Public & Mediator", "legal-services", "Notaries public and mediators listing lawful witnessing, certification, and mediation.", ["notary", "mediator", "notary public"], ["Document notarisation", "Mediation session", "Affidavit witnessing"], true, "professions"),
+  specialty("chartered-accountant-cpa", "Chartered Accountant & CPA", "accounting", "Chartered accountants and CPAs listing lawful accounting services.", ["chartered accountant", "cpa", "ca"], ["Annual accounts", "Management reporting", "Audit preparation"], true, "professions"),
+  specialty("tax-agent-bas-agent", "Tax Agent & BAS Agent", "accounting", "Registered tax agents and BAS agents listing lawful tax services.", ["tax agent", "bas agent", "tax return"], ["Income tax return", "BAS lodgement", "Tax planning consult"], true, "professions"),
+  specialty("external-internal-auditor", "External & Internal Auditor", "accounting", "External and internal auditors listing lawful assurance work.", ["auditor", "internal audit", "external audit"], ["Internal audit review", "Financial statement audit", "Control testing"], true, "professions"),
+  specialty("virtual-cfo-financial-controller", "Virtual CFO & Financial Controller", "accounting", "Virtual CFOs and financial controllers listing lawful finance leadership.", ["virtual cfo", "financial controller", "fractional cfo"], ["Cash-flow forecast", "Board finance pack", "Month-end close"], false, "professions"),
+  specialty("chemical-process-engineer", "Chemical & Process Engineer", "engineering", "Chemical and process engineers listing lawful process design and advice.", ["chemical engineer", "process engineer"], ["Process design review", "Plant optimisation", "Hazard study support"], true, "professions"),
+  specialty("environmental-engineer", "Environmental Engineer", "engineering", "Environmental engineers listing lawful environmental assessment and design.", ["environmental engineer", "contamination", "epa"], ["Environmental assessment", "Remediation advice", "Stormwater quality design"], true, "professions"),
+  specialty("mining-geotechnical-engineer", "Mining & Geotechnical Engineer", "engineering", "Mining and geotechnical engineers listing lawful ground and resource engineering.", ["geotechnical", "mining engineer", "soil"], ["Geotech investigation", "Slope stability advice", "Mine design review"], true, "professions"),
+  specialty("marine-offshore-engineer", "Marine & Offshore Engineer", "engineering", "Marine and offshore engineers listing lawful vessel and offshore engineering.", ["marine engineer", "offshore engineer"], ["Vessel systems review", "Offshore structure advice", "Marine survey support"], true, "professions"),
+  specialty("aerospace-engineer", "Aerospace Engineer", "engineering", "Aerospace engineers listing lawful aircraft and space-systems engineering.", ["aerospace engineer", "aeronautical"], ["Aircraft systems review", "Aerospace design advice", "Certification support"], true, "professions"),
+  specialty("biomedical-engineer", "Biomedical Engineer", "engineering", "Biomedical engineers listing lawful medical-device and clinical engineering.", ["biomedical engineer", "clinical engineer"], ["Medical device assessment", "Hospital equipment review", "Biomedical design advice"], true, "professions"),
+  specialty("architect", "Architect", "architecture-design", "Registered architects listing lawful architectural services.", ["architect", "registered architect"], ["Concept design", "DA documentation", "Construction-phase advice"], true, "professions"),
+  specialty("urban-town-planner", "Urban & Town Planner", "architecture-design", "Urban and town planners listing lawful planning advice and applications.", ["town planner", "urban planner", "planning"], ["DA planning report", "Rezoning advice", "Planning appeal support"], true, "professions"),
+  specialty("landscape-architect", "Landscape Architect", "architecture-design", "Landscape architects listing lawful landscape design and documentation.", ["landscape architect"], ["Landscape masterplan", "Public-realm design", "Planting documentation"], true, "professions"),
+  specialty("quantity-surveyor", "Quantity Surveyor", "surveying", "Quantity surveyors listing lawful cost planning and measurement.", ["quantity surveyor", "qs", "cost planner"], ["Cost plan", "Progress claim assessment", "Bill of quantities"], true, "professions"),
+  specialty("land-cadastral-surveyor", "Land & Cadastral Surveyor", "surveying", "Land and cadastral surveyors listing lawful boundary and title surveys.", ["cadastral surveyor", "land surveyor", "boundary"], ["Boundary redefinition", "Subdivision survey", "Identification survey"], true, "professions"),
+  specialty("building-certifier-town-planning-consultant", "Building Certifier & Town Planning Consultant", "surveying", "Building certifiers and town-planning consultants listing lawful approval support.", ["building certifier", "town planning consultant", "pca"], ["Construction certificate", "Occupation certificate", "Planning consultant advice"], true, "professions"),
+  specialty("real-estate-agent-buyers-agent", "Real Estate Agent & Buyer's Agent", "other-business", "Licensed real estate and buyer's agents listing lawful property agency.", ["real estate agent", "buyers agent", "realtor"], ["Property appraisal", "Buyer advocacy", "Sales campaign"], true, "professions"),
+  specialty("property-strata-manager", "Property & Strata Manager", "other-business", "Property and strata managers listing lawful management services.", ["property manager", "strata manager", "body corporate"], ["Residential tenancy management", "Strata levy administration", "Routine inspection"], true, "professions"),
+  specialty("property-valuer", "Property Valuer", "consulting", "Property valuers listing lawful valuation services.", ["valuer", "property valuation", "appraiser"], ["Market valuation", "Insurance valuation", "Mortgage valuation"], true, "professions"),
+  specialty("insurance-broker-underwriter", "Insurance Broker & Underwriter", "insurance-broking", "Insurance brokers and underwriters listing lawful cover arrangement.", ["insurance broker", "underwriter"], ["Policy placement", "Underwriting review", "Claims advocacy"], true, "professions"),
+  specialty("financial-adviser-wealth-planner", "Financial Adviser & Wealth Planner", "financial-services", "Licensed financial advisers and wealth planners listing lawful advice.", ["financial adviser", "wealth planner", "afsl"], ["Statement of advice", "Retirement plan", "Investment review"], true, "professions"),
+  specialty("software-full-stack-engineer", "Software & Full-Stack Engineer", "it-technology", "Software and full-stack engineers listing lawful application development.", ["full stack", "software engineer", "developer"], ["Build a web app", "API integration", "Code review"], false, "professions"),
+  specialty("cloud-devops-engineer", "Cloud & DevOps Engineer", "it-technology", "Cloud and DevOps engineers listing lawful infrastructure and delivery work.", ["devops", "cloud engineer", "aws", "azure"], ["Cloud migration", "CI/CD pipeline", "Infrastructure review"], false, "professions"),
+  specialty("ai-data-scientist", "AI & Data Scientist", "it-technology", "AI and data scientists listing lawful analytics and machine-learning work.", ["data scientist", "machine learning", "ai"], ["Data analysis", "Model prototype", "Dashboard build"], false, "professions"),
+  specialty("cybersecurity-penetration-tester", "Cybersecurity & Penetration Tester", "it-technology", "Cybersecurity specialists and penetration testers listing lawful security assessments.", ["penetration tester", "pentest", "cybersecurity"], ["External pentest", "Security review", "Incident advice"], false, "professions"),
+  specialty("network-systems-engineer", "Network & Systems Engineer", "it-technology", "Network and systems engineers listing lawful infrastructure support.", ["network engineer", "systems engineer", "sysadmin"], ["Network design", "Server hardening", "Office network upgrade"], false, "professions"),
+  specialty("erp-crm-consultant", "ERP & CRM Consultant", "consulting", "ERP and CRM consultants listing lawful systems implementation advice.", ["erp", "crm", "salesforce", "sap"], ["CRM setup", "ERP process mapping", "System health check"], false, "professions"),
+  specialty("science-research-consultant", "Science & Research Consultant", "consulting", "Science and research consultants listing lawful research and technical advice.", ["research consultant", "scientist", "r&d"], ["Literature review", "Study design advice", "Technical due diligence"], false, "professions"),
+  specialty("agronomy-agricultural-consultant", "Agronomy & Agricultural Consultant", "consulting", "Agronomists and agricultural consultants listing lawful farm and crop advice.", ["agronomist", "agriculture consultant", "farm adviser"], ["Crop nutrition plan", "Soil test interpretation", "Farm systems advice"], false, "professions"),
+  specialty("aviation-drone-specialist", "Aviation & Drone Specialist", "consulting", "Aviation and drone specialists listing lawful aerial and aviation services.", ["drone", "uav", "aviation", "rpas"], ["Drone survey", "Aerial inspection", "Aviation compliance advice"], true, "professions"),
+  specialty("maritime-marine-surveyor", "Maritime & Marine Surveyor", "surveying", "Maritime and marine surveyors listing lawful vessel and marine inspections.", ["marine surveyor", "maritime survey"], ["Pre-purchase vessel survey", "Marine condition report", "Insurance survey"], true, "professions"),
+  specialty("translation-interpreting", "Translation & Interpreting (24+ languages)", "consulting", "Translators and interpreters listing lawful language services across 24 or more languages.", ["translator", "interpreter", "translation", "auslan", "naati"], ["Document translation", "On-site interpreting", "Conference interpreting"], true, "professions"),
+  specialty("hr-recruitment-specialist", "HR & Recruitment Specialist", "consulting", "HR and recruitment specialists listing lawful people and hiring support.", ["hr", "recruitment", "talent"], ["Recruitment campaign", "HR policy review", "Workplace investigation support"], false, "professions"),
+  specialty("management-strategy-consultant", "Management & Strategy Consultant", "consulting", "Management and strategy consultants listing lawful organisational advice.", ["strategy consultant", "management consultant"], ["Strategy workshop", "Operating-model review", "Transformation advice"], false, "professions"),
+  specialty("public-sector-government-tender-consultant", "Public Sector & Government Tender Consultant", "consulting", "Tender consultants listing lawful public-sector bid and procurement support.", ["tender writer", "government tender", "procurement"], ["Tender response", "Capability statement", "Bid review"], false, "professions"),
+  specialty("registered-training-organisations", "Registered Training Organisations (RTOs / TAFE / Vocational Colleges)", "trade-education", "RTOs, TAFE, and vocational colleges listing lawful accredited training. Check the national register independently.", ["rto", "tafe", "vocational college", "training.gov"], ["Accredited short course", "Qualification delivery", "Workplace assessment"], true, "training"),
+  specialty("apprenticeship-traineeship-providers", "Apprenticeship & Traineeship Providers", "trade-education", "Providers listing lawful apprenticeship and traineeship support.", ["apprenticeship provider", "traineeship", "gto"], ["Apprentice host support", "Traineeship enrolment", "Workplace mentoring"], true, "training"),
+  specialty("whs-osha-workplace-safety-training", "WHS / OSHA & Workplace Safety Training", "workplace-training", "WHS, OSHA, and workplace safety trainers listing lawful safety courses.", ["whs", "osha", "workplace safety"], ["WHS induction", "OSHA awareness", "Supervisor safety course"], true, "training"),
+  specialty("white-card-construction-induction", "White Card & Construction Induction Training", "workplace-training", "Providers listing lawful construction induction and White Card training.", ["white card", "construction induction", "cpccwhs"], ["White Card course", "Site induction training", "Construction safety card"], true, "training"),
+  specialty("first-aid-cpr-training", "First Aid, CPR & Mental Health First Aid Training", "workplace-training", "First aid, CPR, and mental-health first-aid trainers listing lawful courses.", ["first aid", "cpr", "mental health first aid", "hltaid"], ["Provide first aid course", "CPR refresher", "Mental health first aid"], true, "training"),
+  specialty("working-at-heights-confined-spaces", "Working at Heights & Confined Spaces Training", "workplace-training", "Trainers listing lawful working-at-heights and confined-space courses.", ["working at heights", "confined space", "ewp"], ["Heights safety course", "Confined space entry", "Harness training"], true, "training"),
+  specialty("forklift-crane-rigging-high-risk", "Forklift, Crane, Rigging & High-Risk Work Licensing", "workplace-training", "Trainers listing lawful high-risk work licence courses.", ["forklift licence", "crane", "rigging", "dogging", "hrwl"], ["Forklift licence course", "Dogging and rigging", "Crane ticket training"], true, "training"),
+  specialty("traffic-control-road-safety-training", "Traffic Control & Road Safety Training", "workplace-training", "Trainers listing lawful traffic-control and road-safety courses.", ["traffic control", "stop slow", "road safety"], ["Traffic controller course", "Implement traffic plan training", "Roadwork induction"], true, "training"),
+  specialty("asbestos-awareness-hazardous-materials", "Asbestos Awareness & Hazardous Materials Training", "workplace-training", "Trainers listing lawful asbestos-awareness and hazardous-materials courses.", ["asbestos awareness", "hazmat training"], ["Asbestos awareness course", "Hazmat handling training", "Silica awareness"], true, "training"),
+  specialty("clinical-nursing-medical-cpd", "Clinical, Nursing & Medical CPD Educators", "nurse-education", "Clinical, nursing, and medical CPD educators listing lawful continuing education.", ["cpd", "clinical educator", "medical education"], ["Nursing CPD workshop", "Medical grand-round teaching", "Clinical simulation"], true, "training"),
+  specialty("university-tertiary-lecturers-tutors", "University & Tertiary Lecturers/Tutors", "teaching", "University and tertiary lecturers and tutors listing lawful higher-education teaching.", ["lecturer", "university tutor", "tertiary"], ["Undergraduate tutorial", "Guest lecture", "Thesis support"], true, "training"),
+  specialty("k12-school-tutoring-exam-prep", "K–12 School Tutoring & Exam Prep", "tutoring", "School tutors listing lawful K–12 tutoring and exam preparation.", ["tutor", "k-12", "exam prep", "hsc", "gcse"], ["Year 10 maths tutoring", "Exam preparation", "Literacy support"], true, "training"),
+  specialty("stem-tutors", "STEM (Maths, Physics, Chemistry, Biology) Tutors", "tutoring", "STEM tutors listing lawful maths and science tutoring.", ["maths tutor", "physics", "chemistry", "biology", "stem"], ["HSC chemistry tutoring", "University maths support", "Biology exam prep"], false, "training"),
+  specialty("tesol-ielts-language-tutors", "TESOL, IELTS & Language Tutors", "english-teaching", "TESOL, IELTS, and language tutors listing lawful language teaching.", ["tesol", "ielts", "esl", "language tutor"], ["IELTS preparation", "Workplace English", "Conversation class"], true, "training"),
+  specialty("coding-ai-cybersecurity-bootcamps", "Coding, AI & Cybersecurity Bootcamps", "other-training", "Coding, AI, and cybersecurity bootcamps listing lawful digital-skills training.", ["coding bootcamp", "ai course", "cybersecurity training"], ["Full-stack bootcamp", "Intro to AI workshop", "Cyber awareness course"], false, "training"),
+  specialty("business-leadership-project-management-training", "Business, Leadership & Project Management Training", "other-training", "Business, leadership, and project-management trainers listing lawful professional development.", ["leadership training", "project management", "prince2", "pmp"], ["Leadership workshop", "PM fundamentals", "Team facilitation"], false, "training"),
+  specialty("compliance-governance-risk-training", "Compliance, Governance & Risk Training", "workplace-training", "Compliance, governance, and risk trainers listing lawful professional courses.", ["compliance training", "governance", "risk management"], ["AML awareness", "Board governance workshop", "Risk induction"], false, "training"),
+  specialty("driving-instructors-car-motorcycle", "Driving Instructors (Car & Motorcycle)", "other-training", "Licensed car and motorcycle driving instructors listing lawful lessons.", ["driving instructor", "motorcycle lesson", "learner driver"], ["Car driving lesson", "Motorcycle training", "Driving test preparation"], true, "training"),
+  specialty("heavy-vehicle-commercial-licensing", "Heavy Vehicle & Commercial Licensing Instructors (HR/HC/MC)", "other-training", "Heavy-vehicle instructors listing lawful HR, HC, and MC licence training.", ["hr licence", "hc licence", "mc licence", "truck licence"], ["HR truck lesson", "HC combination training", "MC licence course"], true, "training"),
+  specialty("marine-boat-skipper-licence", "Marine Boat & Skipper Licence Trainers", "other-training", "Marine trainers listing lawful boat and skipper licence courses.", ["boat licence", "skipper", "marine radio"], ["Boat licence course", "Skipper ticket", "Marine radio certificate"], true, "training"),
+  specialty("aviation-flight-instructors", "Aviation Flight Instructors", "other-training", "Flight instructors listing lawful aviation training.", ["flight instructor", "cfi", "pilot training"], ["Trial flight lesson", "PPL training", "Flight review"], true, "training"),
+  specialty("personal-trainers-sports-coaches", "Personal Trainers & Sports Coaches", "other-training", "Personal trainers and sports coaches listing lawful fitness and coaching.", ["personal trainer", "sports coach", "fitness"], ["PT session", "Team coaching", "Strength program"], true, "training"),
+  specialty("martial-arts-self-defence", "Martial Arts & Self-Defence Instructors", "other-training", "Martial arts and self-defence instructors listing lawful classes.", ["martial arts", "self defence", "karate", "judo"], ["Beginner class", "Kids martial arts", "Self-defence workshop"], true, "training"),
+  specialty("music-performing-visual-arts-teachers", "Music, Performing Arts & Visual Arts Teachers", "other-training", "Music, performing-arts, and visual-arts teachers listing lawful lessons.", ["music teacher", "drama", "art teacher", "piano"], ["Piano lesson", "Drama class", "Art workshop"], false, "training"),
+  specialty("culinary-barista-hospitality-trainers", "Culinary, Barista & Hospitality Trainers", "other-training", "Culinary, barista, and hospitality trainers listing lawful skills courses.", ["barista course", "culinary", "rsa", "hospitality training"], ["Barista course", "Cookery class", "RSA hospitality training"], true, "training"),
+  specialty("online-remote-corporate-training", "Online / Remote & On-Site Corporate Training Providers", "other-training", "Corporate trainers listing lawful online, remote, and on-site workplace training.", ["corporate training", "online training", "remote workshop"], ["On-site team workshop", "Remote webinar training", "Custom corporate course"], false, "training"),
+];
+
+export const SPECIALTIES: readonly Specialty[] = [...CORE_SPECIALTIES, ...WORLDWIDE_SPECIALTIES];
+
 export const SPECIALTY_SLUGS = SPECIALTIES.map((item) => item.slug);
 
 export const TRADE_LANDING_SLUGS = [...new Set([...SEO_TRADE_SLUGS, ...SPECIALTY_SLUGS])];
@@ -237,14 +455,32 @@ export function specialtiesGroupedByLetter(items: readonly Specialty[] = SPECIAL
   return [...groups.entries()].map(([letter, grouped]) => ({ letter, items: grouped }));
 }
 
-export function searchSpecialties(query: string, items: readonly Specialty[] = SPECIALTIES): Specialty[] {
+export function isSpecialtySector(value: string): value is SpecialtySector {
+  return (SPECIALTY_SECTOR_IDS as readonly string[]).includes(value);
+}
+
+export function specialtiesForSector(
+  sector: SpecialtySectorFilter,
+  items: readonly Specialty[] = SPECIALTIES,
+): Specialty[] {
+  if (sector === "all") return [...items];
+  return items.filter((item) => item.sector === sector);
+}
+
+export function searchSpecialties(
+  query: string,
+  items: readonly Specialty[] = SPECIALTIES,
+  sector: SpecialtySectorFilter = "all",
+): Specialty[] {
+  const scoped = specialtiesForSector(sector, items);
   const needle = query.trim().toLowerCase();
-  if (!needle) return [...items];
-  return items.filter((item) => {
+  if (!needle) return scoped;
+  return scoped.filter((item) => {
     const haystack = [
       item.name,
       item.slug,
       item.description,
+      item.sector,
       tradeName(item.parentCategory),
       item.parentCategory,
       ...item.keywords,
@@ -257,9 +493,26 @@ export function searchSpecialties(query: string, items: readonly Specialty[] = S
 }
 
 export function relatedSpecialties(specialtyItem: Specialty, limit = 8): Specialty[] {
-  return SPECIALTIES.filter(
+  const sameParent = SPECIALTIES.filter(
     (item) => item.slug !== specialtyItem.slug && item.parentCategory === specialtyItem.parentCategory,
-  ).slice(0, limit);
+  );
+  if (sameParent.length >= limit) return sameParent.slice(0, limit);
+  const sameSector = SPECIALTIES.filter(
+    (item) =>
+      item.slug !== specialtyItem.slug &&
+      item.sector === specialtyItem.sector &&
+      item.parentCategory !== specialtyItem.parentCategory,
+  );
+  return [...sameParent, ...sameSector].slice(0, limit);
+}
+
+export function specialtiesGroupedBySector(
+  items: readonly Specialty[] = SPECIALTIES,
+): { sector: SpecialtySector; items: Specialty[] }[] {
+  return SPECIALTY_SECTOR_IDS.map((sector) => ({
+    sector,
+    items: items.filter((item) => item.sector === sector),
+  })).filter((group) => group.items.length > 0);
 }
 
 export function resolveTradeSelection(input: { trade?: string | null; specialty?: string | null }): {

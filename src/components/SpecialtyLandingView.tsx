@@ -11,7 +11,30 @@ import {
   specialtyPath,
   specialtyRegisterPath,
   type Specialty,
+  type SpecialtySector,
 } from "@/lib/specialties";
+import type { MessageKey } from "@/lib/i18n/dictionaries";
+
+function sectorLabelKey(sector: SpecialtySector): MessageKey {
+  switch (sector) {
+    case "trades":
+      return "sectorTrades";
+    case "medical":
+      return "sectorMedical";
+    case "disability":
+      return "sectorDisability";
+    case "professions":
+      return "sectorProfessions";
+    case "training":
+      return "sectorTraining";
+    case "labour":
+      return "sectorLabour";
+    default: {
+      const exhaustive: never = sector;
+      return exhaustive;
+    }
+  }
+}
 
 export function SpecialtyLandingView({ specialty, jsonLd }: { specialty: Specialty; jsonLd: unknown }) {
   const related = relatedSpecialties(specialty);
@@ -28,9 +51,22 @@ export function SpecialtyLandingView({ specialty, jsonLd }: { specialty: Special
       <p className="mt-2">
         <T k="specialtyParentCategory" />: {tradeName(specialty.parentCategory)}
       </p>
+      <p className="mt-1">
+        <T k="specialtySectorLabel" />: <T k={sectorLabelKey(specialty.sector)} />
+      </p>
       {specialty.licenceReminder ? (
         <p className="notice mt-4 leading-7">
           <T k="specialtyLicenceReminder" />
+        </p>
+      ) : null}
+      {specialty.sector === "medical" ? (
+        <p className="notice mt-4 leading-7">
+          <T k="medicalMarketplaceDisclaimer" />
+        </p>
+      ) : null}
+      {specialty.sector === "disability" ? (
+        <p className="notice mt-4 leading-7">
+          <T k="disabilityMarketplaceDisclaimer" />
         </p>
       ) : null}
       <div className="mt-6 flex flex-wrap gap-3">
