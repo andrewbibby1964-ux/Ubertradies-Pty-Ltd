@@ -1,0 +1,63 @@
+import { OPERATOR } from "./entity";
+import { seoRegionLanding, seoTradeLanding } from "./seo-landings";
+
+export const OG_SIZE = { width: 1200, height: 630 } as const;
+export const OG_CONTENT_TYPE = "image/png";
+export const OG_TAGLINE = "Local & Global Trades, Skills & Professions";
+export const OG_SITE = "ubertradies.site";
+export const OG_OPERATOR = OPERATOR.legalName;
+export const OG_ABN_LINE = `ABN ${OPERATOR.abn}`;
+
+export type OgCardModel = {
+  headline: string;
+  kicker: string;
+  alt: string;
+};
+
+export function homeOgCard(): OgCardModel {
+  return {
+    headline: "Uber Tradies",
+    kicker: "Home",
+    alt: `${OG_OPERATOR} — ${OG_TAGLINE}`,
+  };
+}
+
+export function advertiseOgCard(): OgCardModel {
+  return {
+    headline: "Advertise Uber Tradies",
+    kicker: "Advertise",
+    alt: `Advertise ${OG_OPERATOR} — ${OG_TAGLINE}`,
+  };
+}
+
+export function promoteOgCard(): OgCardModel {
+  return {
+    headline: "Promote Uber Tradies",
+    kicker: "Promote",
+    alt: `Promote ${OG_OPERATOR} — ${OG_TAGLINE}`,
+  };
+}
+
+export function tradeOgCard(slug: string): OgCardModel | null {
+  const landing = seoTradeLanding(slug);
+  if (!landing) return null;
+  return {
+    headline: landing.name,
+    kicker: "Trade guide",
+    alt: `${landing.name} on ${OG_SITE} — ${OG_TAGLINE}`,
+  };
+}
+
+export function regionOgCard(slug: string): OgCardModel | null {
+  const landing = seoRegionLanding(slug);
+  if (!landing) return null;
+  return {
+    headline: landing.name,
+    kicker: "Region guide",
+    alt: `${landing.name} trades on ${OG_SITE} — ${OG_TAGLINE}`,
+  };
+}
+
+export function ogCardLines(card: OgCardModel): string[] {
+  return [OG_OPERATOR, card.headline, OG_TAGLINE, OG_SITE, OG_ABN_LINE];
+}

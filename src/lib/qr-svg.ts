@@ -61,6 +61,10 @@ const VERSIONS_M: VersionSpec[] = [
   { version: 4, size: 33, dataCodewords: 64, ecCodewords: 18, blocks: 2, alignment: [6, 26] },
   { version: 5, size: 37, dataCodewords: 86, ecCodewords: 24, blocks: 2, alignment: [6, 30] },
   { version: 6, size: 41, dataCodewords: 108, ecCodewords: 16, blocks: 4, alignment: [6, 34] },
+  { version: 7, size: 45, dataCodewords: 124, ecCodewords: 18, blocks: 4, alignment: [6, 22, 38] },
+  { version: 8, size: 49, dataCodewords: 154, ecCodewords: 22, blocks: 4, alignment: [6, 24, 42] },
+  { version: 9, size: 53, dataCodewords: 182, ecCodewords: 22, blocks: 5, alignment: [6, 26, 46] },
+  { version: 10, size: 57, dataCodewords: 216, ecCodewords: 26, blocks: 5, alignment: [6, 28, 50] },
 ];
 
 function chooseVersion(byteLength: number): VersionSpec {
