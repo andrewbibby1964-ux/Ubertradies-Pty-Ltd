@@ -23,7 +23,7 @@ import {
 import { nativeSharePayload, shareLinks } from "./share.ts";
 import { OPERATOR } from "./entity.ts";
 
-const sitemapSource = readFileSync(new URL("../app/sitemap.ts", import.meta.url), "utf8");
+const sitemapSource = readFileSync(new URL("./sitemap-entries.ts", import.meta.url), "utf8");
 const seoSource = readFileSync(new URL("./seo.ts", import.meta.url), "utf8");
 const advertiseSource = readFileSync(new URL("../app/advertise/page.tsx", import.meta.url), "utf8");
 const promoteSource = readFileSync(new URL("../app/promote/page.tsx", import.meta.url), "utf8");
@@ -185,6 +185,8 @@ describe("Promotion kit translations and compliance", () => {
     const payload = indexNowPayload(["https://ubertradies.site/"]);
     assert.equal(payload.host, "ubertradies.site");
     assert.match(indexNowScript, /must not run during tests/);
+    assert.match(indexNowScript, /decodeXmlEntities/);
+    assert.match(indexNowScript, /extractLocs/);
     assert.doesNotMatch(indexNowScript, /npm_lifecycle_event === "build"/);
   });
 

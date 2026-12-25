@@ -8,8 +8,34 @@ const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
 const INDEXNOW_HOST = "ubertradies.site";
 const SITEMAP_URL = "https://ubertradies.site/sitemap.xml";
 
-function extractLocs(xml) {
-  return [...xml.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)].map((match) => match[1].trim()).filter(Boolean);
+export function decodeXmlEntities(value) {
+  return value.replace(/&(#x[0-9a-fA-F]+|#\d+|amp|lt|gt|quot|apos);/g, (entity, body) => {
+    switch (body) {
+      case "amp":
+        return "&";
+      case "lt":
+        return "<";
+      case "gt":
+        return ">";
+      case "quot":
+        return '"';
+      case "apos":
+        return "'";
+      default: {
+        const codePoint = body.startsWith("#x")
+          ? Number.parseInt(body.slice(2), 16)
+          : Number.parseInt(body.slice(1), 10);
+        if (!Number.isFinite(codePoint)) return entity;
+        return String.fromCodePoint(codePoint);
+      }
+    }
+  });
+}
+
+export function extractLocs(xml) {
+  return [...xml.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)]
+    .map((match) => decodeXmlEntities(match[1].trim()))
+    .filter(Boolean);
 }
 
 async function main() {

@@ -6,7 +6,7 @@ import { tradiesDirectoryCopy, tradiesDirectoryPath } from "./seo.ts";
 
 const seoSource = readFileSync(new URL("./seo.ts", import.meta.url), "utf8");
 const layoutSource = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
-const sitemapSource = readFileSync(new URL("../app/sitemap.ts", import.meta.url), "utf8");
+const sitemapSource = readFileSync(new URL("./sitemap-entries.ts", import.meta.url), "utf8");
 const robotsSource = readFileSync(new URL("../app/robots.ts", import.meta.url), "utf8");
 const homeSource = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
 

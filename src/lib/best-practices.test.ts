@@ -131,6 +131,13 @@ describe("Worldwide best-practice surfaces", () => {
     assert.match(nextConfigSource, /https:\/\/checkout.stripe.com/);
   });
 
+  it("gives the recommendations page a top-level heading and a credits alias", () => {
+    const recommendations = readFileSync(new URL("../components/RecommendationsBoard.tsx", import.meta.url), "utf8");
+    const creditsPage = readFileSync(new URL("../app/credits/page.tsx", import.meta.url), "utf8");
+    assert.match(recommendations, /<h1 id="recommendations-heading"/);
+    assert.match(creditsPage, /canonical: "\/payments"/);
+  });
+
   it("gives not-found and error pages recovery links", () => {
     for (const source of [notFoundSource, errorSource]) {
       assert.match(source, /href="\/"/);

@@ -160,6 +160,8 @@ describe("Privacy policy, consent, and notice", () => {
     assert.match(css, /--privacy-notice-height/);
     assert.match(css, /min-height: 2\.75rem/);
     assert.match(css, /inset-inline/);
+    assert.match(css, /unicode-bidi: isolate/);
+    assert.match(css, /\.contact-bar a\.contact-extra/);
     assert.match(notice, /ResizeObserver/);
     assert.match(notice, /--privacy-notice-height/);
   });
