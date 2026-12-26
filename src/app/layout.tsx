@@ -62,7 +62,10 @@ export const metadata: Metadata = {
   },
   applicationName: SITE_NAME,
   appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "default" },
-  verification: { google: "ZGP3fL0SLNyj_LxZbtyV1MIq94M8pB3r10-EupWqoh4" },
+  verification: {
+    google: "ZGP3fL0SLNyj_LxZbtyV1MIq94M8pB3r10-EupWqoh4",
+    other: { "msvalidate.01": "C25049BB1C5D105205B0FB2B5D81E086" },
+  },
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
