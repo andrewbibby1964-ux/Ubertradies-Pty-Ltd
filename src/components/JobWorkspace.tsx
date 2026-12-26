@@ -4,6 +4,8 @@ import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { FreeLeadBadge, SampleBadge, StatusBadge, VerificationBadge } from "@/components/Badges";
 import { useI18n } from "@/components/I18nProvider";
+import { LeadDeliveryFields } from "@/components/LeadDeliveryFields";
+import type { LeadDeliveryChannel } from "@/lib/lead-delivery";
 import { currencyForRegion, isActiveRegion, tradeName } from "@/lib/constants";
 import { buildingContractForJob } from "@/lib/building-contracts";
 import { FINANCE_REFERRAL_NOTICE, INSURANCE_REFERRAL_NOTICE, REFERRAL_COMMISSION_NOTICE } from "@/lib/referrals";
@@ -12,7 +14,7 @@ import { quoteNeedsStagePayments } from "@/lib/quote-documents";
 import { formatDateTime, moneyForRegion, moneyRange, stars } from "@/lib/format";
 import type { Job, JobDocument, Message, Quote, Review, TradieProfile } from "@/lib/types";
 
-type Me = { id: string; role: string; name: string; isDemo?: boolean };
+type Me = { id: string; role: string; name: string; email?: string; phone?: string | null; isDemo?: boolean; leadDeliveryChannel?: LeadDeliveryChannel };
 type Payment = { status: string; amount_cents: number; currency: string; payout_status: string };
 
 export function JobWorkspace({ jobId }: { jobId: string }) {
@@ -37,6 +39,9 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
   const [leadUnlocked, setLeadUnlocked] = useState(false);
   const [contactUnlocked, setContactUnlocked] = useState(false);
   const [quoteLimitCopy, setQuoteLimitCopy] = useState("");
+  const [deliveryChannel, setDeliveryChannel] = useState<LeadDeliveryChannel>("email");
+  const [deliveryPhone, setDeliveryPhone] = useState("");
+  const [saveDeliveryDefault, setSaveDeliveryDefault] = useState(true);
 
   const load = useCallback(async () => {
     const meRes = await fetch("/api/auth/me");
@@ -67,6 +72,14 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
     setLeadUnlocked(Boolean(data.leadUnlocked));
     setContactUnlocked(Boolean(data.contactUnlocked));
     setQuoteLimitCopy(typeof data.quoteLimitCopy === "string" ? data.quoteLimitCopy : "");
+    const savedChannel =
+      data.profile?.lead_delivery_channel === "sms" || data.profile?.lead_delivery_channel === "both"
+        ? data.profile.lead_delivery_channel
+        : meData.user?.leadDeliveryChannel === "sms" || meData.user?.leadDeliveryChannel === "both"
+          ? meData.user.leadDeliveryChannel
+          : "email";
+    setDeliveryChannel(savedChannel);
+    setDeliveryPhone(meData.user?.phone || "");
     const firstThread = data.quotes?.[0]?.tradie_user_id || (meData.user?.role === "tradie" ? meData.user.id : "");
     setThreadId((current) => current || firstThread || "");
   }, [jobId, t]);
@@ -74,6 +87,25 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
   useEffect(() => {
     load();
   }, [load]);
+
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem("ut_delivery_notice");
+      if (!raw) return;
+      sessionStorage.removeItem("ut_delivery_notice");
+      const parsed = JSON.parse(raw) as { channel?: string; deliveries?: Array<{ channel: string; status: string }> };
+      const channelLabel =
+        parsed.channel === "sms" ? t("leadDeliverySms") : parsed.channel === "both" ? t("leadDeliveryBoth") : t("leadDeliveryEmail");
+      const queued = parsed.deliveries?.some((item) => item.status === "queued_provider_not_configured");
+      const sent = parsed.deliveries?.some((item) => item.status === "sent");
+      const failed = parsed.deliveries?.some((item) => item.status === "failed");
+      if (sent) setNotice(t("customerDeliveryStatusSent", { channel: channelLabel }));
+      else if (queued) setNotice(t("customerDeliveryStatusQueued", { channel: channelLabel }));
+      else if (failed) setNotice(t("customerDeliveryStatusFailed", { channel: channelLabel }));
+    } catch {
+      sessionStorage.removeItem("ut_delivery_notice");
+    }
+  }, [t]);
 
   useEffect(() => {
     if (!threadId || !job) return;
@@ -156,6 +188,9 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           { label: form.get("stage3"), amount: form.get("stageAmount3"), due: form.get("stageDue3") },
         ],
         hbcfPolicy: form.get("hbcfPolicy"),
+        leadDeliveryChannel: deliveryChannel,
+        leadDeliveryPhone: deliveryPhone,
+        saveLeadDeliveryDefault: saveDeliveryDefault,
       }),
     });
     const data = await res.json();
@@ -164,7 +199,10 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
       if (data.buyCreditsUrl) setNotice("Buy credits, then submit the quote again.");
     } else {
       setError("");
-      setNotice("Quote submitted. Job settlement stays between you and the customer.");
+      setNotice(
+        data.leadDeliverySummary ||
+          "Quote submitted. Job settlement stays between you and the customer. Lead details are shown on this page.",
+      );
       await load();
     }
   }
@@ -658,6 +696,16 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
               <input className="input" name="stageDue3" placeholder="Due on completion" />
             </div>
           </div>
+          <LeadDeliveryFields
+            channel={deliveryChannel}
+            onChannelChange={setDeliveryChannel}
+            email={me?.email}
+            phone={deliveryPhone}
+            onPhoneChange={setDeliveryPhone}
+            saveDefault={saveDeliveryDefault}
+            onSaveDefaultChange={setSaveDeliveryDefault}
+            showSaveDefault
+          />
           <button className="btn btn-primary" type="submit">
             {listingModel === "directory" ? "Respond and send quote" : "Accept lead and send quote"}
           </button>

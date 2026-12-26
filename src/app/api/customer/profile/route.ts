@@ -2,7 +2,8 @@ import { withRole, readJson } from "@/lib/api";
 import { sqlOne } from "@/lib/db";
 import { isNotApplicable, NOT_APPLICABLE } from "@/lib/credentials";
 import { getClientProfile } from "@/lib/queries";
-import { cleanMultiline, cleanWebsite, jsonError, jsonOk } from "@/lib/validate";
+import { persistLeadDeliveryPreference, validateLeadDeliveryChoice } from "@/lib/lead-delivery";
+import { cleanMultiline, cleanText, cleanWebsite, jsonError, jsonOk } from "@/lib/validate";
 
 export async function GET() {
   return withRole(["customer"], async (user) => {
@@ -20,10 +21,18 @@ export async function PUT(request: Request) {
     if (websiteRaw && !websiteUrl) {
       return jsonError("Enter a valid website address, such as https://example.com, or mark the website N/A.");
     }
+    const phone = cleanText(body.phone, 30) || user.phone;
+    const delivery = validateLeadDeliveryChoice({
+      channel: body.leadDeliveryChannel ?? user.lead_delivery_channel ?? "email",
+      email: user.email,
+      phone,
+    });
+    if (!delivery.ok) return jsonError(delivery.error);
     await sqlOne(
-      `update users set bio = $2, website_url = $3 where id = $1 returning id`,
-      [user.id, bio, websiteUrl],
+      `update users set bio = $2, website_url = $3, phone = coalesce($4, phone) where id = $1 returning id`,
+      [user.id, bio, websiteUrl, phone],
     );
+    await persistLeadDeliveryPreference({ userId: user.id, channel: delivery.channel });
     return jsonOk({ profile: await getClientProfile(user.id) });
   });
 }

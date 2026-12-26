@@ -22,6 +22,7 @@ import { hasBusinessAdvertising, hasLeadCreditPack, hasPaidCreditPack } from "@/
 import { sql, withTransaction } from "@/lib/db";
 import { listJobsForCustomer, listJobsForTradie, listOpenJobs } from "@/lib/queries";
 import { getTradieByUserId } from "@/lib/queries";
+import { notifyCustomer, saveCustomerDeliveryChoice, validateLeadDeliveryChoice } from "@/lib/customer-delivery";
 import { notifyMatchingProviders } from "@/lib/job-alerts";
 import { jobPrefersStagePayments } from "@/lib/quote-documents";
 import { requirePrivacyConsent } from "@/lib/privacy-consent";
@@ -117,9 +118,16 @@ export async function POST(request: Request) {
     }
 
     const sampleJob = Boolean(user.is_demo);
-    if (!user.phone) {
+    const deliveryPhone = cleanText(body.leadDeliveryPhone, 30) || user.phone;
+    if (!deliveryPhone) {
       return jsonError("Add your contact phone number before posting a job.");
     }
+    const delivery = validateLeadDeliveryChoice({
+      channel: body.leadDeliveryChannel ?? user.lead_delivery_channel ?? "email",
+      email: user.email,
+      phone: deliveryPhone,
+    });
+    if (!delivery.ok) return jsonError(delivery.error);
     if (intent === "contact" && !sampleJob && !(await hasPaidCreditPack(user.id))) {
       return Response.json(
         {
@@ -134,8 +142,8 @@ export async function POST(request: Request) {
     try {
       const job = await withTransaction(async (query) => {
         const inserted = await query<Job>(
-          `insert into jobs (customer_id, title, trade_slug, suburb, region, country, timezone, work_mode, currency, property_kind, payment_schedule, description, budget_min, budget_max, urgency, is_sample, max_quotes, allow_more_quotes, privacy_accepted_at)
-           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19)
+          `insert into jobs (customer_id, title, trade_slug, suburb, region, country, timezone, work_mode, currency, property_kind, payment_schedule, description, budget_min, budget_max, urgency, is_sample, max_quotes, allow_more_quotes, privacy_accepted_at, customer_delivery_channel)
+           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20)
            returning *`,
           [
             user.id,
@@ -157,6 +165,7 @@ export async function POST(request: Request) {
             maxQuotes,
             allowMoreQuotes,
             consent.privacyAcceptedAt,
+            delivery.channel,
           ],
         );
         const created = inserted[0];
@@ -183,8 +192,31 @@ export async function POST(request: Request) {
         }
         return created;
       });
+      await saveCustomerDeliveryChoice({
+        userId: user.id,
+        jobId: job.id,
+        channel: delivery.channel,
+        phone: deliveryPhone !== user.phone ? deliveryPhone : null,
+      }).catch(() => undefined);
       await notifyMatchingProviders(job).catch(() => 0);
-      return jsonOk({ job, creditsSpent: creditsRequired, privacyAcceptedAt: consent.privacyAcceptedAt }, 201);
+      let customerDelivery = null;
+      try {
+        customerDelivery = await notifyCustomer({
+          job: { ...job, customer_delivery_channel: delivery.channel },
+          userId: user.id,
+          email: user.email,
+          phone: deliveryPhone,
+          channel: delivery.channel,
+          event: "job_posted",
+          skipSend: sampleJob,
+        });
+      } catch {
+        customerDelivery = null;
+      }
+      return jsonOk(
+        { job, creditsSpent: creditsRequired, privacyAcceptedAt: consent.privacyAcceptedAt, customerDelivery },
+        201,
+      );
     } catch (error) {
       if (error instanceof InsufficientCreditsError) {
         return Response.json(

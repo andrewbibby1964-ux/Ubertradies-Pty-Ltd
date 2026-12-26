@@ -8,6 +8,8 @@ import { CategoryOptions } from "@/components/CategoryOptions";
 import { PrivacyConsentField, privacyAcceptedFromForm } from "@/components/PrivacyConsentField";
 import { SpecialtyPicker } from "@/components/SpecialtyPicker";
 import { useI18n } from "@/components/I18nProvider";
+import { LeadDeliveryFields } from "@/components/LeadDeliveryFields";
+import type { LeadDeliveryChannel } from "@/lib/lead-delivery";
 import { TRADES, URGENCY, countryForRegion, currencyForRegion, isActiveRegion, isTradeSlug } from "@/lib/constants";
 import { resolveTradeSelection } from "@/lib/specialties";
 import { buildingContractForJob } from "@/lib/building-contracts";
@@ -63,6 +65,9 @@ function NewJobForm() {
   const [creditBalance, setCreditBalance] = useState<number | null>(null);
   const [demo, setDemo] = useState(false);
   const [paidPack, setPaidPack] = useState(false);
+  const [deliveryChannel, setDeliveryChannel] = useState<LeadDeliveryChannel>("email");
+  const [deliveryPhone, setDeliveryPhone] = useState("");
+  const [deliveryEmail, setDeliveryEmail] = useState("");
   const currency = currencyForRegion(region);
   const resolvedKind = listingKindForTrade(trade, listingKind);
   const creditsRequired = demo ? 0 : jobPostCredits(resolvedKind);
@@ -103,6 +108,13 @@ function NewJobForm() {
             setCountry(countryForRegion(requestedRegion) || "Australia");
           }
           setDemo(Boolean(data.user.isDemo));
+          setDeliveryPhone(data.user.phone || "");
+          setDeliveryEmail(data.user.email || "");
+          setDeliveryChannel(
+            data.user.leadDeliveryChannel === "sms" || data.user.leadDeliveryChannel === "both"
+              ? data.user.leadDeliveryChannel
+              : "email",
+          );
           setReady(true);
           fetch("/api/credits")
             .then((res) => res.json())
@@ -163,6 +175,8 @@ function NewJobForm() {
         intent,
         allowMoreQuotes: form.get("allowMoreQuotes") === "on",
         maxQuotes: form.get("maxQuotes"),
+        leadDeliveryChannel: deliveryChannel,
+        leadDeliveryPhone: deliveryPhone,
         privacyAccepted: true,
       }),
     });
@@ -173,6 +187,13 @@ function NewJobForm() {
       return;
     }
     sessionStorage.removeItem("ut_job_draft");
+    if (data.customerDelivery) {
+      try {
+        sessionStorage.setItem("ut_delivery_notice", JSON.stringify(data.customerDelivery));
+      } catch {
+        // Ignore private-mode storage failures.
+      }
+    }
     router.push(`/jobs/${data.job.id}`);
   }
 
@@ -436,6 +457,14 @@ function NewJobForm() {
               the provider lists the HBCF provider, and the HBCF policy number for this job, before work starts.
             </p>
           ) : null}
+          <LeadDeliveryFields
+            channel={deliveryChannel}
+            onChannelChange={setDeliveryChannel}
+            email={deliveryEmail}
+            phone={deliveryPhone}
+            onPhoneChange={setDeliveryPhone}
+            variant="customer"
+          />
           <PrivacyConsentField id="jobPrivacyAccepted" />
           <button className="btn btn-primary" type="submit" disabled={intent === "contact" && !demo && !paidPack}>
             {intent === "quote"

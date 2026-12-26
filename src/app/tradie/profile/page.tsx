@@ -12,6 +12,8 @@ import { TRADE_KEYS } from "@/lib/i18n/catalog";
 import { useI18n } from "@/components/I18nProvider";
 import { PrivacyConsentField, privacyAcceptedFromForm } from "@/components/PrivacyConsentField";
 import { PENDING_SPECIALTY_KEY } from "@/components/SpecialtyPicker";
+import { LeadDeliveryFields } from "@/components/LeadDeliveryFields";
+import type { LeadDeliveryChannel } from "@/lib/lead-delivery";
 import { resolveTradeSelection } from "@/lib/specialties";
 import type { TradieProfile } from "@/lib/types";
 
@@ -27,6 +29,7 @@ export default function TradieProfilePage() {
   const [contactEmail, setContactEmail] = useState("");
   const [websiteNa, setWebsiteNa] = useState(false);
   const [websiteUrl, setWebsiteUrl] = useState("");
+  const [deliveryChannel, setDeliveryChannel] = useState<LeadDeliveryChannel>("email");
 
   useEffect(() => {
     fetch("/api/auth/me")
@@ -46,6 +49,13 @@ export default function TradieProfilePage() {
         const res = await fetch("/api/tradie/profile");
         const payload = await res.json();
         setProfile(payload.profile);
+        setDeliveryChannel(
+          payload.profile?.lead_delivery_channel === "sms" || payload.profile?.lead_delivery_channel === "both"
+            ? payload.profile.lead_delivery_channel
+            : data.user.leadDeliveryChannel === "sms" || data.user.leadDeliveryChannel === "both"
+              ? data.user.leadDeliveryChannel
+              : "email",
+        );
         const existingTrades = payload.profile?.trades ?? [];
         const params = new URLSearchParams(window.location.search);
         let pendingTrade = "";
@@ -156,6 +166,7 @@ export default function TradieProfilePage() {
         ownQuoteFormUrl: form.get("ownQuoteFormUrl"),
         jobAlertChannel: form.get("jobAlertChannel"),
         jobAlertRadiusKm: form.get("jobAlertRadiusKm"),
+        leadDeliveryChannel: deliveryChannel,
         privacyAccepted: jobAlertChannel === "off" ? undefined : true,
         professionalIndemnityInsurer: form.get("professionalIndemnityInsurer"),
         professionalIndemnityPolicy: form.get("professionalIndemnityPolicy"),
@@ -424,6 +435,13 @@ export default function TradieProfilePage() {
           </label>
           <PrivacyConsentField id="jobAlertsPrivacyAccepted" />
         </fieldset>
+        <LeadDeliveryFields
+          channel={deliveryChannel}
+          onChannelChange={setDeliveryChannel}
+          email={contactEmail}
+          phone={contactPhone}
+          onPhoneChange={setContactPhone}
+        />
         <div className="grid gap-3 sm:grid-cols-3">
           <label className="field">
             <span>Hourly min</span>

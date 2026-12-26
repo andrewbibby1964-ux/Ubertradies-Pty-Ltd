@@ -183,6 +183,7 @@ export async function getTradieById(
             p.trainer_credential_number, p.training_scope, p.food_registration_number,
             p.workers_comp_insurer, p.workers_comp_policy, p.compliance_notes,
             p.logo_url, p.quote_form_mode, p.own_quote_form_url,
+            ${includePrivate ? "p.lead_delivery_channel" : "'email'"} as lead_delivery_channel,
             u.name as owner_name, ${includePrivate ? "u.email" : "''"} as owner_email
      from tradie_profiles p
      join users u on u.id = p.user_id

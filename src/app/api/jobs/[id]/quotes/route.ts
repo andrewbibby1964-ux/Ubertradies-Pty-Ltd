@@ -4,7 +4,14 @@ import { canReceivePriorityLead } from "@/lib/credits";
 import { DEFAULT_MAX_QUOTES } from "@/lib/contact";
 import { isNotApplicable, missingHbcfForJob, NOT_APPLICABLE } from "@/lib/credentials";
 import { leadUnlockCreditsForJob } from "@/lib/credits";
-import { sqlOne, withTransaction } from "@/lib/db";
+import { loadCustomerContact, notifyCustomer } from "@/lib/customer-delivery";
+import { sql, sqlOne, withTransaction } from "@/lib/db";
+import {
+  deliverAcceptedLead,
+  persistLeadDeliveryPreference,
+  summarizeLeadDelivery,
+  validateLeadDeliveryChoice,
+} from "@/lib/lead-delivery";
 import { getJob, getTradieByUserId, tradieMatchesJob } from "@/lib/queries";
 import { cleanStagePayments, isQuoteFormMode, quoteNeedsStagePayments, stagePaymentTotal } from "@/lib/quote-documents";
 import { cleanMultiline, cleanText, cleanWebsite, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
@@ -53,6 +60,13 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
 
     const body = await readJson(request);
     if (!body) return jsonError("Invalid request");
+    const deliveryPhone = cleanText(body.leadDeliveryPhone, 30) || user.phone;
+    const delivery = validateLeadDeliveryChoice({
+      channel: body.leadDeliveryChannel ?? profile.lead_delivery_channel ?? user.lead_delivery_channel ?? "email",
+      email: user.email,
+      phone: deliveryPhone,
+    });
+    if (!delivery.ok) return jsonError(delivery.error);
     const price = optionalNumber(body.price);
     const timeframe = cleanText(body.timeframe, 80);
     const scopeNotes = cleanMultiline(body.scopeNotes, 2000);
@@ -118,6 +132,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
             jobId: job.id,
             userId: user.id,
             credits: creditsRequired,
+            deliveryChannel: delivery.channel,
           });
           if (unlocked && creditsRequired > 0) {
             await spendCredits(query, {
@@ -157,7 +172,59 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
         return rows[0];
       });
 
-      return jsonOk({ quote, creditsSpent: creditsRequired }, 201);
+      if (deliveryPhone && deliveryPhone !== user.phone) {
+        await sql(`update users set phone = $2 where id = $1`, [user.id, deliveryPhone]);
+      }
+      if (body.saveLeadDeliveryDefault === true) {
+        await persistLeadDeliveryPreference({ userId: user.id, tradieId: profile.id, channel: delivery.channel });
+      }
+
+      const unlockedJob = (await getJob(job.id)) ?? job;
+      let leadDelivery = null;
+      try {
+        leadDelivery = await deliverAcceptedLead({
+          job: unlockedJob,
+          userId: user.id,
+          email: user.email,
+          phone: deliveryPhone,
+          channel: delivery.channel,
+          includeContact: true,
+          skipSend: quoteIsSample,
+        });
+      } catch {
+        leadDelivery = {
+          channel: delivery.channel,
+          deliveries: [],
+        };
+      }
+
+      try {
+        const customer = await loadCustomerContact(job.customer_id);
+        if (customer) {
+          await notifyCustomer({
+            job: unlockedJob,
+            userId: job.customer_id,
+            email: customer.email,
+            phone: customer.phone,
+            channel: unlockedJob.customer_delivery_channel ?? customer.lead_delivery_channel,
+            event: "quote_received",
+            extra: `${profile.business_name} accepted this lead and sent a quote.`,
+            skipSend: Boolean(unlockedJob.is_sample || customer.is_demo),
+          });
+        }
+      } catch {
+        // Customer notification must not undo a successful lead acceptance.
+      }
+
+      return jsonOk(
+        {
+          quote,
+          creditsSpent: creditsRequired,
+          leadDelivery,
+          leadDeliverySummary: leadDelivery ? summarizeLeadDelivery(leadDelivery) : "Lead details are shown on this page.",
+        },
+        201,
+      );
     } catch (error) {
       if (error instanceof InsufficientCreditsError) {
         return Response.json(

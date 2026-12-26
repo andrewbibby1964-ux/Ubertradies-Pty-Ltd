@@ -264,7 +264,7 @@ export async function spendCredits(
 
 export async function recordLeadUnlock(
   query: QueryFn,
-  input: { jobId: string; userId: string; credits: number },
+  input: { jobId: string; userId: string; credits: number; deliveryChannel?: string },
 ): Promise<boolean> {
   const existing = (
     await query<{ id: string }>(`select id from lead_unlocks where job_id = $1 and user_id = $2 for update`, [
@@ -273,10 +273,11 @@ export async function recordLeadUnlock(
     ])
   )[0];
   if (existing) return false;
-  await query(`insert into lead_unlocks (job_id, user_id, credits_spent) values ($1, $2, $3)`, [
+  await query(`insert into lead_unlocks (job_id, user_id, credits_spent, delivery_channel) values ($1, $2, $3, $4)`, [
     input.jobId,
     input.userId,
     input.credits,
+    input.deliveryChannel === "sms" || input.deliveryChannel === "both" ? input.deliveryChannel : "email",
   ]);
   return true;
 }

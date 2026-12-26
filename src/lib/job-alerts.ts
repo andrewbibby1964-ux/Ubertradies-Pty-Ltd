@@ -1,4 +1,5 @@
 import { sql } from "./db";
+import { sendEmail as sendSharedEmail, sendSms as sendSharedSms } from "./notify";
 import { coordsForPlace, distanceKm } from "./region-coords";
 import type { Job } from "./types";
 
@@ -62,23 +63,24 @@ type AlertRecipient = {
 };
 
 async function sendEmail(to: string, subject: string, text: string): Promise<{ status: "sent" | "queued" | "failed"; detail: string }> {
-  const apiKey = process.env.RESEND_API_KEY?.trim();
-  const from = process.env.JOB_ALERT_FROM_EMAIL?.trim() || "Uber Tradies <operations@ubertradies.org>";
-  if (!apiKey) return { status: "queued", detail: "Email provider is not connected. The alert was recorded." };
-  try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
-      body: JSON.stringify({ from, to: [to], subject, text }),
-    });
-    if (!response.ok) return { status: "failed", detail: `Email provider returned ${response.status}` };
-    return { status: "sent", detail: "Email sent." };
-  } catch (error) {
-    return { status: "failed", detail: error instanceof Error ? error.message : "Email send failed." };
-  }
+  const result = await sendSharedEmail(to, subject, text);
+  return {
+    status: result.status === "queued_provider_not_configured" ? "queued" : result.status,
+    detail: result.detail,
+  };
 }
 
 async function sendSms(to: string, text: string): Promise<{ status: "sent" | "queued" | "failed"; detail: string }> {
+  const twilioReady = Boolean(
+    process.env.TWILIO_ACCOUNT_SID?.trim() && process.env.TWILIO_AUTH_TOKEN?.trim() && process.env.TWILIO_FROM_NUMBER?.trim(),
+  );
+  if (twilioReady) {
+    const result = await sendSharedSms(to, text);
+    return {
+      status: result.status === "queued_provider_not_configured" ? "queued" : result.status,
+      detail: result.detail,
+    };
+  }
   const apiKey = process.env.INFOBIP_API_KEY?.trim();
   const baseUrl = process.env.INFOBIP_BASE_URL?.trim();
   const from = process.env.INFOBIP_SMS_FROM?.trim() || "UberTradies";
