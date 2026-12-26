@@ -17,7 +17,22 @@ export const voiceEn = {
   voiceGuideTypePlaceholder: "For example: find a plumber in Sydney",
   voiceGuideTypeSubmit: "Go",
   voiceGuideMicUnsupported:
-    "Speech recognition is not available in this browser. You can still type a command, and spoken replies can still play.",
+    "Live speech recognition is not available in this browser. Tap the command box and type, or use your phone keyboard's microphone. You can also open this site in Safari or Chrome.",
+  voiceGuideMicPermissionDenied:
+    "Microphone access is blocked. Allow the microphone for ubertradies.site in your browser settings, then tap the microphone again. You can also tap the command box and type, or use your phone keyboard's microphone.",
+  voiceGuideMicServiceBlocked:
+    "This browser blocked speech recognition. Open the site in Safari or Chrome, or tap the command box and type. On a phone, you can also use the keyboard microphone.",
+  voiceGuideMicAudioCapture:
+    "The microphone could not be used. Check that no other app is using it, then try again. You can also tap the command box and type, or use your phone keyboard's microphone.",
+  voiceGuideMicNoSpeech: "I did not hear anything. Tap the microphone and speak again, or type a command.",
+  voiceGuideMicNetwork:
+    "Speech recognition needs a network connection. Check your connection, then try again, or type a command.",
+  voiceGuideMicInsecure:
+    "The microphone only works on a secure HTTPS connection. Open https://ubertradies.site and try again, or type a command.",
+  voiceGuideMicStartFailed: "Listening could not start. Tap the microphone again, or type a command.",
+  voiceGuideMicLanguage:
+    "Speech recognition is not available for this language in your browser. Tap the command box and type, or switch language and try again.",
+  voiceGuideKeyboardHint: "Tip: tap the command box and use your phone keyboard's microphone to dictate.",
   voiceGuideExamples: "Try one of these",
   voiceChipFindTradie: "Find a tradie",
   voiceChipPostJob: "Post a job",

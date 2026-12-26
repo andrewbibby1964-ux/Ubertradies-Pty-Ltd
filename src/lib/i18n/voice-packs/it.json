@@ -16,7 +16,7 @@
   "voiceGuideTypeLabel": "Scriva un comando",
   "voiceGuideTypePlaceholder": "Ad esempio: trova un idraulico a Sydney",
   "voiceGuideTypeSubmit": "Vai",
-  "voiceGuideMicUnsupported": "Il riconoscimento vocale non è disponibile in questo browser. Può comunque scrivere un comando e le risposte vocali possono ancora essere riprodotte.",
+  "voiceGuideMicUnsupported": "Il riconoscimento vocale dal vivo non è disponibile in questo browser. Tocca la casella di comando e scrivi, oppure usa il microfono della tastiera del telefono. Puoi anche aprire questo sito in Safari o Chrome.",
   "voiceGuideExamples": "Provi uno di questi",
   "voiceChipFindTradie": "Trova un professionista",
   "voiceChipPostJob": "Pubblica un lavoro",
@@ -45,5 +45,14 @@
   "voiceSpeakUnclear": "Non ho capito. Provi Trova un professionista, Pubblica un lavoro, Registrati come professionista, Avvisi di lavoro, Prezzi e pagamenti, oppure Come funziona.",
   "voiceSpeakMicError": "Non sono riuscito a sentire. Riprovi o scriva un comando.",
   "voiceGuideVoiceFallback": "Questo browser non ha una voce nativa per {language}. Le risposte parlate possono usare un’altra voce disponibile, oppure può leggere la risposta sullo schermo.",
-  "voiceGuideVoiceReady": "È disponibile una voce nativa per {language}."
+  "voiceGuideVoiceReady": "È disponibile una voce nativa per {language}.",
+  "voiceGuideMicPermissionDenied": "L'accesso al microfono è bloccato. Consenti il microfono per ubertradies.site nelle impostazioni del browser, poi tocca di nuovo il microfono. Puoi anche toccare la casella di comando e scrivere, oppure usare il microfono della tastiera del telefono.",
+  "voiceGuideMicServiceBlocked": "Questo browser ha bloccato il riconoscimento vocale. Apri il sito in Safari o Chrome, oppure tocca la casella di comando e scrivi. Sul telefono puoi anche usare il microfono della tastiera.",
+  "voiceGuideMicAudioCapture": "Non è stato possibile usare il microfono. Controlla che nessun'altra app lo stia usando, poi riprova. Puoi anche toccare la casella di comando e scrivere, oppure usare il microfono della tastiera del telefono.",
+  "voiceGuideMicNoSpeech": "Non ho sentito nulla. Tocca il microfono e parla di nuovo, oppure scrivi un comando.",
+  "voiceGuideMicNetwork": "Il riconoscimento vocale richiede una connessione di rete. Controlla la connessione, riprova oppure scrivi un comando.",
+  "voiceGuideMicInsecure": "Il microfono funziona solo con una connessione HTTPS sicura. Apri https://ubertradies.site e riprova, oppure scrivi un comando.",
+  "voiceGuideMicStartFailed": "Impossibile avviare l'ascolto. Tocca di nuovo il microfono oppure scrivi un comando.",
+  "voiceGuideMicLanguage": "Il riconoscimento vocale non è disponibile per questa lingua nel tuo browser. Tocca la casella di comando e scrivi, oppure cambia lingua e riprova.",
+  "voiceGuideKeyboardHint": "Suggerimento: tocca la casella di comando e usa il microfono della tastiera del telefono per dettare."
 }

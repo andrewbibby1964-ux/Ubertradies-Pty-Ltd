@@ -16,7 +16,7 @@
   "voiceGuideTypeLabel": "Befehl eingeben",
   "voiceGuideTypePlaceholder": "Zum Beispiel: Klempner in Sydney finden",
   "voiceGuideTypeSubmit": "Los",
-  "voiceGuideMicUnsupported": "Spracherkennung ist in diesem Browser nicht verfügbar. Sie können weiterhin einen Befehl eingeben, und gesprochene Antworten können weiter abgespielt werden.",
+  "voiceGuideMicUnsupported": "Live-Spracherkennung ist in diesem Browser nicht verfügbar. Tippen Sie auf das Befehlsfeld und schreiben Sie, oder nutzen Sie das Mikrofon der Telefontastatur. Sie können diese Website auch in Safari oder Chrome öffnen.",
   "voiceGuideExamples": "Probieren Sie einen dieser Befehle",
   "voiceChipFindTradie": "Handwerker finden",
   "voiceChipPostJob": "Auftrag einstellen",
@@ -45,5 +45,14 @@
   "voiceSpeakUnclear": "Das habe ich nicht verstanden. Versuchen Sie Handwerker finden, Auftrag einstellen, Als Handwerker registrieren, Job-Benachrichtigungen, Preise und Zahlungen oder So funktioniert es.",
   "voiceSpeakMicError": "Das konnte ich nicht hören. Bitte versuchen Sie es erneut oder geben Sie einen Befehl ein.",
   "voiceGuideVoiceFallback": "Dieser Browser hat keine native Stimme für {language}. Gesprochene Antworten können eine andere verfügbare Stimme verwenden, oder Sie können die Antwort auf dem Bildschirm lesen.",
-  "voiceGuideVoiceReady": "Für {language} ist eine native Stimme verfügbar."
+  "voiceGuideVoiceReady": "Für {language} ist eine native Stimme verfügbar.",
+  "voiceGuideMicPermissionDenied": "Der Mikrofonzugriff ist blockiert. Erlauben Sie das Mikrofon für ubertradies.site in den Browsereinstellungen und tippen Sie erneut auf das Mikrofon. Sie können auch auf das Befehlsfeld tippen und schreiben oder das Mikrofon der Telefontastatur nutzen.",
+  "voiceGuideMicServiceBlocked": "Dieser Browser hat die Spracherkennung blockiert. Öffnen Sie die Website in Safari oder Chrome, oder tippen Sie auf das Befehlsfeld und schreiben Sie. Auf einem Telefon können Sie auch das Tastaturmikrofon nutzen.",
+  "voiceGuideMicAudioCapture": "Das Mikrofon konnte nicht verwendet werden. Prüfen Sie, ob keine andere App es nutzt, und versuchen Sie es erneut. Sie können auch auf das Befehlsfeld tippen und schreiben oder das Mikrofon der Telefontastatur nutzen.",
+  "voiceGuideMicNoSpeech": "Ich habe nichts gehört. Tippen Sie auf das Mikrofon und sprechen Sie erneut, oder geben Sie einen Befehl ein.",
+  "voiceGuideMicNetwork": "Spracherkennung benötigt eine Netzwerkverbindung. Prüfen Sie Ihre Verbindung, versuchen Sie es erneut oder geben Sie einen Befehl ein.",
+  "voiceGuideMicInsecure": "Das Mikrofon funktioniert nur über eine sichere HTTPS-Verbindung. Öffnen Sie https://ubertradies.site und versuchen Sie es erneut, oder geben Sie einen Befehl ein.",
+  "voiceGuideMicStartFailed": "Das Zuhören konnte nicht starten. Tippen Sie erneut auf das Mikrofon oder geben Sie einen Befehl ein.",
+  "voiceGuideMicLanguage": "Spracherkennung ist für diese Sprache in Ihrem Browser nicht verfügbar. Tippen Sie auf das Befehlsfeld und schreiben Sie, oder wechseln Sie die Sprache und versuchen Sie es erneut.",
+  "voiceGuideKeyboardHint": "Tipp: Tippen Sie auf das Befehlsfeld und nutzen Sie das Mikrofon der Telefontastatur zum Diktieren."
 }

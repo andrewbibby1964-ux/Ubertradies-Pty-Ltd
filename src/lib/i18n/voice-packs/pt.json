@@ -16,7 +16,7 @@
   "voiceGuideTypeLabel": "Digite um comando",
   "voiceGuideTypePlaceholder": "Por exemplo: encontrar um encanador em Sydney",
   "voiceGuideTypeSubmit": "Ir",
-  "voiceGuideMicUnsupported": "O reconhecimento de fala não está disponível neste navegador. Você ainda pode digitar um comando, e as respostas faladas ainda podem ser reproduzidas.",
+  "voiceGuideMicUnsupported": "O reconhecimento de fala ao vivo não está disponível neste navegador. Toque na caixa de comando e digite, ou use o microfone do teclado do telefone. Você também pode abrir este site no Safari ou no Chrome.",
   "voiceGuideExamples": "Experimente um destes",
   "voiceChipFindTradie": "Encontrar um profissional",
   "voiceChipPostJob": "Publicar um trabalho",
@@ -45,5 +45,14 @@
   "voiceSpeakUnclear": "Não entendi. Tente Encontrar um profissional, Publicar um trabalho, Cadastrar-se como profissional, Alertas de trabalho, Preços e pagamentos, ou Como funciona.",
   "voiceSpeakMicError": "Não consegui ouvir. Tente de novo ou digite um comando.",
   "voiceGuideVoiceFallback": "Este navegador não tem uma voz nativa para {language}. As respostas faladas podem usar outra voz disponível, ou pode ler a resposta no ecrã.",
-  "voiceGuideVoiceReady": "Está disponível uma voz nativa para {language}."
+  "voiceGuideVoiceReady": "Está disponível uma voz nativa para {language}.",
+  "voiceGuideMicPermissionDenied": "O acesso ao microfone está bloqueado. Permita o microfone para ubertradies.site nas configurações do navegador e toque no microfone novamente. Você também pode tocar na caixa de comando e digitar, ou usar o microfone do teclado do telefone.",
+  "voiceGuideMicServiceBlocked": "Este navegador bloqueou o reconhecimento de fala. Abra o site no Safari ou no Chrome, ou toque na caixa de comando e digite. No telefone, você também pode usar o microfone do teclado.",
+  "voiceGuideMicAudioCapture": "Não foi possível usar o microfone. Verifique se nenhum outro aplicativo o está usando e tente novamente. Você também pode tocar na caixa de comando e digitar, ou usar o microfone do teclado do telefone.",
+  "voiceGuideMicNoSpeech": "Não ouvi nada. Toque no microfone e fale novamente, ou digite um comando.",
+  "voiceGuideMicNetwork": "O reconhecimento de fala precisa de conexão de rede. Verifique sua conexão, tente novamente ou digite um comando.",
+  "voiceGuideMicInsecure": "O microfone só funciona em uma conexão HTTPS segura. Abra https://ubertradies.site e tente novamente, ou digite um comando.",
+  "voiceGuideMicStartFailed": "Não foi possível começar a ouvir. Toque no microfone novamente ou digite um comando.",
+  "voiceGuideMicLanguage": "O reconhecimento de fala não está disponível para este idioma no seu navegador. Toque na caixa de comando e digite, ou mude o idioma e tente novamente.",
+  "voiceGuideKeyboardHint": "Dica: toque na caixa de comando e use o microfone do teclado do telefone para ditar."
 }

@@ -16,7 +16,7 @@
   "voiceGuideTypeLabel": "Typ een opdracht",
   "voiceGuideTypePlaceholder": "Bijvoorbeeld: vind een loodgieter in Sydney",
   "voiceGuideTypeSubmit": "Ga",
-  "voiceGuideMicUnsupported": "Spraakherkenning is niet beschikbaar in deze browser. U kunt nog steeds een opdracht typen, en gesproken antwoorden kunnen nog worden afgespeeld.",
+  "voiceGuideMicUnsupported": "Live spraakherkenning is niet beschikbaar in deze browser. Tik op het opdrachtvak en typ, of gebruik de microfoon van het telefoontoetsenbord. U kunt deze site ook openen in Safari of Chrome.",
   "voiceGuideExamples": "Probeer een van deze",
   "voiceChipFindTradie": "Vind een vakman",
   "voiceChipPostJob": "Plaats een klus",
@@ -45,5 +45,14 @@
   "voiceSpeakUnclear": "Dat begreep ik niet. Probeer Vind een vakman, Plaats een klus, Registreer als vakman, Werkmeldingen, Prijzen en betalingen, of Hoe het werkt.",
   "voiceSpeakMicError": "Dat kon ik niet horen. Probeer het opnieuw of typ een opdracht.",
   "voiceGuideVoiceFallback": "Deze browser heeft geen native stem voor {language}. Gesproken antwoorden kunnen een andere beschikbare stem gebruiken, of u kunt het antwoord op het scherm lezen.",
-  "voiceGuideVoiceReady": "Er is een native stem beschikbaar voor {language}."
+  "voiceGuideVoiceReady": "Er is een native stem beschikbaar voor {language}.",
+  "voiceGuideMicPermissionDenied": "Microfoontoegang is geblokkeerd. Sta de microfoon toe voor ubertradies.site in uw browserinstellingen en tik opnieuw op de microfoon. U kunt ook op het opdrachtvak tikken en typen, of de microfoon van het telefoontoetsenbord gebruiken.",
+  "voiceGuideMicServiceBlocked": "Deze browser heeft spraakherkenning geblokkeerd. Open de site in Safari of Chrome, of tik op het opdrachtvak en typ. Op een telefoon kunt u ook de toetsenbordmicrofoon gebruiken.",
+  "voiceGuideMicAudioCapture": "De microfoon kon niet worden gebruikt. Controleer of geen andere app hem gebruikt en probeer het opnieuw. U kunt ook op het opdrachtvak tikken en typen, of de microfoon van het telefoontoetsenbord gebruiken.",
+  "voiceGuideMicNoSpeech": "Ik heb niets gehoord. Tik op de microfoon en spreek opnieuw, of typ een opdracht.",
+  "voiceGuideMicNetwork": "Spraakherkenning heeft een netwerkverbinding nodig. Controleer uw verbinding, probeer het opnieuw of typ een opdracht.",
+  "voiceGuideMicInsecure": "De microfoon werkt alleen via een beveiligde HTTPS-verbinding. Open https://ubertradies.site en probeer het opnieuw, of typ een opdracht.",
+  "voiceGuideMicStartFailed": "Luisteren kon niet starten. Tik opnieuw op de microfoon of typ een opdracht.",
+  "voiceGuideMicLanguage": "Spraakherkenning is voor deze taal niet beschikbaar in uw browser. Tik op het opdrachtvak en typ, of wijzig de taal en probeer het opnieuw.",
+  "voiceGuideKeyboardHint": "Tip: tik op het opdrachtvak en gebruik de microfoon van het telefoontoetsenbord om te dicteren."
 }

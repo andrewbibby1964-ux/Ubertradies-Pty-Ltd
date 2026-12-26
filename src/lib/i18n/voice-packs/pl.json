@@ -16,7 +16,7 @@
   "voiceGuideTypeLabel": "Wpisz polecenie",
   "voiceGuideTypePlaceholder": "Na przykład: znajdź hydraulika w Sydney",
   "voiceGuideTypeSubmit": "Idź",
-  "voiceGuideMicUnsupported": "Rozpoznawanie mowy nie jest dostępne w tej przeglądarce. Nadal możesz wpisać polecenie, a odpowiedzi głosowe mogą być odtwarzane.",
+  "voiceGuideMicUnsupported": "Rozpoznawanie mowy na żywo nie jest dostępne w tej przeglądarce. Dotknij pola polecenia i wpisz tekst albo użyj mikrofonu klawiatury telefonu. Możesz też otworzyć tę witrynę w Safari lub Chrome.",
   "voiceGuideExamples": "Wypróbuj jedno z tych",
   "voiceChipFindTradie": "Znajdź fachowca",
   "voiceChipPostJob": "Dodaj zlecenie",
@@ -45,5 +45,14 @@
   "voiceSpeakUnclear": "Nie zrozumiałem. Spróbuj Znajdź fachowca, Dodaj zlecenie, Zarejestruj się jako fachowiec, Alerty pracy, Ceny i płatności albo Jak to działa.",
   "voiceSpeakMicError": "Nie usłyszałem tego. Spróbuj ponownie albo wpisz polecenie.",
   "voiceGuideVoiceFallback": "Ta przeglądarka nie ma natywnego głosu dla {language}. Odpowiedzi mówione mogą użyć innego dostępnego głosu albo można przeczytać odpowiedź na ekranie.",
-  "voiceGuideVoiceReady": "Dla {language} jest dostępny natywny głos."
+  "voiceGuideVoiceReady": "Dla {language} jest dostępny natywny głos.",
+  "voiceGuideMicPermissionDenied": "Dostęp do mikrofonu jest zablokowany. Zezwól na mikrofon dla ubertradies.site w ustawieniach przeglądarki, a następnie ponownie dotknij mikrofonu. Możesz też dotknąć pola polecenia i wpisać tekst albo użyć mikrofonu klawiatury telefonu.",
+  "voiceGuideMicServiceBlocked": "Ta przeglądarka zablokowała rozpoznawanie mowy. Otwórz witrynę w Safari lub Chrome albo dotknij pola polecenia i wpisz tekst. Na telefonie możesz też użyć mikrofonu klawiatury.",
+  "voiceGuideMicAudioCapture": "Nie udało się użyć mikrofonu. Sprawdź, czy inna aplikacja go nie używa, i spróbuj ponownie. Możesz też dotknąć pola polecenia i wpisać tekst albo użyć mikrofonu klawiatury telefonu.",
+  "voiceGuideMicNoSpeech": "Nic nie usłyszałem. Dotknij mikrofonu i mów ponownie albo wpisz polecenie.",
+  "voiceGuideMicNetwork": "Rozpoznawanie mowy wymaga połączenia sieciowego. Sprawdź połączenie, spróbuj ponownie albo wpisz polecenie.",
+  "voiceGuideMicInsecure": "Mikrofon działa tylko przez bezpieczne połączenie HTTPS. Otwórz https://ubertradies.site i spróbuj ponownie albo wpisz polecenie.",
+  "voiceGuideMicStartFailed": "Nie udało się rozpocząć nasłuchiwania. Dotknij mikrofonu ponownie albo wpisz polecenie.",
+  "voiceGuideMicLanguage": "Rozpoznawanie mowy nie jest dostępne dla tego języka w Twojej przeglądarce. Dotknij pola polecenia i wpisz tekst albo zmień język i spróbuj ponownie.",
+  "voiceGuideKeyboardHint": "Wskazówka: dotknij pola polecenia i użyj mikrofonu klawiatury telefonu, aby dyktować."
 }

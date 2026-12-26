@@ -16,7 +16,7 @@
   "voiceGuideTypeLabel": "Mag-type ng utos",
   "voiceGuideTypePlaceholder": "Halimbawa: maghanap ng tubero sa Sydney",
   "voiceGuideTypeSubmit": "Magpatuloy",
-  "voiceGuideMicUnsupported": "Hindi available ang speech recognition sa browser na ito. Maaari ka pa ring mag-type ng utos, at maaari pa ring tumugtog ang sinasalitang sagot.",
+  "voiceGuideMicUnsupported": "Hindi available ang live speech recognition sa browser na ito. I-tap ang command box at mag-type, o gamitin ang mikropono ng keyboard ng telepono. Maaari mo ring buksan ang site na ito sa Safari o Chrome.",
   "voiceGuideExamples": "Subukan ang isa sa mga ito",
   "voiceChipFindTradie": "Maghanap ng tradie",
   "voiceChipPostJob": "Mag-post ng trabaho",
@@ -45,5 +45,14 @@
   "voiceSpeakUnclear": "Hindi ko naintindihan. Subukan ang Maghanap ng tradie, Mag-post ng trabaho, Magrehistro bilang tradie, Alerto sa trabaho, Presyo at bayad, o Paano ito gumagana.",
   "voiceSpeakMicError": "Hindi ko iyon narinig. Subukan ulit o mag-type ng utos.",
   "voiceGuideVoiceFallback": "Walang native na boses ang browser na ito para sa {language}. Maaaring gumamit ang mga sinasalitang sagot ng ibang available na boses, o mababasa mo ang sagot sa screen.",
-  "voiceGuideVoiceReady": "May available na native na boses para sa {language}."
+  "voiceGuideVoiceReady": "May available na native na boses para sa {language}.",
+  "voiceGuideMicPermissionDenied": "Naka-block ang access sa mikropono. Payagan ang mikropono para sa ubertradies.site sa settings ng browser, pagkatapos ay i-tap ulit ang mikropono. Maaari mo ring i-tap ang command box at mag-type, o gamitin ang mikropono ng keyboard ng telepono.",
+  "voiceGuideMicServiceBlocked": "Hinarang ng browser na ito ang speech recognition. Buksan ang site sa Safari o Chrome, o i-tap ang command box at mag-type. Sa telepono, maaari mo ring gamitin ang mikropono ng keyboard.",
+  "voiceGuideMicAudioCapture": "Hindi magamit ang mikropono. Tingnan kung walang ibang app na gumagamit nito, pagkatapos ay subukan ulit. Maaari mo ring i-tap ang command box at mag-type, o gamitin ang mikropono ng keyboard ng telepono.",
+  "voiceGuideMicNoSpeech": "Wala akong narinig. I-tap ang mikropono at magsalita ulit, o mag-type ng utos.",
+  "voiceGuideMicNetwork": "Kailangan ng speech recognition ng koneksyon sa network. Suriin ang koneksyon, subukan ulit, o mag-type ng utos.",
+  "voiceGuideMicInsecure": "Gumagana lang ang mikropono sa secure na HTTPS connection. Buksan ang https://ubertradies.site at subukan ulit, o mag-type ng utos.",
+  "voiceGuideMicStartFailed": "Hindi masimulan ang pakikinig. I-tap ulit ang mikropono, o mag-type ng utos.",
+  "voiceGuideMicLanguage": "Hindi available ang speech recognition para sa wikang ito sa iyong browser. I-tap ang command box at mag-type, o magpalit ng wika at subukan ulit.",
+  "voiceGuideKeyboardHint": "Tip: i-tap ang command box at gamitin ang mikropono ng keyboard ng telepono para magdikta."
 }

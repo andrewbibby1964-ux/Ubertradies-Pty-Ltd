@@ -16,7 +16,7 @@
   "voiceGuideTypeLabel": "输入指令",
   "voiceGuideTypePlaceholder": "例如：在悉尼查找水管工",
   "voiceGuideTypeSubmit": "前往",
-  "voiceGuideMicUnsupported": "此浏览器不支持语音识别。您仍可输入指令，语音回复仍可播放。",
+  "voiceGuideMicUnsupported": "此浏览器无法使用实时语音识别。请点按指令框并输入，或使用手机键盘上的麦克风。您也可以在 Safari 或 Chrome 中打开本网站。",
   "voiceGuideExamples": "试试这些指令",
   "voiceChipFindTradie": "查找技工",
   "voiceChipPostJob": "发布工作",
@@ -45,5 +45,14 @@
   "voiceSpeakUnclear": "我没有听清。请尝试查找技工、发布工作、注册成为技工、工作提醒、价格与付款，或如何运作。",
   "voiceSpeakMicError": "我没能听清。请再试一次或输入指令。",
   "voiceGuideVoiceFallback": "此浏览器没有 {language} 的本地语音。语音回复可能使用其他可用语音，或者您可以在屏幕上阅读回复。",
-  "voiceGuideVoiceReady": "{language} 有可用的本地语音。"
+  "voiceGuideVoiceReady": "{language} 有可用的本地语音。",
+  "voiceGuideMicPermissionDenied": "麦克风权限已被阻止。请在浏览器设置中允许 ubertradies.site 使用麦克风，然后再次点按麦克风。您也可以点按指令框并输入，或使用手机键盘上的麦克风。",
+  "voiceGuideMicServiceBlocked": "此浏览器阻止了语音识别。请在 Safari 或 Chrome 中打开本网站，或点按指令框并输入。在手机上也可以使用键盘麦克风。",
+  "voiceGuideMicAudioCapture": "无法使用麦克风。请确认没有其他应用正在占用麦克风，然后重试。您也可以点按指令框并输入，或使用手机键盘上的麦克风。",
+  "voiceGuideMicNoSpeech": "我没有听到声音。请点按麦克风并再次说话，或输入指令。",
+  "voiceGuideMicNetwork": "语音识别需要网络连接。请检查网络后重试，或输入指令。",
+  "voiceGuideMicInsecure": "麦克风仅在安全的 HTTPS 连接下可用。请打开 https://ubertradies.site 后重试，或输入指令。",
+  "voiceGuideMicStartFailed": "无法开始聆听。请再次点按麦克风，或输入指令。",
+  "voiceGuideMicLanguage": "您的浏览器不支持此语言的语音识别。请点按指令框并输入，或切换语言后重试。",
+  "voiceGuideKeyboardHint": "提示：点按指令框，并使用手机键盘上的麦克风进行听写。"
 }

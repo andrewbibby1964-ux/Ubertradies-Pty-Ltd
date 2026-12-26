@@ -16,7 +16,7 @@
   "voiceGuideTypeLabel": "Andika amri",
   "voiceGuideTypePlaceholder": "Kwa mfano: tafuta fundi bomba Sydney",
   "voiceGuideTypeSubmit": "Nenda",
-  "voiceGuideMicUnsupported": "Utambuzi wa usemi haupatikani kwenye kivinjari hiki. Bado unaweza kuandika amri, na majibu ya sauti yanaweza kuchezwa.",
+  "voiceGuideMicUnsupported": "Utambuzi wa moja kwa moja wa usemi haupatikani kwenye kivinjari hiki. Gusa kisanduku cha amri na uandike, au tumia kipaza sauti cha kibodi ya simu. Unaweza pia kufungua tovuti hii katika Safari au Chrome.",
   "voiceGuideExamples": "Jaribu mojawapo",
   "voiceChipFindTradie": "Tafuta fundi",
   "voiceChipPostJob": "Chapisha kazi",
@@ -45,5 +45,14 @@
   "voiceSpeakUnclear": "Sikuelewa. Jaribu Tafuta fundi, Chapisha kazi, Jisajili kama fundi, Arifa za kazi, Bei na malipo, au Jinsi inavyofanya kazi.",
   "voiceSpeakMicError": "Sikuweza kusikia. Tafadhali jaribu tena au andika amri.",
   "voiceGuideVoiceFallback": "Kivinjari hiki hakina sauti asilia ya {language}. Majibu yanayozungumzwa yanaweza kutumia sauti nyingine inayopatikana, au unaweza kusoma jibu kwenye skrini.",
-  "voiceGuideVoiceReady": "Sauti asilia inapatikana kwa {language}."
+  "voiceGuideVoiceReady": "Sauti asilia inapatikana kwa {language}.",
+  "voiceGuideMicPermissionDenied": "Ufikiaji wa kipaza sauti umezuiwa. Ruhusu kipaza sauti kwa ubertradies.site katika mipangilio ya kivinjari, kisha gusa kipaza sauti tena. Unaweza pia kugusa kisanduku cha amri na kuandika, au kutumia kipaza sauti cha kibodi ya simu.",
+  "voiceGuideMicServiceBlocked": "Kivinjari hiki kimezuia utambuzi wa usemi. Fungua tovuti katika Safari au Chrome, au gusa kisanduku cha amri na uandike. Kwenye simu, unaweza pia kutumia kipaza sauti cha kibodi.",
+  "voiceGuideMicAudioCapture": "Kipaza sauti hakikuweza kutumika. Hakikisha hakuna programu nyingine inayokitumia, kisha jaribu tena. Unaweza pia kugusa kisanduku cha amri na kuandika, au kutumia kipaza sauti cha kibodi ya simu.",
+  "voiceGuideMicNoSpeech": "Sikusikia chochote. Gusa kipaza sauti na uzungumze tena, au andika amri.",
+  "voiceGuideMicNetwork": "Utambuzi wa usemi unahitaji muunganisho wa mtandao. Angalia muunganisho wako, jaribu tena, au andika amri.",
+  "voiceGuideMicInsecure": "Kipaza sauti hufanya kazi tu kwenye muunganisho salama wa HTTPS. Fungua https://ubertradies.site na ujaribu tena, au andika amri.",
+  "voiceGuideMicStartFailed": "Kusikiliza hakukuweza kuanza. Gusa kipaza sauti tena, au andika amri.",
+  "voiceGuideMicLanguage": "Utambuzi wa usemi haupatikani kwa lugha hii kwenye kivinjari chako. Gusa kisanduku cha amri na uandike, au badilisha lugha na ujaribu tena.",
+  "voiceGuideKeyboardHint": "Kidokezo: gusa kisanduku cha amri na utumie kipaza sauti cha kibodi ya simu kuandika kwa sauti."
 }
