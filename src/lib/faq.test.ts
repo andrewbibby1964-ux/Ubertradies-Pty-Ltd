@@ -82,8 +82,10 @@ describe("FAQ page", () => {
     const queries = readFileSync(new URL("./queries.ts", import.meta.url), "utf8");
     for (const source of [ledger, alerts, queries]) {
       assert.match(source, /interval '12 months'/);
-      assert.doesNotMatch(source, /interval '31 days'/);
+      assert.match(source, /yearly-lite|YEARLY_LEAD_PACK/);
     }
+    assert.match(ledger, /LEGACY_LEAD_PACK_IDS/);
+    assert.match(ledger, /interval '31 days'/);
     assert.match(faqEn.faqPayPerLeadA, /10% off advertised pay-per-lead prices/);
     assert.match(faqEn.faqPayPerLeadA, /30-minute priority window/);
     assert.match(faqEn.faqCreditDecayA, /drops by 1 credit per day until it becomes a free lead/);

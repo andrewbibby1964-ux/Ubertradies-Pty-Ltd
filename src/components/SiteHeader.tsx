@@ -131,6 +131,11 @@ export function SiteHeader() {
             )}
           </div>
         </div>
+        {(!user || user.isDemo) && !authPage ? (
+          <div className="xl:hidden">
+            <DemoSwitcher currentRole={user?.role} />
+          </div>
+        ) : null}
         <div
           id="site-menu"
           className={`flex flex-col gap-2 md:flex-row md:items-center md:justify-between${authPage ? " hidden" : ""}${menuOpen ? "" : " max-xl:hidden"}`}
@@ -143,7 +148,11 @@ export function SiteHeader() {
             ))}
           </nav>
           <div className="flex flex-wrap items-center gap-2">
-            {(!user || user.isDemo) && !authPage ? <DemoSwitcher currentRole={user?.role} /> : null}
+            {(!user || user.isDemo) && !authPage ? (
+              <div className="hidden xl:block">
+                <DemoSwitcher currentRole={user?.role} />
+              </div>
+            ) : null}
             {!authPage ? <PartnersMenu /> : null}
           </div>
         </div>

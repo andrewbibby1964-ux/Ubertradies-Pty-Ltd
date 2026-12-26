@@ -3,7 +3,9 @@ import { describe, it } from "node:test";
 import {
   ADVERTISING_PLAN,
   CREDIT_PACKS,
-  MONTHLY_LEAD_PACKS,
+  YEARLY_LEAD_PACKS,
+  canonicalCreditPackId,
+  isCheckoutProductId,
   FEE_TIERS,
   advertisingAmountCents,
   formatCreditMoney,
@@ -36,23 +38,32 @@ describe("Credit packs and fee tiers", () => {
         ["pro", 20, 70, "credit"],
         ["business", 50, 150, "credit"],
         ["enterprise", 200, 500, "credit"],
-        ["monthly-lite", 55, 33, "monthly"],
-        ["monthly-starter", 155, 88, "monthly"],
-        ["monthly-advanced", 310, 220, "monthly"],
-        ["monthly-premium", 595, 440, "monthly"],
-        ["monthly-platinum", 850, 660, "monthly"],
+        ["yearly-lite", 55, 33, "yearly"],
+        ["yearly-starter", 155, 88, "yearly"],
+        ["yearly-advanced", 310, 220, "yearly"],
+        ["yearly-premium", 595, 440, "yearly"],
+        ["yearly-platinum", 850, 660, "yearly"],
       ],
     );
     assert.deepEqual(
-      MONTHLY_LEAD_PACKS.map((pack) => [pack.id, pack.amountExGst, pack.credits, pack.unlimitedPostcodes]),
+      YEARLY_LEAD_PACKS.map((pack) => [pack.id, pack.amountExGst, pack.credits, pack.unlimitedPostcodes, pack.durationMonths]),
       [
-        ["monthly-lite", 30, 55, true],
-        ["monthly-starter", 80, 155, true],
-        ["monthly-advanced", 200, 310, true],
-        ["monthly-premium", 400, 595, true],
-        ["monthly-platinum", 600, 850, true],
+        ["yearly-lite", 30, 55, true, 12],
+        ["yearly-starter", 80, 155, true, 12],
+        ["yearly-advanced", 200, 310, true, 12],
+        ["yearly-premium", 400, 595, true, 12],
+        ["yearly-platinum", 600, 850, true, 12],
       ],
     );
+    for (const pack of YEARLY_LEAD_PACKS) {
+      assert.doesNotMatch(pack.id, /monthly/i);
+      assert.doesNotMatch(pack.name, /month/i);
+      assert.equal(pack.group, "yearly");
+      assert.equal(pack.durationMonths, 12);
+    }
+    assert.equal(canonicalCreditPackId("monthly-lite"), "yearly-lite");
+    assert.equal(isCheckoutProductId("monthly-lite"), true);
+    assert.equal(isCheckoutProductId("yearly-platinum"), true);
     assert.equal(packAmountCents(CREDIT_PACKS.find((pack) => pack.id === "starter")!), 500);
     assert.equal(packAmountCents(CREDIT_PACKS.find((pack) => pack.id === "lead")!), 1000);
     assert.equal(formatCreditMoney(5, "AUD"), "$5");

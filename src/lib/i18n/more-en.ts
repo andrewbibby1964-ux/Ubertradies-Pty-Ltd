@@ -623,18 +623,18 @@ export const moreEn = {
   pricingPayPerLeadBody:
     "Pay Per Lead is also available. Current fees, quote packs, and credit packs are listed on the Fees & credits page.",
   pricingOpenFees: "See current fees and credit packs",
-  monthlyPacksTitle: "Yearly lead credit packs",
-  monthlyPacksLead:
-    "Uber Tradies yearly lead credit packs. Prices are in Australian dollars plus GST. Each pack includes the stated lead credits for one year and unlimited postcodes, so providers can work in any postcode.",
-  monthlyPackLite: "Lite",
-  monthlyPackStarter: "Starter",
-  monthlyPackAdvanced: "Advanced",
-  monthlyPackPremium: "Premium",
-  monthlyPackPlatinum: "Platinum",
-  monthlyPackPrice: "A${price} + GST / year",
-  monthlyPackCheckout: "{price} including GST",
-  monthlyPackCredits: "{credits} lead credits",
-  monthlyPackUnlimitedPostcodes: "Unlimited postcodes (any postcode)",
+  yearlyPacksTitle: "Yearly lead credit packs",
+  yearlyPacksLead:
+    "Uber Tradies yearly lead credit packs. Prices are in Australian dollars plus GST. Each pack includes the stated lead credits for 12 months and unlimited postcodes, so providers can work in any postcode.",
+  yearlyPackLite: "Lite",
+  yearlyPackStarter: "Starter",
+  yearlyPackAdvanced: "Advanced",
+  yearlyPackPremium: "Premium",
+  yearlyPackPlatinum: "Platinum",
+  yearlyPackPrice: "A${price} + GST / year",
+  yearlyPackCheckout: "{price} including GST",
+  yearlyPackCredits: "{credits} lead credits",
+  yearlyPackUnlimitedPostcodes: "Unlimited postcodes (any postcode)",
   quotePriorityNote:
     "Priority is given to quotes from providers who hold a lead credit pack, including the Annual Unlimited Lead Pack and yearly Lite, Starter, Advanced, Premium, and Platinum packs.",
   leadPackBuyerDiscountNote:

@@ -341,8 +341,8 @@ export function BenchmarksHub() {
             <h3 className="text-2xl">{t("benchmarksUberTradiesPricing")}</h3>
             <ul className="muted mt-3 grid gap-2 leading-7">
               <li>
-                {UBER_TRADIES_PUBLISHED_PRICING.monthlyFrom} – {UBER_TRADIES_PUBLISHED_PRICING.monthlyTo}; unlimited
-                postcodes.
+                Yearly lead credit packs from {UBER_TRADIES_PUBLISHED_PRICING.yearlyFrom} –{" "}
+                {UBER_TRADIES_PUBLISHED_PRICING.yearlyTo}; unlimited postcodes.
               </li>
               <li>Annual Unlimited Lead Pack: {UBER_TRADIES_PUBLISHED_PRICING.annualUnlimited}.</li>
               <li>

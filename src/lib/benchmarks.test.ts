@@ -76,6 +76,11 @@ describe("Australian tradie benchmarks hub", () => {
     assert.equal(AFTER_HOURS_BENCHMARKS.afterHours, "1.5× standard rate");
     assert.equal(TRADITIONAL_SHARED_LEAD_PLATFORMS.membership, "$139–$649/month + GST membership");
     assert.equal(UBER_TRADIES_PUBLISHED_PRICING.annualUnlimited, "A$1,200 + GST / 12 months");
+    assert.equal(UBER_TRADIES_PUBLISHED_PRICING.yearlyFrom, "A$30 + GST / year (Lite, 55 credits)");
+    assert.equal(UBER_TRADIES_PUBLISHED_PRICING.yearlyTo, "A$600 + GST / year (Platinum, 850 credits)");
+    assert.match(benchmarksEn.benchmarksFaq4A, /yearly lead credit packs from A\$30 \+ GST\/year up to A\$600 \+ GST\/year/);
+    assert.doesNotMatch(benchmarksEn.benchmarksFaq4A, /monthly/i);
+    assert.match(benchmarksEn.benchmarksFaq3A, /\$139–\$649\/month \+ GST/);
     assert.equal(RATE_INDEX_TRADES.find((trade) => trade.id === "electrician")?.typicalHourly, "$115");
     assert.equal(CITY_RATE_ROWS.find((row) => row.tradeId === "cleaner")?.rates.Sydney, "$62.40");
     assert.equal(PRICING_TIER_TRADES.find((trade) => trade.id === "tiler")?.premium, "$110–$150+/sqm");
