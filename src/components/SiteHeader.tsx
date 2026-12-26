@@ -51,6 +51,7 @@ export function SiteHeader() {
     };
   }, [pathname]);
 
+  const tradieViewer = user?.role === "tradie" || user?.role === "admin";
   const links = [
     { href: "/tradies", label: t("navFindProviders") },
     { href: "/jobs", label: t("openJobs") },
@@ -58,12 +59,12 @@ export function SiteHeader() {
     { href: "/categories", label: t("navCategories") },
     { href: "/how-it-works", label: t("navHowItWorks") },
     { href: "/faq", label: t("navFaq") },
-    { href: "/benchmarks", label: t("navBenchmarks") },
+    ...(tradieViewer ? [{ href: "/benchmarks", label: t("navBenchmarks") }] : []),
     { href: "/safety", label: t("navSafety") },
     { href: "/readiness", label: t("navReadiness") },
     { href: "/pathways", label: t("navPathways") },
     { href: "/secretary", label: t("navSecretary") },
-    { href: "/payments", label: t("navCredits") },
+    ...(tradieViewer ? [{ href: "/payments", label: t("navCredits") }] : []),
     { href: "/recommendations", label: t("navRecommendations") },
   ];
 
@@ -113,6 +114,12 @@ export function SiteHeader() {
               </>
             ) : (
               <>
+                <Link
+                  href="/login?next=/payments"
+                  className="btn btn-ghost !py-2 !px-2.5 sm:!px-3 text-sm whitespace-nowrap"
+                >
+                  {t("navTradieSignIn")}
+                </Link>
                 <Link
                   href="/login"
                   className={`btn btn-ghost !py-2 !px-2.5 sm:!px-3 text-sm whitespace-nowrap${pathname === "/login" ? " is-active" : ""}`}

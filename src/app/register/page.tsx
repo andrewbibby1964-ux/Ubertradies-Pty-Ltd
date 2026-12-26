@@ -92,7 +92,7 @@ function RegisterForm() {
       <p className="muted mt-1 hidden sm:mt-2 sm:block text-sm sm:text-base">{t("joinLead")}</p>
       <p className="muted mt-2 text-sm leading-6">{t("joinComplianceNote")}</p>
       <div className="mt-4 grid gap-3">
-        <PricingChoice compact />
+        {role !== "customer" ? <PricingChoice compact /> : null}
         <ComplianceCheckNotice />
         <VerifyScopeSummary />
       </div>

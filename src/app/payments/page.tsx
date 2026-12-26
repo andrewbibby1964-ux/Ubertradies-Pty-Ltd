@@ -5,20 +5,56 @@ import { T } from "@/components/T";
 import { UponPledgeNotice } from "@/components/UponPledgeNotice";
 import { PricingChoice } from "@/components/PricingChoice";
 import { ComplianceCheckNotice } from "@/components/ComplianceCheckNotice";
+import { TradiePricingPrompt } from "@/components/TradiePricingPrompt";
 import { OPERATOR } from "@/lib/entity";
 import { stripeConfigured, stripeWebhookConfigured } from "@/lib/stripe";
 import { pageMetadata } from "@/lib/seo";
+import { getCurrentUser } from "@/lib/auth";
+import { canViewTradiePricing } from "@/lib/tradie-access";
 
 export const metadata = pageMetadata({
-  title: "Business advertising, pay per lead, and credit packs",
+  title: "Fees and credits",
   description:
-    "Providers can choose the Annual Unlimited Lead Pack at $1,200 + GST for 12 months, a yearly lead credit pack, or pay per lead. New leads go first to lead-credit-pack holders for 30 minutes. Stripe supports any currency with daily exchange-rate conversion.",
+    "Sign in to manage Uber Tradies platform credits. Tradie pricing and lead packs are available after you sign in as a tradie. Operated by UBERTRADIES PTY LTD.",
   path: "/payments",
 });
 
-export default function PaymentsPage() {
+export default async function PaymentsPage() {
+  const user = await getCurrentUser();
+  const tradieViewer = canViewTradiePricing(user);
+  const customerViewer = user?.role === "customer";
   const ready = stripeConfigured();
   const webhookReady = stripeWebhookConfigured();
+
+  if (!tradieViewer && !customerViewer) {
+    return (
+      <div className="shell py-10 max-w-3xl">
+        <TradiePricingPrompt />
+      </div>
+    );
+  }
+
+  if (customerViewer) {
+    return (
+      <div className="shell py-10 max-w-5xl">
+        <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Credits", path: "/payments" }]} />
+        <h1 className="text-4xl">
+          <T k="customerCreditsTitle" />
+        </h1>
+        <p className="muted mt-3 leading-7">
+          <T k="customerCreditsLead" />
+        </p>
+        <UponPledgeNotice k="uponCreditsNote" />
+        <div className="mt-6">
+          <CreditsHub stripeReady={ready} webhookReady={webhookReady} customerOnly />
+        </div>
+        <p className="muted mt-6 leading-7">
+          <T k="seeTermsPrivacy" /> <a href="/terms"><T k="termsOfUse" /></a> · <a href="/privacy"><T k="privacyPolicy" /></a>
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="shell py-10 max-w-5xl">
       <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Credits", path: "/payments" }]} />

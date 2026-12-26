@@ -649,5 +649,13 @@
   "foundingJobsTitle": "이 지역에는 아직 열린 작업이 없습니다",
   "foundingJobsLead": "면허 있는 트레이디나 전문가가 필요하신가요? 작업을 게시하고 매칭받으세요",
   "foundingJobsCta": "작업 게시",
-  "foundingCountsNote": "실제 사업체가 등록하고 실제 고객이 작업을 게시하기 전까지 실시간 수치는 0입니다. 창립 트레이디는 지금 가입할 수 있습니다."
+  "foundingCountsNote": "실제 사업체가 등록하고 실제 고객이 작업을 게시하기 전까지 실시간 수치는 0입니다. 창립 트레이디는 지금 가입할 수 있습니다.",
+  "navTradieSignIn": "트레이디 로그인 / 등록",
+  "tradiePricingGateTitle": "트레이디 요금 및 리드 팩",
+  "tradiePricingGateLead": "트레이디 요금과 리드 팩을 보려면 트레이디로 로그인하거나 등록하세요.",
+  "tradiePricingGateSignIn": "트레이디 로그인",
+  "tradiePricingGateRegister": "트레이디로 등록",
+  "bannerBodyPublic": "모든 도시와 지역에서 현지 직종, 노동, 교육 및 전문 서비스를 찾거나 전 세계 국제 및 국경 간 작업을 게시하세요. 견적은 작업 통화를 사용합니다.",
+  "customerCreditsTitle": "고객 크레딧",
+  "customerCreditsLead": "실시간 작업을 게시하거나 연락을 요청하려면 크레딧을 구매하세요. 트레이디 리드 팩, 리드당 요금 및 광고 도구는 트레이디로 로그인한 후 이용할 수 있습니다."
 }

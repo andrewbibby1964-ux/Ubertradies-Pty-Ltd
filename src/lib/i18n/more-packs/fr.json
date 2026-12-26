@@ -649,5 +649,13 @@
   "foundingJobsTitle": "Aucun travail ouvert dans cette zone pour le moment",
   "foundingJobsLead": "Besoin d’un artisan ou d’un spécialiste agréé ? Publiez votre travail et soyez mis en relation",
   "foundingJobsCta": "Publiez votre travail",
-  "foundingCountsNote": "Les totaux en direct restent à zéro tant que de vraies entreprises ne s’inscrivent pas et que de vrais clients ne publient pas de travaux. Les prestataires fondateurs peuvent s’inscrire maintenant."
+  "foundingCountsNote": "Les totaux en direct restent à zéro tant que de vraies entreprises ne s’inscrivent pas et que de vrais clients ne publient pas de travaux. Les prestataires fondateurs peuvent s’inscrire maintenant.",
+  "navTradieSignIn": "Connexion / inscription prestataire",
+  "tradiePricingGateTitle": "Tarifs et packs de prospects pour prestataires",
+  "tradiePricingGateLead": "Connectez-vous ou inscrivez-vous en tant que prestataire pour voir les tarifs et les packs de prospects.",
+  "tradiePricingGateSignIn": "Connexion prestataire",
+  "tradiePricingGateRegister": "S'inscrire comme prestataire",
+  "bannerBodyPublic": "Trouvez des métiers, de la main-d'œuvre, de la formation et des services professionnels locaux dans chaque ville et région, ou publiez un travail international et transfrontalier dans le monde entier. Les devis utilisent la devise du travail.",
+  "customerCreditsTitle": "Crédits client",
+  "customerCreditsLead": "Achetez des crédits pour publier un travail en direct ou demander un contact. Les packs de prospects, les tarifs au prospect et les outils publicitaires sont disponibles après connexion en tant que prestataire."
 }

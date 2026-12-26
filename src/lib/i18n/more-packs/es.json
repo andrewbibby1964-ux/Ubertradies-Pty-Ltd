@@ -649,5 +649,13 @@
   "foundingJobsTitle": "Aún no hay trabajos abiertos en esta zona",
   "foundingJobsLead": "¿Necesita un tradie o especialista con licencia? Publique su trabajo y reciba coincidencias",
   "foundingJobsCta": "Publique su trabajo",
-  "foundingCountsNote": "Los recuentos en vivo son cero hasta que se registren negocios reales y clientes reales publiquen trabajos. Los tradies fundadores pueden unirse ahora."
+  "foundingCountsNote": "Los recuentos en vivo son cero hasta que se registren negocios reales y clientes reales publiquen trabajos. Los tradies fundadores pueden unirse ahora.",
+  "navTradieSignIn": "Inicio de sesión / registro de tradie",
+  "tradiePricingGateTitle": "Precios y paquetes de contactos para tradies",
+  "tradiePricingGateLead": "Inicie sesión o regístrese como tradie para ver los precios y paquetes de contactos.",
+  "tradiePricingGateSignIn": "Iniciar sesión como tradie",
+  "tradiePricingGateRegister": "Registrarse como tradie",
+  "bannerBodyPublic": "Encuentre oficios, mano de obra, formación y servicios profesionales locales en cada ciudad y región, o publique trabajo internacional y transfronterizo en todo el mundo. Los presupuestos usan la moneda del trabajo.",
+  "customerCreditsTitle": "Créditos de cliente",
+  "customerCreditsLead": "Compre créditos para publicar un trabajo en vivo o solicitar contacto. Los paquetes de contactos para tradies, las tarifas de pago por contacto y las herramientas de publicidad están disponibles después de iniciar sesión como tradie."
 }

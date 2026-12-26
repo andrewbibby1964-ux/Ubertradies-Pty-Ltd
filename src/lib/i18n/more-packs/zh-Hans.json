@@ -649,5 +649,13 @@
   "foundingJobsTitle": "该地区暂无开放工作",
   "foundingJobsLead": "需要持证技工或专家？发布您的工作并获得匹配",
   "foundingJobsCta": "发布您的工作",
-  "foundingCountsNote": "在真实企业注册、真实客户发布工作之前，实时计数为零。创始技工现在即可加入。"
+  "foundingCountsNote": "在真实企业注册、真实客户发布工作之前，实时计数为零。创始技工现在即可加入。",
+  "navTradieSignIn": "技工登录 / 注册",
+  "tradiePricingGateTitle": "技工定价与线索包",
+  "tradiePricingGateLead": "请以技工身份登录或注册，以查看技工定价和线索包。",
+  "tradiePricingGateSignIn": "技工登录",
+  "tradiePricingGateRegister": "注册为技工",
+  "bannerBodyPublic": "在每个城市和地区寻找本地工种、劳务、培训和专业服务，或在全球发布国际与跨境工作。报价使用工作所用货币。",
+  "customerCreditsTitle": "客户积分",
+  "customerCreditsLead": "购买积分以发布实时工作或请求联系。技工线索包、按线索付费价格和广告工具需在以技工身份登录后查看。"
 }

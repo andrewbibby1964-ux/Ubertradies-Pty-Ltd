@@ -4,7 +4,7 @@ import { LOCALES } from "./i18n/locales";
 import { moreEn } from "./i18n/more-en";
 import { benchmarksEn } from "./i18n/benchmarks-en";
 import { faqEn } from "./i18n/faq-en";
-import { FAQ_ITEMS } from "./faq";
+import { FAQ_ITEMS, faqItemsForViewer } from "./faq";
 
 export const SITE_URL = "https://ubertradies.site";
 export const SITE_NAME = "Uber Tradies";
@@ -358,7 +358,8 @@ export function contactPageJsonLd() {
   };
 }
 
-export function faqPageJsonLd() {
+export function faqPageJsonLd(showTradiePricing = false) {
+  const items = showTradiePricing ? FAQ_ITEMS : faqItemsForViewer(false);
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -368,7 +369,7 @@ export function faqPageJsonLd() {
         "@id": `${SITE_URL}/faq#webpage`,
         name: faqEn.faqPageTitle,
         url: `${SITE_URL}/faq`,
-        description: faqEn.faqPageLead,
+        description: showTradiePricing ? faqEn.faqPageLead : faqEn.faqPageLeadPublic,
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@id": `${SITE_URL}/#organization` },
         inLanguage: HTML_LANGUAGES,
@@ -378,7 +379,7 @@ export function faqPageJsonLd() {
         "@type": "FAQPage",
         "@id": `${SITE_URL}/faq#faq`,
         url: `${SITE_URL}/faq`,
-        mainEntity: FAQ_ITEMS.map((item) => ({
+        mainEntity: items.map((item) => ({
           "@type": "Question",
           name: faqEn[item.questionKey],
           acceptedAnswer: {

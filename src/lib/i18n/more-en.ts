@@ -732,6 +732,16 @@ export const moreEn = {
   foundingJobsLead: "Need a licensed tradie or specialist? Post your job and get matched",
   foundingJobsCta: "Post your job",
   foundingCountsNote: "Live counts are zero until real businesses register and real customers post jobs. Founding tradies can join now.",
+  navTradieSignIn: "Tradie Sign In / Register",
+  tradiePricingGateTitle: "Tradie pricing and lead packs",
+  tradiePricingGateLead: "Sign in or register as a tradie to view tradie pricing and lead packs.",
+  tradiePricingGateSignIn: "Tradie sign in",
+  tradiePricingGateRegister: "Register as a tradie",
+  bannerBodyPublic:
+    "Find local trades, labour, training, and professional services in every city and region, or post international and cross-border work worldwide. Quotes use the job currency.",
+  customerCreditsTitle: "Customer credits",
+  customerCreditsLead:
+    "Buy credits to post a live job or request contact. Tradie lead packs, pay-per-lead rates, and advertising tools are available after you sign in as a tradie.",
 } as const;
 
 export type MoreMessageKey = keyof typeof moreEn;

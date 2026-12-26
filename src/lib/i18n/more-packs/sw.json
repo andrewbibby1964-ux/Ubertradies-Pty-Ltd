@@ -649,5 +649,13 @@
   "foundingJobsTitle": "Bado hakuna kazi zilizo wazi katika eneo hili",
   "foundingJobsLead": "Unahitaji fundi au mtaalamu aliye na leseni? Chapisha kazi yako upate mechi",
   "foundingJobsCta": "Chapisha kazi yako",
-  "foundingCountsNote": "Hesabu hai hubaki sifuri hadi biashara halisi zijisajili na wateja halisi wachapishe kazi. Mafundi waanzilishi wanaweza kujiunga sasa."
+  "foundingCountsNote": "Hesabu hai hubaki sifuri hadi biashara halisi zijisajili na wateja halisi wachapishe kazi. Mafundi waanzilishi wanaweza kujiunga sasa.",
+  "navTradieSignIn": "Ingia / jisajili kama fundi",
+  "tradiePricingGateTitle": "Bei na vifurushi vya lead kwa mafundi",
+  "tradiePricingGateLead": "Ingia au jisajili kama fundi ili kuona bei na vifurushi vya lead.",
+  "tradiePricingGateSignIn": "Ingia kama fundi",
+  "tradiePricingGateRegister": "Jisajili kama fundi",
+  "bannerBodyPublic": "Tafuta kazi za ufundi, nguvu kazi, mafunzo na huduma za kitaalamu katika kila jiji na eneo, au chapisha kazi za kimataifa na kuvuka mipaka duniani kote. Nukuu hutumia sarafu ya kazi.",
+  "customerCreditsTitle": "Mikopo ya mteja",
+  "customerCreditsLead": "Nunua mikopo ili kuchapisha kazi hai au kuomba mawasiliano. Vifurushi vya lead, bei kwa kila lead na zana za matangazo vinapatikana baada ya kuingia kama fundi."
 }

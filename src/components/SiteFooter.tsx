@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { OPERATOR } from "@/lib/entity";
 import { OfficialContacts } from "./OfficialContacts";
 import { ShareUberTradies } from "./ShareUberTradies";
@@ -8,6 +9,28 @@ import { useI18n } from "./I18nProvider";
 
 export function SiteFooter() {
   const { t } = useI18n();
+  const [tradieViewer, setTradieViewer] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function load() {
+      try {
+        const res = await fetch("/api/auth/me");
+        const data = await res.json();
+        if (cancelled) return;
+        setTradieViewer(data.user?.role === "tradie" || data.user?.role === "admin");
+      } catch {
+        if (!cancelled) setTradieViewer(false);
+      }
+    }
+    load();
+    window.addEventListener("ut-demo-switched", load);
+    return () => {
+      cancelled = true;
+      window.removeEventListener("ut-demo-switched", load);
+    };
+  }, []);
+
   return (
     <footer className="mt-16 border-t border-[var(--line)] bg-[var(--sand)]">
       <div className="shell py-10 grid gap-8 md:grid-cols-3">
@@ -31,13 +54,13 @@ export function SiteFooter() {
           <Link href="/jobs">{t("openJobs")}</Link>
           <Link href="/markets">{t("navMarkets")}</Link>
           <Link href="/categories">{t("footerDirectory")}</Link>
-          <Link href="/advertise">{t("footerAdvertise")}</Link>
+          {tradieViewer ? <Link href="/advertise">{t("footerAdvertise")}</Link> : null}
           <Link href="/promote">{t("footerPromote")}</Link>
           <Link href="/trades">{t("seoTradeGuides")}</Link>
           <Link href="/regions">{t("seoRegionGuides")}</Link>
           <Link href="/how-it-works">{t("navHowItWorks")}</Link>
           <Link href="/faq">{t("navFaq")}</Link>
-          <Link href="/benchmarks">{t("navBenchmarks")}</Link>
+          {tradieViewer ? <Link href="/benchmarks">{t("navBenchmarks")}</Link> : null}
           <Link href="/safety">{t("footerSafety")}</Link>
           <Link href="/readiness">{t("trustTitle")}</Link>
           <Link href="/pathways">{t("navPathways")}</Link>
@@ -47,7 +70,7 @@ export function SiteFooter() {
           <Link href="/building-contracts">{t("footerContracts")}</Link>
           <Link href="/insurance">{t("footerInsurance")}</Link>
           <Link href="/finance">{t("footerFinance")}</Link>
-          <Link href="/payments">{t("navCredits")}</Link>
+          {tradieViewer ? <Link href="/payments">{t("navCredits")}</Link> : null}
           <Link href="/upon">{t("uponFooterLink")}</Link>
           <Link href="/recommendations">{t("navRecommendations")}</Link>
           <Link href="/launch-status">{t("footerLaunch")}</Link>

@@ -29,8 +29,9 @@ const ONE_STOP = [
   { href: "/insurance", title: "oneStopInsuranceTitle", body: "oneStopInsuranceBody" },
 ] as const;
 
-export function StartingGate() {
+export function StartingGate({ showTradiePaths = true }: { showTradiePaths?: boolean }) {
   const { t } = useI18n();
+  const choices = showTradiePaths ? CHOICES : CHOICES.filter((item) => item.href === "/tradies");
   return (
     <section className="shell py-8" id="starting-gate" aria-labelledby="starting-gate-heading">
       <div className="flex flex-wrap gap-2">
@@ -44,7 +45,7 @@ export function StartingGate() {
       <div className="mt-5" id="pathway-guide">
         <h3 className="text-2xl">{t("guideTitle")}</h3>
         <p className="muted mt-2 max-w-3xl leading-7">{t("guideLead")}</p>
-        <div className="mt-4 grid gap-3 md:grid-cols-2">
+        <div className={`mt-4 grid gap-3${showTradiePaths ? " md:grid-cols-2" : ""}`}>
           <article className="card p-5">
             <h4 className="text-xl">{t("guideNeedWorkersTitle")}</h4>
             <p className="muted text-sm mt-2 leading-6">{t("guideNeedWorkersBody")}</p>
@@ -55,16 +56,18 @@ export function StartingGate() {
               <li>{t("guideWorkersStep4")}</li>
             </ol>
           </article>
-          <article className="card p-5">
-            <h4 className="text-xl">{t("guideNeedWorkTitle")}</h4>
-            <p className="muted text-sm mt-2 leading-6">{t("guideNeedWorkBody")}</p>
-            <ol className="mt-3 grid list-decimal gap-2 pl-5 text-sm leading-6">
-              <li>{t("guideWorkStep1")}</li>
-              <li>{t("guideWorkStep2")}</li>
-              <li>{t("guideWorkStep3")}</li>
-              <li>{t("guideWorkStep4")}</li>
-            </ol>
-          </article>
+          {showTradiePaths ? (
+            <article className="card p-5">
+              <h4 className="text-xl">{t("guideNeedWorkTitle")}</h4>
+              <p className="muted text-sm mt-2 leading-6">{t("guideNeedWorkBody")}</p>
+              <ol className="mt-3 grid list-decimal gap-2 pl-5 text-sm leading-6">
+                <li>{t("guideWorkStep1")}</li>
+                <li>{t("guideWorkStep2")}</li>
+                <li>{t("guideWorkStep3")}</li>
+                <li>{t("guideWorkStep4")}</li>
+              </ol>
+            </article>
+          ) : null}
         </div>
         <p className="notice mt-4 leading-7">{t("guideNextBody")}</p>
         <div className="mt-4 flex flex-wrap gap-3">
@@ -101,7 +104,7 @@ export function StartingGate() {
         <h3 className="text-2xl">{t("choiceTitle")}</h3>
         <p className="muted mt-2 max-w-3xl leading-7">{t("choiceLead")}</p>
         <div className="grid-cards mt-4">
-          {CHOICES.map((item) => (
+          {choices.map((item) => (
             <Link key={item.title} href={item.href} className="card p-5 no-underline">
               <h4 className="text-xl">{t(item.title)}</h4>
               <p className="muted text-sm mt-2 leading-6">{t(item.body)}</p>
@@ -111,20 +114,22 @@ export function StartingGate() {
         </div>
       </div>
 
-      <div className="mt-6 grid gap-4 md:grid-cols-2">
+      <div className={`mt-6 grid gap-4${showTradiePaths ? " md:grid-cols-2" : ""}`}>
         <a href="#need-workers" className="card panel-forest p-6 no-underline">
           <h3 className="text-2xl">{t("needWorkersTitle")}</h3>
           <p className="mt-2 leading-7 opacity-90">{t("needWorkersBody")}</p>
           <p className="mt-4 text-sm font-semibold">{t("heroOpenGate")}</p>
         </a>
-        <a href="#need-work" className="card p-6 no-underline">
-          <h3 className="text-2xl">{t("needWorkTitle")}</h3>
-          <p className="muted mt-2 leading-7">{t("needWorkBody")}</p>
-          <p className="mt-4 text-sm font-semibold text-[var(--forest)]">{t("heroOpenGate")}</p>
-        </a>
+        {showTradiePaths ? (
+          <a href="#need-work" className="card p-6 no-underline">
+            <h3 className="text-2xl">{t("needWorkTitle")}</h3>
+            <p className="muted mt-2 leading-7">{t("needWorkBody")}</p>
+            <p className="mt-4 text-sm font-semibold text-[var(--forest)]">{t("heroOpenGate")}</p>
+          </a>
+        ) : null}
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+      <div className={`mt-8 grid gap-6${showTradiePaths ? " lg:grid-cols-2" : ""}`}>
         <div id="need-workers">
           <h3 className="text-2xl">{t("needWorkersTitle")}</h3>
           <p className="muted mt-2 leading-7">{t("needWorkersBody")}</p>
@@ -138,19 +143,21 @@ export function StartingGate() {
             ))}
           </div>
         </div>
-        <div id="need-work">
-          <h3 className="text-2xl">{t("needWorkTitle")}</h3>
-          <p className="muted mt-2 leading-7">{t("needWorkBody")}</p>
-          <div className="mt-4 grid gap-3">
-            {NEED_WORK.map((item) => (
-              <Link key={item.href} href={item.href} className="card p-5 no-underline">
-                <h4 className="text-xl">{t(item.title)}</h4>
-                <p className="muted text-sm mt-2 leading-6">{t(item.body)}</p>
-                <p className="mt-3 text-sm font-semibold text-[var(--forest)]">{t(item.cta)}</p>
-              </Link>
-            ))}
+        {showTradiePaths ? (
+          <div id="need-work">
+            <h3 className="text-2xl">{t("needWorkTitle")}</h3>
+            <p className="muted mt-2 leading-7">{t("needWorkBody")}</p>
+            <div className="mt-4 grid gap-3">
+              {NEED_WORK.map((item) => (
+                <Link key={item.href} href={item.href} className="card p-5 no-underline">
+                  <h4 className="text-xl">{t(item.title)}</h4>
+                  <p className="muted text-sm mt-2 leading-6">{t(item.body)}</p>
+                  <p className="mt-3 text-sm font-semibold text-[var(--forest)]">{t(item.cta)}</p>
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
+        ) : null}
       </div>
 
       <div className="mt-8">

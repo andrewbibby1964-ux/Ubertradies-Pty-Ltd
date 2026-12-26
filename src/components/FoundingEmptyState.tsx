@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { T } from "@/components/T";
+import { getCurrentUser } from "@/lib/auth";
+import { canViewTradiePricing } from "@/lib/tradie-access";
 
-export function FoundingTradiesEmpty({ compact = false }: { compact?: boolean }) {
+export async function FoundingTradiesEmpty({ compact = false }: { compact?: boolean }) {
+  const showTradiePricing = canViewTradiePricing(await getCurrentUser());
   return (
     <div className="notice grid gap-3">
       <h2 className={compact ? "text-2xl" : "text-3xl"}>
@@ -17,9 +20,15 @@ export function FoundingTradiesEmpty({ compact = false }: { compact?: boolean })
         <Link href="/categories" className="btn btn-ghost">
           <T k="fullDirectory" />
         </Link>
-        <Link href="/benchmarks" className="btn btn-ghost">
-          <T k="navBenchmarks" />
-        </Link>
+        {showTradiePricing ? (
+          <Link href="/benchmarks" className="btn btn-ghost">
+            <T k="navBenchmarks" />
+          </Link>
+        ) : (
+          <Link href="/login?next=/payments" className="btn btn-ghost">
+            <T k="navTradieSignIn" />
+          </Link>
+        )}
       </div>
     </div>
   );

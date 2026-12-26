@@ -3,18 +3,21 @@ import { FaqBoard } from "@/components/FaqBoard";
 import { JsonLd } from "@/components/JsonLd";
 import { T } from "@/components/T";
 import { faqPageJsonLd, pageMetadata } from "@/lib/seo";
+import { getCurrentUser } from "@/lib/auth";
+import { canViewTradiePricing } from "@/lib/tradie-access";
 
 export const metadata = pageMetadata({
   title: "Frequently asked questions",
   description:
-    "Answers about posting jobs, quotes and SMS or email updates, verification, genuine recommendations, the 24-language Voice Guide, yearly lead credit packs, pay per lead, UPON, and official UBERTRADIES PTY LTD contacts.",
+    "Answers about posting jobs, quotes and SMS or email updates, verification, genuine recommendations, the 24-language Voice Guide, UPON, and official UBERTRADIES PTY LTD contacts.",
   path: "/faq",
 });
 
-export default function FaqPage() {
+export default async function FaqPage() {
+  const showTradiePricing = canViewTradiePricing(await getCurrentUser());
   return (
     <div className="shell py-10 max-w-3xl">
-      <JsonLd data={faqPageJsonLd()} />
+      <JsonLd data={faqPageJsonLd(showTradiePricing)} />
       <p className="badge badge-ok">
         <T k="faqPageTitle" />
       </p>
@@ -22,9 +25,9 @@ export default function FaqPage() {
         <T k="faqPageTitle" />
       </h1>
       <p className="muted mt-3 leading-7">
-        <T k="faqPageLead" />
+        <T k={showTradiePricing ? "faqPageLead" : "faqPageLeadPublic"} />
       </p>
-      <FaqBoard />
+      <FaqBoard showTradiePricing={showTradiePricing} />
       <div className="mt-8">
         <EntityBoundary />
       </div>

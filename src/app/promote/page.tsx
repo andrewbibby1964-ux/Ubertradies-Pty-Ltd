@@ -6,6 +6,8 @@ import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
 import { OPERATOR } from "@/lib/entity";
 import { pageMetadata } from "@/lib/seo";
+import { getCurrentUser } from "@/lib/auth";
+import { canViewTradiePricing } from "@/lib/tradie-access";
 
 export const metadata = pageMetadata({
   title: "Free worldwide promotion and media kit",
@@ -14,7 +16,8 @@ export const metadata = pageMetadata({
   path: "/promote",
 });
 
-export default function PromotePage() {
+export default async function PromotePage() {
+  const tradieViewer = canViewTradiePricing(await getCurrentUser());
   return (
     <div className="shell py-10 pb-24 max-w-5xl">
       <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Promote", path: "/promote" }]} />
@@ -28,9 +31,15 @@ export default function PromotePage() {
         {OPERATOR.legalName} · ABN {OPERATOR.abn} · ACN {OPERATOR.acn}
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
-        <Link href="/advertise" className="btn btn-ghost">
-          <T k="footerAdvertise" />
-        </Link>
+        {tradieViewer ? (
+          <Link href="/advertise" className="btn btn-ghost">
+            <T k="footerAdvertise" />
+          </Link>
+        ) : (
+          <Link href="/login?next=/advertise" className="btn btn-ghost">
+            <T k="navTradieSignIn" />
+          </Link>
+        )}
         <Link href="/jobs/new" className="btn btn-primary">
           <T k="postJob" />
         </Link>

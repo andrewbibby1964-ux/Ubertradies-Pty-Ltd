@@ -63,6 +63,9 @@ describe("Full-site dictionaries", () => {
       assert.notEqual(dictionary.navFaq, en.navFaq);
       assert.notEqual(dictionary.faqPageTitle, en.faqPageTitle);
       assert.notEqual(dictionary.faqPageLead, en.faqPageLead);
+      assert.notEqual(dictionary.navTradieSignIn, en.navTradieSignIn);
+      assert.notEqual(dictionary.tradiePricingGateLead, en.tradiePricingGateLead);
+      assert.notEqual(dictionary.bannerBodyPublic, en.bannerBodyPublic);
     }
   });
 

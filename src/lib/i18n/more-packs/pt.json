@@ -649,5 +649,13 @@
   "foundingJobsTitle": "Ainda não há trabalhos abertos nesta zona",
   "foundingJobsLead": "Precisa de um profissional ou especialista licenciado? Publique o seu trabalho e seja correspondido",
   "foundingJobsCta": "Publique o seu trabalho",
-  "foundingCountsNote": "As contagens em direto ficam a zero até negócios reais se registarem e clientes reais publicarem trabalhos. Os prestadores fundadores podem aderir agora."
+  "foundingCountsNote": "As contagens em direto ficam a zero até negócios reais se registarem e clientes reais publicarem trabalhos. Os prestadores fundadores podem aderir agora.",
+  "navTradieSignIn": "Entrar / registar como prestador",
+  "tradiePricingGateTitle": "Preços e pacotes de contactos para prestadores",
+  "tradiePricingGateLead": "Inicie sessão ou registe-se como prestador para ver os preços e pacotes de contactos.",
+  "tradiePricingGateSignIn": "Entrar como prestador",
+  "tradiePricingGateRegister": "Registar como prestador",
+  "bannerBodyPublic": "Encontre ofícios, mão de obra, formação e serviços profissionais locais em cada cidade e região, ou publique trabalho internacional e transfronteiriço em todo o mundo. Os orçamentos usam a moeda do trabalho.",
+  "customerCreditsTitle": "Créditos de cliente",
+  "customerCreditsLead": "Compre créditos para publicar um trabalho em direto ou pedir contacto. Os pacotes de contactos, tarifas por contacto e ferramentas de publicidade ficam disponíveis depois de iniciar sessão como prestador."
 }

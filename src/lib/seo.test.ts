@@ -78,7 +78,7 @@ describe("SEO metadata helpers", () => {
 
   it("publishes homepage JSON-LD for the operator only", () => {
     assert.match(homeSource, /homepageJsonLd/);
-    assert.match(homeSource, /<HomeHeroCopy \/>[\s\S]*<PrelaunchBanner \/>/);
+    assert.match(homeSource, /<HomeHeroCopy[\s\S]*<PrelaunchBanner/);
     assert.match(readFileSync(new URL("../components/HomeHeroCopy.tsx", import.meta.url), "utf8"), /easyHeroTitle/);
     assert.match(
       readFileSync(new URL("../components/SiteHeader.tsx", import.meta.url), "utf8"),

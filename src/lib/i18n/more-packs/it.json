@@ -649,5 +649,13 @@
   "foundingJobsTitle": "Nessun lavoro aperto in questa zona per ora",
   "foundingJobsLead": "Ti serve un artigiano o specialista abilitato? Pubblica il lavoro e ricevi abbinamenti",
   "foundingJobsCta": "Pubblica il tuo lavoro",
-  "foundingCountsNote": "I conteggi in tempo reale restano a zero finché attività reali non si registrano e clienti reali non pubblicano lavori. I professionisti fondatori possono iscriversi ora."
+  "foundingCountsNote": "I conteggi in tempo reale restano a zero finché attività reali non si registrano e clienti reali non pubblicano lavori. I professionisti fondatori possono iscriversi ora.",
+  "navTradieSignIn": "Accesso / registrazione tradie",
+  "tradiePricingGateTitle": "Prezzi e pacchetti lead per tradie",
+  "tradiePricingGateLead": "Accedi o registrati come tradie per vedere i prezzi e i pacchetti lead.",
+  "tradiePricingGateSignIn": "Accedi come tradie",
+  "tradiePricingGateRegister": "Registrati come tradie",
+  "bannerBodyPublic": "Trova mestieri, manodopera, formazione e servizi professionali locali in ogni città e regione, oppure pubblica lavoro internazionale e transfrontaliero in tutto il mondo. I preventivi usano la valuta del lavoro.",
+  "customerCreditsTitle": "Crediti cliente",
+  "customerCreditsLead": "Acquista crediti per pubblicare un lavoro live o richiedere un contatto. Pacchetti lead, tariffe pay-per-lead e strumenti pubblicitari sono disponibili dopo l'accesso come tradie."
 }

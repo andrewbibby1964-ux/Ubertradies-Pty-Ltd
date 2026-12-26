@@ -649,5 +649,13 @@
   "foundingJobsTitle": "W tej okolicy nie ma jeszcze otwartych zleceń",
   "foundingJobsLead": "Potrzebujesz licencjonowanego fachowca lub specjalisty? Dodaj zlecenie i otrzymaj dopasowanie",
   "foundingJobsCta": "Dodaj zlecenie",
-  "foundingCountsNote": "Liczniki na żywo pozostają zerowe, dopóki prawdziwe firmy się nie zarejestrują, a prawdziwi klienci nie dodadzą zleceń. Wykonawcy-założyciele mogą dołączyć teraz."
+  "foundingCountsNote": "Liczniki na żywo pozostają zerowe, dopóki prawdziwe firmy się nie zarejestrują, a prawdziwi klienci nie dodadzą zleceń. Wykonawcy-założyciele mogą dołączyć teraz.",
+  "navTradieSignIn": "Logowanie / rejestracja fachowca",
+  "tradiePricingGateTitle": "Ceny i pakiety leadów dla fachowców",
+  "tradiePricingGateLead": "Zaloguj się lub zarejestruj jako fachowiec, aby zobaczyć ceny i pakiety leadów.",
+  "tradiePricingGateSignIn": "Zaloguj się jako fachowiec",
+  "tradiePricingGateRegister": "Zarejestruj się jako fachowiec",
+  "bannerBodyPublic": "Znajdź lokalne zawody, pracę, szkolenia i usługi profesjonalne w każdym mieście i regionie albo opublikuj pracę międzynarodową i transgraniczną na całym świecie. Wyceny używają waluty zlecenia.",
+  "customerCreditsTitle": "Kredyty klienta",
+  "customerCreditsLead": "Kup kredyty, aby opublikować aktywne zlecenie lub poprosić o kontakt. Pakiety leadów, stawki pay-per-lead i narzędzia reklamowe są dostępne po zalogowaniu jako fachowiec."
 }

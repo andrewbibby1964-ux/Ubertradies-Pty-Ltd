@@ -649,5 +649,13 @@
   "foundingJobsTitle": "In diesem Gebiet gibt es noch keine offenen Aufträge",
   "foundingJobsLead": "Brauchen Sie einen lizenzierten Handwerker oder Spezialisten? Stellen Sie Ihren Auftrag ein und werden Sie vermittelt",
   "foundingJobsCta": "Auftrag einstellen",
-  "foundingCountsNote": "Live-Zahlen bleiben null, bis echte Betriebe sich registrieren und echte Kunden Aufträge einstellen. Gründungsbetriebe können jetzt beitreten."
+  "foundingCountsNote": "Live-Zahlen bleiben null, bis echte Betriebe sich registrieren und echte Kunden Aufträge einstellen. Gründungsbetriebe können jetzt beitreten.",
+  "navTradieSignIn": "Tradie-Anmeldung / Registrierung",
+  "tradiePricingGateTitle": "Tradie-Preise und Lead-Pakete",
+  "tradiePricingGateLead": "Melden Sie sich als Tradie an oder registrieren Sie sich, um Tradie-Preise und Lead-Pakete zu sehen.",
+  "tradiePricingGateSignIn": "Als Tradie anmelden",
+  "tradiePricingGateRegister": "Als Tradie registrieren",
+  "bannerBodyPublic": "Finden Sie lokale Gewerke, Arbeitskräfte, Schulungen und professionelle Dienstleistungen in jeder Stadt und Region oder veröffentlichen Sie internationale und grenzüberschreitende Arbeit weltweit. Angebote verwenden die Währung des Auftrags.",
+  "customerCreditsTitle": "Kunden-Credits",
+  "customerCreditsLead": "Kaufen Sie Credits, um einen Live-Auftrag zu veröffentlichen oder Kontakt anzufordern. Tradie-Lead-Pakete, Pay-per-Lead-Preise und Werbetools sind nach der Anmeldung als Tradie verfügbar."
 }

@@ -649,5 +649,13 @@
   "foundingJobsTitle": "該地區暫無開放工作",
   "foundingJobsLead": "需要持證技工或專家？發布您的工作並獲得配對",
   "foundingJobsCta": "發布您的工作",
-  "foundingCountsNote": "在真實企業註冊、真實客戶發布工作之前，即時計數為零。創始技工現在即可加入。"
+  "foundingCountsNote": "在真實企業註冊、真實客戶發布工作之前，即時計數為零。創始技工現在即可加入。",
+  "navTradieSignIn": "技工登入 / 註冊",
+  "tradiePricingGateTitle": "技工定價與線索包",
+  "tradiePricingGateLead": "請以技工身分登入或註冊，以查看技工定價和線索包。",
+  "tradiePricingGateSignIn": "技工登入",
+  "tradiePricingGateRegister": "註冊為技工",
+  "bannerBodyPublic": "在每個城市和地區尋找本地工種、勞務、培訓和專業服務，或在全球發布國際與跨境工作。報價使用工作所用貨幣。",
+  "customerCreditsTitle": "客戶積分",
+  "customerCreditsLead": "購買積分以發布即時工作或請求聯絡。技工線索包、按線索付費價格和廣告工具需在以技工身分登入後查看。"
 }

@@ -11,7 +11,7 @@ import { StartingGate } from "@/components/StartingGate";
 import { RecommendationsBoard } from "@/components/RecommendationsBoard";
 import { StartingPoints } from "@/components/StartingPoints";
 import { UponHighlight } from "@/components/UponHighlight";
-import { PricingChoice } from "@/components/PricingChoice";
+import { TradieHomePricing } from "@/components/TradieHomePricing";
 import { ComplianceCheckNotice } from "@/components/ComplianceCheckNotice";
 import { FamilyCopy, GroupLabel, TradeLabel } from "@/components/CatalogLabel";
 import { T } from "@/components/T";
@@ -40,6 +40,8 @@ import { OPERATOR } from "@/lib/entity";
 import { READINESS_PILLARS } from "@/lib/readiness";
 import { listTradies, marketplaceCounts } from "@/lib/queries";
 import { HOME_DESCRIPTION, HOME_TITLE, homepageJsonLd, pageMetadata } from "@/lib/seo";
+import { getCurrentUser } from "@/lib/auth";
+import { canViewTradiePricing } from "@/lib/tradie-access";
 import type { TradieCard as TradieCardData } from "@/lib/types";
 
 export const metadata = pageMetadata({
@@ -56,6 +58,8 @@ export default async function HomePage() {
     ...UNITED_STATES_REGIONS,
     ...WORLD_REGIONS,
   ];
+  const user = await getCurrentUser();
+  const tradieViewer = canViewTradiePricing(user);
   const [nswTradies, trainers, ndisProviders, widerProviders, interstate, newZealand, worldwide, counts] =
     await Promise.all([
       listTradies({ regions: [...AU_LAUNCH_REGIONS], trades: [...TRADE_SLUGS] }),
@@ -84,7 +88,7 @@ export default async function HomePage() {
     <div>
       <JsonLd data={homepageJsonLd()} />
       <section className="shell pt-4 pb-8 sm:pt-8 lg:pt-10 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] items-center">
-        <HomeHeroCopy />
+        <HomeHeroCopy showTradieEntry={tradieViewer} />
         <div className="card panel-forest hidden p-6 lg:block">
           <p className="text-sm uppercase tracking-wide opacity-80">
             <T k="liveActivityTitle" />
@@ -108,28 +112,13 @@ export default async function HomePage() {
           </p>
         </div>
       </section>
-      <PrelaunchBanner />
+      <PrelaunchBanner showTradieCopy={tradieViewer} />
       <UponHighlight />
-      <section className="shell py-6">
-        <PricingChoice />
-      </section>
+      {tradieViewer ? <TradieHomePricing /> : null}
       <section className="shell py-2">
         <ComplianceCheckNotice />
       </section>
-      <section className="shell py-6">
-        <h2 className="text-3xl">
-          <T k="homepagePricingFaqTitle" />
-        </h2>
-        <p className="muted mt-2 max-w-3xl leading-7">
-          <T k="homepagePricingFaqLead" />
-        </p>
-        <p className="mt-3">
-          <Link href="/payments" className="btn btn-primary">
-            <T k="pricingOpenFees" />
-          </Link>
-        </p>
-      </section>
-      <StartingGate />
+      <StartingGate showTradiePaths={tradieViewer} />
       <HomeCategoryCards />
       <DemoVideos />
 
