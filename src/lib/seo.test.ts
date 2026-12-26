@@ -52,6 +52,7 @@ describe("SEO metadata helpers", () => {
     assert.match(seoSource, /"\/jobs\/new"/);
     assert.match(seoSource, /"\/register"/);
     assert.match(seoSource, /"\/payments"/);
+    assert.match(seoSource, /"\/benchmarks"/);
     assert.match(seoSource, /"\/privacy"/);
     assert.match(seoSource, /"\/terms"/);
     assert.match(seoSource, /"\/upon"/);

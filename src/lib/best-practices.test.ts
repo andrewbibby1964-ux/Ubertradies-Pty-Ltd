@@ -30,6 +30,7 @@ describe("Worldwide best-practice surfaces", () => {
       "/jobs/new",
       "/register",
       "/payments",
+      "/benchmarks",
       "/contact",
       "/recommendations",
       "/privacy",

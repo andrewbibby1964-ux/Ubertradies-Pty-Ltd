@@ -1,3 +1,4 @@
+import { BenchmarksCta } from "@/components/BenchmarksCta";
 import { CreditsHub } from "@/components/CreditsHub";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
@@ -28,6 +29,7 @@ export default function PaymentsPage() {
         <T k="creditsLead" vars={{ entity: OPERATOR.legalName, abn: OPERATOR.abn, acn: OPERATOR.acn }} />
       </p>
       <UponPledgeNotice k="uponCreditsNote" />
+      <BenchmarksCta />
       <div className="mt-6">
         <PricingChoice compact />
       </div>

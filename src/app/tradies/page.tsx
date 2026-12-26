@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BenchmarksCta } from "@/components/BenchmarksCta";
 import { CategoryOptions } from "@/components/CategoryOptions";
 import { RegionOptions } from "@/components/RegionOptions";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
@@ -95,6 +96,7 @@ export default async function TradiesPage({
       <p className="muted mt-2 max-w-2xl leading-7">
         <T k="findProviderLead" />
       </p>
+      <BenchmarksCta />
       <div className="mt-4">
         <ComplianceCheckNotice />
         <VerifyScopeSummary />

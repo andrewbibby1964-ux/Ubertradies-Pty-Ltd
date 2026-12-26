@@ -53,8 +53,11 @@ Uber Tradies connects people who need work done (homeowners, property managers, 
 - Post a job: https://ubertradies.site/jobs/new
 - Register: https://ubertradies.site/register
 - How it works: https://ubertradies.site/how-it-works
+- Australian tradie rates and lead-cost benchmarks: https://ubertradies.site/benchmarks
 - Credits and advertising: https://ubertradies.site/payments
 - Credits alias: https://ubertradies.site/credits
+- Pricing alias: https://ubertradies.site/pricing
+- Post a job alias: https://ubertradies.site/post-job
 - UPON 10% proceeds pledge: https://ubertradies.site/upon
 - Contact: https://ubertradies.site/contact
 - Recommendations: https://ubertradies.site/recommendations
