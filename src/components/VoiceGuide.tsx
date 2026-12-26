@@ -16,37 +16,30 @@ import {
   type VoiceRouteResult,
   type VoiceSuggestion,
 } from "@/lib/voice/intent-router";
+import {
+  abortSpeechRecognition,
+  cancelSpeechPlayback,
+  classifySpeechError,
+  collectRecognitionTranscript,
+  configureSpeechRecognition,
+  getSpeechRecognitionConstructor,
+  isAppleMobileBrowser,
+  isSecureSpeechContext,
+  isSpeechRecognitionSupported,
+  micIssueMessageKey,
+  shouldFocusCommandInput,
+  shouldSpeakMicIssue,
+  startSpeechRecognition,
+  stopSpeechRecognition,
+  type MicIssue,
+  type SpeechRecognitionLike,
+  type SpeechWindow,
+} from "@/lib/voice/speech-recognition";
 import { useI18n } from "./I18nProvider";
 
-type SpeechRecognitionLike = {
-  lang: string;
-  continuous: boolean;
-  interimResults: boolean;
-  start: () => void;
-  stop: () => void;
-  abort: () => void;
-  onresult: ((event: SpeechRecognitionResultEventLike) => void) | null;
-  onerror: ((event: { error?: string }) => void) | null;
-  onend: (() => void) | null;
-};
-
-type SpeechRecognitionResultEventLike = {
-  resultIndex: number;
-  results: ArrayLike<{
-    isFinal: boolean;
-    0: { transcript: string };
-  }>;
-};
-
-type SpeechRecognitionConstructor = new () => SpeechRecognitionLike;
-
-function getSpeechRecognition(): SpeechRecognitionConstructor | null {
+function browserWindow(): SpeechWindow | null {
   if (typeof window === "undefined") return null;
-  const speechWindow = window as Window & {
-    SpeechRecognition?: SpeechRecognitionConstructor;
-    webkitSpeechRecognition?: SpeechRecognitionConstructor;
-  };
-  return speechWindow.SpeechRecognition ?? speechWindow.webkitSpeechRecognition ?? null;
+  return window as unknown as SpeechWindow;
 }
 
 function speakText(text: string, locale: LocaleCode, muted: boolean) {
@@ -94,7 +87,10 @@ export function VoiceGuide() {
   const router = useRouter();
   const panelId = useId();
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
+  const sessionRef = useRef(0);
+  const listeningRef = useRef(false);
   const panelRef = useRef<HTMLElement | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
   const [open, setOpen] = useState(false);
   const [listening, setListening] = useState(false);
   const [muted, setMuted] = useState(false);
@@ -106,9 +102,37 @@ export function VoiceGuide() {
   const [suggestions, setSuggestions] = useState<VoiceSuggestion[]>(VOICE_EXAMPLE_SUGGESTIONS);
   const [busy, setBusy] = useState(false);
   const [voiceFallback, setVoiceFallback] = useState(false);
+  const [micIssue, setMicIssue] = useState<MicIssue | null>(null);
+
+  const setListeningState = useCallback((value: boolean) => {
+    listeningRef.current = value;
+    setListening(value);
+  }, []);
+
+  const focusCommandInput = useCallback(() => {
+    inputRef.current?.focus();
+  }, []);
+
+  const showMicIssue = useCallback(
+    (issue: MicIssue, spokenLocale: LocaleCode, speak: boolean) => {
+      const key = micIssueMessageKey(issue);
+      setMicIssue(issue);
+      setListeningState(false);
+      if (!key) return;
+      const text = spokenCopy(spokenLocale, key);
+      setReply(text);
+      if (speak && shouldSpeakMicIssue(issue)) speakText(text, spokenLocale, muted);
+      if (shouldFocusCommandInput(issue)) focusCommandInput();
+    },
+    [focusCommandInput, muted, setListeningState],
+  );
 
   useEffect(() => {
-    setSupported(Boolean(getSpeechRecognition()));
+    const win = browserWindow();
+    const nextSupported = isSpeechRecognitionSupported(win);
+    setSupported(nextSupported);
+    if (!nextSupported) setMicIssue("unsupported");
+    else if (!isSecureSpeechContext(win)) setMicIssue("insecure");
   }, []);
 
   useEffect(() => {
@@ -174,6 +198,7 @@ export function VoiceGuide() {
     (value: string) => {
       const trimmed = value.trim();
       if (!trimmed) return;
+      setMicIssue(null);
       setTranscript(trimmed);
       setBusy(true);
       const result = routeVoiceCommand(trimmed, locale);
@@ -185,45 +210,75 @@ export function VoiceGuide() {
   );
 
   const stopListening = useCallback(() => {
-    recognitionRef.current?.stop();
-    setListening(false);
-  }, []);
+    sessionRef.current += 1;
+    stopSpeechRecognition(recognitionRef.current);
+    recognitionRef.current = null;
+    setListeningState(false);
+  }, [setListeningState]);
 
   const startListening = useCallback(() => {
-    const Recognition = getSpeechRecognition();
+    const win = browserWindow();
+    const Recognition = getSpeechRecognitionConstructor(win);
     if (!Recognition) {
       setSupported(false);
+      showMicIssue("unsupported", locale, false);
       return;
     }
-    recognitionRef.current?.abort();
+    if (!isSecureSpeechContext(win)) {
+      showMicIssue("insecure", locale, false);
+      return;
+    }
+
+    cancelSpeechPlayback(win);
+    abortSpeechRecognition(recognitionRef.current);
+    recognitionRef.current = null;
+
+    const session = sessionRef.current + 1;
+    sessionRef.current = session;
     const recognition = new Recognition();
-    recognition.lang = speechLocaleFor(locale);
-    recognition.continuous = false;
-    recognition.interimResults = true;
+    configureSpeechRecognition(recognition, speechLocaleFor(locale), isAppleMobileBrowser(win));
+    recognition.onstart = () => {
+      if (sessionRef.current !== session) return;
+      setListeningState(true);
+    };
     recognition.onresult = (event) => {
-      let interim = "";
-      let finalText = "";
-      for (let index = event.resultIndex; index < event.results.length; index += 1) {
-        const piece = event.results[index];
-        const text = piece?.[0]?.transcript ?? "";
-        if (piece?.isFinal) finalText += text;
-        else interim += text;
-      }
+      if (sessionRef.current !== session) return;
+      const { interim, finalText } = collectRecognitionTranscript(event);
       if (interim) setTranscript(interim);
       if (finalText.trim()) handleUtterance(finalText);
     };
-    recognition.onerror = () => {
-      setListening(false);
-      const text = spokenCopy(locale, "voiceSpeakMicError");
-      setReply(text);
-      speakText(text, locale, muted);
+    recognition.onerror = (event) => {
+      if (sessionRef.current !== session) return;
+      const issue = classifySpeechError(event.error);
+      if (issue === "aborted") {
+        setListeningState(false);
+        return;
+      }
+      showMicIssue(issue, locale, true);
     };
-    recognition.onend = () => setListening(false);
+    recognition.onend = () => {
+      if (sessionRef.current !== session) return;
+      recognitionRef.current = null;
+      setListeningState(false);
+    };
     recognitionRef.current = recognition;
     setTranscript("");
-    setListening(true);
-    recognition.start();
-  }, [handleUtterance, locale, muted]);
+    setMicIssue(null);
+    setListeningState(true);
+    const startIssue = startSpeechRecognition(recognition);
+    if (startIssue) {
+      recognitionRef.current = null;
+      showMicIssue(startIssue, locale, false);
+    }
+  }, [handleUtterance, locale, setListeningState, showMicIssue]);
+
+  const onMicTap = useCallback(() => {
+    if (listeningRef.current) {
+      stopListening();
+      return;
+    }
+    startListening();
+  }, [startListening, stopListening]);
 
   useEffect(() => {
     if (!listening) return;
@@ -232,14 +287,23 @@ export function VoiceGuide() {
 
   useEffect(() => {
     return () => {
-      recognitionRef.current?.abort();
-      if (typeof window !== "undefined") window.speechSynthesis?.cancel();
+      sessionRef.current += 1;
+      abortSpeechRecognition(recognitionRef.current);
+      recognitionRef.current = null;
+      cancelSpeechPlayback(browserWindow());
     };
   }, []);
 
   useEffect(() => {
     if (open && panelRef.current) panelRef.current.scrollTop = 0;
   }, [open, reply, locale]);
+
+  useEffect(() => {
+    if (!open) return;
+    if (!supported || micIssue === "unsupported" || micIssue === "insecure") {
+      focusCommandInput();
+    }
+  }, [focusCommandInput, micIssue, open, supported]);
 
   useEffect(() => {
     if (!open) return;
@@ -263,6 +327,16 @@ export function VoiceGuide() {
     const result = routeVoiceDestination(destination);
     applyResult(result, locale);
   }
+
+  const issueKey = micIssue ? micIssueMessageKey(micIssue) : !supported ? "voiceGuideMicUnsupported" : null;
+  const showKeyboardHint =
+    !supported ||
+    micIssue === "unsupported" ||
+    micIssue === "insecure" ||
+    micIssue === "permission" ||
+    micIssue === "service" ||
+    micIssue === "audio-capture" ||
+    micIssue === "start-failed";
 
   return (
     <div className="voice-guide" dir={dir} data-testid="voice-guide">
@@ -298,7 +372,7 @@ export function VoiceGuide() {
               className={`voice-guide-mic ${listening ? "is-listening" : ""}`}
               aria-pressed={listening}
               aria-label={listening ? t("voiceGuideStop") : t("voiceGuideStart")}
-              onClick={() => (listening ? stopListening() : startListening())}
+              onClick={onMicTap}
               data-testid="voice-guide-mic"
             >
               <MicIcon />
@@ -314,7 +388,16 @@ export function VoiceGuide() {
             </div>
           </div>
 
-          {!supported ? <p className="notice text-sm leading-6">{t("voiceGuideMicUnsupported")}</p> : null}
+          {issueKey ? (
+            <p className="notice text-sm leading-6" data-testid="voice-guide-mic-issue" role="status">
+              {t(issueKey)}
+            </p>
+          ) : null}
+          {showKeyboardHint ? (
+            <p className="muted text-sm leading-6" data-testid="voice-guide-keyboard-hint">
+              {t("voiceGuideKeyboardHint")}
+            </p>
+          ) : null}
           {voiceFallback ? (
             <p className="notice text-sm leading-6" data-testid="voice-guide-fallback">
               {t("voiceGuideVoiceFallback", { language: localeMeta(locale).label })}
@@ -352,6 +435,7 @@ export function VoiceGuide() {
             <label className="field">
               <span>{t("voiceGuideTypeLabel")}</span>
               <input
+                ref={inputRef}
                 className="input"
                 value={typed}
                 onChange={(event) => setTyped(event.target.value)}

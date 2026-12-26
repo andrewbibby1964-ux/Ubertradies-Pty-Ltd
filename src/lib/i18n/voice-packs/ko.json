@@ -16,7 +16,7 @@
   "voiceGuideTypeLabel": "명령 입력",
   "voiceGuideTypePlaceholder": "예: 시드니에서 배관공 찾기",
   "voiceGuideTypeSubmit": "이동",
-  "voiceGuideMicUnsupported": "이 브라우저에서는 음성 인식을 사용할 수 없습니다. 명령은 입력할 수 있고 음성 답변도 재생할 수 있습니다.",
+  "voiceGuideMicUnsupported": "이 브라우저에서는 실시간 음성 인식을 사용할 수 없습니다. 명령 입력란을 눌러 입력하거나 휴대폰 키보드의 마이크를 사용하세요. Safari 또는 Chrome에서 이 사이트를 열 수도 있습니다.",
   "voiceGuideExamples": "다음 중 하나를 시도하세요",
   "voiceChipFindTradie": "기술자 찾기",
   "voiceChipPostJob": "일 올리기",
@@ -45,5 +45,14 @@
   "voiceSpeakUnclear": "이해하지 못했습니다. 기술자 찾기, 일 올리기, 기술자로 등록, 일자리 알림, 가격 및 결제, 이용 방법을 시도하세요.",
   "voiceSpeakMicError": "듣지 못했습니다. 다시 시도하거나 명령을 입력하세요.",
   "voiceGuideVoiceFallback": "이 브라우저에는 {language}용 기본 음성이 없습니다. 음성 답변은 다른 사용 가능한 음성을 쓰거나 화면에서 답변을 읽을 수 있습니다.",
-  "voiceGuideVoiceReady": "{language}용 기본 음성을 사용할 수 있습니다."
+  "voiceGuideVoiceReady": "{language}용 기본 음성을 사용할 수 있습니다.",
+  "voiceGuideMicPermissionDenied": "마이크 접근이 차단되었습니다. 브라우저 설정에서 ubertradies.site의 마이크를 허용한 뒤 마이크를 다시 누르세요. 명령 입력란을 눌러 입력하거나 휴대폰 키보드의 마이크를 사용할 수도 있습니다.",
+  "voiceGuideMicServiceBlocked": "이 브라우저가 음성 인식을 차단했습니다. Safari 또는 Chrome에서 사이트를 열거나 명령 입력란을 눌러 입력하세요. 휴대폰에서는 키보드 마이크도 사용할 수 있습니다.",
+  "voiceGuideMicAudioCapture": "마이크를 사용할 수 없습니다. 다른 앱이 마이크를 사용 중인지 확인한 뒤 다시 시도하세요. 명령 입력란을 눌러 입력하거나 휴대폰 키보드의 마이크를 사용할 수도 있습니다.",
+  "voiceGuideMicNoSpeech": "아무 소리도 듣지 못했습니다. 마이크를 누르고 다시 말하거나 명령을 입력하세요.",
+  "voiceGuideMicNetwork": "음성 인식에는 네트워크 연결이 필요합니다. 연결을 확인한 뒤 다시 시도하거나 명령을 입력하세요.",
+  "voiceGuideMicInsecure": "마이크는 보안 HTTPS 연결에서만 작동합니다. https://ubertradies.site 를 열고 다시 시도하거나 명령을 입력하세요.",
+  "voiceGuideMicStartFailed": "듣기를 시작할 수 없습니다. 마이크를 다시 누르거나 명령을 입력하세요.",
+  "voiceGuideMicLanguage": "이 브라우저에서는 이 언어의 음성 인식을 사용할 수 없습니다. 명령 입력란을 눌러 입력하거나 언어를 바꾼 뒤 다시 시도하세요.",
+  "voiceGuideKeyboardHint": "팁: 명령 입력란을 누른 뒤 휴대폰 키보드의 마이크로 받아쓰기를 사용하세요."
 }

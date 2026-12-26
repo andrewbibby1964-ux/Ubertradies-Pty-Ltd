@@ -16,7 +16,7 @@
   "voiceGuideTypeLabel": "輸入指令",
   "voiceGuideTypePlaceholder": "例如：在雪梨查找水電工",
   "voiceGuideTypeSubmit": "前往",
-  "voiceGuideMicUnsupported": "此瀏覽器不支援語音辨識。您仍可輸入指令，語音回覆仍可播放。",
+  "voiceGuideMicUnsupported": "此瀏覽器無法使用即時語音辨識。請點按指令框並輸入，或使用手機鍵盤上的麥克風。您也可以在 Safari 或 Chrome 中開啟本網站。",
   "voiceGuideExamples": "試試這些指令",
   "voiceChipFindTradie": "尋找技工",
   "voiceChipPostJob": "刊登工作",
@@ -45,5 +45,14 @@
   "voiceSpeakUnclear": "我沒有聽清楚。請嘗試尋找技工、刊登工作、註冊成為技工、工作通知、價格與付款，或如何運作。",
   "voiceSpeakMicError": "我沒能聽清楚。請再試一次或輸入指令。",
   "voiceGuideVoiceFallback": "此瀏覽器沒有 {language} 的本機語音。語音回覆可能使用其他可用語音，或者您可以在畫面上閱讀回覆。",
-  "voiceGuideVoiceReady": "{language} 有可用的本機語音。"
+  "voiceGuideVoiceReady": "{language} 有可用的本機語音。",
+  "voiceGuideMicPermissionDenied": "麥克風權限已被封鎖。請在瀏覽器設定中允許 ubertradies.site 使用麥克風，然後再次點按麥克風。您也可以點按指令框並輸入，或使用手機鍵盤上的麥克風。",
+  "voiceGuideMicServiceBlocked": "此瀏覽器封鎖了語音辨識。請在 Safari 或 Chrome 中開啟本網站，或點按指令框並輸入。在手機上也可以使用鍵盤麥克風。",
+  "voiceGuideMicAudioCapture": "無法使用麥克風。請確認沒有其他應用程式正在使用麥克風，然後再試一次。您也可以點按指令框並輸入，或使用手機鍵盤上的麥克風。",
+  "voiceGuideMicNoSpeech": "我沒有聽到聲音。請點按麥克風並再次說話，或輸入指令。",
+  "voiceGuideMicNetwork": "語音辨識需要網路連線。請檢查網路後再試一次，或輸入指令。",
+  "voiceGuideMicInsecure": "麥克風僅能在安全的 HTTPS 連線下使用。請開啟 https://ubertradies.site 後再試一次，或輸入指令。",
+  "voiceGuideMicStartFailed": "無法開始聆聽。請再次點按麥克風，或輸入指令。",
+  "voiceGuideMicLanguage": "您的瀏覽器不支援此語言的語音辨識。請點按指令框並輸入，或切換語言後再試一次。",
+  "voiceGuideKeyboardHint": "提示：點按指令框，並使用手機鍵盤上的麥克風進行聽寫。"
 }

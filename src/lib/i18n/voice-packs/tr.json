@@ -16,7 +16,7 @@
   "voiceGuideTypeLabel": "Bir komut yazın",
   "voiceGuideTypePlaceholder": "Örneğin: Sidney'de tesisatçı bul",
   "voiceGuideTypeSubmit": "Git",
-  "voiceGuideMicUnsupported": "Bu tarayıcıda konuşma tanıma yok. Yine de bir komut yazabilirsiniz ve sesli yanıtlar çalınabilir.",
+  "voiceGuideMicUnsupported": "Bu tarayıcıda canlı konuşma tanıma yok. Komut kutusuna dokunup yazın veya telefon klavyesinin mikrofonunu kullanın. Bu siteyi Safari veya Chrome'da da açabilirsiniz.",
   "voiceGuideExamples": "Bunlardan birini deneyin",
   "voiceChipFindTradie": "Usta bul",
   "voiceChipPostJob": "İş ilanı ver",
@@ -45,5 +45,14 @@
   "voiceSpeakUnclear": "Anlayamadım. Usta bul, İş ilanı ver, Usta olarak kaydol, İş uyarıları, Fiyatlar ve ödemeler veya Nasıl çalışır deneyin.",
   "voiceSpeakMicError": "Bunu duyamadım. Lütfen yeniden deneyin veya bir komut yazın.",
   "voiceGuideVoiceFallback": "Bu tarayıcıda {language} için yerel bir ses yok. Sesli yanıtlar başka bir mevcut sesi kullanabilir veya yanıtı ekranda okuyabilirsiniz.",
-  "voiceGuideVoiceReady": "{language} için yerel bir ses kullanılabilir."
+  "voiceGuideVoiceReady": "{language} için yerel bir ses kullanılabilir.",
+  "voiceGuideMicPermissionDenied": "Mikrofon erişimi engellendi. Tarayıcı ayarlarından ubertradies.site için mikrofona izin verin, sonra mikrofona yeniden dokunun. Komut kutusuna dokunup yazabilir veya telefon klavyesinin mikrofonunu kullanabilirsiniz.",
+  "voiceGuideMicServiceBlocked": "Bu tarayıcı konuşma tanımayı engelledi. Siteyi Safari veya Chrome'da açın ya da komut kutusuna dokunup yazın. Telefonda klavye mikrofonunu da kullanabilirsiniz.",
+  "voiceGuideMicAudioCapture": "Mikrofon kullanılamadı. Başka bir uygulamanın onu kullanmadığını kontrol edip yeniden deneyin. Komut kutusuna dokunup yazabilir veya telefon klavyesinin mikrofonunu kullanabilirsiniz.",
+  "voiceGuideMicNoSpeech": "Hiçbir şey duymadım. Mikrofona dokunup yeniden konuşun veya bir komut yazın.",
+  "voiceGuideMicNetwork": "Konuşma tanıma için ağ bağlantısı gerekir. Bağlantınızı kontrol edin, yeniden deneyin veya bir komut yazın.",
+  "voiceGuideMicInsecure": "Mikrofon yalnızca güvenli bir HTTPS bağlantısında çalışır. https://ubertradies.site adresini açıp yeniden deneyin veya bir komut yazın.",
+  "voiceGuideMicStartFailed": "Dinleme başlatılamadı. Mikrofona yeniden dokunun veya bir komut yazın.",
+  "voiceGuideMicLanguage": "Tarayıcınızda bu dil için konuşma tanıma yok. Komut kutusuna dokunup yazın veya dili değiştirip yeniden deneyin.",
+  "voiceGuideKeyboardHint": "İpucu: komut kutusuna dokunun ve dikte için telefon klavyesinin mikrofonunu kullanın."
 }

@@ -16,7 +16,7 @@
   "voiceGuideTypeLabel": "コマンドを入力",
   "voiceGuideTypePlaceholder": "例：シドニーで配管工を探す",
   "voiceGuideTypeSubmit": "移動",
-  "voiceGuideMicUnsupported": "このブラウザでは音声認識を使えません。コマンド入力は引き続き使え、音声応答も再生できます。",
+  "voiceGuideMicUnsupported": "このブラウザではライブ音声認識を使えません。コマンド欄をタップして入力するか、スマホのキーボードのマイクを使ってください。Safari または Chrome でこのサイトを開くこともできます。",
   "voiceGuideExamples": "いずれかを試す",
   "voiceChipFindTradie": "職人を探す",
   "voiceChipPostJob": "仕事を投稿",
@@ -45,5 +45,14 @@
   "voiceSpeakUnclear": "聞き取れませんでした。職人を探す、仕事を投稿、職人として登録、仕事アラート、料金と支払い、使い方のいずれかを試してください。",
   "voiceSpeakMicError": "聞き取れませんでした。もう一度試すか、コマンドを入力してください。",
   "voiceGuideVoiceFallback": "このブラウザには {language} のネイティブ音声がありません。音声返信は別の利用可能な音声を使うか、画面で返信を読めます。",
-  "voiceGuideVoiceReady": "{language} のネイティブ音声が利用できます。"
+  "voiceGuideVoiceReady": "{language} のネイティブ音声が利用できます。",
+  "voiceGuideMicPermissionDenied": "マイクへのアクセスがブロックされています。ブラウザの設定で ubertradies.site のマイクを許可し、もう一度マイクをタップしてください。コマンド欄をタップして入力するか、スマホのキーボードのマイクを使うこともできます。",
+  "voiceGuideMicServiceBlocked": "このブラウザは音声認識をブロックしました。Safari または Chrome でサイトを開くか、コマンド欄をタップして入力してください。スマホではキーボードのマイクも使えます。",
+  "voiceGuideMicAudioCapture": "マイクを使えませんでした。他のアプリがマイクを使っていないか確認して、もう一度お試しください。コマンド欄をタップして入力するか、スマホのキーボードのマイクを使うこともできます。",
+  "voiceGuideMicNoSpeech": "何も聞こえませんでした。マイクをタップしてもう一度話すか、コマンドを入力してください。",
+  "voiceGuideMicNetwork": "音声認識にはネットワーク接続が必要です。接続を確認して再度試すか、コマンドを入力してください。",
+  "voiceGuideMicInsecure": "マイクは安全な HTTPS 接続でのみ動作します。https://ubertradies.site を開いて再度試すか、コマンドを入力してください。",
+  "voiceGuideMicStartFailed": "聞き取りを開始できませんでした。もう一度マイクをタップするか、コマンドを入力してください。",
+  "voiceGuideMicLanguage": "このブラウザではこの言語の音声認識を使えません。コマンド欄をタップして入力するか、言語を切り替えて再度お試しください。",
+  "voiceGuideKeyboardHint": "ヒント: コマンド欄をタップし、スマホのキーボードのマイクで音声入力できます。"
 }

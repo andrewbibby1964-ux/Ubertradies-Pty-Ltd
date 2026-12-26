@@ -16,7 +16,7 @@
   "voiceGuideTypeLabel": "Tapez une commande",
   "voiceGuideTypePlaceholder": "Par exemple : trouver un plombier à Sydney",
   "voiceGuideTypeSubmit": "Aller",
-  "voiceGuideMicUnsupported": "La reconnaissance vocale n'est pas disponible dans ce navigateur. Vous pouvez encore taper une commande, et les réponses vocales peuvent toujours être lues.",
+  "voiceGuideMicUnsupported": "La reconnaissance vocale en direct n'est pas disponible dans ce navigateur. Touchez la zone de commande et saisissez, ou utilisez le micro du clavier du téléphone. Vous pouvez aussi ouvrir ce site dans Safari ou Chrome.",
   "voiceGuideExamples": "Essayez l'une de ces commandes",
   "voiceChipFindTradie": "Trouver un artisan",
   "voiceChipPostJob": "Publier un travail",
@@ -45,5 +45,14 @@
   "voiceSpeakUnclear": "Je n'ai pas compris. Essayez Trouver un artisan, Publier un travail, S'inscrire comme artisan, Alertes emploi, Tarifs et paiements, ou Comment ça marche.",
   "voiceSpeakMicError": "Je n'ai pas pu entendre. Réessayez ou tapez une commande.",
   "voiceGuideVoiceFallback": "Ce navigateur n’a pas de voix native pour {language}. Les réponses parlées peuvent utiliser une autre voix disponible, ou vous pouvez lire la réponse à l’écran.",
-  "voiceGuideVoiceReady": "Une voix native est disponible pour {language}."
+  "voiceGuideVoiceReady": "Une voix native est disponible pour {language}.",
+  "voiceGuideMicPermissionDenied": "L'accès au microphone est bloqué. Autorisez le microphone pour ubertradies.site dans les réglages du navigateur, puis touchez à nouveau le microphone. Vous pouvez aussi toucher la zone de commande et saisir, ou utiliser le micro du clavier du téléphone.",
+  "voiceGuideMicServiceBlocked": "Ce navigateur a bloqué la reconnaissance vocale. Ouvrez le site dans Safari ou Chrome, ou touchez la zone de commande et saisissez. Sur un téléphone, vous pouvez aussi utiliser le micro du clavier.",
+  "voiceGuideMicAudioCapture": "Le microphone n'a pas pu être utilisé. Vérifiez qu'aucune autre application ne l'utilise, puis réessayez. Vous pouvez aussi toucher la zone de commande et saisir, ou utiliser le micro du clavier du téléphone.",
+  "voiceGuideMicNoSpeech": "Je n'ai rien entendu. Touchez le microphone et parlez à nouveau, ou saisissez une commande.",
+  "voiceGuideMicNetwork": "La reconnaissance vocale nécessite une connexion réseau. Vérifiez votre connexion, puis réessayez, ou saisissez une commande.",
+  "voiceGuideMicInsecure": "Le microphone ne fonctionne que sur une connexion HTTPS sécurisée. Ouvrez https://ubertradies.site et réessayez, ou saisissez une commande.",
+  "voiceGuideMicStartFailed": "L'écoute n'a pas pu démarrer. Touchez à nouveau le microphone, ou saisissez une commande.",
+  "voiceGuideMicLanguage": "La reconnaissance vocale n'est pas disponible pour cette langue dans votre navigateur. Touchez la zone de commande et saisissez, ou changez de langue et réessayez.",
+  "voiceGuideKeyboardHint": "Astuce : touchez la zone de commande et utilisez le micro du clavier du téléphone pour dicter."
 }
