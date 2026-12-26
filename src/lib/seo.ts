@@ -3,6 +3,7 @@ import { OPERATOR } from "./entity";
 import { LOCALES } from "./i18n/locales";
 import { moreEn } from "./i18n/more-en";
 import { benchmarksEn } from "./i18n/benchmarks-en";
+import { foundingEn } from "./i18n/founding-en";
 
 export const SITE_URL = "https://ubertradies.site";
 export const SITE_NAME = "Uber Tradies";
@@ -74,6 +75,9 @@ export const PUBLIC_SITEMAP_PATHS = [
   "/register",
   "/secretary",
   "/upon",
+  "/locations/sydney",
+  "/locations/central-coast",
+  "/locations/newcastle",
 ] as const;
 
 export const SITEMAP_PRIORITIES: Record<(typeof PUBLIC_SITEMAP_PATHS)[number], number> = {
@@ -104,6 +108,9 @@ export const SITEMAP_PRIORITIES: Record<(typeof PUBLIC_SITEMAP_PATHS)[number], n
   "/privacy": 0.4,
   "/terms": 0.4,
   "/upon": 0.7,
+  "/locations/sydney": 0.8,
+  "/locations/central-coast": 0.8,
+  "/locations/newcastle": 0.8,
 };
 
 export const EXCLUDED_SITEMAP_PATHS = [
@@ -423,6 +430,51 @@ export function benchmarksPageJsonLd() {
       breadcrumbJsonLd([
         { name: "Home", path: "/" },
         { name: "Benchmarks", path: "/benchmarks" },
+      ]),
+    ],
+  };
+}
+
+export function locationPageJsonLd(location: { slug: string; name: string; path: string }) {
+  const title =
+    location.slug === "sydney"
+      ? foundingEn.locationsSydneyTitle
+      : location.slug === "central-coast"
+        ? foundingEn.locationsCentralCoastTitle
+        : foundingEn.locationsNewcastleTitle;
+  const description =
+    location.slug === "sydney"
+      ? foundingEn.locationsSydneyOverview
+      : location.slug === "central-coast"
+        ? foundingEn.locationsCentralCoastOverview
+        : foundingEn.locationsNewcastleOverview;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      organizationJsonLd(),
+      {
+        "@type": "WebPage",
+        "@id": `${SITE_URL}${location.path}#webpage`,
+        name: title,
+        url: `${SITE_URL}${location.path}`,
+        description,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: {
+          "@type": "Place",
+          name: `${location.name}, NSW, Australia`,
+          address: {
+            "@type": "PostalAddress",
+            addressRegion: "NSW",
+            addressCountry: "AU",
+          },
+        },
+        inLanguage: HTML_LANGUAGES,
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+      breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Benchmarks", path: "/benchmarks" },
+        { name: location.name, path: location.path },
       ]),
     ],
   };

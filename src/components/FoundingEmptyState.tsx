@@ -11,8 +11,8 @@ export function FoundingTradiesEmpty({ compact = false }: { compact?: boolean })
         <T k="foundingTradiesLead" />
       </p>
       <div className="flex flex-wrap gap-3">
-        <Link href="/register" className="btn btn-primary">
-          <T k="foundingTradiesCta" />
+        <Link href="/register?role=provider" className="btn btn-primary">
+          <T k="foundingSignupCta" />
         </Link>
         <Link href="/categories" className="btn btn-ghost">
           <T k="fullDirectory" />

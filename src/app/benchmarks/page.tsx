@@ -1,5 +1,6 @@
 import { BenchmarksHub } from "@/components/BenchmarksHub";
 import { JsonLd } from "@/components/JsonLd";
+import { NswLocationLinks } from "@/components/NswLocationLinks";
 import { T } from "@/components/T";
 import { OPERATOR } from "@/lib/entity";
 import { benchmarksPageJsonLd, pageMetadata } from "@/lib/seo";
@@ -34,6 +35,9 @@ export default function BenchmarksPage() {
       <p className="notice mt-4 max-w-3xl leading-7">
         <T k="benchmarksDisclaimer" />
       </p>
+      <div className="mt-4">
+        <NswLocationLinks compact />
+      </div>
       <BenchmarksHub />
       <section className="mt-12" aria-labelledby="benchmarks-faq-heading">
         <h2 id="benchmarks-faq-heading" className="text-3xl">

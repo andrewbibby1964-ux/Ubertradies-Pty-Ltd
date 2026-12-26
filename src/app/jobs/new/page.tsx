@@ -12,6 +12,7 @@ import { LeadDeliveryFields } from "@/components/LeadDeliveryFields";
 import type { LeadDeliveryChannel } from "@/lib/lead-delivery";
 import { TRADES, URGENCY, countryForRegion, currencyForRegion, isActiveRegion, isTradeSlug } from "@/lib/constants";
 import { resolveTradeSelection } from "@/lib/specialties";
+import { resolveRegionParam } from "@/lib/founding";
 import { buildingContractForJob } from "@/lib/building-contracts";
 import { jobNeedsHbcf } from "@/lib/credentials";
 import { jobPrefersStagePayments } from "@/lib/quote-documents";
@@ -55,7 +56,7 @@ function NewJobForm() {
   const requestedListing = params.get("listing");
   const requestedTrade = params.get("trade") ?? "";
   const requestedSpecialty = params.get("specialty") ?? "";
-  const requestedRegion = params.get("region") ?? "";
+  const requestedRegion = resolveRegionParam(params.get("region") ?? "");
   const [listingKind, setListingKind] = useState<ListingKind>(
     LISTING_KINDS.includes(requestedListing as ListingKind)
       ? (requestedListing as ListingKind)

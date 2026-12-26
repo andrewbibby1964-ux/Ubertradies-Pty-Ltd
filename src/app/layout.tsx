@@ -6,6 +6,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ContactBar } from "@/components/ContactBar";
 import { GoogleTagManager, GoogleTagManagerNoscript } from "@/components/GoogleTagManager";
 import { PrivacyNotice } from "@/components/PrivacyNotice";
+import { ReferralCapture } from "@/components/ReferralCapture";
 import { CurrencyProvider } from "@/components/CurrencyProvider";
 import { I18nProvider } from "@/components/I18nProvider";
 import { InstallAppBar } from "@/components/InstallAppBar";
@@ -92,6 +93,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <GoogleTagManager />
         <I18nProvider initialLocale={locale}>
           <CurrencyProvider initialCurrency={currency} initialFx={fx}>
+            <ReferralCapture />
             <SkipLink />
             <ContactBar />
             <LegalReviewNotice />

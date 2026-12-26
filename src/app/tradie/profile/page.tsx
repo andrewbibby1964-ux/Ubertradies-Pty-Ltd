@@ -13,6 +13,7 @@ import { useI18n } from "@/components/I18nProvider";
 import { PrivacyConsentField, privacyAcceptedFromForm } from "@/components/PrivacyConsentField";
 import { PENDING_SPECIALTY_KEY } from "@/components/SpecialtyPicker";
 import { LeadDeliveryFields } from "@/components/LeadDeliveryFields";
+import { ShareFoundingProfile } from "@/components/ShareFoundingProfile";
 import type { LeadDeliveryChannel } from "@/lib/lead-delivery";
 import { resolveTradeSelection } from "@/lib/specialties";
 import type { TradieProfile } from "@/lib/types";
@@ -30,6 +31,14 @@ export default function TradieProfilePage() {
   const [websiteNa, setWebsiteNa] = useState(false);
   const [websiteUrl, setWebsiteUrl] = useState("");
   const [deliveryChannel, setDeliveryChannel] = useState<LeadDeliveryChannel>("email");
+  const [share, setShare] = useState<{
+    profileId: string | null;
+    businessName: string;
+    referralCode: string | null;
+    referralCount: number;
+    bonusCredits: number;
+    remainingAwards: number;
+  } | null>(null);
 
   useEffect(() => {
     fetch("/api/auth/me")
@@ -77,6 +86,9 @@ export default function TradieProfilePage() {
         setSelectedTrades(nextTrade ? [...new Set([...existingTrades, nextTrade])] : existingTrades);
         setWebsiteNa(isNotApplicable(payload.profile?.website_url));
         setWebsiteUrl(isNotApplicable(payload.profile?.website_url) ? "" : payload.profile?.website_url || "");
+        const shareRes = await fetch("/api/tradie/share");
+        const shareData = await shareRes.json();
+        if (shareRes.ok) setShare(shareData);
         setReady(true);
       });
   }, [router]);
@@ -200,6 +212,18 @@ export default function TradieProfilePage() {
         <p className="mt-3 text-sm">
           Current status: <strong>{profile.verification_status}</strong>
         </p>
+      ) : null}
+      {share?.profileId ? (
+        <div className="mt-6">
+          <ShareFoundingProfile
+            profileId={share.profileId}
+            referralCode={share.referralCode}
+            businessName={share.businessName}
+            referralCount={share.referralCount}
+            bonusCredits={share.bonusCredits}
+            remainingAwards={share.remainingAwards}
+          />
+        </div>
       ) : null}
       <form onSubmit={onSubmit} className="card p-6 mt-6 grid gap-4">
         <label className="field">

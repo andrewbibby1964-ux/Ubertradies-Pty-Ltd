@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import { SampleBadge, StatusBadge } from "@/components/Badges";
 import { useI18n } from "@/components/I18nProvider";
+import { ShareFoundingProfile } from "@/components/ShareFoundingProfile";
 import { tradeName } from "@/lib/constants";
 import { moneyRange } from "@/lib/format";
 import type { Job, TradieProfile } from "@/lib/types";
@@ -21,6 +22,14 @@ export default function DashboardPage() {
   const [jobs, setJobs] = useState<Job[]>([]);
   const [quotedJobs, setQuotedJobs] = useState<Job[]>([]);
   const [profile, setProfile] = useState<TradieProfile | null>(null);
+  const [share, setShare] = useState<{
+    profileId: string | null;
+    businessName: string;
+    referralCode: string | null;
+    referralCount: number;
+    bonusCredits: number;
+    remainingAwards: number;
+  } | null>(null);
   const [error, setError] = useState("");
   const [ready, setReady] = useState(false);
 
@@ -62,6 +71,11 @@ export default function DashboardPage() {
       setJobs(jobsData.jobs || []);
       setQuotedJobs(jobsData.quotedJobs || []);
       setProfile(jobsData.profile || null);
+      if (meData.user.role === "tradie") {
+        const shareRes = await fetch("/api/tradie/share");
+        const shareData = await shareRes.json();
+        if (shareRes.ok) setShare(shareData);
+      }
       setReady(true);
     }
     load().catch(() => {
@@ -130,6 +144,18 @@ export default function DashboardPage() {
             {profile.business_name} · {profile.verification_status}
           </p>
         )}
+        {share?.profileId ? (
+          <div className="mt-6">
+            <ShareFoundingProfile
+              profileId={share.profileId}
+              referralCode={share.referralCode}
+              businessName={share.businessName}
+              referralCount={share.referralCount}
+              bonusCredits={share.bonusCredits}
+              remainingAwards={share.remainingAwards}
+            />
+          </div>
+        ) : null}
         <div className="mt-5 flex flex-wrap gap-3">
           <Link href="/tradie/profile" className="btn btn-primary">
             {t("editProfile")}

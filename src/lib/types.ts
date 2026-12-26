@@ -55,6 +55,8 @@ export type TradieCard = {
   advertised?: boolean;
   cover_photo_id?: string | null;
   website_url?: string | null;
+  founding_member?: boolean;
+  founding_rank?: number | null;
 };
 
 export type TradiePhoto = {

@@ -98,6 +98,13 @@ export async function withTransaction<T>(fn: (query: typeof sql) => Promise<T>):
   });
 }
 
+export async function closeLocalDb(): Promise<void> {
+  if (!cache.dbLocal) return;
+  const db = await cache.dbLocal.catch(() => null);
+  cache.dbLocal = undefined;
+  await db?.close().catch(() => undefined);
+}
+
 async function startLocal(): Promise<PGlite> {
   const db = new PGlite(process.env.NODE_ENV === "production" ? undefined : ".pglite");
   try {

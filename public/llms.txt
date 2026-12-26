@@ -54,6 +54,9 @@ Uber Tradies connects people who need work done (homeowners, property managers, 
 - Register: https://ubertradies.site/register
 - How it works: https://ubertradies.site/how-it-works
 - Australian tradie rates and lead-cost benchmarks: https://ubertradies.site/benchmarks
+- Sydney trade rates: https://ubertradies.site/locations/sydney
+- Central Coast trade rates: https://ubertradies.site/locations/central-coast
+- Newcastle trade rates: https://ubertradies.site/locations/newcastle
 - Credits and advertising: https://ubertradies.site/payments
 - Credits alias: https://ubertradies.site/credits
 - Pricing alias: https://ubertradies.site/pricing

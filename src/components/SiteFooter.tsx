@@ -37,6 +37,9 @@ export function SiteFooter() {
           <Link href="/regions">{t("seoRegionGuides")}</Link>
           <Link href="/how-it-works">{t("navHowItWorks")}</Link>
           <Link href="/benchmarks">{t("navBenchmarks")}</Link>
+          <Link href="/locations/sydney">{t("locationsFooterSydney")}</Link>
+          <Link href="/locations/central-coast">{t("locationsFooterCentralCoast")}</Link>
+          <Link href="/locations/newcastle">{t("locationsFooterNewcastle")}</Link>
           <Link href="/safety">{t("footerSafety")}</Link>
           <Link href="/readiness">{t("trustTitle")}</Link>
           <Link href="/pathways">{t("navPathways")}</Link>

@@ -1,4 +1,5 @@
 import { BenchmarksCta } from "@/components/BenchmarksCta";
+import { NswLocationLinks } from "@/components/NswLocationLinks";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { pageMetadata } from "@/lib/seo";
 
@@ -15,6 +16,9 @@ export default function PostJobLayout({ children }: { children: React.ReactNode 
       <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Post a job", path: "/jobs/new" }]} />
       <div className="shell pt-6">
         <BenchmarksCta />
+        <div className="mt-3">
+          <NswLocationLinks compact />
+        </div>
       </div>
       {children}
     </>

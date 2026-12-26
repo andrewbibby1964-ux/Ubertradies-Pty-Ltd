@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BenchmarksCta } from "@/components/BenchmarksCta";
+import { NswLocationLinks } from "@/components/NswLocationLinks";
 import { CategoryOptions } from "@/components/CategoryOptions";
 import { RegionOptions } from "@/components/RegionOptions";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
@@ -98,6 +99,9 @@ export default async function TradiesPage({
         <T k="findProviderLead" />
       </p>
       <BenchmarksCta />
+      <div className="mt-3">
+        <NswLocationLinks compact />
+      </div>
       <div className="mt-4">
         <ComplianceCheckNotice />
         <VerifyScopeSummary />

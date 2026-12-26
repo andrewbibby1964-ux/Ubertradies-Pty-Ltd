@@ -58,6 +58,9 @@ export function HomeHeroCopy() {
         <Link href="/jobs/new?intent=quote" className="btn btn-ghost">
           {t("postJob")}
         </Link>
+        <Link href="/register?role=provider" className="btn btn-primary">
+          {t("foundingSignupCta")}
+        </Link>
         <Link href="/register?role=provider" className="btn btn-ghost">
           {t("listSkill")}
         </Link>

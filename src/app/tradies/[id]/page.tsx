@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AvailabilityBadge, VerificationBadge } from "@/components/Badges";
+import { FoundingMemberBadge } from "@/components/FoundingMemberBadge";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
 import { TradeLabel } from "@/components/CatalogLabel";
@@ -61,6 +62,11 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
         <div className="flex flex-wrap gap-2">
           <VerificationBadge status={tradie.verification_status} />
           <AvailabilityBadge value={tradie.availability} />
+          <FoundingMemberBadge
+            foundingMember={tradie.founding_member}
+            foundingRank={tradie.founding_rank}
+            isSample={tradie.is_sample}
+          />
           {tradie.advertised ? (
             <span className="badge badge-ok">
               <T k="advertised" />

@@ -60,7 +60,7 @@ describe("Live-only public listings", () => {
   it("shows founding empty states with register and post-job calls to action", () => {
     assert.match(tradies, /FoundingTradiesEmpty/);
     assert.match(jobsBoard, /FoundingJobsEmptyClient/);
-    assert.match(founding, /href="\/register"/);
+    assert.match(founding, /href="\/register\?role=provider"/);
     assert.match(founding, /href="\/categories"/);
     assert.match(founding, /href="\/benchmarks"/);
     assert.equal(en.foundingTradiesTitle, "Founding Tradies Now Open");
