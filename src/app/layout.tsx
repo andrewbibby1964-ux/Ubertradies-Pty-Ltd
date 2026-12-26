@@ -62,6 +62,7 @@ export const metadata: Metadata = {
   },
   applicationName: SITE_NAME,
   appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "default" },
+  verification: { google: "ZGP3fL0SLNyj_LxZbtyV1MIq94M8pB3r10-EupWqoh4" },
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
