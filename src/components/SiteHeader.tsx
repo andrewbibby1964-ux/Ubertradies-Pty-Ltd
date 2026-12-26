@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { AUTH_CHANGED_EVENT, DEMO_SWITCHED_EVENT } from "@/lib/auth-events";
 import { CurrencySelector } from "./CurrencySelector";
 import { DemoSwitcher } from "./DemoSwitcher";
 import { LanguageSelector } from "./LanguageSelector";
@@ -44,10 +45,12 @@ export function SiteHeader() {
       }
     }
     load();
-    window.addEventListener("ut-demo-switched", load);
+    window.addEventListener(AUTH_CHANGED_EVENT, load);
+    window.addEventListener(DEMO_SWITCHED_EVENT, load);
     return () => {
       cancelled = true;
-      window.removeEventListener("ut-demo-switched", load);
+      window.removeEventListener(AUTH_CHANGED_EVENT, load);
+      window.removeEventListener(DEMO_SWITCHED_EVENT, load);
     };
   }, [pathname]);
 

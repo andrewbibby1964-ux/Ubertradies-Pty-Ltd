@@ -30,6 +30,9 @@ const startingGate = readFileSync(new URL("../components/StartingGate.tsx", impo
 const categoryCards = readFileSync(new URL("../components/HomeCategoryCards.tsx", import.meta.url), "utf8");
 const tradieHomePricing = readFileSync(new URL("../components/TradieHomePricing.tsx", import.meta.url), "utf8");
 const creditsHub = readFileSync(new URL("../components/CreditsHub.tsx", import.meta.url), "utf8");
+const register = readFileSync(new URL("../app/register/page.tsx", import.meta.url), "utf8");
+const footerSource = readFileSync(new URL("../components/SiteFooter.tsx", import.meta.url), "utf8");
+const login = readFileSync(new URL("../app/login/page.tsx", import.meta.url), "utf8");
 
 describe("Tradie pricing visibility", () => {
   it("lets only signed-in tradies and admins view tradie pricing", () => {
@@ -114,6 +117,10 @@ describe("Tradie pricing visibility", () => {
     assert.match(prompt, /tradiePricingGateLead/);
     assert.match(prompt, /\/login\?next=\/payments/);
     assert.match(prompt, /\/register\?role=provider/);
+    assert.doesNotMatch(register, /PricingChoice/);
+    assert.match(footerSource, /AUTH_CHANGED_EVENT/);
+    assert.match(footerSource, /pathname/);
+    assert.match(login, /notifyAuthChanged/);
     assert.equal(
       en.tradiePricingGateLead,
       "Sign in or register as a tradie to view tradie pricing and lead packs.",

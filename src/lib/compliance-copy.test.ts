@@ -56,7 +56,7 @@ describe("Compliance, pricing, and language coverage", () => {
     assert.doesNotMatch(moreEn.quotePriorityNote, /monthly/i);
     assert.doesNotMatch(moreEn.priorityWindowStep1, /monthly/i);
     assert.match(moreEn.pricingUnlimitedBody, /unlimited service radiuses/);
-    for (const source of [payments, advertise, how, register, tradieHomePricing, llms]) {
+    for (const source of [payments, advertise, how, tradieHomePricing, llms]) {
       assert.match(source, /PricingChoice|Annual Unlimited Lead Pack|30 minutes|yearly lead credit pack/i);
       assert.doesNotMatch(source, /monthly lead credit pack/i);
     }

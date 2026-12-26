@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { AUTH_CHANGED_EVENT, DEMO_SWITCHED_EVENT } from "@/lib/auth-events";
 import { OPERATOR } from "@/lib/entity";
 import { OfficialContacts } from "./OfficialContacts";
 import { ShareUberTradies } from "./ShareUberTradies";
@@ -9,6 +11,7 @@ import { useI18n } from "./I18nProvider";
 
 export function SiteFooter() {
   const { t } = useI18n();
+  const pathname = usePathname();
   const [tradieViewer, setTradieViewer] = useState(false);
 
   useEffect(() => {
@@ -24,12 +27,14 @@ export function SiteFooter() {
       }
     }
     load();
-    window.addEventListener("ut-demo-switched", load);
+    window.addEventListener(AUTH_CHANGED_EVENT, load);
+    window.addEventListener(DEMO_SWITCHED_EVENT, load);
     return () => {
       cancelled = true;
-      window.removeEventListener("ut-demo-switched", load);
+      window.removeEventListener(AUTH_CHANGED_EVENT, load);
+      window.removeEventListener(DEMO_SWITCHED_EVENT, load);
     };
-  }, []);
+  }, [pathname]);
 
   return (
     <footer className="mt-16 border-t border-[var(--line)] bg-[var(--sand)]">

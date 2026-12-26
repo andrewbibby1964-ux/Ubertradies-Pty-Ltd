@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useState } from "react";
 import { DemoSwitcher } from "@/components/DemoSwitcher";
 import { useI18n } from "@/components/I18nProvider";
+import { notifyAuthChanged } from "@/lib/auth-events";
 
 function LoginForm() {
   const router = useRouter();
@@ -29,6 +30,7 @@ function LoginForm() {
       setError(data.error || t("couldNotSignIn"));
       return;
     }
+    notifyAuthChanged();
     const next = params.get("next");
     const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
     router.push(safeNext);

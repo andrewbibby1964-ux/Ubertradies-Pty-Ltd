@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
+import { DEMO_SWITCHED_EVENT } from "@/lib/auth-events";
 import { useI18n } from "./I18nProvider";
 
 const ROLES = [
@@ -25,7 +26,7 @@ export function DemoSwitcher({ currentRole }: { currentRole?: string | null }) {
         body: JSON.stringify({ role }),
       });
       if (!res.ok) throw new Error("Could not switch demo role");
-      window.dispatchEvent(new Event("ut-demo-switched"));
+      window.dispatchEvent(new Event(DEMO_SWITCHED_EVENT));
       if (!stayHere) {
         const next = new URLSearchParams(window.location.search).get("next");
         const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
