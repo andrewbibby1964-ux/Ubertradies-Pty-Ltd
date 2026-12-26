@@ -11,6 +11,7 @@ export function FaqBoard() {
   const { t } = useI18n();
   const [query, setQuery] = useState("");
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({});
+  const [searchOpenIds, setSearchOpenIds] = useState<Record<string, boolean>>({});
   const tokens = useMemo(
     () =>
       query
@@ -36,9 +37,13 @@ export function FaqBoard() {
   const visibleIds = visibleSections.flatMap((section) => section.items.map((item) => item.id));
 
   function setAll(open: boolean) {
-    const next: Record<string, boolean> = {};
-    for (const id of visibleIds) next[id] = open;
-    setOpenIds(next);
+    const apply = (current: Record<string, boolean>) => {
+      const next = { ...current };
+      for (const id of visibleIds) next[id] = open;
+      return next;
+    };
+    if (searching) setSearchOpenIds(apply);
+    else setOpenIds(apply);
   }
 
   return (
@@ -53,7 +58,10 @@ export function FaqBoard() {
             className="input"
             type="search"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setSearchOpenIds({});
+            }}
             placeholder={t("faqSearchPlaceholder")}
             autoComplete="off"
           />
@@ -89,7 +97,7 @@ export function FaqBoard() {
             <h2 className="text-3xl">{t(section.titleKey)}</h2>
             <div className="mt-4 grid gap-3">
               {section.items.map((item) => {
-                const open = searching || Boolean(openIds[item.id]);
+                const open = searching ? searchOpenIds[item.id] !== false : Boolean(openIds[item.id]);
                 return (
                   <details
                     key={item.id}
@@ -97,9 +105,9 @@ export function FaqBoard() {
                     className="card faq-item p-5"
                     open={open}
                     onToggle={(event) => {
-                      if (searching) return;
                       const nextOpen = event.currentTarget.open;
-                      setOpenIds((current) =>
+                      const setter = searching ? setSearchOpenIds : setOpenIds;
+                      setter((current) =>
                         current[item.id] === nextOpen ? current : { ...current, [item.id]: nextOpen },
                       );
                     }}

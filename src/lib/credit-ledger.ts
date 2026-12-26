@@ -92,7 +92,7 @@ export async function hasLeadCreditPack(userId: string): Promise<boolean> {
      where user_id = $1 and status = 'paid'
        and (
          (pack_id = $2 and paid_at >= now() - interval '12 months')
-         or (pack_id = any($3::text[]) and paid_at >= now() - interval '31 days')
+         or (pack_id = any($3::text[]) and paid_at >= now() - interval '12 months')
        )
      limit 1`,
     [userId, ADVERTISING_PLAN.id, monthlyIds],

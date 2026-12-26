@@ -42,6 +42,8 @@ describe("FAQ page", () => {
     assert.match(faqPage, /FaqBoard/);
     assert.match(faqBoard, /type="search"/);
     assert.match(faqBoard, /tokens\.every/);
+    assert.match(faqBoard, /searchOpenIds\[item\.id\] !== false/);
+    assert.match(faqBoard, /setSearchOpenIds\(\{\}\)/);
     assert.match(faqBoard, /<details/);
     assert.match(faqBoard, /href="\/post-job"/);
     assert.match(faqBoard, /href="\/register"/);
@@ -75,6 +77,13 @@ describe("FAQ page", () => {
     assert.match(faqEn.faqYearlyPacksA, /unlimited lead releases, unlimited postcodes, and unlimited service radiuses/);
     assert.doesNotMatch(faqEn.faqYearlyPacksA, /\/ month/);
     assert.doesNotMatch(faqEn.faqYearlyPacksA, /monthly/i);
+    const ledger = readFileSync(new URL("./credit-ledger.ts", import.meta.url), "utf8");
+    const alerts = readFileSync(new URL("./job-alerts.ts", import.meta.url), "utf8");
+    const queries = readFileSync(new URL("./queries.ts", import.meta.url), "utf8");
+    for (const source of [ledger, alerts, queries]) {
+      assert.match(source, /interval '12 months'/);
+      assert.doesNotMatch(source, /interval '31 days'/);
+    }
     assert.match(faqEn.faqPayPerLeadA, /10% off advertised pay-per-lead prices/);
     assert.match(faqEn.faqPayPerLeadA, /30-minute priority window/);
     assert.match(faqEn.faqCreditDecayA, /drops by 1 credit per day until it becomes a free lead/);

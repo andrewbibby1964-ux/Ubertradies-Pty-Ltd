@@ -28,7 +28,7 @@ const tradies = readFileSync(new URL("../app/tradies/page.tsx", import.meta.url)
 const verifyScope = readFileSync(new URL("../components/VerifyScopeNotice.tsx", import.meta.url), "utf8");
 
 describe("Compliance, pricing, and language coverage", () => {
-  it("publishes the final monthly packs, annual unlimited pack, and 30-minute priority sequence", () => {
+  it("publishes the final yearly packs, annual unlimited pack, and 30-minute priority sequence", () => {
     assert.deepEqual(
       MONTHLY_LEAD_PACKS.map((pack) => [pack.id, pack.amountExGst, pack.credits, pack.unlimitedPostcodes]),
       [
@@ -47,7 +47,7 @@ describe("Compliance, pricing, and language coverage", () => {
     assert.match(moreEn.monthlyPackUnlimitedPostcodes, /any postcode/);
     assert.match(moreEn.pricingUnlimitedBody, /unlimited service radiuses/);
     for (const source of [payments, advertise, how, register, home, llms]) {
-      assert.match(source, /PricingChoice|Annual Unlimited Lead Pack|30 minutes|monthly lead credit pack/i);
+      assert.match(source, /PricingChoice|Annual Unlimited Lead Pack|30 minutes|yearly lead credit pack/i);
     }
     assert.match(creditsPage, /PaymentsPage/);
     assert.doesNotMatch(llms, /1 postcode/);
