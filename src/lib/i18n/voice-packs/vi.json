@@ -16,7 +16,7 @@
   "voiceGuideTypeLabel": "Nhập lệnh",
   "voiceGuideTypePlaceholder": "Ví dụ: tìm thợ ống nước ở Sydney",
   "voiceGuideTypeSubmit": "Đi",
-  "voiceGuideMicUnsupported": "Trình duyệt này không hỗ trợ nhận dạng giọng nói. Bạn vẫn có thể nhập lệnh và phản hồi nói vẫn phát được.",
+  "voiceGuideMicUnsupported": "Trình duyệt này không hỗ trợ nhận dạng giọng nói trực tiếp. Hãy chạm vào ô lệnh và nhập, hoặc dùng micrô trên bàn phím điện thoại. Bạn cũng có thể mở trang này bằng Safari hoặc Chrome.",
   "voiceGuideExamples": "Thử một trong các lệnh này",
   "voiceChipFindTradie": "Tìm thợ",
   "voiceChipPostJob": "Đăng việc",
@@ -45,5 +45,14 @@
   "voiceSpeakUnclear": "Tôi chưa hiểu. Hãy thử Tìm thợ, Đăng việc, Đăng ký làm thợ, Cảnh báo việc, Giá và thanh toán, hoặc Cách hoạt động.",
   "voiceSpeakMicError": "Tôi không nghe được. Hãy thử lại hoặc nhập lệnh.",
   "voiceGuideVoiceFallback": "Trình duyệt này không có giọng nói gốc cho {language}. Câu trả lời nói có thể dùng giọng khác hiện có, hoặc bạn có thể đọc câu trả lời trên màn hình.",
-  "voiceGuideVoiceReady": "Có giọng nói gốc cho {language}."
+  "voiceGuideVoiceReady": "Có giọng nói gốc cho {language}.",
+  "voiceGuideMicPermissionDenied": "Quyền micrô đang bị chặn. Hãy cho phép micrô cho ubertradies.site trong cài đặt trình duyệt, rồi chạm lại vào micrô. Bạn cũng có thể chạm vào ô lệnh và nhập, hoặc dùng micrô trên bàn phím điện thoại.",
+  "voiceGuideMicServiceBlocked": "Trình duyệt này đã chặn nhận dạng giọng nói. Hãy mở trang bằng Safari hoặc Chrome, hoặc chạm vào ô lệnh và nhập. Trên điện thoại, bạn cũng có thể dùng micrô bàn phím.",
+  "voiceGuideMicAudioCapture": "Không dùng được micrô. Hãy kiểm tra xem ứng dụng khác có đang dùng micrô không, rồi thử lại. Bạn cũng có thể chạm vào ô lệnh và nhập, hoặc dùng micrô trên bàn phím điện thoại.",
+  "voiceGuideMicNoSpeech": "Tôi không nghe thấy gì. Hãy chạm vào micrô và nói lại, hoặc nhập lệnh.",
+  "voiceGuideMicNetwork": "Nhận dạng giọng nói cần kết nối mạng. Hãy kiểm tra kết nối, thử lại, hoặc nhập lệnh.",
+  "voiceGuideMicInsecure": "Micrô chỉ hoạt động trên kết nối HTTPS bảo mật. Hãy mở https://ubertradies.site và thử lại, hoặc nhập lệnh.",
+  "voiceGuideMicStartFailed": "Không bắt đầu nghe được. Hãy chạm lại vào micrô, hoặc nhập lệnh.",
+  "voiceGuideMicLanguage": "Trình duyệt của bạn không hỗ trợ nhận dạng giọng nói cho ngôn ngữ này. Hãy chạm vào ô lệnh và nhập, hoặc đổi ngôn ngữ rồi thử lại.",
+  "voiceGuideKeyboardHint": "Mẹo: chạm vào ô lệnh và dùng micrô trên bàn phím điện thoại để đọc chính tả."
 }

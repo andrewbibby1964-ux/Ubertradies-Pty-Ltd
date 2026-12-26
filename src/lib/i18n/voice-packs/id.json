@@ -16,7 +16,7 @@
   "voiceGuideTypeLabel": "Ketik perintah",
   "voiceGuideTypePlaceholder": "Contoh: cari tukang ledeng di Sydney",
   "voiceGuideTypeSubmit": "Buka",
-  "voiceGuideMicUnsupported": "Pengenalan ucapan tidak tersedia di peramban ini. Anda tetap dapat mengetik perintah, dan balasan suara masih dapat diputar.",
+  "voiceGuideMicUnsupported": "Pengenalan ucapan langsung tidak tersedia di peramban ini. Ketuk kotak perintah dan ketik, atau gunakan mikrofon papan ketik ponsel. Anda juga dapat membuka situs ini di Safari atau Chrome.",
   "voiceGuideExamples": "Coba salah satu ini",
   "voiceChipFindTradie": "Cari tukang",
   "voiceChipPostJob": "Pasang pekerjaan",
@@ -45,5 +45,14 @@
   "voiceSpeakUnclear": "Saya tidak menangkapnya. Coba Cari tukang, Pasang pekerjaan, Daftar sebagai tukang, Peringatan kerja, Harga dan pembayaran, atau Cara kerja.",
   "voiceSpeakMicError": "Saya tidak dapat mendengarnya. Coba lagi atau ketik perintah.",
   "voiceGuideVoiceFallback": "Browser ini tidak memiliki suara asli untuk {language}. Jawaban lisan dapat memakai suara lain yang tersedia, atau Anda dapat membaca jawaban di layar.",
-  "voiceGuideVoiceReady": "Tersedia suara asli untuk {language}."
+  "voiceGuideVoiceReady": "Tersedia suara asli untuk {language}.",
+  "voiceGuideMicPermissionDenied": "Akses mikrofon diblokir. Izinkan mikrofon untuk ubertradies.site di pengaturan peramban, lalu ketuk mikrofon lagi. Anda juga dapat mengetuk kotak perintah dan mengetik, atau menggunakan mikrofon papan ketik ponsel.",
+  "voiceGuideMicServiceBlocked": "Peramban ini memblokir pengenalan ucapan. Buka situs di Safari atau Chrome, atau ketuk kotak perintah dan ketik. Di ponsel, Anda juga dapat menggunakan mikrofon papan ketik.",
+  "voiceGuideMicAudioCapture": "Mikrofon tidak dapat digunakan. Periksa apakah aplikasi lain sedang memakainya, lalu coba lagi. Anda juga dapat mengetuk kotak perintah dan mengetik, atau menggunakan mikrofon papan ketik ponsel.",
+  "voiceGuideMicNoSpeech": "Saya tidak mendengar apa pun. Ketuk mikrofon dan bicara lagi, atau ketik perintah.",
+  "voiceGuideMicNetwork": "Pengenalan ucapan memerlukan koneksi jaringan. Periksa koneksi Anda, coba lagi, atau ketik perintah.",
+  "voiceGuideMicInsecure": "Mikrofon hanya berfungsi pada koneksi HTTPS yang aman. Buka https://ubertradies.site dan coba lagi, atau ketik perintah.",
+  "voiceGuideMicStartFailed": "Mendengarkan tidak dapat dimulai. Ketuk mikrofon lagi, atau ketik perintah.",
+  "voiceGuideMicLanguage": "Pengenalan ucapan tidak tersedia untuk bahasa ini di peramban Anda. Ketuk kotak perintah dan ketik, atau ganti bahasa lalu coba lagi.",
+  "voiceGuideKeyboardHint": "Tips: ketuk kotak perintah dan gunakan mikrofon papan ketik ponsel untuk mendikte."
 }
