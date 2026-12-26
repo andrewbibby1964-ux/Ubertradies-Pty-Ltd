@@ -176,8 +176,14 @@ describe("Compliance, pricing, and language coverage", () => {
   });
 
   it("publishes a site-wide legal review notice on the banner, footer, and legal pages", () => {
-    assert.match(moreEn.legalReviewStatus, /Australian and international legal review by an international legal firm/);
-    assert.match(moreEn.legalReviewNotice, /ubertradies\.site is currently under Australian and international legal review by an international legal firm/);
+    assert.match(moreEn.legalReviewStatus, /Australian and international legal review by Paul Kennedy International Legal Consultancy Firm/);
+    assert.match(moreEn.legalReviewNotice, /ubertradies\.site is currently under Australian and international legal review by Paul Kennedy International Legal Consultancy Firm/);
+    for (const locale of LOCALES) {
+      const dictionary = getDictionary(locale.code);
+      assert.match(dictionary.legalReviewStatus, /Paul Kennedy International Legal Consultancy Firm/);
+      assert.match(dictionary.legalReviewNotice, /Paul Kennedy International Legal Consultancy Firm/);
+      assert.match(dictionary.legalReviewNotice, /ubertradies\.site/);
+    }
     assert.match(layout, /LegalReviewNotice/);
     assert.match(layout, /<ContactBar \/>[\s\S]*<LegalReviewNotice \/>[\s\S]*<SiteHeader \/>/);
     assert.match(legalReviewNotice, /role="status"/);
