@@ -96,11 +96,12 @@ describe("Compliance, pricing, and language coverage", () => {
     assert.doesNotMatch(moreEn.payPerLeadGuideNote, /hipages/i);
   });
 
-  it("separates Sample / Demo records from verified live totals and clarifies operator document checks", () => {
-    assert.equal(en.sampleBadge, "Sample / Demo");
-    assert.match(moreEn.sampleDemoNote, /not verified live marketplace activity/);
+  it("shows only verified live totals on the public homepage and clarifies operator document checks", () => {
     assert.match(home, /counts\.live/);
-    assert.match(home, /counts\.sample/);
+    assert.doesNotMatch(home, /counts\.sample/);
+    assert.match(home, /FoundingTradiesEmpty/);
+    assert.match(moreEn.foundingTradiesTitle, /Founding Tradies Now Open/);
+    assert.match(moreEn.foundingJobsTitle, /No open jobs in this area yet/);
     assert.match(moreEn.operatorDocumentCheckNote, /not automatic government verification/);
     assert.match(safety, /ComplianceCheckNotice/);
     assert.match(moreEn.confirmLicencesNote, /relevant authority/);
@@ -123,7 +124,10 @@ describe("Compliance, pricing, and language coverage", () => {
       "priorityWindowStep1",
       "priorityWindowStep2",
       "priorityWindowStep3",
-      "sampleDemoNote",
+      "foundingTradiesTitle",
+      "foundingTradiesLead",
+      "foundingJobsTitle",
+      "foundingJobsLead",
       "operatorDocumentCheckNote",
       "voiceGuideVoiceFallback",
       "uponHomeBody",

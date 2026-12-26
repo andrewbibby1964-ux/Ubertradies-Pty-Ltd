@@ -30,7 +30,7 @@ export const promoEn = {
   seoRegionGuides: "Region guides",
   seoOpenGuide: "Open guide",
   seoWorldwideNote:
-    "Local work is listed in every city and region. International and cross-border jobs can be posted from any country. Sample listings stay labelled and are not real providers.",
+    "Local work is listed in every city and region. International and cross-border jobs can be posted from any country. Public listings show real registered providers only.",
   seoOperatorLine: "Operated by {entity}, ABN {abn}, ACN {acn}. Administration: {phone}. Enquiries: {email}.",
   seoTradeLead: "{summary}",
   seoRegionLead: "{summary}",

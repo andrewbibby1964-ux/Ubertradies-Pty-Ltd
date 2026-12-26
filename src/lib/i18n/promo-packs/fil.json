@@ -25,7 +25,7 @@
   "seoTradeGuides": "Mga gabay sa trade",
   "seoRegionGuides": "Mga gabay sa rehiyon",
   "seoOpenGuide": "Buksan ang gabay",
-  "seoWorldwideNote": "Nakalista ang lokal na trabaho sa bawat lungsod at rehiyon. Maaaring i-post ang internasyonal at cross-border na trabaho mula sa anumang bansa. Nananatiling may label ang sample listing at hindi tunay na provider.",
+  "seoWorldwideNote": "Nakalista ang lokal na trabaho sa bawat lungsod at rehiyon. Maaaring i-post ang internasyonal at cross-border na trabaho mula sa anumang bansa. Ang mga pampublikong listing ay nagpapakita lamang ng tunay na rehistradong provider.",
   "seoOperatorLine": "Pinapatakbo ng {entity}, ABN {abn}, ACN {acn}. Administrasyon: {phone}. Mga tanong: {email}.",
   "seoTradeLead": "{summary}",
   "seoRegionLead": "{summary}",

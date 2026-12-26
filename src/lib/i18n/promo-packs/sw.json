@@ -25,7 +25,7 @@
   "seoTradeGuides": "Miongozo ya ufundi",
   "seoRegionGuides": "Miongozo ya maeneo",
   "seoOpenGuide": "Fungua mwongozo",
-  "seoWorldwideNote": "Kazi za ndani zimeorodheshwa katika kila jiji na eneo. Kazi za kimataifa na za kuvuka mipaka zinaweza kuchapishwa kutoka nchi yoyote. Orodha za mfano hubaki zimewekewa lebo na si watoaji halisi.",
+  "seoWorldwideNote": "Kazi ya ndani imeoredheshwa katika kila jiji na eneo. Kazi za kimataifa na za kuvuka mipaka zinaweza kuchapishwa kutoka nchi yoyote. Orodha za umma zinaonyesha watoa huduma waliosajiliwa halisi tu.",
   "seoOperatorLine": "Inaendeshwa na {entity}, ABN {abn}, ACN {acn}. Utawala: {phone}. Maswali: {email}.",
   "seoTradeLead": "{summary}",
   "seoRegionLead": "{summary}",

@@ -25,7 +25,7 @@
   "seoTradeGuides": "Guías de oficios",
   "seoRegionGuides": "Guías de regiones",
   "seoOpenGuide": "Abrir guía",
-  "seoWorldwideNote": "El trabajo local se publica en cada ciudad y región. Los trabajos internacionales y transfronterizos pueden publicarse desde cualquier país. Los anuncios de muestra están etiquetados y no son proveedores reales.",
+  "seoWorldwideNote": "El trabajo local se publica en cada ciudad y región. Los trabajos internacionales y transfronterizos pueden publicarse desde cualquier país. Los anuncios públicos muestran solo proveedores registrados reales.",
   "seoOperatorLine": "Operado por {entity}, ABN {abn}, ACN {acn}. Administración: {phone}. Consultas: {email}.",
   "seoTradeLead": "{summary}",
   "seoRegionLead": "{summary}",

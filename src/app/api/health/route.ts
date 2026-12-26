@@ -18,8 +18,7 @@ export async function GET() {
           operator: "UBERTRADIES PTY LTD",
           counts: {
             live: counts.live,
-            sample: counts.sample,
-            note: "live counts are verified marketplace activity. sample counts are labelled Sample / Demo seed records and are not live activity.",
+            note: "live counts are verified marketplace activity from real registrations and posted jobs.",
           },
           storage,
           payments,
@@ -35,8 +34,7 @@ export async function GET() {
       operator: "UBERTRADIES PTY LTD",
       counts: {
         live: counts.live,
-        sample: counts.sample,
-        note: "live counts are verified marketplace activity. sample counts are labelled Sample / Demo seed records and are not live activity.",
+        note: "live counts are verified marketplace activity from real registrations and posted jobs.",
       },
       storage,
       payments,

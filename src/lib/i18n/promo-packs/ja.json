@@ -25,7 +25,7 @@
   "seoTradeGuides": "職種ガイド",
   "seoRegionGuides": "地域ガイド",
   "seoOpenGuide": "ガイドを開く",
-  "seoWorldwideNote": "地域の仕事は各都市と地域に掲載されます。国際および越境の仕事はどの国からでも投稿できます。サンプル掲載は表示されたままで、実在の提供者ではありません。",
+  "seoWorldwideNote": "地元の仕事はすべての都市と地域に掲載されます。国際および越境の仕事はどの国からでも投稿できます。公開掲載は実在の登録提供者のみを表示します。",
   "seoOperatorLine": "運営は {entity}、ABN {abn}、ACN {acn}。事務局: {phone}。問い合わせ: {email}。",
   "seoTradeLead": "{summary}",
   "seoRegionLead": "{summary}",

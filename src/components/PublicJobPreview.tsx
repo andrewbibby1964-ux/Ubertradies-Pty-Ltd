@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { SampleBadge, StatusBadge } from "@/components/Badges";
+import { StatusBadge } from "@/components/Badges";
 import { TradeLabel } from "@/components/CatalogLabel";
 import { useI18n } from "@/components/I18nProvider";
 import { tradeName } from "@/lib/constants";
@@ -21,12 +21,10 @@ export function PublicJobPreview({
   return (
     <div className="shell py-10 max-w-3xl">
       <div className="flex gap-2 mb-3">
-        <SampleBadge show={job.is_sample} />
         <StatusBadge status={job.status} />
       </div>
       <h1 className="text-4xl">{job.title}</h1>
       <p className="muted mt-3 leading-7">{t("publicJobLead")}</p>
-      {job.is_sample ? <p className="notice mt-4 leading-7">{t("sampleDemoNote")}</p> : null}
       <p className="mt-4 text-sm">
         <TradeLabel slug={job.trade_slug} fallback={tradeName(job.trade_slug)} /> · {job.suburb}, {job.region}
         {job.country ? `, ${job.country}` : ""}

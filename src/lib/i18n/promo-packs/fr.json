@@ -25,7 +25,7 @@
   "seoTradeGuides": "Guides des métiers",
   "seoRegionGuides": "Guides des régions",
   "seoOpenGuide": "Ouvrir le guide",
-  "seoWorldwideNote": "Le travail local est listé dans chaque ville et région. Les travaux internationaux et transfrontaliers peuvent être publiés depuis n’importe quel pays. Les annonces d’exemple restent étiquetées et ne sont pas de vrais prestataires.",
+  "seoWorldwideNote": "Le travail local est publié dans chaque ville et région. Les travaux internationaux et transfrontaliers peuvent être publiés depuis n’importe quel pays. Les fiches publiques n’affichent que de vrais prestataires inscrits.",
   "seoOperatorLine": "Exploité par {entity}, ABN {abn}, ACN {acn}. Administration : {phone}. Demandes : {email}.",
   "seoTradeLead": "{summary}",
   "seoRegionLead": "{summary}",

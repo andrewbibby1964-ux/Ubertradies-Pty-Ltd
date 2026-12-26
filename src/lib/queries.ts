@@ -40,6 +40,22 @@ function asStringArray(value: unknown): string[] {
   return [];
 }
 
+const PUBLIC_LIVE_TRADIE = `
+  p.is_sample = false
+  and exists (
+    select 1 from users live_user
+    where live_user.id = p.user_id
+      and live_user.is_demo = false
+      and live_user.email not ilike '%@ubertradies.example'
+  )
+`;
+
+const PUBLIC_LIVE_JOB = `
+  j.is_sample = false
+  and u.is_demo = false
+  and u.email not ilike '%@ubertradies.example'
+`;
+
 function mapTradie(row: TradieCard): TradieCard {
   return {
     ...row,
@@ -68,17 +84,15 @@ export async function listTradies(filters: {
   const params: unknown[] = [];
   if (!filters.includeHidden) {
     clauses.push("p.listing_status = 'active'");
+    clauses.push(PUBLIC_LIVE_TRADIE);
     clauses.push(`(
-      p.is_sample = true
-      or (
-        p.business_name not ilike '%browser plumbing%'
-        and p.business_name not ilike '%durable plumbing%'
-        and p.business_name not ilike '%flow plumbing%'
-        and p.business_name not ilike '%launch check%'
-        and p.business_name not ilike '%public check%'
-        and p.business_name not ilike '%status check%'
-        and p.business_name not ilike '%worldwide check%'
-      )
+      p.business_name not ilike '%browser plumbing%'
+      and p.business_name not ilike '%durable plumbing%'
+      and p.business_name not ilike '%flow plumbing%'
+      and p.business_name not ilike '%launch check%'
+      and p.business_name not ilike '%public check%'
+      and p.business_name not ilike '%status check%'
+      and p.business_name not ilike '%worldwide check%'
     )`);
   }
   if (filters.trade) {
@@ -189,7 +203,14 @@ export async function getTradieById(
      join users u on u.id = p.user_id
      left join tradie_trades t on t.tradie_id = p.id
      left join tradie_service_areas a on a.tradie_id = p.id
-     where p.id = $1 ${includeHidden ? "" : "and p.listing_status = 'active'"}
+     where p.id = $1 ${
+       includeHidden
+         ? ""
+         : `and p.listing_status = 'active'
+            and p.is_sample = false
+            and u.is_demo = false
+            and u.email not ilike '%@ubertradies.example'`
+     }
      group by p.id, u.name, u.email`,
     [id],
   );
@@ -211,11 +232,20 @@ export async function getTradiePhotoFile(
   photoId: string,
 ): Promise<{ content_type: string; image_bytes: Uint8Array; listing_status: string } | null> {
   if (!isUuid(photoId)) return null;
-  const row = await sqlOne<{ content_type: string; image_bytes: Uint8Array | Buffer; listing_status: string }>(
-    `select ph.content_type, ph.image_bytes, p.listing_status
+  const row = await sqlOne<{
+    content_type: string;
+    image_bytes: Uint8Array | Buffer;
+    listing_status: string;
+    is_sample: boolean;
+  }>(
+    `select ph.content_type, ph.image_bytes, p.listing_status, p.is_sample
      from tradie_photos ph
      join tradie_profiles p on p.id = ph.tradie_id
-     where ph.id = $1`,
+     join users u on u.id = p.user_id
+     where ph.id = $1
+       and p.is_sample = false
+       and u.is_demo = false
+       and u.email not ilike '%@ubertradies.example'`,
     [photoId],
   );
   if (!row) return null;
@@ -264,10 +294,10 @@ export async function listOpenJobs(filters: {
   matchingTradieId?: string;
   holdsLeadCreditPack?: boolean;
 }): Promise<Job[]> {
-  const clauses = ["j.status in ('Open', 'Quoted')"];
+  const clauses = ["j.status in ('Open', 'Quoted')", PUBLIC_LIVE_JOB];
   const params: unknown[] = [];
   if (filters.matchingTradieId && filters.holdsLeadCreditPack === false) {
-    clauses.push(`(j.is_sample = true or j.created_at <= now() - interval '30 minutes')`);
+    clauses.push(`j.created_at <= now() - interval '30 minutes'`);
   }
   if (filters.trade) {
     params.push(filters.trade);
@@ -431,6 +461,13 @@ export async function tradieCountsByRegion(): Promise<{ region: string; n: numbe
      from tradie_service_areas a
      join tradie_profiles p on p.id = a.tradie_id
      where p.listing_status = 'active'
+       and p.is_sample = false
+       and exists (
+         select 1 from users live_user
+         where live_user.id = p.user_id
+           and live_user.is_demo = false
+           and live_user.email not ilike '%@ubertradies.example'
+       )
      group by a.region
      order by count(distinct p.id) desc, a.region`,
   );
@@ -450,22 +487,43 @@ export type MarketplaceCounts = MarketplaceActivityCounts & {
 };
 
 async function activityCounts(sample: boolean): Promise<MarketplaceActivityCounts> {
+  const liveTradie = sample
+    ? "p.is_sample = true"
+    : `p.is_sample = false
+       and exists (
+         select 1 from users live_user
+         where live_user.id = p.user_id
+           and live_user.is_demo = false
+           and live_user.email not ilike '%@ubertradies.example'
+       )`;
+  const liveJob = sample
+    ? "j.is_sample = true"
+    : `j.is_sample = false
+       and exists (
+         select 1 from users live_user
+         where live_user.id = j.customer_id
+           and live_user.is_demo = false
+           and live_user.email not ilike '%@ubertradies.example'
+       )`;
+  const liveQuote = sample
+    ? "q.is_sample = true"
+    : `q.is_sample = false
+       and exists (
+         select 1 from jobs live_job
+         join users live_user on live_user.id = live_job.customer_id
+         where live_job.id = q.job_id
+           and live_job.is_sample = false
+           and live_user.is_demo = false
+           and live_user.email not ilike '%@ubertradies.example'
+       )`;
   const [tradies, jobs, quotes, bookings] = await Promise.all([
     sqlOne<{ n: string }>(
-      "select count(*)::text as n from tradie_profiles where listing_status = 'active' and is_sample = $1",
-      [sample],
+      `select count(*)::text as n from tradie_profiles p where p.listing_status = 'active' and ${liveTradie}`,
     ),
+    sqlOne<{ n: string }>(`select count(*)::text as n from jobs j where j.status in ('Open','Quoted') and ${liveJob}`),
+    sqlOne<{ n: string }>(`select count(*)::text as n from quotes q where q.status = 'submitted' and ${liveQuote}`),
     sqlOne<{ n: string }>(
-      "select count(*)::text as n from jobs where status in ('Open','Quoted') and is_sample = $1",
-      [sample],
-    ),
-    sqlOne<{ n: string }>(
-      "select count(*)::text as n from quotes where status = 'submitted' and is_sample = $1",
-      [sample],
-    ),
-    sqlOne<{ n: string }>(
-      "select count(*)::text as n from jobs where status in ('Booked','In Progress') and is_sample = $1",
-      [sample],
+      `select count(*)::text as n from jobs j where j.status in ('Booked','In Progress') and ${liveJob}`,
     ),
   ]);
   return {
@@ -505,6 +563,16 @@ export async function tradieMatchesJob(tradieProfileId: string, job: Job): Promi
     [tradieProfileId],
   );
   if (!row || row.listing_status !== "active") return false;
+  const sample = await sqlOne<{ is_sample: boolean; is_demo: boolean; email: string }>(
+    `select p.is_sample, u.is_demo, u.email
+     from tradie_profiles p
+     join users u on u.id = p.user_id
+     where p.id = $1`,
+    [tradieProfileId],
+  );
+  if (!sample || sample.is_sample || sample.is_demo || sample.email.toLowerCase().endsWith("@ubertradies.example")) {
+    return false;
+  }
   const trades = Array.isArray(row.trades) ? row.trades : [];
   if (!trades.includes(job.trade_slug)) return false;
   return coversJobLocation(
@@ -522,7 +590,9 @@ export async function getClientProfile(id: string): Promise<ClientProfile | null
   return sqlOne<ClientProfile>(
     `select id, name, suburb, region, country, client_type, bio, website_url, is_demo
      from users
-     where id = $1 and role = 'customer'`,
+     where id = $1 and role = 'customer'
+       and is_demo = false
+       and email not ilike '%@ubertradies.example'`,
     [id],
   );
 }

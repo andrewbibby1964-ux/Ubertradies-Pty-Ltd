@@ -25,7 +25,7 @@
   "seoTradeGuides": "Meslek rehberleri",
   "seoRegionGuides": "Bölge rehberleri",
   "seoOpenGuide": "Rehberi aç",
-  "seoWorldwideNote": "Yerel iş her şehir ve bölgede listelenir. Uluslararası ve sınır ötesi işler herhangi bir ülkeden yayınlanabilir. Örnek ilanlar etiketli kalır ve gerçek sağlayıcı değildir.",
+  "seoWorldwideNote": "Yerel iş her şehir ve bölgede listelenir. Uluslararası ve sınır ötesi işler herhangi bir ülkeden yayınlanabilir. Herkese açık ilanlar yalnızca gerçek kayıtlı sağlayıcıları gösterir.",
   "seoOperatorLine": "{entity} tarafından işletilir, ABN {abn}, ACN {acn}. Yönetim: {phone}. Sorular: {email}.",
   "seoTradeLead": "{summary}",
   "seoRegionLead": "{summary}",

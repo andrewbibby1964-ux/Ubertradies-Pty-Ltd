@@ -55,8 +55,8 @@ export function toPublicJob(job: Job): PublicJob {
   };
 }
 
-export function isPublicOpenJob(job: Pick<Job, "status">): boolean {
-  return job.status === "Open" || job.status === "Quoted";
+export function isPublicOpenJob(job: Pick<Job, "status" | "is_sample">): boolean {
+  return (job.status === "Open" || job.status === "Quoted") && job.is_sample !== true;
 }
 
 export function publicJobOmitsPrivateFields(job: PublicJob): boolean {

@@ -16,6 +16,7 @@ import { ComplianceCheckNotice } from "@/components/ComplianceCheckNotice";
 import { FamilyCopy, GroupLabel, TradeLabel } from "@/components/CatalogLabel";
 import { T } from "@/components/T";
 import { TradieCard } from "@/components/TradieCard";
+import { FoundingTradiesEmpty } from "@/components/FoundingEmptyState";
 import {
   AU_LAUNCH_REGIONS,
   AUSTRALIAN_REGIONS,
@@ -98,18 +99,11 @@ export default async function HomePage() {
           <p className="mt-4 text-sm leading-6 opacity-90">
             <T k="verifiedLiveNote" />
           </p>
-          <p className="mt-6 text-sm uppercase tracking-wide opacity-80">
-            <T k="sampleDemoTitle" />
-          </p>
-          <div className="mt-3 grid grid-cols-2 gap-4">
-            <Stat labelKey="listedProviders" value={counts.sample.tradies} sample />
-            <Stat labelKey="openJobs" value={counts.sample.openJobs} sample />
-            <Stat labelKey="activeQuotes" value={counts.sample.activeQuotes} sample />
-            <Stat labelKey="bookings" value={counts.sample.bookings} sample />
-          </div>
-          <p className="mt-4 text-sm leading-6 opacity-90">
-            <T k="sampleDemoNote" />
-          </p>
+          {counts.live.tradies === 0 && counts.live.openJobs === 0 ? (
+            <p className="mt-4 text-sm leading-6 opacity-90">
+              <T k="foundingCountsNote" />
+            </p>
+          ) : null}
           <p className="mt-4 text-sm leading-6 opacity-90">
             <T k="snapshotNote" />
           </p>
@@ -141,7 +135,7 @@ export default async function HomePage() {
 
       <section className="shell py-8">
         <div className="notice">
-          <T k="sampleDataNotice" /> <T k="marketplaceDisclaimer" /> <T k="licensingCaveat" />{" "}
+          <T k="marketplaceDisclaimer" /> <T k="licensingCaveat" />{" "}
           <T k="demoNotice" vars={{ entity: OPERATOR.legalName }} />
         </div>
       </section>
@@ -279,11 +273,15 @@ export default async function HomePage() {
             <T k="seeNswTradies" />
           </Link>
         </div>
-        <div className="grid-cards">
-          {featuredNsw.map((tradie) => (
-            <TradieCard key={tradie.id} tradie={tradie} />
-          ))}
-        </div>
+        {featuredNsw.length === 0 ? (
+          <FoundingTradiesEmpty compact />
+        ) : (
+          <div className="grid-cards">
+            {featuredNsw.map((tradie) => (
+              <TradieCard key={tradie.id} tradie={tradie} />
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="shell py-8">
@@ -300,11 +298,15 @@ export default async function HomePage() {
             <T k="seeMelbourne" />
           </Link>
         </div>
-        <div className="grid-cards">
-          {featuredInterstate.map((tradie) => (
-            <TradieCard key={tradie.id} tradie={tradie} />
-          ))}
-        </div>
+        {featuredInterstate.length === 0 ? (
+          <FoundingTradiesEmpty compact />
+        ) : (
+          <div className="grid-cards">
+            {featuredInterstate.map((tradie) => (
+              <TradieCard key={tradie.id} tradie={tradie} />
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="shell py-8">
@@ -321,11 +323,15 @@ export default async function HomePage() {
             <T k="seeNewZealand" />
           </Link>
         </div>
-        <div className="grid-cards">
-          {featuredNewZealand.map((tradie) => (
-            <TradieCard key={tradie.id} tradie={tradie} />
-          ))}
-        </div>
+        {featuredNewZealand.length === 0 ? (
+          <FoundingTradiesEmpty compact />
+        ) : (
+          <div className="grid-cards">
+            {featuredNewZealand.map((tradie) => (
+              <TradieCard key={tradie.id} tradie={tradie} />
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="shell py-6">
@@ -371,16 +377,15 @@ export default async function HomePage() {
             <T k="seeLondon" />
           </Link>
         </div>
-        <div className="grid-cards">
-          {featuredWorldwide.length === 0 ? (
-            <p className="muted">
-              <T k="noWorldwideListings" />
-            </p>
-          ) : null}
-          {featuredWorldwide.map((tradie) => (
-            <TradieCard key={tradie.id} tradie={tradie} />
-          ))}
-        </div>
+        {featuredWorldwide.length === 0 ? (
+          <FoundingTradiesEmpty compact />
+        ) : (
+          <div className="grid-cards">
+            {featuredWorldwide.map((tradie) => (
+              <TradieCard key={tradie.id} tradie={tradie} />
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="shell py-8">
@@ -397,16 +402,15 @@ export default async function HomePage() {
             <T k="seeEnglishTeachers" />
           </Link>
         </div>
-        <div className="grid-cards">
-          {featuredTrainers.length === 0 ? (
-            <p className="muted">
-              <T k="noTrainers" />
-            </p>
-          ) : null}
-          {featuredTrainers.map((tradie) => (
-            <TradieCard key={tradie.id} tradie={tradie} />
-          ))}
-        </div>
+        {featuredTrainers.length === 0 ? (
+          <FoundingTradiesEmpty compact />
+        ) : (
+          <div className="grid-cards">
+            {featuredTrainers.map((tradie) => (
+              <TradieCard key={tradie.id} tradie={tradie} />
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="shell py-8">
@@ -423,16 +427,15 @@ export default async function HomePage() {
             <T k="seeNdis" />
           </Link>
         </div>
-        <div className="grid-cards">
-          {featuredNdis.length === 0 ? (
-            <p className="muted">
-              <T k="noNdis" />
-            </p>
-          ) : null}
-          {featuredNdis.map((tradie) => (
-            <TradieCard key={tradie.id} tradie={tradie} />
-          ))}
-        </div>
+        {featuredNdis.length === 0 ? (
+          <FoundingTradiesEmpty compact />
+        ) : (
+          <div className="grid-cards">
+            {featuredNdis.map((tradie) => (
+              <TradieCard key={tradie.id} tradie={tradie} />
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="shell py-8">
@@ -449,16 +452,15 @@ export default async function HomePage() {
             <T k="seeNurses" />
           </Link>
         </div>
-        <div className="grid-cards">
-          {featuredWider.length === 0 ? (
-            <p className="muted">
-              <T k="noWider" />
-            </p>
-          ) : null}
-          {featuredWider.map((tradie) => (
-            <TradieCard key={tradie.id} tradie={tradie} />
-          ))}
-        </div>
+        {featuredWider.length === 0 ? (
+          <FoundingTradiesEmpty compact />
+        ) : (
+          <div className="grid-cards">
+            {featuredWider.map((tradie) => (
+              <TradieCard key={tradie.id} tradie={tradie} />
+            ))}
+          </div>
+        )}
       </section>
       <RecommendationsBoard compact />
     </div>
@@ -521,23 +523,15 @@ function representativeNewZealand(tradies: TradieCardData[]) {
 function Stat({
   labelKey,
   value,
-  sample = false,
 }: {
   labelKey: "listedProviders" | "openJobs" | "activeQuotes" | "bookings";
   value: number;
-  sample?: boolean;
 }) {
   return (
     <div>
       <p className="text-3xl display">{value}</p>
       <p className="text-sm opacity-80">
         <T k={labelKey} />
-        {sample ? (
-          <>
-            {" · "}
-            <T k="sampleDemoTitle" />
-          </>
-        ) : null}
       </p>
     </div>
   );

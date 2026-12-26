@@ -25,7 +25,7 @@
   "seoTradeGuides": "직종 안내",
   "seoRegionGuides": "지역 안내",
   "seoOpenGuide": "안내 열기",
-  "seoWorldwideNote": "지역 작업은 모든 도시와 지역에 게시됩니다. 국제 및 국경 간 작업은 어느 나라에서나 올릴 수 있습니다. 샘플 목록은 표시된 채로 남으며 실제 제공자가 아닙니다.",
+  "seoWorldwideNote": "지역 작업은 모든 도시와 지역에 게시됩니다. 국제 및 국경 간 작업은 어느 나라에서나 올릴 수 있습니다. 공개 등록은 실제 등록 제공자만 표시합니다.",
   "seoOperatorLine": "{entity}가 운영합니다. ABN {abn}, ACN {acn}. 관리부: {phone}. 문의: {email}.",
   "seoTradeLead": "{summary}",
   "seoRegionLead": "{summary}",

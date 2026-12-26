@@ -251,7 +251,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(pay|payment|payout|paid lead|fee|invoice)/.test(text)) {
     return {
       answer:
-        "Platform credits and fees are paid with Stripe Checkout to UBERTRADIES PTY LTD. In every region, including Australia, providers can advertise for unlimited leads, pay per lead, or buy a credit pack. Sample jobs are never charged. Job payments are settled directly between the parties. See the Credits page, Platform Services Agreement, and Privacy Policy.",
+        "Platform credits and fees are paid with Stripe Checkout to UBERTRADIES PTY LTD. In every region, including Australia, providers can advertise for unlimited leads, pay per lead, or buy a credit pack. Job payments are settled directly between the parties. See the Credits page, Platform Services Agreement, and Privacy Policy.",
       links: [LINKS.credits, LINKS.how, LINKS.privacy],
     };
   }
@@ -309,7 +309,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(international|overseas|auckland|wellington|christchurch|hamilton|tauranga|queenstown|dunedin|new zealand|london|manchester|toronto|vancouver|new york|los angeles|singapore|dubai|hong kong|canada|united states|global|cross-border|markets)/.test(text)) {
     return {
       answer:
-        "Uber Tradies is in worldwide live trading, including Australia. Anyone in any country can post a job, and providers in any other country can quote. Tradies, tradesmen, and builders use job leads. Professional listings and other providers use a directory. Sample listings stay labelled. Quotes use the job currency. Job settlements stay off-platform.",
+        "Uber Tradies is in worldwide live trading, including Australia. Anyone in any country can post a job, and providers in any other country can quote. Tradies, tradesmen, and builders use job leads. Professional listings and other providers use a directory. Public listings show real registered providers only. Quotes use the job currency. Job settlements stay off-platform.",
       links: [{ href: "/markets", label: "Browse markets" }, LINKS.tradies],
     };
   }
@@ -317,7 +317,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(tradie|trainer|teacher|educator|tutor|nurse|doctor|engineer|broker|lender|professional|business|plumber|electrician|find|search|quote|register)/.test(text)) {
     return {
       answer:
-        "Anyone offering lawful work can register and list a skill, trade, profession, or business. Use Find providers, or Markets, to browse worldwide listings. Nurses, doctors, engineers, insurance brokers, money brokers, lenders, NDIS providers, trainers, teachers, and other providers can list here. Sample listings stay labelled. A provider can quote only jobs that match their category and service area. Availability depends on the area and the job.",
+        "Anyone offering lawful work can register and list a skill, trade, profession, or business. Use Find providers, or Markets, to browse worldwide listings. Nurses, doctors, engineers, insurance brokers, money brokers, lenders, NDIS providers, trainers, teachers, and other providers can list here. Public listings show real registered providers only. A provider can quote only jobs that match their category and service area. Availability depends on the area and the job.",
       links: [LINKS.tradies, LINKS.job],
     };
   }
@@ -360,11 +360,11 @@ function jobReply(job: JobDraft): SecretaryReply {
   if (job.deferred) {
     return {
       answer:
-        "That location is not open for live trading yet. This secretary will not prepare a live job there. You can still browse labelled sample listings for that market.",
+        "That location is not open for live trading yet. This secretary will not prepare a live job there. You can still browse live listings and category guides for opened markets.",
       links: [
         {
           href: `/tradies?region=${encodeURIComponent(job.region || job.suburb || "Auckland")}`,
-          label: "See matching sample listings",
+          label: "See matching live listings",
         },
         { href: "/markets", label: "Browse markets" },
       ],

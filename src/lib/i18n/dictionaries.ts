@@ -43,8 +43,8 @@ const enBase = {
   listSkill: "List your skill or business",
   credits: "Credits",
   footerTagline:
-    "Local and international marketplace for lawful labour, skills, trades, training, and professional services. Sample listings are labelled and are not real providers.",
-  footerLive: "Local and international live trading. Quotes use the job currency. Sample listings stay labelled.",
+    "Local and international marketplace for lawful labour, skills, trades, training, and professional services. Public listings show real registered providers only.",
+  footerLive: "Local and international live trading. Quotes use the job currency. Public listings show real providers only.",
   trustTitle: "Trust, safety, and government procurement readiness",
   trustBody:
     "Providers self-declare credentials. Clients and government buyers must independently verify licences, registrations, insurance, and local regulatory compliance before engaging.",
@@ -116,7 +116,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     listSkill: "Publique su oficio o empresa",
     credits: "Créditos",
     footerTagline:
-      "Mercado mundial de trabajo lícito, oficios, formación y servicios profesionales. Los anuncios de muestra están etiquetados.",
+      "Mercado mundial de trabajo lícito, oficios, formación y servicios profesionales. Los anuncios públicos muestran solo proveedores registrados reales.",
     footerLive: "Comercio mundial en vivo. Los presupuestos usan la moneda del trabajo.",
     trustTitle: "Confianza, seguridad y preparación para compras públicas",
     trustBody:
@@ -181,7 +181,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     listSkill: "Publier votre métier ou entreprise",
     credits: "Crédits",
     footerTagline:
-      "Place de marché mondiale pour le travail, les métiers, la formation et les services professionnels licites. Les fiches d’exemple sont signalées.",
+      "Place de marché mondiale pour le travail, les métiers, la formation et les services professionnels licites. Les fiches publiques n’affichent que de vrais prestataires inscrits.",
     footerLive: "Échanges mondiaux en direct. Les devis utilisent la devise du travail.",
     trustTitle: "Confiance, sécurité et préparation aux marchés publics",
     trustBody:
@@ -246,7 +246,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     listSkill: "Fähigkeit oder Betrieb listen",
     credits: "Credits",
     footerTagline:
-      "Weltweiter Marktplatz für rechtmäßige Arbeit, Handwerk, Ausbildung und professionelle Dienste. Beispielanzeigen sind gekennzeichnet.",
+      "Weltweiter Marktplatz für rechtmäßige Arbeit, Handwerk, Ausbildung und professionelle Dienste. Öffentliche Einträge zeigen nur echte registrierte Anbieter.",
     footerLive: "Weltweiter Live-Handel. Angebote nutzen die Währung des Auftrags.",
     trustTitle: "Vertrauen, Sicherheit und Bereitschaft für öffentliche Beschaffung",
     trustBody:
@@ -311,7 +311,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     listSkill: "Anuncie a sua competência ou empresa",
     credits: "Créditos",
     footerTagline:
-      "Mercado mundial de trabalho, ofícios, formação e serviços profissionais lícitos. Os anúncios de exemplo estão identificados.",
+      "Mercado mundial de trabalho, ofícios, formação e serviços profissionais lícitos. Os anúncios públicos mostram apenas prestadores registados reais.",
     footerLive: "Comércio mundial em direto. Os orçamentos usam a moeda do trabalho.",
     trustTitle: "Confiança, segurança e preparação para contratação pública",
     trustBody:
@@ -376,7 +376,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     listSkill: "Pubblica la tua competenza o attività",
     credits: "Crediti",
     footerTagline:
-      "Mercato mondiale per lavoro, mestieri, formazione e servizi professionali leciti. Gli annunci di esempio sono etichettati.",
+      "Mercato mondiale per lavoro, mestieri, formazione e servizi professionali leciti. Gli annunci pubblici mostrano solo fornitori registrati reali.",
     footerLive: "Scambi mondiali attivi. I preventivi usano la valuta del lavoro.",
     trustTitle: "Fiducia, sicurezza e preparazione agli appalti pubblici",
     trustBody:
@@ -441,7 +441,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     listSkill: "Plaats uw vak of bedrijf",
     credits: "Credits",
     footerTagline:
-      "Wereldwijde marktplaats voor rechtmatige arbeid, vakwerk, opleiding en professionele diensten. Voorbeeldvermeldingen zijn gelabeld.",
+      "Wereldwijde marktplaats voor rechtmatige arbeid, vakwerk, opleiding en professionele diensten. Openbare vermeldingen tonen alleen echte geregistreerde aanbieders.",
     footerLive: "Wereldwijde live handel. Offertes gebruiken de valuta van de opdracht.",
     trustTitle: "Vertrouwen, veiligheid en gereedheid voor overheidsaanbestedingen",
     trustBody:
@@ -506,7 +506,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     listSkill: "Dodaj swoją umiejętność lub firmę",
     credits: "Kredyty",
     footerTagline:
-      "Światowy rynek legalnej pracy, rzemiosła, szkoleń i usług profesjonalnych. Przykładowe ogłoszenia są oznaczone.",
+      "Światowy rynek legalnej pracy, rzemiosła, szkoleń i usług profesjonalnych. Publiczne ogłoszenia pokazują wyłącznie prawdziwych zarejestrowanych dostawców.",
     footerLive: "Światowy handel na żywo. Oferty używają waluty zlecenia.",
     trustTitle: "Zaufanie, bezpieczeństwo i gotowość do zamówień publicznych",
     trustBody:
@@ -571,7 +571,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     listSkill: "Becerinizi veya işletmenizi listeleyin",
     credits: "Krediler",
     footerTagline:
-      "Yasal işgücü, meslek, eğitim ve profesyonel hizmetler için dünya pazarı. Örnek ilanlar etiketlenmiştir.",
+      "Yasal işgücü, meslek, eğitim ve profesyonel hizmetler için dünya pazarı. Herkese açık ilanlar yalnızca gerçek kayıtlı sağlayıcıları gösterir.",
     footerLive: "Dünya çapında canlı ticaret. Teklifler işin para birimini kullanır.",
     trustTitle: "Güven, emniyet ve kamu alımlarına hazırlık",
     trustBody:
@@ -636,7 +636,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     listSkill: "أدرج مهارتك أو نشاطك",
     credits: "الأرصدة",
     footerTagline:
-      "سوق عالمي للعمل والمهارات والحرف والتدريب والخدمات المهنية المشروعة. القوائم التجريبية موسومة.",
+      "سوق عالمي للعمل والمهارات والحرف والتدريب والخدمات المهنية المشروعة. تعرض القوائم العامة مقدمي خدمة مسجلين حقيقيين فقط.",
     footerLive: "تداول عالمي مباشر. تستخدم العروض عملة العمل.",
     trustTitle: "الثقة والسلامة والاستعداد للمشتريات الحكومية",
     trustBody:
@@ -701,7 +701,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     listSkill: "अपना कौशल या व्यवसाय सूचीबद्ध करें",
     credits: "क्रेडिट",
     footerTagline:
-      "वैध श्रम, कौशल, ट्रेड, प्रशिक्षण और पेशेवर सेवाओं का विश्व बाज़ार। नमूना सूचियाँ चिह्नित हैं।",
+      "वैध श्रम, कौशल, ट्रेड, प्रशिक्षण और पेशेवर सेवाओं का विश्व बाज़ार। सार्वजनिक सूचियाँ केवल वास्तविक पंजीकृत प्रदाता दिखाती हैं।",
     footerLive: "विश्वव्यापी लाइव व्यापार। उद्धरण काम की मुद्रा का उपयोग करते हैं।",
     trustTitle: "विश्वास, सुरक्षा और सरकारी खरीद तैयारी",
     trustBody:
@@ -765,7 +765,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     postJob: "发布工作",
     listSkill: "发布您的技能或企业",
     credits: "积分",
-    footerTagline: "面向合法劳务、技能、工种、培训与专业服务的全球市场。示例列表均有标注。",
+    footerTagline: "面向合法劳务、技能、工种、培训与专业服务的全球市场。公开列表仅显示真实注册的提供方。",
     footerLive: "全球实时交易。报价使用工作所在地货币。",
     trustTitle: "信任、安全与政府采购准备",
     trustBody: "服务方自行申报资质。客户和政府采购方必须独立核验执照、保险和当地合规要求。",
@@ -827,7 +827,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     postJob: "發布工作",
     listSkill: "發布您的技能或企業",
     credits: "積分",
-    footerTagline: "面向合法勞務、技能、工種、培訓與專業服務的全球市場。示例列表均有標註。",
+    footerTagline: "面向合法勞務、技能、工種、培訓與專業服務的全球市場。公開列表僅顯示真實註冊的提供方。",
     footerLive: "全球即時交易。報價使用工作所在地貨幣。",
     trustTitle: "信任、安全與政府採購準備",
     trustBody: "服務方自行申報資質。客戶和政府採購方必須獨立核驗執照、保險和當地合規要求。",
@@ -889,7 +889,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     postJob: "仕事を投稿",
     listSkill: "技能や事業を掲載",
     credits: "クレジット",
-    footerTagline: "合法な労働、技能、職種、研修、専門サービスのための世界市場。サンプル掲載は明示されます。",
+    footerTagline: "合法な労働、技能、職種、研修、専門サービスのための世界市場。公開掲載は実在の登録提供者のみを表示します。",
     footerLive: "世界規模のライブ取引。見積は仕事の通貨を使います。",
     trustTitle: "信頼、安全、政府調達への備え",
     trustBody:
@@ -952,7 +952,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     postJob: "작업 게시",
     listSkill: "기술 또는 사업 등록",
     credits: "크레딧",
-    footerTagline: "합법적인 노동, 기술, 직종, 교육 및 전문 서비스를 위한 세계 시장입니다. 샘플 목록은 표시됩니다.",
+    footerTagline: "합법적인 노동, 기술, 직종, 교육 및 전문 서비스를 위한 세계 시장입니다. 공개 등록은 실제 등록 제공자만 표시합니다.",
     footerLive: "전 세계 실시간 거래. 견적은 작업 통화를 사용합니다.",
     trustTitle: "신뢰, 안전 및 공공 조달 준비",
     trustBody:
@@ -1016,7 +1016,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     listSkill: "Đăng kỹ năng hoặc doanh nghiệp",
     credits: "Tín dụng",
     footerTagline:
-      "Thị trường toàn cầu cho lao động, kỹ năng, nghề, đào tạo và dịch vụ chuyên môn hợp pháp. Danh sách mẫu được gắn nhãn.",
+      "Thị trường toàn cầu cho lao động, kỹ năng, nghề, đào tạo và dịch vụ chuyên môn hợp pháp. Danh sách công khai chỉ hiển thị nhà cung cấp đã đăng ký thật.",
     footerLive: "Giao dịch toàn cầu trực tiếp. Báo giá dùng tiền tệ của công việc.",
     trustTitle: "Tin cậy, an toàn và sẵn sàng cho mua sắm công",
     trustBody:
@@ -1081,7 +1081,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     listSkill: "Cantumkan keterampilan atau usaha Anda",
     credits: "Kredit",
     footerTagline:
-      "Pasar dunia untuk tenaga kerja, keterampilan, keahlian, pelatihan, dan jasa profesional yang sah. Daftar contoh diberi label.",
+      "Pasar dunia untuk tenaga kerja, keterampilan, keahlian, pelatihan, dan jasa profesional yang sah. Daftar publik hanya menampilkan penyedia terdaftar yang nyata.",
     footerLive: "Perdagangan langsung di seluruh dunia. Penawaran memakai mata uang pekerjaan.",
     trustTitle: "Kepercayaan, keamanan, dan kesiapan pengadaan pemerintah",
     trustBody:
@@ -1145,7 +1145,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     postJob: "โพสต์งาน",
     listSkill: "ลงทักษะหรือธุรกิจของคุณ",
     credits: "เครดิต",
-    footerTagline: "ตลาดโลกสำหรับแรงงาน ทักษะ วิชาชีพ การฝึกอบรม และบริการมืออาชีพที่ชอบด้วยกฎหมาย รายการตัวอย่างมีป้ายกำกับ",
+    footerTagline: "ตลาดโลกสำหรับแรงงาน ทักษะ วิชาชีพ การฝึกอบรม และบริการมืออาชีพที่ชอบด้วยกฎหมาย รายการสาธารณะแสดงเฉพาะผู้ให้บริการที่ลงทะเบียนจริงเท่านั้น",
     footerLive: "การซื้อขายทั่วโลกแบบสด ใบเสนอราคาใช้สกุลเงินของงาน",
     trustTitle: "ความเชื่อถือ ความปลอดภัย และความพร้อมด้านการจัดซื้อภาครัฐ",
     trustBody:
@@ -1209,7 +1209,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     listSkill: "Ilista ang iyong kasanayan o negosyo",
     credits: "Mga credit",
     footerTagline:
-      "Pandaigdigang pamilihan para sa legal na paggawa, kasanayan, hanapbuhay, pagsasanay, at propesyonal na serbisyo. May label ang mga sample listing.",
+      "Pandaigdigang pamilihan para sa legal na paggawa, kasanayan, hanapbuhay, pagsasanay, at propesyonal na serbisyo. Ang mga pampublikong listing ay nagpapakita lamang ng tunay na rehistradong provider.",
     footerLive: "Pandaigdigang live na kalakalan. Ginagamit ng mga quote ang pera ng trabaho.",
     trustTitle: "Tiwala, kaligtasan, at kahandaan sa procurement ng pamahalaan",
     trustBody:
@@ -1274,7 +1274,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     listSkill: "Разместить навык или компанию",
     credits: "Кредиты",
     footerTagline:
-      "Мировой рынок законного труда, навыков, ремёсел, обучения и профессиональных услуг. Учебные объявления помечены.",
+      "Мировой рынок законного труда, навыков, ремёсел, обучения и профессиональных услуг. Публичные объявления показывают только реальных зарегистрированных исполнителей.",
     footerLive: "Мировая торговля в реальном времени. Предложения используют валюту заказа.",
     trustTitle: "Доверие, безопасность и готовность к государственным закупкам",
     trustBody:
@@ -1339,7 +1339,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     listSkill: "Додати навичку або компанію",
     credits: "Кредити",
     footerTagline:
-      "Світовий ринок законної праці, навичок, ремесел, навчання та професійних послуг. Зразкові оголошення позначені.",
+      "Світовий ринок законної праці, навичок, ремесел, навчання та професійних послуг. Публічні оголошення показують лише справжніх зареєстрованих виконавців.",
     footerLive: "Світова торгівля наживо. Пропозиції використовують валюту замовлення.",
     trustTitle: "Довіра, безпека та готовність до державних закупівель",
     trustBody:
@@ -1404,7 +1404,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     listSkill: "Orodhesha ujuzi au biashara yako",
     credits: "Mikopo",
     footerTagline:
-      "Soko la dunia kwa kazi, ujuzi, ufundi, mafunzo na huduma za kitaalamu halali. Orodha za mfano zimewekewa lebo.",
+      "Soko la dunia kwa kazi, ujuzi, ufundi, mafunzo na huduma za kitaalamu halali. Orodha za umma zinaonyesha watoa huduma waliosajiliwa halisi tu.",
     footerLive: "Biashara hai duniani kote. Nukuu hutumia sarafu ya kazi.",
     trustTitle: "Uaminifu, usalama na utayari wa ununuzi wa serikali",
     trustBody:
@@ -1468,7 +1468,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     postJob: "פרסום עבודה",
     listSkill: "פרסמו את המיומנות או העסק שלכם",
     credits: "קרדיטים",
-    footerTagline: "שוק עולמי לעבודה, מיומנויות, מקצועות, הכשרה ושירותים מקצועיים חוקיים. רשומות לדוגמה מסומנות.",
+    footerTagline: "שוק עולמי לעבודה, מיומנויות, מקצועות, הכשרה ושירותים מקצועיים חוקיים. הרישומים הציבוריים מציגים רק ספקים רשומים אמיתיים.",
     footerLive: "מסחר עולמי חי. הצעות המחיר משתמשות במטבע של העבודה.",
     trustTitle: "אמון, בטיחות ומוכנות לרכש ממשלתי",
     trustBody:
@@ -1531,7 +1531,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     postJob: "کام شائع کریں",
     listSkill: "اپنی مہارت یا کاروبار درج کریں",
     credits: "کریڈٹس",
-    footerTagline: "جائز محنت، مہارت، پیشے، تربیت اور پیشہ ورانہ خدمات کی عالمی منڈی۔ نمونہ فہرستیں نشان زد ہیں۔",
+    footerTagline: "جائز محنت، مہارت، پیشے، تربیت اور پیشہ ورانہ خدمات کی عالمی منڈی۔ عوامی فہرستیں صرف حقیقی رجسٹرڈ فراہم کنندگان دکھاتی ہیں۔",
     footerLive: "دنیا بھر میں براہ راست تجارت۔ نرخ کام کی کرنسی استعمال کرتے ہیں۔",
     trustTitle: "اعتماد، حفاظت اور سرکاری خریداری کی تیاری",
     trustBody:

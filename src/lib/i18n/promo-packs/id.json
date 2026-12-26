@@ -25,7 +25,7 @@
   "seoTradeGuides": "Panduan perdagangan",
   "seoRegionGuides": "Panduan wilayah",
   "seoOpenGuide": "Buka panduan",
-  "seoWorldwideNote": "Pekerjaan lokal tercantum di setiap kota dan wilayah. Pekerjaan internasional dan lintas batas dapat dipasang dari negara mana pun. Listing contoh tetap berlabel dan bukan penyedia sungguhan.",
+  "seoWorldwideNote": "Pekerjaan lokal dicantumkan di setiap kota dan wilayah. Pekerjaan internasional dan lintas batas dapat diposting dari negara mana pun. Daftar publik hanya menampilkan penyedia terdaftar yang nyata.",
   "seoOperatorLine": "Dioperasikan oleh {entity}, ABN {abn}, ACN {acn}. Administrasi: {phone}. Pertanyaan: {email}.",
   "seoTradeLead": "{summary}",
   "seoRegionLead": "{summary}",

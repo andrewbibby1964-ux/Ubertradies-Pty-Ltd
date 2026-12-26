@@ -6,6 +6,7 @@ import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { ShareUberTradies } from "@/components/ShareUberTradies";
 import { T } from "@/components/T";
 import { TradieCard } from "@/components/TradieCard";
+import { FoundingTradiesEmpty } from "@/components/FoundingEmptyState";
 import { ComplianceCheckNotice } from "@/components/ComplianceCheckNotice";
 import { VerifyScopeSummary } from "@/components/VerifyScopeNotice";
 import {
@@ -101,9 +102,6 @@ export default async function TradiesPage({
         <ComplianceCheckNotice />
         <VerifyScopeSummary />
       </div>
-      <p className="notice mt-4 leading-7">
-        <T k="sampleDemoNote" />
-      </p>
       <div className="mt-4 flex flex-wrap gap-2">
         {SEO_TRADE_LANDINGS.slice(0, 8).map((landing) => (
           <Link key={landing.slug} href={seoTradePath(landing.slug)} className="btn btn-ghost tap-target text-sm">
@@ -121,22 +119,21 @@ export default async function TradiesPage({
       </div>
       {region && market ? (
         <p className="notice mt-4">
-          {region} ({market.country}, {market.currency}) is{" "}
-          {isActiveRegion(region) ? "open for live job requests and quotes" : "held until its launch phase opens"}. Sample
-          listings stay labelled.
+          <T
+            k={isActiveRegion(region) ? "listingOpenNotice" : "listingHeldNotice"}
+            vars={{ region, country: market.country, currency: market.currency }}
+          />
         </p>
       ) : null}
       {!region && country ? (
         <p className="notice mt-4">
-          Showing live listings for {country}. Sample listings stay labelled.
-          {country === "New Zealand"
-            ? " Confirm New Zealand licences with LBP, EWRB, PGDB, or WorkSafe New Zealand as the work requires."
-            : ""}
+          <T k="showingCountryListings" vars={{ country }} />
+          {country === "New Zealand" ? <T k="showingNzLicenceNote" /> : null}
         </p>
       ) : null}
       {!region && country !== "New Zealand" && state ? (
         <p className="notice mt-4">
-          Showing live listings for {stateName(state)} ({state}). Sample listings stay labelled.
+          <T k="showingStateListings" vars={{ state: stateName(state), code: state }} />
         </p>
       ) : null}
       <form className="card mt-6 p-4 grid gap-3 md:grid-cols-3 lg:grid-cols-4" aria-label="Filter listings">
@@ -260,25 +257,21 @@ export default async function TradiesPage({
       </form>
       <p className="mt-6 text-sm muted">
         <T
-          k={tradies.filter((tradie) => !tradie.is_sample).length === 1 ? "listingCountLive" : "listingCountLivePlural"}
-          vars={{ count: tradies.filter((tradie) => !tradie.is_sample).length }}
-        />
-        {" · "}
-        <T
-          k={tradies.filter((tradie) => tradie.is_sample).length === 1 ? "listingCountSample" : "listingCountSamplePlural"}
-          vars={{ count: tradies.filter((tradie) => tradie.is_sample).length }}
+          k={tradies.length === 1 ? "listingCountLive" : "listingCountLivePlural"}
+          vars={{ count: tradies.length }}
         />
       </p>
-      <div className="grid-cards mt-4">
-        {tradies.length === 0 ? (
-          <p className="notice">
-            <T k="noMatchingListings" />
-          </p>
-        ) : null}
-        {tradies.map((tradie) => (
-          <TradieCard key={tradie.id} tradie={tradie} />
-        ))}
-      </div>
+      {tradies.length === 0 ? (
+        <div className="mt-4">
+          <FoundingTradiesEmpty />
+        </div>
+      ) : (
+        <div className="grid-cards mt-4">
+          {tradies.map((tradie) => (
+            <TradieCard key={tradie.id} tradie={tradie} />
+          ))}
+        </div>
+      )}
       <div className="mt-8">
         <ShareUberTradies />
       </div>

@@ -25,7 +25,7 @@
   "seoTradeGuides": "Przewodniki zawodowe",
   "seoRegionGuides": "Przewodniki regionalne",
   "seoOpenGuide": "Otwórz przewodnik",
-  "seoWorldwideNote": "Lokalna praca jest publikowana w każdym mieście i regionie. Zlecenia międzynarodowe i transgraniczne można dodać z dowolnego kraju. Przykładowe ogłoszenia pozostają oznaczone i nie są prawdziwymi wykonawcami.",
+  "seoWorldwideNote": "Lokalna praca jest publikowana w każdym mieście i regionie. Zlecenia międzynarodowe i transgraniczne można dodać z dowolnego kraju. Publiczne ogłoszenia pokazują wyłącznie prawdziwych zarejestrowanych dostawców.",
   "seoOperatorLine": "Operatorem jest {entity}, ABN {abn}, ACN {acn}. Administracja: {phone}. Zapytania: {email}.",
   "seoTradeLead": "{summary}",
   "seoRegionLead": "{summary}",

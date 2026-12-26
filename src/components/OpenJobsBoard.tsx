@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { SampleBadge, StatusBadge } from "@/components/Badges";
+import { StatusBadge } from "@/components/Badges";
 import { CategoryOptions } from "@/components/CategoryOptions";
 import { TradeLabel } from "@/components/CatalogLabel";
+import { FoundingJobsEmptyClient } from "@/components/FoundingJobsEmptyClient";
 import { useI18n } from "@/components/I18nProvider";
 import { LIVE_COUNTRIES, tradeName } from "@/lib/constants";
 import { moneyRange } from "@/lib/format";
@@ -70,7 +71,6 @@ export function OpenJobsBoard() {
     <div className="shell py-10">
       <h1 className="text-4xl">{t("openJobsTitle")}</h1>
       <p className="muted mt-2 max-w-3xl leading-7">{t("openJobsLead")}</p>
-      <p className="notice mt-4 leading-7">{t("sampleDemoNote")}</p>
       <div className="mt-5 flex flex-wrap gap-3">
         <Link href="/jobs/new" className="btn btn-primary">
           {t("postJob")}
@@ -102,12 +102,11 @@ export function OpenJobsBoard() {
         </label>
       </form>
       {error ? <p className="notice mt-6">{error}</p> : null}
-      {ready && jobs.length === 0 && !error ? <p className="notice mt-6">{t("openJobsEmpty")}</p> : null}
+      {ready && jobs.length === 0 && !error ? <FoundingJobsEmptyClient /> : null}
       <div className="grid gap-3 mt-6">
         {jobs.map((job) => (
           <article key={job.id} className="card p-4">
             <div className="flex gap-2 mb-1">
-              <SampleBadge show={job.is_sample} />
               <StatusBadge status={job.status} />
             </div>
             <p className="font-semibold">{job.title}</p>

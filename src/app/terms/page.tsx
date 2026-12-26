@@ -8,7 +8,6 @@ import {
   MARKETPLACE_DISCLAIMER,
   OFF_PLATFORM_SETTLEMENT_NOTICE,
   OPERATOR,
-  SAMPLE_DATA_NOTICE,
 } from "@/lib/entity";
 import { pageMetadata } from "@/lib/seo";
 
@@ -46,8 +45,7 @@ export default function TermsPage() {
         <p>
           Customers can post requests for lawful work, and providers offering a lawful skill, trade, profession, or
           business can quote. Every user group is a client of {OPERATOR.legalName} and pays tiered platform fees and
-          credits through Stripe Checkout. {OFF_PLATFORM_SETTLEMENT_NOTICE} Sample jobs and sample quotes are never
-          charged. Illegal work must not be listed or requested.
+          credits through Stripe Checkout. {OFF_PLATFORM_SETTLEMENT_NOTICE} Illegal work must not be listed or requested.
         </p>
         <p>
           Providers remain responsible for their licences, registrations, insurance, quotes, and work. Customers remain
@@ -56,7 +54,6 @@ export default function TermsPage() {
           not treated as approval in another. Health, NDIS, legal, insurance, lending, and other regulated listings are not
           advice from {OPERATOR.legalName}.
         </p>
-        <p>{SAMPLE_DATA_NOTICE}</p>
         <p>
           Verification statuses are Unverified, Documents Submitted, Under Review, and Compliance Checked. Compliance
           Checked means an operator document check only. It is not automatic government verification.

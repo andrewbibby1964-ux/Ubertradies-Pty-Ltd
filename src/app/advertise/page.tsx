@@ -96,7 +96,7 @@ export default function AdvertisePage() {
         </Link>
       </article>
       <p className="muted mt-6 leading-7">
-        Sample / Demo listings stay labelled and are not real providers or verified live activity. Platform credits are
+        Public listings show real registered providers only. Platform credits are
         purchased with Stripe Checkout in any currency supported by Stripe with daily exchange-rate conversion. Job
         payments are settled directly between the parties. Only lawful work may be listed.
       </p>

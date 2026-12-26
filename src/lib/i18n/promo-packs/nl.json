@@ -25,7 +25,7 @@
   "seoTradeGuides": "Vakgidsen",
   "seoRegionGuides": "Regiogidsen",
   "seoOpenGuide": "Gids openen",
-  "seoWorldwideNote": "Lokaal werk staat in elke stad en regio. Internationale en grensoverschrijdende klussen kunnen vanuit elk land worden geplaatst. Voorbeeldadvertenties blijven gelabeld en zijn geen echte aanbieders.",
+  "seoWorldwideNote": "Lokaal werk staat in elke stad en regio. Internationale en grensoverschrijdende klussen kunnen vanuit elk land worden geplaatst. Openbare vermeldingen tonen alleen echte geregistreerde aanbieders.",
   "seoOperatorLine": "Beheerd door {entity}, ABN {abn}, ACN {acn}. Administratie: {phone}. Vragen: {email}.",
   "seoTradeLead": "{summary}",
   "seoRegionLead": "{summary}",
