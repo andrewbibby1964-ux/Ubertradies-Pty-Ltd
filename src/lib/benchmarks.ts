@@ -659,8 +659,8 @@ export const TRADITIONAL_SHARED_LEAD_PLATFORMS = {
 } as const;
 
 export const UBER_TRADIES_PUBLISHED_PRICING = {
-  monthlyFrom: "A$30 + GST (Lite, 55 credits)",
-  monthlyTo: "A$600 + GST (Platinum, 850 credits)",
+  yearlyFrom: "A$30 + GST / year (Lite, 55 credits)",
+  yearlyTo: "A$600 + GST / year (Platinum, 850 credits)",
   unlimitedPostcodes: true,
   annualUnlimited: "A$1,200 + GST / 12 months",
   payPerLeadDiscount: "10% off published category prices",
@@ -860,8 +860,8 @@ export const REQUIRED_BENCHMARK_FIGURES = [
   "$150–$400+ exclusive",
   "$139–$649/month + GST membership",
   "~$30–$80 per shared connection",
-  "A$30 + GST (Lite, 55 credits)",
-  "A$600 + GST (Platinum, 850 credits)",
+  "A$30 + GST / year (Lite, 55 credits)",
+  "A$600 + GST / year (Platinum, 850 credits)",
   "A$1,200 + GST / 12 months",
 ] as const;
 

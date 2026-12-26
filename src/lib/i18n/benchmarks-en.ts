@@ -71,7 +71,7 @@ export const benchmarksEn = {
     "ClickSmith’s November 2026 Australian Tradie Lead-Cost Benchmarks list shared leads from about $5–$30 for cleaning, gardening, and pest work up to about $60–$150 for bathroom or kitchen renovations and full builds, with exclusive leads higher. Traditional shared-lead subscription platforms are listed at $139–$649/month + GST plus about $30–$80 per shared connection.",
   benchmarksFaq4Q: "How does Uber Tradies pricing compare with shared-lead marketplaces?",
   benchmarksFaq4A:
-    "Uber Tradies publishes monthly credit packs from A$30 + GST (Lite, 55 credits) to A$600 + GST (Platinum, 850 credits) with unlimited postcodes, an Annual Unlimited Lead Pack at A$1,200 + GST for 12 months, and pay-per-lead with 10% off published category prices plus a 30-minute priority window for lead-pack buyers. These figures are published Uber Tradies prices, not a quote for any job.",
+    "Uber Tradies publishes yearly lead credit packs from A$30 + GST/year up to A$600 + GST/year (Lite, 55 credits to Platinum, 850 credits) with unlimited postcodes, an Annual Unlimited Lead Pack at A$1,200 + GST for 12 months, and pay-per-lead with 10% off published category prices plus a 30-minute priority window for lead-pack buyers. These figures are published Uber Tradies prices, not a quote for any job.",
   benchmarksOperatorNote:
     "This benchmark hub is published by {entity}, ABN {abn}, ACN {acn}. Administration: +61 420 112 731. Rates stay in Australian dollars (AUD).",
   benchmarksUponNote:

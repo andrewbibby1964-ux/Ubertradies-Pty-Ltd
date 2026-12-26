@@ -613,7 +613,7 @@ export const moreEn = {
   listingCountSamplePlural: "{count} Sample / Demo listings",
   pricingChoiceTitle: "Provider pricing: choose the option that suits you",
   pricingChoiceLead:
-    "It is the provider's choice whether to buy the Annual Unlimited Lead Pack at A$1,200 + GST for 12 months with unlimited lead releases, unlimited postcodes, and unlimited service radiuses, a monthly lead credit pack, or pay per lead.",
+    "It is the provider's choice whether to buy the Annual Unlimited Lead Pack at A$1,200 + GST for 12 months with unlimited lead releases, unlimited postcodes, and unlimited service radiuses, a yearly lead credit pack, or pay per lead.",
   pricingUnlimitedKicker: "Annual Unlimited Lead Pack",
   pricingUnlimitedTitle: "A$1,200 + GST for 12 months, unlimited lead releases",
   pricingUnlimitedBody:
@@ -623,26 +623,26 @@ export const moreEn = {
   pricingPayPerLeadBody:
     "Pay Per Lead is also available. Current fees, quote packs, and credit packs are listed on the Fees & credits page.",
   pricingOpenFees: "See current fees and credit packs",
-  monthlyPacksTitle: "Monthly lead credit packs",
-  monthlyPacksLead:
-    "Uber Tradies monthly lead credit packs. Prices are in Australian dollars plus GST. Each pack includes the stated lead credits for one month and unlimited postcodes, so providers can work in any postcode.",
-  monthlyPackLite: "Lite",
-  monthlyPackStarter: "Starter",
-  monthlyPackAdvanced: "Advanced",
-  monthlyPackPremium: "Premium",
-  monthlyPackPlatinum: "Platinum",
-  monthlyPackPrice: "A${price} + GST / month",
-  monthlyPackCheckout: "{price} including GST",
-  monthlyPackCredits: "{credits} lead credits",
-  monthlyPackUnlimitedPostcodes: "Unlimited postcodes (any postcode)",
+  yearlyPacksTitle: "Yearly lead credit packs",
+  yearlyPacksLead:
+    "Uber Tradies yearly lead credit packs. Prices are in Australian dollars plus GST. Each pack includes the stated lead credits for 12 months and unlimited postcodes, so providers can work in any postcode.",
+  yearlyPackLite: "Lite",
+  yearlyPackStarter: "Starter",
+  yearlyPackAdvanced: "Advanced",
+  yearlyPackPremium: "Premium",
+  yearlyPackPlatinum: "Platinum",
+  yearlyPackPrice: "A${price} + GST / year",
+  yearlyPackCheckout: "{price} including GST",
+  yearlyPackCredits: "{credits} lead credits",
+  yearlyPackUnlimitedPostcodes: "Unlimited postcodes (any postcode)",
   quotePriorityNote:
-    "Priority is given to quotes from providers who hold a lead credit pack, including the Annual Unlimited Lead Pack and monthly Lite, Starter, Advanced, Premium, and Platinum packs.",
+    "Priority is given to quotes from providers who hold a lead credit pack, including the Annual Unlimited Lead Pack and yearly Lite, Starter, Advanced, Premium, and Platinum packs.",
   leadPackBuyerDiscountNote:
     "Anyone who buys a lead pack gets lead quotes at 10% less than the advertised pay-per-lead price, in addition to the 30-minute priority window and quote priority.",
   leadPackPriorityBadge: "Lead pack priority",
   priorityWindowTitle: "30-minute priority window and scaling model",
   priorityWindowStep1:
-    "Step 1 (First 30 minutes): Every new lead goes first to providers who hold a lead credit pack (Annual Unlimited or monthly Lite, Starter, Advanced, Premium, or Platinum packs), and priority is given to their quotes.",
+    "Step 1 (First 30 minutes): Every new lead goes first to providers who hold a lead credit pack (Annual Unlimited or yearly Lite, Starter, Advanced, Premium, or Platinum packs), and priority is given to their quotes.",
   priorityWindowStep2:
     "Step 2 (After 30 minutes): If credit-pack holders haven't taken it within 30 minutes, the lead is released to everyone else who wants to buy leads (pay per lead).",
   priorityWindowStep3:
@@ -657,7 +657,7 @@ export const moreEn = {
     "Customers should still confirm licences and registrations with the relevant authority where required.",
   homepagePricingFaqTitle: "Pricing and fees FAQ",
   homepagePricingFaqLead:
-    "Current fees, the Annual Unlimited Lead Pack, monthly lead credit packs with unlimited postcodes, Pay Per Lead, the 30-minute priority window, the 7-day decaying lead credit model, and Stripe multi-currency checkout are listed on Fees & credits.",
+    "Current fees, the Annual Unlimited Lead Pack, yearly lead credit packs with unlimited postcodes, Pay Per Lead, the 30-minute priority window, the 7-day decaying lead credit model, and Stripe multi-currency checkout are listed on Fees & credits.",
   payPerLeadGuideTitle: "Pay-Per-Lead Category Guide",
   payPerLeadGuideLead:
     "Published pay-per-lead category rates. All prices are ex GST and payable in any Stripe-supported currency with daily conversion.",
@@ -681,7 +681,7 @@ export const moreEn = {
   payPerLeadStandardLabel: "standard",
   payPerLeadMajorLabel: "major",
   payPerLeadGuideNote:
-    "Credit-pack holders (Annual Unlimited A$1,200 + GST/12 months or monthly Lite/Starter/Advanced/Premium/Platinum packs, all with unlimited postcodes) get the first 30-minute priority window and quote priority. After that, unclaimed leads open to pay-per-lead at these published category rates. Any open job with no quotes after 7 days scales down by 1 credit per day until free.",
+    "Credit-pack holders (Annual Unlimited A$1,200 + GST/12 months or yearly Lite/Starter/Advanced/Premium/Platinum packs, all with unlimited postcodes) get the first 30-minute priority window and quote priority. After that, unclaimed leads open to pay-per-lead at these published category rates. Any open job with no quotes after 7 days scales down by 1 credit per day until free.",
   openJobsTitle: "Open jobs worldwide",
   openJobsLead:
     "Browse lawful work listed in any city, country, or remote location. Customer names and contact details stay private. Sign in as a provider to quote the jobs you choose.",

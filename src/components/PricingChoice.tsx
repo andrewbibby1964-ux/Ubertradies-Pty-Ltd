@@ -1,15 +1,15 @@
 import Link from "next/link";
-import { MONTHLY_LEAD_PACKS } from "@/lib/credits";
+import { YEARLY_LEAD_PACKS } from "@/lib/credits";
 import type { MessageKey } from "@/lib/i18n/dictionaries";
 import { PayPerLeadCategoryGuide } from "@/components/PayPerLeadCategoryGuide";
 import { T } from "@/components/T";
 
-const MONTHLY_LABEL: Record<(typeof MONTHLY_LEAD_PACKS)[number]["id"], MessageKey> = {
-  "monthly-lite": "monthlyPackLite",
-  "monthly-starter": "monthlyPackStarter",
-  "monthly-advanced": "monthlyPackAdvanced",
-  "monthly-premium": "monthlyPackPremium",
-  "monthly-platinum": "monthlyPackPlatinum",
+const YEARLY_LABEL: Record<(typeof YEARLY_LEAD_PACKS)[number]["id"], MessageKey> = {
+  "yearly-lite": "yearlyPackLite",
+  "yearly-starter": "yearlyPackStarter",
+  "yearly-advanced": "yearlyPackAdvanced",
+  "yearly-premium": "yearlyPackPremium",
+  "yearly-platinum": "yearlyPackPlatinum",
 };
 
 export function PricingChoice({ compact = false }: { compact?: boolean }) {
@@ -49,25 +49,25 @@ export function PricingChoice({ compact = false }: { compact?: boolean }) {
       </div>
       <div>
         <h3 className="text-xl">
-          <T k="monthlyPacksTitle" />
+          <T k="yearlyPacksTitle" />
         </h3>
         <p className="muted mt-2 leading-7">
-          <T k="monthlyPacksLead" />
+          <T k="yearlyPacksLead" />
         </p>
         <div className="mt-4 grid gap-3 md:grid-cols-2">
-          {MONTHLY_LEAD_PACKS.map((pack) => (
+          {YEARLY_LEAD_PACKS.map((pack) => (
             <article key={pack.id} className="border border-[var(--line)] rounded-xl p-4">
               <p className="text-sm font-semibold text-[var(--forest)]">
-                <T k={MONTHLY_LABEL[pack.id]} />
+                <T k={YEARLY_LABEL[pack.id]} />
               </p>
               <p className="text-xl mt-1">
-                <T k="monthlyPackPrice" vars={{ price: pack.amountExGst }} />
+                <T k="yearlyPackPrice" vars={{ price: pack.amountExGst }} />
               </p>
               <p className="muted mt-2">
-                <T k="monthlyPackCredits" vars={{ credits: pack.credits }} />
+                <T k="yearlyPackCredits" vars={{ credits: pack.credits }} />
               </p>
               <p className="muted">
-                <T k="monthlyPackUnlimitedPostcodes" />
+                <T k="yearlyPackUnlimitedPostcodes" />
               </p>
             </article>
           ))}

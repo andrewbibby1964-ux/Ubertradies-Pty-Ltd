@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
-import { MONTHLY_LEAD_PACKS, ADVERTISING_PLAN } from "./credits.ts";
+import { YEARLY_LEAD_PACKS, ADVERTISING_PLAN } from "./credits.ts";
 import { OPERATOR } from "./entity.ts";
 import { LOCALES } from "./i18n/locales.ts";
 import { en, getDictionary } from "./i18n/dictionaries.ts";
@@ -26,17 +26,20 @@ const readiness = readFileSync(new URL("../app/readiness/page.tsx", import.meta.
 const legalReviewNotice = readFileSync(new URL("../components/LegalReviewNotice.tsx", import.meta.url), "utf8");
 const tradies = readFileSync(new URL("../app/tradies/page.tsx", import.meta.url), "utf8");
 const verifyScope = readFileSync(new URL("../components/VerifyScopeNotice.tsx", import.meta.url), "utf8");
+const stripeSource = readFileSync(new URL("./stripe.ts", import.meta.url), "utf8");
+const creditsHub = readFileSync(new URL("../components/CreditsHub.tsx", import.meta.url), "utf8");
+const pricingChoice = readFileSync(new URL("../components/PricingChoice.tsx", import.meta.url), "utf8");
 
 describe("Compliance, pricing, and language coverage", () => {
-  it("publishes the final monthly packs, annual unlimited pack, and 30-minute priority sequence", () => {
+  it("publishes the final yearly packs, annual unlimited pack, and 30-minute priority sequence", () => {
     assert.deepEqual(
-      MONTHLY_LEAD_PACKS.map((pack) => [pack.id, pack.amountExGst, pack.credits, pack.unlimitedPostcodes]),
+      YEARLY_LEAD_PACKS.map((pack) => [pack.id, pack.amountExGst, pack.credits, pack.unlimitedPostcodes]),
       [
-        ["monthly-lite", 30, 55, true],
-        ["monthly-starter", 80, 155, true],
-        ["monthly-advanced", 200, 310, true],
-        ["monthly-premium", 400, 595, true],
-        ["monthly-platinum", 600, 850, true],
+        ["yearly-lite", 30, 55, true],
+        ["yearly-starter", 80, 155, true],
+        ["yearly-advanced", 200, 310, true],
+        ["yearly-premium", 400, 595, true],
+        ["yearly-platinum", 600, 850, true],
       ],
     );
     assert.equal(ADVERTISING_PLAN.amountExGst, 1200);
@@ -44,11 +47,32 @@ describe("Compliance, pricing, and language coverage", () => {
     assert.match(moreEn.priorityWindowStep1, /First 30 minutes/);
     assert.match(moreEn.priorityWindowStep2, /After 30 minutes/);
     assert.match(moreEn.priorityWindowStep3, /After 7 days/);
-    assert.match(moreEn.monthlyPackUnlimitedPostcodes, /any postcode/);
+    assert.match(moreEn.yearlyPackUnlimitedPostcodes, /any postcode/);
+    assert.match(moreEn.yearlyPackPrice, /\/ year/);
+    assert.match(moreEn.yearlyPacksLead, /12 months/);
+    assert.doesNotMatch(moreEn.yearlyPacksTitle, /month/i);
+    assert.doesNotMatch(moreEn.pricingChoiceLead, /monthly/i);
+    assert.doesNotMatch(moreEn.quotePriorityNote, /monthly/i);
+    assert.doesNotMatch(moreEn.priorityWindowStep1, /monthly/i);
     assert.match(moreEn.pricingUnlimitedBody, /unlimited service radiuses/);
     for (const source of [payments, advertise, how, register, home, llms]) {
-      assert.match(source, /PricingChoice|Annual Unlimited Lead Pack|30 minutes|monthly lead credit pack/i);
+      assert.match(source, /PricingChoice|Annual Unlimited Lead Pack|30 minutes|yearly lead credit pack/i);
+      assert.doesNotMatch(source, /monthly lead credit pack/i);
     }
+    assert.match(llms, /A\$30 \+ GST \/ year/);
+    assert.match(llms, /A\$600 \+ GST \/ year/);
+    assert.doesNotMatch(llms, /\/ month/);
+    assert.doesNotMatch(payments, /monthly lead credit pack/i);
+    assert.doesNotMatch(advertise, /Monthly packs/);
+    assert.match(stripeSource, /billing_interval/);
+    assert.match(stripeSource, /"year"/);
+    assert.match(stripeSource, /12 months/);
+    assert.doesNotMatch(stripeSource, /\/ month/);
+    assert.doesNotMatch(stripeSource, /monthly lead/i);
+    assert.match(creditsHub, /yearlyPackPrice/);
+    assert.match(pricingChoice, /yearlyPacksTitle/);
+    assert.doesNotMatch(creditsHub, /monthlyPack/);
+    assert.doesNotMatch(pricingChoice, /monthlyPack/);
     assert.match(creditsPage, /PaymentsPage/);
     assert.doesNotMatch(llms, /1 postcode/);
     assert.doesNotMatch(llms, /hipages/i);
@@ -119,8 +143,9 @@ describe("Compliance, pricing, and language coverage", () => {
   it("covers every new pricing, sample, compliance, and voice key in all 24 languages", () => {
     const keys = [
       "pricingChoiceLead",
-      "monthlyPacksLead",
-      "monthlyPackUnlimitedPostcodes",
+      "yearlyPacksLead",
+      "yearlyPackUnlimitedPostcodes",
+      "yearlyPackPrice",
       "priorityWindowStep1",
       "priorityWindowStep2",
       "priorityWindowStep3",
@@ -176,6 +201,12 @@ describe("Compliance, pricing, and language coverage", () => {
         }
       }
       assert.match(SPEECH_LOCALES[locale.code], /^[a-z]{2,3}-[A-Z]{2}$/);
+      assert.equal("monthlyPacksTitle" in dictionary, false);
+      assert.doesNotMatch(dictionary.yearlyPacksTitle, /monthly/i);
+      assert.doesNotMatch(dictionary.yearlyPacksLead, /monthly/i);
+      assert.doesNotMatch(dictionary.yearlyPackPrice, /\/ month/i);
+      assert.doesNotMatch(dictionary.pricingChoiceLead, /monthly lead credit pack/i);
+      assert.doesNotMatch(dictionary.benchmarksFaq4A, /monthly credit packs/i);
     }
   });
 
