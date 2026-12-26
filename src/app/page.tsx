@@ -83,8 +83,7 @@ export default async function HomePage() {
   return (
     <div>
       <JsonLd data={homepageJsonLd()} />
-      <PrelaunchBanner />
-      <section className="shell pt-10 pb-8 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] items-center">
+      <section className="shell pt-4 pb-8 sm:pt-8 lg:pt-10 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] items-center">
         <HomeHeroCopy />
         <div className="card panel-forest hidden p-6 lg:block">
           <p className="text-sm uppercase tracking-wide opacity-80">
@@ -109,6 +108,7 @@ export default async function HomePage() {
           </p>
         </div>
       </section>
+      <PrelaunchBanner />
       <UponHighlight />
       <section className="shell py-6">
         <PricingChoice />

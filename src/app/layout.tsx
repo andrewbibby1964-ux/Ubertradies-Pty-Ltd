@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: HOME_TITLE,
     description:
-      "Local and international marketplace for trades, labour, training and professional services. Local work in every city and region, plus international and cross-border jobs worldwide. Live at https://ubertradies.site.",
+      "Get the right work — done by qualified professionals, at the right time. Local and international marketplace for trades, labour, training and professional services. Local work in every city and region, plus international and cross-border jobs worldwide. Live at https://ubertradies.site.",
     siteName: SITE_NAME,
     type: "website",
     locale: "en_AU",
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: HOME_TITLE,
     description:
-      "Local and international marketplace for trades, labour, training and professional services. Local work in every city and region, plus international and cross-border jobs worldwide. Live at https://ubertradies.site.",
+      "Get the right work — done by qualified professionals, at the right time. Local and international marketplace for trades, labour, training and professional services. Local work in every city and region, plus international and cross-border jobs worldwide. Live at https://ubertradies.site.",
   },
   applicationName: SITE_NAME,
   appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "default" },
