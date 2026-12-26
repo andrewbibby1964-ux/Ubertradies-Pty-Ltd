@@ -199,21 +199,21 @@ export function answerSecretary(question: string): SecretaryReply {
 
   if (/(phone|call|telephone|sms|text me)/.test(text)) {
     return {
-      answer: `${SECRETARY.displayName} can be reached on ${SECRETARY.phone}. Email ${SECRETARY.email}. You can ask for her or him. ${SECRETARY.displayName} cannot speak for a tradie.`,
+      answer: `Administration phone: ${SECRETARY.phone}. You can ask for her or him. ${SECRETARY.displayName} cannot speak for a tradie.`,
       links: [LINKS.secretary, LINKS.how],
     };
   }
 
   if (/(your name|who are you|who is cue|who is q|who is dennis|dennis cue)\b/.test(text) || /^(cue|q|dennis|dennis cue)\??$/.test(text)) {
     return {
-      answer: `I am ${SECRETARY.displayName}, the Uber Tradies AI secretary. You can ask for her or him. Email ${SECRETARY.email}. Phone ${SECRETARY.phone}.`,
+      answer: `I am ${SECRETARY.displayName}, the Uber Tradies AI secretary. You can ask for her or him. Administration phone: ${SECRETARY.phone}.`,
       links: [LINKS.secretary],
     };
   }
 
   if (/(email|e-mail|inbox)/.test(text)) {
     return {
-      answer: `${SECRETARY.displayName} uses ${SECRETARY.email}. You can ask for her or him. Enquiries: ${OPERATOR.phone} or ${OPERATOR.emails.enquiries}. Administration: ${OPERATOR.emails.admin}. Administration & Operations: ${OPERATOR.emails.operations}.`,
+      answer: `You can ask for her or him. Administration: ${OPERATOR.phone} or ${OPERATOR.emails.admin}. Enquiries: ${OPERATOR.emails.enquiries}. Administration & Operations: ${OPERATOR.emails.operations}.`,
       links: [LINKS.secretary],
     };
   }
@@ -324,7 +324,7 @@ export function answerSecretary(question: string): SecretaryReply {
 
   return {
     answer:
-      `I am ${SECRETARY.displayName}, the automated Uber Tradies secretary. You can ask for her or him. Email ${SECRETARY.email}. Phone ${SECRETARY.phone}. I can explain the live marketplace, draft a job from what you type, and point you to listings, verification, legal identification, and Readiness & Pathways. I cannot approve work, verify a licence, or take a payment.`,
+      `I am ${SECRETARY.displayName}, the automated Uber Tradies secretary. You can ask for her or him. Administration phone: ${SECRETARY.phone}. I can explain the live marketplace, draft a job from what you type, and point you to listings, verification, legal identification, and Readiness & Pathways. I cannot approve work, verify a licence, or take a payment.`,
     links: [LINKS.how, LINKS.safety, LINKS.readiness],
   };
 }

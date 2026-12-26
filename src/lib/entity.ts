@@ -22,7 +22,6 @@ export const SECRETARY = {
   shortName: "Q",
   alias: "Cue",
   displayName: "Dennis Cue",
-  email: "dennis603@bot.cue.im",
   phone: "+61 420 112 731",
   phoneTel: "+61420112731",
 } as const;

@@ -23,7 +23,7 @@ import {
 } from "./phrases";
 
 export const VOICE_ENQUIRIES = {
-  name: "Enquiries",
+  name: "Administration",
   phone: "+61 420 112 731",
   email: "enquiries@ubertradies.org",
   help: "help@ubertradies.org",

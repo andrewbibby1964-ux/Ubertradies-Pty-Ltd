@@ -115,7 +115,9 @@ describe("Worldwide best-practice surfaces", () => {
     assert.match(llms, /any currency supported by Stripe with daily exchange-rate conversion/);
     assert.match(llms, /https:\/\/ubertradies.site\/upon/);
     assert.match(llms, /enquiries@ubertradies.org/);
+    assert.match(llms, /Administration: \+61 420 112 731/);
     assert.doesNotMatch(llms, /gmail\.com/);
+    assert.doesNotMatch(llms, /dennis603@bot\.cue\.im/);
     assert.doesNotMatch(securityTxt, /gmail\.com/);
   });
 

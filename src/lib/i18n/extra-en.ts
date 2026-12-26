@@ -119,7 +119,7 @@ export const extraEn = {
   footerContracts: "Building contracts",
   footerInsurance: "Insurance",
   footerFinance: "Finance",
-  secretaryPhone: "{name} phone",
+  secretaryPhone: "Administration phone",
   howItWorksTitle: "How it works",
   howItWorksLead: "Live path for clients and providers offering lawful labour, skills, trades, training, and professional services. Local and international live trading is open. Quotes use the job currency. Start with Explore, Prepare and Check, then Connect on the live marketplace.",
   liveMarketplaceSteps: "Live marketplace steps",

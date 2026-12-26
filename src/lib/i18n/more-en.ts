@@ -76,10 +76,10 @@ export const moreEn = {
   switchCustomerForDraft: "Switch to a customer account to post this draft.",
   couldNotAnswer: "Could not answer",
   secretaryLead:
-    "{name} is the Uber Tradies AI secretary. {pronoun} answers from the trading rules and can draft a job from what you type. {name} is not a person and not legal advice. Email {email}. Phone {phone}. {name} does not post jobs, contact tradies, or take payments.",
+    "{name} is the Uber Tradies AI secretary. {pronoun} answers from the trading rules and can draft a job from what you type. {name} is not a person and not legal advice. Administration phone {phone}. {name} does not post jobs, contact tradies, or take payments.",
   secretaryEmailLead:
-    "Email {name} at {email}. This is {name}’s own address, separate from the operator contact email. You can ask for her or him.",
-  secretaryCallLead: "Call {name} on {phone}.",
+    "Send a message for {name} using the form below. Official operator emails are listed on the Contact page. You can ask for her or him.",
+  secretaryCallLead: "Call Administration on {phone}.",
   secretaryCallbackPrompt: "What should {name} call about?",
   secretaryMessagePrompt: "Message for {name}",
   couldNotSendMessage: "Could not send that message.",
@@ -119,7 +119,7 @@ export const moreEn = {
   heldWord: "held",
   howStep1Title: "Tell us what you need",
   howStep1Body:
-    "A customer posts a request for lawful work with category, suburb, budget, and timeframe in an opened worldwide market. Dennis Cue, the automated secretary, can draft a job from a short description. Email Dennis Cue at dennis603@bot.cue.im or call +61 420 112 731. You can ask for her or him.",
+    "A customer posts a request for lawful work with category, suburb, budget, and timeframe in an opened worldwide market. Dennis Cue, the automated secretary, can draft a job from a short description. Call Administration on +61 420 112 731. You can ask for her or him.",
   howStep2Title: "Find a suitable provider",
   howStep2Body:
     "Browse listed providers by category, region, availability, and rating. Press View information to open the listing, or Visit website when a provider has registered one. Clients can also add a bio and website so contractors can open that information. Anyone offering lawful work can list a skill, trade, profession, or business. Sample listings stay labelled. Availability depends on the area and the job.",
@@ -572,7 +572,7 @@ export const moreEn = {
   privacyNoSellBody:
     "Uber Tradies does not sell personal information. Access is limited to people who need it to operate the platform, complete a booking, or review submitted compliance documents.",
   privacyQuestionsBody:
-    "Privacy questions can be sent to Enquiries on {phone} or {enquiries}, Administration at {admin}, or Administration & Operations at {operations}. Do not send identity documents by ordinary email or social media.",
+    "Privacy questions can be sent to Administration on {phone} or {admin}, Enquiries at {enquiries}, or Administration & Operations at {operations}. Do not send identity documents by ordinary email or social media.",
   privacyVoiceTitle: "Voice Guide and microphone",
   privacyVoiceBody:
     "The browser-native Voice Guide turns on the microphone only when you click Start listening. It uses your browser's speech recognition. {operator} does not record or store voice audio on its servers.",
@@ -590,7 +590,7 @@ export const moreEn = {
     "Account, job, compliance, and Stripe credit ledger records are kept only as long as needed to operate the marketplace and meet legal and tax obligations. Access is restricted to the operator and people who need it for those purposes.",
   privacyRightsTitle: "Your privacy rights in Australia and worldwide",
   privacyRightsBody:
-    "You can ask to access, correct, or delete your personal information by contacting Enquiries at {enquiries}, Administration at {admin}, or {phone}.",
+    "You can ask to access, correct, or delete your personal information by contacting Administration at {admin} or {phone}, or Enquiries at {enquiries}.",
   privacyComplaintsTitle: "Privacy complaints",
   privacyComplaintsBody:
     "Please contact {operator} first about a privacy complaint. If a complaint is not resolved, you may escalate it to the Office of the Australian Information Commissioner (OAIC) in Australia, or to your local data protection authority if you are overseas.",

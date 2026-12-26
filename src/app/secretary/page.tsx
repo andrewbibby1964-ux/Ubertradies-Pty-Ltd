@@ -115,7 +115,6 @@ export default function SecretaryPage() {
         {t("secretaryLead", {
           name: SECRETARY.displayName,
           pronoun: pronoun.subject === "she" ? "She" : "He",
-          email: SECRETARY.email,
           phone: SECRETARY.phone,
         })}
       </p>

@@ -28,8 +28,8 @@ export async function POST(request: Request) {
       ok: true,
       notice:
         channel === "callback"
-          ? "Dennis Cue recorded your callback request. You can also call Dennis Cue on +61 420 112 731."
-          : "Dennis Cue recorded your message. You can also email Dennis Cue directly.",
+          ? "Dennis Cue recorded your callback request. You can also call Administration on +61 420 112 731."
+          : "Dennis Cue recorded your message. Official operator emails are listed on the Contact page.",
     });
   } catch (error) {
     return handleApiError(error);
