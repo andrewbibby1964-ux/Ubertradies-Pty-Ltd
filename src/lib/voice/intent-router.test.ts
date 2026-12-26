@@ -150,7 +150,7 @@ describe("Voice intent router", () => {
     }
   });
 
-  it("returns Enquiries contact details without the Gmail mailbox addresses", () => {
+  it("returns Administration contact details without the Gmail mailbox addresses", () => {
     const contact = routeVoiceCommand("Contact Dennis Cue");
     assert.equal(contact.kind, "contact");
     if (contact.kind === "contact") {

@@ -38,7 +38,7 @@ export const GOOGLE_CUSTOMER_ADS: GoogleAdGroup = {
   descriptions: [
     "Post a lawful job at ubertradies.site and compare quotes from listed providers.",
     "Find trades in Sydney, Central Coast, Newcastle, Australia, and worldwide.",
-    "Operated by UBERTRADIES PTY LTD. Enquiries +61 420 112 731.",
+    "Operated by UBERTRADIES PTY LTD. Administration +61 420 112 731.",
     "Paid trade leads and directory fees. Job payments stay with the parties.",
   ],
 };
@@ -107,7 +107,7 @@ export const GOOGLE_KEYWORDS = {
 export const META_ADS = {
   primaryText: [
     "Need lawful trade, labour, training, or professional work done? Post a job on Uber Tradies and compare quotes from listed providers. Local work in Sydney, the Central Coast, Newcastle, and every region, plus international jobs. ubertradies.site",
-    "Have a lawful skill, trade, or profession? Register on Uber Tradies and quote on listed work. Trade leads and directory fees are paid. Operated by UBERTRADIES PTY LTD. Enquiries +61 420 112 731.",
+    "Have a lawful skill, trade, or profession? Register on Uber Tradies and quote on listed work. Trade leads and directory fees are paid. Operated by UBERTRADIES PTY LTD. Administration +61 420 112 731.",
   ],
   headlines: [
     "Post a job on Uber Tradies",
@@ -136,7 +136,7 @@ export const LINKEDIN_ADS = {
     "Find providers for multi-site property work",
   ],
   body: [
-    "Uber Tradies is the local and international marketplace for trades, labour, training and professional services, operated by UBERTRADIES PTY LTD (ABN 72 702 459 256). Builders, strata managers, real estate agents, and commercial teams can post lawful work and compare listed providers. Job settlements stay off-platform. https://ubertradies.site — Enquiries +61 420 112 731, enquiries@ubertradies.org.",
+    "Uber Tradies is the local and international marketplace for trades, labour, training and professional services, operated by UBERTRADIES PTY LTD (ABN 72 702 459 256). Builders, strata managers, real estate agents, and commercial teams can post lawful work and compare listed providers. Job settlements stay off-platform. https://ubertradies.site — Administration +61 420 112 731, enquiries@ubertradies.org.",
     "Partner with Uber Tradies to point clients, tenants, and project teams to a public marketplace. Providers self-declare credentials. Clients verify licences independently. Platform fees use Stripe Checkout. https://ubertradies.site/advertise",
   ],
   ctas: ["Learn more", "Visit website", "Contact us"],
@@ -144,13 +144,13 @@ export const LINKEDIN_ADS = {
 
 export const SHORT_SCRIPTS = {
   radio15:
-    "Need a tradie, or have a lawful skill? Visit ubertradies.site. Post a job or register for work. Enquiries +61 420 112 731.",
+    "Need a tradie, or have a lawful skill? Visit ubertradies.site. Post a job or register for work. Administration +61 420 112 731.",
   radio30:
-    "Uber Tradies is the local and international marketplace for trades, labour, training and professional services. Post a job or register for work at ubertradies.site. Operated by UBERTRADIES PTY LTD, ABN 72 702 459 256. Enquiries +61 420 112 731.",
+    "Uber Tradies is the local and international marketplace for trades, labour, training and professional services. Post a job or register for work at ubertradies.site. Operated by UBERTRADIES PTY LTD, ABN 72 702 459 256. Administration +61 420 112 731.",
   video15:
-    "Need work done, or looking for work? Open ubertradies.site. Post a job or register your skill. Enquiries +61 420 112 731.",
+    "Need work done, or looking for work? Open ubertradies.site. Post a job or register your skill. Administration +61 420 112 731.",
   video30:
-    "Uber Tradies connects customers and providers for lawful local and international work. Post a job or list a trade, labour role, training service, or profession at ubertradies.site. Enquiries +61 420 112 731.",
+    "Uber Tradies connects customers and providers for lawful local and international work. Post a job or list a trade, labour role, training service, or profession at ubertradies.site. Administration +61 420 112 731.",
 } as const;
 
 export const PRINT_ASSETS = {

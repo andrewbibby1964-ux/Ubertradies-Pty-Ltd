@@ -66,11 +66,13 @@ export default function LegalIdentificationPage() {
           <T k="aiSecretary" />
         </h2>
         <p>
-          <T k="secretaryIsAi" vars={{ name: SECRETARY.displayName }} /> Email:{" "}
-          <a href={`mailto:${SECRETARY.email}`}>{SECRETARY.email}</a>.
+          <T k="secretaryIsAi" vars={{ name: SECRETARY.displayName }} />
         </p>
         <p>
-          Phone: <a href={`tel:${SECRETARY.phoneTel}`}>{SECRETARY.phone}</a>
+          <T k="administrationLabel" />:{" "}
+          <a href={`tel:${SECRETARY.phoneTel}`}>
+            <bdi dir="ltr">{SECRETARY.phone}</bdi>
+          </a>
         </p>
         <Link href="/secretary" className="btn btn-primary w-fit">
           <T k="openSecretary" vars={{ name: SECRETARY.displayName }} />

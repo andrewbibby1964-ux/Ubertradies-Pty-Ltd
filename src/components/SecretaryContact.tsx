@@ -45,9 +45,14 @@ export function SecretaryContact() {
         {t("contactLabel")} {SECRETARY.displayName}
       </h2>
       <p className="muted leading-7">
-        {t("secretaryEmailLead", { name: SECRETARY.displayName, email: SECRETARY.email })}
+        {t("secretaryEmailLead", { name: SECRETARY.displayName })}
       </p>
-      <p className="leading-7">{t("secretaryCallLead", { name: SECRETARY.displayName, phone: SECRETARY.phone })}</p>
+      <p className="leading-7">
+        {t("administrationLabel")}:{" "}
+        <a href={`tel:${SECRETARY.phoneTel}`}>
+          <bdi dir="ltr">{SECRETARY.phone}</bdi>
+        </a>
+      </p>
       <div className="flex flex-wrap gap-2">
         <button
           className={`btn ${channel === "email" ? "btn-primary" : "btn-ghost"}`}

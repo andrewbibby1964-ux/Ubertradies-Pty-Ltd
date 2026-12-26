@@ -31,7 +31,7 @@ export const promoEn = {
   seoOpenGuide: "Open guide",
   seoWorldwideNote:
     "Local work is listed in every city and region. International and cross-border jobs can be posted from any country. Sample listings stay labelled and are not real providers.",
-  seoOperatorLine: "Operated by {entity}, ABN {abn}, ACN {acn}. Enquiries: {phone}, {email}.",
+  seoOperatorLine: "Operated by {entity}, ABN {abn}, ACN {acn}. Administration: {phone}. Enquiries: {email}.",
   seoTradeLead: "{summary}",
   seoRegionLead: "{summary}",
   footerPromote: "Free promotion kit",
@@ -42,19 +42,19 @@ export const promoEn = {
   promoCopied: "Copied!",
   promoRadioTitle: "Community radio (30-second live read)",
   promoRadioBody:
-    "Community notice: Uber Tradies is the local and international marketplace for trades, labour, training and professional services. Need lawful work done? Post a job at https://ubertradies.site. Have a lawful skill, trade, or profession? Register for work. Uber Tradies is operated by UBERTRADIES PTY LTD, ABN 72 702 459 256, ACN 702 459 256. Enquiries: +61 420 112 731 or enquiries@ubertradies.org.",
+    "Community notice: Uber Tradies is the local and international marketplace for trades, labour, training and professional services. Need lawful work done? Post a job at https://ubertradies.site. Have a lawful skill, trade, or profession? Register for work. Uber Tradies is operated by UBERTRADIES PTY LTD, ABN 72 702 459 256, ACN 702 459 256. Administration: +61 420 112 731. Enquiries: enquiries@ubertradies.org.",
   promoNewsTitle: "Local newspaper or community newsletter",
   promoNewsBody:
-    "Uber Tradies is now live worldwide at https://ubertradies.site. People can post a lawful job or service request, and providers can list a trade, labour role, training service, profession, or business. Trade leads and directory fees are paid. Job payments stay between the parties. Operated by UBERTRADIES PTY LTD, ABN 72 702 459 256, ACN 702 459 256. Enquiries: +61 420 112 731, enquiries@ubertradies.org.",
+    "Uber Tradies is now live worldwide at https://ubertradies.site. People can post a lawful job or service request, and providers can list a trade, labour role, training service, profession, or business. Trade leads and directory fees are paid. Job payments stay between the parties. Operated by UBERTRADIES PTY LTD, ABN 72 702 459 256, ACN 702 459 256. Administration: +61 420 112 731, enquiries@ubertradies.org.",
   promoSocialTitle: "Facebook, Nextdoor, or WhatsApp community groups",
   promoSocialBody:
-    "Uber Tradies is a public marketplace for lawful local and international work: https://ubertradies.site. Post a job or register a skill, trade, profession, or business. Operated by UBERTRADIES PTY LTD (ABN 72 702 459 256). Enquiries: +61 420 112 731 or enquiries@ubertradies.org.",
+    "Uber Tradies is a public marketplace for lawful local and international work: https://ubertradies.site. Post a job or register a skill, trade, profession, or business. Operated by UBERTRADIES PTY LTD (ABN 72 702 459 256). Administration: +61 420 112 731. Enquiries: enquiries@ubertradies.org.",
   promoBoardTitle: "Real estate, strata, and trade noticeboards",
   promoBoardBody:
-    "Need a tradie, labourer, trainer, or professional? Post the job on Uber Tradies: https://ubertradies.site/jobs/new. Providers can register at https://ubertradies.site/register?role=provider. Operated by UBERTRADIES PTY LTD, ABN 72 702 459 256, ACN 702 459 256. Enquiries: +61 420 112 731, enquiries@ubertradies.org.",
+    "Need a tradie, labourer, trainer, or professional? Post the job on Uber Tradies: https://ubertradies.site/jobs/new. Providers can register at https://ubertradies.site/register?role=provider. Operated by UBERTRADIES PTY LTD, ABN 72 702 459 256, ACN 702 459 256. Administration: +61 420 112 731, enquiries@ubertradies.org.",
   promoLinkedInTitle: "LinkedIn and professional networks",
   promoLinkedInBody:
-    "Uber Tradies is the local and international marketplace for trades, labour, training and professional services, operated by UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256). Customers post lawful work. Providers list credentials they self-declare. Platform fees use Stripe Checkout. Job settlements stay off-platform. https://ubertradies.site — Enquiries +61 420 112 731, enquiries@ubertradies.org.",
+    "Uber Tradies is the local and international marketplace for trades, labour, training and professional services, operated by UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256). Customers post lawful work. Providers list credentials they self-declare. Platform fees use Stripe Checkout. Job settlements stay off-platform. https://ubertradies.site — Administration +61 420 112 731, enquiries@ubertradies.org.",
   promoFlyerTitle: "Printable QR code flyer",
   promoFlyerLead:
     "This flyer encodes https://ubertradies.site as a local SVG QR code. Print it on A4 or Letter paper for hardware stores, community boards, TAFE and trade schools, and real estate offices.",

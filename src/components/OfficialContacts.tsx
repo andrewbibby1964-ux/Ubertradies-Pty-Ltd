@@ -7,16 +7,20 @@ export function OfficialContacts({ compact = false }: { compact?: boolean }) {
   const { t } = useI18n();
   const rows = [
     {
-      label: t("enquiriesLabel"),
+      label: t("administrationLabel"),
       content: (
         <>
           <a href={`tel:${OPERATOR.phoneTel}`}>
             <bdi dir="ltr">{OPERATOR.phone}</bdi>
           </a>
           {" · "}
-          <a href={`mailto:${OPERATOR.emails.enquiries}`}>{OPERATOR.emails.enquiries}</a>
+          <a href={`mailto:${OPERATOR.emails.admin}`}>{OPERATOR.emails.admin}</a>
         </>
       ),
+    },
+    {
+      label: t("enquiriesLabel"),
+      content: <a href={`mailto:${OPERATOR.emails.enquiries}`}>{OPERATOR.emails.enquiries}</a>,
     },
     {
       label: t("helpLabel"),
@@ -25,10 +29,6 @@ export function OfficialContacts({ compact = false }: { compact?: boolean }) {
     {
       label: t("supportLabel"),
       content: <a href={`mailto:${OPERATOR.emails.support}`}>{OPERATOR.emails.support}</a>,
-    },
-    {
-      label: t("administrationLabel"),
-      content: <a href={`mailto:${OPERATOR.emails.admin}`}>{OPERATOR.emails.admin}</a>,
     },
     {
       label: t("administrationOperationsLabel"),

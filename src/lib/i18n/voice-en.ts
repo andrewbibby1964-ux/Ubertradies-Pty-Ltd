@@ -38,9 +38,9 @@ export const voiceEn = {
   voiceSpeakPricing: "Opening pricing, paid trade leads, credit packs, and payments.",
   voiceSpeakHowItWorks: "Opening how it works and the demonstration videos.",
   voiceSpeakRecommendations: "Opening recommendations.",
-  voiceSpeakContact: "Opening Enquiries contact details.",
+  voiceSpeakContact: "Opening Administration contact details.",
   voiceSpeakContactDetails:
-    "Enquiries phone {phone}. Email {email}. Full contacts: {help}, {support}, {operations}, {admin}, and {backup}.",
+    "Administration phone {phone}. Email {email}. Full contacts: {help}, {support}, {operations}, {admin}, and {backup}.",
   voiceSpeakHome: "Going to the home page.",
   voiceSpeakBack: "Going back.",
   voiceSpeakLanguage: "The site language is now {language}.",

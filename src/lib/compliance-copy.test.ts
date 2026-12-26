@@ -106,10 +106,11 @@ describe("Compliance, pricing, and language coverage", () => {
     assert.match(moreEn.confirmLicencesNote, /relevant authority/);
   });
 
-  it("keeps the official enquiry phone route and sitemap XML escaping tests", () => {
+  it("keeps the official Administration phone route and sitemap XML escaping tests", () => {
     assert.equal(OPERATOR.phone, "+61 420 112 731");
     assert.equal(OPERATOR.phoneTel, "+61420112731");
     assert.match(contactBar, /tel:\$\{OPERATOR\.phoneTel\}/);
+    assert.match(contactBar, /administrationLabel/);
     assert.match(contactBar, /bdi dir="ltr"/);
     assert.match(sitemapTest, /serializeSitemapXml/);
   });

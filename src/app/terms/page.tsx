@@ -69,8 +69,8 @@ export default function TermsPage() {
           WorkSafe New Zealand.
         </p>
         <p>
-          Questions about these terms can be sent to Enquiries on {OPERATOR.phone} or {OPERATOR.emails.enquiries}, or to
-          Administration at {OPERATOR.emails.admin}, or Administration & Operations at {OPERATOR.emails.operations}.
+          Questions about these terms can be sent to Administration on {OPERATOR.phone} or {OPERATOR.emails.admin},
+          Enquiries at {OPERATOR.emails.enquiries}, or Administration & Operations at {OPERATOR.emails.operations}.
         </p>
       </div>
       <EntityBoundary />
