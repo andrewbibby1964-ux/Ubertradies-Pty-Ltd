@@ -42,7 +42,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
       })
     ) {
       return jsonError(
-        "This new lead is in the first 30 minutes and is released first to providers who hold an Annual Unlimited Lead Pack or a monthly lead credit pack.",
+        "This new lead is in the first 30 minutes and is released first to providers who hold an Annual Unlimited Lead Pack or a yearly lead credit pack.",
         403,
       );
     }

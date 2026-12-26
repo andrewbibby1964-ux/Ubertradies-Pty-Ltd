@@ -121,6 +121,11 @@ export async function createCreditCheckoutSession(input: {
   if (input.fxRate != null) body.set("metadata[fx_rate]", String(input.fxRate));
   if (input.fxAsOf) body.set("metadata[fx_as_of]", input.fxAsOf);
   body.set("metadata[presentment_currency]", currency);
+  const yearlyLeadPack = input.packId.startsWith("yearly-") || input.packId.startsWith("monthly-");
+  if (input.packId === "advertise" || yearlyLeadPack) {
+    body.set("metadata[billing_interval]", "year");
+    body.set("metadata[duration_months]", "12");
+  }
   body.set("line_items[0][quantity]", "1");
   body.set("line_items[0][price_data][currency]", currency);
   body.set("line_items[0][price_data][unit_amount]", String(input.amountCents));
@@ -128,7 +133,9 @@ export async function createCreditCheckoutSession(input: {
     "line_items[0][price_data][product_data][name]",
     (input.packId === "advertise"
       ? "Uber Tradies Annual Unlimited Lead Pack ($1,200 + GST / 12 months)"
-      : `Uber Tradies ${input.packName} credit pack (${input.credits} credit${input.credits === 1 ? "" : "s"})`
+      : yearlyLeadPack
+        ? `Uber Tradies ${input.packName} (${input.credits} credit${input.credits === 1 ? "" : "s"} / 12 months)`
+        : `Uber Tradies ${input.packName} credit pack (${input.credits} credit${input.credits === 1 ? "" : "s"})`
     ).slice(0, 120),
   );
   body.set("integration_identifier", `ubertradies_credits_${randomLetters(8)}`);

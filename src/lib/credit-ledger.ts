@@ -1,7 +1,9 @@
 import {
   ADVERTISING_PLAN,
   LEAD_CREDIT_PACK_IDS,
-  MONTHLY_LEAD_PACKS,
+  LEGACY_LEAD_PACK_IDS,
+  YEARLY_LEAD_PACK_IDS,
+  canonicalCreditPackId,
   checkoutBaseAmountAud,
   creditPack,
   stripeCurrency,
@@ -86,16 +88,16 @@ export async function hasBusinessAdvertising(userId: string): Promise<boolean> {
 }
 
 export async function hasLeadCreditPack(userId: string): Promise<boolean> {
-  const monthlyIds = MONTHLY_LEAD_PACKS.map((pack) => pack.id);
   const row = await sqlOne<{ id: string }>(
     `select id from credit_purchases
      where user_id = $1 and status = 'paid'
        and (
          (pack_id = $2 and paid_at >= now() - interval '12 months')
-         or (pack_id = any($3::text[]) and paid_at >= now() - interval '31 days')
+         or (pack_id = any($3::text[]) and paid_at >= now() - interval '12 months')
+         or (pack_id = any($4::text[]) and paid_at >= now() - interval '31 days')
        )
      limit 1`,
-    [userId, ADVERTISING_PLAN.id, monthlyIds],
+    [userId, ADVERTISING_PLAN.id, [...YEARLY_LEAD_PACK_IDS], [...LEGACY_LEAD_PACK_IDS]],
   );
   return Boolean(row);
 }
@@ -133,8 +135,9 @@ export async function createPendingPurchase(input: {
   currency: CreditCurrency;
   fx?: FxTable;
 }): Promise<CreditPurchase> {
-  const advertising = input.packId === ADVERTISING_PLAN.id;
-  const pack = advertising ? null : creditPack(input.packId);
+  const packId = canonicalCreditPackId(input.packId) as CheckoutProductId;
+  const advertising = packId === ADVERTISING_PLAN.id;
+  const pack = advertising ? null : creditPack(packId);
   if (!advertising && !pack) throw new Error("Unknown credit pack.");
   const holdsLeadCreditPack = advertising ? false : await hasLeadCreditPack(input.userId);
   const baseAmount = advertising ? ADVERTISING_PLAN.amount : checkoutBaseAmountAud(pack!, holdsLeadCreditPack);

@@ -80,9 +80,9 @@ export default function AdvertisePage() {
         </h2>
         <p className="mt-3 leading-7">
           Providers can choose the Annual Unlimited Lead Pack at $1,200 + GST for 12 months with unlimited lead releases,
-          unlimited postcodes, and unlimited service radiuses, a monthly lead credit pack, or pay per lead. Monthly packs
-          are Lite A$30 + GST for 55 credits, Starter A$80 + GST, Advanced A$200 + GST, Premium A$400 + GST, and Platinum
-          A$600 + GST, all with unlimited postcodes. Anyone who buys a lead pack gets lead quotes at 10% less than the
+          unlimited postcodes, and unlimited service radiuses, a yearly lead credit pack, or pay per lead. Yearly packs
+          are Lite A$30 + GST / year for 55 credits, Starter A$80 + GST / year, Advanced A$200 + GST / year, Premium A$400 + GST / year, and Platinum
+          A$600 + GST / year, all with unlimited postcodes. Anyone who buys a lead pack gets lead quotes at 10% less than the
           advertised pay-per-lead price, in addition to the 30-minute priority window and quote priority. In the first 30
           minutes every new lead goes first to lead-credit-pack holders, and priority is given to their quotes. After 30
           minutes the lead is released to pay-per-lead providers. After 7 days with no quotes,

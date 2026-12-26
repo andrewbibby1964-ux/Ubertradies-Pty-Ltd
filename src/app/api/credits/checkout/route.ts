@@ -11,6 +11,7 @@ import {
   ADVERTISING_PLAN,
   checkoutBaseAmountAud,
   creditPack,
+  canonicalCreditPackId,
   isCheckoutProductId,
   isCreditCurrency,
   stripeCurrency,
@@ -37,7 +38,8 @@ export async function POST(request: Request) {
     }
 
     const body = await readJson(request);
-    const packId = typeof body?.packId === "string" ? body.packId : "";
+    const requestedPackId = typeof body?.packId === "string" ? body.packId : "";
+    const packId = canonicalCreditPackId(requestedPackId);
     const currencyRaw = typeof body?.currency === "string" ? body.currency.toUpperCase() : "AUD";
     if (!isCheckoutProductId(packId)) return jsonError("Choose a credit pack or business advertising.");
     if (!isCreditCurrency(currencyRaw)) return jsonError("Choose a Stripe-supported payment currency.");

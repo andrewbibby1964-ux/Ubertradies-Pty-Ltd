@@ -23,58 +23,80 @@ export const CREDIT_CURRENCIES = STRIPE_CURRENCIES;
 export type CreditCurrency = StripeCurrency;
 export const BASE_CREDIT_CURRENCY = BASE_CURRENCY;
 
-export const MONTHLY_LEAD_PACKS = [
+export const YEARLY_LEAD_PACKS = [
   {
-    id: "monthly-lite",
-    name: "Lite monthly lead pack",
+    id: "yearly-lite",
+    name: "Lite yearly lead pack",
     credits: 55,
     amountExGst: 30,
     amount: 33,
     perCredit: 30 / 55,
     unlimitedPostcodes: true,
-    group: "monthly",
+    durationMonths: 12,
+    group: "yearly",
   },
   {
-    id: "monthly-starter",
-    name: "Starter monthly lead pack",
+    id: "yearly-starter",
+    name: "Starter yearly lead pack",
     credits: 155,
     amountExGst: 80,
     amount: 88,
     perCredit: 80 / 155,
     unlimitedPostcodes: true,
-    group: "monthly",
+    durationMonths: 12,
+    group: "yearly",
   },
   {
-    id: "monthly-advanced",
-    name: "Advanced monthly lead pack",
+    id: "yearly-advanced",
+    name: "Advanced yearly lead pack",
     credits: 310,
     amountExGst: 200,
     amount: 220,
     perCredit: 200 / 310,
     unlimitedPostcodes: true,
-    group: "monthly",
+    durationMonths: 12,
+    group: "yearly",
   },
   {
-    id: "monthly-premium",
-    name: "Premium monthly lead pack",
+    id: "yearly-premium",
+    name: "Premium yearly lead pack",
     credits: 595,
     amountExGst: 400,
     amount: 440,
     perCredit: 400 / 595,
     unlimitedPostcodes: true,
-    group: "monthly",
+    durationMonths: 12,
+    group: "yearly",
   },
   {
-    id: "monthly-platinum",
-    name: "Platinum monthly lead pack",
+    id: "yearly-platinum",
+    name: "Platinum yearly lead pack",
     credits: 850,
     amountExGst: 600,
     amount: 660,
     perCredit: 600 / 850,
     unlimitedPostcodes: true,
-    group: "monthly",
+    durationMonths: 12,
+    group: "yearly",
   },
 ] as const;
+
+/** Previous monthly pack IDs, kept so already-paid purchases still unlock pack benefits. */
+export const LEGACY_LEAD_PACK_IDS = [
+  "monthly-lite",
+  "monthly-starter",
+  "monthly-advanced",
+  "monthly-premium",
+  "monthly-platinum",
+] as const;
+
+const LEGACY_LEAD_PACK_ID_MAP: Record<(typeof LEGACY_LEAD_PACK_IDS)[number], (typeof YEARLY_LEAD_PACKS)[number]["id"]> = {
+  "monthly-lite": "yearly-lite",
+  "monthly-starter": "yearly-starter",
+  "monthly-advanced": "yearly-advanced",
+  "monthly-premium": "yearly-premium",
+  "monthly-platinum": "yearly-platinum",
+};
 
 export const CREDIT_PACKS = [
   { id: "lead", name: "Pay per lead", credits: 2, amount: 10, perCredit: 5, group: "lead" },
@@ -85,12 +107,12 @@ export const CREDIT_PACKS = [
   { id: "pro", name: "Pro", credits: 20, amount: 70, perCredit: 3.5, group: "credit" },
   { id: "business", name: "Business", credits: 50, amount: 150, perCredit: 3, group: "credit" },
   { id: "enterprise", name: "Enterprise / Institutional", credits: 200, amount: 500, perCredit: 2.5, group: "credit" },
-  ...MONTHLY_LEAD_PACKS,
+  ...YEARLY_LEAD_PACKS,
 ] as const;
 
 export type CreditPackId = (typeof CREDIT_PACKS)[number]["id"];
 export type CreditPack = (typeof CREDIT_PACKS)[number];
-export type MonthlyLeadPackId = (typeof MONTHLY_LEAD_PACKS)[number]["id"];
+export type YearlyLeadPackId = (typeof YEARLY_LEAD_PACKS)[number]["id"];
 
 export const ADVERTISING_PLAN = {
   id: "advertise",
@@ -103,7 +125,14 @@ export const ADVERTISING_PLAN = {
   unlimitedServiceRadius: true,
 } as const;
 
-export const LEAD_CREDIT_PACK_IDS = [ADVERTISING_PLAN.id, ...MONTHLY_LEAD_PACKS.map((pack) => pack.id)] as const;
+export const YEARLY_LEAD_PACK_IDS = YEARLY_LEAD_PACKS.map((pack) => pack.id);
+export const LEAD_CREDIT_PACK_IDS = [
+  ADVERTISING_PLAN.id,
+  ...YEARLY_LEAD_PACK_IDS,
+  ...LEGACY_LEAD_PACK_IDS,
+] as const;
+export const LEAD_PACK_DURATION_MONTHS = 12;
+export const LEGACY_LEAD_PACK_DURATION_DAYS = 31;
 
 export const LEAD_PACK_PRIORITY_MINUTES = 30;
 export const LEAD_PACK_BUYER_DISCOUNT_RATE = 0.1;
@@ -212,12 +241,22 @@ export function isCreditCurrency(value: string): value is CreditCurrency {
   return isStripeCurrency(value);
 }
 
+export function canonicalCreditPackId(value: string): string {
+  return LEGACY_LEAD_PACK_ID_MAP[value as (typeof LEGACY_LEAD_PACK_IDS)[number]] ?? value;
+}
+
 export function isCreditPackId(value: string): value is CreditPackId {
-  return CREDIT_PACKS.some((pack) => pack.id === value);
+  const canonical = canonicalCreditPackId(value);
+  return CREDIT_PACKS.some((pack) => pack.id === canonical);
 }
 
 export function isCheckoutProductId(value: string): value is CheckoutProductId {
   return isCreditPackId(value) || value === ADVERTISING_PLAN.id;
+}
+
+export function isYearlyLeadPackId(value: string): boolean {
+  const canonical = canonicalCreditPackId(value);
+  return (YEARLY_LEAD_PACK_IDS as readonly string[]).includes(canonical);
 }
 
 export function advertisingAmountCents(): number {
@@ -229,7 +268,8 @@ export function isListingKind(value: string): value is ListingKind {
 }
 
 export function creditPack(id: string): CreditPack | undefined {
-  return CREDIT_PACKS.find((pack) => pack.id === id);
+  const canonical = canonicalCreditPackId(id);
+  return CREDIT_PACKS.find((pack) => pack.id === canonical);
 }
 
 export function packAmountCents(pack: CreditPack): number {
