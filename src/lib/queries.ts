@@ -394,7 +394,7 @@ export async function listQuotesForJob(jobId: string): Promise<Quote[]> {
                   or (cp.pack_id in ('yearly-lite', 'yearly-starter', 'yearly-advanced', 'yearly-premium', 'yearly-platinum')
                       and cp.paid_at >= now() - interval '12 months')
                   or (cp.pack_id in ('monthly-lite', 'monthly-starter', 'monthly-advanced', 'monthly-premium', 'monthly-platinum')
-                      and cp.paid_at >= now() - interval '31 days')
+                      and cp.paid_at >= now() - interval '12 months')
                 )
             ) as lead_pack_priority
      from quotes q
