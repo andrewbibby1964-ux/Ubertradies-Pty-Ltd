@@ -10,7 +10,7 @@ const COOKIE = "ut_session";
 const SESSION_DAYS = 14;
 
 const USER_FIELDS =
-  "id, email, name, role, phone, suburb, region, country, timezone, locale, client_type, bio, website_url, is_demo, identity_sub";
+  "id, email, name, role, phone, suburb, region, country, timezone, locale, client_type, bio, website_url, is_demo, identity_sub, lead_delivery_channel";
 
 export type ViewerPerson = {
   sub: string;
@@ -122,7 +122,7 @@ export async function getCurrentUser(source?: IdentityRequest): Promise<User | n
   if (!token || token.length < 32) return null;
   if (viewer) {
     return sqlOne<User>(
-      `select u.id, u.email, u.name, u.role, u.phone, u.suburb, u.region, u.country, u.timezone, u.locale, u.client_type, u.is_demo
+      `select u.id, u.email, u.name, u.role, u.phone, u.suburb, u.region, u.country, u.timezone, u.locale, u.client_type, u.is_demo, u.lead_delivery_channel
        from sessions s
        join users u on u.id = s.user_id
        where s.id = $1 and s.expires_at > now() and s.identity_sub = $2`,
@@ -130,7 +130,7 @@ export async function getCurrentUser(source?: IdentityRequest): Promise<User | n
     );
   }
   return sqlOne<User>(
-    `select u.id, u.email, u.name, u.role, u.phone, u.suburb, u.region, u.country, u.timezone, u.locale, u.client_type, u.is_demo
+    `select u.id, u.email, u.name, u.role, u.phone, u.suburb, u.region, u.country, u.timezone, u.locale, u.client_type, u.is_demo, u.lead_delivery_channel
      from sessions s
      join users u on u.id = s.user_id
      where s.id = $1 and s.expires_at > now() and s.identity_sub is null`,
@@ -203,5 +203,6 @@ export function publicUser(user: User) {
     bio: user.bio ?? "",
     websiteUrl: user.website_url ?? null,
     isDemo: user.is_demo,
+    leadDeliveryChannel: user.lead_delivery_channel ?? "email",
   };
 }

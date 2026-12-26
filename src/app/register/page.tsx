@@ -10,6 +10,8 @@ import { useI18n } from "@/components/I18nProvider";
 import { PricingChoice } from "@/components/PricingChoice";
 import { ComplianceCheckNotice } from "@/components/ComplianceCheckNotice";
 import { VerifyScopeSummary } from "@/components/VerifyScopeNotice";
+import { LeadDeliveryFields } from "@/components/LeadDeliveryFields";
+import type { LeadDeliveryChannel } from "@/lib/lead-delivery";
 import { resolveTradeSelection } from "@/lib/specialties";
 
 function RegisterForm() {
@@ -27,6 +29,8 @@ function RegisterForm() {
   const [role, setRole] = useState(defaultRole);
   const [specialtySlug, setSpecialtySlug] = useState(initialSelection.specialty?.slug ?? "");
   const [trade, setTrade] = useState(initialSelection.trade);
+  const [deliveryChannel, setDeliveryChannel] = useState<LeadDeliveryChannel>("email");
+  const [phone, setPhone] = useState("");
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -47,6 +51,7 @@ function RegisterForm() {
         password: form.get("password"),
         role: form.get("role"),
         phone: form.get("phone"),
+        leadDeliveryChannel: form.get("leadDeliveryChannel") || deliveryChannel,
         suburb: form.get("suburb"),
         region: form.get("region"),
         country: form.get("country"),
@@ -99,7 +104,10 @@ function RegisterForm() {
               className="input"
               name="role"
               defaultValue={defaultRole}
-              onChange={(event) => setRole(event.target.value)}
+              onChange={(event) => {
+                setRole(event.target.value);
+                setError("");
+              }}
             >
               <option value="customer">{t("roleCustomer")}</option>
               <option value="tradie">{t("roleProvider")}</option>
@@ -149,13 +157,35 @@ function RegisterForm() {
         <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
           <label className="field">
             <span>{t("phone")}</span>
-            <input className="input" name="phone" autoComplete="tel" required />
+            <input
+              className="input"
+              name="phone"
+              autoComplete="tel"
+              dir="ltr"
+              required
+              value={phone}
+              onChange={(event) => setPhone(event.target.value)}
+            />
           </label>
           <label className="field">
             <span>{t("suburbArea")}</span>
             <input className="input" name="suburb" autoComplete="address-level2" />
           </label>
         </div>
+        <LeadDeliveryFields
+          channel={deliveryChannel}
+          onChannelChange={(channel) => {
+            setDeliveryChannel(channel);
+            setError("");
+          }}
+          phone={phone}
+          onPhoneChange={setPhone}
+          variant={role === "customer" ? "customer" : "lead"}
+          showPhoneInput={false}
+        />
+        <p className="muted text-sm leading-6">
+          {role === "customer" ? t("customerDeliveryRegisterHelp") : t("leadDeliveryRegisterHelp")}
+        </p>
         <PrivacyConsentField id="registerPrivacyAccepted" />
         {error ? <p className="text-sm text-red-700">{error}</p> : null}
         <button className="btn btn-primary" disabled={busy} type="submit">

@@ -7,6 +7,7 @@ import { leadUnlockCreditsForJob, listingModelForTrades } from "@/lib/credits";
 import { getPaymentForJob } from "@/lib/payments";
 import { stripeConfigured } from "@/lib/stripe";
 import { canAccessJob, getJob, getReviewForJob, getTradieByUserId, listDocumentsForJob, listQuotesForJob } from "@/lib/queries";
+import { loadCustomerContact, notifyCustomer } from "@/lib/customer-delivery";
 import { jsonError, jsonOk } from "@/lib/validate";
 import type { JobStatus } from "@/lib/constants";
 
@@ -108,10 +109,27 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
     if (!allowed.includes(next as JobStatus)) {
       return jsonError("That status change is not allowed.");
     }
-    const updated = await sqlOne(
+    const updated = await sqlOne<typeof job>(
       `update jobs set status = $1, updated_at = now() where id = $2 returning *`,
       [next, job.id],
     );
+    try {
+      const customer = await loadCustomerContact(job.customer_id);
+      if (customer && updated) {
+        await notifyCustomer({
+          job: { ...job, ...updated, status: next as typeof job.status },
+          userId: job.customer_id,
+          email: customer.email,
+          phone: customer.phone,
+          channel: updated.customer_delivery_channel ?? job.customer_delivery_channel ?? customer.lead_delivery_channel,
+          event: "status_updated",
+          extra: `The job is now ${next}.`,
+          skipSend: Boolean(job.is_sample || customer.is_demo),
+        });
+      }
+    } catch {
+      // Status stays updated even if email or SMS is unavailable.
+    }
     return jsonOk({ job: updated });
   });
 }

@@ -6,6 +6,7 @@ import { isSupportedCountry, isWorkMode, normalizeCountry } from "@/lib/geo";
 import { withTransaction } from "@/lib/db";
 import { getTradieByUserId } from "@/lib/queries";
 import { normalizeJobAlertChannel, normalizeJobAlertRadius } from "@/lib/job-alerts";
+import { persistLeadDeliveryPreference, validateLeadDeliveryChoice } from "@/lib/lead-delivery";
 import { requirePrivacyConsent } from "@/lib/privacy-consent";
 import { cleanMultiline, cleanText, cleanWebsite, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
 
@@ -107,6 +108,12 @@ export async function PUT(request: Request) {
     const workersCompPolicy = cleanText(body.workersCompPolicy, 80) || null;
     const jobAlertChannel = normalizeJobAlertChannel(body.jobAlertChannel);
     const jobAlertRadiusKm = normalizeJobAlertRadius(body.jobAlertRadiusKm);
+    const delivery = validateLeadDeliveryChoice({
+      channel: body.leadDeliveryChannel ?? user.lead_delivery_channel ?? "email",
+      email: user.email,
+      phone: user.phone,
+    });
+    if (!delivery.ok) return jsonError(delivery.error);
     const consent = jobAlertChannel === "off" ? null : requirePrivacyConsent(body);
     if (consent && !consent.ok) return jsonError(consent.error, 400, { code: consent.code });
     const privacyAcceptedAt = consent && consent.ok ? consent.privacyAcceptedAt : null;
@@ -358,9 +365,19 @@ export async function PUT(request: Request) {
         `update tradie_profiles
          set logo_url = $2, quote_form_mode = $3, own_quote_form_url = $4,
              job_alert_channel = $5, job_alert_radius_km = $6,
+             lead_delivery_channel = $8,
              privacy_accepted_at = coalesce($7, privacy_accepted_at), updated_at = now()
          where id = $1`,
-        [tradieId, logoUrl, quoteFormMode, ownQuoteFormUrl, jobAlertChannel, jobAlertRadiusKm, privacyAcceptedAt],
+        [
+          tradieId,
+          logoUrl,
+          quoteFormMode,
+          ownQuoteFormUrl,
+          jobAlertChannel,
+          jobAlertRadiusKm,
+          privacyAcceptedAt,
+          delivery.channel,
+        ],
       );
       await query("delete from tradie_trades where tradie_id = $1", [tradieId]);
       for (const trade of trades) {
@@ -378,6 +395,7 @@ export async function PUT(request: Request) {
       return tradieId;
     });
 
+    await persistLeadDeliveryPreference({ userId: user.id, tradieId: profile, channel: delivery.channel });
     return jsonOk({ profile: await getTradieByUserId(user.id), id: profile });
   });
 }

@@ -16,6 +16,7 @@ export type User = {
   website_url?: string | null;
   is_demo: boolean;
   identity_sub?: string | null;
+  lead_delivery_channel?: "email" | "sms" | "both" | null;
 };
 
 export type ClientProfile = {
@@ -108,6 +109,7 @@ export type TradieProfile = TradieCard & {
   website_url?: string | null;
   job_alert_channel?: "off" | "email" | "sms" | "both" | null;
   job_alert_radius_km?: number | null;
+  lead_delivery_channel?: "email" | "sms" | "both" | null;
   logo_url?: string | null;
   quote_form_mode?: "standard" | "own" | null;
   own_quote_form_url?: string | null;
@@ -145,6 +147,7 @@ export type Job = {
   max_quotes?: number;
   allow_more_quotes?: boolean;
   lead_credits?: number;
+  customer_delivery_channel?: "email" | "sms" | "both" | null;
 };
 
 export type JobDocument = {

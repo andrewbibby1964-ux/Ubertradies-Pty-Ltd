@@ -4,6 +4,8 @@ import { countryForRegion, isValidJobLocation, timezoneForRegion } from "@/lib/c
 import { normalizeCountry } from "@/lib/geo";
 import { handleApiError, rateLimit, readJson } from "@/lib/api";
 import { requirePrivacyConsent } from "@/lib/privacy-consent";
+import { persistLeadDeliveryPreference, validateLeadDeliveryChoice } from "@/lib/lead-delivery";
+import { isValidMobilePhone } from "@/lib/phone";
 import { cleanEmail, cleanText, jsonError, jsonOk } from "@/lib/validate";
 import type { User } from "@/lib/types";
 
@@ -30,6 +32,15 @@ export async function POST(request: Request) {
     const timezone = cleanText(body.timezone, 80) || (region ? timezoneForRegion(region, country) : null);
     const locale = cleanText(body.locale, 20) || null;
     const clientType = cleanText(body.clientType, 40) || null;
+    const delivery = validateLeadDeliveryChoice({
+      channel: body.leadDeliveryChannel ?? "email",
+      email,
+      phone,
+    });
+    if (!delivery.ok) return jsonError(delivery.error);
+    if ((delivery.channel === "sms" || delivery.channel === "both") && phone && !isValidMobilePhone(phone)) {
+      return jsonError("Enter a valid mobile phone number, such as 04xx xxx xxx or +61 4xx xxx xxx.");
+    }
 
     if (!name || !email || !phone || password.length < 8 || !role) {
       return jsonError("Name, email, phone number, a password of at least 8 characters, and a role are required.");
@@ -42,9 +53,9 @@ export async function POST(request: Request) {
     const viewer = await resolveSessionViewer(request);
     const passwordHash = await hashPassword(password);
     const user = await sqlOne<User>(
-      `insert into users (email, password_hash, name, role, phone, suburb, region, country, timezone, locale, client_type, identity_sub, privacy_accepted_at)
-       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
-       returning id, email, name, role, phone, suburb, region, country, timezone, locale, client_type, is_demo`,
+      `insert into users (email, password_hash, name, role, phone, suburb, region, country, timezone, locale, client_type, identity_sub, privacy_accepted_at, lead_delivery_channel)
+       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+       returning id, email, name, role, phone, suburb, region, country, timezone, locale, client_type, is_demo, lead_delivery_channel`,
       [
         email,
         passwordHash,
@@ -59,9 +70,11 @@ export async function POST(request: Request) {
         clientType,
         viewer?.sub ?? null,
         consent.privacyAcceptedAt,
+        delivery.channel,
       ],
     );
     if (!user) return jsonError("Could not create account", 500);
+    await persistLeadDeliveryPreference({ userId: user.id, channel: delivery.channel });
     await createSession(user.id, request);
     return jsonOk({ user: publicUser(user), privacyAcceptedAt: consent.privacyAcceptedAt }, 201);
   } catch (error) {

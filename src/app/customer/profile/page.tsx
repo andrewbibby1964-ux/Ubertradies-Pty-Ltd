@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import { useI18n } from "@/components/I18nProvider";
+import { LeadDeliveryFields } from "@/components/LeadDeliveryFields";
+import type { LeadDeliveryChannel } from "@/lib/lead-delivery";
 import { isNotApplicable, NOT_APPLICABLE } from "@/lib/credentials";
 import type { ClientProfile } from "@/lib/types";
 
@@ -16,6 +18,9 @@ export default function CustomerProfilePage() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [ready, setReady] = useState(false);
+  const [deliveryChannel, setDeliveryChannel] = useState<LeadDeliveryChannel>("email");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
 
   useEffect(() => {
     fetch("/api/auth/me")
@@ -29,6 +34,13 @@ export default function CustomerProfilePage() {
           setError("Switch to a client account to edit this profile.");
           return;
         }
+        setPhone(data.user.phone || "");
+        setEmail(data.user.email || "");
+        setDeliveryChannel(
+          data.user.leadDeliveryChannel === "sms" || data.user.leadDeliveryChannel === "both"
+            ? data.user.leadDeliveryChannel
+            : "email",
+        );
         const res = await fetch("/api/customer/profile");
         const payload = await res.json();
         setProfile(payload.profile);
@@ -49,6 +61,8 @@ export default function CustomerProfilePage() {
       body: JSON.stringify({
         bio: form.get("bio"),
         websiteUrl: websiteNa ? NOT_APPLICABLE : form.get("websiteUrl"),
+        phone,
+        leadDeliveryChannel: deliveryChannel,
       }),
     });
     const data = await res.json();
@@ -71,6 +85,14 @@ export default function CustomerProfilePage() {
         they can visit the website if you register one.
       </p>
       <form onSubmit={onSubmit} className="card p-6 mt-6 grid gap-4">
+        <LeadDeliveryFields
+          channel={deliveryChannel}
+          onChannelChange={setDeliveryChannel}
+          email={email}
+          phone={phone}
+          onPhoneChange={setPhone}
+          variant="customer"
+        />
         <label className="field">
           <span>Bio</span>
           <textarea

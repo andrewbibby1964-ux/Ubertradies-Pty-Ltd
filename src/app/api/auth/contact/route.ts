@@ -11,7 +11,7 @@ export async function PATCH(request: Request) {
     if (!phone) return jsonError("A contact phone number is required.");
     const updated = await sqlOne<User>(
       `update users set phone = $2 where id = $1
-       returning id, email, name, role, phone, suburb, region, country, timezone, locale, client_type, is_demo`,
+       returning id, email, name, role, phone, suburb, region, country, timezone, locale, client_type, is_demo, lead_delivery_channel`,
       [user.id, phone],
     );
     return jsonOk({ user: updated });

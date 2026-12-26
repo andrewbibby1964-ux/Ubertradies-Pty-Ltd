@@ -1,4 +1,5 @@
 import { withRole, readJson } from "@/lib/api";
+import { loadCustomerContact, notifyCustomer } from "@/lib/customer-delivery";
 import { withTransaction } from "@/lib/db";
 import { getJob } from "@/lib/queries";
 import { sqlOne } from "@/lib/db";
@@ -32,6 +33,24 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
         [quote.id, job.id],
       );
     });
+
+    try {
+      const customer = await loadCustomerContact(user.id);
+      const booked = (await getJob(job.id)) ?? job;
+      if (customer) {
+        await notifyCustomer({
+          job: booked,
+          userId: user.id,
+          email: customer.email,
+          phone: customer.phone,
+          channel: booked.customer_delivery_channel ?? customer.lead_delivery_channel,
+          event: "booking_accepted",
+          skipSend: Boolean(booked.is_sample || customer.is_demo),
+        });
+      }
+    } catch {
+      // Booking stays recorded even if email or SMS is unavailable.
+    }
 
     return jsonOk({ ok: true, settlement: "off_platform" });
   });
