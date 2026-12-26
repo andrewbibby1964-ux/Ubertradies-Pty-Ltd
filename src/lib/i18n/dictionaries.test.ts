@@ -32,6 +32,7 @@ describe("Full-site dictionaries", () => {
       assert.notEqual(dictionary.findProviderLead, en.findProviderLead);
       assert.notEqual(dictionary.guideBadge, en.guideBadge);
       assert.notEqual(dictionary.guideLead, en.guideLead);
+      assert.notEqual(dictionary.easyHeroTitle, en.easyHeroTitle);
       assert.notEqual(dictionary.easyHeroLead, en.easyHeroLead);
       assert.notEqual(dictionary.privacyLead, en.privacyLead);
       assert.notEqual(dictionary.privacyNoticeAccept, en.privacyNoticeAccept);
@@ -60,6 +61,13 @@ describe("Full-site dictionaries", () => {
       assert.notEqual(dictionary.customerDeliveryHelp, en.customerDeliveryHelp);
       assert.notEqual(dictionary.leadDeliveryPhoneInvalid, en.leadDeliveryPhoneInvalid);
     }
+  });
+
+  it("keeps the two-sided homepage tagline in English", () => {
+    assert.equal(
+      en.easyHeroTitle,
+      "Get the right work — done by qualified professionals, at the right time.",
+    );
   });
 
   it("translates leftover homepage and listing buttons in every language", () => {

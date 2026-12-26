@@ -30,6 +30,8 @@ describe("SEO metadata helpers", () => {
     assert.match(layoutSource, /apple-touch-icon\.png/);
     assert.match(seoSource, /local and international marketplace/);
     assert.match(seoSource, /every city and region/);
+    assert.match(seoSource, /Get the right work — done by qualified professionals, at the right time/);
+    assert.match(layoutSource, /Get the right work — done by qualified professionals, at the right time/);
   });
 
   it("keeps utility pages out of the public sitemap and adds lastmod", () => {
@@ -75,6 +77,12 @@ describe("SEO metadata helpers", () => {
 
   it("publishes homepage JSON-LD for the operator only", () => {
     assert.match(homeSource, /homepageJsonLd/);
+    assert.match(homeSource, /<HomeHeroCopy \/>[\s\S]*<PrelaunchBanner \/>/);
+    assert.match(readFileSync(new URL("../components/HomeHeroCopy.tsx", import.meta.url), "utf8"), /easyHeroTitle/);
+    assert.match(
+      readFileSync(new URL("../components/SiteHeader.tsx", import.meta.url), "utf8"),
+      /xl:hidden[\s\S]*<DemoSwitcher/,
+    );
     assert.equal(OPERATOR.legalName, "UBERTRADIES PTY LTD");
     assert.equal(OPERATOR.abn, "72 702 459 256");
     assert.equal(OPERATOR.acn, "702 459 256");
