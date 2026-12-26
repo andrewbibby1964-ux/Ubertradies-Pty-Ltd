@@ -6,12 +6,23 @@ export type NotifyResult = {
   detail: string;
 };
 
-const APPROVED_SENDER = `Uber Tradies <${OPERATOR.emails.operations}>`;
+const APPROVED_SENDER = "Uber Tradies <notifications@ubertradies.site>";
+const APPROVED_SENDER_DOMAINS = ["ubertradies.site", "ubertradies.org"] as const;
+const REPLY_TO = OPERATOR.emails.operations;
+
+function senderAddress(from: string): string {
+  return from.includes("<") ? from.slice(from.indexOf("<") + 1, from.indexOf(">")).trim() : from;
+}
+
+function isApprovedSenderAddress(address: string): boolean {
+  const domain = address.toLowerCase().split("@").pop();
+  return APPROVED_SENDER_DOMAINS.some((approved) => domain === approved);
+}
 
 export function approvedFromEmail(value: string | undefined): string {
   const from = value?.trim() || APPROVED_SENDER;
-  const address = from.includes("<") ? from.slice(from.indexOf("<") + 1, from.indexOf(">")).trim() : from;
-  if (!address.toLowerCase().endsWith("@ubertradies.org") || /gmail\.com/i.test(from)) {
+  const address = senderAddress(from);
+  if (!isApprovedSenderAddress(address) || /gmail\.com/i.test(from)) {
     return APPROVED_SENDER;
   }
   return from.includes("<") ? from : `Uber Tradies <${address}>`;
@@ -42,7 +53,7 @@ export async function sendEmail(to: string, subject: string, text: string): Prom
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
-      body: JSON.stringify({ from, to: [to], subject, text }),
+      body: JSON.stringify({ from, to: [to], subject, text, reply_to: REPLY_TO }),
     });
     if (!response.ok) return { status: "failed", detail: `Email provider returned ${response.status}` };
     return { status: "sent", detail: "Email sent." };

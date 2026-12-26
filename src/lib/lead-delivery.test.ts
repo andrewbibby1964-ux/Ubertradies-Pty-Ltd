@@ -18,6 +18,7 @@ const originalEnv = {
   TWILIO_AUTH_TOKEN: process.env.TWILIO_AUTH_TOKEN,
   TWILIO_FROM_NUMBER: process.env.TWILIO_FROM_NUMBER,
   LEAD_DELIVERY_FROM_EMAIL: process.env.LEAD_DELIVERY_FROM_EMAIL,
+  JOB_ALERT_FROM_EMAIL: process.env.JOB_ALERT_FROM_EMAIL,
 };
 
 afterEach(() => {
@@ -103,9 +104,17 @@ describe("Customer job notifications", () => {
 });
 
 describe("Email and SMS dispatch", () => {
-  it("uses only an approved ubertradies.org sender", () => {
+  it("defaults to the verified ubertradies.site sender and accepts approved domain overrides", () => {
+    assert.equal(approvedFromEmail(undefined), "Uber Tradies <notifications@ubertradies.site>");
+    assert.equal(approvedFromEmail(""), "Uber Tradies <notifications@ubertradies.site>");
+    assert.equal(
+      approvedFromEmail("Uber Tradies <notifications@ubertradies.site>"),
+      "Uber Tradies <notifications@ubertradies.site>",
+    );
     assert.equal(approvedFromEmail("Uber Tradies <operations@ubertradies.org>"), "Uber Tradies <operations@ubertradies.org>");
-    assert.equal(approvedFromEmail("Bad <noreply@gmail.com>"), "Uber Tradies <operations@ubertradies.org>");
+    assert.equal(approvedFromEmail("alerts@ubertradies.site"), "Uber Tradies <alerts@ubertradies.site>");
+    assert.equal(approvedFromEmail("Bad <noreply@gmail.com>"), "Uber Tradies <notifications@ubertradies.site>");
+    assert.equal(approvedFromEmail("Other <noreply@example.com>"), "Uber Tradies <notifications@ubertradies.site>");
   });
 
   it("queues email and SMS when provider keys are missing", async () => {
@@ -130,14 +139,51 @@ describe("Email and SMS dispatch", () => {
       return new Response("{}", { status: 200 });
     }) as typeof fetch;
 
+    delete process.env.LEAD_DELIVERY_FROM_EMAIL;
+    delete process.env.JOB_ALERT_FROM_EMAIL;
     const email = await sendEmail("tradie@example.com", "Lead accepted", "Job details");
     const sms = await sendSms("0412 345 678", "Lead accepted");
     assert.equal(email.status, "sent");
     assert.equal(sms.status, "sent");
     assert.equal(calls[0]?.url, "https://api.resend.com/emails");
-    assert.match(calls[0]?.body ?? "", /operations@ubertradies.org/);
+    const payload = JSON.parse(calls[0]?.body ?? "{}") as { from?: string; reply_to?: string };
+    assert.equal(payload.from, "Uber Tradies <notifications@ubertradies.site>");
+    assert.equal(payload.reply_to, "operations@ubertradies.org");
     assert.match(calls[1]?.url ?? "", /api.twilio.com/);
     assert.match(calls[1]?.body ?? "", /To=%2B61412345678/);
+  });
+
+  it("uses approved from-address overrides and falls back when the domain is unapproved", async () => {
+    process.env.RESEND_API_KEY = "re_test";
+    const calls: Array<{ body: string }> = [];
+    globalThis.fetch = (async (_input: RequestInfo | URL, init?: RequestInit) => {
+      calls.push({ body: String(init?.body ?? "") });
+      return new Response("{}", { status: 200 });
+    }) as typeof fetch;
+
+    process.env.LEAD_DELIVERY_FROM_EMAIL = "Uber Tradies <alerts@ubertradies.site>";
+    delete process.env.JOB_ALERT_FROM_EMAIL;
+    await sendEmail("tradie@example.com", "Lead accepted", "Job details");
+    assert.equal(
+      (JSON.parse(calls[0]?.body ?? "{}") as { from?: string; reply_to?: string }).from,
+      "Uber Tradies <alerts@ubertradies.site>",
+    );
+    assert.equal((JSON.parse(calls[0]?.body ?? "{}") as { reply_to?: string }).reply_to, "operations@ubertradies.org");
+
+    process.env.LEAD_DELIVERY_FROM_EMAIL = "Uber Tradies <operations@ubertradies.org>";
+    await sendEmail("tradie@example.com", "Lead accepted", "Job details");
+    assert.equal(
+      (JSON.parse(calls[1]?.body ?? "{}") as { from?: string }).from,
+      "Uber Tradies <operations@ubertradies.org>",
+    );
+
+    process.env.LEAD_DELIVERY_FROM_EMAIL = "Bad <noreply@gmail.com>";
+    await sendEmail("tradie@example.com", "Lead accepted", "Job details");
+    assert.equal(
+      (JSON.parse(calls[2]?.body ?? "{}") as { from?: string; reply_to?: string }).from,
+      "Uber Tradies <notifications@ubertradies.site>",
+    );
+    assert.equal((JSON.parse(calls[2]?.body ?? "{}") as { reply_to?: string }).reply_to, "operations@ubertradies.org");
   });
 
   it("summarises queued delivery without treating acceptance as failed", () => {
