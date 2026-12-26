@@ -59,6 +59,9 @@ describe("Full-site dictionaries", () => {
       assert.notEqual(dictionary.leadDeliveryHelp, en.leadDeliveryHelp);
       assert.notEqual(dictionary.customerDeliveryHelp, en.customerDeliveryHelp);
       assert.notEqual(dictionary.leadDeliveryPhoneInvalid, en.leadDeliveryPhoneInvalid);
+      assert.notEqual(dictionary.navFaq, en.navFaq);
+      assert.notEqual(dictionary.faqPageTitle, en.faqPageTitle);
+      assert.notEqual(dictionary.faqPageLead, en.faqPageLead);
     }
   });
 

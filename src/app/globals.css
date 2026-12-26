@@ -177,8 +177,36 @@ a { color: inherit; }
 #your-choices,
 #pathway-guide,
 #demonstration-videos,
-#job-alerts {
-  scroll-margin-top: 12rem;
+#job-alerts,
+.faq-section,
+.faq-item {
+  scroll-margin-top: 20rem;
+}
+
+.faq-summary {
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1.5;
+  list-style: none;
+}
+
+.faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-summary::after {
+  content: "+";
+  float: inline-end;
+  color: var(--forest);
+  font-weight: 700;
+}
+
+.faq-item[open] .faq-summary::after {
+  content: "–";
+}
+
+.faq-jump a {
+  text-decoration: none;
 }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 

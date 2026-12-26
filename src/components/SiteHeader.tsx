@@ -57,6 +57,7 @@ export function SiteHeader() {
     { href: "/markets", label: t("navMarkets") },
     { href: "/categories", label: t("navCategories") },
     { href: "/how-it-works", label: t("navHowItWorks") },
+    { href: "/faq", label: t("navFaq") },
     { href: "/benchmarks", label: t("navBenchmarks") },
     { href: "/safety", label: t("navSafety") },
     { href: "/readiness", label: t("navReadiness") },

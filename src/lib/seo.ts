@@ -3,6 +3,8 @@ import { OPERATOR } from "./entity";
 import { LOCALES } from "./i18n/locales";
 import { moreEn } from "./i18n/more-en";
 import { benchmarksEn } from "./i18n/benchmarks-en";
+import { faqEn } from "./i18n/faq-en";
+import { FAQ_ITEMS } from "./faq";
 
 export const SITE_URL = "https://ubertradies.site";
 export const SITE_NAME = "Uber Tradies";
@@ -56,6 +58,7 @@ export const PUBLIC_SITEMAP_PATHS = [
   "/trades",
   "/regions",
   "/how-it-works",
+  "/faq",
   "/markets",
   "/jobs/new",
   "/payments",
@@ -83,6 +86,7 @@ export const SITEMAP_PRIORITIES: Record<(typeof PUBLIC_SITEMAP_PATHS)[number], n
   "/jobs/new": 0.9,
   "/register": 0.85,
   "/how-it-works": 0.85,
+  "/faq": 0.8,
   "/contact": 0.8,
   "/categories": 0.8,
   "/markets": 0.75,
@@ -349,6 +353,43 @@ export function contactPageJsonLd() {
       breadcrumbJsonLd([
         { name: "Home", path: "/" },
         { name: "Contact", path: "/contact" },
+      ]),
+    ],
+  };
+}
+
+export function faqPageJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      organizationJsonLd(),
+      {
+        "@type": "WebPage",
+        "@id": `${SITE_URL}/faq#webpage`,
+        name: faqEn.faqPageTitle,
+        url: `${SITE_URL}/faq`,
+        description: faqEn.faqPageLead,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/#organization` },
+        inLanguage: HTML_LANGUAGES,
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}/faq#faq`,
+        url: `${SITE_URL}/faq`,
+        mainEntity: FAQ_ITEMS.map((item) => ({
+          "@type": "Question",
+          name: faqEn[item.questionKey],
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faqEn[item.answerKey],
+          },
+        })),
+      },
+      breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "FAQ", path: "/faq" },
       ]),
     ],
   };

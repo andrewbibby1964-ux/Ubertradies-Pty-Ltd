@@ -36,6 +36,7 @@ describe("Worldwide best-practice surfaces", () => {
       "/privacy",
       "/terms",
       "/how-it-works",
+      "/faq",
       "/upon",
     ]) {
       assert.equal(PUBLIC_SITEMAP_PATHS.includes(path as (typeof PUBLIC_SITEMAP_PATHS)[number]), true, path);
