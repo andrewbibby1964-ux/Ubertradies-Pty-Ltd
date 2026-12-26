@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { OPERATOR } from "./entity";
 import { LOCALES } from "./i18n/locales";
 import { moreEn } from "./i18n/more-en";
+import { benchmarksEn } from "./i18n/benchmarks-en";
 
 export const SITE_URL = "https://ubertradies.site";
 export const SITE_NAME = "Uber Tradies";
-export const SITE_LAST_MODIFIED = "2026-12-25";
+export const SITE_LAST_MODIFIED = "2026-12-26";
 
 export const HOME_TITLE =
   "Uber Tradies — local and international marketplace for trades, labour, training and professional services";
@@ -58,6 +59,7 @@ export const PUBLIC_SITEMAP_PATHS = [
   "/markets",
   "/jobs/new",
   "/payments",
+  "/benchmarks",
   "/pathways",
   "/safety",
   "/readiness",
@@ -85,6 +87,7 @@ export const SITEMAP_PRIORITIES: Record<(typeof PUBLIC_SITEMAP_PATHS)[number], n
   "/categories": 0.8,
   "/markets": 0.75,
   "/payments": 0.75,
+  "/benchmarks": 0.85,
   "/pathways": 0.7,
   "/safety": 0.7,
   "/readiness": 0.7,
@@ -377,6 +380,49 @@ export function howItWorksFaqJsonLd() {
       breadcrumbJsonLd([
         { name: "Home", path: "/" },
         { name: "How it works", path: "/how-it-works" },
+      ]),
+    ],
+  };
+}
+
+export function benchmarksPageJsonLd() {
+  const faqs = [
+    { question: benchmarksEn.benchmarksFaq1Q, answer: benchmarksEn.benchmarksFaq1A },
+    { question: benchmarksEn.benchmarksFaq2Q, answer: benchmarksEn.benchmarksFaq2A },
+    { question: benchmarksEn.benchmarksFaq3Q, answer: benchmarksEn.benchmarksFaq3A },
+    { question: benchmarksEn.benchmarksFaq4Q, answer: benchmarksEn.benchmarksFaq4A },
+  ];
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      organizationJsonLd(),
+      {
+        "@type": "WebPage",
+        "@id": `${SITE_URL}/benchmarks#webpage`,
+        name: benchmarksEn.benchmarksPageTitle,
+        url: `${SITE_URL}/benchmarks`,
+        description: benchmarksEn.benchmarksPageLead,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/#organization` },
+        inLanguage: HTML_LANGUAGES,
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}/benchmarks#faq`,
+        url: `${SITE_URL}/benchmarks`,
+        mainEntity: faqs.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer,
+          },
+        })),
+      },
+      breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Benchmarks", path: "/benchmarks" },
       ]),
     ],
   };

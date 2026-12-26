@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useEffect, useState } from "react";
 import { LocationFields } from "@/components/LocationFields";
 import { CategoryOptions } from "@/components/CategoryOptions";
@@ -35,6 +35,7 @@ type JobDraft = {
 function NewJobForm() {
   const { t } = useI18n();
   const router = useRouter();
+  const pathname = usePathname();
   const params = useSearchParams();
   const intent = customerIntentFromSearch(params.get("intent"));
   const [error, setError] = useState("");
@@ -85,7 +86,8 @@ function NewJobForm() {
       .then((data) => {
         if (!data.user) {
           const query = params.toString();
-          const next = query ? `/jobs/new?${query}` : "/jobs/new";
+          const postPath = pathname === "/post-job" ? "/post-job" : "/jobs/new";
+          const next = query ? `${postPath}?${query}` : postPath;
           router.push(`/login?next=${encodeURIComponent(next)}`);
         }
         else if (data.user.role !== "customer") setError(t("switchToCustomer"));
@@ -125,7 +127,7 @@ function NewJobForm() {
             .catch(() => undefined);
         }
       });
-  }, [router, intent, t, params, requestedRegion, requestedTrade, requestedSpecialty]);
+  }, [router, pathname, intent, t, params, requestedRegion, requestedTrade, requestedSpecialty]);
 
   useEffect(() => {
     if (!ready) return;

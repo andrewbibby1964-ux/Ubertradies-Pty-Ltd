@@ -1,3 +1,4 @@
+import { BenchmarksCta } from "@/components/BenchmarksCta";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { pageMetadata } from "@/lib/seo";
 
@@ -12,6 +13,9 @@ export default function NewJobLayout({ children }: { children: React.ReactNode }
   return (
     <>
       <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Post a job", path: "/jobs/new" }]} />
+      <div className="shell pt-6">
+        <BenchmarksCta />
+      </div>
       {children}
     </>
   );

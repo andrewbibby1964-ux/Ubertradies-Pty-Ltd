@@ -36,6 +36,7 @@ export function SiteFooter() {
           <Link href="/trades">{t("seoTradeGuides")}</Link>
           <Link href="/regions">{t("seoRegionGuides")}</Link>
           <Link href="/how-it-works">{t("navHowItWorks")}</Link>
+          <Link href="/benchmarks">{t("navBenchmarks")}</Link>
           <Link href="/safety">{t("footerSafety")}</Link>
           <Link href="/readiness">{t("trustTitle")}</Link>
           <Link href="/pathways">{t("navPathways")}</Link>
