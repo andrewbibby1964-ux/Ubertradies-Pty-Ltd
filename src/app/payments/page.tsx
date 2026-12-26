@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Business advertising, pay per lead, and credit packs",
   description:
-    "Providers can choose the Annual Unlimited Lead Pack at $1,200 + GST for 12 months, a monthly lead credit pack, or pay per lead. New leads go first to lead-credit-pack holders for 30 minutes. Stripe supports any currency with daily exchange-rate conversion.",
+    "Providers can choose the Annual Unlimited Lead Pack at $1,200 + GST for 12 months, a yearly lead credit pack, or pay per lead. New leads go first to lead-credit-pack holders for 30 minutes. Stripe supports any currency with daily exchange-rate conversion.",
   path: "/payments",
 });
 

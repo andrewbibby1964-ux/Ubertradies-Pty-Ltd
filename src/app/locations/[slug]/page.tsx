@@ -166,7 +166,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
         <div className="mt-4 grid gap-3 md:grid-cols-2">
           {MONTHLY_LEAD_PACKS.map((pack) => (
             <article key={pack.id} className="card p-4">
-              <p className="font-semibold">{pack.name.replace("monthly", "yearly")}</p>
+              <p className="font-semibold">{pack.name}</p>
               <p className="mt-1">
                 A${pack.amountExGst} + GST / year · {pack.credits} lead credits
               </p>

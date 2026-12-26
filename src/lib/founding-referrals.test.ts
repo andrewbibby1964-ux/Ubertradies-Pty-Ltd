@@ -37,6 +37,9 @@ const postJob = readFileSync(new URL("../app/post-job/layout.tsx", import.meta.u
 const benchmarks = readFileSync(new URL("../app/benchmarks/page.tsx", import.meta.url), "utf8");
 const sitemap = readFileSync(new URL("./sitemap-entries.ts", import.meta.url), "utf8");
 const migration = readFileSync(new URL("../../migrations/047_founding_referrals.sql", import.meta.url), "utf8");
+const rankMigration = readFileSync(new URL("../../migrations/048_founding_rank_unique.sql", import.meta.url), "utf8");
+const registerLib = readFileSync(new URL("./founding-register.ts", import.meta.url), "utf8");
+const creditLedger = readFileSync(new URL("./credit-ledger.ts", import.meta.url), "utf8");
 const dashboard = readFileSync(new URL("../app/dashboard/page.tsx", import.meta.url), "utf8");
 const profile = readFileSync(new URL("../app/tradie/profile/page.tsx", import.meta.url), "utf8");
 const shareCard = readFileSync(new URL("../components/ShareFoundingProfile.tsx", import.meta.url), "utf8");
@@ -115,6 +118,19 @@ describe("Founding tradie signup, NSW pages, and referrals", () => {
     assert.equal(REFERRAL_AWARD_CAP, 10);
   });
 
+  it("registers the explicit primary trade when a leftover specialty belongs to another trade", async () => {
+    const result = await registerTradie({
+      name: "Trade Switch Plumbing",
+      trade: "plumbing",
+      specialty: "electrician",
+    });
+    const trades = await sqlOne<{ trade_slug: string }>(
+      `select trade_slug from tradie_trades where tradie_id = $1`,
+      [result.profileId],
+    );
+    assert.equal(trades?.trade_slug, "plumbing");
+  });
+
   it("publishes the three NSW location pages, sitemap paths, and inbound links", () => {
     for (const path of ["/locations/sydney", "/locations/central-coast", "/locations/newcastle"] as const) {
       assert.equal(PUBLIC_SITEMAP_PATHS.includes(path), true, path);
@@ -136,12 +152,18 @@ describe("Founding tradie signup, NSW pages, and referrals", () => {
     assert.match(sitemap, /PUBLIC_SITEMAP_PATHS/);
     assert.match(registerPage, /foundingSignupTitle/);
     assert.match(registerPage, /referralCode/);
+    assert.match(registerPage, /setSpecialtySlug\(""\)/);
+    assert.match(locationPage, /GST \/ year/);
+    assert.doesNotMatch(locationPage, /GST \/ month/);
     assert.match(dashboard, /ShareFoundingProfile/);
     assert.match(profile, /ShareFoundingProfile/);
     assert.match(shareCard, /shareProfileCopy/);
     assert.match(shareCard, /navigator.share/);
     assert.match(migration, /referral_awards/);
     assert.match(migration, /founding_member/);
+    assert.match(rankMigration, /idx_tradie_profiles_founding_rank/);
+    assert.match(registerLib, /pg_advisory_xact_lock\(7272747\)/);
+    assert.match(creditLedger, /interval '12 months'/);
     assert.doesNotMatch(migration, /insert into tradie_profiles/i);
   });
 

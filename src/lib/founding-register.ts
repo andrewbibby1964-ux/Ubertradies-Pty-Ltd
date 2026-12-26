@@ -163,6 +163,7 @@ async function createFoundingProfile(input: {
   licenceNumber: string | null;
 }): Promise<{ id: string; foundingMember: boolean }> {
   return withTransaction(async (query) => {
+    await query(`select pg_advisory_xact_lock(7272747)`);
     const liveCount = (
       await query<{ n: string }>(
         `select count(*)::text as n
@@ -252,11 +253,13 @@ export async function registerMarketplaceAccount(body: RegisterInput): Promise<R
   const existing = await sqlOne<{ id: string }>(`select id from users where email = $1`, [email]);
   if (existing) return { ok: false, error: "An account with that email already exists.", status: 409 };
 
-  const tradeSelection = resolveTradeSelection({
+  const explicitTrade = resolveTradeSelection({
     trade: typeof body.trade === "string" ? body.trade : "",
+  });
+  const specialtySelection = resolveTradeSelection({
     specialty: typeof body.specialty === "string" ? body.specialty : "",
   });
-  const trade = tradeSelection.trade;
+  const trade = explicitTrade.trade || specialtySelection.trade;
   if (role === "tradie") {
     if (!trade || !isTradeSlug(trade)) {
       return { ok: false, error: "Choose a primary trade or category to finish the 60-second sign-up.", status: 400 };

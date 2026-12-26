@@ -26,7 +26,7 @@ export const BASE_CREDIT_CURRENCY = BASE_CURRENCY;
 export const MONTHLY_LEAD_PACKS = [
   {
     id: "monthly-lite",
-    name: "Lite monthly lead pack",
+    name: "Lite yearly lead pack",
     credits: 55,
     amountExGst: 30,
     amount: 33,
@@ -36,7 +36,7 @@ export const MONTHLY_LEAD_PACKS = [
   },
   {
     id: "monthly-starter",
-    name: "Starter monthly lead pack",
+    name: "Starter yearly lead pack",
     credits: 155,
     amountExGst: 80,
     amount: 88,
@@ -46,7 +46,7 @@ export const MONTHLY_LEAD_PACKS = [
   },
   {
     id: "monthly-advanced",
-    name: "Advanced monthly lead pack",
+    name: "Advanced yearly lead pack",
     credits: 310,
     amountExGst: 200,
     amount: 220,
@@ -56,7 +56,7 @@ export const MONTHLY_LEAD_PACKS = [
   },
   {
     id: "monthly-premium",
-    name: "Premium monthly lead pack",
+    name: "Premium yearly lead pack",
     credits: 595,
     amountExGst: 400,
     amount: 440,
@@ -66,7 +66,7 @@ export const MONTHLY_LEAD_PACKS = [
   },
   {
     id: "monthly-platinum",
-    name: "Platinum monthly lead pack",
+    name: "Platinum yearly lead pack",
     credits: 850,
     amountExGst: 600,
     amount: 660,

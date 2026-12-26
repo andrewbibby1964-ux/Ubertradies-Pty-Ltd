@@ -80,7 +80,10 @@ function RegisterForm() {
         timezone: form.get("timezone"),
         clientType: form.get("clientType"),
         trade: selectedTrade,
-        specialty: specialtySlug,
+        specialty:
+          specialtySlug && resolveTradeSelection({ specialty: specialtySlug }).trade === selectedTrade
+            ? specialtySlug
+            : "",
         abn: form.get("abn"),
         licenceNumber: form.get("licenceNumber"),
         referralCode: form.get("referralCode") || referralCode,
@@ -155,7 +158,14 @@ function RegisterForm() {
                 name="trade"
                 required
                 value={trade}
-                onChange={(event) => setTrade(resolveTradeSelection({ trade: event.target.value }).trade)}
+                onChange={(event) => {
+                  const nextTrade = resolveTradeSelection({ trade: event.target.value }).trade;
+                  setTrade(nextTrade);
+                  if (specialtySlug) {
+                    const selected = resolveTradeSelection({ specialty: specialtySlug });
+                    if (selected.trade !== nextTrade) setSpecialtySlug("");
+                  }
+                }}
               >
                 <option value="">{t("foundingPrimaryTrade")}</option>
                 <CategoryOptions />
