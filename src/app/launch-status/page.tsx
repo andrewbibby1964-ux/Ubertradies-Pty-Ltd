@@ -37,9 +37,6 @@ export default function LaunchStatusPage() {
           <T k="liveTradingBody" />
         </p>
         <p>
-          <T k="sampleDataNotice" />
-        </p>
-        <p>
           <T k="marketplaceDisclaimer" />
         </p>
         <p>

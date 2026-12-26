@@ -25,7 +25,7 @@
   "seoTradeGuides": "Hướng dẫn nghề",
   "seoRegionGuides": "Hướng dẫn khu vực",
   "seoOpenGuide": "Mở hướng dẫn",
-  "seoWorldwideNote": "Việc địa phương được liệt kê ở mọi thành phố và khu vực. Việc quốc tế và xuyên biên giới có thể đăng từ bất kỳ quốc gia nào. Danh sách mẫu vẫn được gắn nhãn và không phải nhà cung cấp thật.",
+  "seoWorldwideNote": "Việc địa phương được liệt kê ở mọi thành phố và khu vực. Việc quốc tế và xuyên biên giới có thể đăng từ bất kỳ quốc gia nào. Danh sách công khai chỉ hiển thị nhà cung cấp đã đăng ký thật.",
   "seoOperatorLine": "Do {entity} vận hành, ABN {abn}, ACN {acn}. Ban quản trị: {phone}. Liên hệ: {email}.",
   "seoTradeLead": "{summary}",
   "seoRegionLead": "{summary}",

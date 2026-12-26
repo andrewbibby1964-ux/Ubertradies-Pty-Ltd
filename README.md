@@ -4,7 +4,7 @@ Uber Tradies is the local and international marketplace for trades, labour, trai
 
 Local and international live trading is open. Quotes use the job currency. Platform credit packs are billed in any currency supported by Stripe, converted from AUD using daily exchange rates. Providers self-declare credentials; clients and government buyers must verify licences independently. Readiness, trust, and procurement notes are at `/readiness`.
 
-The site is also an installable app. Customers can post requests for lawful work, providers can quote, and live users spend platform credits purchased with Stripe Checkout. Sample jobs and sample quotes are never charged. Job and service settlements stay off-platform. Public advertising notices are on `/advertise`.
+The site is also an installable app. Customers can post requests for lawful work, providers can quote, and live users spend platform credits purchased with Stripe Checkout. Job and service settlements stay off-platform. Public advertising notices are on `/advertise`.
 
 Production host: `https://ubertradies.site`.
 
@@ -17,11 +17,11 @@ npm install
 npm run dev
 ```
 
-The app uses PGlite locally when `DATABASE_URL` is unset. Customer and tradie demos can be opened from the header. Operator tools are limited to the signed-in administrator. One-tap Admin is disabled.
+The app uses PGlite locally when `DATABASE_URL` is unset. Operator tools are limited to the signed-in administrator. One-tap Admin is disabled.
 
 The on-site secretary can answer marketplace questions and draft a job. It is not a phone service, and no public number is published.
 
-Seeded listings, quotes, and jobs marked Sample are synthetic demonstration records. They stay labelled and do not block real customers or tradies from signing up, posting jobs, quoting, booking, and paying.
+Public pages, APIs, and the sitemap show only real registered providers and real posted jobs. Previously seeded Sample / Demo records stay hidden from public listing.
 
 Health check: `GET /api/health` returns `{"status":"ok"}` with marketplace counts. On Vercel production, the same route returns HTTP 503 while marketplace storage is still ephemeral.
 

@@ -101,15 +101,15 @@ export const moreEn = {
   whatDoYouNeed: "What do you need?",
   couldNotSendRequest: "Could not send that request.",
   requestRecorded: "Request recorded.",
-  listingOpenNotice: "{region} ({country}, {currency}) is open for live job requests and quotes. Sample listings stay labelled.",
-  listingHeldNotice: "{region} ({country}, {currency}) is held until its launch phase opens. Sample listings stay labelled.",
-  showingCountryListings: "Showing live listings for {country}. Sample listings stay labelled.",
+  listingOpenNotice: "{region} ({country}, {currency}) is open for live job requests and quotes.",
+  listingHeldNotice: "{region} ({country}, {currency}) is held until its launch phase opens.",
+  showingCountryListings: "Showing live listings for {country}.",
   showingNzLicenceNote: " Confirm New Zealand licences with LBP, EWRB, PGDB, or WorkSafe New Zealand as the work requires.",
-  showingStateListings: "Showing live listings for {state} ({code}). Sample listings stay labelled.",
+  showingStateListings: "Showing live listings for {state} ({code}).",
   marketsLead:
-    "Uber Tradies is operated by {entity}. Local and international live trading is open, including local work in every city and region across Australia, New Zealand, and every other country, plus Remote, Cross-Border, and International. Sample listings stay labelled. Job settlements stay off-platform. Quotes use the job currency.",
+    "Uber Tradies is operated by {entity}. Local and international live trading is open, including local work in every city and region across Australia, New Zealand, and every other country, plus Remote, Cross-Border, and International. Public listings show real registered providers only. Job settlements stay off-platform. Quotes use the job currency.",
   marketOpenLead: "Open for live job requests, quotes, and bookings. {currencyCopy}",
-  marketHeldLead: "Held until this launch phase opens. Listings stay labelled samples and are not live trading.",
+  marketHeldLead: "Held until this launch phase opens.",
   latestOpenedPhase: " This is the latest opened phase.",
   nzLicensingNotice:
     "New Zealand licensing stays with the responsible authority. Check Licensed Building Practitioners, the Electrical Workers Registration Board, the Plumbers, Gasfitters and Drainlayers Board, and WorkSafe New Zealand yourself. Uber Tradies does not verify those registers automatically.",
@@ -122,10 +122,10 @@ export const moreEn = {
     "A customer posts a request for lawful work with category, suburb, budget, and timeframe in an opened worldwide market. Dennis Cue, the automated secretary, can draft a job from a short description. Call Administration on +61 420 112 731. You can ask for her or him.",
   howStep2Title: "Find a suitable provider",
   howStep2Body:
-    "Browse listed providers by category, region, availability, and rating. Press View information to open the listing, or Visit website when a provider has registered one. Clients can also add a bio and website so contractors can open that information. Anyone offering lawful work can list a skill, trade, profession, or business. Sample listings stay labelled. Availability depends on the area and the job.",
+    "Browse listed providers by category, region, availability, and rating. Press View information to open the listing, or Visit website when a provider has registered one. Clients can also add a bio and website so contractors can open that information. Anyone offering lawful work can list a skill, trade, profession, or business. Public listings show real registered providers only. Availability depends on the area and the job.",
   howStep3Title: "Talk through the work",
   howStep3Body:
-    "Sample jobs are never charged. Chat, quotes, contracts, invoices, and stage payments are all done on the Uber Tradies website. Job payments are settled directly between the parties, with no commission on the job. A large job can be paid in stages rather than one full payment at the front.",
+    "Chat, quotes, contracts, invoices, and stage payments are all done on the Uber Tradies website. Job payments are settled directly between the parties, with no commission on the job. A large job can be paid in stages rather than one full payment at the front.",
   howStep4Title: "Complete the job",
   howStep4Body:
     "An accepted connection can move through In Progress and Completed, then record a review. Residential building work over the local amount needs a written contract, and that contract can be issued on the job. Clients and contractors can also get insurance or finance through a broker, insurer, or finance company registered on the site, in any country where that business is legal. Uber Tradies does not collect the job payment or hold provider payouts.",
@@ -140,7 +140,7 @@ export const moreEn = {
     "Every live listing must include a legal name and an ABN or local business registration number, or mark a section N/A where it does not apply. Trade, building, health, legal, tax, finance, training, screening, and insurance details are collected so the listing can be identified and cross-checked.",
   listedProvidersSelfDeclared:
     "Those details are self-declared. Uber Tradies does not automatically approve a licence, registration, or insurance policy. Open a listing to see the supplied identity details and the official register links for that category.",
-  listedProvidersAbnCheck: "An Australian ABN on a listing can be checked on ABN Lookup. Sample listings stay labelled and are not real businesses.",
+  listedProvidersAbnCheck: "An Australian ABN on a listing can be checked on ABN Lookup.",
   listedProvidersContract: "Residential building work over the local amount needs a written contract. Building contracts lists the official regulator rules.",
   aiSecretary: "AI secretary",
   secretaryIsAi: "{name} is the Uber Tradies AI secretary. You can ask for her or him.",
@@ -208,7 +208,7 @@ export const moreEn = {
   credentialsComplianceBody:
     "Providers self-declare licences, registrations, insurance, and qualifications. Clients and government buyers must independently verify those credentials and local regulatory compliance before engaging. Uber Tradies does not claim automatic government, medical, legal, or credential verification.",
   liveTradingReadinessBody:
-    "Live trading is open for local work in every city and region, and for international and cross-border jobs worldwide. Sample listings stay labelled. Providers remain responsible for licences in the job location.",
+    "Live trading is open for local work in every city and region, and for international and cross-border jobs worldwide. Public listings show real registered providers only. Providers remain responsible for licences in the job location.",
   startWithTask: "Start with the task, not a vague job title",
   startWithTaskLead:
     "Clarify the exact scope, site, timing, jurisdiction and safety questions before you compare capability. Different people have different questions. These are planning tools, not job offers or approvals.",
@@ -606,7 +606,7 @@ export const moreEn = {
   sampleDemoTitle: "Sample / Demo records",
   sampleDemoNote:
     "These Sample / Demo figures are illustrative seed records. They are not verified live marketplace activity and must not be read as live provider, job, quote, or booking totals.",
-  verifiedLiveNote: "Verified live totals exclude Sample / Demo seed records.",
+  verifiedLiveNote: "Verified live totals count real registered providers and real posted jobs only.",
   listingCountLive: "{count} verified live listing",
   listingCountLivePlural: "{count} verified live listings",
   listingCountSample: "{count} Sample / Demo listing",
@@ -724,6 +724,13 @@ export const moreEn = {
   verifySummary:
     "Uber Tradies can review ABN, GST, ACN, public licence registers, and uploaded documents. It cannot confirm live insurance, identity, Police Checks, WWCC, or current workmanship. Customers must verify those themselves before hiring.",
   verifyReadFull: "Read what Uber Tradies can and cannot verify",
+  foundingTradiesTitle: "Founding Tradies Now Open",
+  foundingTradiesLead: "Be the first verified business in your trade and suburb",
+  foundingTradiesCta: "Register your business",
+  foundingJobsTitle: "No open jobs in this area yet",
+  foundingJobsLead: "Need a licensed tradie or specialist? Post your job and get matched",
+  foundingJobsCta: "Post your job",
+  foundingCountsNote: "Live counts are zero until real businesses register and real customers post jobs. Founding tradies can join now.",
 } as const;
 
 export type MoreMessageKey = keyof typeof moreEn;

@@ -6,7 +6,7 @@ import { rateRange, stars } from "@/lib/format";
 import { TRADE_KEYS } from "@/lib/i18n/catalog";
 import { photoPublicUrl, publicWebsiteHref } from "@/lib/photos";
 import type { TradieCard as TradieCardType } from "@/lib/types";
-import { AvailabilityBadge, SampleBadge, VerificationBadge } from "./Badges";
+import { AvailabilityBadge, VerificationBadge } from "./Badges";
 import { useI18n } from "./I18nProvider";
 
 export function TradieCard({ tradie }: { tradie: TradieCardType }) {
@@ -29,7 +29,6 @@ export function TradieCard({ tradie }: { tradie: TradieCardType }) {
         </>
       ) : null}
       <div className="flex flex-wrap gap-2 mb-3">
-        <SampleBadge show={tradie.is_sample} />
         <VerificationBadge status={tradie.verification_status} />
         <AvailabilityBadge value={tradie.availability} />
         {tradie.advertised ? <span className="badge badge-ok">{t("advertised")}</span> : null}

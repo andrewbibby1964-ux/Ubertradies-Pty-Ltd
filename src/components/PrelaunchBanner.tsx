@@ -9,7 +9,6 @@ export function PrelaunchBanner() {
       <div className="shell py-2 text-sm leading-5 text-[#1b5e45] md:py-3 md:leading-6">
         <p className="font-semibold">{t("bannerTitle")}</p>
         <p>{t("bannerBody")}</p>
-        <p className="mt-1 hidden sm:block">{t("sampleDataNotice")}</p>
       </div>
     </div>
   );

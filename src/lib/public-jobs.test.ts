@@ -38,10 +38,15 @@ describe("Public open jobs", () => {
   });
 
   it("treats only open and quoted jobs as public listings", () => {
-    assert.equal(isPublicOpenJob({ status: "Open" }), true);
-    assert.equal(isPublicOpenJob({ status: "Quoted" }), true);
-    assert.equal(isPublicOpenJob({ status: "Booked" }), false);
-    assert.equal(isPublicOpenJob({ status: "Completed" }), false);
+    assert.equal(isPublicOpenJob({ status: "Open", is_sample: false }), true);
+    assert.equal(isPublicOpenJob({ status: "Quoted", is_sample: false }), true);
+    assert.equal(isPublicOpenJob({ status: "Booked", is_sample: false }), false);
+    assert.equal(isPublicOpenJob({ status: "Completed", is_sample: false }), false);
+  });
+
+  it("keeps sample and demo jobs off the public board", () => {
+    assert.equal(isPublicOpenJob({ status: "Open", is_sample: true }), false);
+    assert.equal(isPublicOpenJob({ status: "Quoted", is_sample: true }), false);
   });
 
   it("redacts emails and phone numbers without removing the work description", () => {

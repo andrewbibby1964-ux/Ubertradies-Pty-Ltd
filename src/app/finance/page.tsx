@@ -3,6 +3,7 @@ import { ReferralRequestForm } from "@/components/ReferralRequestForm";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
 import { TradieCard } from "@/components/TradieCard";
+import { FoundingTradiesEmpty } from "@/components/FoundingEmptyState";
 import { listTradies } from "@/lib/queries";
 import { FINANCE_REFERRAL_NOTICE, REFERRAL_COMMISSION_NOTICE } from "@/lib/referrals";
 import { pageMetadata } from "@/lib/seo";
@@ -42,11 +43,7 @@ export default async function FinancePage() {
           <T k="registeredFinanceBrokers" />
         </h2>
         <div className="grid gap-4 mt-4">
-          {brokers.length === 0 ? (
-            <p className="muted">
-              <T k="noFinanceBrokers" />
-            </p>
-          ) : null}
+          {brokers.length === 0 ? <FoundingTradiesEmpty compact /> : null}
           {brokers.map((tradie) => (
             <TradieCard key={tradie.id} tradie={tradie} />
           ))}
@@ -57,11 +54,7 @@ export default async function FinancePage() {
           <T k="registeredLenders" />
         </h2>
         <div className="grid gap-4 mt-4">
-          {lenders.length === 0 ? (
-            <p className="muted">
-              <T k="noLenders" />
-            </p>
-          ) : null}
+          {lenders.length === 0 ? <FoundingTradiesEmpty compact /> : null}
           {lenders.map((tradie) => (
             <TradieCard key={tradie.id} tradie={tradie} />
           ))}

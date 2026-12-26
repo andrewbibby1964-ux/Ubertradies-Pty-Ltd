@@ -25,7 +25,7 @@
   "seoTradeGuides": "工種指南",
   "seoRegionGuides": "地區指南",
   "seoOpenGuide": "開啟指南",
-  "seoWorldwideNote": "本地工作會列在每個城市和地區。國際和跨境工作可從任何國家發布。示例列表會保持標註，並非真實服務商。",
+  "seoWorldwideNote": "本地工作會列在每個城市和地區。國際和跨境工作可從任何國家發布。公開列表僅顯示真實註冊的提供方。",
   "seoOperatorLine": "由 {entity} 營運，ABN {abn}，ACN {acn}。行政事務：{phone}。諮詢：{email}。",
   "seoTradeLead": "{summary}",
   "seoRegionLead": "{summary}",
