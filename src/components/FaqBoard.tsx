@@ -122,6 +122,13 @@ export function FaqBoard({ showTradiePricing = false }: { showTradiePricing?: bo
                         <OfficialContacts />
                       </div>
                     ) : null}
+                    {item.id === "readiness" ? (
+                      <p className="mt-4">
+                        <Link href="/readiness" className="btn btn-primary">
+                          <T k="openReadiness" />
+                        </Link>
+                      </p>
+                    ) : null}
                   </details>
                 );
               })}

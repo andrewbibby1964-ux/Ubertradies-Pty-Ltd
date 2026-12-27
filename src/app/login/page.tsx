@@ -61,6 +61,11 @@ function LoginForm() {
       <div className="card p-5 mt-4">
         <DemoSwitcher />
         <p className="muted text-sm mt-3">{t("demoHelp")}</p>
+        <p className="mt-3">
+          <Link href="/readiness" className="btn btn-ghost text-sm">
+            {t("demoOpenReadiness")}
+          </Link>
+        </p>
       </div>
       <p className="mt-4 text-sm">
         {t("newHere")}{" "}

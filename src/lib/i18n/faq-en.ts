@@ -25,6 +25,9 @@ export const faqEn = {
   faqQuotesUpdatesQ: "How do I receive quotes and job updates?",
   faqQuotesUpdatesA:
     "When you post a job, receive a quote, or the job status changes, you can choose Email, SMS, or Both. The details also stay on the job page. You can change this later on your profile or when you post a job. If a mobile number is needed for SMS, the site asks you to add one.",
+  faqReadinessQ: "What is the Readiness Checklist?",
+  faqReadinessA:
+    "The Readiness Checklist on /readiness is a private 8-step planning aid for customers and providers before posting or accepting work. It covers purpose, location, scope, evidence, the official source, document readability, privacy, and a final safety check. Progress stays in this browser and is not sent to Uber Tradies. Completing it does not grant a licence, insurance, or approval. Uber Tradies is a marketplace, not a regulator, insurer, employer, or licensing authority.",
   faqVerifyQ: "What can Uber Tradies check, and what must I verify myself?",
   faqVerifyA:
     "Uber Tradies can review ABN and GST status on the Australian Business Register, ACN on ASIC, publicly searchable licence and registration records, and documents a provider uploads. Compliance Checked is an operator document check, not automatic government verification. Uber Tradies cannot confirm live insurance after a certificate date, identity, Police Checks, Working With Children Checks, current workmanship, or suitability. Customers must independently verify licences, insurance, ABN or registration, written quotes, and suitability with the provider and the relevant authority before hiring.",

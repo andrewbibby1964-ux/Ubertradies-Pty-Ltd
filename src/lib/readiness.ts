@@ -1,4 +1,5 @@
 export const READINESS_STORAGE_KEY = "ut_readiness_snapshot";
+export const READINESS_LOCAL_STORAGE_KEY = "ut_readiness_checklist";
 
 export type ReadinessCheck = {
   id: string;
@@ -10,23 +11,26 @@ export const READINESS_CHECKS: readonly ReadinessCheck[] = [
   {
     id: "purpose",
     title: "Purpose",
-    prompt: "I know the exact role, task, purpose and whether this is a public profile or private review.",
+    prompt:
+      "I know the exact role, task, purpose and whether this is a public job post or private review.",
   },
   {
     id: "location",
     title: "Location",
-    prompt: "I have separated where I live from where I intend to work and identified the relevant jurisdiction.",
+    prompt:
+      "I have separated where I live from where the work takes place and identified the relevant jurisdiction.",
   },
   {
     id: "scope",
     title: "Scope",
-    prompt: "I can describe the work I actually perform and distinguish current capability from what I want to learn.",
+    prompt:
+      "I can describe the exact work required or performed and distinguish verified capability from what is out of scope.",
   },
   {
     id: "evidence",
     title: "Evidence",
     prompt:
-      "I can name the evidence type, issuing body, scope, dates and current status without treating training as a licence.",
+      "I know the licence, insurance, or credential type, issuing body, scope, dates and current status without treating training as a licence.",
   },
   {
     id: "official-source",
@@ -36,7 +40,7 @@ export const READINESS_CHECKS: readonly ReadinessCheck[] = [
   {
     id: "readability",
     title: "Readability",
-    prompt: "I understand that any later secure workflow will require complete, readable and unaltered files.",
+    prompt: "I will keep any documents complete, readable and unaltered when verification is needed.",
   },
   {
     id: "privacy",
@@ -156,11 +160,11 @@ export const CLARITY_CARDS = [
   },
   {
     title: "Check the place",
-    body: "Separate country, region, state, province and municipality. In Australia, check the state or territory regulator. In New Zealand, check the relevant body such as LBP, EWRB, PGDB, or WorkSafe New Zealand.",
+    body: "Separate country, region, state, province and municipality. Check which regulator or professional body makes the decision.",
   },
   {
     title: "Check the evidence",
-    body: "Evidence can be self-declared, submitted, reviewed, expired or rejected. A platform label is not a licence or guarantee.",
+    body: "Remember that evidence can be self-declared, submitted, reviewed, expired or rejected. A platform label is not a licence or guarantee.",
   },
   {
     title: "Escalate early",
@@ -174,4 +178,44 @@ export function emptyReadinessState(): Record<string, boolean> {
 
 export function completedReadinessCount(state: Record<string, boolean>): number {
   return READINESS_CHECKS.filter((check) => state[check.id]).length;
+}
+
+export function readinessProgressLabel(state: Record<string, boolean>): string {
+  return `${completedReadinessCount(state)}/${READINESS_CHECKS.length}`;
+}
+
+export function parseReadinessState(raw: string | null | undefined): Record<string, boolean> {
+  const next = emptyReadinessState();
+  if (!raw) return next;
+  try {
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    if (!parsed || typeof parsed !== "object") return next;
+    for (const check of READINESS_CHECKS) {
+      next[check.id] = parsed[check.id] === true;
+    }
+    return next;
+  } catch {
+    return next;
+  }
+}
+
+export function serializeReadinessState(state: Record<string, boolean>): string {
+  const next = emptyReadinessState();
+  for (const check of READINESS_CHECKS) {
+    next[check.id] = state[check.id] === true;
+  }
+  return JSON.stringify(next);
+}
+
+export function toggleReadinessCheck(
+  state: Record<string, boolean>,
+  id: string,
+  checked: boolean,
+): Record<string, boolean> {
+  if (!READINESS_CHECKS.some((check) => check.id === id)) return { ...state };
+  return { ...state, [id]: checked };
+}
+
+export function completeAllReadinessChecks(): Record<string, boolean> {
+  return Object.fromEntries(READINESS_CHECKS.map((check) => [check.id, true]));
 }

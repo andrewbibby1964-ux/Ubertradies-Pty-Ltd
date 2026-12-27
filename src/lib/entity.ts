@@ -55,7 +55,7 @@ export const PATHWAY_DISCLAIMER =
   "Information only — not legal, licensing, insurance, or financial advice; external links are not endorsements and do not guarantee availability or eligibility in the job location.";
 
 export const READINESS_PRIVACY_NOTE =
-  "This checklist stays in this browser session only. Nothing is sent to Uber Tradies, no public document uploads are collected, and completing it does not guarantee licensing, approval, employment, or insurance.";
+  "This checklist stays in this browser only. Nothing is sent to Uber Tradies, no public document uploads are collected, and completing it does not guarantee licensing, approval, employment, or insurance.";
 
 export const LICENSING_CAVEAT =
   "Licensing, registration, and worker screening stay with the responsible authority in the job location. In Australia that includes the relevant state or territory trade, building, health, legal, and financial regulators. In New Zealand that includes Licensed Building Practitioners, the Electrical Workers Registration Board, the Plumbers, Gasfitters and Drainlayers Board, and WorkSafe New Zealand. In every other country, check the official register for that jurisdiction before work starts. Uber Tradies does not claim automatic government licence, medical, legal, or credential verification and is not a regulator, insurer, employer, or licensing authority. Providers self-declare credentials. Clients and government buyers must independently verify licences, registrations, insurance, and local regulatory compliance.";

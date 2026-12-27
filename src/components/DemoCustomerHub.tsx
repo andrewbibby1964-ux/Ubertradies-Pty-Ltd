@@ -38,6 +38,9 @@ export function DemoCustomerHub({ jobs }: { jobs: Job[] }) {
           <Link href="/faq" className="btn btn-ghost">
             {t("demoOpenFaq")}
           </Link>
+          <Link href="/readiness" className="btn btn-ghost">
+            {t("demoOpenReadiness")}
+          </Link>
           <Link href="/contact" className="btn btn-ghost">
             {t("demoOpenContact")}
           </Link>

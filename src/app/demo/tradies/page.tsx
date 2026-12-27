@@ -36,6 +36,11 @@ export default async function DemoTradiesPage() {
       <p className="notice mt-4 leading-7">
         <T k="demoProvidersLead" />
       </p>
+      <p className="mt-4">
+        <Link href="/readiness" className="btn btn-ghost">
+          <T k="demoOpenReadiness" />
+        </Link>
+      </p>
       <div className="grid-cards mt-6">
         {tradies.map((tradie) => (
           <article key={tradie.id} className="card p-5">

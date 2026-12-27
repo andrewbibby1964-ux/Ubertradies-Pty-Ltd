@@ -124,9 +124,9 @@ const CLARITY_KEYS = [
 ] as const;
 
 export const metadata = pageMetadata({
-  title: "Readiness and pathways",
+  title: "Readiness Checklist",
   description:
-    "Clarify the task, location, scope, and safety questions before anyone commits. Uber Tradies explains what to check without acting as a regulator or licensing authority.",
+    "Use the private 8-step Readiness Checklist before posting or accepting work on ubertradies.site. Uber Tradies is a marketplace, not a regulator, insurer, employer, or licensing authority.",
   path: "/readiness",
 });
 
@@ -145,7 +145,13 @@ export default function ReadinessPage() {
       </p>
       <LegalReviewPageNotice />
       <div className="mt-6 flex flex-wrap gap-3">
-        <Link href="/tradies" className="btn btn-primary">
+        <Link href="/readiness#checklist" className="btn btn-primary">
+          <T k="openReadinessChecklist" />
+        </Link>
+        <Link href="/jobs/new" className="btn btn-forest">
+          <T k="postJob" />
+        </Link>
+        <Link href="/tradies" className="btn btn-ghost">
           <T k="browseLiveWorldwide" />
         </Link>
         <Link href="/pathways" className="btn btn-ghost">
@@ -156,8 +162,54 @@ export default function ReadinessPage() {
         </Link>
       </div>
       <p className="notice mt-6 leading-7">
+        <T k="readinessMarketplaceNote" />
+      </p>
+      <p className="notice mt-4 leading-7">
         <T k="platformLimits" />
       </p>
+
+      <section className="mt-10">
+        <ReadinessSnapshot />
+      </section>
+
+      <section className="mt-10" id="clarity">
+        <h2 className="text-3xl">
+          <T k="claritySafety" />
+        </h2>
+        <p className="muted mt-2 max-w-3xl leading-7">
+          <T k="claritySafetyLead" />
+        </p>
+        <div className="grid-cards mt-5">
+          {CLARITY_KEYS.map((card) => (
+            <article key={card.title} className="card p-5">
+              <h3 className="text-xl">
+                <T k={card.title} />
+              </h3>
+              <p className="muted text-sm mt-2 leading-6">
+                <T k={card.body} />
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="card p-6 mt-10">
+        <h2 className="text-3xl">
+          <T k="readinessNextTitle" />
+        </h2>
+        <p className="muted mt-2 max-w-3xl leading-7">
+          <T k="readinessNextBody" />
+        </p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <Link href="/jobs/new" className="btn btn-primary">
+            <T k="postJob" />
+          </Link>
+          <Link href="/tradies" className="btn btn-ghost">
+            <T k="browseProviders" />
+          </Link>
+        </div>
+      </section>
+
       <StartingPoints />
       <CustomerInformationForm />
       <FourStepRoute />
@@ -446,31 +498,6 @@ export default function ReadinessPage() {
               </a>
             </p>
           </article>
-        </div>
-      </section>
-
-      <section className="mt-10">
-        <ReadinessSnapshot />
-      </section>
-
-      <section className="mt-10">
-        <h2 className="text-3xl">
-          <T k="claritySafety" />
-        </h2>
-        <p className="muted mt-2 max-w-3xl leading-7">
-          <T k="claritySafetyLead" />
-        </p>
-        <div className="grid-cards mt-5">
-          {CLARITY_KEYS.map((card) => (
-            <article key={card.title} className="card p-5">
-              <h3 className="text-xl">
-                <T k={card.title} />
-              </h3>
-              <p className="muted text-sm mt-2 leading-6">
-                <T k={card.body} />
-              </p>
-            </article>
-          ))}
         </div>
       </section>
 
