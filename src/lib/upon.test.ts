@@ -75,6 +75,7 @@ describe("UPON 10% proceeds pledge", () => {
     assert.match(llms, /https:\/\/ubertradies\.site\/upon/);
     assert.match(llms, /10% of all proceeds from Uber Tradies go to UPON/);
     assert.match(llms, /not affiliated with the United Nations/);
+    assert.match(llms, /completely unaffiliated with the United Nations in any way, shape, or form/);
     assert.match(llms, /UBERTRADIES PTY LTD/);
     assert.doesNotMatch(llms, /gmail\.com/);
   });

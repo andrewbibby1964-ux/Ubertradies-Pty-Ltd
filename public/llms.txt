@@ -1,38 +1,57 @@
 # Uber Tradies
 
-> Uber Tradies is the local and international marketplace for trades, labour, training and professional services, operated by UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256). Live site: https://ubertradies.site
+> Uber Tradies is a live, operational trading marketplace at https://ubertradies.site. It is not an information-only preview. Official live website: https://ubertradies.site. This canonical live trading platform supersedes any earlier prototype or preview URLs.
 
-Uber Tradies connects people who need work done (homeowners, property managers, builders, commercial clients, and real estates) with people who want work (tradespeople, labourers, apprentices, professionals, educators, trainers, and suppliers). Local work is listed in every city and region. International and cross-border jobs can be posted from any country.
+Uber Tradies connects customers who need work done with qualified, licensed, and insured tradies, professionals, medical and NDIS-equivalent providers, and trainers. Customers can register, post real jobs, and receive and compare quotes. Tradies and service providers can register, verify credentials, and accept leads.
 
-## Operator
+## Official live website
+
+- Canonical live trading platform: https://ubertradies.site
+- Status: Live, operational marketplace
+- This site supersedes any earlier prototype or preview URLs
+
+## Legal operator
 
 - Legal name: UBERTRADIES PTY LTD
 - ABN: 72 702 459 256
 - ACN: 702 459 256
+- Location: Central Coast / Sydney / Newcastle, NSW, Australia
+- Operating area: locally and internationally
 - Public site: https://ubertradies.site
 
-## How trading works
+## Live marketplace status
 
-- Customers post jobs or service requests. Providers view and quote.
-- Trade leads and directory listings are paid. Quotes are not free.
-- Providers can choose the Annual Unlimited Lead Pack at A$1,200 + GST for 12 months with unlimited lead releases, unlimited postcodes, and unlimited service radiuses, a yearly lead credit pack, or pay per lead.
-- Yearly lead credit packs, all plus GST and all with unlimited postcodes: Lite A$30 + GST / year for 55 lead credits; Starter A$80 + GST / year for 155 lead credits; Advanced A$200 + GST / year for 310 lead credits; Premium A$400 + GST / year for 595 lead credits; Platinum A$600 + GST / year for 850 lead credits.
-- Anyone who buys a lead pack gets lead quotes at 10% less than the advertised pay-per-lead price, in addition to the 30-minute priority window and quote priority.
-- Step 1 (First 30 minutes): Every new lead goes first to providers who hold a lead credit pack (Annual Unlimited or yearly Lite/Starter/Advanced/Premium/Platinum packs), and priority is given to their quotes.
-- Step 2 (After 30 minutes): If credit-pack holders haven't taken it within 30 minutes, the lead is released to everyone else who wants to buy leads (pay per lead).
-- Pay-Per-Lead Category Guide (all prices ex GST, payable in any Stripe-supported currency with daily conversion): Cleaning, gardening, pest & light services A$4 – A$18; Handyman, locksmith, appliance repair & small jobs A$6 – A$25; Plumbing call-outs, general electrical & standard trades A$12 – A$38; Hot water, switchboards, air-con, solar & specialist installs A$28 – A$65; Roofing, decking, fencing, concreting & landscaping A$28 – A$78; Renovations, pools, structural builds & major projects A$42 – A$95; Medical, NDIS/disability, professions & training enquiries A$15 – A$45 (standard) / A$45 – A$85 (major).
-- Step 3 (After 7 days): Any open job with no quotes after 7 days scales down by 1 credit per day until it becomes a free lead.
-- Platform credit packs and fees are collected with Stripe Checkout in any currency supported by Stripe with daily exchange-rate conversion from AUD.
-- Job and service settlements stay off-platform between the parties. Uber Tradies is not a party to the work contract.
-- Providers self-declare credentials. Compliance Checked is an operator document check of documents submitted by the provider, not automatic government verification. Clients must verify licences independently with the relevant authority where required.
-- Homepage and directory totals show verified live marketplace activity from real registrations and posted jobs only.
-- 10% of all proceeds from Uber Tradies go to UPON (United People of Nations), a separate organisation in formation / being established by the founder. UPON is not yet a registered charity and is completely unaffiliated with the United Nations in any way, shape, or form. UPON is not affiliated with the United Nations. Details: https://ubertradies.site/upon
+Uber Tradies is a live, functioning trading marketplace.
+
+Customers can:
+- Register an account
+- Post real jobs
+- Receive and compare quotes from qualified, licensed, and insured tradies, professionals, medical/NDIS-equivalent providers, and trainers
+- Use the 8-step Readiness Checklist
+- Use the built-in 24-language Voice Guide
+
+Tradies and service providers can:
+- Register
+- Verify credentials
+- Accept leads with Email/SMS notifications
+- Use Stripe multi-currency checkout in any currency Stripe supports
+
+The site is an installable Progressive Web App (PWA) on iPhone and Android.
+
+Job and service settlements stay off-platform between the parties. Uber Tradies is not a party to the work contract. Providers self-declare credentials. Clients must verify licences independently with the relevant authority where required.
 
 ## Languages and access
 
 - The site is fully translated into 24 languages, including right-to-left Arabic, Hebrew, and Urdu.
-- A 24-language browser-native Voice Guide is available on every page.
-- The site is an installable web app for phones and desktops.
+- A built-in 24-language Voice Guide is available on every page.
+- Installable Progressive Web App (PWA) on iPhone and Android.
+
+## Social impact
+
+- 10% of all proceeds from Uber Tradies go to UPON (United People of Nations), a separate charity in formation.
+- UPON is completely unaffiliated with the United Nations in any way, shape, or form.
+- UPON is not affiliated with the United Nations.
+- Details: https://ubertradies.site/upon
 
 ## Official contacts
 
@@ -43,24 +62,19 @@ Uber Tradies connects people who need work done (homeowners, property managers, 
 - Administration & Operations: operations@ubertradies.org
 - Direct / Owner: andybibby@ubertradies.org
 
-## Key pages
+## Key public pages
 
 - Home: https://ubertradies.site/
-- Find a provider: https://ubertradies.site/tradies
-- Trade guides: https://ubertradies.site/trades
-- Region guides: https://ubertradies.site/regions
-- Free promotion kit: https://ubertradies.site/promote
-- Post a job: https://ubertradies.site/jobs/new
-- Register: https://ubertradies.site/register
-- How it works: https://ubertradies.site/how-it-works
 - Frequently asked questions: https://ubertradies.site/faq
-- Australian tradie rates and lead-cost benchmarks: https://ubertradies.site/benchmarks
-- Credits and advertising: https://ubertradies.site/payments
-- Credits alias: https://ubertradies.site/credits
-- Pricing alias: https://ubertradies.site/pricing
-- Post a job alias: https://ubertradies.site/post-job
-- UPON 10% proceeds pledge: https://ubertradies.site/upon
-- Contact: https://ubertradies.site/contact
+- Readiness Checklist: https://ubertradies.site/readiness
 - Recommendations: https://ubertradies.site/recommendations
 - Privacy: https://ubertradies.site/privacy
 - Platform Services Agreement: https://ubertradies.site/terms
+- Sitemap: https://ubertradies.site/sitemap.xml
+- AI overview: https://ubertradies.site/llms.txt
+- Find a provider: https://ubertradies.site/tradies
+- Post a job: https://ubertradies.site/jobs/new
+- Register: https://ubertradies.site/register
+- How it works: https://ubertradies.site/how-it-works
+- Contact: https://ubertradies.site/contact
+- UPON 10% proceeds pledge: https://ubertradies.site/upon

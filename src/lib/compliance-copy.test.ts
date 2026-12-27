@@ -56,12 +56,12 @@ describe("Compliance, pricing, and language coverage", () => {
     assert.doesNotMatch(moreEn.quotePriorityNote, /monthly/i);
     assert.doesNotMatch(moreEn.priorityWindowStep1, /monthly/i);
     assert.match(moreEn.pricingUnlimitedBody, /unlimited service radiuses/);
-    for (const source of [payments, advertise, how, tradieHomePricing, llms]) {
+    for (const source of [payments, advertise, how, tradieHomePricing]) {
       assert.match(source, /PricingChoice|Annual Unlimited Lead Pack|30 minutes|yearly lead credit pack/i);
       assert.doesNotMatch(source, /monthly lead credit pack/i);
     }
-    assert.match(llms, /A\$30 \+ GST \/ year/);
-    assert.match(llms, /A\$600 \+ GST \/ year/);
+    assert.doesNotMatch(llms, /A\$\s*\d/);
+    assert.doesNotMatch(llms, /yearly lead credit pack/i);
     assert.doesNotMatch(llms, /\/ month/);
     assert.doesNotMatch(payments, /monthly lead credit pack/i);
     assert.doesNotMatch(advertise, /Monthly packs/);
@@ -77,14 +77,14 @@ describe("Compliance, pricing, and language coverage", () => {
     assert.match(creditsPage, /PaymentsPage/);
     assert.doesNotMatch(llms, /1 postcode/);
     assert.doesNotMatch(llms, /hipages/i);
-    assert.match(llms, /A\$30 \+ GST/);
-    assert.match(llms, /55 lead credits/);
-    assert.match(llms, /A\$80 \+ GST/);
+    assert.doesNotMatch(llms, /A\$30 \+ GST/);
+    assert.doesNotMatch(llms, /55 lead credits/);
+    assert.doesNotMatch(llms, /A\$80 \+ GST/);
     assert.match(moreEn.leadPackBuyerDiscountNote, /10% less/);
     assert.match(moreEn.priorityWindowStep1, /Lite/);
-    assert.match(llms, /A\$200 \+ GST/);
-    assert.match(llms, /A\$400 \+ GST/);
-    assert.match(llms, /A\$600 \+ GST/);
+    assert.doesNotMatch(llms, /A\$200 \+ GST/);
+    assert.doesNotMatch(llms, /A\$400 \+ GST/);
+    assert.doesNotMatch(llms, /A\$600 \+ GST/);
   });
 
   it("publishes the Pay-Per-Lead Category Guide on the requested pages", () => {
@@ -112,10 +112,10 @@ describe("Compliance, pricing, and language coverage", () => {
     for (const source of [payments, advertise, how, creditsPage]) {
       assert.match(source, /PricingChoice|PaymentsPage/);
     }
-    assert.match(llms, /Pay-Per-Lead Category Guide/);
-    assert.match(llms, /A\$4 – A\$18/);
-    assert.match(llms, /A\$42 – A\$95/);
-    assert.match(llms, /A\$15 – A\$45 \(standard\) \/ A\$45 – A\$85 \(major\)/);
+    assert.doesNotMatch(llms, /Pay-Per-Lead Category Guide/);
+    assert.doesNotMatch(llms, /A\$4 – A\$18/);
+    assert.doesNotMatch(llms, /A\$42 – A\$95/);
+    assert.doesNotMatch(llms, /A\$15 – A\$45 \(standard\) \/ A\$45 – A\$85 \(major\)/);
     assert.doesNotMatch(llms, /hipages/i);
     assert.doesNotMatch(guide, /hipages/i);
     assert.doesNotMatch(moreEn.payPerLeadGuideNote, /hipages/i);
