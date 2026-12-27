@@ -1,0 +1,105 @@
+{
+  "expo": {
+    "name": "Uber Tradies",
+    "slug": "ubertradies",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "ubertradies",
+    "userInterfaceStyle": "automatic",
+    "primaryColor": "#1b5e45",
+    "backgroundColor": "#f4efe6",
+    "ios": {
+      "bundleIdentifier": "site.ubertradies.app",
+      "buildNumber": "1",
+      "supportsTablet": true,
+      "icon": "./assets/icon.png",
+      "associatedDomains": ["applinks:ubertradies.site", "applinks:www.ubertradies.site"],
+      "infoPlist": {
+        "CFBundleDisplayName": "Uber Tradies",
+        "NSCameraUsageDescription": "Uber Tradies uses the camera so you can attach job photos and profile photos.",
+        "NSPhotoLibraryUsageDescription": "Uber Tradies uses your photo library so you can attach job photos and profile photos.",
+        "NSPhotoLibraryAddUsageDescription": "Uber Tradies can save a captured job or profile photo when you ask it to.",
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "privacyManifests": {
+        "NSPrivacyTracking": false,
+        "NSPrivacyCollectedDataTypes": [],
+        "NSPrivacyAccessedAPITypes": [
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryUserDefaults",
+            "NSPrivacyAccessedAPITypeReasons": ["CA92.1"]
+          }
+        ]
+      }
+    },
+    "android": {
+      "package": "site.ubertradies.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#12211c",
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundImage": "./assets/adaptive-icon-background.png",
+        "monochromeImage": "./assets/adaptive-icon-monochrome.png"
+      },
+      "permissions": ["CAMERA", "READ_MEDIA_IMAGES", "POST_NOTIFICATIONS", "INTERNET"],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "ubertradies.site",
+              "pathPrefix": "/"
+            },
+            {
+              "scheme": "https",
+              "host": "www.ubertradies.site",
+              "pathPrefix": "/"
+            }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#f4efe6",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Uber Tradies uses your photo library so you can attach job photos and profile photos.",
+          "cameraPermission": "Uber Tradies uses the camera so you can attach job photos and profile photos.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#1b5e45",
+          "defaultChannel": "marketplace"
+        }
+      ],
+      "expo-sharing"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "siteUrl": "https://ubertradies.site",
+      "operator": "UBERTRADIES PTY LTD"
+    }
+  }
+}
