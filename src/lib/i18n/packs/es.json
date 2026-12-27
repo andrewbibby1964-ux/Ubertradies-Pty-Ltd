@@ -562,5 +562,13 @@
   "Las actualizaciones del trabajo se enviaron por {channel}.",
   "Tu opción de {channel} se guardó. Los datos del trabajo se muestran en esta página. El envío en vivo por {channel} empieza automáticamente cuando se añaden las claves de correo o SMS.",
   "Los datos del trabajo se muestran en esta página. No se pudo completar el envío por {channel}.",
-  "Añade un número de móvil para recibir actualizaciones del trabajo por SMS."
+  "Añade un número de móvil para recibir actualizaciones del trabajo por SMS.",
+  "Tus datos de contacto",
+  "Solo tú puedes ver este teléfono y este correo en tu panel.",
+  "Aún no añadido",
+  "Añadir teléfono de contacto",
+  "Actualizar teléfono de contacto",
+  "Teléfono de contacto guardado.",
+  "No se pudo guardar tu teléfono de contacto.",
+  "Cancelar"
 ]

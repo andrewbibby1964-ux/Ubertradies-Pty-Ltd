@@ -562,5 +562,13 @@
   "Gli aggiornamenti del lavoro sono stati inviati tramite {channel}.",
   "La scelta {channel} è stata salvata. I dettagli del lavoro sono mostrati in questa pagina. L’invio live tramite {channel} parte automaticamente quando vengono aggiunte le chiavi email o SMS.",
   "I dettagli del lavoro sono mostrati in questa pagina. L’invio tramite {channel} non è stato completato.",
-  "Aggiungi un numero di cellulare per ricevere gli aggiornamenti del lavoro via SMS."
+  "Aggiungi un numero di cellulare per ricevere gli aggiornamenti del lavoro via SMS.",
+  "I tuoi recapiti",
+  "Solo tu puoi vedere questo telefono e questa email nella tua dashboard.",
+  "Non ancora aggiunto",
+  "Aggiungi telefono di contatto",
+  "Aggiorna telefono di contatto",
+  "Telefono di contatto salvato.",
+  "Impossibile salvare il telefono di contatto.",
+  "Annulla"
 ]
