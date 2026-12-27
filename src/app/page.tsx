@@ -118,7 +118,7 @@ export default async function HomePage() {
         <div className="card p-6 grid gap-4 lg:grid-cols-[1.2fr_0.8fr] items-center">
           <div>
             <p className="text-sm font-semibold text-[var(--forest)]">
-              <T k="readinessPathways" />
+              <T k="readinessChecklist" />
             </p>
             <h2 className="text-3xl mt-1">
               <T k="workLocalCapabilityGlobal" />

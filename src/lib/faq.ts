@@ -9,6 +9,7 @@ export const FAQ_SECTIONS = [
       { id: "post-job", questionKey: "faqPostJobQ", answerKey: "faqPostJobA" },
       { id: "quotes-updates", questionKey: "faqQuotesUpdatesQ", answerKey: "faqQuotesUpdatesA" },
       { id: "verify", questionKey: "faqVerifyQ", answerKey: "faqVerifyA" },
+      { id: "readiness", questionKey: "faqReadinessQ", answerKey: "faqReadinessA" },
       { id: "recommendations", questionKey: "faqRecommendationsQ", answerKey: "faqRecommendationsA" },
       { id: "voice-guide", questionKey: "faqVoiceGuideQ", answerKey: "faqVoiceGuideA" },
     ],

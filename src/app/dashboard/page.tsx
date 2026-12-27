@@ -155,9 +155,12 @@ export default function DashboardPage() {
             <p className="notice mt-6 leading-7">
               <SampleBadge show /> {t("demoDashboardNotice")} {t("demoTradieFeedLead")}
             </p>
-            <div className="mt-4">
+            <div className="mt-4 flex flex-wrap gap-3">
               <Link href="/demo/tradies" className="btn btn-ghost">
                 {t("demoProvidersTitle")}
+              </Link>
+              <Link href="/readiness" className="btn btn-ghost">
+                {t("demoOpenReadiness")}
               </Link>
             </div>
           </>

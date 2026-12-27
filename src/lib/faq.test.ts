@@ -51,7 +51,9 @@ describe("FAQ page", () => {
     assert.match(faqBoard, /href="\/benchmarks"/);
     assert.match(faqBoard, /href="\/contact"/);
     assert.equal(FAQ_SECTIONS.length, 3);
-    assert.equal(FAQ_ITEMS.length, 15);
+    assert.equal(FAQ_ITEMS.length, 16);
+    assert.equal(FAQ_ITEMS.some((item) => item.id === "readiness"), true);
+    assert.match(faqBoard, /href="\/readiness"/);
 
     const jsonLd = faqPageJsonLd();
     const encoded = JSON.stringify(jsonLd);
