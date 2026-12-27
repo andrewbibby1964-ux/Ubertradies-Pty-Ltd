@@ -562,5 +562,13 @@
   "As atualizações do trabalho foram enviadas por {channel}.",
   "A sua escolha de {channel} foi guardada. Os dados do trabalho aparecem nesta página. O envio em direto por {channel} começa automaticamente quando as chaves de e-mail ou SMS forem adicionadas.",
   "Os dados do trabalho aparecem nesta página. Não foi possível concluir o envio por {channel}.",
-  "Adicione um número de telemóvel para receber atualizações do trabalho por SMS."
+  "Adicione um número de telemóvel para receber atualizações do trabalho por SMS.",
+  "Os seus dados de contacto",
+  "Só você pode ver este telefone e este e-mail no seu painel.",
+  "Ainda não adicionado",
+  "Adicionar telefone de contacto",
+  "Atualizar telefone de contacto",
+  "Telefone de contacto guardado.",
+  "Não foi possível guardar o seu telefone de contacto.",
+  "Cancelar"
 ]

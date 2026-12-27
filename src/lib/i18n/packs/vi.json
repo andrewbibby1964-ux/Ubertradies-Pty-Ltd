@@ -562,5 +562,13 @@
   "Cập nhật công việc đã được gửi bằng {channel}.",
   "Lựa chọn {channel} của bạn đã được lưu. Chi tiết công việc hiện trên trang này. Gửi {channel} trực tiếp sẽ tự bật khi thêm khóa email hoặc SMS.",
   "Chi tiết công việc hiện trên trang này. Không hoàn tất gửi bằng {channel}.",
-  "Thêm số điện thoại di động để nhận cập nhật công việc bằng SMS."
+  "Thêm số điện thoại di động để nhận cập nhật công việc bằng SMS.",
+  "Thông tin liên hệ của bạn",
+  "Chỉ bạn mới có thể xem số điện thoại và địa chỉ email này trên bảng điều khiển.",
+  "Chưa được thêm",
+  "Thêm số điện thoại liên hệ",
+  "Cập nhật số điện thoại liên hệ",
+  "Đã lưu số điện thoại liên hệ.",
+  "Không thể lưu số điện thoại liên hệ của bạn.",
+  "Hủy"
 ]

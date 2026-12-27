@@ -562,5 +562,13 @@
   "Aktualizacje zlecenia wysłano przez {channel}.",
   "Twój wybór {channel} został zapisany. Szczegóły zlecenia są widoczne na tej stronie. Wysyłka na żywo przez {channel} uruchomi się automatycznie po dodaniu kluczy e-mail lub SMS.",
   "Szczegóły zlecenia są widoczne na tej stronie. Nie udało się dokończyć wysyłki przez {channel}.",
-  "Dodaj numer komórkowy, aby otrzymywać aktualizacje zlecenia SMS-em."
+  "Dodaj numer komórkowy, aby otrzymywać aktualizacje zlecenia SMS-em.",
+  "Twoje dane kontaktowe",
+  "Tylko Ty możesz zobaczyć ten numer telefonu i adres e-mail na swoim panelu.",
+  "Jeszcze nie dodano",
+  "Dodaj numer telefonu kontaktowego",
+  "Zaktualizuj numer telefonu kontaktowego",
+  "Zapisano numer telefonu kontaktowego.",
+  "Nie udało się zapisać numeru telefonu kontaktowego.",
+  "Anuluj"
 ]

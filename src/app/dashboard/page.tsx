@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FormEvent, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { SampleBadge, StatusBadge } from "@/components/Badges";
+import { CustomerContactDetails } from "@/components/CustomerContactDetails";
 import { DemoCustomerHub } from "@/components/DemoCustomerHub";
 import { useI18n } from "@/components/I18nProvider";
 import { tradeName } from "@/lib/constants";
@@ -178,35 +179,11 @@ export default function DashboardPage() {
     <div className="shell py-10">
       <h1 className="text-4xl">{t("customerDashboard")}</h1>
       <p className="muted mt-2">{t("signedInAs", { name: me.name })}</p>
-      <form
-        className="card p-4 mt-5 grid gap-3 max-w-lg"
-        onSubmit={async (event: FormEvent<HTMLFormElement>) => {
-          event.preventDefault();
-          const form = new FormData(event.currentTarget);
-          const res = await fetch("/api/auth/contact", {
-            method: "PATCH",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify({ phone: form.get("phone") }),
-          });
-          const data = await res.json();
-          if (!res.ok) {
-            setError(data.error || "Could not save phone number");
-            return;
-          }
-          setMe((current) => (current ? { ...current, phone: data.user?.phone || "" } : current));
-        }}
-      >
-        <p className="text-sm">
-          {t("contactEmail")}: {me.email || t("notSupplied")}
-        </p>
-        <label className="field">
-          <span>{t("contactPhone")}</span>
-          <input className="input" name="phone" required defaultValue={me.phone || ""} />
-        </label>
-        <button className="btn btn-ghost" type="submit">
-          {t("saveContactPhone")}
-        </button>
-      </form>
+      <CustomerContactDetails
+        email={me.email}
+        phone={me.phone}
+        onPhoneSaved={(phone) => setMe((current) => (current ? { ...current, phone } : current))}
+      />
       <div className="mt-5 flex flex-wrap gap-3">
         <Link href="/jobs/new" className="btn btn-primary">
           {t("postJob")}

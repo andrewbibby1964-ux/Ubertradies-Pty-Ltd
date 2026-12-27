@@ -562,5 +562,13 @@
   "Die Auftragsaktualisierungen wurden per {channel} gesendet.",
   "Ihre Auswahl {channel} wurde gespeichert. Die Auftragsdaten werden auf dieser Seite angezeigt. Der Live-Versand per {channel} startet automatisch, sobald die E-Mail- oder SMS-Schlüssel hinterlegt sind.",
   "Die Auftragsdaten werden auf dieser Seite angezeigt. Der Versand per {channel} konnte nicht abgeschlossen werden.",
-  "Fügen Sie eine Mobilnummer hinzu, um Auftragsaktualisierungen per SMS zu erhalten."
+  "Fügen Sie eine Mobilnummer hinzu, um Auftragsaktualisierungen per SMS zu erhalten.",
+  "Ihre Kontaktdaten",
+  "Nur Sie können diese Telefonnummer und E-Mail-Adresse in Ihrer Übersicht sehen.",
+  "Noch nicht hinzugefügt",
+  "Kontakttelefonnummer hinzufügen",
+  "Kontakttelefonnummer aktualisieren",
+  "Kontakttelefonnummer gespeichert.",
+  "Ihre Kontakttelefonnummer konnte nicht gespeichert werden.",
+  "Abbrechen"
 ]

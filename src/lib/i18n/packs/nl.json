@@ -562,5 +562,13 @@
   "De opdrachtupdates zijn verzonden via {channel}.",
   "Uw keuze {channel} is opgeslagen. De opdrachtgegevens staan op deze pagina. Live verzending via {channel} start automatisch zodra de e-mail- of sms-sleutels zijn toegevoegd.",
   "De opdrachtgegevens staan op deze pagina. Verzending via {channel} kon niet worden voltooid.",
-  "Voeg een mobiel nummer toe om opdrachtupdates per sms te ontvangen."
+  "Voeg een mobiel nummer toe om opdrachtupdates per sms te ontvangen.",
+  "Uw contactgegevens",
+  "Alleen u kunt dit telefoonnummer en e-mailadres op uw dashboard zien.",
+  "Nog niet toegevoegd",
+  "Contacttelefoonnummer toevoegen",
+  "Contacttelefoonnummer bijwerken",
+  "Contacttelefoonnummer opgeslagen.",
+  "Uw contacttelefoonnummer kon niet worden opgeslagen.",
+  "Annuleren"
 ]
