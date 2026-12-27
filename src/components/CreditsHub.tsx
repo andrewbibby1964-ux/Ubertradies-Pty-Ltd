@@ -36,9 +36,11 @@ type CreditsPayload = {
 export function CreditsHub({
   stripeReady,
   webhookReady,
+  customerOnly = false,
 }: {
   stripeReady: boolean;
   webhookReady: boolean;
+  customerOnly?: boolean;
 }) {
   const { t } = useI18n();
   const { currency, formatAud, asOf } = useCurrency();
@@ -119,17 +121,25 @@ export function CreditsHub({
         <p>
           {webhookReady ? t("webhookConnected") : t("webhookNotConnected")}
         </p>
-        <p>
-          {t("advertiseLeadCopy", {
-            exGst: formatAud(ADVERTISING_PLAN.amountExGst),
-            incGst: formatAud(ADVERTISING_PLAN.amount),
-          })}{" "}
-          {t("paymentsAnyCurrency")} {t("currencyDailyRate", { date: asOf, base: formatAud(ADVERTISING_PLAN.amount) })}{" "}
-          {t("sampleNeverCharged")}
-        </p>
-        <p>{t("liveTradingBody")}</p>
+        {customerOnly ? (
+          <p>{t("sampleNeverCharged")}</p>
+        ) : (
+          <>
+            <p>
+              {t("advertiseLeadCopy", {
+                exGst: formatAud(ADVERTISING_PLAN.amountExGst),
+                incGst: formatAud(ADVERTISING_PLAN.amount),
+              })}{" "}
+              {t("paymentsAnyCurrency")} {t("currencyDailyRate", { date: asOf, base: formatAud(ADVERTISING_PLAN.amount) })}{" "}
+              {t("sampleNeverCharged")}
+            </p>
+            <p>{t("liveTradingBody")}</p>
+          </>
+        )}
       </div>
 
+      {customerOnly ? null : (
+        <>
       <section className="card p-6">
         <h2 className="text-2xl">{t("tradeLeadModel")}</h2>
         <p className="muted mt-2 leading-7">
@@ -200,14 +210,17 @@ export function CreditsHub({
           ))}
         </div>
       </section>
+        </>
+      )}
 
       <section className="card p-6">
         <h2 className="text-2xl">{t("feeSchedule")}</h2>
         <p className="muted mt-2 leading-7">
-          {t("feeScheduleLead", { currency })} {t("oneCreditIs", { price: formatAud(5) })} {t("leadDecayNote")}
+          {t("feeScheduleLead", { currency })} {t("oneCreditIs", { price: formatAud(5) })}
+          {customerOnly ? null : <> {t("leadDecayNote")}</>}
         </p>
         <div className="mt-4 grid gap-3">
-          {FEE_TIERS.map((tier) => (
+          {(customerOnly ? FEE_TIERS.filter((tier) => tier.id === "customer") : FEE_TIERS).map((tier) => (
             <article key={tier.id} className="border border-[var(--line)] rounded-xl p-4">
               <p className="font-semibold">{feeTierLabel(tier.id, t)}</p>
               <p className="mt-1">
@@ -222,9 +235,9 @@ export function CreditsHub({
       <section className="card p-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="text-2xl">{t("payPerLeadOrPack")}</h2>
+            <h2 className="text-2xl">{customerOnly ? t("customerCreditsTitle") : t("payPerLeadOrPack")}</h2>
             <p className="muted mt-2">
-              {t("payPerLeadLead", { entity: OPERATOR.legalName })}
+              {customerOnly ? t("customerCreditsLead") : t("payPerLeadLead", { entity: OPERATOR.legalName })}
             </p>
           </div>
           <CurrencySelector />
@@ -243,11 +256,13 @@ export function CreditsHub({
           </p>
         )}
         {(
-          [
-            ["lead", t("packLead")],
-            ["quote", t("quotePacks")],
-            ["credit", t("otherCreditPacks")],
-          ] as const
+          (customerOnly
+            ? ([["credit", t("otherCreditPacks")]] as const)
+            : ([
+                ["lead", t("packLead")],
+                ["quote", t("quotePacks")],
+                ["credit", t("otherCreditPacks")],
+              ] as const))
         ).map(([group, heading]) => (
           <div key={group} className="mt-5">
             <h3 className="text-xl">{heading}</h3>

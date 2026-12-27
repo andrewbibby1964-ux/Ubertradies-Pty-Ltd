@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { FAQ_SECTIONS } from "@/lib/faq";
+import { faqSectionsForViewer } from "@/lib/faq";
 import { useI18n } from "./I18nProvider";
 import { OfficialContacts } from "./OfficialContacts";
 import { T } from "./T";
 
-export function FaqBoard() {
+export function FaqBoard({ showTradiePricing = false }: { showTradiePricing?: boolean }) {
   const { t } = useI18n();
+  const sections = faqSectionsForViewer(showTradiePricing);
   const [query, setQuery] = useState("");
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({});
   const [searchOpenIds, setSearchOpenIds] = useState<Record<string, boolean>>({});
@@ -24,7 +25,7 @@ export function FaqBoard() {
   const searching = tokens.length > 0;
 
   const visibleSections = useMemo(() => {
-    return FAQ_SECTIONS.map((section) => ({
+    return sections.map((section) => ({
       ...section,
       items: section.items.filter((item) => {
         if (!searching) return true;
@@ -32,7 +33,7 @@ export function FaqBoard() {
         return tokens.every((token) => haystack.includes(token));
       }),
     })).filter((section) => section.items.length > 0);
-  }, [searching, t, tokens]);
+  }, [searching, sections, t, tokens]);
 
   const visibleIds = visibleSections.flatMap((section) => section.items.map((item) => item.id));
 
@@ -62,7 +63,7 @@ export function FaqBoard() {
               setQuery(event.target.value);
               setSearchOpenIds({});
             }}
-            placeholder={t("faqSearchPlaceholder")}
+            placeholder={t(showTradiePricing ? "faqSearchPlaceholder" : "faqSearchPlaceholderPublic")}
             autoComplete="off"
           />
         </label>
@@ -79,7 +80,7 @@ export function FaqBoard() {
       <nav className="faq-jump mt-6" aria-label={t("faqJumpLabel")}>
         <p className="text-sm font-semibold">{t("faqJumpLabel")}</p>
         <div className="mt-2 flex flex-wrap gap-2">
-          {FAQ_SECTIONS.map((section) => (
+          {sections.map((section) => (
             <a key={section.id} href={`#faq-${section.id}`} className="btn btn-ghost text-sm">
               {t(section.titleKey)}
             </a>
@@ -134,7 +135,7 @@ export function FaqBoard() {
           <T k="faqCtaTitle" />
         </h2>
         <p className="muted mt-2 leading-7">
-          <T k="faqCtaLead" />
+          <T k={showTradiePricing ? "faqCtaLead" : "faqCtaLeadPublic"} />
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
           <Link href="/post-job" className="btn btn-primary">
@@ -143,12 +144,20 @@ export function FaqBoard() {
           <Link href="/register" className="btn btn-forest">
             <T k="navJoin" />
           </Link>
-          <Link href="/pricing" className="btn btn-ghost">
-            <T k="navCredits" />
-          </Link>
-          <Link href="/benchmarks" className="btn btn-ghost">
-            <T k="navBenchmarks" />
-          </Link>
+          {showTradiePricing ? (
+            <>
+              <Link href="/pricing" className="btn btn-ghost">
+                <T k="navCredits" />
+              </Link>
+              <Link href="/benchmarks" className="btn btn-ghost">
+                <T k="navBenchmarks" />
+              </Link>
+            </>
+          ) : (
+            <Link href="/login?next=/payments" className="btn btn-ghost">
+              <T k="navTradieSignIn" />
+            </Link>
+          )}
           <Link href="/contact" className="btn btn-ghost">
             <T k="contactPageTitle" />
           </Link>

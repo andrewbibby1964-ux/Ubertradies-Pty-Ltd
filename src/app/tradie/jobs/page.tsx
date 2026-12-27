@@ -20,6 +20,7 @@ export default function TradieJobsPage() {
   const [listingModel, setListingModel] = useState<"trade" | "directory">("trade");
   const [error, setError] = useState("");
   const [ready, setReady] = useState(false);
+  const [demo, setDemo] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -47,6 +48,7 @@ export default function TradieJobsPage() {
       setAdvertising(Boolean(jobsData.advertising));
       setLeadCredits(typeof jobsData.leadCredits === "number" ? jobsData.leadCredits : 0);
       setListingModel(jobsData.listingModel === "directory" ? "directory" : "trade");
+      setDemo(Boolean(meData.user.isDemo || jobsData.demo));
       setReady(true);
     }
     load().catch(() => {
@@ -62,7 +64,19 @@ export default function TradieJobsPage() {
 
   return (
     <div className="shell py-10">
-      <h1 className="text-4xl">{listingModel === "directory" ? t("directoryModel") : t("matchingOpenJobs")}</h1>
+      <h1 className="text-4xl">{demo ? t("demoTradieFeedTitle") : listingModel === "directory" ? t("directoryModel") : t("matchingOpenJobs")}</h1>
+      {demo ? (
+        <>
+          <p className="notice mt-4 leading-7">
+            {t("demoDashboardNotice")} {t("demoTradieFeedLead")}
+          </p>
+          <div className="mt-4">
+            <Link href="/demo/tradies" className="btn btn-ghost">
+              {t("demoProvidersTitle")}
+            </Link>
+          </div>
+        </>
+      ) : null}
       <p className="muted mt-2 leading-7">
         {listingModel === "directory"
           ? "Professional listings and other non-trade providers use a directory model in every region, including Australia. Clients find the listing, then send an enquiry. Review the enquiry, then respond and quote."
@@ -113,12 +127,14 @@ export default function TradieJobsPage() {
                 : ""}
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
-              <Link href={`/jobs/${job.id}`} className="btn btn-primary">
-                Open job
+              <Link href={demo ? `/demo/jobs/${job.id}` : `/jobs/${job.id}`} className="btn btn-primary">
+                {demo ? t("demoViewJob") : "Open job"}
               </Link>
-              <Link href={`/clients/${job.customer_id}`} className="btn btn-ghost">
-                {t("viewClientInfo")}
-              </Link>
+              {demo ? null : (
+                <Link href={`/clients/${job.customer_id}`} className="btn btn-ghost">
+                  {t("viewClientInfo")}
+                </Link>
+              )}
             </div>
           </article>
         ))}

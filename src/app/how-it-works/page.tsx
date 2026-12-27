@@ -11,6 +11,8 @@ import { UponPledgeNotice } from "@/components/UponPledgeNotice";
 import { PricingChoice } from "@/components/PricingChoice";
 import { ComplianceCheckNotice } from "@/components/ComplianceCheckNotice";
 import { howItWorksFaqJsonLd, pageMetadata } from "@/lib/seo";
+import { getCurrentUser } from "@/lib/auth";
+import { canViewTradiePricing } from "@/lib/tradie-access";
 
 export const metadata = pageMetadata({
   title: "How it works",
@@ -19,7 +21,8 @@ export const metadata = pageMetadata({
   path: "/how-it-works",
 });
 
-export default function HowItWorksPage() {
+export default async function HowItWorksPage() {
+  const tradieViewer = canViewTradiePricing(await getCurrentUser());
   const steps = [
     { title: "howStep1Title", body: "howStep1Body" },
     { title: "howStep2Title", body: "howStep2Body" },
@@ -48,13 +51,21 @@ export default function HowItWorksPage() {
         <T k="platformLimits" />
       </p>
       <UponPledgeNotice k="uponHowNote" />
-      <div className="mt-6">
-        <PricingChoice />
-      </div>
-      <div className="mt-4">
-        <ComplianceCheckNotice />
-      </div>
-      <StartingGate />
+      {tradieViewer ? (
+        <>
+          <div className="mt-6">
+            <PricingChoice />
+          </div>
+          <div className="mt-4">
+            <ComplianceCheckNotice />
+          </div>
+        </>
+      ) : (
+        <div className="mt-4">
+          <ComplianceCheckNotice />
+        </div>
+      )}
+      <StartingGate showTradiePaths={tradieViewer} />
       <DemoVideos />
       <StartingPoints />
       <CustomerInformationForm />
@@ -84,18 +95,28 @@ export default function HowItWorksPage() {
         </div>
       </section>
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link href="/jobs" className="btn btn-ghost">
-          <T k="browseOpenJobs" />
-        </Link>
+        {tradieViewer ? (
+          <Link href="/tradie/jobs" className="btn btn-ghost">
+            <T k="browseOpenJobs" />
+          </Link>
+        ) : null}
         <Link href="/jobs/new" className="btn btn-primary">
           <T k="postJob" />
         </Link>
-        <Link href="/register?role=provider" className="btn btn-forest">
-          <T k="listSkillOrBusiness" />
-        </Link>
-        <Link href="/payments" className="btn btn-ghost">
-          <T k="credits" />
-        </Link>
+        {tradieViewer ? (
+          <>
+            <Link href="/register?role=provider" className="btn btn-forest">
+              <T k="listSkillOrBusiness" />
+            </Link>
+            <Link href="/payments" className="btn btn-ghost">
+              <T k="credits" />
+            </Link>
+          </>
+        ) : (
+          <Link href="/login?next=/payments" className="btn btn-ghost">
+            <T k="navTradieSignIn" />
+          </Link>
+        )}
       </div>
     </div>
   );

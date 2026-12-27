@@ -226,8 +226,8 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
         <p className="notice">{error}</p>
         {me || operator ? (
           <div className="mt-4 flex flex-wrap gap-3">
-            <Link href="/jobs" className="btn btn-primary">
-              {t("browseOpenJobs")}
+            <Link href={me?.role === "tradie" ? "/tradie/jobs" : "/dashboard"} className="btn btn-primary">
+              {me?.role === "tradie" ? t("browseOpenJobs") : t("navDashboard")}
             </Link>
             <Link href={me?.role === "tradie" ? "/tradie/jobs" : "/dashboard"} className="btn btn-ghost">
               {me?.role === "tradie" ? t("matchingOpenJobs") : t("navDashboard")}

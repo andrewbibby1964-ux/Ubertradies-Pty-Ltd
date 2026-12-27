@@ -59,7 +59,10 @@ describe("FAQ page", () => {
     assert.match(encoded, /https:\/\/ubertradies.site\/faq/);
     assert.match(encoded, /How does posting a job on ubertradies.site work/);
     assert.match(encoded, /UBERTRADIES PTY LTD/);
+    assert.doesNotMatch(encoded, /Lite A\$30 \+ GST/);
     assert.equal(jsonLd["@graph"].some((node) => node["@type"] === "FAQPage"), true);
+    const tradieJsonLd = JSON.stringify(faqPageJsonLd(true));
+    assert.match(tradieJsonLd, /Lite A\$30 \+ GST/);
   });
 
   it("adds /faq to header, footer, and the public sitemap", () => {

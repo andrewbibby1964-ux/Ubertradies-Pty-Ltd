@@ -4,12 +4,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import { SampleBadge, StatusBadge } from "@/components/Badges";
+import { DemoCustomerHub } from "@/components/DemoCustomerHub";
 import { useI18n } from "@/components/I18nProvider";
 import { tradeName } from "@/lib/constants";
 import { moneyRange } from "@/lib/format";
 import type { Job, TradieProfile } from "@/lib/types";
 
-type Me = { id: string; role: string; name: string; email?: string; phone?: string | null };
+type Me = { id: string; role: string; name: string; email?: string; phone?: string | null; isDemo?: boolean };
 type Counts = { tradies: number; openJobs: number; activeQuotes: number; bookings: number };
 
 export default function DashboardPage() {
@@ -149,7 +150,25 @@ export default function DashboardPage() {
             {t("footerFinance")}
           </Link>
         </div>
-        <JobList title={t("matchingOpenJobs")} jobs={jobs} empty={t("nothingHere")} quotesLabel={(count) => t("quotesCount", { count })} />
+        {me.isDemo ? (
+          <>
+            <p className="notice mt-6 leading-7">
+              <SampleBadge show /> {t("demoDashboardNotice")} {t("demoTradieFeedLead")}
+            </p>
+            <div className="mt-4">
+              <Link href="/demo/tradies" className="btn btn-ghost">
+                {t("demoProvidersTitle")}
+              </Link>
+            </div>
+          </>
+        ) : null}
+        <JobList
+          title={me.isDemo ? t("demoTradieFeedTitle") : t("matchingOpenJobs")}
+          jobs={jobs}
+          empty={t("nothingHere")}
+          quotesLabel={(count) => t("quotesCount", { count })}
+          demo={Boolean(me.isDemo)}
+        />
         <JobList title={t("quotedBookedJobs")} jobs={quotedJobs} empty={t("nothingHere")} quotesLabel={(count) => t("quotesCount", { count })} />
       </div>
     );
@@ -205,7 +224,11 @@ export default function DashboardPage() {
           {t("footerFinance")}
         </Link>
       </div>
-      <JobList title={t("yourJobs")} jobs={jobs} empty={t("nothingHere")} quotesLabel={(count) => t("quotesCount", { count })} />
+      {me.isDemo ? (
+        <DemoCustomerHub jobs={jobs} />
+      ) : (
+        <JobList title={t("yourJobs")} jobs={jobs} empty={t("nothingHere")} quotesLabel={(count) => t("quotesCount", { count })} />
+      )}
     </div>
   );
 }
@@ -224,11 +247,13 @@ function JobList({
   jobs,
   empty,
   quotesLabel,
+  demo = false,
 }: {
   title: string;
   jobs: Job[];
   empty: string;
   quotesLabel: (count: number) => string;
+  demo?: boolean;
 }) {
   return (
     <section className="mt-8">
@@ -236,7 +261,7 @@ function JobList({
       <div className="grid gap-3 mt-4">
         {jobs.length === 0 ? <p className="muted">{empty}</p> : null}
         {jobs.map((job) => (
-          <Link key={job.id} href={`/jobs/${job.id}`} className="card p-4 no-underline flex flex-wrap items-center justify-between gap-3">
+          <Link key={job.id} href={demo ? `/demo/jobs/${job.id}` : `/jobs/${job.id}`} className="card p-4 no-underline flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="flex gap-2 mb-1">
                 <SampleBadge show={job.is_sample} />

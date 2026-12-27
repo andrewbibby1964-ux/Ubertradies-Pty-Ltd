@@ -13,6 +13,7 @@ const advertise = readFileSync(new URL("../app/advertise/page.tsx", import.meta.
 const how = readFileSync(new URL("../app/how-it-works/page.tsx", import.meta.url), "utf8");
 const register = readFileSync(new URL("../app/register/page.tsx", import.meta.url), "utf8");
 const home = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
+const tradieHomePricing = readFileSync(new URL("../components/TradieHomePricing.tsx", import.meta.url), "utf8");
 const creditsPage = readFileSync(new URL("../app/credits/page.tsx", import.meta.url), "utf8");
 const safety = readFileSync(new URL("../app/safety/page.tsx", import.meta.url), "utf8");
 const llms = readFileSync(new URL("../../public/llms.txt", import.meta.url), "utf8");
@@ -55,7 +56,7 @@ describe("Compliance, pricing, and language coverage", () => {
     assert.doesNotMatch(moreEn.quotePriorityNote, /monthly/i);
     assert.doesNotMatch(moreEn.priorityWindowStep1, /monthly/i);
     assert.match(moreEn.pricingUnlimitedBody, /unlimited service radiuses/);
-    for (const source of [payments, advertise, how, register, home, llms]) {
+    for (const source of [payments, advertise, how, tradieHomePricing, llms]) {
       assert.match(source, /PricingChoice|Annual Unlimited Lead Pack|30 minutes|yearly lead credit pack/i);
       assert.doesNotMatch(source, /monthly lead credit pack/i);
     }
@@ -120,8 +121,15 @@ describe("Compliance, pricing, and language coverage", () => {
     assert.doesNotMatch(moreEn.payPerLeadGuideNote, /hipages/i);
   });
 
-  it("shows only verified live totals on the public homepage and clarifies operator document checks", () => {
-    assert.match(home, /counts\.live/);
+  it("keeps verified live zero counters off the public homepage and clarifies operator document checks", () => {
+    assert.doesNotMatch(home, /counts\.live/);
+    assert.doesNotMatch(home, /liveActivityTitle/);
+    assert.doesNotMatch(home, /verifiedLiveNote/);
+    assert.doesNotMatch(home, /foundingCountsNote/);
+    assert.doesNotMatch(home, /marketplaceCounts/);
+    assert.match(home, /canViewTradiePricing/);
+    assert.match(home, /TradieHomePricing/);
+    assert.doesNotMatch(home, /<PricingChoice/);
     assert.doesNotMatch(home, /counts\.sample/);
     assert.match(home, /FoundingTradiesEmpty/);
     assert.match(moreEn.foundingTradiesTitle, /Founding Tradies Now Open/);

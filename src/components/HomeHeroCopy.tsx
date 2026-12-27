@@ -5,18 +5,20 @@ import { LIVE_COUNTRIES } from "@/lib/constants";
 import { useI18n } from "./I18nProvider";
 import Link from "next/link";
 
-export function HomeHeroCopy() {
+export function HomeHeroCopy({ showTradieEntry = false }: { showTradieEntry?: boolean }) {
   const { t } = useI18n();
   return (
     <div>
       <h1 className="text-3xl sm:text-4xl md:text-5xl leading-[1.12]">{t("easyHeroTitle")}</h1>
-      <div className="mt-4 grid gap-3 pe-16 sm:mt-5 sm:grid-cols-2 sm:pe-0">
+      <div className={`mt-4 grid gap-3 pe-16 sm:mt-5 sm:pe-0${showTradieEntry ? " sm:grid-cols-2" : ""}`}>
         <Link href="/#need-workers" className="btn btn-forest w-full text-base">
           {t("needWorkersTitle")}
         </Link>
-        <Link href="/#need-work" className="btn btn-primary w-full text-base">
-          {t("needWorkTitle")}
-        </Link>
+        {showTradieEntry ? (
+          <Link href="/#need-work" className="btn btn-primary w-full text-base">
+            {t("needWorkTitle")}
+          </Link>
+        ) : null}
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
         <p className="badge badge-ok">{t("heroBadge")}</p>
@@ -52,15 +54,14 @@ export function HomeHeroCopy() {
         <Link href="/tradies" className="btn btn-ghost">
           {t("navFindProviders")}
         </Link>
-        <Link href="/jobs" className="btn btn-ghost">
-          {t("browseOpenJobs")}
-        </Link>
         <Link href="/jobs/new?intent=quote" className="btn btn-ghost">
           {t("postJob")}
         </Link>
-        <Link href="/register?role=provider" className="btn btn-ghost">
-          {t("listSkill")}
-        </Link>
+        {showTradieEntry ? (
+          <Link href="/register?role=provider" className="btn btn-ghost">
+            {t("listSkill")}
+          </Link>
+        ) : null}
       </div>
     </div>
   );
