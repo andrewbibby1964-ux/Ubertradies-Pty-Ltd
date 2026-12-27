@@ -3,14 +3,14 @@
 import { usePathname } from "next/navigation";
 import { InstallApp } from "./InstallApp";
 
-const AUTH_PATHS = new Set(["/login", "/register"]);
+const HIDDEN_PATHS = new Set(["/login", "/register", "/offline"]);
 
 export function InstallAppBar() {
   const pathname = usePathname();
-  if (AUTH_PATHS.has(pathname)) return null;
+  if (HIDDEN_PATHS.has(pathname)) return null;
 
   return (
-    <div className="shell pt-3">
+    <div className="shell install-app-bar pt-3">
       <InstallApp />
     </div>
   );

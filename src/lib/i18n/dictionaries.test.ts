@@ -66,6 +66,14 @@ describe("Full-site dictionaries", () => {
       assert.notEqual(dictionary.navTradieSignIn, en.navTradieSignIn);
       assert.notEqual(dictionary.tradiePricingGateLead, en.tradiePricingGateLead);
       assert.notEqual(dictionary.bannerBodyPublic, en.bannerBodyPublic);
+      assert.notEqual(dictionary.installAppTitle, en.installAppTitle);
+      assert.notEqual(dictionary.installAppIosHint, en.installAppIosHint);
+      assert.notEqual(dictionary.installAppAndroidHint, en.installAppAndroidHint);
+      assert.notEqual(dictionary.installAppDismiss, en.installAppDismiss);
+      assert.notEqual(dictionary.offlineTitle, en.offlineTitle);
+      assert.notEqual(dictionary.offlineLead, en.offlineLead);
+      assert.notEqual(dictionary.offlineRetry, en.offlineRetry);
+      assert.notEqual(dictionary.offlineHome, en.offlineHome);
     }
   });
 

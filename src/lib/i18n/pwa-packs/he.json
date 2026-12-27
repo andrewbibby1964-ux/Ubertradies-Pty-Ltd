@@ -1,0 +1,10 @@
+{
+  "installAppTitle": "התקנת Uber Tradies",
+  "installAppIosHint": "הקישו על שיתוף, ואז על הוספה למסך הבית.",
+  "installAppAndroidHint": "התקינו את האתר כאפליקציה לגישה מהירה יותר במכשיר זה.",
+  "installAppDismiss": "לא עכשיו",
+  "offlineTitle": "אין חיבור",
+  "offlineLead": "Uber Tradies זקוק לאינטרנט עבור מודעות חיות, כניסה ותשלומים. התחברו מחדש ונסו שוב.",
+  "offlineRetry": "נסו שוב",
+  "offlineHome": "חזרה לדף הבית"
+}

@@ -1,0 +1,10 @@
+{
+  "installAppTitle": "Zainstaluj Uber Tradies",
+  "installAppIosHint": "Dotknij Udostępnij, a następnie Dodaj do ekranu początkowego.",
+  "installAppAndroidHint": "Zainstaluj tę witrynę jako aplikację, aby szybciej otwierać ją na tym urządzeniu.",
+  "installAppDismiss": "Nie teraz",
+  "offlineTitle": "Jesteś offline",
+  "offlineLead": "Uber Tradies potrzebuje internetu do aktualnych ogłoszeń, logowania i płatności. Połącz się ponownie i spróbuj jeszcze raz.",
+  "offlineRetry": "Spróbuj ponownie",
+  "offlineHome": "Wróć na stronę główną"
+}
