@@ -116,6 +116,7 @@ export const EXCLUDED_SITEMAP_PATHS = [
   "/dashboard",
   "/admin",
   "/customer/profile",
+  "/offline",
 ] as const;
 
 export type TradiesDirectoryFilters = {

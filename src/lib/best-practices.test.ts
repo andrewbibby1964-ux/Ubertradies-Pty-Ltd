@@ -103,6 +103,11 @@ describe("Worldwide best-practice surfaces", () => {
     assert.match(manifestSource, /url: "\/contact"/);
     assert.match(layoutSource, /themeColor: "#1b5e45"/);
     assert.match(layoutSource, /apple-touch-icon\.png/);
+    assert.match(layoutSource, /appleWebApp: \{ capable: true, title: SITE_NAME, statusBarStyle: "default" \}/);
+    assert.match(manifestSource, /start_url: "\/"/);
+    assert.match(manifestSource, /display: "standalone"/);
+    assert.match(manifestSource, /name: "Uber Tradies"/);
+    assert.match(manifestSource, /short_name: "Uber Tradies"/);
   });
 
   it("publishes RFC 9116 security.txt and llms.txt with official contacts only", () => {

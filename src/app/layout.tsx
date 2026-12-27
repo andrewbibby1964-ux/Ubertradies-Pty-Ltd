@@ -9,6 +9,7 @@ import { PrivacyNotice } from "@/components/PrivacyNotice";
 import { CurrencyProvider } from "@/components/CurrencyProvider";
 import { I18nProvider } from "@/components/I18nProvider";
 import { InstallAppBar } from "@/components/InstallAppBar";
+import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 import { LegalReviewNotice } from "@/components/LegalReviewNotice";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -62,6 +63,7 @@ export const metadata: Metadata = {
   },
   applicationName: SITE_NAME,
   appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "default" },
+  formatDetection: { telephone: false },
   verification: {
     google: "ZGP3fL0SLNyj_LxZbtyV1MIq94M8pB3r10-EupWqoh4",
     other: { "msvalidate.01": "C25049BB1C5D105205B0FB2B5D81E086" },
@@ -97,6 +99,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             <LegalReviewNotice />
             <SiteHeader />
             <InstallAppBar />
+            <ServiceWorkerRegister />
             <main id="main-content" className="pb-24">{children}</main>
             <SiteFooter />
             <VoiceGuide />

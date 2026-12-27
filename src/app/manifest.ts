@@ -8,7 +8,9 @@ export default function manifest(): MetadataRoute.Manifest {
     description:
       "Uber Tradies local and international marketplace for trades, labour, training and professional services. Operated by UBERTRADIES PTY LTD.",
     start_url: "/",
+    scope: "/",
     display: "standalone",
+    orientation: "any",
     background_color: "#f4efe6",
     theme_color: "#1b5e45",
     lang: "en-AU",

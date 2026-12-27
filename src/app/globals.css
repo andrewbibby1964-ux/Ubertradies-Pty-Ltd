@@ -717,6 +717,45 @@ body.has-privacy-notice main {
   min-width: 2.75rem;
 }
 
+.install-app-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.8rem 1rem;
+  padding-inline-end: 4.75rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--card);
+}
+
+.install-app-copy {
+  flex: 1 1 14rem;
+}
+
+.install-app-title {
+  margin: 0;
+  font-weight: 700;
+}
+
+.install-app-hint {
+  margin: 0.2rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.install-app-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.install-app-actions .btn {
+  min-height: 2.75rem;
+}
+
 .print-flyer,
 .print-sheet {
   border: 1px solid var(--line);

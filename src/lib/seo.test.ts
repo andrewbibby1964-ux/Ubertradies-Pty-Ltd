@@ -71,7 +71,7 @@ describe("SEO metadata helpers", () => {
   it("keeps robots.txt focused on private areas and the public sitemap", () => {
     assert.match(
       robotsSource,
-      /disallow: \["\/admin", "\/api\/", "\/dashboard", "\/tradie\/", "\/customer\/", "\/clients\/"\]/,
+      /disallow: \["\/admin", "\/api\/", "\/dashboard", "\/tradie\/", "\/customer\/", "\/clients\/", "\/offline"\]/,
     );
     assert.match(robotsSource, /sitemap: "https:\/\/ubertradies.site\/sitemap.xml"/);
   });

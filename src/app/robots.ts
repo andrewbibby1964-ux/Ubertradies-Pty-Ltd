@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/admin", "/api/", "/dashboard", "/tradie/", "/customer/", "/clients/"],
+      disallow: ["/admin", "/api/", "/dashboard", "/tradie/", "/customer/", "/clients/", "/offline"],
     },
     sitemap: "https://ubertradies.site/sitemap.xml",
     host: "https://ubertradies.site",
