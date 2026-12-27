@@ -121,8 +121,12 @@ describe("Compliance, pricing, and language coverage", () => {
     assert.doesNotMatch(moreEn.payPerLeadGuideNote, /hipages/i);
   });
 
-  it("shows only verified live totals on the public homepage and clarifies operator document checks", () => {
-    assert.match(home, /counts\.live/);
+  it("keeps verified live zero counters off the public homepage and clarifies operator document checks", () => {
+    assert.doesNotMatch(home, /counts\.live/);
+    assert.doesNotMatch(home, /liveActivityTitle/);
+    assert.doesNotMatch(home, /verifiedLiveNote/);
+    assert.doesNotMatch(home, /foundingCountsNote/);
+    assert.doesNotMatch(home, /marketplaceCounts/);
     assert.match(home, /canViewTradiePricing/);
     assert.match(home, /TradieHomePricing/);
     assert.doesNotMatch(home, /<PricingChoice/);

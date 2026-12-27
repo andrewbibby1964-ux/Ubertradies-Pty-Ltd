@@ -46,6 +46,8 @@ describe("Live-only public listings", () => {
   it("does not render Sample / Demo counters or badges on public listing pages", () => {
     assert.doesNotMatch(home, /counts\.sample/);
     assert.doesNotMatch(home, /sampleDemoTitle/);
+    assert.doesNotMatch(home, /liveActivityTitle/);
+    assert.doesNotMatch(home, /verifiedLiveNote/);
     assert.doesNotMatch(tradies, /listingCountSample/);
     assert.doesNotMatch(tradies, /sampleDemoNote/);
     assert.doesNotMatch(tradieProfile, /SampleBadge/);

@@ -57,6 +57,7 @@ describe("Tradie pricing visibility", () => {
     assert.doesNotMatch(home, /<PricingChoice/);
     assert.doesNotMatch(home, /homepagePricingFaqTitle/);
     assert.doesNotMatch(home, /Your Jobs|yourJobs|OpenJobsBoard/);
+    assert.doesNotMatch(home, /liveActivityTitle|verifiedLiveNote|foundingCountsNote/);
     assert.match(home, /HomeCategoryCards/);
     assert.match(home, /RecommendationsBoard/);
     assert.match(home, /CustomerInformationForm/);

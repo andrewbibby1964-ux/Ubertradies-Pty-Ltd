@@ -23,6 +23,7 @@ describe("Try Demo seeded listings", () => {
   it("keeps the public front page and live directory free of demo listings", () => {
     assert.doesNotMatch(home, /Your Jobs|yourJobs|OpenJobsBoard|listOpenJobs|DEMO_JOBS|SEEDED_DEMO_JOBS|DEMO_TRADIES|listDemoTradies/);
     assert.doesNotMatch(home, /SampleBadge/);
+    assert.doesNotMatch(home, /liveActivityTitle|verifiedLiveNote|foundingCountsNote|marketplaceCounts/);
     assert.match(jobsPage, /TradieJobsPrompt/);
     assert.match(tradiesPage, /listTradies/);
     assert.doesNotMatch(tradiesPage, /listDemoTradies|DEMO_TRADIES/);
