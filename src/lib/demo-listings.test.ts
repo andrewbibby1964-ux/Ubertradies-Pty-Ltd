@@ -1,7 +1,15 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
-import { DEMO_JOBS, SEEDED_DEMO_JOBS, getDemoJob, isDemoJobId, listDemoJobsForCustomer, mergeDemoJobs } from "./demo-jobs.ts";
+import {
+  DEMO_JOBS,
+  SEEDED_DEMO_JOBS,
+  getDemoJob,
+  isDemoJobId,
+  listDemoJobsForAreas,
+  listDemoJobsForCustomer,
+  mergeDemoJobs,
+} from "./demo-jobs.ts";
 import { DEMO_TRADIES, getDemoTradie, isDemoTradieId, mergeDemoTradies } from "./demo-tradies.ts";
 import { LOCALES } from "./i18n/locales.ts";
 import { en, getDictionary } from "./i18n/dictionaries.ts";
@@ -50,6 +58,19 @@ describe("Try Demo seeded listings", () => {
     );
     assert.equal(mergedJobs.some((job) => job.title === "Sample — Switchboard upgrade in Bondi"), true);
     assert.equal(mergedJobs[0]?.region, "Sydney");
+    assert.equal(mergedJobs.some((job) => job.status === "Booked" || job.status === "In Progress" || job.status === "Completed"), true);
+    const tradieLeads = mergeDemoJobs([], listDemoJobsForAreas(["Sydney", "Central Coast"]), ["Sydney", "Central Coast"], {
+      leadsOnly: true,
+    });
+    assert.equal(tradieLeads.length > 0, true);
+    assert.equal(
+      tradieLeads.every((job) => job.status === "Open" || job.status === "Quoted"),
+      true,
+    );
+    assert.equal(
+      tradieLeads.some((job) => job.title === "Sample — Ducted air service" || job.title === "Sample — Roof leak after storms" || job.title === "Sample — Interior repaint of apartment"),
+      false,
+    );
     const mergedTradies = mergeDemoTradies([
       { ...DEMO_TRADIES[0], id: "00000000-0000-4000-8000-000000000202", business_name: "Sample — Harbour Spark Electrical" },
     ]);

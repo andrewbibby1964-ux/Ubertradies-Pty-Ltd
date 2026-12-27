@@ -119,13 +119,14 @@ export function mergeDemoJobs(
   options?: { leadsOnly?: boolean },
 ): Job[] {
   const wanted = new Set((regions ?? []).filter(Boolean));
-  const seededVisible = seeded.filter((job) => {
+  const visible = (job: Job) => {
     if (options?.leadsOnly && job.status !== "Open" && job.status !== "Quoted") return false;
     if (wanted.size === 0) return true;
     return wanted.has(job.region);
-  });
+  };
+  const seededVisible = seeded.filter(visible);
   const seen = new Set(seededVisible.map((job) => job.title));
-  const extras = generated.filter((job) => !seen.has(job.title));
+  const extras = generated.filter((job) => visible(job) && !seen.has(job.title));
   return sortDemoJobs([...seededVisible, ...extras]);
 }
 
