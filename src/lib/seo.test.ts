@@ -30,8 +30,8 @@ describe("SEO metadata helpers", () => {
     assert.match(layoutSource, /apple-touch-icon\.png/);
     assert.match(seoSource, /local and international marketplace/);
     assert.match(seoSource, /every city and region/);
-    assert.match(seoSource, /Get the right work — done by qualified professionals, at the right time/);
-    assert.match(layoutSource, /Get the right work — done by qualified professionals, at the right time/);
+    assert.match(seoSource, /Get the right work done by qualified, licensed, and insured tradies and professionals, at the right time/);
+    assert.match(layoutSource, /Get the right work done by qualified, licensed, and insured tradies and professionals, at the right time/);
   });
 
   it("keeps utility pages out of the public sitemap and adds lastmod", () => {

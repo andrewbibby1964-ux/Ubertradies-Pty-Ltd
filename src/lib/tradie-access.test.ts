@@ -74,7 +74,7 @@ describe("Tradie pricing visibility", () => {
     assert.match(startingGate, /NEED_WORKERS/);
     assert.equal(
       en.easyHeroTitle,
-      "Get the right work — done by qualified professionals, at the right time.",
+      "Get the right work done by qualified, licensed, and insured tradies and professionals, at the right time.",
     );
     for (const locale of LOCALES) {
       const dictionary = getDictionary(locale.code);
