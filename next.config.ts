@@ -52,6 +52,10 @@ const nextConfig: NextConfig = {
         headers: staticCacheHeaders,
       },
       {
+        source: "/llms.txt",
+        headers: [{ key: "Content-Type", value: "text/plain; charset=utf-8" }],
+      },
+      {
         source: "/sw.js",
         headers: [
           { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },

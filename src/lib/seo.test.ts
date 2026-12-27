@@ -69,10 +69,16 @@ describe("SEO metadata helpers", () => {
   });
 
   it("keeps robots.txt focused on private areas and the public sitemap", () => {
-    assert.match(
-      robotsSource,
-      /disallow: \["\/admin", "\/api\/", "\/dashboard", "\/tradie\/", "\/customer\/", "\/clients\/", "\/offline"\]/,
-    );
+    assert.match(robotsSource, /OAI-SearchBot/);
+    assert.match(robotsSource, /ChatGPT-User/);
+    assert.match(robotsSource, /GPTBot/);
+    assert.match(robotsSource, /PerplexityBot/);
+    assert.match(robotsSource, /Bingbot/);
+    assert.match(robotsSource, /Googlebot/);
+    assert.match(robotsSource, /"\/llms.txt"/);
+    for (const path of ["/api/", "/dashboard", "/admin", "/pricing", "/credits", "/payments", "/benchmarks", "/advertise"]) {
+      assert.match(robotsSource, new RegExp(`"${path}"`));
+    }
     assert.match(robotsSource, /sitemap: "https:\/\/ubertradies.site\/sitemap.xml"/);
   });
 

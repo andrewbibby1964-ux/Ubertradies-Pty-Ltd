@@ -256,6 +256,9 @@ function organizationContactPoints() {
   ];
 }
 
+export const WEB_APPLICATION_DESCRIPTION =
+  "Get the right work done by qualified, licensed, and insured tradies and professionals, at the right time. Uber Tradies is a live marketplace where customers post jobs and compare quotes, providers register and verify credentials, and everyone can use 24 languages and the installable Progressive Web App.";
+
 export function organizationJsonLd() {
   return {
     "@type": "Organization",
@@ -265,12 +268,28 @@ export function organizationJsonLd() {
     url: SITE_URL,
     email: OPERATOR.contactEmail,
     telephone: OPERATOR.phone,
+    taxID: OPERATOR.abn,
     areaServed: ["Worldwide", "Australia"],
     contactPoint: organizationContactPoints(),
     identifier: [
       { "@type": "PropertyValue", name: "ABN", value: OPERATOR.abn },
       { "@type": "PropertyValue", name: "ACN", value: OPERATOR.acn },
     ],
+  };
+}
+
+export function webApplicationJsonLd() {
+  return {
+    "@type": "WebApplication",
+    "@id": `${SITE_URL}/#webapp`,
+    name: SITE_NAME,
+    url: SITE_URL,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web, iOS, Android",
+    description: WEB_APPLICATION_DESCRIPTION,
+    inLanguage: HTML_LANGUAGES,
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    isPartOf: { "@id": `${SITE_URL}/#website` },
   };
 }
 
@@ -299,6 +318,7 @@ export function homepageJsonLd() {
     "@graph": [
       organizationJsonLd(),
       websiteJsonLd(),
+      webApplicationJsonLd(),
       {
         "@type": "Service",
         "@id": `${SITE_URL}/#service`,

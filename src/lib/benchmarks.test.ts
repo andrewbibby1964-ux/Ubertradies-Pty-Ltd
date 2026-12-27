@@ -115,7 +115,8 @@ describe("Australian tradie benchmarks hub", () => {
     assert.match(postJobLayout, /BenchmarksCta/);
     assert.match(pricingAlias, /canonical: "\/payments"/);
     assert.match(postJobAlias, /jobs\/new\/page/);
-    assert.match(llms, /https:\/\/ubertradies\.site\/benchmarks/);
+    assert.doesNotMatch(llms, /https:\/\/ubertradies\.site\/benchmarks/);
+    assert.doesNotMatch(llms, /A\$\s*\d/);
     assert.equal(OPERATOR.legalName, "UBERTRADIES PTY LTD");
     assert.equal(OPERATOR.abn, "72 702 459 256");
     assert.equal(OPERATOR.acn, "702 459 256");
