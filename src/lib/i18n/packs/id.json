@@ -562,5 +562,13 @@
   "Pembaruan pekerjaan dikirim melalui {channel}.",
   "Pilihan {channel} Anda disimpan. Detail pekerjaan ditampilkan di halaman ini. Pengiriman {channel} langsung dimulai otomatis setelah kunci email atau SMS ditambahkan.",
   "Detail pekerjaan ditampilkan di halaman ini. Pengiriman {channel} tidak dapat diselesaikan.",
-  "Tambahkan nomor ponsel untuk menerima pembaruan pekerjaan melalui SMS."
+  "Tambahkan nomor ponsel untuk menerima pembaruan pekerjaan melalui SMS.",
+  "Detail kontak Anda",
+  "Hanya Anda yang dapat melihat nomor telepon dan alamat email ini di dasbor Anda.",
+  "Belum ditambahkan",
+  "Tambahkan nomor telepon kontak",
+  "Perbarui nomor telepon kontak",
+  "Nomor telepon kontak disimpan.",
+  "Nomor telepon kontak Anda tidak dapat disimpan.",
+  "Batal"
 ]

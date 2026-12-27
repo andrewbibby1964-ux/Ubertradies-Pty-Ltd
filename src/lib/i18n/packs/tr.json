@@ -562,5 +562,13 @@
   "İş güncellemeleri {channel} ile gönderildi.",
   "{channel} seçiminiz kaydedildi. İş ayrıntıları bu sayfada gösterilir. E-posta veya SMS anahtarları eklendiğinde canlı {channel} gönderimi otomatik başlar.",
   "İş ayrıntıları bu sayfada gösterilir. {channel} gönderimi tamamlanamadı.",
-  "İş güncellemelerini SMS ile almak için bir cep telefonu numarası ekleyin."
+  "İş güncellemelerini SMS ile almak için bir cep telefonu numarası ekleyin.",
+  "İletişim bilgileriniz",
+  "Bu telefon numarasını ve e-posta adresini panelinizde yalnızca siz görebilirsiniz.",
+  "Henüz eklenmedi",
+  "İletişim telefon numarası ekle",
+  "İletişim telefon numarasını güncelle",
+  "İletişim telefon numarası kaydedildi.",
+  "İletişim telefon numaranız kaydedilemedi.",
+  "İptal"
 ]

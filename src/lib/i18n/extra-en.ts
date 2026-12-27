@@ -563,6 +563,14 @@ export const extraEn = {
   customerDeliveryStatusQueued: "Your {channel} choice was saved. Job details are shown on this page. Live {channel} delivery starts automatically when the mail or SMS keys are added.",
   customerDeliveryStatusFailed: "Job details are shown on this page. {channel} delivery could not be completed.",
   customerDeliveryPhonePrompt: "Add a mobile phone number to receive job updates by SMS.",
+  yourContactDetails: "Your contact details",
+  yourContactDetailsHelp: "Only you can see this phone number and email address on your dashboard.",
+  notAddedYet: "Not added yet",
+  addContactPhone: "Add contact phone number",
+  updateContactPhone: "Update contact phone number",
+  contactPhoneSaved: "Contact phone number saved.",
+  contactPhoneSaveError: "Could not save your contact phone number.",
+  cancelContactPhoneEdit: "Cancel",
 } as const;
 
 export type ExtraMessageKey = keyof typeof extraEn;
