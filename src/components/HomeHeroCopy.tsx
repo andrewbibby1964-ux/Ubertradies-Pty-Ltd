@@ -54,9 +54,6 @@ export function HomeHeroCopy({ showTradieEntry = false }: { showTradieEntry?: bo
         <Link href="/tradies" className="btn btn-ghost">
           {t("navFindProviders")}
         </Link>
-        <Link href="/jobs" className="btn btn-ghost">
-          {t("browseOpenJobs")}
-        </Link>
         <Link href="/jobs/new?intent=quote" className="btn btn-ghost">
           {t("postJob")}
         </Link>

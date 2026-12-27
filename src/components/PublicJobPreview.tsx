@@ -48,7 +48,7 @@ export function PublicJobPreview({
         <Link href="/register?role=provider" className="btn btn-ghost">
           {t("listSkill")}
         </Link>
-        <Link href="/jobs" className="btn btn-ghost">
+        <Link href="/login?role=tradie&next=/tradie/jobs" className="btn btn-ghost">
           {t("browseOpenJobs")}
         </Link>
       </div>

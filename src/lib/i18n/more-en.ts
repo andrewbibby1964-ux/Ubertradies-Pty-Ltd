@@ -742,6 +742,29 @@ export const moreEn = {
   customerCreditsTitle: "Customer credits",
   customerCreditsLead:
     "Buy credits to post a live job or request contact. Tradie lead packs, pay-per-lead rates, and advertising tools are available after you sign in as a tradie.",
+  tradieSignInTitle: "Tradie sign in",
+  tradieSignInLead: "Sign in as a tradie to view open job leads and quote the work you choose.",
+  tradieJobsGateTitle: "Open job leads",
+  tradieJobsGateLead: "Sign in or register as a tradie to view open job leads. Customers post jobs from the front page.",
+  demoDashboardNotice: "Demo only. These example jobs are not live customer requests and never appear on the public marketplace.",
+  demoCustomerTitle: "Customer demo",
+  demoCustomerLead:
+    "Browse example jobs and service types you can post, see how posting works, and open the information pages and FAQ from this demo.",
+  demoCustomerExamplesTitle: "Example jobs and services you can post",
+  demoCustomerHowTitle: "How posting a job works in this demo",
+  demoCustomerHowBody:
+    "Choose a category, describe the lawful work, add the suburb and region, then submit. In the live marketplace, customers post their own jobs from the front page. This demo uses example jobs only.",
+  demoOpenFaq: "Open FAQ and Q&A",
+  demoOpenInfo: "Open how it works",
+  demoOpenContact: "Contact Administration",
+  demoTradieFeedTitle: "Demo lead feed",
+  demoTradieFeedLead:
+    "Scroll through example jobs in the areas on this demo profile. These Demo jobs are separate from real live listings.",
+  demoViewJob: "View demo job",
+  demoProvidersTitle: "Demo providers",
+  demoProvidersLead:
+    "Demo only. These sample provider listings are hidden from the live public directory and appear only inside Try Demo.",
+  demoViewProvider: "View demo provider",
 } as const;
 
 export type MoreMessageKey = keyof typeof moreEn;

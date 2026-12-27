@@ -57,7 +57,7 @@ export function SiteHeader() {
   const tradieViewer = user?.role === "tradie" || user?.role === "admin";
   const links = [
     { href: "/tradies", label: t("navFindProviders") },
-    { href: "/jobs", label: t("openJobs") },
+    ...(tradieViewer ? [{ href: "/tradie/jobs", label: t("openJobs") }] : []),
     { href: "/markets", label: t("navMarkets") },
     { href: "/categories", label: t("navCategories") },
     { href: "/how-it-works", label: t("navHowItWorks") },
@@ -118,7 +118,7 @@ export function SiteHeader() {
             ) : (
               <>
                 <Link
-                  href="/login?next=/payments"
+                  href="/login?role=tradie&next=/tradie/jobs"
                   className="btn btn-ghost !py-2 !px-2.5 sm:!px-3 text-sm whitespace-nowrap"
                 >
                   {t("navTradieSignIn")}

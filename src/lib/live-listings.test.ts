@@ -24,7 +24,10 @@ describe("Live-only public listings", () => {
     assert.match(queries, /%@ubertradies\.example/);
     assert.match(queries, /j\.is_sample = false/);
     assert.match(queries, /u\.is_demo = false/);
-    assert.doesNotMatch(queries, /p\.is_sample = true\s+or/);
+    assert.match(queries, /export async function listTradies/);
+    assert.match(queries, /clauses\.push\(PUBLIC_LIVE_TRADIE\)/);
+    assert.match(queries, /export async function listDemoTradies/);
+    assert.match(queries, /export async function listDemoSampleJobs/);
   });
 
   it("keeps sample jobs off the public open-job board", () => {

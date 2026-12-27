@@ -12,7 +12,7 @@ import { LIVE_COUNTRIES, tradeName } from "@/lib/constants";
 import { moneyRange } from "@/lib/format";
 import type { PublicJob } from "@/lib/public-jobs";
 
-export function OpenJobsBoard() {
+export function OpenJobsBoard({ embedded = false }: { embedded?: boolean }) {
   const { t } = useI18n();
   const router = useRouter();
   const pathname = usePathname();
@@ -68,8 +68,8 @@ export function OpenJobsBoard() {
   const countries = useMemo(() => [...LIVE_COUNTRIES].sort((a, b) => a.localeCompare(b)), []);
 
   return (
-    <div className="shell py-10">
-      <h1 className="text-4xl">{t("openJobsTitle")}</h1>
+    <div className={embedded ? "py-2" : "shell py-10"}>
+      {embedded ? <h2 className="text-3xl">{t("openJobsTitle")}</h2> : <h1 className="text-4xl">{t("openJobsTitle")}</h1>}
       <p className="muted mt-2 max-w-3xl leading-7">{t("openJobsLead")}</p>
       <div className="mt-5 flex flex-wrap gap-3">
         <Link href="/jobs/new" className="btn btn-primary">

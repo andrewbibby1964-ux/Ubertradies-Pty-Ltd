@@ -1,25 +1,24 @@
-import { Suspense } from "react";
-import { OpenJobsBoard } from "@/components/OpenJobsBoard";
-import { T } from "@/components/T";
+import { redirect } from "next/navigation";
+import { TradieJobsPrompt } from "@/components/TradieJobsPrompt";
+import { getCurrentUser } from "@/lib/auth";
+import { canViewTradiePricing } from "@/lib/tradie-access";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Open jobs worldwide",
+  title: "Open job leads",
   description:
-    "Browse open Uber Tradies jobs in any city, country, or remote location. Customer contact details stay private. Sign in as a provider to quote the lawful work you choose.",
+    "Open Uber Tradies job leads are available after a tradie signs in. Customers post jobs from the front page. Customer contact details stay private.",
   path: "/jobs",
 });
 
-export default function OpenJobsPage() {
+export default async function OpenJobsPage() {
+  const user = await getCurrentUser();
+  if (canViewTradiePricing(user)) {
+    redirect("/tradie/jobs");
+  }
   return (
-    <Suspense
-      fallback={
-        <div className="shell py-10 muted">
-          <T k="loadingOpenJobs" />
-        </div>
-      }
-    >
-      <OpenJobsBoard />
-    </Suspense>
+    <div className="shell py-10 max-w-3xl">
+      <TradieJobsPrompt />
+    </div>
   );
 }

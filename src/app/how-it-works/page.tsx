@@ -95,9 +95,11 @@ export default async function HowItWorksPage() {
         </div>
       </section>
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link href="/jobs" className="btn btn-ghost">
-          <T k="browseOpenJobs" />
-        </Link>
+        {tradieViewer ? (
+          <Link href="/tradie/jobs" className="btn btn-ghost">
+            <T k="browseOpenJobs" />
+          </Link>
+        ) : null}
         <Link href="/jobs/new" className="btn btn-primary">
           <T k="postJob" />
         </Link>

@@ -24,8 +24,8 @@ export default function NotFound() {
         <Link href="/tradies" className="btn btn-forest">
           <T k="navFindProviders" />
         </Link>
-        <Link href="/jobs" className="btn btn-ghost">
-          <T k="browseOpenJobs" />
+        <Link href="/login?role=tradie&next=/tradie/jobs" className="btn btn-ghost">
+          <T k="navTradieSignIn" />
         </Link>
         <Link href="/jobs/new" className="btn btn-ghost">
           <T k="postJob" />
