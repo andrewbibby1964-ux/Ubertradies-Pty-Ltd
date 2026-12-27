@@ -7,8 +7,8 @@ import { LocationFields } from "@/components/LocationFields";
 import { PrivacyConsentField, privacyAcceptedFromForm } from "@/components/PrivacyConsentField";
 import { PENDING_SPECIALTY_KEY, SpecialtyPicker } from "@/components/SpecialtyPicker";
 import { useI18n } from "@/components/I18nProvider";
-import { PricingChoice } from "@/components/PricingChoice";
 import { ComplianceCheckNotice } from "@/components/ComplianceCheckNotice";
+import { notifyAuthChanged } from "@/lib/auth-events";
 import { VerifyScopeSummary } from "@/components/VerifyScopeNotice";
 import { LeadDeliveryFields } from "@/components/LeadDeliveryFields";
 import type { LeadDeliveryChannel } from "@/lib/lead-delivery";
@@ -76,6 +76,7 @@ function RegisterForm() {
         // Ignore private-mode storage failures.
       }
     }
+    notifyAuthChanged();
     const next = params.get("next");
     const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
     const profileQuery = new URLSearchParams();
@@ -92,7 +93,6 @@ function RegisterForm() {
       <p className="muted mt-1 hidden sm:mt-2 sm:block text-sm sm:text-base">{t("joinLead")}</p>
       <p className="muted mt-2 text-sm leading-6">{t("joinComplianceNote")}</p>
       <div className="mt-4 grid gap-3">
-        <PricingChoice compact />
         <ComplianceCheckNotice />
         <VerifyScopeSummary />
       </div>

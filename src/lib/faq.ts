@@ -1,4 +1,5 @@
 import type { FaqMessageKey } from "./i18n/faq-en";
+import { isTradiePricingFaqId } from "./tradie-access";
 
 export const FAQ_SECTIONS = [
   {
@@ -46,3 +47,20 @@ export const FAQ_ITEMS = FAQ_SECTIONS.flatMap((section) =>
     sectionId: section.id,
   })),
 );
+
+export function faqSectionsForViewer(showTradiePricing: boolean) {
+  if (showTradiePricing) return FAQ_SECTIONS;
+  return FAQ_SECTIONS.map((section) => ({
+    ...section,
+    items: section.items.filter((item) => !isTradiePricingFaqId(item.id)),
+  })).filter((section) => section.items.length > 0);
+}
+
+export function faqItemsForViewer(showTradiePricing: boolean) {
+  return faqSectionsForViewer(showTradiePricing).flatMap((section) =>
+    section.items.map((item) => ({
+      ...item,
+      sectionId: section.id,
+    })),
+  );
+}

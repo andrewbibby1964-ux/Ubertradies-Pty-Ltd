@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { AUTH_CHANGED_EVENT, DEMO_SWITCHED_EVENT } from "@/lib/auth-events";
 import { CurrencySelector } from "./CurrencySelector";
 import { DemoSwitcher } from "./DemoSwitcher";
 import { LanguageSelector } from "./LanguageSelector";
@@ -44,26 +45,29 @@ export function SiteHeader() {
       }
     }
     load();
-    window.addEventListener("ut-demo-switched", load);
+    window.addEventListener(AUTH_CHANGED_EVENT, load);
+    window.addEventListener(DEMO_SWITCHED_EVENT, load);
     return () => {
       cancelled = true;
-      window.removeEventListener("ut-demo-switched", load);
+      window.removeEventListener(AUTH_CHANGED_EVENT, load);
+      window.removeEventListener(DEMO_SWITCHED_EVENT, load);
     };
   }, [pathname]);
 
+  const tradieViewer = user?.role === "tradie" || user?.role === "admin";
   const links = [
     { href: "/tradies", label: t("navFindProviders") },
-    { href: "/jobs", label: t("openJobs") },
+    ...(tradieViewer ? [{ href: "/tradie/jobs", label: t("openJobs") }] : []),
     { href: "/markets", label: t("navMarkets") },
     { href: "/categories", label: t("navCategories") },
     { href: "/how-it-works", label: t("navHowItWorks") },
     { href: "/faq", label: t("navFaq") },
-    { href: "/benchmarks", label: t("navBenchmarks") },
+    ...(tradieViewer ? [{ href: "/benchmarks", label: t("navBenchmarks") }] : []),
     { href: "/safety", label: t("navSafety") },
     { href: "/readiness", label: t("navReadiness") },
     { href: "/pathways", label: t("navPathways") },
     { href: "/secretary", label: t("navSecretary") },
-    { href: "/payments", label: t("navCredits") },
+    ...(tradieViewer ? [{ href: "/payments", label: t("navCredits") }] : []),
     { href: "/recommendations", label: t("navRecommendations") },
   ];
 
@@ -113,6 +117,12 @@ export function SiteHeader() {
               </>
             ) : (
               <>
+                <Link
+                  href="/login?role=tradie&next=/tradie/jobs"
+                  className="btn btn-ghost !py-2 !px-2.5 sm:!px-3 text-sm whitespace-nowrap"
+                >
+                  {t("navTradieSignIn")}
+                </Link>
                 <Link
                   href="/login"
                   className={`btn btn-ghost !py-2 !px-2.5 sm:!px-3 text-sm whitespace-nowrap${pathname === "/login" ? " is-active" : ""}`}

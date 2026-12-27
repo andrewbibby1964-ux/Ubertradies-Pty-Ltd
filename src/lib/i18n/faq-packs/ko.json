@@ -42,5 +42,8 @@
   "faqLegalReviewQ": "ubertradies.site의 법률 검토 상태는 무엇인가요?",
   "faqLegalReviewA": "ubertradies.site는 현재 Paul Kennedy International Legal Consultancy Firm의 호주 및 국제 법률 검토를 받고 있습니다. 이 검토의 일환으로 플랫폼 약관, 정책 및 기능이 업데이트될 수 있습니다.",
   "faqContactQ": "Uber Tradies에 어떻게 연락하나요?",
-  "faqContactA": "관리 부서 +61 420 112 731로 전화하세요. 공식 이메일은 enquiries@ubertradies.org, help@ubertradies.org, support@ubertradies.org, admin@ubertradies.org, operations@ubertradies.org, andybibby@ubertradies.org입니다."
+  "faqContactA": "관리 부서 +61 420 112 731로 전화하세요. 공식 이메일은 enquiries@ubertradies.org, help@ubertradies.org, support@ubertradies.org, admin@ubertradies.org, operations@ubertradies.org, andybibby@ubertradies.org입니다.",
+  "faqPageLeadPublic": "작업 게시, 합법적 서비스 등록, 확인, 추천, 음성 가이드, UPON 및 UBERTRADIES PTY LTD 연락 방법에 대한 명확한 답변입니다.",
+  "faqSearchPlaceholderPublic": "FAQ 검색, 예: 작업 게시, SMS 또는 UPON",
+  "faqCtaLeadPublic": "작업을 게시하거나, 제공자를 찾거나, 합법적 기술 또는 사업을 등록하거나, Uber Tradies에 문의하세요."
 }

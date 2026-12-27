@@ -24,7 +24,10 @@ describe("Live-only public listings", () => {
     assert.match(queries, /%@ubertradies\.example/);
     assert.match(queries, /j\.is_sample = false/);
     assert.match(queries, /u\.is_demo = false/);
-    assert.doesNotMatch(queries, /p\.is_sample = true\s+or/);
+    assert.match(queries, /export async function listTradies/);
+    assert.match(queries, /clauses\.push\(PUBLIC_LIVE_TRADIE\)/);
+    assert.match(queries, /export async function listDemoTradies/);
+    assert.match(queries, /export async function listDemoSampleJobs/);
   });
 
   it("keeps sample jobs off the public open-job board", () => {
@@ -43,6 +46,8 @@ describe("Live-only public listings", () => {
   it("does not render Sample / Demo counters or badges on public listing pages", () => {
     assert.doesNotMatch(home, /counts\.sample/);
     assert.doesNotMatch(home, /sampleDemoTitle/);
+    assert.doesNotMatch(home, /liveActivityTitle/);
+    assert.doesNotMatch(home, /verifiedLiveNote/);
     assert.doesNotMatch(tradies, /listingCountSample/);
     assert.doesNotMatch(tradies, /sampleDemoNote/);
     assert.doesNotMatch(tradieProfile, /SampleBadge/);

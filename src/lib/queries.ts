@@ -278,6 +278,33 @@ export async function getJob(id: string): Promise<Job | null> {
   );
 }
 
+export async function listDemoTradies(): Promise<TradieCard[]> {
+  const rows = await sql<TradieCard>(
+    `select ${TRADIE_SELECT}
+     from tradie_profiles p
+     join users u on u.id = p.user_id
+     left join tradie_trades t on t.tradie_id = p.id
+     left join tradie_service_areas a on a.tradie_id = p.id
+     where p.is_sample = true
+        or u.is_demo = true
+        or u.email ilike '%@ubertradies.example'
+     group by p.id
+     order by p.business_name asc`,
+  );
+  return rows.map(mapTradie);
+}
+
+export async function listDemoSampleJobs(): Promise<Job[]> {
+  return sql<Job>(
+    `select j.*, u.name as customer_name,
+            (select count(*)::int from quotes q where q.job_id = j.id) as quote_count
+     from jobs j
+     join users u on u.id = j.customer_id
+     where j.is_sample = true
+     order by j.updated_at desc`,
+  );
+}
+
 export async function listJobsForCustomer(customerId: string): Promise<Job[]> {
   return sql<Job>(
     `select j.*, (select count(*)::int from quotes q where q.job_id = j.id) as quote_count

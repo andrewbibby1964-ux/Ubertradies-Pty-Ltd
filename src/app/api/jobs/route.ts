@@ -20,7 +20,9 @@ import {
 } from "@/lib/credits";
 import { hasBusinessAdvertising, hasLeadCreditPack, hasPaidCreditPack } from "@/lib/credit-ledger";
 import { sql, withTransaction } from "@/lib/db";
-import { listJobsForCustomer, listJobsForTradie, listOpenJobs } from "@/lib/queries";
+import { listDemoJobsForAreas, listDemoJobsForCustomer } from "@/lib/demo-jobs";
+import { listDemoSampleJobs, listJobsForCustomer, listJobsForTradie, listOpenJobs } from "@/lib/queries";
+import { mergeDemoJobs } from "@/lib/demo-jobs";
 import { getTradieByUserId } from "@/lib/queries";
 import { notifyCustomer, saveCustomerDeliveryChoice, validateLeadDeliveryChoice } from "@/lib/customer-delivery";
 import { notifyMatchingProviders } from "@/lib/job-alerts";
@@ -33,12 +35,38 @@ export async function GET(request: Request) {
   return withUser(async (user) => {
     const url = new URL(request.url);
     if (user.role === "customer") {
+      if (user.is_demo) {
+        let seeded: Awaited<ReturnType<typeof listDemoSampleJobs>> = [];
+        try {
+          seeded = await listDemoSampleJobs();
+        } catch {
+          seeded = [];
+        }
+        return jsonOk({ jobs: mergeDemoJobs(seeded, listDemoJobsForCustomer()), demo: true });
+      }
       return jsonOk({ jobs: await listJobsForCustomer(user.id) });
     }
     if (user.role === "tradie") {
       const profile = await getTradieByUserId(user.id);
       if (!profile) return jsonOk({ jobs: [], profile: null });
-      const holdsLeadCreditPack = user.is_demo ? false : await hasLeadCreditPack(user.id);
+      if (user.is_demo) {
+        let seeded: Awaited<ReturnType<typeof listDemoSampleJobs>> = [];
+        try {
+          seeded = await listDemoSampleJobs();
+        } catch {
+          seeded = [];
+        }
+        return jsonOk({
+          jobs: mergeDemoJobs(seeded, listDemoJobsForAreas(profile.regions), profile.regions, { leadsOnly: true }),
+          quotedJobs: [],
+          profile,
+          advertising: false,
+          leadCredits: 0,
+          listingModel: listingModelForTrades(profile.trades),
+          demo: true,
+        });
+      }
+      const holdsLeadCreditPack = await hasLeadCreditPack(user.id);
       const jobs = await listOpenJobs({
         trade: url.searchParams.get("trade") || undefined,
         region: url.searchParams.get("region") || undefined,

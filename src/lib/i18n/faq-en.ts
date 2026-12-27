@@ -13,6 +13,10 @@ export const faqEn = {
   faqCtaTitle: "Ready to take the next step?",
   faqCtaLead:
     "Post a job, list a lawful skill or business, check current fees, look up published benchmarks, or contact Uber Tradies.",
+  faqPageLeadPublic:
+    "Straight answers about posting work, listing a lawful service, verification, recommendations, the Voice Guide, UPON, and how to contact UBERTRADIES PTY LTD.",
+  faqSearchPlaceholderPublic: "Search FAQ, for example post a job, SMS, or UPON",
+  faqCtaLeadPublic: "Post a job, find a provider, list a lawful skill or business, or contact Uber Tradies.",
   faqOpenAll: "Open all answers",
   faqCloseAll: "Close all answers",
   faqPostJobQ: "How does posting a job on ubertradies.site work?",

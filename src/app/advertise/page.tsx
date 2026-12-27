@@ -5,6 +5,7 @@ import { PromoKit } from "@/components/PromoKit";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { PricingChoice } from "@/components/PricingChoice";
 import { T } from "@/components/T";
+import { TradiePricingGate } from "@/components/TradiePricingGate";
 import { OPERATOR, WORLDWIDE_LISTING_MODELS_NOTICE } from "@/lib/entity";
 import { pageMetadata } from "@/lib/seo";
 
@@ -36,6 +37,7 @@ export const metadata = pageMetadata({
 
 export default function AdvertisePage() {
   return (
+    <TradiePricingGate>
     <div className="shell py-10 pb-24 max-w-5xl">
       <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Advertise", path: "/advertise" }]} />
       <h1 className="text-4xl">
@@ -101,5 +103,6 @@ export default function AdvertisePage() {
         payments are settled directly between the parties. Only lawful work may be listed.
       </p>
     </div>
+    </TradiePricingGate>
   );
 }
