@@ -80,7 +80,7 @@ describe("Full-site dictionaries", () => {
   it("keeps the two-sided homepage tagline in English", () => {
     assert.equal(
       en.easyHeroTitle,
-      "Get the right work — done by qualified professionals, at the right time.",
+      "Get the right work done by qualified, licensed, and insured tradies and professionals, at the right time.",
     );
   });
 
