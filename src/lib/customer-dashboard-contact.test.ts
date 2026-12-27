@@ -50,6 +50,8 @@ describe("Customer dashboard contact details", () => {
     assert.match(contactCard, /t\("updateContactPhone"\)/);
     assert.match(contactCard, /fetch\("\/api\/auth\/contact"/);
     assert.match(contactCard, /method: "PATCH"/);
+    assert.match(contactCard, /finally \{\s*setBusy\(false\);/);
+    assert.match(contactCard, /t\("contactPhoneSaveError"\)/);
     assert.match(contactRoute, /withUser/);
     assert.match(contactRoute, /where id = \$1/);
     assert.match(contactRoute, /\[user\.id, phone\]/);

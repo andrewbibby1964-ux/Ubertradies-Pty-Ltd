@@ -24,22 +24,32 @@ export function CustomerContactDetails({ email, phone, onPhoneSaved }: CustomerC
     setBusy(true);
     setError("");
     setNotice("");
-    const res = await fetch("/api/auth/contact", {
-      method: "PATCH",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ phone: draftPhone }),
-    });
-    const data = await res.json();
-    setBusy(false);
-    if (!res.ok) {
-      setError(data.error || t("contactPhoneSaveError"));
-      return;
+    try {
+      const res = await fetch("/api/auth/contact", {
+        method: "PATCH",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ phone: draftPhone }),
+      });
+      let data: { error?: string; user?: { phone?: string | null } } = {};
+      try {
+        data = (await res.json()) as { error?: string; user?: { phone?: string | null } };
+      } catch {
+        data = {};
+      }
+      if (!res.ok) {
+        setError(typeof data.error === "string" && data.error ? data.error : t("contactPhoneSaveError"));
+        return;
+      }
+      const savedPhone = typeof data.user?.phone === "string" ? data.user.phone : draftPhone.trim();
+      onPhoneSaved(savedPhone);
+      setDraftPhone(savedPhone);
+      setEditing(false);
+      setNotice(t("contactPhoneSaved"));
+    } catch {
+      setError(t("contactPhoneSaveError"));
+    } finally {
+      setBusy(false);
     }
-    const savedPhone = typeof data.user?.phone === "string" ? data.user.phone : draftPhone.trim();
-    onPhoneSaved(savedPhone);
-    setDraftPhone(savedPhone);
-    setEditing(false);
-    setNotice(t("contactPhoneSaved"));
   }
 
   return (
