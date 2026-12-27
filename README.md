@@ -6,6 +6,8 @@ Local and international live trading is open. Quotes use the job currency. Platf
 
 The site is also an installable app. Customers can post requests for lawful work, providers can quote, and live users spend platform credits purchased with Stripe Checkout. Job and service settlements stay off-platform. Public advertising notices are on `/advertise`.
 
+Native iOS and Android apps live in `mobile/` as an isolated Expo package. They do not change the root Next.js `npm test` or `npm run build`. Store listing copy and the owner enrolment checklist are in `docs/app-store-submission-kit.md`.
+
 Production host: `https://ubertradies.site`.
 
 Alias domains can redirect to that host after DNS points at Vercel: `ubertradies.shop`, `ubertradies.store`, `ubertradies.us`, `ubertradies.company`, and `ubertradies.net`. `ubertradies.org` and `ubertradies.online` are already on the Vercel account, but they still need to be moved onto the live project and pointed at Vercel DNS.
