@@ -128,6 +128,10 @@ describe("homepage rolling slideshow", () => {
     const hero = readFileSync(new URL("../components/HomeHeroCopy.tsx", import.meta.url), "utf8");
     assert.match(home, /HomeRollingSlideshow/);
     assert.match(photos, /prefers-reduced-motion/);
+    assert.match(photos, /scrollBy/);
+    assert.match(photos, /offset\.current \+= direction \* step/);
+    assert.doesNotMatch(photos, /const signed = dir === "rtl"/);
+    assert.doesNotMatch(photos, /const direction = dir === "rtl" \? -1 : 1/);
     assert.match(hero, /easyHeroTitle/);
     assert.doesNotMatch(home, /free quotes/i);
     assert.doesNotMatch(photos, /free quotes/i);

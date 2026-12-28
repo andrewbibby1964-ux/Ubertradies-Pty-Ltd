@@ -316,8 +316,19 @@ export function HomeRollingSlideshow() {
   const [reducedMotion, setReducedMotion] = useState(false);
 
   const slides = filter === "all" ? HOME_SLIDES : HOME_SLIDES.filter((slide) => slide.group === filter);
-  const loopSlides = slides.length > 1 ? [...slides, ...slides] : slides;
+  const loopSlides = !reducedMotion && slides.length > 1 ? [...slides, ...slides] : slides;
   const rolling = playing && !hovered && !focused && visible && pageVisible && !reducedMotion && slides.length > 1;
+
+  function applyTrackOffset() {
+    if (!track.current || reducedMotion) return;
+    const x = dir === "rtl" ? offset.current : -offset.current;
+    track.current.style.transform = `translate3d(${x}px,0,0)`;
+  }
+
+  function wrapOffset(half: number) {
+    if (half <= 0) return;
+    offset.current = ((offset.current % half) + half) % half;
+  }
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -341,14 +352,16 @@ export function HomeRollingSlideshow() {
 
   useEffect(() => {
     offset.current = 0;
-    if (track.current) track.current.style.transform = "translate3d(0,0,0)";
+    if (track.current) track.current.style.transform = reducedMotion ? "" : "translate3d(0,0,0)";
+    if (viewport.current) viewport.current.scrollLeft = 0;
     const measure = () => {
-      halfWidth.current = track.current ? track.current.scrollWidth / 2 : 0;
+      halfWidth.current =
+        !reducedMotion && track.current && slides.length > 1 ? track.current.scrollWidth / 2 : 0;
     };
     measure();
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
-  }, [filter, locale]);
+  }, [filter, locale, reducedMotion, slides.length]);
 
   useEffect(() => {
     if (!rolling) return;
@@ -360,11 +373,10 @@ export function HomeRollingSlideshow() {
       last = now;
       const half = halfWidth.current;
       if (half > 0 && track.current) {
-        const direction = dir === "rtl" ? -1 : 1;
-        offset.current += (delta / 1000) * speed * direction;
-        if (offset.current >= half) offset.current -= half;
-        if (offset.current < 0) offset.current += half;
-        track.current.style.transform = `translate3d(${dir === "rtl" ? offset.current : -offset.current}px,0,0)`;
+        offset.current += (delta / 1000) * speed;
+        wrapOffset(half);
+        const x = dir === "rtl" ? offset.current : -offset.current;
+        track.current.style.transform = `translate3d(${x}px,0,0)`;
       }
       frame = window.requestAnimationFrame(tick);
     };
@@ -375,13 +387,17 @@ export function HomeRollingSlideshow() {
   function nudge(direction: 1 | -1) {
     const card = track.current?.querySelector<HTMLElement>(".home-rolling-card");
     const step = (card?.offsetWidth ?? 260) + 16;
+    if (reducedMotion) {
+      const scroller = viewport.current;
+      if (!scroller) return;
+      scroller.scrollBy({ left: (dir === "rtl" ? -direction : direction) * step });
+      return;
+    }
     const half = halfWidth.current;
     if (!track.current || half <= 0) return;
-    const signed = dir === "rtl" ? -direction : direction;
-    offset.current += signed * step;
-    if (offset.current >= half) offset.current -= half;
-    if (offset.current < 0) offset.current += half;
-    track.current.style.transform = `translate3d(${dir === "rtl" ? offset.current : -offset.current}px,0,0)`;
+    offset.current += direction * step;
+    wrapOffset(half);
+    applyTrackOffset();
   }
 
   return (
