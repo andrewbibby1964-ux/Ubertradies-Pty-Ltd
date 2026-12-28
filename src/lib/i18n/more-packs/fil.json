@@ -683,5 +683,15 @@
   "readinessMarketplaceNote": "Ang Uber Tradies ay isang marketplace, hindi regulator, insurer, employer, o licensing authority. Ang checklist na ito ay pribadong tulong sa pagpaplano bago mag-post ng trabaho, humingi ng quote, o tumanggap ng trabaho.",
   "readinessNextTitle": "Handa nang gamitin ang live na marketplace?",
   "readinessNextBody": "Pagkatapos ng mga tsek na ito, mag-post ng live na trabaho o mag-browse ng mga provider sa ubertradies.site. Ang listing, quote, o natapos na checklist ay hindi lisensya, insurance policy, o garantiya ng trabaho.",
-  "demoOpenReadiness": "Buksan ang checklist ng kahandaan"
+  "demoOpenReadiness": "Buksan ang checklist ng kahandaan",
+  "quickSearchTitle": "Mabilis na paghahanap",
+  "quickSearchLead": "Maghanap ng live na listing ayon sa trade at lokasyon.",
+  "quickSearchTradeLabel": "Trade o serbisyo",
+  "quickSearchTradePlaceholder": "hal. tubero, elektrisyan, builder",
+  "quickSearchLocationLabel": "Suburb o postcode",
+  "quickSearchLocationPlaceholder": "Ilagay ang iyong suburb o postcode",
+  "quickSearchSubmit": "Maghanap ng tradie",
+  "areYouATradieTitle": "Ikaw ba ay tradie?",
+  "areYouATradieBody": "Sumali sa Uber Tradies at makipag-ugnayan sa mga customer na naghahanap ng iyong kasanayan.",
+  "registerAsATradie": "Magrehistro bilang tradie"
 }

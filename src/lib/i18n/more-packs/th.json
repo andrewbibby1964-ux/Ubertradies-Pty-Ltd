@@ -683,5 +683,15 @@
   "readinessMarketplaceNote": "Uber Tradies เป็นตลาด ไม่ใช่ผู้กำกับดูแล บริษัทประกัน นายจ้าง หรือหน่วยงานออกใบอนุญาต รายการนี้เป็นเครื่องมือวางแผนส่วนตัวก่อนโพสต์งาน ขอใบเสนอราคา หรือรับงาน",
   "readinessNextTitle": "พร้อมใช้ตลาดสดแล้วหรือยัง",
   "readinessNextBody": "หลังการตรวจเหล่านี้ ให้โพสต์งานสดหรือดูผู้ให้บริการบน ubertradies.site รายการ ใบเสนอราคา หรือรายการตรวจที่ทำครบไม่ใช่ใบอนุญาต กรมธรรม์ประกัน หรือการรับประกันงาน",
-  "demoOpenReadiness": "เปิดรายการตรวจความพร้อม"
+  "demoOpenReadiness": "เปิดรายการตรวจความพร้อม",
+  "quickSearchTitle": "ค้นหาด่วน",
+  "quickSearchLead": "ค้นหารายการที่เปิดอยู่ตามอาชีพและสถานที่",
+  "quickSearchTradeLabel": "อาชีพหรือบริการ",
+  "quickSearchTradePlaceholder": "เช่น ช่างประปา ช่างไฟฟ้า ผู้รับเหมา",
+  "quickSearchLocationLabel": "ชานเมืองหรือรหัสไปรษณีย์",
+  "quickSearchLocationPlaceholder": "กรอกชานเมืองหรือรหัสไปรษณีย์",
+  "quickSearchSubmit": "ค้นหาช่าง",
+  "areYouATradieTitle": "คุณเป็นช่างหรือไม่?",
+  "areYouATradieBody": "เข้าร่วม Uber Tradies และเชื่อมต่อกับลูกค้าที่กำลังมองหาทักษะของคุณ",
+  "registerAsATradie": "ลงทะเบียนเป็นช่าง"
 }

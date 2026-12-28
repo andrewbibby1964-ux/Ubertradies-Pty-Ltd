@@ -683,5 +683,15 @@
   "readinessMarketplaceNote": "Uber Tradies ist ein Marktplatz, keine Aufsichtsbehörde, kein Versicherer, Arbeitgeber oder Lizenzgeber. Diese Checkliste ist eine private Planungshilfe vor dem Einstellen eines Auftrags, dem Einholen eines Angebots oder dem Annehmen von Arbeit.",
   "readinessNextTitle": "Bereit für den Live-Marktplatz?",
   "readinessNextBody": "Nach diesen Prüfungen stellen Sie einen Live-Auftrag ein oder durchsuchen Sie Anbieter auf ubertradies.site. Ein Eintrag, ein Angebot oder eine abgeschlossene Checkliste ist keine Lizenz, keine Versicherungspolice und keine Arbeitsgarantie.",
-  "demoOpenReadiness": "Bereitschaftscheckliste öffnen"
+  "demoOpenReadiness": "Bereitschaftscheckliste öffnen",
+  "quickSearchTitle": "Schnellsuche",
+  "quickSearchLead": "Live-Einträge nach Gewerk und Ort durchsuchen.",
+  "quickSearchTradeLabel": "Gewerk oder Leistung",
+  "quickSearchTradePlaceholder": "z. B. Klempner, Elektriker, Bauunternehmer",
+  "quickSearchLocationLabel": "Stadtteil oder Postleitzahl",
+  "quickSearchLocationPlaceholder": "Stadtteil oder Postleitzahl eingeben",
+  "quickSearchSubmit": "Handwerker finden",
+  "areYouATradieTitle": "Sind Sie Handwerker?",
+  "areYouATradieBody": "Treten Sie Uber Tradies bei und verbinden Sie sich mit Kunden, die Ihre Fähigkeiten suchen.",
+  "registerAsATradie": "Als Handwerker registrieren"
 }

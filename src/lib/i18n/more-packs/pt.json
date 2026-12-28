@@ -683,5 +683,15 @@
   "readinessMarketplaceNote": "A Uber Tradies é um mercado, não um regulador, seguradora, empregador ou autoridade de licenciamento. Esta lista é um auxílio privado de planeamento para usar antes de publicar um trabalho, pedir um orçamento ou aceitar trabalho.",
   "readinessNextTitle": "Pronto para usar o mercado ao vivo?",
   "readinessNextBody": "Depois destas verificações, publique um trabalho ao vivo ou procure prestadores em ubertradies.site. Um anúncio, um orçamento ou uma lista concluída não é uma licença, uma apólice de seguro nem uma garantia de trabalho.",
-  "demoOpenReadiness": "Abrir a lista de preparação"
+  "demoOpenReadiness": "Abrir a lista de preparação",
+  "quickSearchTitle": "Pesquisa rápida",
+  "quickSearchLead": "Pesquise anúncios ativos por ofício e localização.",
+  "quickSearchTradeLabel": "Ofício ou serviço",
+  "quickSearchTradePlaceholder": "ex.: canalizador, eletricista, construtor",
+  "quickSearchLocationLabel": "Bairro ou código postal",
+  "quickSearchLocationPlaceholder": "Introduza o seu bairro ou código postal",
+  "quickSearchSubmit": "Encontrar um profissional",
+  "areYouATradieTitle": "É um profissional?",
+  "areYouATradieBody": "Junte-se à Uber Tradies e ligue-se a clientes que procuram as suas competências.",
+  "registerAsATradie": "Registar-se como profissional"
 }

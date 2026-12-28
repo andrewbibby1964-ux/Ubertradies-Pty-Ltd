@@ -773,6 +773,16 @@ export const moreEn = {
   demoProvidersLead:
     "Demo only. These sample provider listings are hidden from the live public directory and appear only inside Try Demo.",
   demoViewProvider: "View demo provider",
+  quickSearchTitle: "Quick Search",
+  quickSearchLead: "Search live listings by trade and location.",
+  quickSearchTradeLabel: "Trade or service",
+  quickSearchTradePlaceholder: "e.g. Plumber, Electrician, Builder",
+  quickSearchLocationLabel: "Suburb or postcode",
+  quickSearchLocationPlaceholder: "Enter your suburb or postcode",
+  quickSearchSubmit: "Find a Tradie",
+  areYouATradieTitle: "Are you a tradie?",
+  areYouATradieBody: "Join Uber Tradies and connect with customers looking for your skills.",
+  registerAsATradie: "Register as a Tradie",
 } as const;
 
 export type MoreMessageKey = keyof typeof moreEn;

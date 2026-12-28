@@ -72,6 +72,7 @@ export default async function TradiesPage({
   const availability = typeof params.availability === "string" ? params.availability : "";
   const minRating = typeof params.minRating === "string" ? Number(params.minRating) : 0;
   const q = typeof params.q === "string" ? params.q : "";
+  const suburb = typeof params.suburb === "string" ? params.suburb.trim() : "";
   const language = typeof params.language === "string" ? params.language : "";
   const workMode = typeof params.workMode === "string" ? params.workMode : "";
   const market = region ? marketForRegion(region) : undefined;
@@ -86,6 +87,7 @@ export default async function TradiesPage({
     availability: availability || undefined,
     minRating: Number.isFinite(minRating) ? minRating : 0,
     q: q || undefined,
+    suburb: suburb || undefined,
   });
 
   return (
@@ -142,6 +144,12 @@ export default async function TradiesPage({
             <T k="searchKeyword" />
           </span>
           <input className="input" name="q" defaultValue={q} />
+        </label>
+        <label className="field">
+          <span>
+            <T k="quickSearchLocationLabel" />
+          </span>
+          <input className="input" name="suburb" defaultValue={suburb} placeholder="" />
         </label>
         <label className="field">
           <span>

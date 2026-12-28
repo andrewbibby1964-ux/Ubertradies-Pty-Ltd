@@ -78,6 +78,7 @@ export async function listTradies(filters: {
   availability?: string;
   minRating?: number;
   q?: string;
+  suburb?: string;
   includeHidden?: boolean;
 }): Promise<TradieCard[]> {
   const clauses = ["1=1"];
@@ -156,9 +157,37 @@ export async function listTradies(filters: {
     params.push(filters.minRating);
     clauses.push(`p.rating_avg >= $${params.length}`);
   }
+  if (filters.suburb) {
+    params.push(`%${filters.suburb}%`);
+    clauses.push(`(
+      exists (
+        select 1 from tradie_service_areas aa
+        where aa.tradie_id = p.id
+          and (aa.suburb ilike $${params.length} or aa.region ilike $${params.length})
+      )
+      or exists (
+        select 1 from users suburb_user
+        where suburb_user.id = p.user_id
+          and suburb_user.suburb ilike $${params.length}
+      )
+    )`);
+  }
   if (filters.q) {
     params.push(`%${filters.q}%`);
-    clauses.push(`(p.business_name ilike $${params.length} or p.bio ilike $${params.length})`);
+    clauses.push(`(
+      p.business_name ilike $${params.length}
+      or p.bio ilike $${params.length}
+      or exists (
+        select 1 from tradie_service_areas aa
+        where aa.tradie_id = p.id
+          and (aa.suburb ilike $${params.length} or aa.region ilike $${params.length})
+      )
+      or exists (
+        select 1 from tradie_trades tt
+        where tt.tradie_id = p.id
+          and tt.trade_slug ilike $${params.length}
+      )
+    )`);
   }
 
   const rows = await sql<TradieCard>(

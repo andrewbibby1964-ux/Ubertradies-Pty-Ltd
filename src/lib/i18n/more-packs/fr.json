@@ -683,5 +683,15 @@
   "readinessMarketplaceNote": "Uber Tradies est une place de marché, pas un régulateur, un assureur, un employeur ni une autorité de licence. Cette liste est une aide privée de planification à utiliser avant de publier un travail, de demander un devis ou d’accepter un travail.",
   "readinessNextTitle": "Prêt à utiliser le marché en direct ?",
   "readinessNextBody": "Après ces contrôles, publiez un travail en direct ou parcourez les prestataires sur ubertradies.site. Une annonce, un devis ou une liste terminée n’est ni une licence, ni une police d’assurance, ni une garantie de travail.",
-  "demoOpenReadiness": "Ouvrir la liste de préparation"
+  "demoOpenReadiness": "Ouvrir la liste de préparation",
+  "quickSearchTitle": "Recherche rapide",
+  "quickSearchLead": "Recherchez les annonces en ligne par métier et par lieu.",
+  "quickSearchTradeLabel": "Métier ou service",
+  "quickSearchTradePlaceholder": "ex. plombier, électricien, constructeur",
+  "quickSearchLocationLabel": "Quartier ou code postal",
+  "quickSearchLocationPlaceholder": "Saisissez votre quartier ou code postal",
+  "quickSearchSubmit": "Trouver un artisan",
+  "areYouATradieTitle": "Vous êtes artisan ?",
+  "areYouATradieBody": "Rejoignez Uber Tradies et entrez en contact avec des clients qui recherchent vos compétences.",
+  "registerAsATradie": "S'inscrire comme artisan"
 }
