@@ -43,9 +43,11 @@ export default function TermsPage() {
           companies. It does not take a commission on the job.
         </p>
         <p>
-          Customers can post requests for lawful work, and providers offering a lawful skill, trade, profession, or
-          business can quote. Every user group is a client of {OPERATOR.legalName} and pays tiered platform fees and
-          credits through Stripe Checkout. {OFF_PLATFORM_SETTLEMENT_NOTICE} Illegal work must not be listed or requested.
+          Anyone can register their skills and services for free. Customers can post requests for lawful work for free,
+          including service requests, training inquiries, and tenders, and providers offering a lawful skill, trade,
+          profession, or business can quote. Every user group is a client of {OPERATOR.legalName}. Any applicable
+          platform fees and credits, such as provider lead fees and direct contact requests, are paid through Stripe
+          Checkout. {OFF_PLATFORM_SETTLEMENT_NOTICE} Illegal work must not be listed or requested.
         </p>
         <p>
           Providers remain responsible for their licences, registrations, insurance, quotes, and work. Customers remain

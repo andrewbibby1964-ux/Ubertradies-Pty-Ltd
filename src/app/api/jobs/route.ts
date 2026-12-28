@@ -165,7 +165,7 @@ export async function POST(request: Request) {
         { status: 402, headers: { "cache-control": "no-store" } },
       );
     }
-    const creditsRequired = sampleJob ? 0 : jobPostCredits(listingKind);
+    const creditsRequired = sampleJob ? 0 : jobPostCredits();
 
     try {
       const job = await withTransaction(async (query) => {

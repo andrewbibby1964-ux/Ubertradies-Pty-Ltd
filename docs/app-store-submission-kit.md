@@ -186,7 +186,7 @@ Payments and In-App Purchase
 • Job and service payments stay off-platform between the customer and the provider. UBERTRADIES PTY LTD does not collect those payments.
 • Platform fees and credit packs are paid to UBERTRADIES PTY LTD through Stripe Checkout.
 • Stripe Checkout opens in SFSafariViewController / the system browser. It is never loaded inside the embedded marketplace WebView.
-• Credits are used to post live jobs, unlock marketplace leads, or buy directory / advertising services that connect people for real-world work performed outside the app.
+• Posting live jobs is free. Credits are used to unlock marketplace leads, or buy directory / advertising services that connect people for real-world work performed outside the app.
 • The app does not sell digital magazines, music, video, game currency, or other digital content consumed only inside the app. In-App Purchase is therefore not used.
 
 Demo account (no password)

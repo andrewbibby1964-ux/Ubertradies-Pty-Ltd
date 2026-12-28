@@ -48,6 +48,10 @@ const nextConfig: NextConfig = {
         headers: staticCacheHeaders,
       },
       {
+        source: "/home-photos/:path*",
+        headers: staticCacheHeaders,
+      },
+      {
         source: "/:file(icon-192.png|icon-512.png|icon-512-maskable.png|apple-touch-icon.png|icon.svg|llms.txt)",
         headers: staticCacheHeaders,
       },

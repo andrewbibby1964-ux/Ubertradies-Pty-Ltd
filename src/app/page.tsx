@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { FourStepRoute } from "@/components/FourStepRoute";
 import { HomeCategoryCards } from "@/components/HomeCategoryCards";
+import { HomeFreeListings } from "@/components/HomeFreeListings";
 import { HomeHeroCopy } from "@/components/HomeHeroCopy";
+import { HomePhotoGallery } from "@/components/HomePhotos";
 import { JsonLd } from "@/components/JsonLd";
 import { LaunchRoadmap } from "@/components/LaunchRoadmap";
 import { PrelaunchBanner } from "@/components/PrelaunchBanner";
@@ -85,10 +87,12 @@ export default async function HomePage() {
   return (
     <div>
       <JsonLd data={homepageJsonLd()} />
-      <section className="shell pt-4 pb-8 sm:pt-8 lg:pt-10">
+      <section className="shell home-wide pt-4 pb-6 sm:pt-6">
         <HomeHeroCopy showTradieEntry={tradieViewer} />
       </section>
+      <HomeFreeListings role={user?.role} />
       <PrelaunchBanner showTradieCopy={tradieViewer} />
+      <HomePhotoGallery />
       <UponHighlight />
       {tradieViewer ? <TradieHomePricing /> : null}
       <section className="shell py-2">

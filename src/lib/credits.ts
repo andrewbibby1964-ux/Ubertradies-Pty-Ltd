@@ -179,8 +179,8 @@ export const FEE_TIERS = [
   {
     id: "customer",
     label: "Customers / Job Posters",
-    credits: 1,
-    unitAmount: 5,
+    credits: 0,
+    unitAmount: 0,
     action: "Post a live job",
   },
   {
@@ -202,13 +202,13 @@ export const FEE_TIERS = [
     label: "Educators, Trainers & RTOs",
     credits: 6,
     unitAmount: 30,
-    action: "Directory listing connection, or a training enquiry",
+    action: "Directory listing connection",
   },
   {
     id: "organisation",
     label: "Corporations, Institutions & Government Organisations",
-    credits: 10,
-    unitAmount: 50,
+    credits: 0,
+    unitAmount: 0,
     action: "Tender, institutional posting, or bulk workforce listing",
   },
 ] as const;
@@ -298,10 +298,8 @@ export function listingKindForTrade(trade: string, requested?: string | null): L
   return "job";
 }
 
-export function jobPostCredits(listingKind: ListingKind): number {
-  if (listingKind === "tender") return 10;
-  if (listingKind === "training") return 6;
-  return 1;
+export function jobPostCredits(): number {
+  return 0;
 }
 
 export function customerIntentFromSearch(value: string | null | undefined): "quote" | "service" | "contact" | null {

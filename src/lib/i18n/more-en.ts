@@ -752,7 +752,7 @@ export const moreEn = {
     "Find local trades, labour, training, and professional services in every city and region, or post international and cross-border work worldwide. Quotes use the job currency.",
   customerCreditsTitle: "Customer credits",
   customerCreditsLead:
-    "Buy credits to post a live job or request contact. Tradie lead packs, pay-per-lead rates, and advertising tools are available after you sign in as a tradie.",
+    "Post any job for free. Buy credits to request direct contact. Tradie lead packs, pay-per-lead rates, and advertising tools are available after you sign in as a tradie.",
   tradieSignInTitle: "Tradie sign in",
   tradieSignInLead: "Sign in as a tradie to view open job leads and quote the work you choose.",
   tradieJobsGateTitle: "Open job leads",

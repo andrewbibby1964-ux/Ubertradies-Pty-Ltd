@@ -8,6 +8,7 @@ import { CategoryOptions } from "@/components/CategoryOptions";
 import { PrivacyConsentField, privacyAcceptedFromForm } from "@/components/PrivacyConsentField";
 import { SpecialtyPicker } from "@/components/SpecialtyPicker";
 import { useI18n } from "@/components/I18nProvider";
+import { FREE_LISTING_COPY } from "@/lib/i18n/free-listings";
 import { LeadDeliveryFields } from "@/components/LeadDeliveryFields";
 import type { LeadDeliveryChannel } from "@/lib/lead-delivery";
 import { TRADES, URGENCY, countryForRegion, currencyForRegion, isActiveRegion, isTradeSlug } from "@/lib/constants";
@@ -33,7 +34,7 @@ type JobDraft = {
 };
 
 function NewJobForm() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -71,7 +72,7 @@ function NewJobForm() {
   const [deliveryEmail, setDeliveryEmail] = useState("");
   const currency = currencyForRegion(region);
   const resolvedKind = listingKindForTrade(trade, listingKind);
-  const creditsRequired = demo ? 0 : jobPostCredits(resolvedKind);
+  const creditsRequired = demo ? 0 : jobPostCredits();
   const contractRule = buildingContractForJob({
     trade,
     budgetMax: budgetMax ? Number(budgetMax) : null,
@@ -299,13 +300,14 @@ function NewJobForm() {
             </select>
           </label>
           <p className="muted text-sm">
-            {demo
-              ? t("demoJobsFree")
-              : t(creditsRequired === 1 ? "liveListingUses" : "liveListingUsesPlural", {
-                  credits: creditsRequired,
-                  balance: creditBalance ?? 0,
-                })}{" "}
-            <Link href="/payments">{t("buyCredits")}</Link>
+            {demo ? t("demoJobsFree") : FREE_LISTING_COPY[locale].post}
+            {intent === "contact" && !demo ? (
+              <>
+                {" "}
+                {FREE_LISTING_COPY[locale].contact}{" "}
+                <Link href="/payments">{t("buyCredits")}</Link>
+              </>
+            ) : null}
           </p>
           <label className="field">
             <span>{t("suburbSite")}</span>
