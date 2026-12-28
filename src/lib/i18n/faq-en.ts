@@ -9,7 +9,7 @@ export const faqEn = {
   faqJumpLabel: "Jump to a section",
   faqSectionCustomers: "For homeowners and customers",
   faqSectionProviders: "For tradies, professionals, medical, NDIS, and trainers",
-  faqSectionAbout: "About UBERTRADIES PTY LTD, legal review, and UPON",
+  faqSectionAbout: "About UBERTRADIES PTY LTD and UPON",
   faqCtaTitle: "Ready to take the next step?",
   faqCtaLead:
     "Post a job, list a lawful skill or business, check current fees, look up published benchmarks, or contact Uber Tradies.",
@@ -61,9 +61,6 @@ export const faqEn = {
   faqUponQ: "What is UPON (United People of Nations)?",
   faqUponA:
     "10% of all proceeds from Uber Tradies go to UPON (United People of Nations). UPON is a separate charity in formation and is not yet registered. UPON is completely unaffiliated with the United Nations in any way, shape, or form. The aim is to help people become self-sustainable in the same region where funds are raised. Details are on /upon.",
-  faqLegalReviewQ: "What is the legal review status of ubertradies.site?",
-  faqLegalReviewA:
-    "ubertradies.site is currently under Australian and international legal review by Paul Kennedy International Legal Consultancy Firm. Platform terms, policies, and features may be updated as part of this review.",
   faqContactQ: "How do I contact Uber Tradies?",
   faqContactA:
     "Call Administration on +61 420 112 731. Official email addresses are enquiries@ubertradies.org, help@ubertradies.org, support@ubertradies.org, admin@ubertradies.org, operations@ubertradies.org, and andybibby@ubertradies.org.",

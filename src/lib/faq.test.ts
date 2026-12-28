@@ -51,7 +51,7 @@ describe("FAQ page", () => {
     assert.match(faqBoard, /href="\/benchmarks"/);
     assert.match(faqBoard, /href="\/contact"/);
     assert.equal(FAQ_SECTIONS.length, 3);
-    assert.equal(FAQ_ITEMS.length, 16);
+    assert.equal(FAQ_ITEMS.length, 15);
     assert.equal(FAQ_ITEMS.some((item) => item.id === "readiness"), true);
     assert.match(faqBoard, /href="\/readiness"/);
 
@@ -99,7 +99,7 @@ describe("FAQ page", () => {
     assert.match(faqEn.faqLeadAlertsA, /Email, SMS, or Both/);
   });
 
-  it("keeps operator, UPON, legal review, and official contact facts exact", () => {
+  it("keeps operator, UPON, and official contact facts exact", () => {
     assert.match(faqEn.faqOperatorA, /UBERTRADIES PTY LTD/);
     assert.match(faqEn.faqOperatorA, /ABN 72 702 459 256/);
     assert.match(faqEn.faqOperatorA, /ACN 702 459 256/);
@@ -107,7 +107,10 @@ describe("FAQ page", () => {
     assert.match(faqEn.faqUponA, /UPON \(United People of Nations\)/);
     assert.match(faqEn.faqUponA, /not yet registered/);
     assert.match(faqEn.faqUponA, /completely unaffiliated with the United Nations in any way, shape, or form/);
-    assert.match(faqEn.faqLegalReviewA, /Paul Kennedy International Legal Consultancy Firm/);
+    assert.equal("faqLegalReviewQ" in faqEn, false);
+    assert.equal("faqLegalReviewA" in faqEn, false);
+    assert.doesNotMatch(faqEn.faqSectionAbout, /legal review/i);
+    assert.equal(FAQ_ITEMS.some((item) => item.id === "legal-review"), false);
     assert.match(faqEn.faqContactA, /\+61 420 112 731/);
     for (const email of [
       "enquiries@ubertradies.org",
@@ -139,7 +142,9 @@ describe("FAQ page", () => {
       assert.match(dictionary.faqYearlyPacksA, /A\$30 \+ GST/);
       assert.match(dictionary.faqYearlyPacksA, /A\$1,200 \+ GST/);
       assert.match(dictionary.faqOperatorA, /UBERTRADIES PTY LTD/);
-      assert.match(dictionary.faqLegalReviewA, /Paul Kennedy International Legal Consultancy Firm/);
+      assert.equal("faqLegalReviewA" in dictionary, false);
+      assert.match(dictionary.faqSectionAbout, /UBERTRADIES PTY LTD/);
+      assert.match(dictionary.faqSectionAbout, /UPON/);
       assert.match(dictionary.faqUponA, /UPON \(United People of Nations\)/);
       assert.doesNotMatch(dictionary.faqYearlyPacksA, /\/ month/);
     }
