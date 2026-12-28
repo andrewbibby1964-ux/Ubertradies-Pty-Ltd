@@ -77,16 +77,18 @@ describe("Credit packs and fee tiers", () => {
     assert.equal(advertisingAmountCents(), 132000);
   });
 
-  it("scales posting and unlock fees by participant tier", () => {
+  it("makes all job postings free and scales unlock fees by participant tier", () => {
+    assert.equal(jobPostCredits(), 0);
+    for (const id of ["customer", "organisation"]) {
+      const tier = FEE_TIERS.find((item) => item.id === id);
+      assert.equal(tier?.credits, 0);
+      assert.equal(tier?.unitAmount, 0);
+    }
     assert.equal(FEE_TIERS.length, 5);
-    assert.equal(jobPostCredits("job"), 1);
-    assert.equal(jobPostCredits("training"), 6);
-    assert.equal(jobPostCredits("tender"), 10);
     assert.equal(listingKindForTrade("plumbing"), "job");
     assert.equal(listingKindForTrade("teaching"), "training");
     assert.equal(listingKindForTrade("plumbing", "tender"), "tender");
     assert.equal(listingKindForTrade("plumbing", "service"), "service");
-    assert.equal(jobPostCredits("service"), 1);
     assert.equal(listingModelForTrades(["electrical"]), "trade");
     assert.equal(listingModelForTrades(["building"]), "trade");
     assert.equal(listingModelForTrades(["legal-services"]), "directory");

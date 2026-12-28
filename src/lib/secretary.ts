@@ -222,7 +222,7 @@ export function answerSecretary(question: string): SecretaryReply {
     if (/(post|job|request|quote|hire)/.test(text)) {
       return {
         answer:
-          "Sign in as a customer, buy a credit pack if the balance is low, then open Post a job or Request a quote. Describe the work, category, and location, then submit the form. Providers in any country can quote. Job payments stay off-platform.",
+          "Sign in as a customer, then open Post a job or Request a quote. Posting any job is free. Describe the work, category, and location, then submit the form. Providers in any country can quote. Job payments stay off-platform.",
         links: [LINKS.job, LINKS.credits, LINKS.how],
       };
     }

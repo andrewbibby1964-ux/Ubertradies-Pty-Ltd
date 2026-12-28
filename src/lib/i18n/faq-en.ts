@@ -21,7 +21,7 @@ export const faqEn = {
   faqCloseAll: "Close all answers",
   faqPostJobQ: "How does posting a job on ubertradies.site work?",
   faqPostJobA:
-    "Anyone in any country can post a job or service request on ubertradies.site. That includes local work in Sydney, the Central Coast, Newcastle, and the rest of Australia, plus Australia-wide, international, and worldwide requests. Sign in or register as a customer, choose the category and location, and post the lawful work you need. Posting a live job uses 1 credit. Matching providers can view the request and quote. Public job listings keep customer names and contact details private. Job and service payments stay between you and the provider. Uber Tradies does not take a commission on the job.",
+    "Anyone in any country can post a job or service request on ubertradies.site. That includes local work in Sydney, the Central Coast, Newcastle, and the rest of Australia, plus Australia-wide, international, and worldwide requests. Sign in or register as a customer, choose the category and location, and post the lawful work you need. Posting any job is free. Matching providers can view the request and quote. Public job listings keep customer names and contact details private. Job and service payments stay between you and the provider. Uber Tradies does not take a commission on the job.",
   faqQuotesUpdatesQ: "How do I receive quotes and job updates?",
   faqQuotesUpdatesA:
     "When you post a job, receive a quote, or the job status changes, you can choose Email, SMS, or Both. The details also stay on the job page. You can change this later on your profile or when you post a job. If a mobile number is needed for SMS, the site asks you to add one.",

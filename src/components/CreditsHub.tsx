@@ -15,6 +15,7 @@ import { OPERATOR } from "@/lib/entity";
 import { CurrencySelector } from "./CurrencySelector";
 import { useCurrency } from "./CurrencyProvider";
 import { useI18n } from "./I18nProvider";
+import { FREE_LISTING_COPY } from "@/lib/i18n/free-listings";
 
 type LedgerEntry = {
   id: string;
@@ -42,7 +43,7 @@ export function CreditsHub({
   webhookReady: boolean;
   customerOnly?: boolean;
 }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const { currency, formatAud, asOf } = useCurrency();
   const [data, setData] = useState<CreditsPayload | null>(null);
   const [error, setError] = useState("");
@@ -224,8 +225,14 @@ export function CreditsHub({
             <article key={tier.id} className="border border-[var(--line)] rounded-xl p-4">
               <p className="font-semibold">{feeTierLabel(tier.id, t)}</p>
               <p className="mt-1">
-                {tier.credits} ({formatAud(tier.unitAmount)}) ·{" "}
-                {feeTierAction(tier.id, t)}
+                {tier.credits === 0 ? (
+                  FREE_LISTING_COPY[locale].free
+                ) : (
+                  <>
+                    {tier.credits} ({formatAud(tier.unitAmount)})
+                  </>
+                )}{" "}
+                · {feeTierAction(tier.id, t)}
               </p>
             </article>
           ))}
@@ -343,7 +350,7 @@ function feeTierAction(id: FeeTierId, t: (key: MessageKey) => string) {
     case "professional":
       return t("directoryModel");
     case "educator":
-      return t("listingTraining");
+      return t("packLead");
     case "organisation":
       return t("listingTender");
     default: {
