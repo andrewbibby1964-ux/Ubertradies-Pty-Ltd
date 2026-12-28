@@ -82,7 +82,10 @@ describe("SEO metadata helpers", () => {
     assert.match(robotsSource, /PerplexityBot/);
     assert.match(robotsSource, /Bingbot/);
     assert.match(robotsSource, /Googlebot/);
+    assert.match(robotsSource, /Applebot/);
+    assert.match(robotsSource, /Applebot-Extended/);
     assert.match(robotsSource, /"\/llms.txt"/);
+    assert.match(robotsSource, /"\/_next\/"/);
     for (const path of ["/api/", "/dashboard", "/admin", "/pricing", "/credits", "/payments", "/benchmarks", "/advertise"]) {
       assert.match(robotsSource, new RegExp(`"${path}"`));
     }

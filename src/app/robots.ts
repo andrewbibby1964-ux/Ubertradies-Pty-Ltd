@@ -8,6 +8,8 @@ const PUBLIC_CRAWLERS = [
   "PerplexityBot",
   "Bingbot",
   "Googlebot",
+  "Applebot",
+  "Applebot-Extended",
 ] as const;
 
 const DISALLOW_PATHS = [
@@ -29,7 +31,7 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: PUBLIC_CRAWLERS.map((userAgent) => ({
       userAgent,
-      allow: ["/", "/llms.txt"],
+      allow: ["/", "/llms.txt", "/_next/"],
       disallow: [...DISALLOW_PATHS],
     })),
     sitemap: "https://ubertradies.site/sitemap.xml",
