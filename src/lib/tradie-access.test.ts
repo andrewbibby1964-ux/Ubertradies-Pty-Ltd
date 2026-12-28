@@ -15,6 +15,8 @@ import {
 
 const home = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
 const header = readFileSync(new URL("../components/SiteHeader.tsx", import.meta.url), "utf8");
+const brandMark = readFileSync(new URL("../components/BrandMark.tsx", import.meta.url), "utf8");
+const globalsCss = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
 const footer = readFileSync(new URL("../components/SiteFooter.tsx", import.meta.url), "utf8");
 const payments = readFileSync(new URL("../app/payments/page.tsx", import.meta.url), "utf8");
 const pricing = readFileSync(new URL("../app/pricing/page.tsx", import.meta.url), "utf8");
@@ -76,6 +78,16 @@ describe("Tradie pricing visibility", () => {
       en.easyHeroTitle,
       "Get the right work done by qualified, licensed, and insured tradies and professionals, at the right time.",
     );
+    assert.match(header, /homePage = pathname === "\/"/);
+    assert.match(header, /<BrandMark prominent=\{homePage\} \/>/);
+    assert.match(header, /homePage \? "text-xl sm:text-2xl" : "text-lg"/);
+    assert.match(header, /UBERTRADIES PTY LTD/);
+    assert.match(brandMark, /function GoldCrown/);
+    assert.match(brandMark, /<svg[\s\S]*className="brand-crown"/);
+    assert.match(brandMark, /prominent \? "h-12 w-12/);
+    assert.match(brandMark, /: "h-11 w-11"/);
+    assert.match(globalsCss, /\.brand-crown/);
+    assert.match(globalsCss, /overflow: visible/);
     for (const locale of LOCALES) {
       const dictionary = getDictionary(locale.code);
       assert.equal(typeof dictionary.easyHeroTitle, "string");

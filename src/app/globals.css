@@ -1153,3 +1153,41 @@ html[dir="rtl"] .home-photo-directional { transform: scaleX(-1); }
   .home-photo-card:hover,
   .home-photo-card:hover .home-photo-card-image img { transform: none; }
 }
+
+.site-header-home {
+  overflow: visible;
+}
+
+.brand-lockup {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.brand-lockup-home {
+  padding-top: 0.55rem;
+}
+
+.brand-crown {
+  position: absolute;
+  left: 50%;
+  top: 0.55rem;
+  z-index: 1;
+  width: 1.35rem;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  transform: translate(-50%, -78%);
+}
+
+@media (min-width: 640px) {
+  .brand-lockup-home {
+    padding-top: 0.7rem;
+  }
+
+  .brand-crown {
+    top: 0.7rem;
+    width: 1.6rem;
+  }
+}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AUTH_CHANGED_EVENT, DEMO_SWITCHED_EVENT } from "@/lib/auth-events";
+import { BrandMark } from "./BrandMark";
 import { CurrencySelector } from "./CurrencySelector";
 import { DemoSwitcher } from "./DemoSwitcher";
 import { LanguageSelector } from "./LanguageSelector";
@@ -19,6 +20,7 @@ type HeaderUser = {
 export function SiteHeader() {
   const pathname = usePathname();
   const { t } = useI18n();
+  const homePage = pathname === "/";
   const authPage = pathname === "/login" || pathname === "/register";
   const [user, setUser] = useState<HeaderUser | null>(null);
   const [operator, setOperator] = useState(false);
@@ -72,15 +74,13 @@ export function SiteHeader() {
   ];
 
   return (
-    <header className="border-b border-[var(--line)] bg-[rgba(255,253,249,0.92)] backdrop-blur sticky top-0 z-30">
-      <div className={`shell flex flex-col ${authPage ? "py-2 gap-2" : "py-2 gap-2 sm:py-3 sm:gap-3"}`}>
+    <header className={`border-b border-[var(--line)] bg-[rgba(255,253,249,0.92)] backdrop-blur sticky top-0 z-30${homePage ? " site-header-home" : ""}`}>
+      <div className={`shell flex flex-col ${authPage ? "py-2 gap-2" : homePage ? "pt-3 pb-2 gap-2 sm:pt-4 sm:pb-3 sm:gap-3" : "py-2 gap-2 sm:py-3 sm:gap-3"}`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <Link href="/" className="flex min-w-0 items-center gap-2 no-underline">
-            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--ink)] text-[var(--copper)] font-bold">
-              UT
-            </span>
+          <Link href="/" className="flex min-w-0 items-center gap-2 no-underline sm:gap-2.5">
+            <BrandMark prominent={homePage} />
             <span className="min-w-0">
-              <span className="display block text-lg leading-none">Uber Tradies</span>
+              <span className={`display block leading-none ${homePage ? "text-xl sm:text-2xl" : "text-lg"}`}>Uber Tradies</span>
               <span className="hidden text-xs muted sm:inline">UBERTRADIES PTY LTD</span>
             </span>
           </Link>
