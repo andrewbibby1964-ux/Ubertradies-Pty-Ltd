@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { LOCALES } from "./i18n/locales.ts";
 import { en, getDictionary } from "./i18n/dictionaries.ts";
-import { homeQuickSearchTarget } from "./home-quick-search.ts";
+import { homeQuickSearchTarget, resolveQuickSearchLocation } from "./home-quick-search.ts";
 
 const home = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
 const search = readFileSync(new URL("../components/HomeQuickSearch.tsx", import.meta.url), "utf8");
@@ -17,6 +17,11 @@ describe("Homepage quick search", () => {
     assert.equal(homeQuickSearchTarget({ trade: "Builder", location: "2150" }).href, "/tradies?trade=building&region=Sydney&suburb=Parramatta");
     assert.equal(homeQuickSearchTarget({}).href, "/tradies");
     assert.equal(homeQuickSearchTarget({ trade: "custom kiln repair", location: "Byron Bay" }).href, "/tradies?suburb=Byron+Bay&q=custom+kiln+repair");
+    assert.equal(homeQuickSearchTarget({ location: "Londres" }).href, "/tradies?region=London");
+    assert.equal(homeQuickSearchTarget({ location: "NYC" }).href, "/tradies?region=New+York");
+    assert.equal(homeQuickSearchTarget({ location: "悉尼" }).href, "/tradies?region=Sydney");
+    assert.deepEqual(resolveQuickSearchLocation("2150"), { suburb: "Parramatta", region: "Sydney" });
+    assert.deepEqual(resolveQuickSearchLocation("Londres"), { suburb: "", region: "London" });
   });
 
   it("places the quick search and tradie callout on the homepage without changing the approved H1", () => {
@@ -37,6 +42,7 @@ describe("Homepage quick search", () => {
     assert.equal(en.registerAsATradie, "Register as a Tradie");
     assert.equal(en.areYouATradieBody, "Join Uber Tradies and connect with customers looking for your skills.");
     assert.match(tradies, /suburb/);
+    assert.match(tradies, /resolveQuickSearchLocation/);
   });
 
   it("localizes quick-search labels, placeholders, and buttons in every language", () => {

@@ -128,7 +128,7 @@ function resolveTradeSlug(raw: string): string {
   return "";
 }
 
-function resolveLocation(raw: string): { region: string; suburb: string } {
+export function resolveQuickSearchLocation(raw: string): { region: string; suburb: string } {
   const value = raw.trim();
   if (!value) return { region: "", suburb: "" };
   const postcode = value.replace(/\s+/g, "");
@@ -141,10 +141,9 @@ function resolveLocation(raw: string): { region: string; suburb: string } {
   const market = MARKETS.find((item) => foldUtterance(item.region) === folded);
   if (market) return { region: market.region, suburb: "" };
   const extracted = extractLocation(value);
-  if (extracted && foldUtterance(extracted) === folded) return { region: extracted, suburb: "" };
+  if (extracted) return { region: extracted, suburb: "" };
   const mappedRegion = SUBURB_REGIONS[folded];
   if (mappedRegion) return { region: mappedRegion, suburb: titled };
-  if (extracted) return { region: extracted, suburb: titled === extracted ? "" : titled };
   return { region: "", suburb: titled };
 }
 
@@ -152,7 +151,7 @@ export function homeQuickSearchTarget(input: HomeQuickSearchInput): HomeQuickSea
   const tradeText = (input.trade ?? "").trim();
   const locationText = (input.location ?? "").trim();
   const trade = resolveTradeSlug(tradeText);
-  const location = resolveLocation(locationText);
+  const location = resolveQuickSearchLocation(locationText);
   const q = trade ? "" : tradeText;
   const params = new URLSearchParams();
   if (trade) params.set("trade", trade);

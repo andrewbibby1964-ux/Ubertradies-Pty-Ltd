@@ -23,6 +23,7 @@ import {
   stateName,
   tradeName,
 } from "@/lib/constants";
+import { resolveQuickSearchLocation } from "@/lib/home-quick-search";
 import { listTradies } from "@/lib/queries";
 import { pageMetadata, tradiesDirectoryCopy, tradiesDirectoryPath } from "@/lib/seo";
 import { SEO_REGION_LANDINGS, SEO_TRADE_LANDINGS, seoRegionPath, seoTradePath } from "@/lib/seo-landings";
@@ -73,21 +74,24 @@ export default async function TradiesPage({
   const minRating = typeof params.minRating === "string" ? Number(params.minRating) : 0;
   const q = typeof params.q === "string" ? params.q : "";
   const suburb = typeof params.suburb === "string" ? params.suburb.trim() : "";
+  const resolvedLocation = resolveQuickSearchLocation(suburb);
   const language = typeof params.language === "string" ? params.language : "";
   const workMode = typeof params.workMode === "string" ? params.workMode : "";
-  const market = region ? marketForRegion(region) : undefined;
+  const regionFilter = region || resolvedLocation.region;
+  const suburbFilter = resolvedLocation.region && !resolvedLocation.suburb ? "" : suburb;
+  const market = regionFilter ? marketForRegion(regionFilter) : undefined;
   const stateRegions = state ? regionsForState(state) : [];
   const tradies = await listTradies({
     trade: trade || undefined,
-    region: region || undefined,
-    regions: region || country ? undefined : stateRegions.length > 0 ? stateRegions : undefined,
+    region: regionFilter || undefined,
+    regions: regionFilter || country ? undefined : stateRegions.length > 0 ? stateRegions : undefined,
     country: country || undefined,
     language: language || undefined,
     workMode: workMode || undefined,
     availability: availability || undefined,
     minRating: Number.isFinite(minRating) ? minRating : 0,
     q: q || undefined,
-    suburb: suburb || undefined,
+    suburb: suburbFilter || undefined,
   });
 
   return (
@@ -119,21 +123,21 @@ export default async function TradiesPage({
           </Link>
         ))}
       </div>
-      {region && market ? (
+      {regionFilter && market ? (
         <p className="notice mt-4">
           <T
-            k={isActiveRegion(region) ? "listingOpenNotice" : "listingHeldNotice"}
-            vars={{ region, country: market.country, currency: market.currency }}
+            k={isActiveRegion(regionFilter) ? "listingOpenNotice" : "listingHeldNotice"}
+            vars={{ region: regionFilter, country: market.country, currency: market.currency }}
           />
         </p>
       ) : null}
-      {!region && country ? (
+      {!regionFilter && country ? (
         <p className="notice mt-4">
           <T k="showingCountryListings" vars={{ country }} />
           {country === "New Zealand" ? <T k="showingNzLicenceNote" /> : null}
         </p>
       ) : null}
-      {!region && country !== "New Zealand" && state ? (
+      {!regionFilter && country !== "New Zealand" && state ? (
         <p className="notice mt-4">
           <T k="showingStateListings" vars={{ state: stateName(state), code: state }} />
         </p>
@@ -195,7 +199,7 @@ export default async function TradiesPage({
           <span>
             <T k="region" />
           </span>
-          <select className="input" name="region" defaultValue={region}>
+          <select className="input" name="region" defaultValue={regionFilter}>
             <RegionOptions includeAll />
           </select>
         </label>

@@ -2,6 +2,7 @@ import { canReceivePriorityLead } from "./credits";
 import { hasLeadCreditPack } from "./credit-ledger";
 import { sql, sqlOne } from "./db";
 import { coversJobLocation } from "./geo";
+import { resolveQuickSearchLocation } from "./home-quick-search";
 import type {
   ClientProfile,
   Job,
@@ -158,19 +159,42 @@ export async function listTradies(filters: {
     clauses.push(`p.rating_avg >= $${params.length}`);
   }
   if (filters.suburb) {
-    params.push(`%${filters.suburb}%`);
-    clauses.push(`(
-      exists (
-        select 1 from tradie_service_areas aa
-        where aa.tradie_id = p.id
-          and (aa.suburb ilike $${params.length} or aa.region ilike $${params.length})
-      )
-      or exists (
-        select 1 from users suburb_user
-        where suburb_user.id = p.user_id
-          and suburb_user.suburb ilike $${params.length}
-      )
-    )`);
+    const resolvedLocation = resolveQuickSearchLocation(filters.suburb);
+    const suburbNeedle = resolvedLocation.suburb || filters.suburb;
+    params.push(`%${suburbNeedle}%`);
+    const suburbParam = params.length;
+    if (resolvedLocation.region) {
+      params.push(resolvedLocation.region);
+      clauses.push(`(
+        exists (
+          select 1 from tradie_service_areas aa
+          where aa.tradie_id = p.id
+            and (
+              aa.suburb ilike $${suburbParam}
+              or aa.region ilike $${suburbParam}
+              or aa.region = $${params.length}
+            )
+        )
+        or exists (
+          select 1 from users suburb_user
+          where suburb_user.id = p.user_id
+            and suburb_user.suburb ilike $${suburbParam}
+        )
+      )`);
+    } else {
+      clauses.push(`(
+        exists (
+          select 1 from tradie_service_areas aa
+          where aa.tradie_id = p.id
+            and (aa.suburb ilike $${suburbParam} or aa.region ilike $${suburbParam})
+        )
+        or exists (
+          select 1 from users suburb_user
+          where suburb_user.id = p.user_id
+            and suburb_user.suburb ilike $${suburbParam}
+        )
+      )`);
+    }
   }
   if (filters.q) {
     params.push(`%${filters.q}%`);
