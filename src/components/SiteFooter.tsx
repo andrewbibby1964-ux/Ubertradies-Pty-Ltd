@@ -56,6 +56,14 @@ export function SiteFooter() {
         </div>
         <nav className="footer-nav text-sm grid gap-2" aria-label="Footer">
           <Link href="/tradies">{t("navFindProviders")}</Link>
+          <Link href="/find-a-tradie">{t("audienceFindTradie")}</Link>
+          <Link href="/find-a-contractor">{t("audienceFindContractor")}</Link>
+          <Link href="/find-work">{t("audienceFindWork")}</Link>
+          <Link href="/post-a-job">{t("audiencePostJob")}</Link>
+          <Link href="/register-your-business">{t("audienceRegisterBusiness")}</Link>
+          <Link href="/professional-services">{t("audienceProfessional")}</Link>
+          <Link href="/training-and-skills">{t("audienceTraining")}</Link>
+          <Link href="/international-marketplace">{t("audienceInternational")}</Link>
           {tradieViewer ? <Link href="/tradie/jobs">{t("openJobs")}</Link> : null}
           <Link href="/markets">{t("navMarkets")}</Link>
           <Link href="/categories">{t("footerDirectory")}</Link>

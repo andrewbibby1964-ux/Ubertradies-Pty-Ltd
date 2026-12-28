@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FourStepRoute } from "@/components/FourStepRoute";
+import { HomeAudienceGuides } from "@/components/HomeAudienceGuides";
 import { HomeCategoryCards } from "@/components/HomeCategoryCards";
 import { HomeFreeListings } from "@/components/HomeFreeListings";
 import { HomeHeroCopy } from "@/components/HomeHeroCopy";
@@ -91,6 +92,7 @@ export default async function HomePage() {
         <HomeHeroCopy showTradieEntry={tradieViewer} />
       </section>
       <HomeFreeListings role={user?.role} />
+      <HomeAudienceGuides />
       <PrelaunchBanner showTradieCopy={tradieViewer} />
       <HomePhotoGallery />
       <UponHighlight />

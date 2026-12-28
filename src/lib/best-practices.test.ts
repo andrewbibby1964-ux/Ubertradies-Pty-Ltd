@@ -29,8 +29,14 @@ describe("Worldwide best-practice surfaces", () => {
       "/tradies",
       "/jobs/new",
       "/register",
-      "/payments",
-      "/benchmarks",
+      "/find-a-tradie",
+      "/find-a-contractor",
+      "/find-work",
+      "/post-a-job",
+      "/register-your-business",
+      "/professional-services",
+      "/training-and-skills",
+      "/international-marketplace",
       "/contact",
       "/recommendations",
       "/privacy",
@@ -40,6 +46,9 @@ describe("Worldwide best-practice surfaces", () => {
       "/upon",
     ]) {
       assert.equal(PUBLIC_SITEMAP_PATHS.includes(path as (typeof PUBLIC_SITEMAP_PATHS)[number]), true, path);
+    }
+    for (const path of ["/payments", "/benchmarks", "/advertise"]) {
+      assert.equal(PUBLIC_SITEMAP_PATHS.includes(path as (typeof PUBLIC_SITEMAP_PATHS)[number]), false, path);
     }
   });
 

@@ -75,7 +75,23 @@ describe("AI search and crawler signals", () => {
     for (const email of Object.values(OPERATOR.emails)) {
       assert.match(llms, new RegExp(email.replace(".", "\\.")));
     }
-    for (const path of ["/", "/faq", "/readiness", "/recommendations", "/privacy", "/terms", "/sitemap.xml"]) {
+    for (const path of [
+      "/",
+      "/faq",
+      "/readiness",
+      "/recommendations",
+      "/privacy",
+      "/terms",
+      "/sitemap.xml",
+      "/find-a-tradie",
+      "/find-a-contractor",
+      "/find-work",
+      "/post-a-job",
+      "/register-your-business",
+      "/professional-services",
+      "/training-and-skills",
+      "/international-marketplace",
+    ]) {
       const url = path === "/" ? "https://ubertradies.site/" : `https://ubertradies.site${path}`;
       assert.match(llms, new RegExp(url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
     }
