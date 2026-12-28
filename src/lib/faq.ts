@@ -32,7 +32,6 @@ export const FAQ_SECTIONS = [
     items: [
       { id: "operator", questionKey: "faqOperatorQ", answerKey: "faqOperatorA" },
       { id: "upon", questionKey: "faqUponQ", answerKey: "faqUponA" },
-      { id: "legal-review", questionKey: "faqLegalReviewQ", answerKey: "faqLegalReviewA" },
       { id: "contact", questionKey: "faqContactQ", answerKey: "faqContactA" },
     ],
   },

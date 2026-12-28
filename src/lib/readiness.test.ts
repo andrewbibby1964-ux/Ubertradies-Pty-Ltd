@@ -39,7 +39,7 @@ describe("Readiness Checklist", () => {
     assert.match(readinessPage, /id="clarity"/);
     assert.match(readinessPage, /claritySafety/);
     assert.match(readinessPage, /readinessMarketplaceNote/);
-    assert.match(readinessPage, /LegalReviewPageNotice/);
+    assert.doesNotMatch(readinessPage, /LegalReviewPageNotice/);
     assert.match(readinessPage, /uponTrustNote/);
     assert.doesNotMatch(readinessPage, /information-only|no active matching|no payment collection|ubertradies\.online/i);
     assert.equal(PUBLIC_SITEMAP_PATHS.includes("/readiness"), true);

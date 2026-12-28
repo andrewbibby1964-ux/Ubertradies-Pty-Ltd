@@ -706,10 +706,6 @@ export const moreEn = {
   couldNotLoadJobs: "Could not load open jobs.",
   loadingOpenJobs: "Loading open jobs…",
   browseOpenJobs: "Browse open jobs",
-  legalReviewStatus:
-    "Currently under Australian and international legal review by Paul Kennedy International Legal Consultancy Firm",
-  legalReviewNotice:
-    "Notice: ubertradies.site is currently under Australian and international legal review by Paul Kennedy International Legal Consultancy Firm. Platform terms, policies, and features may be updated as part of this review.",
   verifySectionTitle: "What Uber Tradies Can & Cannot Verify",
   verifySectionLead:
     "Uber Tradies can review operator documents and publicly searchable registers. Customers must still verify live cover, identity, and current suitability before hiring.",

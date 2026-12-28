@@ -24,7 +24,6 @@ const footer = readFileSync(new URL("../components/SiteFooter.tsx", import.meta.
 const terms = readFileSync(new URL("../app/terms/page.tsx", import.meta.url), "utf8");
 const privacy = readFileSync(new URL("../components/PrivacyPolicyBody.tsx", import.meta.url), "utf8");
 const readiness = readFileSync(new URL("../app/readiness/page.tsx", import.meta.url), "utf8");
-const legalReviewNotice = readFileSync(new URL("../components/LegalReviewNotice.tsx", import.meta.url), "utf8");
 const tradies = readFileSync(new URL("../app/tradies/page.tsx", import.meta.url), "utf8");
 const verifyScope = readFileSync(new URL("../components/VerifyScopeNotice.tsx", import.meta.url), "utf8");
 const stripeSource = readFileSync(new URL("./stripe.ts", import.meta.url), "utf8");
@@ -176,8 +175,6 @@ describe("Compliance, pricing, and language coverage", () => {
       "payPerLeadGuideNote",
       "leadPackBuyerDiscountNote",
       "payPerLeadGuidePackRate",
-      "legalReviewStatus",
-      "legalReviewNotice",
       "verifySectionTitle",
       "verifySectionLead",
       "verifyCanTitle",
@@ -218,23 +215,23 @@ describe("Compliance, pricing, and language coverage", () => {
     }
   });
 
-  it("publishes a site-wide legal review notice on the banner, footer, and legal pages", () => {
-    assert.match(moreEn.legalReviewStatus, /Australian and international legal review by Paul Kennedy International Legal Consultancy Firm/);
-    assert.match(moreEn.legalReviewNotice, /ubertradies\.site is currently under Australian and international legal review by Paul Kennedy International Legal Consultancy Firm/);
+  it("does not claim the site is currently under legal review", () => {
+    assert.equal("legalReviewStatus" in moreEn, false);
+    assert.equal("legalReviewNotice" in moreEn, false);
     for (const locale of LOCALES) {
       const dictionary = getDictionary(locale.code);
-      assert.match(dictionary.legalReviewStatus, /Paul Kennedy International Legal Consultancy Firm/);
-      assert.match(dictionary.legalReviewNotice, /Paul Kennedy International Legal Consultancy Firm/);
-      assert.match(dictionary.legalReviewNotice, /ubertradies\.site/);
+      assert.equal("legalReviewStatus" in dictionary, false);
+      assert.equal("legalReviewNotice" in dictionary, false);
+      assert.doesNotMatch(JSON.stringify(dictionary), /currently under.{0,80}legal review/i);
+      assert.doesNotMatch(JSON.stringify(dictionary), /under Australian and international legal review/i);
     }
-    assert.match(layout, /LegalReviewNotice/);
-    assert.match(layout, /<ContactBar \/>[\s\S]*<LegalReviewNotice \/>[\s\S]*<SiteHeader \/>/);
-    assert.match(legalReviewNotice, /role="status"/);
-    assert.match(legalReviewNotice, /role="note"/);
-    assert.match(footer, /legalReviewStatus/);
-    assert.match(terms, /LegalReviewPageNotice/);
-    assert.match(privacy, /LegalReviewPageNotice/);
-    assert.match(readiness, /LegalReviewPageNotice/);
+    assert.doesNotMatch(layout, /LegalReviewNotice/);
+    assert.match(layout, /<ContactBar \/>[\s\S]*<SiteHeader \/>/);
+    assert.doesNotMatch(footer, /legalReviewStatus|legal-review-footer/);
+    assert.doesNotMatch(terms, /LegalReviewPageNotice/);
+    assert.doesNotMatch(privacy, /LegalReviewPageNotice/);
+    assert.doesNotMatch(readiness, /LegalReviewPageNotice/);
+    assert.doesNotMatch(llms, /currently under.{0,80}legal review/i);
   });
 
   it("publishes what Uber Tradies can and cannot verify on safety and related pages", () => {
