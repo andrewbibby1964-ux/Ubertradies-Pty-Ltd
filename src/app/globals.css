@@ -1166,28 +1166,28 @@ html[dir="rtl"] .home-photo-directional { transform: scaleX(-1); }
 }
 
 .brand-lockup-home {
-  padding-top: 0.55rem;
+  padding-top: 0.9rem;
 }
 
 .brand-crown {
   position: absolute;
   left: 50%;
-  top: 0.55rem;
+  top: 0.9rem;
   z-index: 1;
-  width: 1.35rem;
+  width: 1.4rem;
   height: auto;
   overflow: visible;
   pointer-events: none;
-  transform: translate(-50%, -78%);
+  transform: translate(-50%, -70%);
 }
 
 @media (min-width: 640px) {
   .brand-lockup-home {
-    padding-top: 0.7rem;
+    padding-top: 1.05rem;
   }
 
   .brand-crown {
-    top: 0.7rem;
-    width: 1.6rem;
+    top: 1.05rem;
+    width: 1.65rem;
   }
 }
