@@ -877,6 +877,10 @@ body.has-privacy-notice main {
 }
 
 /* Homepage photography */
+.shell.home-wide {
+  width: min(1280px, calc(100% - 2rem));
+}
+
 .home-hero {
   background: var(--forest-deep);
   color: #fffdf9;
@@ -1101,9 +1105,12 @@ html[dir="rtl"] .home-photo-directional { transform: scaleX(-1); }
 }
 
 @media (max-width: 639px) {
-  .home-photos-caption { flex-basis: 6rem; }
-  .home-photos-find,
-  .home-photos-caption .home-photo-arrow { display: none; }
+  .home-photos-bar {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+  .home-photos-controls { justify-content: flex-end; }
   .home-hero-lead { font-size: 1rem; line-height: 1.65rem; }
 }
 
@@ -1128,7 +1135,7 @@ html[dir="rtl"] .home-photo-directional { transform: scaleX(-1); }
   }
   .home-hero-title {
     padding: 0;
-    font-size: 2.65rem;
+    font-size: 2.35rem;
     line-height: 1.12;
     letter-spacing: -0.02em;
   }

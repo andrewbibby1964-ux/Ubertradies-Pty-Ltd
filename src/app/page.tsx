@@ -86,7 +86,7 @@ export default async function HomePage() {
   return (
     <div>
       <JsonLd data={homepageJsonLd()} />
-      <section className="shell pt-4 pb-6 sm:pt-6">
+      <section className="shell home-wide pt-4 pb-6 sm:pt-6">
         <HomeHeroCopy showTradieEntry={tradieViewer} />
       </section>
       <PrelaunchBanner showTradieCopy={tradieViewer} />
