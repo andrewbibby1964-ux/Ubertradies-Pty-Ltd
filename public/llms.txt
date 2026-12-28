@@ -65,6 +65,14 @@ Job and service settlements stay off-platform between the parties. Uber Tradies 
 ## Key public pages
 
 - Home: https://ubertradies.site/
+- Find a Tradie: https://ubertradies.site/find-a-tradie — Homeowners can find qualified, licensed, and insured tradies, register for free, or post a job for free.
+- Find a Contractor: https://ubertradies.site/find-a-contractor — Businesses can find contractors for commercial projects and post a job for free.
+- Find Work: https://ubertradies.site/find-work — Tradespeople and service providers can register for free, find work, and connect with customers.
+- Post a Job: https://ubertradies.site/post-a-job — Customers can post a job for free and compare quotes from registered providers.
+- Register Your Business: https://ubertradies.site/register-your-business — Service providers and trade businesses can register for free and list lawful services.
+- Professional Services: https://ubertradies.site/professional-services — Architects, engineers, certifiers, designers, and legal or finance partners can list or find professional services.
+- Training and Skills: https://ubertradies.site/training-and-skills — Learners, apprentices, people upskilling, and training providers can find skills pathways and training work.
+- International Marketplace: https://ubertradies.site/international-marketplace — Worldwide services in 24 languages, starting in Australia across NSW, Queensland, and Victoria, with New Zealand, the United Kingdom, and the United States labelled as proposed expansion markets.
 - Frequently asked questions: https://ubertradies.site/faq
 - Readiness Checklist: https://ubertradies.site/readiness
 - Recommendations: https://ubertradies.site/recommendations

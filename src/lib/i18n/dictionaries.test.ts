@@ -74,6 +74,10 @@ describe("Full-site dictionaries", () => {
       assert.notEqual(dictionary.offlineLead, en.offlineLead);
       assert.notEqual(dictionary.offlineRetry, en.offlineRetry);
       assert.notEqual(dictionary.offlineHome, en.offlineHome);
+      assert.notEqual(dictionary.homePositioningLine, en.homePositioningLine);
+      assert.notEqual(dictionary.homeValueRegister, en.homeValueRegister);
+      assert.notEqual(dictionary.findTradieTitle, en.findTradieTitle);
+      assert.notEqual(dictionary.internationalTitle, en.internationalTitle);
     }
   });
 

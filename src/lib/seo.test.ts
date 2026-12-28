@@ -54,9 +54,16 @@ describe("SEO metadata helpers", () => {
     assert.match(seoSource, /"\/recommendations"/);
     assert.match(seoSource, /"\/jobs\/new"/);
     assert.match(seoSource, /"\/register"/);
-    assert.match(seoSource, /"\/payments"/);
-    assert.match(seoSource, /"\/benchmarks"/);
+    assert.match(seoSource, /"\/find-a-tradie"/);
+    assert.match(seoSource, /"\/international-marketplace"/);
     assert.match(seoSource, /"\/privacy"/);
+    const publicSitemapSlice = seoSource.slice(
+      seoSource.indexOf("PUBLIC_SITEMAP_PATHS"),
+      seoSource.indexOf("EXCLUDED_SITEMAP_PATHS"),
+    );
+    for (const path of ["/payments", "/benchmarks", "/advertise"]) {
+      assert.doesNotMatch(publicSitemapSlice, new RegExp(`"${path}"`));
+    }
     assert.match(seoSource, /"\/terms"/);
     assert.match(seoSource, /"\/upon"/);
     for (const path of ["/login", "/launch-status"]) {

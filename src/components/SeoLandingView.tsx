@@ -66,6 +66,9 @@ export function TradeLandingView({ landing, jsonLd }: { landing: SeoTradeLanding
         <LandingName nameKey={nameKey} fallback={landing.name} />
       </h1>
       <p className="muted mt-3 max-w-3xl leading-7">{landing.summary}</p>
+      <p className="muted mt-2 max-w-3xl leading-7">
+        <T k="tradeLocationNote" />
+      </p>
       {landing.catalogSlug ? (
         <p className="mt-2">
           <TradeLabel slug={landing.catalogSlug} fallback={landing.name} />
@@ -81,6 +84,9 @@ export function TradeLandingView({ landing, jsonLd }: { landing: SeoTradeLanding
         <Link href={landing.browsePath} className="btn btn-ghost">
           <T k="browseListings" />
         </Link>
+        <Link href="/find-a-tradie" className="btn btn-ghost">
+          <T k="audienceFindTradie" />
+        </Link>
       </div>
       <section className="card p-6 mt-8">
         <h2 className="text-2xl">
@@ -88,6 +94,9 @@ export function TradeLandingView({ landing, jsonLd }: { landing: SeoTradeLanding
         </h2>
         <p className="mt-3 leading-7">
           <T k="seoHowBody" />
+        </p>
+        <p className="muted mt-3 leading-7">
+          <T k="tradeLocationNote" />
         </p>
         <p className="muted mt-3 leading-7">
           <T k="seoWorldwideNote" />
@@ -150,6 +159,9 @@ export function RegionLandingView({ landing, jsonLd }: { landing: SeoRegionLandi
         <LandingName nameKey={nameKey} fallback={landing.name} />
       </h1>
       <p className="muted mt-3 max-w-3xl leading-7">{landing.summary}</p>
+      <p className="muted mt-2 max-w-3xl leading-7">
+        <T k="tradeLocationNote" />
+      </p>
       <div className="mt-6 flex flex-wrap gap-3">
         <Link href={jobPostPath({ region: landing.jobRegion })} className="btn btn-primary">
           <T k="postJob" />

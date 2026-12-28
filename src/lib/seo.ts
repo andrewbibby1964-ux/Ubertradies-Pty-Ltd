@@ -8,7 +8,7 @@ import { FAQ_ITEMS, faqItemsForViewer } from "./faq";
 
 export const SITE_URL = "https://ubertradies.site";
 export const SITE_NAME = "Uber Tradies";
-export const SITE_LAST_MODIFIED = "2026-12-26";
+export const SITE_LAST_MODIFIED = "2026-12-28";
 
 export const HOME_TITLE =
   "Uber Tradies — local and international marketplace for trades, labour, training and professional services";
@@ -53,7 +53,6 @@ export const PUBLIC_SITEMAP_PATHS = [
   "/tradies",
   "/jobs",
   "/categories",
-  "/advertise",
   "/promote",
   "/trades",
   "/regions",
@@ -61,8 +60,14 @@ export const PUBLIC_SITEMAP_PATHS = [
   "/faq",
   "/markets",
   "/jobs/new",
-  "/payments",
-  "/benchmarks",
+  "/find-a-tradie",
+  "/find-a-contractor",
+  "/find-work",
+  "/post-a-job",
+  "/register-your-business",
+  "/professional-services",
+  "/training-and-skills",
+  "/international-marketplace",
   "/pathways",
   "/safety",
   "/readiness",
@@ -90,13 +95,18 @@ export const SITEMAP_PRIORITIES: Record<(typeof PUBLIC_SITEMAP_PATHS)[number], n
   "/contact": 0.8,
   "/categories": 0.8,
   "/markets": 0.75,
-  "/payments": 0.75,
-  "/benchmarks": 0.85,
+  "/find-a-tradie": 0.9,
+  "/find-a-contractor": 0.88,
+  "/find-work": 0.88,
+  "/post-a-job": 0.9,
+  "/register-your-business": 0.88,
+  "/professional-services": 0.85,
+  "/training-and-skills": 0.85,
+  "/international-marketplace": 0.85,
   "/pathways": 0.7,
   "/safety": 0.7,
   "/readiness": 0.7,
   "/recommendations": 0.7,
-  "/advertise": 0.65,
   "/promote": 0.7,
   "/trades": 0.8,
   "/regions": 0.8,
@@ -117,6 +127,11 @@ export const EXCLUDED_SITEMAP_PATHS = [
   "/admin",
   "/customer/profile",
   "/offline",
+  "/payments",
+  "/benchmarks",
+  "/advertise",
+  "/pricing",
+  "/credits",
 ] as const;
 
 export type TradiesDirectoryFilters = {

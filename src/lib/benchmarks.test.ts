@@ -102,7 +102,7 @@ describe("Australian tradie benchmarks hub", () => {
   });
 
   it("publishes /benchmarks with JSON-LD, sitemap, navigation, and inbound links", () => {
-    assert.equal(PUBLIC_SITEMAP_PATHS.includes("/benchmarks"), true);
+    assert.equal(PUBLIC_SITEMAP_PATHS.includes("/benchmarks"), false);
     assert.match(seoSource, /benchmarksPageJsonLd/);
     assert.match(seoSource, /"WebPage"/);
     assert.match(seoSource, /"FAQPage"/);

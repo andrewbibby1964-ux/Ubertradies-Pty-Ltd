@@ -48,6 +48,9 @@ export function SpecialtyLandingView({ specialty, jsonLd }: { specialty: Special
       </p>
       <h1 className="text-4xl mt-3">{specialty.name}</h1>
       <p className="muted mt-3 max-w-3xl leading-7">{specialty.description}</p>
+      <p className="muted mt-2 max-w-3xl leading-7">
+        <T k="tradeLocationNote" />
+      </p>
       <p className="mt-2">
         <T k="specialtyParentCategory" />: {tradeName(specialty.parentCategory)}
       </p>

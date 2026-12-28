@@ -1,5 +1,4 @@
 import { TRAINING_SLUGS, WIDER_PROVIDER_SLUGS, tradeName } from "./constants";
-import { OPERATOR } from "./entity";
 import {
   SITE_URL,
   absoluteUrl,
@@ -304,7 +303,7 @@ export function tradeLandingTitle(landing: SeoTradeLanding): string {
 
 export function tradeLandingDescription(landing: SeoTradeLanding): string {
   return truncateDescription(
-    `${landing.summary} Uber Tradies is operated by ${OPERATOR.legalName} (ABN ${OPERATOR.abn}). Paid trade leads use 7-day unquoted-lead price decay. Job payments stay between the parties.`,
+    `Post a job for free. ${landing.name} in NSW, Queensland, and Victoria. ${landing.summary}`,
   );
 }
 
@@ -314,7 +313,7 @@ export function regionLandingTitle(landing: SeoRegionLanding): string {
 
 export function regionLandingDescription(landing: SeoRegionLanding): string {
   return truncateDescription(
-    `${landing.summary} Uber Tradies is operated by ${OPERATOR.legalName} (ABN ${OPERATOR.abn}). Browse listings, post a job, or register for work.`,
+    `Post a job for free. ${landing.name} trades and services. ${landing.summary} NSW, Queensland, and Victoria.`,
   );
 }
 

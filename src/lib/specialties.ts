@@ -553,7 +553,7 @@ export function specialtyLandingTitle(item: Specialty): string {
 
 export function specialtyLandingDescription(item: Specialty): string {
   return truncateDescription(
-    `${item.description} Parent category: ${tradeName(item.parentCategory)}. Uber Tradies is operated by ${OPERATOR.legalName} (ABN ${OPERATOR.abn}). Paid trade leads use 7-day unquoted-lead price decay. Job payments stay between the parties.`,
+    `${item.description} ${tradeName(item.parentCategory)} in NSW, Queensland, and Victoria. Operated by ${OPERATOR.legalName}. Post a job for free.`,
   );
 }
 
