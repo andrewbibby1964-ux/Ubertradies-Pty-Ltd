@@ -64,6 +64,14 @@ describe("Audience landing pages", () => {
       "/register?role=provider",
     );
     assert.equal(AUDIENCE_LANDINGS.find((item) => item.path === "/find-work")?.secondaryHref, "/jobs");
+    const professional = AUDIENCE_LANDINGS.find((item) => item.path === "/professional-services");
+    const training = AUDIENCE_LANDINGS.find((item) => item.path === "/training-and-skills");
+    assert.equal(professional?.primaryHref, "/categories#professional");
+    assert.equal(professional?.secondaryHref, "/jobs/new");
+    assert.equal(professional?.registerHref, "/register?role=provider");
+    assert.equal(training?.primaryHref, "/categories#training");
+    assert.equal(training?.secondaryHref, "/jobs/new");
+    assert.doesNotMatch(JSON.stringify([professional, training]), /architecture-design|english-teaching/);
   });
 
   it("keeps homepage conversion highlights without cluttering the header or hero", () => {
