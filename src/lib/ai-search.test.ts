@@ -109,7 +109,17 @@ describe("AI search and crawler signals", () => {
     const document = robots();
     const rules = Array.isArray(document.rules) ? document.rules : [document.rules];
     const agents = rules.map((rule) => rule.userAgent);
-    for (const agent of ["*", "OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Bingbot", "Googlebot"]) {
+    for (const agent of [
+      "*",
+      "OAI-SearchBot",
+      "ChatGPT-User",
+      "GPTBot",
+      "PerplexityBot",
+      "Bingbot",
+      "Googlebot",
+      "Applebot",
+      "Applebot-Extended",
+    ]) {
       assert.equal(agents.includes(agent), true, agent);
     }
     for (const rule of rules) {
@@ -117,6 +127,8 @@ describe("AI search and crawler signals", () => {
       const disallow = Array.isArray(rule.disallow) ? rule.disallow : [rule.disallow];
       assert.equal(allow.includes("/"), true);
       assert.equal(allow.includes("/llms.txt"), true);
+      assert.equal(allow.includes("/_next/"), true);
+      assert.equal(disallow.includes("/"), false);
       for (const path of [
         "/api/",
         "/dashboard",
