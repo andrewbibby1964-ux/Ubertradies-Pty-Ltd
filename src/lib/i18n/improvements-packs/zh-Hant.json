@@ -36,7 +36,7 @@
   "referralTermsTitle": "推薦條款",
   "referralTermsLead": "這些簡要條款適用於邀請連結。",
   "referralBonusNote": "技師邀請另一名技師時，每個有效推薦可獲得 10 個獎勵點數，最多 10 次推薦、100 點數。",
-  "referralActiveTrigger": "只有被推薦技師擁有有效公開資料，並已對真實客戶工作提交報價後，才會發放獎勵點數。",
+  "referralActiveTrigger": "只有被推薦技師擁有有效公開資料，並且另一位客戶接受了其報價後，才會發放獎勵點數。僅註冊帳戶或給自己發布的工作報價不夠。",
   "referralCapNote": "自我推薦、重複帳戶和示範帳戶不會獲得點數。",
   "referralNoReward": "客戶和合作夥伴邀請連結（包括建築商和物業經理）僅作統計，不承諾現金或禮券。",
   "referralAbuseNote": "如果推薦看起來濫用或不完整，營運方可以扣留或撤銷獎勵。",
@@ -50,5 +50,6 @@
   "countryOfficialLinks": "官方登記冊",
   "localFindProviders": "已列出的服務方",
   "localNoListings": "此頁尚無公開刊登。您仍可發布工作。",
-  "localPostJob": "為此類工作發布需求"
+  "localPostJob": "為此類工作發布需求",
+  "jobPhotosUploadFailed": "工作已發布，但這些照片未能儲存："
 }

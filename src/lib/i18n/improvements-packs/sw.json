@@ -36,7 +36,7 @@
   "referralTermsTitle": "Masharti ya rufaa",
   "referralTermsLead": "Masharti haya mafupi yanahusu viungo vya mwaliko.",
   "referralBonusNote": "Fundi anayemwalika fundi mwingine anaweza kupata mikopo 10 ya ziada kwa kila rufaa halali, hadi rufaa 10 na mikopo 100.",
-  "referralActiveTrigger": "Mikopo ya ziada hutolewa tu baada ya fundi aliyealikwa kuwa na tangazo hai na kutuma nukuu kwenye kazi halisi ya mteja.",
+  "referralActiveTrigger": "Mikopo ya ziada hutolewa tu baada ya fundi aliyealikwa kuwa na tangazo hai na mteja tofauti kukubali nukuu yake. Kuunda akaunti au kutoa nukuu kwenye kazi uliyochapisha mwenyewe hakutoshi.",
   "referralCapNote": "Kujirufaa, akaunti rudufu na akaunti za onyesho hazipati mikopo.",
   "referralNoReward": "Viungo vya wateja na washirika, wakiwemo wajenzi na wasimamizi wa mali, vinafuatiliwa tu. Haviahidi pesa au vocha.",
   "referralAbuseNote": "Mwendeshaji anaweza kuzuia au kutengua zawadi ikiwa rufaa inaonekana ya unyanyasaji au haijakamilika.",
@@ -50,5 +50,6 @@
   "countryOfficialLinks": "Rejesta rasmi",
   "localFindProviders": "Watoa huduma walioorodheshwa",
   "localNoListings": "Bado hakuna matangazo ya umma kwenye ukurasa huu. Bado unaweza kuchapisha kazi.",
-  "localPostJob": "Chapisha kazi kwa kazi hii"
+  "localPostJob": "Chapisha kazi kwa kazi hii",
+  "jobPhotosUploadFailed": "Kazi imechapishwa, lakini picha hizi hazikuweza kuhifadhiwa:"
 }

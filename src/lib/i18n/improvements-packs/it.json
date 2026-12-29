@@ -36,7 +36,7 @@
   "referralTermsTitle": "Termini di segnalazione",
   "referralTermsLead": "Questi termini brevi riguardano i link di invito.",
   "referralBonusNote": "Un prestatore che invita un altro può ricevere 10 crediti bonus per ogni segnalazione valida, fino a 10 segnalazioni e 100 crediti.",
-  "referralActiveTrigger": "I crediti sono assegnati solo quando il segnalato ha un annuncio attivo e ha inviato un preventivo su un lavoro reale.",
+  "referralActiveTrigger": "I crediti bonus sono assegnati solo quando il prestatore segnalato ha un annuncio attivo e un cliente diverso ha accettato il suo preventivo. Creare un account o preventivare un proprio lavoro non basta.",
   "referralCapNote": "Le auto-segnalazioni, account duplicati e account demo non ottengono crediti.",
   "referralNoReward": "I link di clienti e partner, inclusi costruttori e amministratori, sono solo tracciati. Non promettono denaro o voucher.",
   "referralAbuseNote": "L’operatore può trattenere o revocare un premio se la segnalazione sembra abusiva o incompleta.",
@@ -50,5 +50,6 @@
   "countryOfficialLinks": "Registri ufficiali",
   "localFindProviders": "Prestatori elencati",
   "localNoListings": "Nessun annuncio pubblico corrisponde ancora. Potete comunque pubblicare un lavoro.",
-  "localPostJob": "Pubblica un lavoro per questa attività"
+  "localPostJob": "Pubblica un lavoro per questa attività",
+  "jobPhotosUploadFailed": "Il lavoro è stato pubblicato, ma queste foto non sono state salvate:"
 }

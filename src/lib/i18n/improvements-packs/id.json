@@ -36,7 +36,7 @@
   "referralTermsTitle": "Syarat rujukan",
   "referralTermsLead": "Syarat singkat ini mencakup tautan undangan.",
   "referralBonusNote": "Tukang yang mengundang tukang lain dapat menerima 10 kredit bonus untuk setiap rujukan sah, hingga 10 rujukan dan 100 kredit.",
-  "referralActiveTrigger": "Kredit bonus hanya diberikan setelah tukang yang dirujuk memiliki listing aktif dan mengirim penawaran pada pekerjaan pelanggan yang nyata.",
+  "referralActiveTrigger": "Kredit bonus hanya diberikan setelah tukang yang dirujuk memiliki listing aktif dan pelanggan yang berbeda menerima penawarannya. Membuat akun atau menawar pekerjaan yang dipasang sendiri tidak cukup.",
   "referralCapNote": "Rujukan diri sendiri, akun ganda, dan akun demo tidak mendapat kredit.",
   "referralNoReward": "Tautan undangan pelanggan dan mitra, termasuk pembangun dan pengelola properti, hanya dilacak. Tidak menjanjikan uang tunai atau voucher.",
   "referralAbuseNote": "Operator dapat menahan atau membatalkan penghargaan jika rujukan tampak disalahgunakan atau belum lengkap.",
@@ -50,5 +50,6 @@
   "countryOfficialLinks": "Daftar resmi",
   "localFindProviders": "Penyedia terdaftar",
   "localNoListings": "Belum ada listing publik di halaman ini. Anda tetap dapat memasang pekerjaan.",
-  "localPostJob": "Pasang pekerjaan untuk jenis ini"
+  "localPostJob": "Pasang pekerjaan untuk jenis ini",
+  "jobPhotosUploadFailed": "Pekerjaan sudah dipasang, tetapi foto ini tidak dapat disimpan:"
 }

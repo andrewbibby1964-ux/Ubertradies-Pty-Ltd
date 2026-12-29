@@ -36,7 +36,7 @@
   "referralTermsTitle": "Empfehlungsbedingungen",
   "referralTermsLead": "Diese kurzen Bedingungen gelten für Einladungslinks.",
   "referralBonusNote": "Ein Anbieter, der einen anderen Anbieter einlädt, kann 10 Bonus-Lead-Credits je gültiger Empfehlung erhalten, höchstens 10 Empfehlungen und 100 Credits.",
-  "referralActiveTrigger": "Bonus-Credits gibt es erst, wenn der geworbene Anbieter ein aktives Inserat hat und ein Angebot auf einen echten Kundenauftrag gesendet hat.",
+  "referralActiveTrigger": "Bonus-Credits gibt es erst, wenn der geworbene Anbieter ein aktives Inserat hat und ein anderer Kunde sein Angebot angenommen hat. Ein Konto anzulegen oder den eigenen Auftrag anzubieten reicht nicht.",
   "referralCapNote": "Selbstempfehlungen, Doppelkonten und Demo-Konten erhalten keine Credits.",
   "referralNoReward": "Einladungslinks für Kunden und Partner, einschließlich Bauunternehmen und Hausverwaltungen, werden nur gezählt. Es gibt kein Geld und keine Gutscheine.",
   "referralAbuseNote": "Der Betreiber kann eine Prämie zurückhalten oder rückgängig machen, wenn die Empfehlung missbräuchlich oder unvollständig wirkt.",
@@ -50,5 +50,6 @@
   "countryOfficialLinks": "Amtliche Register",
   "localFindProviders": "Gelistete Anbieter",
   "localNoListings": "Noch keine öffentlichen Inserate für diese Seite. Sie können trotzdem einen Auftrag veröffentlichen.",
-  "localPostJob": "Auftrag für diese Arbeit veröffentlichen"
+  "localPostJob": "Auftrag für diese Arbeit veröffentlichen",
+  "jobPhotosUploadFailed": "Der Auftrag wurde veröffentlicht, aber diese Fotos konnten nicht gespeichert werden:"
 }

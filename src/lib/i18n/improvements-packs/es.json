@@ -36,7 +36,7 @@
   "referralTermsTitle": "Condiciones de referidos",
   "referralTermsLead": "Estas condiciones breves cubren los enlaces de invitación.",
   "referralBonusNote": "Un profesional que invita a otro puede recibir 10 créditos extra por cada referido válido, hasta 10 referidos y 100 créditos.",
-  "referralActiveTrigger": "Los créditos se otorgan solo cuando el referido tiene un anuncio activo y ha enviado un presupuesto en un trabajo real.",
+  "referralActiveTrigger": "Los créditos extra se otorgan solo cuando el profesional referido tiene un anuncio activo y un cliente distinto ha aceptado su presupuesto. Crear una cuenta o presupuestar un trabajo propio no basta.",
   "referralCapNote": "Las autorreferencias, cuentas duplicadas y cuentas de demostración no ganan créditos.",
   "referralNoReward": "Los enlaces de clientes y socios, incluidos constructores y administradores, solo se cuentan. No prometen dinero ni vales.",
   "referralAbuseNote": "El operador puede retener o revertir un premio si el referido parece abusivo o incompleto.",
@@ -50,5 +50,6 @@
   "countryOfficialLinks": "Registros oficiales",
   "localFindProviders": "Prestadores listados",
   "localNoListings": "Aún no hay anuncios públicos en esta página. Aun así puede publicar un trabajo.",
-  "localPostJob": "Publicar un trabajo para esta labor"
+  "localPostJob": "Publicar un trabajo para esta labor",
+  "jobPhotosUploadFailed": "El trabajo se publicó, pero no se pudieron guardar estas fotos:"
 }

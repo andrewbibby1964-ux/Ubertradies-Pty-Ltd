@@ -36,7 +36,7 @@
   "referralTermsTitle": "推荐条款",
   "referralTermsLead": "这些简要条款适用于邀请链接。",
   "referralBonusNote": "技工邀请另一名技工时，每个有效推荐可获得 10 个奖励积分，最多 10 次推荐、100 积分。",
-  "referralActiveTrigger": "只有被推荐技工拥有有效公开资料，并已对真实客户工作提交报价后，才会发放奖励积分。",
+  "referralActiveTrigger": "只有被推荐技工拥有有效公开资料，并且另一位客户接受了其报价后，才会发放奖励积分。仅注册账户或给自己发布的工作报价不够。",
   "referralCapNote": "自我推荐、重复账户和演示账户不会获得积分。",
   "referralNoReward": "客户和合作伙伴邀请链接（包括建筑商和物业经理）仅作统计，不承诺现金或代金券。",
   "referralAbuseNote": "如果推荐看起来滥用或不完整，运营方可以扣留或撤销奖励。",
@@ -50,5 +50,6 @@
   "countryOfficialLinks": "官方登记册",
   "localFindProviders": "已列出的服务方",
   "localNoListings": "此页面尚无公开 listing。您仍可发布工作。",
-  "localPostJob": "为此类工作发布需求"
+  "localPostJob": "为此类工作发布需求",
+  "jobPhotosUploadFailed": "工作已发布，但这些照片未能保存："
 }

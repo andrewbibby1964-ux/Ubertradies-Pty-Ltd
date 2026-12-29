@@ -117,29 +117,22 @@ export function LocationFields({
         </label>
       ) : null}
       <input type="hidden" name={regionName} value={submittedRegion} />
-      {compact ? (
-        <>
-          <input type="hidden" name="timezone" value={timezone} />
-          <input type="hidden" name="workMode" value={defaultWorkMode} />
-        </>
-      ) : (
-        <>
-          <label className="field">
-            <span>{t("timezone")}</span>
-            <input className="input" name="timezone" value={timezone} readOnly />
-          </label>
-          <label className="field">
-            <span>{t("workMode")}</span>
-            <select className="input" name="workMode" defaultValue={defaultWorkMode}>
-              {WORK_MODES.map((mode) => (
-                <option key={mode.value} value={mode.value}>
-                  {mode.label}
-                </option>
-              ))}
-            </select>
-          </label>
-        </>
+      {compact ? <input type="hidden" name="timezone" value={timezone} /> : (
+        <label className="field">
+          <span>{t("timezone")}</span>
+          <input className="input" name="timezone" value={timezone} readOnly />
+        </label>
       )}
+      <label className="field">
+        <span>{t("workMode")}</span>
+        <select className="input" name="workMode" defaultValue={defaultWorkMode}>
+          {WORK_MODES.map((mode) => (
+            <option key={mode.value} value={mode.value}>
+              {mode.label}
+            </option>
+          ))}
+        </select>
+      </label>
     </div>
   );
 }

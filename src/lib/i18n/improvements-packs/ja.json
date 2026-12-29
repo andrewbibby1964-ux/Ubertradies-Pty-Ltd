@@ -36,7 +36,7 @@
   "referralTermsTitle": "紹介条件",
   "referralTermsLead": "この短い条件は招待リンクに適用されます。",
   "referralBonusNote": "職人 が別の職人を招待すると、有効な紹介ごとに 10 ボーナスクレジットを受け取れます。上限は 10 件、100 クレジットです。",
-  "referralActiveTrigger": "紹介された職人に有効な掲載があり、実際の顧客の仕事に見積もりを出した後にのみクレジットが付与されます。",
+  "referralActiveTrigger": "紹介された職人に有効な掲載があり、別の顧客がその見積もりを承諾した後にのみボーナスクレジットが付与されます。アカウント作成や自分で出した仕事への見積もりだけでは足りません。",
   "referralCapNote": "自己紹介、重複アカウント、デモアカウントではクレジットは付きません。",
   "referralNoReward": "顧客およびパートナー（建設業者や物件管理者を含む）の招待リンクは計測のみです。現金や金券は約束しません。",
   "referralAbuseNote": "紹介が不正または不完全に見える場合、運営者は報酬を保留または取り消すことがあります。",
@@ -50,5 +50,6 @@
   "countryOfficialLinks": "公式登録簿",
   "localFindProviders": "掲載中の提供者",
   "localNoListings": "このページに公開掲載はまだありません。仕事は投稿できます。",
-  "localPostJob": "この作業の仕事を投稿"
+  "localPostJob": "この作業の仕事を投稿",
+  "jobPhotosUploadFailed": "仕事は投稿されましたが、次の写真は保存できませんでした："
 }

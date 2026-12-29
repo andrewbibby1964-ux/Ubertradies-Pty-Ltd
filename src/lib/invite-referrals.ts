@@ -6,7 +6,7 @@ export const TRADIE_REFERRAL_BONUS_CREDITS = 10;
 export const TRADIE_REFERRAL_AWARD_CAP = 10;
 export const TRADIE_REFERRAL_CREDIT_CAP = 100;
 export const REFERRAL_ACTIVE_TRIGGER =
-  "Bonus credits are awarded only after the referred tradie has an active live listing and has submitted a quote on a live customer job. Creating an account is not enough.";
+  "Bonus credits are awarded only after the referred tradie has an active live listing and a customer has accepted that tradie's quote on a live job. The customer must be a different person, with a different email and phone, from both the referrer and the referred tradie. Creating an account or quoting on a self-posted job is not enough.";
 
 export type InviteKind = "tradie" | "customer" | "partner";
 
@@ -139,11 +139,22 @@ export async function referredTradieIsActive(referredUserId: string): Promise<bo
            from quotes q
            join jobs j on j.id = q.job_id
            join users customer on customer.id = j.customer_id
+           join users referrer on referrer.id = u.referred_by_user_id
            where q.tradie_id = p.id
              and q.is_sample = false
+             and q.status = 'accepted'
              and j.is_sample = false
+             and j.booked_quote_id = q.id
+             and j.status in ('Booked', 'In Progress', 'Completed')
+             and customer.role = 'customer'
              and customer.is_demo = false
              and customer.email not ilike '%@ubertradies.example'
+             and customer.id <> u.id
+             and customer.id <> referrer.id
+             and lower(customer.email) <> lower(u.email)
+             and lower(customer.email) <> lower(referrer.email)
+             and (customer.phone is null or u.phone is null or customer.phone <> u.phone)
+             and (customer.phone is null or referrer.phone is null or customer.phone <> referrer.phone)
          )
      ) as ok`,
     [referredUserId],
@@ -191,7 +202,7 @@ export async function maybeAwardTradieReferral(referredUserId: string): Promise<
          values ($1, $2, coalesce((select referral_code from users where id = $1), ''), $3, $4)
          on conflict (referred_user_id) do nothing
          returning id`,
-        [referrer.id, referred.id, TRADIE_REFERRAL_BONUS_CREDITS, "active_listing_and_live_quote"],
+        [referrer.id, referred.id, TRADIE_REFERRAL_BONUS_CREDITS, "active_listing_and_accepted_quote"],
       )
     )[0];
     if (!inserted) return false;

@@ -36,7 +36,7 @@
   "referralTermsTitle": "Verwijzingsvoorwaarden",
   "referralTermsLead": "Deze korte voorwaarden gelden voor uitnodigingslinks.",
   "referralBonusNote": "Een vakman die een andere vakman uitnodigt, kan 10 bonuscredits krijgen per geldige verwijzing, tot 10 verwijzingen en 100 credits.",
-  "referralActiveTrigger": "Bonuscredits worden pas toegekend als de uitgenodigde vakman een actieve vermelding heeft en een offerte op een echte klantklus heeft gestuurd.",
+  "referralActiveTrigger": "Bonuscredits worden pas toegekend als de uitgenodigde vakman een actieve vermelding heeft en een andere klant zijn offerte heeft aanvaard. Een account maken of offreren op een zelf geplaatste klus is niet genoeg.",
   "referralCapNote": "Zelfverwijzingen, dubbele accounts en demo-accounts leveren geen credits op.",
   "referralNoReward": "Uitnodigingslinks voor klanten en partners, inclusief bouwers en vastgoedbeheerders, worden alleen geteld. Er wordt geen geld of voucher beloofd.",
   "referralAbuseNote": "De beheerder kan een beloning inhouden of terugdraaien als een verwijzing misbruik of onvolledig lijkt.",
@@ -50,5 +50,6 @@
   "countryOfficialLinks": "Officiële registers",
   "localFindProviders": "Vermelde aanbieders",
   "localNoListings": "Nog geen openbare vermeldingen voor deze pagina. U kunt toch een klus plaatsen.",
-  "localPostJob": "Een klus plaatsen voor dit werk"
+  "localPostJob": "Een klus plaatsen voor dit werk",
+  "jobPhotosUploadFailed": "De klus is geplaatst, maar deze foto’s konden niet worden opgeslagen:"
 }

@@ -36,7 +36,7 @@
   "referralTermsTitle": "Termos de indicação",
   "referralTermsLead": "Estes termos breves cobrem os links de convite.",
   "referralBonusNote": "Um prestador que convida outro pode receber 10 créditos extra por cada indicação válida, até 10 indicações e 100 créditos.",
-  "referralActiveTrigger": "Os créditos só são atribuídos quando o indicado tem um anúncio ativo e enviou um orçamento num trabalho real.",
+  "referralActiveTrigger": "Os créditos extra só são atribuídos quando o prestador indicado tem um anúncio ativo e um cliente diferente aceitou o seu orçamento. Criar uma conta ou orçamentar um trabalho próprio não chega.",
   "referralCapNote": "Autoindicações, contas duplicadas e contas de demonstração não ganham créditos.",
   "referralNoReward": "Links de clientes e parceiros, incluindo construtores e gestores de imóveis, são apenas contabilizados. Não prometem dinheiro nem vales.",
   "referralAbuseNote": "O operador pode reter ou reverter um prémio se a indicação parecer abusiva ou incompleta.",
@@ -50,5 +50,6 @@
   "countryOfficialLinks": "Registos oficiais",
   "localFindProviders": "Prestadores listados",
   "localNoListings": "Ainda não há anúncios públicos nesta página. Pode mesmo assim publicar um trabalho.",
-  "localPostJob": "Publicar um trabalho para este serviço"
+  "localPostJob": "Publicar um trabalho para este serviço",
+  "jobPhotosUploadFailed": "O trabalho foi publicado, mas estas fotos não puderam ser guardadas:"
 }

@@ -6,6 +6,7 @@ export const improvementsEn = {
   jobPhotosOptional: "Photos (optional)",
   jobPhotosHelp: "Add photos of the work. They stay private to people entitled to see this job. Large photos are resized and location data is removed.",
   jobPhotosPrivate: "Job photos",
+  jobPhotosUploadFailed: "The job was posted, but these photos could not be saved:",
   reportAccount: "Report this account",
   reportAccountLead: "Tell the operator if this listing looks suspicious. Do not include passwords or payment details.",
   reportReason: "Reason",
@@ -42,7 +43,7 @@ export const improvementsEn = {
   referralBonusNote:
     "A tradie who invites another tradie can receive 10 bonus lead credits for each valid referral, up to 10 referrals and 100 credits.",
   referralActiveTrigger:
-    "Bonus credits are awarded only after the referred tradie has an active live listing and has submitted a quote on a live customer job. Creating an account is not enough.",
+    "Bonus credits are awarded only after the referred tradie has an active live listing and a different customer has accepted that tradie's quote. Creating an account or quoting on a self-posted job is not enough.",
   referralCapNote: "Self-referrals, duplicate accounts, and demo or sample accounts do not earn credits.",
   referralNoReward:
     "Customer and partner invite links, including builders and property managers, are tracked only. They do not promise cash, vouchers, or any other reward.",

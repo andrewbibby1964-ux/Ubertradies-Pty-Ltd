@@ -36,7 +36,7 @@
   "referralTermsTitle": "Yönlendirme koşulları",
   "referralTermsLead": "Bu kısa koşullar davet bağlantılarını kapsar.",
   "referralBonusNote": "Başka bir ustayı davet eden usta, her geçerli yönlendirme için 10 bonus kredi alabilir; en fazla 10 yönlendirme ve 100 kredi.",
-  "referralActiveTrigger": "Bonus krediler, davet edilen ustanın aktif bir ilanı olduğunda ve gerçek bir müşteri işine teklif verdiğinde verilir.",
+  "referralActiveTrigger": "Bonus krediler, davet edilen ustanın aktif bir ilanı olduğunda ve farklı bir müşteri teklifini kabul ettiğinde verilir. Hesap açmak veya kendi yayınladığı işe teklif vermek yeterli değildir.",
   "referralCapNote": "Kendini yönlendirme, yinelenen hesaplar ve demo hesaplar kredi kazandırmaz.",
   "referralNoReward": "Müşteri ve iş ortağı davet bağlantıları, inşaatçılar ve mülk yöneticileri dahil, yalnızca izlenir. Nakit veya kupon vaat edilmez.",
   "referralAbuseNote": "Yönlendirme kötüye kullanım veya eksik görünürse işletmeci ödülü tutabilir veya geri alabilir.",
@@ -50,5 +50,6 @@
   "countryOfficialLinks": "Resmi kayıtlar",
   "localFindProviders": "Listelenen sağlayıcılar",
   "localNoListings": "Bu sayfada henüz herkese açık ilan yok. Yine de iş yayınlayabilirsiniz.",
-  "localPostJob": "Bu iş için ilan ver"
+  "localPostJob": "Bu iş için ilan ver",
+  "jobPhotosUploadFailed": "İş yayınlandı, ancak bu fotoğraflar kaydedilemedi:"
 }

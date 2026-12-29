@@ -13,6 +13,7 @@ import {
   TRADIE_REFERRAL_AWARD_CAP,
   TRADIE_REFERRAL_BONUS_CREDITS,
   TRADIE_REFERRAL_CREDIT_CAP,
+  REFERRAL_ACTIVE_TRIGGER,
 } from "./invite-referrals.ts";
 import { redactMessageBody } from "./job-messages.ts";
 import { canonicalPathForLocale, pageMetadata } from "./seo.ts";
@@ -42,6 +43,14 @@ describe("marketplace improvements", () => {
 
   it("processes uploaded photos and redacts job messages", () => {
     assert.match(photosSource, /processUploadedPhoto/);
+    assert.match(readFileSync(new URL("./job-photos.ts", import.meta.url), "utf8"), /hasLeadUnlock/);
+    assert.match(readFileSync(new URL("./invite-referrals.ts", import.meta.url), "utf8"), /q.status = 'accepted'/);
+    assert.match(readFileSync(new URL("../components/JobPhotoAttach.tsx", import.meta.url), "utf8"), /response.ok/);
+    assert.match(readFileSync(new URL("../components/LocationFields.tsx", import.meta.url), "utf8"), /name="workMode"/);
+    assert.doesNotMatch(
+      readFileSync(new URL("../components/LocationFields.tsx", import.meta.url), "utf8"),
+      /compact \?[\s\S]*name="workMode" value=\{defaultWorkMode\}/,
+    );
     assert.match(messagesSource, /redactMessageBody/);
     assert.equal(redactMessageBody("Call me on 0412 345 678", false).includes("0412"), false);
     assert.equal(redactMessageBody("Call me on 0412 345 678", true).includes("0412"), true);
@@ -56,6 +65,7 @@ describe("marketplace improvements", () => {
     assert.equal(isReferralCode("bad"), false);
     assert.match(invitePath("ABCD1234", "tradie"), /role=provider/);
     assert.match(invitePath("ABCD1234", "partner"), /partner=1/);
+    assert.match(REFERRAL_ACTIVE_TRIGGER, /accepted/);
   });
 
   it("publishes crawlable language URLs and hreflang for key pages", () => {

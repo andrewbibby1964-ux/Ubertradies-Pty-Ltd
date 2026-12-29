@@ -36,7 +36,7 @@
   "referralTermsTitle": "Conditions de parrainage",
   "referralTermsLead": "Ces conditions brèves couvrent les liens d’invitation.",
   "referralBonusNote": "Un prestataire qui invite un autre prestataire peut recevoir 10 crédits bonus par parrainage valide, jusqu’à 10 parrainages et 100 crédits.",
-  "referralActiveTrigger": "Les crédits sont accordés seulement lorsque le filleul a une fiche active et a envoyé un devis sur un vrai travail client.",
+  "referralActiveTrigger": "Les crédits bonus ne sont accordés que lorsque le prestataire parrainé a une fiche active et qu’un client distinct a accepté son devis. Créer un compte ou deviser son propre travail ne suffit pas.",
   "referralCapNote": "L’auto-parrainage, les comptes en double et les comptes de démonstration ne rapportent pas de crédits.",
   "referralNoReward": "Les liens clients et partenaires, y compris constructeurs et gestionnaires, sont seulement suivis. Aucun argent ni bon n’est promis.",
   "referralAbuseNote": "L’opérateur peut retenir ou annuler une prime si le parrainage paraît abusif ou incomplet.",
@@ -50,5 +50,6 @@
   "countryOfficialLinks": "Registres officiels",
   "localFindProviders": "Prestataires listés",
   "localNoListings": "Aucune fiche publique ne correspond encore. Vous pouvez quand même publier un travail.",
-  "localPostJob": "Publier un travail pour cette prestation"
+  "localPostJob": "Publier un travail pour cette prestation",
+  "jobPhotosUploadFailed": "Le travail a été publié, mais ces photos n’ont pas pu être enregistrées :"
 }

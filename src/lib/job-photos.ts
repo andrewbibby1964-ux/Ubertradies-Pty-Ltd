@@ -1,3 +1,4 @@
+import { hasLeadUnlock } from "./credit-ledger";
 import { canAccessJob, getJob, getTradieByUserId } from "./queries";
 import { sql, sqlOne } from "./db";
 import type { Job } from "./types";
@@ -30,8 +31,17 @@ export async function viewerCanSeeJobPhotos(input: {
   userId: string;
   role: string;
 }): Promise<boolean> {
-  const profile = input.role === "tradie" ? await getTradieByUserId(input.userId) : null;
-  return canAccessJob(input.job, input.userId, input.role, profile?.id);
+  if (input.role === "admin" || input.job.customer_id === input.userId) return true;
+  if (input.role !== "tradie") return false;
+  const profile = await getTradieByUserId(input.userId);
+  if (!profile) return false;
+  if (!(await canAccessJob(input.job, input.userId, input.role, profile.id))) return false;
+  const quoted = await sqlOne<{ id: string }>(`select id from quotes where job_id = $1 and tradie_id = $2`, [
+    input.job.id,
+    profile.id,
+  ]);
+  if (quoted) return true;
+  return hasLeadUnlock(input.job.id, input.userId);
 }
 
 export async function getJobPhotoFile(photoId: string): Promise<{

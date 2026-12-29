@@ -192,7 +192,16 @@ function NewJobForm() {
       setNeedsCredits(Boolean(data.buyCreditsUrl));
       return;
     }
-    if (jobPhotos.length) await uploadJobPhotos(data.job.id, jobPhotos);
+    if (jobPhotos.length) {
+      const uploaded = await uploadJobPhotos(data.job.id, jobPhotos);
+      if (uploaded.failed.length) {
+        try {
+          sessionStorage.setItem("ut_photo_upload_failed", uploaded.failed.join(", "));
+        } catch {
+          // Ignore private-mode storage failures.
+        }
+      }
+    }
     trackMarketplaceEvent("job_posted");
     sessionStorage.removeItem("ut_job_draft");
     if (data.customerDelivery) {

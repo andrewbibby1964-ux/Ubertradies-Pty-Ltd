@@ -26,10 +26,13 @@ export function JobPhotoAttach({
   );
 }
 
-export async function uploadJobPhotos(jobId: string, files: File[]): Promise<void> {
+export async function uploadJobPhotos(jobId: string, files: File[]): Promise<{ failed: string[] }> {
+  const failed: string[] = [];
   for (const file of files) {
     const form = new FormData();
     form.set("photo", file);
-    await fetch(`/api/jobs/${jobId}/photos`, { method: "POST", body: form });
+    const response = await fetch(`/api/jobs/${jobId}/photos`, { method: "POST", body: form });
+    if (!response.ok) failed.push(file.name);
   }
+  return { failed };
 }

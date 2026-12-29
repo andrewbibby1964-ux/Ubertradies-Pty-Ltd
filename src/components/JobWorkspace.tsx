@@ -92,6 +92,18 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
 
   useEffect(() => {
     try {
+      const failedPhotos = sessionStorage.getItem("ut_photo_upload_failed");
+      if (failedPhotos) {
+        sessionStorage.removeItem("ut_photo_upload_failed");
+        setError(`${t("jobPhotosUploadFailed")} ${failedPhotos}`);
+      }
+    } catch {
+      sessionStorage.removeItem("ut_photo_upload_failed");
+    }
+  }, [t]);
+
+  useEffect(() => {
+    try {
       const raw = sessionStorage.getItem("ut_delivery_notice");
       if (!raw) return;
       sessionStorage.removeItem("ut_delivery_notice");
