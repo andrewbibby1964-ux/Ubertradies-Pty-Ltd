@@ -683,5 +683,15 @@
   "readinessMarketplaceNote": "Uber Tradiesは市場であり、規制当局、保険会社、雇用主、免許機関ではありません。このチェックリストは、仕事の掲載、見積依頼、仕事の受諾の前に使う非公開の計画補助です。",
   "readinessNextTitle": "ライブ市場を使う準備はできましたか？",
   "readinessNextBody": "これらの確認のあと、ubertradies.siteでライブの仕事を掲載するか提供者を閲覧してください。掲載、見積、完了したチェックリストは免許、保険証券、仕事の保証ではありません。",
-  "demoOpenReadiness": "準備チェックリストを開く"
+  "demoOpenReadiness": "準備チェックリストを開く",
+  "quickSearchTitle": "クイック検索",
+  "quickSearchLead": "職種と場所で公開中の掲載を検索します。",
+  "quickSearchTradeLabel": "職種またはサービス",
+  "quickSearchTradePlaceholder": "例：配管工、電気工、建設業者",
+  "quickSearchLocationLabel": "郊外または郵便番号",
+  "quickSearchLocationPlaceholder": "郊外または郵便番号を入力",
+  "quickSearchSubmit": "職人を探す",
+  "areYouATradieTitle": "職人の方ですか？",
+  "areYouATradieBody": "Uber Tradies に参加して、あなたの技能を求めるお客様とつながりましょう。",
+  "registerAsATradie": "職人として登録"
 }

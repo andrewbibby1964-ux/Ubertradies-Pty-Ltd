@@ -865,6 +865,93 @@ body.has-privacy-notice main {
   color: var(--ink);
 }
 
+.home-quick-search-wrap {
+  padding-top: 0.25rem;
+  padding-bottom: 0.5rem;
+}
+
+.home-quick-search-grid {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.home-quick-search,
+.home-tradie-callout {
+  padding: 1rem;
+}
+
+.home-quick-search-title {
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.home-quick-search-lead {
+  margin-top: 0.35rem;
+  margin-bottom: 0.9rem;
+  line-height: 1.5;
+}
+
+.home-quick-search-fields {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.home-quick-search .input,
+.home-quick-search-submit,
+.home-tradie-callout-cta {
+  min-height: 3rem;
+}
+
+.home-quick-search-submit,
+.home-tradie-callout-cta {
+  width: 100%;
+  font-size: 1.05rem;
+}
+
+.home-tradie-callout {
+  display: grid;
+  align-content: center;
+  gap: 0.75rem;
+  background: #f7f1e6;
+}
+
+.home-tradie-callout-kicker {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--forest-deep);
+}
+
+.home-tradie-callout-body {
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 768px) {
+  .home-quick-search,
+  .home-tradie-callout {
+    padding: 1.25rem 1.35rem;
+  }
+
+  .home-quick-search-fields {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  .home-quick-search-submit {
+    width: auto;
+    min-width: 10.5rem;
+    padding-inline: 1.35rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-quick-search-grid {
+    grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 0.8fr);
+    align-items: stretch;
+  }
+}
+
 .home-photos {
   min-width: 0;
   overflow: hidden;

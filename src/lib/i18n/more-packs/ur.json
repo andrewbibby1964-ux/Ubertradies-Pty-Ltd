@@ -683,5 +683,15 @@
   "readinessMarketplaceNote": "Uber Tradies ایک بازار ہے، ریگولیٹر، بیمہ کنندہ، آجر یا لائسنسنگ اتھارٹی نہیں۔ یہ چیک لسٹ کام پوسٹ کرنے، کوٹ مانگنے یا کام قبول کرنے سے پہلے استعمال ہونے والا نجی منصوبہ بندی کا ذریعہ ہے۔",
   "readinessNextTitle": "لائیو بازار استعمال کرنے کے لیے تیار ہیں؟",
   "readinessNextBody": "ان جانچوں کے بعد ubertradies.site پر لائیو کام پوسٹ کریں یا فراہم کنندگان دیکھیں۔ فہرست، کوٹ یا مکمل چیک لسٹ لائسنس، بیمہ پالیسی یا کام کی ضمانت نہیں ہے۔",
-  "demoOpenReadiness": "تیاری کی چیک لسٹ کھولیں"
+  "demoOpenReadiness": "تیاری کی چیک لسٹ کھولیں",
+  "quickSearchTitle": "فوری تلاش",
+  "quickSearchLead": "پیشے اور مقام کے مطابق براہ راست فہرستیں تلاش کریں۔",
+  "quickSearchTradeLabel": "پیشہ یا خدمت",
+  "quickSearchTradePlaceholder": "مثلاً پلمبر، الیکٹریشن، بلڈر",
+  "quickSearchLocationLabel": "مضافاتی علاقہ یا پوسٹ کوڈ",
+  "quickSearchLocationPlaceholder": "اپنا مضافاتی علاقہ یا پوسٹ کوڈ درج کریں",
+  "quickSearchSubmit": "کاریگر تلاش کریں",
+  "areYouATradieTitle": "کیا آپ کاریگر ہیں؟",
+  "areYouATradieBody": "Uber Tradies میں شامل ہوں اور ان گاہکوں سے جڑیں جو آپ کی مہارت تلاش کر رہے ہیں۔",
+  "registerAsATradie": "کاریگر کے طور پر رجسٹر ہوں"
 }

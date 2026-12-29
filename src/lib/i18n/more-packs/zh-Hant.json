@@ -683,5 +683,15 @@
   "readinessMarketplaceNote": "Uber Tradies 是交易市場，不是監管機構、保險公司、僱主或發證機關。這份清單是發布工作、索取報價或承接工作前使用的私人規劃輔助工具。",
   "readinessNextTitle": "準備好使用即時市場了嗎？",
   "readinessNextBody": "完成這些核對後，可在 ubertradies.site 發布即時工作或瀏覽服務方。列表、報價或已完成的清單都不是執照、保險單或工作保證。",
-  "demoOpenReadiness": "開啟準備清單"
+  "demoOpenReadiness": "開啟準備清單",
+  "quickSearchTitle": "快速搜尋",
+  "quickSearchLead": "依工種與地點搜尋即時列表。",
+  "quickSearchTradeLabel": "工種或服務",
+  "quickSearchTradePlaceholder": "例如：水電工、電工、建築商",
+  "quickSearchLocationLabel": "郊區或郵遞區號",
+  "quickSearchLocationPlaceholder": "輸入您的郊區或郵遞區號",
+  "quickSearchSubmit": "尋找師傅",
+  "areYouATradieTitle": "您是師傅嗎？",
+  "areYouATradieBody": "加入 Uber Tradies，與正在尋找您技能的顧客建立聯繫。",
+  "registerAsATradie": "註冊成為師傅"
 }

@@ -683,5 +683,15 @@
   "readinessMarketplaceNote": "Uber Tradies adalah pasar, bukan regulator, perusahaan asuransi, pemberi kerja, atau otoritas lisensi. Daftar ini adalah alat perencanaan pribadi sebelum Anda memasang pekerjaan, meminta penawaran, atau menerima pekerjaan.",
   "readinessNextTitle": "Siap menggunakan pasar langsung?",
   "readinessNextBody": "Setelah pemeriksaan ini, pasang pekerjaan langsung atau telusuri penyedia di ubertradies.site. Daftar, penawaran, atau daftar periksa yang selesai bukan lisensi, polis asuransi, atau jaminan pekerjaan.",
-  "demoOpenReadiness": "Buka daftar periksa kesiapan"
+  "demoOpenReadiness": "Buka daftar periksa kesiapan",
+  "quickSearchTitle": "Pencarian cepat",
+  "quickSearchLead": "Cari daftar langsung berdasarkan keahlian dan lokasi.",
+  "quickSearchTradeLabel": "Keahlian atau layanan",
+  "quickSearchTradePlaceholder": "mis. tukang ledeng, tukang listrik, pembangun",
+  "quickSearchLocationLabel": "Pinggiran kota atau kode pos",
+  "quickSearchLocationPlaceholder": "Masukkan pinggiran kota atau kode pos",
+  "quickSearchSubmit": "Cari tukang",
+  "areYouATradieTitle": "Apakah Anda tukang?",
+  "areYouATradieBody": "Bergabunglah dengan Uber Tradies dan terhubung dengan pelanggan yang mencari keahlian Anda.",
+  "registerAsATradie": "Daftar sebagai tukang"
 }

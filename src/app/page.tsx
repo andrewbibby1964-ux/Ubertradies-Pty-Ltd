@@ -4,6 +4,7 @@ import { HomeAudienceGuides } from "@/components/HomeAudienceGuides";
 import { HomeCategoryCards } from "@/components/HomeCategoryCards";
 import { HomeFreeListings } from "@/components/HomeFreeListings";
 import { HomeHeroCopy } from "@/components/HomeHeroCopy";
+import { HomeQuickSearch } from "@/components/HomeQuickSearch";
 import { HomeRollingSlideshow } from "@/components/HomePhotos";
 import { JsonLd } from "@/components/JsonLd";
 import { LaunchRoadmap } from "@/components/LaunchRoadmap";
@@ -91,6 +92,7 @@ export default async function HomePage() {
       <section className="shell home-wide pt-4 pb-6 sm:pt-6">
         <HomeHeroCopy showTradieEntry={tradieViewer} />
       </section>
+      <HomeQuickSearch />
       <HomeFreeListings role={user?.role} />
       <HomeAudienceGuides />
       <PrelaunchBanner showTradieCopy={tradieViewer} />

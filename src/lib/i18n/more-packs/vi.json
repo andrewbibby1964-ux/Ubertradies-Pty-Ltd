@@ -683,5 +683,15 @@
   "readinessMarketplaceNote": "Uber Tradies là một thị trường, không phải cơ quan quản lý, công ty bảo hiểm, người sử dụng lao động hay cơ quan cấp phép. Danh sách này là công cụ lập kế hoạch riêng tư dùng trước khi đăng việc, yêu cầu báo giá hoặc nhận việc.",
   "readinessNextTitle": "Sẵn sàng dùng thị trường trực tiếp?",
   "readinessNextBody": "Sau các bước kiểm tra này, hãy đăng việc trực tiếp hoặc xem nhà cung cấp trên ubertradies.site. Tin đăng, báo giá hoặc danh sách đã hoàn thành không phải giấy phép, hợp đồng bảo hiểm hay bảo đảm việc làm.",
-  "demoOpenReadiness": "Mở danh sách kiểm tra mức sẵn sàng"
+  "demoOpenReadiness": "Mở danh sách kiểm tra mức sẵn sàng",
+  "quickSearchTitle": "Tìm kiếm nhanh",
+  "quickSearchLead": "Tìm danh sách đang hoạt động theo nghề và địa điểm.",
+  "quickSearchTradeLabel": "Nghề hoặc dịch vụ",
+  "quickSearchTradePlaceholder": "ví dụ: thợ ống nước, thợ điện, nhà thầu",
+  "quickSearchLocationLabel": "Vùng ngoại ô hoặc mã bưu chính",
+  "quickSearchLocationPlaceholder": "Nhập vùng ngoại ô hoặc mã bưu chính",
+  "quickSearchSubmit": "Tìm thợ",
+  "areYouATradieTitle": "Bạn là thợ?",
+  "areYouATradieBody": "Tham gia Uber Tradies và kết nối với khách hàng đang tìm kỹ năng của bạn.",
+  "registerAsATradie": "Đăng ký làm thợ"
 }

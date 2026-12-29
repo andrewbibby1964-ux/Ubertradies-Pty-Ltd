@@ -683,5 +683,15 @@
   "readinessMarketplaceNote": "Uber Tradies는 시장이며 규제 기관, 보험사, 고용주 또는 면허 기관이 아닙니다. 이 점검표는 작업을 게시하거나 견적을 요청하거나 작업을 수락하기 전에 사용하는 비공개 계획 보조 도구입니다.",
   "readinessNextTitle": "실시간 시장을 사용할 준비가 되었습니까?",
   "readinessNextBody": "이 확인 후 ubertradies.site에서 실시간 작업을 게시하거나 제공자를 찾아보십시오. 목록, 견적 또는 완료된 점검표는 면허, 보험 증권 또는 작업 보장이 아닙니다.",
-  "demoOpenReadiness": "준비 점검표 열기"
+  "demoOpenReadiness": "준비 점검표 열기",
+  "quickSearchTitle": "빠른 검색",
+  "quickSearchLead": "직종과 위치로 실시간 목록을 검색하세요.",
+  "quickSearchTradeLabel": "직종 또는 서비스",
+  "quickSearchTradePlaceholder": "예: 배관공, 전기공, 건축업자",
+  "quickSearchLocationLabel": "교외 또는 우편번호",
+  "quickSearchLocationPlaceholder": "교외 또는 우편번호를 입력하세요",
+  "quickSearchSubmit": "기술자 찾기",
+  "areYouATradieTitle": "기술자이신가요?",
+  "areYouATradieBody": "Uber Tradies에 가입하고 당신의 기술을 찾는 고객과 연결하세요.",
+  "registerAsATradie": "기술자로 등록"
 }

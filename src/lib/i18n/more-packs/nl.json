@@ -683,5 +683,15 @@
   "readinessMarketplaceNote": "Uber Tradies is een marktplaats, geen toezichthouder, verzekeraar, werkgever of vergunningverlenende autoriteit. Deze checklist is een privé planningshulpmiddel voordat u een klus plaatst, een offerte vraagt of werk aanneemt.",
   "readinessNextTitle": "Klaar om de live marktplaats te gebruiken?",
   "readinessNextBody": "Na deze controles plaatst u een live klus of bekijkt u aanbieders op ubertradies.site. Een vermelding, offerte of voltooide checklist is geen vergunning, verzekeringspolis of garantie op werk.",
-  "demoOpenReadiness": "Open de gereedheidschecklist"
+  "demoOpenReadiness": "Open de gereedheidschecklist",
+  "quickSearchTitle": "Snel zoeken",
+  "quickSearchLead": "Zoek live vermeldingen op vak en locatie.",
+  "quickSearchTradeLabel": "Vak of dienst",
+  "quickSearchTradePlaceholder": "bijv. loodgieter, elektricien, aannemer",
+  "quickSearchLocationLabel": "Wijk of postcode",
+  "quickSearchLocationPlaceholder": "Voer uw wijk of postcode in",
+  "quickSearchSubmit": "Vind een vakman",
+  "areYouATradieTitle": "Bent u een vakman?",
+  "areYouATradieBody": "Word lid van Uber Tradies en kom in contact met klanten die uw vaardigheden zoeken.",
+  "registerAsATradie": "Registreren als vakman"
 }
