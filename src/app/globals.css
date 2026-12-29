@@ -881,6 +881,7 @@ body.has-privacy-notice main {
 @media (max-width: 767px) {
   .contact-bar { display: none; }
   .header-locale-controls { display: none; }
+  .site-header-auth .header-locale-controls { display: inline-flex; }
   .header-tradie-signin { display: none; }
   .header-menu-contacts { display: block; }
   .header-menu-locale { display: inline-flex; gap: 0.4rem; align-items: center; }
