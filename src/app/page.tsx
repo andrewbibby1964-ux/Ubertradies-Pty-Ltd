@@ -10,12 +10,10 @@ import { JsonLd } from "@/components/JsonLd";
 import { LaunchRoadmap } from "@/components/LaunchRoadmap";
 import { PrelaunchBanner } from "@/components/PrelaunchBanner";
 import { CustomerInformationForm } from "@/components/CustomerInformationForm";
-import { StartingGate } from "@/components/StartingGate";
 import { RecommendationsBoard } from "@/components/RecommendationsBoard";
 import { StartingPoints } from "@/components/StartingPoints";
 import { UponHighlight } from "@/components/UponHighlight";
 import { TradieHomePricing } from "@/components/TradieHomePricing";
-import { ComplianceCheckNotice } from "@/components/ComplianceCheckNotice";
 import { FamilyCopy, GroupLabel, TradeLabel } from "@/components/CatalogLabel";
 import { T } from "@/components/T";
 import { TradieCard } from "@/components/TradieCard";
@@ -39,7 +37,6 @@ import {
   WORLD_REGIONS,
   marketsForPhase,
 } from "@/lib/constants";
-import { OPERATOR } from "@/lib/entity";
 import { READINESS_PILLARS } from "@/lib/readiness";
 import { listTradies } from "@/lib/queries";
 import { localeFromPageSearch } from "@/lib/page-locale";
@@ -101,24 +98,19 @@ export default async function HomePage() {
         <HomeHeroCopy showTradieEntry={tradieViewer} />
       </section>
       <HomeQuickSearch />
-      <HomeFreeListings role={user?.role} />
-      <HomeAudienceGuides />
-      <PrelaunchBanner showTradieCopy={tradieViewer} />
+      <section className="shell py-4">
+        <p className="notice leading-7">
+          <T k="homeCostNote" />{" "}
+          <Link href="/how-it-works" className="font-semibold">
+            <T k="navHowItWorks" />
+          </Link>
+        </p>
+      </section>
       <HomeRollingSlideshow />
-      <UponHighlight />
+      <PrelaunchBanner showTradieCopy={tradieViewer} />
+      <HomeFreeListings role={user?.role} />
       {tradieViewer ? <TradieHomePricing /> : null}
-      <section className="shell py-2">
-        <ComplianceCheckNotice />
-      </section>
-      <StartingGate showTradiePaths={tradieViewer} />
       <HomeCategoryCards />
-
-      <section className="shell py-8">
-        <div className="notice">
-          <T k="marketplaceDisclaimer" /> <T k="licensingCaveat" />{" "}
-          <T k="demoNotice" vars={{ entity: OPERATOR.legalName }} />
-        </div>
-      </section>
 
       <section className="shell py-6">
         <h2 className="text-3xl">
@@ -155,8 +147,6 @@ export default async function HomePage() {
       </section>
 
       <section className="shell py-6">
-        <StartingPoints />
-        <CustomerInformationForm />
         <FourStepRoute />
       </section>
 
@@ -189,6 +179,13 @@ export default async function HomePage() {
             </Link>
           ))}
         </div>
+      </section>
+
+      <HomeAudienceGuides />
+      <UponHighlight />
+      <section className="shell py-6">
+        <StartingPoints />
+        <CustomerInformationForm />
       </section>
 
       <section className="shell py-6">

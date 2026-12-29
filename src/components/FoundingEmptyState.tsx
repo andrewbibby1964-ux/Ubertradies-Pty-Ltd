@@ -14,8 +14,14 @@ export async function FoundingTradiesEmpty({ compact = false }: { compact?: bool
         <T k="foundingTradiesLead" />
       </p>
       <div className="flex flex-wrap gap-3">
-        <Link href="/register" className="btn btn-primary">
+        <Link href="/founding-tradies" className="btn btn-primary">
+          <T k="foundingCampaignCta" />
+        </Link>
+        <Link href="/register" className="btn btn-ghost">
           <T k="foundingTradiesCta" />
+        </Link>
+        <Link href="/post-job" className="btn btn-ghost">
+          <T k="foundingJobsCta" />
         </Link>
         <Link href="/categories" className="btn btn-ghost">
           <T k="fullDirectory" />

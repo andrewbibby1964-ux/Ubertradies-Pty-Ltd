@@ -14,7 +14,7 @@ export const SITE_LAST_MODIFIED = "2026-12-28";
 export const HOME_TITLE =
   "Uber Tradies — local and international marketplace for trades, labour, training and professional services";
 export const HOME_DESCRIPTION =
-  "Get the right work done by qualified, licensed, and insured tradies and professionals, at the right time. Find providers or post a job worldwide.";
+  "Find a Tradie. Get the Job Done. Find More Work. Connect with tradespeople, contractors, businesses and skilled professionals throughout Australia and internationally.";
 
 export const OG_LOCALE_BY_CODE: Record<(typeof LOCALES)[number]["code"], string> = {
   en: "en_AU",
@@ -85,6 +85,7 @@ export const PUBLIC_SITEMAP_PATHS = [
   "/upon",
   "/complaints",
   "/referral-terms",
+  "/founding-tradies",
 ] as const;
 
 export const SITEMAP_PRIORITIES: Record<(typeof PUBLIC_SITEMAP_PATHS)[number], number> = {
@@ -123,6 +124,7 @@ export const SITEMAP_PRIORITIES: Record<(typeof PUBLIC_SITEMAP_PATHS)[number], n
   "/upon": 0.7,
   "/complaints": 0.65,
   "/referral-terms": 0.45,
+  "/founding-tradies": 0.86,
 };
 
 export const EXCLUDED_SITEMAP_PATHS = [

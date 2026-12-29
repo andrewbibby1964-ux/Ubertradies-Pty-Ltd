@@ -59,18 +59,14 @@ export function SiteHeader() {
   const tradieViewer = user?.role === "tradie" || user?.role === "admin";
   const links = [
     { href: "/tradies", label: t("navFindProviders") },
+    { href: "/jobs/new", label: t("postJob") },
     ...(tradieViewer ? [{ href: "/tradie/jobs", label: t("openJobs") }] : []),
-    { href: "/markets", label: t("navMarkets") },
-    { href: "/categories", label: t("navCategories") },
     { href: "/how-it-works", label: t("navHowItWorks") },
+    { href: "/founding-tradies", label: t("foundingCampaignNav") },
+    { href: "/safety", label: t("navSafety") },
     { href: "/faq", label: t("navFaq") },
     ...(tradieViewer ? [{ href: "/benchmarks", label: t("navBenchmarks") }] : []),
-    { href: "/safety", label: t("navSafety") },
-    { href: "/readiness", label: t("navReadiness") },
-    { href: "/pathways", label: t("navPathways") },
-    { href: "/secretary", label: t("navSecretary") },
     ...(tradieViewer ? [{ href: "/payments", label: t("navCredits") }] : []),
-    { href: "/recommendations", label: t("navRecommendations") },
   ];
 
   return (

@@ -17,7 +17,7 @@ export const promoEn = {
     "Open a public guide for a core trade, labour role, profession, or training category. Each page explains how Uber Tradies works and links to post a job, register for work, or browse listings.",
   seoRegionsIndexTitle: "Region guides",
   seoRegionsIndexLead:
-    "Open a public guide for Sydney, the Central Coast, Newcastle, Australia, New Zealand, the United Kingdom, the United States, Canada, or worldwide work.",
+    "Open a public guide for Sydney, the Central Coast, Newcastle, Australia, New Zealand, the United Kingdom, the United States, Canada, Singapore, or worldwide work.",
   seoHowTitle: "How Uber Tradies works",
   seoHowBody:
     "Customers post lawful jobs or service requests. Providers can view and quote. Trade leads and directory fees are paid. If an open live job has no quotes for more than 7 days, the lead price drops by 1 credit per full day after day 7 until it is a Free lead. Platform fees and credit packs are collected with Stripe Checkout in any currency that Stripe takes. The site is available in 24 languages, including right-to-left Arabic, Hebrew, and Urdu. Job and service payments stay directly between the parties. Uber Tradies does not take a commission on the job.",
@@ -85,6 +85,7 @@ export const promoEn = {
   seoUnitedKingdom: "United Kingdom",
   seoUnitedStates: "United States",
   seoCanada: "Canada",
+  seoSingapore: "Singapore",
   seoWorldwide: "Worldwide",
   specialtyDirectoryTitle: "A–Z trade and specialty directory",
   specialtyDirectoryLead:
@@ -224,6 +225,24 @@ export const promoEn = {
   promoBuilderTitle: "Builders outreach note",
   promoBuilderBody:
     "Hello, if you coordinate building work, customers can post lawful jobs on Uber Tradies and registered providers can quote. Uber Tradies is not a party to the work contract. https://ubertradies.site/find-a-contractor",
+  promoFoundingTitle: "Australian Founding Tradies kit",
+  promoFoundingLead:
+    "Copy these posts and scripts yourself. Uber Tradies does not post, email, or run paid campaigns automatically. Do not promise guaranteed work or customers.",
+  promoFoundingFacebookTitle: "Facebook recruitment post",
+  promoFoundingFacebookBody:
+    "Australian trade businesses: the first 1,000 can register free as Founding Tradies on Uber Tradies, starting with the Central Coast and NSW. Free registration, a professional listing, and access to job opportunities. No guaranteed work. https://ubertradies.site/founding-tradies",
+  promoFoundingCustomerTitle: "Facebook customer post",
+  promoFoundingCustomerBody:
+    "Need a tradie? Find someone or post a job on Uber Tradies. Posting a job is free. Direct contact requests need a paid credit pack. https://ubertradies.site",
+  promoFoundingVideoTitle: "Short TikTok or Instagram script",
+  promoFoundingVideoBody:
+    "Need a tradie, or more work? Uber Tradies lets customers post a job and lets trade businesses register free. Start at ubertradies.site. Check licences yourself. No guaranteed jobs.",
+  promoFoundingLinkedInTitle: "LinkedIn note for builders, commercial companies, and suppliers",
+  promoFoundingLinkedInBody:
+    "Uber Tradies is inviting Australian trade businesses to register free as Founding Tradies. Builders, commercial companies, and suppliers can list lawful services and view job opportunities. Operated by UBERTRADIES PTY LTD. https://ubertradies.site/founding-tradies",
+  promoFoundingOutreachTitle: "Outreach template",
+  promoFoundingOutreachBody:
+    "Hello, Uber Tradies is inviting the first 1,000 Australian trade businesses to register free, with an initial focus on the Central Coast and NSW. Registration is free. There is no guaranteed work or customer volume. https://ubertradies.site/founding-tradies",
   promoPropertyTitle: "Property managers outreach note",
   promoPropertyBody:
     "Hello, property managers can post maintenance or repair jobs on Uber Tradies and compare quotes from registered providers. Please verify licences and insurance independently. https://ubertradies.site/jobs/new",

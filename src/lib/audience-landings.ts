@@ -80,9 +80,9 @@ export const AUDIENCE_LANDINGS: readonly AudienceLanding[] = [
   },
   {
     path: "/find-work",
-    title: "Find Work",
+    title: "Find tradie jobs in Australia",
     description:
-      "Find work as a tradesperson or service provider. Register for free, list a lawful skill, and connect with customers on Uber Tradies.",
+      "Find tradie jobs in Australia. Register for free, list a lawful trade, and view open jobs after you sign in on Uber Tradies.",
     titleKey: "findWorkTitle",
     leadKey: "findWorkLead",
     overviewKey: "findWorkOverview",
@@ -116,9 +116,9 @@ export const AUDIENCE_LANDINGS: readonly AudienceLanding[] = [
   },
   {
     path: "/register-your-business",
-    title: "Register Your Business",
+    title: "Register as a tradie in Australia",
     description:
-      "Register your trade business or service for free. List lawful skills, set your regions, and connect with customers on Uber Tradies.",
+      "Register as a tradie in Australia for free. List a lawful trade business, set service areas, and connect with customers on Uber Tradies.",
     titleKey: "registerBusinessTitle",
     leadKey: "registerBusinessLead",
     overviewKey: "registerBusinessOverview",

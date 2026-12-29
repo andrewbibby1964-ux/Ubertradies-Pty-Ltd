@@ -15,6 +15,14 @@ const ANNOUNCEMENTS = [
   { title: "promoLinkedInTitle", body: "promoLinkedInBody" },
 ] as const;
 
+const FOUNDING_NOTES = [
+  { title: "promoFoundingFacebookTitle", body: "promoFoundingFacebookBody" },
+  { title: "promoFoundingCustomerTitle", body: "promoFoundingCustomerBody" },
+  { title: "promoFoundingVideoTitle", body: "promoFoundingVideoBody" },
+  { title: "promoFoundingLinkedInTitle", body: "promoFoundingLinkedInBody" },
+  { title: "promoFoundingOutreachTitle", body: "promoFoundingOutreachBody" },
+] as const;
+
 const COUNTRY_NOTES = [
   { title: "promoNzSocialTitle", body: "promoNzSocialBody" },
   { title: "promoNzOutreachTitle", body: "promoNzOutreachBody" },
@@ -42,6 +50,23 @@ export function PromoKit() {
         <p className="muted mt-2 leading-7">{t("promoKitLead")}</p>
         <div className="grid gap-4 mt-6">
           {ANNOUNCEMENTS.map((item) => (
+            <article key={item.title} className="card p-6">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <h3 className="text-2xl">{t(item.title)}</h3>
+                <CopyButton text={t(item.body)} />
+              </div>
+              <p className="mt-3 leading-7">{t(item.body)}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section aria-labelledby="promo-founding-title">
+        <h2 id="promo-founding-title" className="text-3xl">
+          {t("promoFoundingTitle")}
+        </h2>
+        <p className="muted mt-2 leading-7">{t("promoFoundingLead")}</p>
+        <div className="grid gap-4 mt-6">
+          {FOUNDING_NOTES.map((item) => (
             <article key={item.title} className="card p-6">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <h3 className="text-2xl">{t(item.title)}</h3>

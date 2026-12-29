@@ -1,0 +1,51 @@
+import { withRole, readJson } from "@/lib/api";
+import { isActiveRegion, isTradeSlug } from "@/lib/constants";
+import { sql, sqlOne } from "@/lib/db";
+import { getTradieByUserId } from "@/lib/queries";
+import { cleanText, jsonError, jsonOk } from "@/lib/validate";
+
+export async function POST(request: Request) {
+  return withRole(["tradie"], async (user) => {
+    const body = await readJson(request);
+    if (!body) return jsonError("Invalid request");
+    const businessName = cleanText(body.businessName, 120);
+    const trade = typeof body.trade === "string" && isTradeSlug(body.trade) ? body.trade : "";
+    const region = typeof body.region === "string" && isActiveRegion(body.region.trim()) ? body.region.trim() : "";
+    const suburb = cleanText(body.suburb, 80) || null;
+    const abn = cleanText(body.abn, 40) || null;
+    const phone = cleanText(body.phone, 30) || null;
+    if (!businessName || !trade || !region) {
+      return jsonError("Business name, trade, and service area are required to save this step.");
+    }
+    const bio = `${businessName} is setting up a listing on Uber Tradies.`;
+    const existing = await getTradieByUserId(user.id);
+    const profileId = existing
+      ? existing.id
+      : (
+          await sqlOne<{ id: string }>(
+            `insert into tradie_profiles (user_id, business_name, bio, abn, listing_status)
+             values ($1, $2, $3, $4, 'active')
+             returning id`,
+            [user.id, businessName, bio, abn],
+          )
+        )?.id;
+    if (!profileId) return jsonError("Could not save setup.", 500);
+    if (existing) {
+      await sql(`update tradie_profiles set business_name = $2, abn = coalesce($3, abn) where id = $1`, [
+        profileId,
+        businessName,
+        abn,
+      ]);
+    }
+    await sql(`delete from tradie_trades where tradie_id = $1`, [profileId]);
+    await sql(`insert into tradie_trades (tradie_id, trade_slug) values ($1, $2)`, [profileId, trade]);
+    await sql(`delete from tradie_service_areas where tradie_id = $1`, [profileId]);
+    await sql(`insert into tradie_service_areas (tradie_id, region, suburb) values ($1, $2, $3)`, [
+      profileId,
+      region,
+      suburb,
+    ]);
+    if (phone) await sql(`update users set phone = $2 where id = $1`, [user.id, phone]);
+    return jsonOk({ ok: true, listingStatus: existing?.listing_status ?? "hidden" });
+  });
+}

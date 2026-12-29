@@ -21,6 +21,7 @@ const TRADIE_SELECT = `
   p.verification_status, p.availability, p.rating_avg, p.review_count, p.is_sample, p.listing_status,
   p.country, p.languages, p.work_modes, p.rate_currency, p.website_url,
   p.job_alert_channel, p.job_alert_radius_km,
+  exists (select 1 from users founder where founder.id = p.user_id and founder.founding_tradie = true) as founding_tradie,
   exists (
     select 1 from credit_purchases cp
     where cp.user_id = p.user_id and cp.pack_id = 'advertise' and cp.status = 'paid'
@@ -574,6 +575,13 @@ export type MarketplaceOutcomeCounts = {
   jobsPosted: number;
   completedJobs: number;
   completionRate: number;
+  completedProfiles: number;
+  quotesSubmitted: number;
+  successfulConnections: number;
+  customerToJobRate: number;
+  tradieToQuoteRate: number;
+  jobToConnectionRate: number;
+  foundingTradies: number;
 };
 
 export async function marketplaceOutcomeCounts(): Promise<MarketplaceOutcomeCounts> {
@@ -594,12 +602,54 @@ export async function marketplaceOutcomeCounts(): Promise<MarketplaceOutcomeCoun
   ]);
   const jobsPosted = Number(jobs?.n ?? 0);
   const completedJobs = Number(completed?.n ?? 0);
+  const [profiles, quotes, connections, founders] = await Promise.all([
+    sqlOne<{ n: string }>(
+      `select count(*)::text as n
+       from tradie_profiles p
+       join users u on u.id = p.user_id
+       where p.is_sample = false
+         and p.listing_status = 'active'
+         and p.business_name <> ''
+         and exists (select 1 from tradie_trades t where t.tradie_id = p.id)
+         and exists (select 1 from tradie_service_areas a where a.tradie_id = p.id)
+         and ${liveUser}`,
+    ),
+    sqlOne<{ n: string }>(
+      `select count(*)::text as n
+       from quotes q
+       join jobs j on j.id = q.job_id
+       join users u on u.id = j.customer_id
+       where q.is_sample = false and j.is_sample = false and ${liveUser}`,
+    ),
+    sqlOne<{ n: string }>(
+      `select count(*)::text as n
+       from jobs j
+       join users u on u.id = j.customer_id
+       where j.is_sample = false
+         and j.status in ('Booked', 'In Progress', 'Completed')
+         and ${liveUser}`,
+    ),
+    sqlOne<{ n: string }>(
+      `select count(*)::text as n from users u where u.founding_tradie = true and ${liveUser}`,
+    ),
+  ]);
+  const registeredCustomers = Number(customers?.n ?? 0);
+  const registeredTradies = Number(tradies?.n ?? 0);
+  const quotesSubmitted = Number(quotes?.n ?? 0);
+  const successfulConnections = Number(connections?.n ?? 0);
   return {
-    registeredCustomers: Number(customers?.n ?? 0),
-    registeredTradies: Number(tradies?.n ?? 0),
+    registeredCustomers,
+    registeredTradies,
     jobsPosted,
     completedJobs,
     completionRate: jobsPosted ? Math.round((completedJobs / jobsPosted) * 1000) / 10 : 0,
+    completedProfiles: Number(profiles?.n ?? 0),
+    quotesSubmitted,
+    successfulConnections,
+    customerToJobRate: registeredCustomers ? Math.round((jobsPosted / registeredCustomers) * 1000) / 10 : 0,
+    tradieToQuoteRate: registeredTradies ? Math.round((quotesSubmitted / registeredTradies) * 1000) / 10 : 0,
+    jobToConnectionRate: jobsPosted ? Math.round((successfulConnections / jobsPosted) * 1000) / 10 : 0,
+    foundingTradies: Number(founders?.n ?? 0),
   };
 }
 

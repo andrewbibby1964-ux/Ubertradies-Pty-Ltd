@@ -47,8 +47,7 @@ export const metadata: Metadata = {
   description: HOME_DESCRIPTION,
   openGraph: {
     title: HOME_TITLE,
-    description:
-      "Get the right work done by qualified, licensed, and insured tradies and professionals, at the right time. Find providers or post a job worldwide.",
+    description: HOME_DESCRIPTION,
     siteName: SITE_NAME,
     type: "website",
     locale: "en_AU",
@@ -57,8 +56,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: HOME_TITLE,
-    description:
-      "Get the right work done by qualified, licensed, and insured tradies and professionals, at the right time. Find providers or post a job worldwide.",
+    description: HOME_DESCRIPTION,
   },
   applicationName: SITE_NAME,
   appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "default" },

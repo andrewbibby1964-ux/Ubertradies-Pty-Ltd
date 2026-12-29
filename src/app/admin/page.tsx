@@ -76,7 +76,25 @@ export default async function AdminPage() {
         <Metric label="Total jobs posted" value={outcomes.jobsPosted} />
         <Metric label="Completed jobs" value={outcomes.completedJobs} />
         <Metric label="Completion rate %" value={outcomes.completionRate} />
+        <Metric label="Completed business profiles" value={outcomes.completedProfiles} />
+        <Metric label="Quotes submitted" value={outcomes.quotesSubmitted} />
+        <Metric label="Successful connections" value={outcomes.successfulConnections} />
+        <Metric label="Customer to job rate %" value={outcomes.customerToJobRate} />
+        <Metric label="Tradie to quote rate %" value={outcomes.tradieToQuoteRate} />
+        <Metric label="Job to connection rate %" value={outcomes.jobToConnectionRate} />
+        <Metric label="Founding tradies" value={outcomes.foundingTradies} />
       </div>
+      <p className="muted mt-3 leading-7">
+        Visitor counts and Google impressions or clicks are not stored in this marketplace database. View them in{" "}
+        <a href="https://vercel.com/ubertradies/ubertradies-pty-ltd/analytics" rel="noreferrer" target="_blank">
+          Vercel Analytics
+        </a>{" "}
+        and{" "}
+        <a href="https://search.google.com/search-console" rel="noreferrer" target="_blank">
+          Google Search Console
+        </a>
+        . Founding status is recorded from real Australian trade registrations and can gate a later feature. It is not a credit or discount.
+      </p>
       <h2 className="text-2xl mt-6">Verified live activity</h2>
       <p className="muted mt-1">These totals exclude Sample / Demo seed records.</p>
       <div className="grid-cards mt-4">

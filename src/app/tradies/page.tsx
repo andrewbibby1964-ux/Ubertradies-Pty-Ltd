@@ -267,15 +267,22 @@ export default async function TradiesPage({
           </button>
         </div>
       </form>
-      <p className="mt-6 text-sm muted">
-        <T
-          k={tradies.length === 1 ? "listingCountLive" : "listingCountLivePlural"}
-          vars={{ count: tradies.length }}
-        />
-      </p>
+      {tradies.length > 0 ? (
+        <p className="mt-6 text-sm muted">
+          <T
+            k={tradies.length === 1 ? "listingCountLive" : "listingCountLivePlural"}
+            vars={{ count: tradies.length }}
+          />
+        </p>
+      ) : null}
       {tradies.length === 0 ? (
-        <div className="mt-4">
+        <div className="mt-4 grid gap-3">
           <FoundingTradiesEmpty />
+          <p className="leading-7">
+            <Link href="/founding-tradies" className="font-semibold">
+              <T k="foundingCampaignCta" />
+            </Link>
+          </p>
         </div>
       ) : (
         <div className="grid-cards mt-4">

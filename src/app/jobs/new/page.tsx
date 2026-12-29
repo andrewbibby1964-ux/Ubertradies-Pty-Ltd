@@ -89,10 +89,7 @@ function NewJobForm() {
       .then((res) => res.json())
       .then((data) => {
         if (!data.user) {
-          const query = params.toString();
-          const postPath = pathname === "/post-job" ? "/post-job" : "/jobs/new";
-          const next = query ? `${postPath}?${query}` : postPath;
-          router.push(`/login?next=${encodeURIComponent(next)}`);
+          setReady(true);
         }
         else if (data.user.role !== "customer") setError(t("switchToCustomer"));
         else {
@@ -158,6 +155,29 @@ function NewJobForm() {
     const form = new FormData(event.currentTarget);
     if (!privacyAcceptedFromForm(form)) {
       setError(t("privacyConsentRequired"));
+      return;
+    }
+    const me = await fetch("/api/auth/me").then((response) => response.json()).catch(() => ({ user: null }));
+    if (!me.user) {
+      try {
+        sessionStorage.setItem(
+          "ut_job_draft",
+          JSON.stringify({
+            title: form.get("title"),
+            trade: form.get("trade"),
+            suburb: form.get("suburb"),
+            region: form.get("region"),
+            description: form.get("description"),
+            urgency: form.get("urgency"),
+          }),
+        );
+      } catch {
+        // Ignore private-mode storage failures.
+      }
+      const query = params.toString();
+      const postPath = pathname === "/post-job" ? "/post-job" : "/jobs/new";
+      const next = query ? `${postPath}?${query}` : postPath;
+      router.push(`/register?next=${encodeURIComponent(next)}`);
       return;
     }
     const res = await fetch("/api/jobs", {

@@ -1,5 +1,5 @@
 export type CountryGuide = {
-  slug: "new-zealand" | "united-kingdom" | "united-states" | "canada";
+  slug: "new-zealand" | "united-kingdom" | "united-states" | "canada" | "singapore";
   name: string;
   intro: string;
   licensing: string;
@@ -74,6 +74,23 @@ export const COUNTRY_GUIDES: readonly CountryGuide[] = [
     links: [
       { label: "Canada.ca — skilled trades", href: "https://www.canada.ca/en/employment-social-development/programs/skilled-trades-apprenticeships.html" },
       { label: "Provincial and territorial governments", href: "https://www.canada.ca/en/intergovernmental-affairs/services/provinces-territories.html" },
+    ],
+  },
+  {
+    slug: "singapore",
+    name: "Singapore",
+    intro:
+      "Uber Tradies is open for lawful work in Singapore. Customers can post a job for the Singapore market. Providers in Singapore or another country can view and quote. Quotes use the job currency shown for Singapore. Platform fees stay in the existing Stripe checkout and are converted from AUD. A Singapore dollar display is not a separate charged currency.",
+    licensing:
+      "Singapore trade and building rules sit with the responsible agencies. Electrical work is commonly checked through the Energy Market Authority licensed electrical worker register. Plumbing and sanitary work can need a PUB licensed plumber. Building work can need BCA requirements. Check the official register for the job. Uber Tradies does not verify those registers automatically.",
+    commonWork:
+      "Common requests include plumbing, electrical faults, air-conditioning, renovation, painting, and handyman work in HDB flats, condominiums, and commercial premises.",
+    posting:
+      "Post a job with the Singapore area, a short description, and timing. Providers can quote after they are entitled to the lead. Job payments stay between the parties.",
+    links: [
+      { label: "EMA licensed electrical workers", href: "https://www.ema.gov.sg/" },
+      { label: "PUB licensed plumbers", href: "https://www.pub.gov.sg/" },
+      { label: "Building and Construction Authority", href: "https://www.bca.gov.sg/" },
     ],
   },
 ];

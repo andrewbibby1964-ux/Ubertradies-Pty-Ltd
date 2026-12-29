@@ -27,7 +27,7 @@ describe("Homepage quick search", () => {
   it("places the quick search and tradie callout on the homepage without changing the approved H1", () => {
     assert.match(home, /HomeQuickSearch/);
     assert.match(search, /quickSearchSubmit/);
-    assert.match(search, /registerAsATradie/);
+    assert.match(search, /homeRegisterFree/);
     assert.match(search, /\/register\?role=provider/);
     assert.match(search, /homeQuickSearchTarget/);
     assert.doesNotMatch(search, /free quotes/i);
@@ -36,7 +36,7 @@ describe("Homepage quick search", () => {
     assert.doesNotMatch(hero, /find-a-tradie/);
     assert.equal(
       en.easyHeroTitle,
-      "Get the right work done by qualified, licensed, and insured tradies and professionals, at the right time.",
+      "Find a Tradie. Get the Job Done. Find More Work.",
     );
     assert.equal(en.quickSearchSubmit, "Find a Tradie");
     assert.equal(en.registerAsATradie, "Register as a Tradie");

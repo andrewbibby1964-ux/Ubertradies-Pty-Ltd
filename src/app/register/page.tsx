@@ -92,11 +92,7 @@ function RegisterForm() {
     notifyAuthChanged();
     const next = params.get("next");
     const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
-    const profileQuery = new URLSearchParams();
-    if (trade) profileQuery.set("trade", trade);
-    if (specialtySlug) profileQuery.set("specialty", specialtySlug);
-    const profilePath = profileQuery.size ? `/tradie/profile?${profileQuery.toString()}` : "/tradie/profile";
-    router.push(safeNext || (data.user.role === "tradie" ? profilePath : "/dashboard"));
+    router.push(safeNext || (data.user.role === "tradie" ? "/tradie/setup" : "/dashboard"));
     router.refresh();
   }
 

@@ -15,13 +15,14 @@ export function RecommendationsBoard({ compact = false }: { compact?: boolean })
 
   useEffect(() => {
     fetch("/api/recommendations")
-      .then((res) => res.json())
-      .then((payload: { recommendations?: Recommendation[] }) => {
+      .then(async (res) => {
+        const payload = (await res.json()) as { recommendations?: Recommendation[]; error?: string };
+        if (!res.ok) throw new Error(payload.error || "load failed");
         setItems(payload.recommendations ?? []);
         setLoaded(true);
       })
       .catch(() => {
-        setError(t("recommendationError"));
+        setError(t("recommendationsLoadError"));
         setLoaded(true);
       });
   }, [t]);
@@ -78,8 +79,9 @@ export function RecommendationsBoard({ compact = false }: { compact?: boolean })
         <p className="muted mt-2 max-w-3xl leading-7">{t("recommendationsLead")}</p>
       </div>
       <div className="grid gap-4">
-        {!loaded ? <p className="muted">{t("checkingAccount")}</p> : null}
-        {loaded && items.length === 0 ? <p className="notice">{t("recommendationsEmpty")}</p> : null}
+        {!loaded ? <p className="muted">{t("recommendationsLoading")}</p> : null}
+        {loaded && error && items.length === 0 ? <p className="notice">{error}</p> : null}
+        {loaded && !error && items.length === 0 ? <p className="notice">{t("recommendationsEmpty")}</p> : null}
         {items.map((item) => (
           <article key={item.id} className="card p-5">
             <p className="font-semibold">{item.author_name}</p>

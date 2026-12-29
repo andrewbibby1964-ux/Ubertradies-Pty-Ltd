@@ -1,7 +1,7 @@
 import { pageMetadata, truncateDescription } from "./seo";
 
 export const LOCAL_TRADE_SLUGS = ["plumber", "electrician", "carpenter", "builder", "painter", "landscaper"] as const;
-export const LOCAL_PLACE_SLUGS = ["sydney", "central-coast", "newcastle"] as const;
+export const LOCAL_PLACE_SLUGS = ["sydney", "central-coast", "newcastle", "brisbane", "melbourne"] as const;
 
 export type LocalTradeSlug = (typeof LOCAL_TRADE_SLUGS)[number];
 export type LocalPlaceSlug = (typeof LOCAL_PLACE_SLUGS)[number];
@@ -71,6 +71,8 @@ const PLACE_META: Record<LocalPlaceSlug, { placeName: string; region: string }> 
   sydney: { placeName: "Sydney", region: "Sydney" },
   "central-coast": { placeName: "Central Coast", region: "Central Coast" },
   newcastle: { placeName: "Newcastle", region: "Newcastle" },
+  brisbane: { placeName: "Brisbane", region: "Brisbane" },
+  melbourne: { placeName: "Melbourne", region: "Melbourne" },
 };
 
 const PLACE_WORK: Record<LocalPlaceSlug, Record<LocalTradeSlug, string>> = {
@@ -116,6 +118,34 @@ const PLACE_WORK: Record<LocalPlaceSlug, Record<LocalTradeSlug, string>> = {
     landscaper:
       "Newcastle landscaping often includes drainage, retaining walls, lawn and garden rebuilds, and outdoor areas around houses and townhouses.",
   },
+  brisbane: {
+    plumber:
+      "Brisbane plumbing jobs often involve storm-season drainage, hot-water replacements, bathroom renovations, and leak repairs in Queenslander and apartment buildings.",
+    electrician:
+      "Brisbane electrical work commonly includes switchboard upgrades, air-conditioning circuits, lighting, and fault finding in homes and small commercial sites.",
+    carpenter:
+      "Brisbane carpentry often covers decks, renovation framing, doors, and repairs after humid weather in houses and townhouses.",
+    builder:
+      "Brisbane building work commonly includes renovations, extensions, and coordination of licensed trades. Residential building work is regulated through the QBCC.",
+    painter:
+      "Brisbane painting often includes exterior coatings that handle sun and humidity, interior refreshes, and rental or commercial make-goods.",
+    landscaper:
+      "Brisbane landscaping often includes drainage on sloping blocks, retaining walls, lawn repair, and outdoor entertaining areas.",
+  },
+  melbourne: {
+    plumber:
+      "Melbourne plumbing jobs often involve older pipework, hot-water replacements, blocked drains after heavy rain, and bathroom or laundry fit-offs.",
+    electrician:
+      "Melbourne electrical work commonly includes switchboard upgrades, lighting, heating circuits, and fault finding in houses and apartments.",
+    carpenter:
+      "Melbourne carpentry often covers decks, renovation framing, doors, windows, and repairs in weatherboard and brick homes.",
+    builder:
+      "Melbourne building work commonly includes renovations, extensions, and coordination of licensed trades. Domestic building work is regulated in Victoria.",
+    painter:
+      "Melbourne painting often includes interior refreshes, exterior coatings on weatherboard or brick, and rental make-goods.",
+    landscaper:
+      "Melbourne landscaping often includes drainage, retaining walls, lawn and garden rebuilds, and outdoor areas around houses and townhouses.",
+  },
 };
 
 const TRADE_LICENSING: Record<LocalTradeSlug, string> = {
@@ -133,12 +163,69 @@ const TRADE_LICENSING: Record<LocalTradeSlug, string> = {
     "Pool, retaining-wall, and structural landscape work can need a building licence and HBCF when the NSW residential contract is over $20,000. Check the contractor licence and insurance before work starts.",
 };
 
+const PLACE_AUTHORITY: Record<LocalPlaceSlug, { licenceNote: string; officialLabel: string; officialHref: string }> = {
+  sydney: {
+    licenceNote: "Check NSW licences independently.",
+    officialLabel: "",
+    officialHref: "",
+  },
+  "central-coast": {
+    licenceNote: "Check NSW licences independently.",
+    officialLabel: "",
+    officialHref: "",
+  },
+  newcastle: {
+    licenceNote: "Check NSW licences independently.",
+    officialLabel: "",
+    officialHref: "",
+  },
+  brisbane: {
+    licenceNote: "Check QBCC and other Queensland licences independently.",
+    officialLabel: "QBCC licence search",
+    officialHref: "https://www.qbcc.qld.gov.au/",
+  },
+  melbourne: {
+    licenceNote: "Check Victorian Building Authority and other Victorian registrations independently.",
+    officialLabel: "Victorian Building Authority",
+    officialHref: "https://www.vba.vic.gov.au/",
+  },
+};
+
+function placeLicensing(trade: LocalTradeSlug, place: LocalPlaceSlug): string {
+  if (place === "brisbane") {
+    if (trade === "builder") {
+      return "Residential building work in Queensland is regulated by the Queensland Building and Construction Commission (QBCC). Ask for the QBCC licence number and check it on the official register before work or payment. Uber Tradies does not verify that register automatically.";
+    }
+    if (trade === "electrician") {
+      return "Electrical work in Queensland needs the correct electrical licence. Check the official register and ask for insurance details. Uber Tradies does not claim automatic government verification.";
+    }
+    if (trade === "plumber") {
+      return "Plumbing and drainage work in Queensland needs the correct licence. Ask for the licence number and check it independently before work starts.";
+    }
+    return "Ask for the ABN, insurance, and any Queensland licence that applies to the work, then confirm those details on the official register. Uber Tradies does not verify registers automatically.";
+  }
+  if (place === "melbourne") {
+    if (trade === "builder") {
+      return "Domestic building work in Victoria is regulated by the Victorian Building Authority. Ask for the registration details and check them before work or payment. Uber Tradies does not verify that register automatically.";
+    }
+    if (trade === "electrician") {
+      return "Electrical work in Victoria needs the correct electrical licence. Check Energy Safe Victoria or the relevant official register and ask for insurance details.";
+    }
+    if (trade === "plumber") {
+      return "Plumbing work in Victoria needs the correct plumbing licence or registration. Ask for the licence number and check it independently before work starts.";
+    }
+    return "Ask for the ABN, insurance, and any Victorian registration that applies to the work, then confirm those details independently. Uber Tradies does not verify registers automatically.";
+  }
+  return TRADE_LICENSING[trade];
+}
+
 function buildLanding(trade: LocalTradeSlug, place: LocalPlaceSlug): LocalLanding {
   const tradeMeta = TRADE_META[trade];
   const placeMeta = PLACE_META[place];
+  const authority = PLACE_AUTHORITY[place];
   const title = `${tradeMeta.tradeName}s in ${placeMeta.placeName}`;
   const description = truncateDescription(
-    `Find ${tradeMeta.tradeName.toLowerCase()}s in ${placeMeta.placeName} or post a job. Check NSW licences independently. Uber Tradies is open worldwide.`,
+    `Find ${tradeMeta.tradeName.toLowerCase()}s in ${placeMeta.placeName} or post a job. ${authority.licenceNote} Uber Tradies is open worldwide.`,
     170,
   );
   return {
@@ -151,11 +238,11 @@ function buildLanding(trade: LocalTradeSlug, place: LocalPlaceSlug): LocalLandin
     title,
     description,
     intro: `Use this page to look for listed ${tradeMeta.tradeName.toLowerCase()}s covering ${placeMeta.placeName}, or to post a lawful job for that work. Public listings show real registered providers only.`,
-    licensing: TRADE_LICENSING[trade],
+    licensing: placeLicensing(trade, place),
     commonWork: PLACE_WORK[place][trade],
     postJob: `Post a job with the suburb, timing, and a short description of the work. Providers can then quote. Job payments stay between you and the provider. Uber Tradies is not a party to the work contract.`,
-    officialLabel: tradeMeta.officialLabel,
-    officialHref: tradeMeta.officialHref,
+    officialLabel: authority.officialLabel || tradeMeta.officialLabel,
+    officialHref: authority.officialHref || tradeMeta.officialHref,
   };
 }
 

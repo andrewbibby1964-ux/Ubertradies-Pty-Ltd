@@ -28,7 +28,6 @@ const demoHub = readFileSync(new URL("../components/DemoCustomerHub.tsx", import
 const login = readFileSync(new URL("../app/login/page.tsx", import.meta.url), "utf8");
 const dashboard = readFileSync(new URL("../app/dashboard/page.tsx", import.meta.url), "utf8");
 const demoTradies = readFileSync(new URL("../app/demo/tradies/page.tsx", import.meta.url), "utf8");
-const header = readFileSync(new URL("../components/SiteHeader.tsx", import.meta.url), "utf8");
 const footer = readFileSync(new URL("../components/SiteFooter.tsx", import.meta.url), "utf8");
 
 describe("Readiness Checklist", () => {
@@ -43,7 +42,7 @@ describe("Readiness Checklist", () => {
     assert.match(readinessPage, /uponTrustNote/);
     assert.doesNotMatch(readinessPage, /information-only|no active matching|no payment collection|ubertradies\.online/i);
     assert.equal(PUBLIC_SITEMAP_PATHS.includes("/readiness"), true);
-    assert.match(header, /href: "\/readiness"/);
+    assert.match(footer, /href="\/readiness"/);
     assert.match(footer, /href="\/readiness"/);
     assert.equal(READINESS_CHECKS.length, 8);
     assert.equal(CLARITY_CARDS.length, 4);

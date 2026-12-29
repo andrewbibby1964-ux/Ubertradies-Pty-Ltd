@@ -54,7 +54,6 @@ describe("Tradie pricing visibility", () => {
     assert.match(home, /canViewTradiePricing/);
     assert.match(home, /tradieViewer \? <TradieHomePricing \/> : null/);
     assert.match(home, /showTradieEntry=\{tradieViewer\}/);
-    assert.match(home, /showTradiePaths=\{tradieViewer\}/);
     assert.match(home, /showTradieCopy=\{tradieViewer\}/);
     assert.doesNotMatch(home, /<PricingChoice/);
     assert.doesNotMatch(home, /homepagePricingFaqTitle/);
@@ -67,8 +66,8 @@ describe("Tradie pricing visibility", () => {
     assert.match(home, /TRAINING_SLUGS/);
     assert.match(home, /WIDER_PROVIDER_SLUGS/);
     assert.match(hero, /easyHeroTitle/);
-    assert.match(hero, /postJob/);
-    assert.match(hero, /navFindProviders/);
+    assert.match(hero, /homeNeedTradieTitle/);
+    assert.match(hero, /homeImTradieTitle/);
     assert.match(categoryCards, /cardCustomersTitle/);
     assert.match(categoryCards, /cardProfessionalsTitle/);
     assert.match(categoryCards, /cardEducatorsTitle/);
@@ -76,7 +75,7 @@ describe("Tradie pricing visibility", () => {
     assert.match(startingGate, /NEED_WORKERS/);
     assert.equal(
       en.easyHeroTitle,
-      "Get the right work done by qualified, licensed, and insured tradies and professionals, at the right time.",
+      "Find a Tradie. Get the Job Done. Find More Work.",
     );
     assert.match(header, /homePage = pathname === "\/"/);
     assert.match(header, /<BrandMark prominent=\{homePage\} \/>/);

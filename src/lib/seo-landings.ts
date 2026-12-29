@@ -249,6 +249,16 @@ export const SEO_REGION_LANDINGS: readonly SeoRegionLanding[] = [
       "Post jobs or find listed providers for lawful work in Canada, including Toronto and Vancouver. Trade rules are provincial or territorial.",
   },
   {
+    slug: "singapore",
+    name: "Singapore",
+    kind: "country",
+    browsePath: "/tradies?country=Singapore",
+    jobRegion: "Singapore",
+    country: "Singapore",
+    summary:
+      "Post jobs or find listed providers for lawful work in Singapore. Confirm local licences and work-pass rules with the responsible authority.",
+  },
+  {
     slug: "worldwide",
     name: "Worldwide",
     kind: "worldwide",

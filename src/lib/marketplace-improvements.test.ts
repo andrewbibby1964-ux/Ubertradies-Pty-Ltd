@@ -81,9 +81,9 @@ describe("marketplace improvements", () => {
   });
 
   it("adds useful local and country pages without invented listings", () => {
-    assert.equal(LOCAL_LANDINGS.length, 18);
+    assert.equal(LOCAL_LANDINGS.length, 30);
     assert.equal(localLandingPath("plumber", "sydney"), "/trades/plumber/sydney");
-    assert.equal(COUNTRY_GUIDES.length, 4);
+    assert.equal(COUNTRY_GUIDES.length, 5);
     assert.match(COUNTRY_GUIDES[0].licensing, /does not verify/);
   });
 

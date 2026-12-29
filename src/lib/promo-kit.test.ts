@@ -132,7 +132,7 @@ describe("SEO trade and region landings", () => {
     assert.match(promoteSource, /AdCampaignPack/);
     assert.match(footerSource, /\/promote/);
     assert.equal(SEO_TRADE_LANDINGS.length >= 17, true);
-    assert.equal(SEO_REGION_LANDINGS.length, 9);
+    assert.equal(SEO_REGION_LANDINGS.length, 10);
   });
 });
 

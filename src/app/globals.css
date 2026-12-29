@@ -854,8 +854,15 @@ body.has-privacy-notice main {
   gap: 1.25rem;
 }
 
-.home-hero-copy { display: contents; }
-.home-hero-title { order: 1; color: #fffdf9; padding: 0.5rem 0.25rem 0; }
+.home-hero-copy { display: block; padding: 0.5rem 0.25rem 0.25rem; }
+.home-hero-title { color: #fffdf9; }
+.home-choice {
+  background: rgba(255, 253, 249, 0.08);
+  color: #fffdf9;
+  border-color: rgba(255, 253, 249, 0.28);
+  min-height: 9rem;
+}
+.home-choice:hover { background: rgba(255, 253, 249, 0.14); }
 .home-photos { order: 2; }
 .home-hero-details { order: 3; padding: 0 0.25rem; }
 .home-hero-lead { color: #e1ece5; }

@@ -60,7 +60,7 @@ export const audienceEn = {
   findContractorPrimaryCta: "Browse contractors",
   findContractorSecondaryCta: "Post a commercial job",
   findContractorRegisterHint: "Register for free as a customer to post commercial jobs.",
-  findWorkTitle: "Find Work",
+  findWorkTitle: "Find tradie jobs in Australia",
   findWorkLead: "Tradespeople and service providers can find work and connect with customers.",
   findWorkOverview:
     "Register for free, list a lawful trade or service, and view open jobs after you sign in. Customers post real jobs. Public pages never show seeded or demo listings as live work.",
@@ -80,7 +80,7 @@ export const audienceEn = {
   postAJobPrimaryCta: "Post a job for free",
   postAJobSecondaryCta: "Find a tradie",
   postAJobRegisterHint: "Register for free as a customer before or while you post a job.",
-  registerBusinessTitle: "Register Your Business",
+  registerBusinessTitle: "Register as a tradie in Australia",
   registerBusinessLead:
     "Service providers and trade businesses can register for free and list lawful skills and services.",
   registerBusinessOverview:

@@ -55,6 +55,7 @@ export function SiteFooter() {
         </div>
         <nav className="footer-nav text-sm grid gap-2" aria-label="Footer">
           <Link href="/tradies">{t("navFindProviders")}</Link>
+          <Link href="/founding-tradies">{t("foundingCampaignNav")}</Link>
           <Link href="/find-a-tradie">{t("audienceFindTradie")}</Link>
           <Link href="/find-a-contractor">{t("audienceFindContractor")}</Link>
           <Link href="/find-work">{t("audienceFindWork")}</Link>
@@ -92,6 +93,15 @@ export function SiteFooter() {
           <Link href="/privacy">{t("footerPrivacy")}</Link>
           <Link href="/terms">{t("termsOfUse")}</Link>
           <p className="muted leading-6">{t("footerLive")}</p>
+          <p className="leading-6">
+            <span className="font-semibold">{t("enquiriesLabel")}: </span>
+            <a href="mailto:enquiries@ubertradies.org">enquiries@ubertradies.org</a>
+          </p>
+          <p className="leading-6">
+            <span className="font-semibold">{t("supportLabel")}: </span>
+            <a href="mailto:support@ubertradies.org">support@ubertradies.org</a>
+          </p>
+          <p className="muted leading-6">{t("officialEmailNote")}</p>
           <OfficialContacts compact />
           <p className="muted leading-6">{t("licensingNotice")}</p>
           <p className="muted leading-6">{t("marketplaceDisclaimer")}</p>

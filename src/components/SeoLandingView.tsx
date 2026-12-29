@@ -46,6 +46,7 @@ const REGION_NAME_KEYS: Record<string, MessageKey | null> = {
   "united-kingdom": "seoUnitedKingdom",
   "united-states": "seoUnitedStates",
   canada: "seoCanada",
+  singapore: "seoSingapore",
   worldwide: "seoWorldwide",
 };
 
