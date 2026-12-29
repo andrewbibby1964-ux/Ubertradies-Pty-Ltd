@@ -193,10 +193,17 @@ function NewJobForm() {
       return;
     }
     if (jobPhotos.length) {
-      const uploaded = await uploadJobPhotos(data.job.id, jobPhotos);
-      if (uploaded.failed.length) {
-        try {
+      try {
+        const uploaded = await uploadJobPhotos(data.job.id, jobPhotos);
+        if (uploaded.failed.length) {
           sessionStorage.setItem("ut_photo_upload_failed", uploaded.failed.join(", "));
+        }
+      } catch {
+        try {
+          sessionStorage.setItem(
+            "ut_photo_upload_failed",
+            jobPhotos.map((file) => file.name).join(", "),
+          );
         } catch {
           // Ignore private-mode storage failures.
         }

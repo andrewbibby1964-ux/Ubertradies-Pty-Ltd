@@ -829,7 +829,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
         </section>
       ) : null}
 
-      <JobPhotoGalleryPrivate jobId={job.id} />
+      <JobPhotoGalleryPrivate jobId={job.id} refreshKey={`${leadUnlocked}:${myQuote?.id ?? ""}:${quotes.length}`} />
 
       {threadId ? (
         <section className="card p-6">

@@ -5,18 +5,18 @@ import { useI18n } from "./I18nProvider";
 
 type Photo = { id: string; caption: string };
 
-export function JobPhotoGalleryPrivate({ jobId }: { jobId: string }) {
+export function JobPhotoGalleryPrivate({ jobId, refreshKey }: { jobId: string; refreshKey?: string }) {
   const { t } = useI18n();
   const [photos, setPhotos] = useState<Photo[]>([]);
 
   useEffect(() => {
     fetch(`/api/jobs/${jobId}/photos`)
-      .then((res) => res.json())
+      .then((res) => (res.ok ? res.json() : { photos: [] }))
       .then((data) => {
-        if (Array.isArray(data.photos)) setPhotos(data.photos);
+        setPhotos(Array.isArray(data.photos) ? data.photos : []);
       })
-      .catch(() => undefined);
-  }, [jobId]);
+      .catch(() => setPhotos([]));
+  }, [jobId, refreshKey]);
 
   if (!photos.length) return null;
   return (

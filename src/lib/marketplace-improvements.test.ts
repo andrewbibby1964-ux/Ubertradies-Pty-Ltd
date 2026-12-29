@@ -46,6 +46,7 @@ describe("marketplace improvements", () => {
     assert.match(readFileSync(new URL("./job-photos.ts", import.meta.url), "utf8"), /hasLeadUnlock/);
     assert.match(readFileSync(new URL("./invite-referrals.ts", import.meta.url), "utf8"), /q.status = 'accepted'/);
     assert.match(readFileSync(new URL("../components/JobPhotoAttach.tsx", import.meta.url), "utf8"), /response.ok/);
+    assert.match(readFileSync(new URL("../components/JobPhotoGalleryPrivate.tsx", import.meta.url), "utf8"), /refreshKey/);
     assert.match(readFileSync(new URL("../components/LocationFields.tsx", import.meta.url), "utf8"), /name="workMode"/);
     assert.doesNotMatch(
       readFileSync(new URL("../components/LocationFields.tsx", import.meta.url), "utf8"),
