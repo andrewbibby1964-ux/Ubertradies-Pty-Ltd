@@ -194,6 +194,39 @@ export const promoEn = {
   adPackPocketTitle: "Pocket / ute-window QR card",
   adPackPrintPoster: "Print A4 poster",
   adPackPrintPocket: "Print pocket card",
+  promoCountryTitle: "Ready-to-post country notes",
+  promoCountryLead:
+    "Copy a social post or a short outreach note. These are for people to send themselves. Uber Tradies does not run paid campaigns, automated posting, or link schemes.",
+  promoNzSocialTitle: "New Zealand social post",
+  promoNzSocialBody:
+    "Need lawful work done in New Zealand? Post a job on Uber Tradies: https://ubertradies.site/regions/new-zealand. Check LBP, electrical, plumbing, and gasfitting registers yourself. Operated by UBERTRADIES PTY LTD.",
+  promoNzOutreachTitle: "New Zealand outreach note",
+  promoNzOutreachBody:
+    "Hello, Uber Tradies is open for lawful jobs in New Zealand. Customers can post work and providers can quote. Please check local licences independently. https://ubertradies.site/regions/new-zealand",
+  promoUkSocialTitle: "United Kingdom social post",
+  promoUkSocialBody:
+    "Need a tradie in the UK? Post a job on Uber Tradies: https://ubertradies.site/regions/united-kingdom. Check Gas Safe, electrical competent-person, and building rules for the job location. Operated by UBERTRADIES PTY LTD in Australia.",
+  promoUkOutreachTitle: "United Kingdom outreach note",
+  promoUkOutreachBody:
+    "Hello, Uber Tradies is open for lawful jobs in the United Kingdom. Customers post work and providers quote. Please verify local registrations independently. https://ubertradies.site/regions/united-kingdom",
+  promoUsSocialTitle: "United States social post",
+  promoUsSocialBody:
+    "Need trade work in the United States? Post a job on Uber Tradies: https://ubertradies.site/regions/united-states. Licensing is state and local, so check the official register for the job location. Operated by UBERTRADIES PTY LTD.",
+  promoUsOutreachTitle: "United States outreach note",
+  promoUsOutreachBody:
+    "Hello, Uber Tradies is open for lawful jobs in the United States. Customers post work and providers quote. Please confirm state or city licence rules independently. https://ubertradies.site/regions/united-states",
+  promoCaSocialTitle: "Canada social post",
+  promoCaSocialBody:
+    "Need trade work in Canada? Post a job on Uber Tradies: https://ubertradies.site/regions/canada. Check the provincial or territorial rules for the job location. Operated by UBERTRADIES PTY LTD.",
+  promoCaOutreachTitle: "Canada outreach note",
+  promoCaOutreachBody:
+    "Hello, Uber Tradies is open for lawful jobs in Canada. Customers post work and providers quote. Please verify provincial or territorial credentials independently. https://ubertradies.site/regions/canada",
+  promoBuilderTitle: "Builders outreach note",
+  promoBuilderBody:
+    "Hello, if you coordinate building work, customers can post lawful jobs on Uber Tradies and registered providers can quote. Uber Tradies is not a party to the work contract. https://ubertradies.site/find-a-contractor",
+  promoPropertyTitle: "Property managers outreach note",
+  promoPropertyBody:
+    "Hello, property managers can post maintenance or repair jobs on Uber Tradies and compare quotes from registered providers. Please verify licences and insurance independently. https://ubertradies.site/jobs/new",
 } as const;
 
 export type PromoMessageKey = keyof typeof promoEn;

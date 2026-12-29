@@ -2,16 +2,24 @@ import { EntityBoundary } from "@/components/EntityBoundary";
 import { FaqBoard } from "@/components/FaqBoard";
 import { JsonLd } from "@/components/JsonLd";
 import { T } from "@/components/T";
+import { localeFromPageSearch } from "@/lib/page-locale";
 import { faqPageJsonLd, pageMetadata } from "@/lib/seo";
 import { getCurrentUser } from "@/lib/auth";
 import { canViewTradiePricing } from "@/lib/tradie-access";
 
-export const metadata = pageMetadata({
-  title: "Frequently asked questions",
-  description:
-    "Answers about posting jobs, quotes and SMS or email updates, verification, genuine recommendations, the 24-language Voice Guide, UPON, and official UBERTRADIES PTY LTD contacts.",
-  path: "/faq",
-});
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ lang?: string | string[] }>;
+}) {
+  return pageMetadata({
+    title: "Frequently asked questions",
+    description:
+      "Answers about posting jobs, quotes, verification, the 24-language Voice Guide, and official UBERTRADIES PTY LTD contacts.",
+    path: "/faq",
+    locale: await localeFromPageSearch(searchParams),
+  });
+}
 
 export default async function FaqPage() {
   const showTradiePricing = canViewTradiePricing(await getCurrentUser());

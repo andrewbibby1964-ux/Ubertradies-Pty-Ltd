@@ -19,7 +19,7 @@ describe("SEO metadata helpers", () => {
   });
 
   it("defines self-referencing page metadata helpers", () => {
-    assert.match(seoSource, /alternates: \{ canonical: path \}/);
+    assert.match(seoSource, /alternates: languages \? \{ canonical, languages \} : \{ canonical \}/);
     assert.match(seoSource, /SITE_URL = "https:\/\/ubertradies.site"/);
     assert.match(seoSource, /\/tradies\?q=\{search_term_string\}/);
     assert.match(seoSource, /OPERATOR\.legalName/);

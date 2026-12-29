@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Outfit } from "next/font/google";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ContactBar } from "@/components/ContactBar";
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: HOME_TITLE,
     description:
-      "Get the right work done by qualified, licensed, and insured tradies and professionals, at the right time. Local and international marketplace for trades, labour, training and professional services. Local work in every city and region, plus international and cross-border jobs worldwide. Live at https://ubertradies.site.",
+      "Get the right work done by qualified, licensed, and insured tradies and professionals, at the right time. Find providers or post a job worldwide.",
     siteName: SITE_NAME,
     type: "website",
     locale: "en_AU",
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: HOME_TITLE,
     description:
-      "Get the right work done by qualified, licensed, and insured tradies and professionals, at the right time. Local and international marketplace for trades, labour, training and professional services. Local work in every city and region, plus international and cross-border jobs worldwide. Live at https://ubertradies.site.",
+      "Get the right work done by qualified, licensed, and insured tradies and professionals, at the right time. Find providers or post a job worldwide.",
   },
   applicationName: SITE_NAME,
   appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "default" },
@@ -81,7 +81,8 @@ export const dynamic = "force-dynamic";
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const jar = await cookies();
-  const locale = normalizeLocale(jar.get(LOCALE_COOKIE)?.value);
+  const headerLocale = (await headers()).get("x-ut-locale");
+  const locale = normalizeLocale(headerLocale || jar.get(LOCALE_COOKIE)?.value);
   const currency = normalizeCurrency(jar.get(CURRENCY_COOKIE)?.value);
   const meta = localeMeta(locale);
   const fx = await getDailyFxRates();

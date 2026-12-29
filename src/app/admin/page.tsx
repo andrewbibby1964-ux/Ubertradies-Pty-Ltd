@@ -2,13 +2,15 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { isOperator } from "@/lib/operator";
 import { sql } from "@/lib/db";
-import { marketplaceCounts } from "@/lib/queries";
+import { marketplaceCounts, marketplaceOutcomeCounts } from "@/lib/queries";
 import { buildOperatorBriefing } from "@/lib/briefing";
+import { AdminReports } from "@/components/AdminReports";
 
 export default async function AdminPage() {
   if (!(await isOperator())) redirect("/");
 
   const counts = await marketplaceCounts();
+  const outcomes = await marketplaceOutcomeCounts();
   const briefing = await buildOperatorBriefing();
   const byRegion = await sql<{ region: string; n: string }>(
     `select a.region, count(distinct p.id)::text as n
@@ -66,6 +68,15 @@ export default async function AdminPage() {
           ))}
         </ul>
       </section>
+      <h2 className="text-2xl mt-6">Marketplace outcomes</h2>
+      <p className="muted mt-1">Registered customers, tradies, jobs posted, completed jobs, and completion rate. Demo and sample records are excluded.</p>
+      <div className="grid-cards mt-4">
+        <Metric label="Registered customers" value={outcomes.registeredCustomers} />
+        <Metric label="Registered tradies" value={outcomes.registeredTradies} />
+        <Metric label="Total jobs posted" value={outcomes.jobsPosted} />
+        <Metric label="Completed jobs" value={outcomes.completedJobs} />
+        <Metric label="Completion rate %" value={outcomes.completionRate} />
+      </div>
       <h2 className="text-2xl mt-6">Verified live activity</h2>
       <p className="muted mt-1">These totals exclude Sample / Demo seed records.</p>
       <div className="grid-cards mt-4">
@@ -131,6 +142,11 @@ export default async function AdminPage() {
             </li>
           ))}
         </ul>
+      </section>
+      <section className="card p-6 mt-6">
+        <h2 className="text-2xl">Account reports</h2>
+        <p className="muted mt-2">Review suspicious-account reports from public listings. Open the API inbox at /api/admin/reports after signing in as the operator.</p>
+        <AdminReports />
       </section>
       <section className="card p-6 mt-6">
         <h2 className="text-2xl">Recent jobs</h2>

@@ -195,6 +195,11 @@ export default function SafetyPage() {
           ))}
         </div>
       </section>
+      <p className="mt-6">
+        <Link href="/complaints">
+          <T k="footerComplaints" />
+        </Link>
+      </p>
       <EntityBoundary />
     </div>
   );

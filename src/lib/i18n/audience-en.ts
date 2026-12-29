@@ -31,13 +31,13 @@ export const audienceEn = {
   audienceOverviewTitle: "Overview",
   audienceRelatedTitle: "Related audience guides",
   audienceRegisterCta: "Register",
-  audienceLocationTitle: "Where work is starting",
+  audienceLocationTitle: "Where work can be posted",
   audienceLocationBody:
-    "Uber Tradies is starting in Australia across New South Wales, Queensland, and Victoria. Public listings show real registered providers only.",
+    "Uber Tradies is open worldwide. Local work can be posted in every city and region. Public listings show real registered providers only.",
   audienceVerifyNote:
     "Providers self-declare credentials. Clients must verify licences, insurance, and registrations independently before engaging.",
   tradeLocationNote:
-    "Live local work is starting in New South Wales, Queensland, and Victoria. International and cross-border jobs can also be posted.",
+    "Local work can be posted in every city and region. International and cross-border jobs can also be posted. Uber Tradies is open worldwide.",
   findTradieTitle: "Find a Tradie",
   findTradieLead:
     "Homeowners can find qualified, licensed, and insured tradies for repairs, maintenance, and renovations.",
@@ -115,26 +115,26 @@ export const audienceEn = {
   trainingRegisterHint: "Register for free to list training services or seek skills pathways.",
   internationalTitle: "International Marketplace",
   internationalLead:
-    "Uber Tradies offers worldwide services in 24 languages, starting in Australia across New South Wales, Queensland, and Victoria.",
+    "Uber Tradies offers worldwide services in 24 languages. Anyone in any country can post a job or list lawful work.",
   internationalOverview:
-    "Anyone can use the site in 24 languages. Local live work is starting in New South Wales, Queensland, and Victoria. New Zealand, the United Kingdom, and the United States are proposed expansion markets. Uber Tradies does not claim local offices in those proposed markets.",
+    "Anyone can use the site in 24 languages. Customers can post lawful jobs from any country, and providers can view and quote. Country guides cover Australia, New Zealand, the United Kingdom, the United States, and Canada. UBERTRADIES PTY LTD operates the website from Australia and does not claim local offices in other countries.",
   internationalPoint1: "Use the marketplace in 24 languages, including right-to-left Arabic, Hebrew, and Urdu.",
-  internationalPoint2: "Start with live Australian coverage in New South Wales, Queensland, and Victoria.",
-  internationalPoint3: "Read the proposed expansion roadmap before treating another country as a live local market.",
+  internationalPoint2: "Post local work in every city and region, including Australia, New Zealand, the United Kingdom, the United States, and Canada.",
+  internationalPoint3: "Keep the site open worldwide for remote, cross-border, and international work.",
   internationalPrimaryCta: "Browse live markets",
   internationalSecondaryCta: "Post a job for free",
   internationalRegisterHint: "Register for free to post work or list a lawful service.",
-  internationalLiveTitle: "Starting in Australia",
+  internationalLiveTitle: "Open worldwide",
   internationalLiveBody:
-    "Live local marketplace coverage is starting in New South Wales, Queensland, and Victoria. Public listings show real registered providers only.",
-  internationalProposedTitle: "Proposed expansion markets",
+    "The live marketplace is open worldwide. Public listings show real registered providers only.",
+  internationalProposedTitle: "Country guides",
   internationalProposedBody:
-    "New Zealand, the United Kingdom, and the United States are proposed expansion markets. They are not presented as live local offices or completed launches.",
-  internationalProposedNz: "New Zealand — proposed expansion market",
-  internationalProposedUk: "United Kingdom — proposed expansion market",
-  internationalProposedUs: "United States — proposed expansion market",
+    "Use the country guides for local licensing checks and how to post a job. These pages do not claim a local Uber Tradies office.",
+  internationalProposedNz: "New Zealand country guide",
+  internationalProposedUk: "United Kingdom country guide",
+  internationalProposedUs: "United States country guide",
   internationalNoOffices:
-    "UBERTRADIES PTY LTD operates the live website from Australia. This page does not claim local offices in proposed expansion markets.",
+    "UBERTRADIES PTY LTD operates the live website from Australia. This page does not claim local offices in other countries.",
 } as const;
 
 export type AudienceMessageKey = keyof typeof audienceEn;

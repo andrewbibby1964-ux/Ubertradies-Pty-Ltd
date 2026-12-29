@@ -6,6 +6,8 @@ import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
 import { TradeLabel } from "@/components/CatalogLabel";
 import { JobPhotoGallery } from "@/components/JobPhotoGallery";
+import { ReportAccountForm } from "@/components/ReportAccountForm";
+import { ShareUberTradies } from "@/components/ShareUberTradies";
 import { sharedCurrencyRegion, tradeName } from "@/lib/constants";
 import { credentialsForTrades, needsMedicalRegistration } from "@/lib/credentials";
 import { abrLookupUrl, officialRegisterLinks } from "@/lib/legal-identity";
@@ -186,6 +188,15 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
           </div>
         </dl>
         <JobPhotoGallery photos={photos} />
+        <div className="mt-6">
+          <ShareUberTradies
+            compact
+            url={`https://ubertradies.site/tradies/${tradie.id}`}
+            text={`${tradie.business_name} on Uber Tradies`}
+            subject={`${tradie.business_name} on Uber Tradies`}
+          />
+        </div>
+        <ReportAccountForm tradieId={tradie.id} />
         <h2 className="text-2xl mt-8">
           <T k="reviews" />
         </h2>

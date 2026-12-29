@@ -95,7 +95,7 @@ describe("Audience landing pages", () => {
     assert.equal(audienceEn.homeValueFind, "Find work and connect with customers");
   });
 
-  it("translates audience copy in every supported language and labels proposed markets", () => {
+  it("translates audience copy in every supported language and describes worldwide coverage", () => {
     const keys = Object.keys(audienceEn) as Array<keyof typeof audienceEn>;
     for (const locale of LOCALES) {
       const dictionary = getDictionary(locale.code);
@@ -108,7 +108,8 @@ describe("Audience landing pages", () => {
       assert.notEqual(dictionary.findTradieTitle, audienceEn.findTradieTitle, locale.code);
       assert.notEqual(dictionary.internationalProposedNz, audienceEn.internationalProposedNz, locale.code);
     }
-    assert.match(audienceEn.internationalOverview, /proposed expansion markets/);
+    assert.match(audienceEn.internationalOverview, /any country/);
+    assert.match(audienceEn.internationalOverview, /New Zealand, the United Kingdom, the United States, and Canada/);
     assert.match(audienceEn.internationalNoOffices, /does not claim local offices/);
     assert.match(audienceEn.postAJobLead, /post a job for free/i);
     assert.doesNotMatch(JSON.stringify(audienceEn), /free quotes/i);
@@ -126,14 +127,14 @@ describe("Audience landing pages", () => {
     const plumber = seoTradeLanding("plumber");
     assert.ok(plumber);
     const tradeDescription = tradeLandingDescription(plumber);
-    assert.match(tradeDescription, /NSW, Queensland, and Victoria/);
+    assert.match(tradeDescription, /every city and region/);
     assert.match(tradeDescription, /Post a job for free/);
     assert.ok(tradeDescription.length <= 160, tradeDescription);
     assert.doesNotMatch(tradeDescription, /free quotes/i);
     const specialty = specialtyBySlug("plumber");
     assert.ok(specialty);
     const specialtyDescription = specialtyLandingDescription(specialty);
-    assert.match(specialtyDescription, /NSW, Queensland, and Victoria/);
+    assert.match(specialtyDescription, /every city and region/);
     assert.doesNotMatch(specialtyDescription, /A\$\s*\d/);
   });
 });

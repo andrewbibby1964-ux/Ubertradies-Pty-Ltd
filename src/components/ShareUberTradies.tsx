@@ -4,11 +4,23 @@ import { useEffect, useState } from "react";
 import { nativeSharePayload, shareLinks } from "@/lib/share";
 import { useI18n } from "./I18nProvider";
 
-export function ShareUberTradies({ compact = false }: { compact?: boolean }) {
+export function ShareUberTradies({
+  compact = false,
+  url,
+  text,
+  subject,
+}: {
+  compact?: boolean;
+  url?: string;
+  text?: string;
+  subject?: string;
+}) {
   const { t } = useI18n();
   const [copied, setCopied] = useState(false);
   const [canNativeShare, setCanNativeShare] = useState(false);
-  const links = shareLinks(undefined, t("shareText"), t("shareEmailSubject"));
+  const shareUrl = url || "https://ubertradies.site";
+  const shareText = text || t("shareText");
+  const links = shareLinks(shareUrl, shareText, subject || t("shareEmailSubject"));
 
   useEffect(() => {
     setCanNativeShare(typeof navigator.share === "function");
@@ -16,7 +28,7 @@ export function ShareUberTradies({ compact = false }: { compact?: boolean }) {
 
   async function copyLink() {
     try {
-      await navigator.clipboard.writeText("https://ubertradies.site");
+      await navigator.clipboard.writeText(shareUrl);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -27,7 +39,7 @@ export function ShareUberTradies({ compact = false }: { compact?: boolean }) {
   async function nativeShare() {
     if (!navigator.share) return;
     try {
-      await navigator.share(nativeSharePayload(undefined, t("shareText")));
+      await navigator.share(nativeSharePayload(shareUrl, shareText));
     } catch {
       // Ignore a cancelled share sheet.
     }

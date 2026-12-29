@@ -1,0 +1,63 @@
+export const improvementsEn = {
+  registerEssentialsLead: "Start with the essentials. Extra profile details can wait until after you create the account.",
+  registerMoreOptions: "More options",
+  registerOptionalNote: "Time zone and work mode are filled in from the country you choose. You can change them later.",
+  jobMoreOptions: "More job options",
+  jobPhotosOptional: "Photos (optional)",
+  jobPhotosHelp: "Add photos of the work. They stay private to people entitled to see this job. Large photos are resized and location data is removed.",
+  jobPhotosPrivate: "Job photos",
+  reportAccount: "Report this account",
+  reportAccountLead: "Tell the operator if this listing looks suspicious. Do not include passwords or payment details.",
+  reportReason: "Reason",
+  reportDetails: "What happened",
+  reportSubmit: "Send report",
+  reportThanks: "Thank you. The operator can review this report.",
+  reportFailed: "Could not send that report.",
+  reportSpam: "Spam or fake listing",
+  reportImpersonation: "Impersonation",
+  reportScam: "Suspected scam",
+  reportUnsafe: "Unsafe or unlawful work",
+  reportMisleading: "Misleading credentials",
+  reportOther: "Other concern",
+  footerComplaints: "Complaints and disputes",
+  complaintsTitle: "Complaints and disputes",
+  complaintsLead:
+    "Use this page if something went wrong with a listing, a job, or contact on Uber Tradies. It does not create a guaranteed response time.",
+  complaintsNotPartyTitle: "Uber Tradies is not a party to the work",
+  complaintsNotParty:
+    "UBERTRADIES PTY LTD operates the marketplace. The work contract stays between the customer and the provider. Uber Tradies does not employ the provider or guarantee the work.",
+  complaintsResolveTitle: "Try to resolve it first",
+  complaintsResolveFirst:
+    "The parties should try to resolve the issue directly, using the job messages and any written scope they agreed.",
+  complaintsRegulatorTitle: "Then use the local regulator",
+  complaintsRegulator:
+    "If the issue is still unresolved, use the relevant local regulator, licensing body, or consumer agency for the job location. You can also contact the operator through the official contacts on this site.",
+  inviteTitle: "Your invite link",
+  inviteLead: "Share this personal link. Visits and sign-ups are counted. Do not send spam.",
+  inviteCopy: "Copy invite link",
+  inviteCopied: "Invite link copied",
+  inviteStats: "{visits} visits · {signups} sign-ups · {awards} referral awards",
+  referralTermsTitle: "Referral terms",
+  referralTermsLead: "These brief terms cover invite links on Uber Tradies.",
+  referralBonusNote:
+    "A tradie who invites another tradie can receive 10 bonus lead credits for each valid referral, up to 10 referrals and 100 credits.",
+  referralActiveTrigger:
+    "Bonus credits are awarded only after the referred tradie has an active live listing and has submitted a quote on a live customer job. Creating an account is not enough.",
+  referralCapNote: "Self-referrals, duplicate accounts, and demo or sample accounts do not earn credits.",
+  referralNoReward:
+    "Customer and partner invite links, including builders and property managers, are tracked only. They do not promise cash, vouchers, or any other reward.",
+  referralAbuseNote: "The operator may withhold or reverse an award if a referral looks abusive or incomplete.",
+  badgeTitle: "Website badge",
+  badgeLead: "Registered tradies can add this optional badge or link to their own website. It points back to the public Uber Tradies profile.",
+  badgeCopyHtml: "Copy badge HTML",
+  badgeCopied: "Badge HTML copied",
+  countryLicensing: "Licensing checks",
+  countryCommonWork: "Common local work",
+  countryPosting: "How to post a job",
+  countryOfficialLinks: "Official registers",
+  localFindProviders: "Listed providers",
+  localNoListings: "No public listings match this page yet. You can still post a job.",
+  localPostJob: "Post a job for this work",
+} as const;
+
+export type ImprovementsMessageKey = keyof typeof improvementsEn;

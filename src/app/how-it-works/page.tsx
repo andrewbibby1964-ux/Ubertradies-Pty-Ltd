@@ -10,16 +10,24 @@ import { T } from "@/components/T";
 import { UponPledgeNotice } from "@/components/UponPledgeNotice";
 import { PricingChoice } from "@/components/PricingChoice";
 import { ComplianceCheckNotice } from "@/components/ComplianceCheckNotice";
+import { localeFromPageSearch } from "@/lib/page-locale";
 import { howItWorksFaqJsonLd, pageMetadata } from "@/lib/seo";
 import { getCurrentUser } from "@/lib/auth";
 import { canViewTradiePricing } from "@/lib/tradie-access";
 
-export const metadata = pageMetadata({
-  title: "How it works",
-  description:
-    "Explore occupation families, prepare with official starting points, check safety, then connect on the local and international Uber Tradies marketplace. Uber Tradies does not employ people or guarantee work.",
-  path: "/how-it-works",
-});
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ lang?: string | string[] }>;
+}) {
+  return pageMetadata({
+    title: "How Uber Tradies works",
+    description:
+      "See how customers post jobs and providers quote on the worldwide Uber Tradies marketplace. Uber Tradies does not employ people or guarantee work.",
+    path: "/how-it-works",
+    locale: await localeFromPageSearch(searchParams),
+  });
+}
 
 export default async function HowItWorksPage() {
   const tradieViewer = canViewTradiePricing(await getCurrentUser());

@@ -44,9 +44,9 @@ export type AudienceLanding = {
 export const AUDIENCE_LANDINGS: readonly AudienceLanding[] = [
   {
     path: "/find-a-tradie",
-    title: "Find a Tradie",
+    title: "Find a Tradie for household repairs",
     description:
-      "Find a qualified, licensed, and insured tradie for household repairs, maintenance, and renovations. Register for free or post a job for free on Uber Tradies.",
+      "Find a qualified, licensed, and insured tradie for household repairs, maintenance, and renovations. Register or post a job on Uber Tradies.",
     titleKey: "findTradieTitle",
     leadKey: "findTradieLead",
     overviewKey: "findTradieOverview",
@@ -170,9 +170,9 @@ export const AUDIENCE_LANDINGS: readonly AudienceLanding[] = [
   },
   {
     path: "/international-marketplace",
-    title: "International Marketplace",
+    title: "International trades marketplace",
     description:
-      "Worldwide trades, skills, and services in 24 languages, starting in Australia across NSW, Queensland, and Victoria, with proposed expansion markets labelled clearly.",
+      "Worldwide trades, skills, and services in 24 languages. Post jobs from any country. Country guides cover Australia, New Zealand, the UK, the US, and Canada.",
     titleKey: "internationalTitle",
     leadKey: "internationalLead",
     overviewKey: "internationalOverview",
@@ -193,11 +193,12 @@ export function audienceLandingByPath(path: string): AudienceLanding | undefined
   return AUDIENCE_LANDINGS.find((item) => item.path === path);
 }
 
-export function audienceLandingMetadata(landing: AudienceLanding) {
+export function audienceLandingMetadata(landing: AudienceLanding, locale?: string | null) {
   return pageMetadata({
     title: landing.title,
-    description: truncateDescription(landing.description, 170),
+    description: truncateDescription(landing.description, 160),
     path: landing.path,
+    locale,
   });
 }
 
@@ -227,10 +228,7 @@ export function audienceLandingJsonLd(landing: AudienceLanding) {
         description: landing.description,
         url: absoluteUrl(landing.path),
         provider: { "@id": `${SITE_URL}/#organization` },
-        areaServed:
-          landing.path === "/international-marketplace"
-            ? ["Australia", "New South Wales", "Queensland", "Victoria"]
-            : ["Australia", "New South Wales", "Queensland", "Victoria"],
+        areaServed: ["Worldwide", "Australia", "New Zealand", "United Kingdom", "United States", "Canada"],
         serviceType: landing.title,
         brand: "Uber Tradies",
       },

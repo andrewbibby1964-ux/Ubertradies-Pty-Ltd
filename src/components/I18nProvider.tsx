@@ -55,16 +55,19 @@ export function I18nProvider({
   const [locale, setLocaleState] = useState<LocaleCode>(normalizeLocale(initialLocale) || DEFAULT_LOCALE);
 
   useEffect(() => {
+    const urlLang = new URLSearchParams(window.location.search).get("lang");
     const cookie = document.cookie
       .split("; ")
       .find((part) => part.startsWith(`${LOCALE_COOKIE}=`))
       ?.split("=")[1];
     const stored = window.localStorage.getItem(LOCALE_STORAGE_KEY);
-    const next = cookie
-      ? normalizeLocale(decodeURIComponent(cookie))
-      : stored
-        ? normalizeLocale(stored)
-        : detectBrowserLocale(navigator.languages?.length ? navigator.languages : [navigator.language]);
+    const next = urlLang
+      ? normalizeLocale(urlLang)
+      : cookie
+        ? normalizeLocale(decodeURIComponent(cookie))
+        : stored
+          ? normalizeLocale(stored)
+          : detectBrowserLocale(navigator.languages?.length ? navigator.languages : [navigator.language]);
     setLocaleState(next);
     persistLocale(next);
     applyDocumentLocale(next);

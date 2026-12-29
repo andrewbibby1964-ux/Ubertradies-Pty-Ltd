@@ -42,17 +42,25 @@ import {
 import { OPERATOR } from "@/lib/entity";
 import { READINESS_PILLARS } from "@/lib/readiness";
 import { listTradies } from "@/lib/queries";
+import { localeFromPageSearch } from "@/lib/page-locale";
 import { HOME_DESCRIPTION, HOME_TITLE, homepageJsonLd, pageMetadata } from "@/lib/seo";
 import { getCurrentUser } from "@/lib/auth";
 import { canViewTradiePricing } from "@/lib/tradie-access";
 import type { TradieCard as TradieCardData } from "@/lib/types";
 
-export const metadata = pageMetadata({
-  title: HOME_TITLE,
-  description: HOME_DESCRIPTION,
-  path: "/",
-  absoluteTitle: true,
-});
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ lang?: string | string[] }>;
+}) {
+  return pageMetadata({
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    path: "/",
+    absoluteTitle: true,
+    locale: await localeFromPageSearch(searchParams),
+  });
+}
 
 export default async function HomePage() {
   const worldwideRegions = [

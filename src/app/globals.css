@@ -237,10 +237,21 @@ a { color: inherit; }
   color: var(--ink-soft);
 }
 
-.input,
-select.input,
-textarea.input,
-.field,
+details > summary {
+  min-height: 2.75rem;
+  display: list-item;
+  cursor: pointer;
+}
+
+.privacy-consent input[type="checkbox"],
+input[type="radio"],
+input[type="checkbox"] {
+  width: 1.5rem;
+  height: 1.5rem;
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+}
+
 .privacy-consent,
 .auth-form .input {
   scroll-margin-top: 12.5rem;
@@ -258,8 +269,12 @@ textarea.input,
 
 @media (max-width: 639px) {
   .auth-form .input,
-  .auth-form select.input {
-    padding: 0.55rem 0.7rem;
+  .auth-form select.input,
+  .input,
+  select.input,
+  textarea.input {
+    padding: 0.7rem 0.85rem;
+    font-size: 16px;
   }
 }
 

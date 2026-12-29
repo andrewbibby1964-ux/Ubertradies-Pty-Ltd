@@ -74,6 +74,7 @@ export function SiteFooter() {
           <Link href="/faq">{t("navFaq")}</Link>
           {tradieViewer ? <Link href="/benchmarks">{t("navBenchmarks")}</Link> : null}
           <Link href="/safety">{t("footerSafety")}</Link>
+          <Link href="/complaints">{t("footerComplaints")}</Link>
           <Link href="/readiness">{t("navReadiness")}</Link>
           <Link href="/pathways">{t("navPathways")}</Link>
           <Link href="/secretary">{t("navSecretary")}</Link>

@@ -12,6 +12,7 @@ export function LocationFields({
   regionName = "region",
   countryName = "country",
   onRegionChange,
+  compact = false,
 }: {
   defaultCountry?: string;
   defaultRegion?: string;
@@ -19,6 +20,7 @@ export function LocationFields({
   regionName?: string;
   countryName?: string;
   onRegionChange?: (region: string, country: string) => void;
+  compact?: boolean;
 }) {
   const { t } = useI18n();
   const initialCountry = marketForRegion(defaultRegion)?.country || defaultCountry;
@@ -115,20 +117,29 @@ export function LocationFields({
         </label>
       ) : null}
       <input type="hidden" name={regionName} value={submittedRegion} />
-      <label className="field">
-        <span>{t("timezone")}</span>
-        <input className="input" name="timezone" value={timezone} readOnly />
-      </label>
-      <label className="field">
-        <span>{t("workMode")}</span>
-        <select className="input" name="workMode" defaultValue={defaultWorkMode}>
-          {WORK_MODES.map((mode) => (
-            <option key={mode.value} value={mode.value}>
-              {mode.label}
-            </option>
-          ))}
-        </select>
-      </label>
+      {compact ? (
+        <>
+          <input type="hidden" name="timezone" value={timezone} />
+          <input type="hidden" name="workMode" value={defaultWorkMode} />
+        </>
+      ) : (
+        <>
+          <label className="field">
+            <span>{t("timezone")}</span>
+            <input className="input" name="timezone" value={timezone} readOnly />
+          </label>
+          <label className="field">
+            <span>{t("workMode")}</span>
+            <select className="input" name="workMode" defaultValue={defaultWorkMode}>
+              {WORK_MODES.map((mode) => (
+                <option key={mode.value} value={mode.value}>
+                  {mode.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </>
+      )}
     </div>
   );
 }

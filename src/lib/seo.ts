@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { OPERATOR } from "./entity";
-import { LOCALES } from "./i18n/locales";
+import { LOCALES, normalizeLocale, type LocaleCode } from "./i18n/locales";
+import { hreflangLanguages, isHreflangPath } from "./language-urls";
 import { moreEn } from "./i18n/more-en";
 import { benchmarksEn } from "./i18n/benchmarks-en";
 import { faqEn } from "./i18n/faq-en";
@@ -13,7 +14,7 @@ export const SITE_LAST_MODIFIED = "2026-12-28";
 export const HOME_TITLE =
   "Uber Tradies — local and international marketplace for trades, labour, training and professional services";
 export const HOME_DESCRIPTION =
-  "Get the right work done by qualified, licensed, and insured tradies and professionals, at the right time. Uber Tradies is a pathway and a guide, and the local and international marketplace for trades, labour, training and professional services, operated by UBERTRADIES PTY LTD (ABN 72 702 459 256). Find local providers in every city and region, or post international and cross-border work worldwide. Providers self-declare credentials. Stripe Checkout collects platform credits. Job settlements stay off-platform.";
+  "Get the right work done by qualified, licensed, and insured tradies and professionals, at the right time. Find providers or post a job worldwide.";
 
 export const OG_LOCALE_BY_CODE: Record<(typeof LOCALES)[number]["code"], string> = {
   en: "en_AU",
@@ -82,6 +83,8 @@ export const PUBLIC_SITEMAP_PATHS = [
   "/register",
   "/secretary",
   "/upon",
+  "/complaints",
+  "/referral-terms",
 ] as const;
 
 export const SITEMAP_PRIORITIES: Record<(typeof PUBLIC_SITEMAP_PATHS)[number], number> = {
@@ -118,6 +121,8 @@ export const SITEMAP_PRIORITIES: Record<(typeof PUBLIC_SITEMAP_PATHS)[number], n
   "/privacy": 0.4,
   "/terms": 0.4,
   "/upon": 0.7,
+  "/complaints": 0.65,
+  "/referral-terms": 0.45,
 };
 
 export const EXCLUDED_SITEMAP_PATHS = [
@@ -186,7 +191,14 @@ type PageMetadataInput = {
   path: string;
   index?: boolean;
   absoluteTitle?: boolean;
+  locale?: string | null;
 };
+
+export function canonicalPathForLocale(path: string, locale?: string | null): string {
+  const code = locale ? normalizeLocale(locale) : "en";
+  if (code === "en" || !isHreflangPath(path)) return path;
+  return path === "/" ? `/?lang=${encodeURIComponent(code)}` : `${path}?lang=${encodeURIComponent(code)}`;
+}
 
 export function absoluteUrl(path: string): string {
   if (path === "/") return SITE_URL;
@@ -199,17 +211,20 @@ export function pageMetadata({
   path,
   index = true,
   absoluteTitle = false,
+  locale,
 }: PageMetadataInput): Metadata {
   const socialTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
+  const canonical = canonicalPathForLocale(path, locale);
+  const languages = isHreflangPath(path) ? hreflangLanguages(path) : undefined;
   return {
     title: absoluteTitle ? { absolute: title } : title,
-    description,
-    alternates: { canonical: path },
+    description: truncateDescription(description, 160),
+    alternates: languages ? { canonical, languages } : { canonical },
     robots: index ? { index: true, follow: true } : { index: false, follow: true },
     openGraph: {
       title: socialTitle,
-      description,
-      url: path,
+      description: truncateDescription(description, 160),
+      url: canonical,
       siteName: SITE_NAME,
       type: "website",
       locale: "en_AU",
@@ -218,9 +233,14 @@ export function pageMetadata({
     twitter: {
       card: "summary_large_image",
       title: socialTitle,
-      description,
+      description: truncateDescription(description, 160),
     },
   };
+}
+
+export function localeFromMetadataSearch(searchParams?: { lang?: string | string[] } | null): LocaleCode {
+  const raw = Array.isArray(searchParams?.lang) ? searchParams?.lang[0] : searchParams?.lang;
+  return normalizeLocale(raw);
 }
 
 function organizationContactPoints() {

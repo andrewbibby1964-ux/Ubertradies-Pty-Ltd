@@ -170,5 +170,17 @@
   "disabilitySchemesInternational": "International: Behindertenhilfe und selbstständiges Leben in anderen Ländern.",
   "disabilitySchemesDisclaimer": "Uber Tradies ist ein neutraler Marktplatz und Wegweiser. Er erbringt keine medizinische Versorgung und keine NDIS- oder anderen staatlichen Programmleistungen, prüft staatliche Registrierungen nicht automatisch, und Anbieter erklären Nachweise selbst, die Kunden und Kostenträger unabhängig prüfen müssen.",
   "medicalMarketplaceDisclaimer": "Uber Tradies erbringt keine medizinische, pflegerische oder therapeutische Versorgung. Anbieter erklären ihre Registrierung selbst. Kunden müssen Ahpra oder die örtliche Gesundheitsbehörde unabhängig prüfen.",
-  "disabilityMarketplaceDisclaimer": "Uber Tradies erbringt keine NDIS- oder anderen staatlichen Programmleistungen und prüft NDIS-, CQC-, Medicaid-, VA-, ACC- oder ähnliche Registrierungen nicht automatisch. Kunden und Kostenträger müssen Nachweise unabhängig prüfen."
+  "disabilityMarketplaceDisclaimer": "Uber Tradies erbringt keine NDIS- oder anderen staatlichen Programmleistungen und prüft NDIS-, CQC-, Medicaid-, VA-, ACC- oder ähnliche Registrierungen nicht automatisch. Kunden und Kostenträger müssen Nachweise unabhängig prüfen.",
+  "promoCountryTitle": "Fertige Länderhinweise zum Veröffentlichen",
+  "promoCountryLead": "Kopieren Sie einen Beitrag oder eine kurze Notiz. Jede Person sendet selbst. Uber Tradies betreibt keine bezahlten Kampagnen, kein automatisches Posten und keine Link-Schemata.",
+  "promoNzSocialTitle": "Beitrag Neuseeland",
+  "promoNzOutreachTitle": "Hinweis Neuseeland",
+  "promoUkSocialTitle": "Beitrag Vereinigtes Königreich",
+  "promoUkOutreachTitle": "Hinweis Vereinigtes Königreich",
+  "promoUsSocialTitle": "Beitrag USA",
+  "promoUsOutreachTitle": "Hinweis USA",
+  "promoCaSocialTitle": "Beitrag Kanada",
+  "promoCaOutreachTitle": "Hinweis Kanada",
+  "promoBuilderTitle": "Hinweis für Bauunternehmen",
+  "promoPropertyTitle": "Hinweis für Hausverwaltungen"
 }

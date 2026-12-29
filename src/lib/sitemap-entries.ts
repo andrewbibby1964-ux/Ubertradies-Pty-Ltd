@@ -7,6 +7,8 @@ import {
   SITE_URL,
   tradiesDirectoryPath,
 } from "./seo";
+import { hreflangLanguages, isHreflangPath } from "./language-urls";
+import { LOCAL_LANDINGS, localLandingPath } from "./local-landings";
 import { SEO_REGION_LANDINGS, SEO_TRADE_LANDINGS, seoRegionPath, seoTradePath } from "./seo-landings";
 import type { SitemapXmlEntry } from "./sitemap-xml";
 import { SPECIALTIES, specialtyPath } from "./specialties";
@@ -18,6 +20,7 @@ export async function buildSitemapEntries(): Promise<SitemapXmlEntry[]> {
     lastModified,
     changeFrequency: path === "/" || path === "/tradies" || path === "/jobs" || path === "/jobs/new" ? "daily" : "weekly",
     priority: SITEMAP_PRIORITIES[path],
+    languages: isHreflangPath(path) ? hreflangLanguages(path) : undefined,
   }));
   const seoTradeEntries: SitemapXmlEntry[] = SEO_TRADE_LANDINGS.map((landing) => ({
     url: `${SITE_URL}${seoTradePath(landing.slug)}`,
@@ -33,11 +36,21 @@ export async function buildSitemapEntries(): Promise<SitemapXmlEntry[]> {
     changeFrequency: "weekly",
     priority: 0.7,
   }));
-  const seoRegionEntries: SitemapXmlEntry[] = SEO_REGION_LANDINGS.map((landing) => ({
-    url: `${SITE_URL}${seoRegionPath(landing.slug)}`,
+  const seoRegionEntries: SitemapXmlEntry[] = SEO_REGION_LANDINGS.map((landing) => {
+    const path = seoRegionPath(landing.slug);
+    return {
+      url: `${SITE_URL}${path}`,
+      lastModified,
+      changeFrequency: "weekly" as const,
+      priority: 0.75,
+      languages: isHreflangPath(path) ? hreflangLanguages(path) : undefined,
+    };
+  });
+  const localLandingEntries: SitemapXmlEntry[] = LOCAL_LANDINGS.map((landing) => ({
+    url: `${SITE_URL}${localLandingPath(landing.trade, landing.place)}`,
     lastModified,
     changeFrequency: "weekly",
-    priority: 0.75,
+    priority: 0.72,
   }));
   const tradeEntries: SitemapXmlEntry[] = TRADES.map((trade) => ({
     url: `${SITE_URL}${tradiesDirectoryPath({ trade: trade.slug })}`,
@@ -82,6 +95,7 @@ export async function buildSitemapEntries(): Promise<SitemapXmlEntry[]> {
     ...seoTradeEntries,
     ...specialtyEntries,
     ...seoRegionEntries,
+    ...localLandingEntries,
     ...tradeEntries,
     ...countryEntries,
     ...stateEntries,

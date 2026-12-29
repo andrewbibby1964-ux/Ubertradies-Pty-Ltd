@@ -16,6 +16,8 @@ import { resolveTradeSelection } from "@/lib/specialties";
 import { buildingContractForJob } from "@/lib/building-contracts";
 import { jobNeedsHbcf } from "@/lib/credentials";
 import { jobPrefersStagePayments } from "@/lib/quote-documents";
+import { JobPhotoAttach, uploadJobPhotos } from "@/components/JobPhotoAttach";
+import { trackMarketplaceEvent } from "@/lib/analytics";
 import {
   customerIntentFromSearch,
   jobPostCredits,
@@ -70,6 +72,7 @@ function NewJobForm() {
   const [deliveryChannel, setDeliveryChannel] = useState<LeadDeliveryChannel>("email");
   const [deliveryPhone, setDeliveryPhone] = useState("");
   const [deliveryEmail, setDeliveryEmail] = useState("");
+  const [jobPhotos, setJobPhotos] = useState<File[]>([]);
   const currency = currencyForRegion(region);
   const resolvedKind = listingKindForTrade(trade, listingKind);
   const creditsRequired = demo ? 0 : jobPostCredits();
@@ -189,6 +192,8 @@ function NewJobForm() {
       setNeedsCredits(Boolean(data.buyCreditsUrl));
       return;
     }
+    if (jobPhotos.length) await uploadJobPhotos(data.job.id, jobPhotos);
+    trackMarketplaceEvent("job_posted");
     sessionStorage.removeItem("ut_job_draft");
     if (data.customerDelivery) {
       try {
@@ -259,15 +264,6 @@ function NewJobForm() {
               onChange={(event) => setJobTitle(event.target.value)}
             />
           </label>
-          <SpecialtyPicker
-            specialtySlug={specialtySlug}
-            onSelect={(specialty) => {
-              setSpecialtySlug(specialty.slug);
-              setTrade(specialty.parentCategory);
-              setJobTitle((current) => current || specialty.name);
-            }}
-            onClear={() => setSpecialtySlug("")}
-          />
           <label className="field">
             <span>{t("category")}</span>
             <select
@@ -285,20 +281,7 @@ function NewJobForm() {
             </select>
           </label>
           {specialtySlug ? <input type="hidden" name="specialty" value={specialtySlug} /> : null}
-          <label className="field">
-            <span>{t("listingType")}</span>
-            <select
-              className="input"
-              name="listingKind"
-              value={resolvedKind}
-              onChange={(event) => setListingKind(event.target.value as ListingKind)}
-            >
-              <option value="job">{t("listingJob")}</option>
-              <option value="service">{t("listingService")}</option>
-              <option value="training">{t("listingTraining")}</option>
-              <option value="tender">{t("listingTender")}</option>
-            </select>
-          </label>
+          <input type="hidden" name="listingKind" value={resolvedKind} />
           <p className="muted text-sm">
             {demo ? t("demoJobsFree") : FREE_LISTING_COPY[locale].post}
             {intent === "contact" && !demo ? (
@@ -314,6 +297,7 @@ function NewJobForm() {
             <input className="input" name="suburb" required defaultValue={draft?.suburb ?? ""} />
           </label>
           <LocationFields
+            compact
             defaultCountry={countryForRegion(draft?.region || accountRegion) || "Australia"}
             defaultRegion={draft?.region || accountRegion}
             onRegionChange={(nextRegion, nextCountry) => {
@@ -330,6 +314,33 @@ function NewJobForm() {
               minLength={20}
               defaultValue={draft?.description ?? ""}
             />
+          </label>
+          <JobPhotoAttach files={jobPhotos} onChange={setJobPhotos} />
+          <details className="card p-3">
+            <summary className="tap-target cursor-pointer font-semibold">{t("jobMoreOptions")}</summary>
+            <div className="mt-3 grid gap-4">
+          <SpecialtyPicker
+            specialtySlug={specialtySlug}
+            onSelect={(specialty) => {
+              setSpecialtySlug(specialty.slug);
+              setTrade(specialty.parentCategory);
+              setJobTitle((current) => current || specialty.name);
+            }}
+            onClear={() => setSpecialtySlug("")}
+          />
+          <label className="field">
+            <span>{t("listingType")}</span>
+            <select
+              className="input"
+              name="listingKindVisible"
+              value={resolvedKind}
+              onChange={(event) => setListingKind(event.target.value as ListingKind)}
+            >
+              <option value="job">{t("listingJob")}</option>
+              <option value="service">{t("listingService")}</option>
+              <option value="training">{t("listingTraining")}</option>
+              <option value="tender">{t("listingTender")}</option>
+            </select>
           </label>
           <fieldset className="grid gap-2">
             <legend className="label">{t("jobType")}</legend>
@@ -469,6 +480,8 @@ function NewJobForm() {
             onPhoneChange={setDeliveryPhone}
             variant="customer"
           />
+            </div>
+          </details>
           <PrivacyConsentField id="jobPrivacyAccepted" />
           <button className="btn btn-primary" type="submit" disabled={intent === "contact" && !demo && !paidPack}>
             {intent === "quote"

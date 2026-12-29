@@ -170,5 +170,7 @@
   "disabilitySchemesInternational": "Uluslararası: diğer ülkelerde engellilik ve bağımsız yaşam desteği.",
   "disabilitySchemesDisclaimer": "Uber Tradies tarafsız bir pazar yeri ve yol haritasıdır. Tıbbi bakım veya NDIS ya da diğer kamu programı destekleri sunmaz, resmi kayıtları otomatik doğrulamaz ve sağlayıcılar, müşteri ile fon sağlayıcıların bağımsız doğrulaması gereken belgeleri kendileri beyan eder.",
   "medicalMarketplaceDisclaimer": "Uber Tradies tıbbi, hemşirelik veya yardımcı sağlık bakımı sunmaz. Sağlayıcılar kayıtlarını kendileri beyan eder. Müşteriler Ahpra veya yerel sağlık düzenleyicisini bağımsız doğrulamalıdır.",
-  "disabilityMarketplaceDisclaimer": "Uber Tradies NDIS veya diğer kamu programı destekleri sunmaz ve NDIS, CQC, Medicaid, VA, ACC veya benzer kayıtları otomatik doğrulamaz. Müşteriler ve fon sağlayıcılar belgeleri bağımsız doğrulamalıdır."
+  "disabilityMarketplaceDisclaimer": "Uber Tradies NDIS veya diğer kamu programı destekleri sunmaz ve NDIS, CQC, Medicaid, VA, ACC veya benzer kayıtları otomatik doğrulamaz. Müşteriler ve fon sağlayıcılar belgeleri bağımsız doğrulamalıdır.",
+  "promoCountryTitle": "Ülkeye hazır notlar",
+  "promoCountryLead": "Bir gönderi veya kısa not kopyalayın. Herkes bunları kendisi gönderir. Uber Tradies ücretli kampanya, otomatik paylaşım veya bağlantı şeması yürütmez."
 }

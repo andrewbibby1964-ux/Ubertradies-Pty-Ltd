@@ -568,6 +568,41 @@ export type MarketplaceCounts = MarketplaceActivityCounts & {
   sample: MarketplaceActivityCounts;
 };
 
+export type MarketplaceOutcomeCounts = {
+  registeredCustomers: number;
+  registeredTradies: number;
+  jobsPosted: number;
+  completedJobs: number;
+  completionRate: number;
+};
+
+export async function marketplaceOutcomeCounts(): Promise<MarketplaceOutcomeCounts> {
+  const liveUser = `u.is_demo = false and u.email not ilike '%@ubertradies.example'`;
+  const [customers, tradies, jobs, completed] = await Promise.all([
+    sqlOne<{ n: string }>(`select count(*)::text as n from users u where u.role = 'customer' and ${liveUser}`),
+    sqlOne<{ n: string }>(`select count(*)::text as n from users u where u.role = 'tradie' and ${liveUser}`),
+    sqlOne<{ n: string }>(
+      `select count(*)::text as n from jobs j
+       join users u on u.id = j.customer_id
+       where j.is_sample = false and ${liveUser}`,
+    ),
+    sqlOne<{ n: string }>(
+      `select count(*)::text as n from jobs j
+       join users u on u.id = j.customer_id
+       where j.is_sample = false and j.status = 'Completed' and ${liveUser}`,
+    ),
+  ]);
+  const jobsPosted = Number(jobs?.n ?? 0);
+  const completedJobs = Number(completed?.n ?? 0);
+  return {
+    registeredCustomers: Number(customers?.n ?? 0),
+    registeredTradies: Number(tradies?.n ?? 0),
+    jobsPosted,
+    completedJobs,
+    completionRate: jobsPosted ? Math.round((completedJobs / jobsPosted) * 1000) / 10 : 0,
+  };
+}
+
 async function activityCounts(sample: boolean): Promise<MarketplaceActivityCounts> {
   const liveTradie = sample
     ? "p.is_sample = true"

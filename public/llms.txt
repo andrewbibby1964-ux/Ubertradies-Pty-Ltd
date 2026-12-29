@@ -43,6 +43,7 @@ Job and service settlements stay off-platform between the parties. Uber Tradies 
 ## Languages and access
 
 - The site is fully translated into 24 languages, including right-to-left Arabic, Hebrew, and Urdu.
+- Translated key pages are available at crawlable URLs such as https://ubertradies.site/?lang=es and https://ubertradies.site/faq?lang=fr. English remains the default at the unparameterised URL.
 - A built-in 24-language Voice Guide is available on every page.
 - Installable Progressive Web App (PWA) on iPhone and Android.
 
@@ -72,7 +73,12 @@ Job and service settlements stay off-platform between the parties. Uber Tradies 
 - Register Your Business: https://ubertradies.site/register-your-business — Service providers and trade businesses can register for free and list lawful services.
 - Professional Services: https://ubertradies.site/professional-services — Architects, engineers, certifiers, designers, and legal or finance partners can list or find professional services.
 - Training and Skills: https://ubertradies.site/training-and-skills — Learners, apprentices, people upskilling, and training providers can find skills pathways and training work.
-- International Marketplace: https://ubertradies.site/international-marketplace — Worldwide services in 24 languages, starting in Australia across NSW, Queensland, and Victoria, with New Zealand, the United Kingdom, and the United States labelled as proposed expansion markets.
+- International Marketplace: https://ubertradies.site/international-marketplace — Worldwide services in 24 languages. Anyone in any country can post a job or list lawful work. Country guides cover Australia, New Zealand, the United Kingdom, the United States, and Canada. UBERTRADIES PTY LTD operates the website from Australia and does not claim local offices in other countries.
+- New Zealand: https://ubertradies.site/regions/new-zealand
+- United Kingdom: https://ubertradies.site/regions/united-kingdom
+- United States: https://ubertradies.site/regions/united-states
+- Canada: https://ubertradies.site/regions/canada
+- Complaints and disputes: https://ubertradies.site/complaints
 - Frequently asked questions: https://ubertradies.site/faq
 - Readiness Checklist: https://ubertradies.site/readiness
 - Recommendations: https://ubertradies.site/recommendations
