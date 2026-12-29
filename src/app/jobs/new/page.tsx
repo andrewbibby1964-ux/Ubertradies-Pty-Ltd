@@ -31,6 +31,8 @@ type JobDraft = {
   trade?: string;
   suburb?: string;
   region?: string;
+  country?: string;
+  workMode?: string;
   description?: string;
   urgency?: string;
 };
@@ -139,7 +141,9 @@ function NewJobForm() {
       setDraft(parsed);
       if (parsed.region && !isActiveRegion(requestedRegion)) {
         setRegion(parsed.region);
-        setCountry(countryForRegion(parsed.region) || "Australia");
+        setCountry(parsed.country || countryForRegion(parsed.region) || "Australia");
+      } else if (parsed.country) {
+        setCountry(parsed.country);
       }
       if (parsed.title) setJobTitle(parsed.title);
       if (parsed.trade && !isTradeSlug(requestedTrade) && !requestedSpecialty) setTrade(parsed.trade);
@@ -167,6 +171,8 @@ function NewJobForm() {
             trade: form.get("trade"),
             suburb: form.get("suburb"),
             region: form.get("region"),
+            country: form.get("country"),
+            workMode: form.get("workMode"),
             description: form.get("description"),
             urgency: form.get("urgency"),
           }),
@@ -334,8 +340,9 @@ function NewJobForm() {
           </label>
           <LocationFields
             compact
-            defaultCountry={countryForRegion(draft?.region || accountRegion) || "Australia"}
+            defaultCountry={draft?.country || countryForRegion(draft?.region || accountRegion) || "Australia"}
             defaultRegion={draft?.region || accountRegion}
+            defaultWorkMode={draft?.workMode || "onsite"}
             onRegionChange={(nextRegion, nextCountry) => {
               setRegion(nextRegion);
               setCountry(nextCountry);

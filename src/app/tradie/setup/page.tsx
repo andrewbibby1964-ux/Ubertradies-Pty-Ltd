@@ -42,6 +42,9 @@ export default function TradieSetupPage() {
       .then((data) => {
         if (data.profile?.business_name) setBusinessName(data.profile.business_name);
         if (data.profile?.abn) setAbn(data.profile.abn);
+        if (Array.isArray(data.profile?.trades) && data.profile.trades[0]) setTrade(data.profile.trades[0]);
+        if (Array.isArray(data.profile?.regions) && data.profile.regions[0]) setRegion(data.profile.regions[0]);
+        if (Array.isArray(data.profile?.suburbs) && data.profile.suburbs[0]) setSuburb(data.profile.suburbs[0]);
         if (data.profile?.id) setProfileReady(true);
       })
       .catch(() => undefined);
@@ -62,8 +65,8 @@ export default function TradieSetupPage() {
     return true;
   }
 
-  async function onNext(event: FormEvent) {
-    event.preventDefault();
+  async function onNext(event: FormEvent | { preventDefault?: () => void }) {
+    event.preventDefault?.();
     setError("");
     if (step < STEPS.length - 1) {
       if (step <= 3 || step === 5) {
@@ -88,7 +91,7 @@ export default function TradieSetupPage() {
         {t("setupStep", { n: step + 1, total: STEPS.length })}
       </p>
       {error ? <p className="notice mt-4">{error}</p> : null}
-      <form className="card p-6 mt-6 grid gap-4" onSubmit={onNext}>
+      <div className="card p-6 mt-6 grid gap-4">
         {current === "business" ? (
           <label className="field">
             <span>{t("setupBusinessName")}</span>
@@ -143,14 +146,14 @@ export default function TradieSetupPage() {
         ) : null}
         {current === "publish" ? <p className="leading-7">{t("setupPublishLead")}</p> : null}
         <div className="flex flex-wrap gap-3">
-          <button className="btn btn-primary tap-target" type="submit">
+          <button className="btn btn-primary tap-target" type="button" onClick={(event) => void onNext(event)}>
             {current === "publish" ? t("setupPublish") : t("setupContinue")}
           </button>
           <Link href="/tradie/profile" className="btn btn-ghost tap-target">
             {t("setupSkip")}
           </Link>
         </div>
-      </form>
+      </div>
     </div>
   );
 }

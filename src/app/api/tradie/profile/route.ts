@@ -363,6 +363,12 @@ export async function PUT(request: Request) {
       if (!tradieId) throw new Error("Profile save failed");
       await query(
         `update tradie_profiles
+         set listing_status = 'active', setup_pending = false, updated_at = now()
+         where id = $1 and setup_pending = true`,
+        [tradieId],
+      );
+      await query(
+        `update tradie_profiles
          set logo_url = $2, quote_form_mode = $3, own_quote_form_url = $4,
              job_alert_channel = $5, job_alert_radius_km = $6,
              lead_delivery_channel = $8,

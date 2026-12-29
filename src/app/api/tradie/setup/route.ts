@@ -23,8 +23,8 @@ export async function POST(request: Request) {
       ? existing.id
       : (
           await sqlOne<{ id: string }>(
-            `insert into tradie_profiles (user_id, business_name, bio, abn, listing_status)
-             values ($1, $2, $3, $4, 'active')
+            `insert into tradie_profiles (user_id, business_name, bio, abn, listing_status, setup_pending)
+             values ($1, $2, $3, $4, 'hidden', true)
              returning id`,
             [user.id, businessName, bio, abn],
           )
