@@ -1280,6 +1280,7 @@ html[dir="rtl"] .home-photo-directional { transform: scaleX(-1); }
 }
 .home-rolling-viewport.is-static {
   overflow-x: auto;
+  touch-action: pan-x pan-y;
   mask-image: none;
   padding-inline: 1rem;
 }
