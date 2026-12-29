@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { T } from "@/components/T";
-import { foundingTradieCount, FOUNDING_TRADIE_CAP } from "@/lib/founding-tradies";
 import { localeFromPageSearch } from "@/lib/page-locale";
 import { pageMetadata } from "@/lib/seo";
 
@@ -13,15 +12,13 @@ export async function generateMetadata({
   return pageMetadata({
     title: "Founding Tradies — register free",
     description:
-      "The first 1,000 Australian trade businesses can register free on Uber Tradies, starting with the Central Coast and NSW. No guaranteed work or customers.",
+      "Australian trade businesses can register free as Founding Tradies on Uber Tradies, starting with the Central Coast and NSW. No guaranteed work or customers.",
     path: "/founding-tradies",
     locale: await localeFromPageSearch(searchParams),
   });
 }
 
 export default async function FoundingTradiesPage() {
-  const joined = await foundingTradieCount().catch(() => 0);
-  const remaining = Math.max(0, FOUNDING_TRADIE_CAP - joined);
   return (
     <div className="shell py-10 max-w-3xl">
       <JsonLd
@@ -41,9 +38,11 @@ export default async function FoundingTradiesPage() {
       <p className="muted mt-3 leading-7">
         <T k="foundingCampaignLead" />
       </p>
-      <p className="notice mt-4 leading-7">
-        <T k="foundingCampaignPlaces" vars={{ remaining, cap: FOUNDING_TRADIE_CAP }} />
-      </p>
+      <div className="mt-5">
+        <Link href="/register?role=provider" className="btn btn-primary tap-target">
+          <T k="foundingRegisterNow" />
+        </Link>
+      </div>
       <ul className="mt-6 grid gap-3">
         <li className="card p-4 leading-7">
           <T k="foundingBenefitRegister" />
@@ -69,13 +68,10 @@ export default async function FoundingTradiesPage() {
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
         <Link href="/register?role=provider" className="btn btn-primary tap-target">
-          <T k="homeRegisterFree" />
+          <T k="foundingRegisterNow" />
         </Link>
-        <Link href="/post-job" className="btn btn-ghost tap-target">
-          <T k="foundingJobsCta" />
-        </Link>
-        <Link href="/tradies" className="btn btn-ghost tap-target">
-          <T k="navFindProviders" />
+        <Link href="/find-work" className="btn btn-ghost tap-target">
+          <T k="audienceFindWork" />
         </Link>
       </div>
     </div>

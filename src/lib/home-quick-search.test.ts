@@ -27,8 +27,9 @@ describe("Homepage quick search", () => {
   it("places the quick search and tradie callout on the homepage without changing the approved H1", () => {
     assert.match(home, /HomeQuickSearch/);
     assert.match(search, /quickSearchSubmit/);
-    assert.match(search, /homeRegisterFree/);
-    assert.match(search, /\/register\?role=provider/);
+    assert.match(search, /foundingCampaignCta/);
+    assert.match(search, /\/founding-tradies/);
+    assert.doesNotMatch(search, /home-tradie-callout/);
     assert.match(search, /homeQuickSearchTarget/);
     assert.doesNotMatch(search, /free quotes/i);
     assert.doesNotMatch(home, /free quotes/i);

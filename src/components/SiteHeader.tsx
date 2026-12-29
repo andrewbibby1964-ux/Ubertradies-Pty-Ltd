@@ -71,7 +71,7 @@ export function SiteHeader() {
 
   return (
     <header className={`border-b border-[var(--line)] bg-[rgba(255,253,249,0.92)] backdrop-blur sticky top-0 z-30${homePage ? " site-header-home" : ""}`}>
-      <div className={`shell flex flex-col ${authPage ? "py-2 gap-2" : homePage ? "pt-4 pb-2 gap-2 sm:pt-5 sm:pb-3 sm:gap-3" : "py-2 gap-2 sm:py-3 sm:gap-3"}`}>
+      <div className={`shell flex flex-col ${authPage ? "py-2 gap-2" : homePage ? "py-2 gap-1.5 sm:pt-3 sm:pb-2 sm:gap-2" : "py-2 gap-2 sm:py-3 sm:gap-3"}`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Link href="/" className="flex min-w-0 items-center gap-2 overflow-visible no-underline sm:gap-2.5">
             <BrandMark prominent={homePage} />
@@ -88,8 +88,10 @@ export function SiteHeader() {
             ))}
           </nav>
           <div className="flex min-w-0 flex-wrap items-center justify-end gap-1.5 sm:gap-2">
-            <LanguageSelector />
-            <CurrencySelector compact />
+            <span className="header-locale-controls">
+              <LanguageSelector />
+              <CurrencySelector compact />
+            </span>
             <button
               type="button"
               className="btn btn-ghost menu-toggle text-sm"
@@ -115,7 +117,7 @@ export function SiteHeader() {
               <>
                 <Link
                   href="/login?role=tradie&next=/tradie/jobs"
-                  className="btn btn-ghost !py-2 !px-2.5 sm:!px-3 text-sm whitespace-nowrap"
+                  className="btn btn-ghost header-tradie-signin !py-2 !px-2.5 sm:!px-3 text-sm whitespace-nowrap"
                 >
                   {t("navTradieSignIn")}
                 </Link>
@@ -137,11 +139,6 @@ export function SiteHeader() {
             )}
           </div>
         </div>
-        {(!user || user.isDemo) && !authPage ? (
-          <div className="xl:hidden">
-            <DemoSwitcher currentRole={user?.role} />
-          </div>
-        ) : null}
         <div
           id="site-menu"
           className={`flex flex-col gap-2 md:flex-row md:items-center md:justify-between${authPage ? " hidden" : ""}${menuOpen ? "" : " max-xl:hidden"}`}
@@ -154,12 +151,17 @@ export function SiteHeader() {
             ))}
           </nav>
           <div className="flex flex-wrap items-center gap-2">
-            {(!user || user.isDemo) && !authPage ? (
-              <div className="hidden xl:block">
-                <DemoSwitcher currentRole={user?.role} />
-              </div>
-            ) : null}
+            <span className="header-menu-locale">
+              <LanguageSelector />
+              <CurrencySelector compact />
+            </span>
+            {(!user || user.isDemo) && !authPage ? <DemoSwitcher currentRole={user?.role} /> : null}
             {!authPage ? <PartnersMenu /> : null}
+            <p className="header-menu-contacts text-sm">
+              <a href="mailto:enquiries@ubertradies.org">{t("enquiriesLabel")}: enquiries@ubertradies.org</a>
+              {" · "}
+              <a href="mailto:support@ubertradies.org">{t("supportLabel")}: support@ubertradies.org</a>
+            </p>
           </div>
         </div>
       </div>

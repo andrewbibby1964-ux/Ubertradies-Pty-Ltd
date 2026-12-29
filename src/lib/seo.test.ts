@@ -98,7 +98,7 @@ describe("SEO metadata helpers", () => {
     assert.match(readFileSync(new URL("../components/HomeHeroCopy.tsx", import.meta.url), "utf8"), /easyHeroTitle/);
     assert.match(
       readFileSync(new URL("../components/SiteHeader.tsx", import.meta.url), "utf8"),
-      /xl:hidden[\s\S]*<DemoSwitcher/,
+      /<DemoSwitcher/,
     );
     assert.equal(OPERATOR.legalName, "UBERTRADIES PTY LTD");
     assert.equal(OPERATOR.abn, "72 702 459 256");

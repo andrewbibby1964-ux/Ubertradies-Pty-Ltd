@@ -17,16 +17,15 @@ export async function POST(request: Request) {
     if (!businessName || !trade || !region) {
       return jsonError("Business name, trade, and service area are required to save this step.");
     }
-    const bio = `${businessName} is setting up a listing on Uber Tradies.`;
     const existing = await getTradieByUserId(user.id);
     const profileId = existing
       ? existing.id
       : (
           await sqlOne<{ id: string }>(
             `insert into tradie_profiles (user_id, business_name, bio, abn, listing_status, setup_pending)
-             values ($1, $2, $3, $4, 'hidden', true)
+             values ($1, $2, '', $3, 'hidden', true)
              returning id`,
-            [user.id, businessName, bio, abn],
+            [user.id, businessName, abn],
           )
         )?.id;
     if (!profileId) return jsonError("Could not save setup.", 500);

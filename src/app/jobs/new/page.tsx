@@ -17,6 +17,7 @@ import { buildingContractForJob } from "@/lib/building-contracts";
 import { jobNeedsHbcf } from "@/lib/credentials";
 import { jobPrefersStagePayments } from "@/lib/quote-documents";
 import { JobPhotoAttach, uploadJobPhotos } from "@/components/JobPhotoAttach";
+import { clearJobPhotoDraft, loadJobPhotoDraft, saveJobPhotoDraft } from "@/lib/job-photo-draft";
 import { trackMarketplaceEvent } from "@/lib/analytics";
 import {
   customerIntentFromSearch,
@@ -150,6 +151,11 @@ function NewJobForm() {
     } catch {
       sessionStorage.removeItem("ut_job_draft");
     }
+    loadJobPhotoDraft()
+      .then((files) => {
+        if (files.length) setJobPhotos(files);
+      })
+      .catch(() => undefined);
   }, [ready, requestedRegion, requestedTrade, requestedSpecialty]);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -179,6 +185,14 @@ function NewJobForm() {
         );
       } catch {
         // Ignore private-mode storage failures.
+      }
+      if (jobPhotos.length) {
+        try {
+          await saveJobPhotoDraft(jobPhotos);
+        } catch {
+          setError(t("jobPhotosHelp"));
+          return;
+        }
       }
       const query = params.toString();
       const postPath = pathname === "/post-job" ? "/post-job" : "/jobs/new";
@@ -237,6 +251,7 @@ function NewJobForm() {
     }
     trackMarketplaceEvent("job_posted");
     sessionStorage.removeItem("ut_job_draft");
+    void clearJobPhotoDraft().catch(() => undefined);
     if (data.customerDelivery) {
       try {
         sessionStorage.setItem("ut_delivery_notice", JSON.stringify(data.customerDelivery));

@@ -233,7 +233,7 @@ export const promoEn = {
     "Australian trade businesses: the first 1,000 can register free as Founding Tradies on Uber Tradies, starting with the Central Coast and NSW. Free registration, a professional listing, and access to job opportunities. No guaranteed work. https://ubertradies.site/founding-tradies",
   promoFoundingCustomerTitle: "Facebook customer post",
   promoFoundingCustomerBody:
-    "Need a tradie? Find someone or post a job on Uber Tradies. Posting a job is free. Direct contact requests need a paid credit pack. https://ubertradies.site",
+    "Need a tradie? Find someone or post a job on Uber Tradies. Customers can post a job for free. A direct contact request needs the customer to buy a credit pack first. https://ubertradies.site",
   promoFoundingVideoTitle: "Short TikTok or Instagram script",
   promoFoundingVideoBody:
     "Need a tradie, or more work? Uber Tradies lets customers post a job and lets trade businesses register free. Start at ubertradies.site. Check licences yourself. No guaranteed jobs.",

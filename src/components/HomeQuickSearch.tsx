@@ -28,7 +28,7 @@ export function HomeQuickSearch() {
 
   return (
     <section className="shell home-wide home-quick-search-wrap" aria-labelledby="home-quick-search-title">
-      <div className="home-quick-search-grid">
+      <div className="home-quick-search-grid home-quick-search-solo">
         <form className="card home-quick-search" action="/tradies" method="get" onSubmit={onSubmit}>
           <h2 id="home-quick-search-title" className="home-quick-search-title">
             {t("quickSearchTitle")}
@@ -75,16 +75,11 @@ export function HomeQuickSearch() {
             </button>
           </div>
         </form>
-        <aside className="card home-tradie-callout">
-          <p className="home-tradie-callout-kicker">{t("areYouATradieTitle")}</p>
-          <p className="home-tradie-callout-body">{t("homeRegisterFreeBody")}</p>
-          <Link href="/register?role=provider" className="btn btn-forest home-tradie-callout-cta tap-target">
-            {t("homeRegisterFree")}
-          </Link>
-          <Link href="/founding-tradies" className="btn btn-ghost mt-3 tap-target">
+        <p className="mt-3">
+          <Link href="/founding-tradies" className="font-semibold">
             {t("foundingCampaignCta")}
           </Link>
-        </aside>
+        </p>
       </div>
     </section>
   );

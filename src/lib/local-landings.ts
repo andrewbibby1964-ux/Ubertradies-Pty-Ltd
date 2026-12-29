@@ -126,7 +126,7 @@ const PLACE_WORK: Record<LocalPlaceSlug, Record<LocalTradeSlug, string>> = {
     carpenter:
       "Brisbane carpentry often covers decks, renovation framing, doors, and repairs after humid weather in houses and townhouses.",
     builder:
-      "Brisbane building work commonly includes renovations, extensions, and coordination of licensed trades. Residential building work is regulated through the QBCC.",
+      "Brisbane building jobs often involve Queenslander renovations, extensions on sloping blocks, and coordination of licensed trades after storm damage. Residential building work is regulated through the QBCC.",
     painter:
       "Brisbane painting often includes exterior coatings that handle sun and humidity, interior refreshes, and rental or commercial make-goods.",
     landscaper:
@@ -144,7 +144,7 @@ const PLACE_WORK: Record<LocalPlaceSlug, Record<LocalTradeSlug, string>> = {
     painter:
       "Melbourne painting often includes interior refreshes, exterior coatings on weatherboard or brick, and rental make-goods.",
     landscaper:
-      "Melbourne landscaping often includes drainage, retaining walls, lawn and garden rebuilds, and outdoor areas around houses and townhouses.",
+      "Melbourne landscaping often includes drainage on clay soils, retaining walls on sloping suburban blocks, lawn repair after dry summers, and outdoor areas around weatherboard and brick homes.",
   },
 };
 
@@ -185,9 +185,9 @@ const PLACE_AUTHORITY: Record<LocalPlaceSlug, { licenceNote: string; officialLab
     officialHref: "https://www.qbcc.qld.gov.au/",
   },
   melbourne: {
-    licenceNote: "Check Victorian Building Authority and other Victorian registrations independently.",
-    officialLabel: "Victorian Building Authority",
-    officialHref: "https://www.vba.vic.gov.au/",
+    licenceNote: "Check the Building and Plumbing Commission and other Victorian registrations independently.",
+    officialLabel: "Building and Plumbing Commission",
+    officialHref: "https://www.bpc.vic.gov.au/",
   },
 };
 
@@ -206,7 +206,7 @@ function placeLicensing(trade: LocalTradeSlug, place: LocalPlaceSlug): string {
   }
   if (place === "melbourne") {
     if (trade === "builder") {
-      return "Domestic building work in Victoria is regulated by the Victorian Building Authority. Ask for the registration details and check them before work or payment. Uber Tradies does not verify that register automatically.";
+      return "Domestic building work in Victoria is regulated by the Building and Plumbing Commission, which took over the public role of the Victorian Building Authority on 1 July 2025. Ask for the registration details and check them before work or payment. Uber Tradies does not verify that register automatically.";
     }
     if (trade === "electrician") {
       return "Electrical work in Victoria needs the correct electrical licence. Check Energy Safe Victoria or the relevant official register and ask for insurance details.";
@@ -246,9 +246,13 @@ function buildLanding(trade: LocalTradeSlug, place: LocalPlaceSlug): LocalLandin
   };
 }
 
-export const LOCAL_LANDINGS: readonly LocalLanding[] = LOCAL_TRADE_SLUGS.flatMap((trade) =>
-  LOCAL_PLACE_SLUGS.map((place) => buildLanding(trade, place)),
-);
+const NSW_PLACES = ["sydney", "central-coast", "newcastle"] as const;
+
+export const LOCAL_LANDINGS: readonly LocalLanding[] = [
+  ...LOCAL_TRADE_SLUGS.flatMap((trade) => NSW_PLACES.map((place) => buildLanding(trade, place))),
+  buildLanding("builder", "brisbane"),
+  buildLanding("landscaper", "melbourne"),
+];
 
 export function localLandingPath(trade: string, place: string): string {
   return `/trades/${trade}/${place}`;

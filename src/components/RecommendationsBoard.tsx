@@ -95,7 +95,7 @@ export function RecommendationsBoard({ compact = false }: { compact?: boolean })
           </article>
         ))}
       </div>
-      <form className="card p-6 grid gap-3" onSubmit={onSubmit}>
+      <form className="card p-6 grid gap-3 recommendations-form" onSubmit={onSubmit}>
         <h3 className="text-2xl">{t("recommendationsFormTitle")}</h3>
         <p className="muted text-sm leading-6">{t("recommendationsHonesty")}</p>
         <label className="field">

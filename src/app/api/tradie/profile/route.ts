@@ -364,7 +364,7 @@ export async function PUT(request: Request) {
       await query(
         `update tradie_profiles
          set listing_status = 'active', setup_pending = false, updated_at = now()
-         where id = $1 and setup_pending = true`,
+         where id = $1 and setup_pending = true and listing_status = 'hidden'`,
         [tradieId],
       );
       await query(

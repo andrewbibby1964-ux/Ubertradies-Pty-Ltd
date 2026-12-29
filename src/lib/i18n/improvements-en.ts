@@ -73,14 +73,15 @@ export const improvementsEn = {
   homeRegisterFree: "Register your business for free",
   homeRegisterFreeBody: "Trade businesses can register for free and list lawful work.",
   homeCostNote:
-    "Posting a job is free. A direct contact request needs a paid credit pack. You can see this before you register.",
+    "Customers can post a job for free. A customer who wants a direct contact request pays for a credit pack first. You can see this before you register.",
   foundingCampaignNav: "Founding Tradies",
   foundingCampaignCta: "Join as a Founding Tradie",
   foundingCampaignKicker: "Founding Tradies — register free",
-  foundingCampaignTitle: "Invite the first 1,000 Australian trade businesses",
+  foundingCampaignTitle: "Register free as a Founding Tradie",
   foundingCampaignLead:
-    "Register free, create a professional listing, and establish a local presence. Early focus is the Central Coast and NSW.",
-  foundingCampaignPlaces: "{remaining} of {cap} founding places remain. This count uses real registrations only.",
+    "Australian trade businesses can register free, create a professional listing, and look for local work. The first places are for the Central Coast and NSW.",
+  foundingCampaignPlaces: "Founding places are limited. Registration stays free while places remain.",
+  foundingRegisterNow: "Register your trade business",
   foundingBenefitRegister: "Free business registration.",
   foundingBenefitListing: "A professional business listing.",
   foundingBenefitPresence: "A chance to establish a local presence.",
@@ -96,7 +97,7 @@ export const improvementsEn = {
   howTrustSupport: "Contact support or send an enquiry.",
   howTrustPaymentsTitle: "How payments work",
   howTrustPayments:
-    "Job payments stay between the customer and the provider. Platform fees and credit packs are paid to UBERTRADIES PTY LTD. Posting a job is free. Direct contact requests need a paid credit pack.",
+    "Job payments stay between the customer and the provider. Platform fees and credit packs are paid to UBERTRADIES PTY LTD. Customers can post a job for free. A customer pays for a credit pack before a direct contact request.",
   setupTitle: "Set up your business listing",
   setupLead: "Add the essentials now. You can skip and finish the full profile later. Publishing still follows the existing profile rules.",
   setupStep: "Step {n} of {total}",

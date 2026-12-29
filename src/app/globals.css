@@ -57,6 +57,16 @@ body {
   top: 0.75rem;
 }
 
+.recommendations-form {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+.recommendations-form .input,
+.recommendations-form select,
+.recommendations-form textarea {
+  max-width: 100%;
+  min-width: 0;
+}
 .sr-only {
   position: absolute;
   width: 1px;
@@ -863,6 +873,22 @@ body.has-privacy-notice main {
   min-height: 9rem;
 }
 .home-choice:hover { background: rgba(255, 253, 249, 0.14); }
+.contact-pair { display: inline-flex; align-items: baseline; gap: 0.35rem; white-space: nowrap; }
+.header-menu-contacts { display: none; }
+.header-menu-locale { display: none; }
+.home-quick-search-solo { grid-template-columns: 1fr; }
+@media (max-width: 767px) {
+  .contact-bar { display: none; }
+  .header-locale-controls { display: none; }
+  .header-tradie-signin { display: none; }
+  .header-menu-contacts { display: block; }
+  .header-menu-locale { display: inline-flex; gap: 0.4rem; align-items: center; }
+  .home-hero { padding: 0.75rem; }
+  .home-choice { min-height: 0; padding: 0.85rem; }
+  .home-hero-title { font-size: 1.55rem; }
+  .home-hero-lead { font-size: 0.95rem; line-height: 1.4; }
+  .site-header-home .display { font-size: 1.05rem; }
+}
 .home-photos { order: 2; }
 .home-hero-details { order: 3; padding: 0 0.25rem; }
 .home-hero-lead { color: #e1ece5; }
