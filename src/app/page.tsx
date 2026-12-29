@@ -5,7 +5,7 @@ import { HomeCategoryCards } from "@/components/HomeCategoryCards";
 import { HomeFreeListings } from "@/components/HomeFreeListings";
 import { HomeHeroCopy } from "@/components/HomeHeroCopy";
 import { HomeQuickSearch } from "@/components/HomeQuickSearch";
-import { HomePhotoGallery } from "@/components/HomePhotos";
+import { HomeRollingSlideshow } from "@/components/HomePhotos";
 import { JsonLd } from "@/components/JsonLd";
 import { LaunchRoadmap } from "@/components/LaunchRoadmap";
 import { PrelaunchBanner } from "@/components/PrelaunchBanner";
@@ -96,7 +96,7 @@ export default async function HomePage() {
       <HomeFreeListings role={user?.role} />
       <HomeAudienceGuides />
       <PrelaunchBanner showTradieCopy={tradieViewer} />
-      <HomePhotoGallery />
+      <HomeRollingSlideshow />
       <UponHighlight />
       {tradieViewer ? <TradieHomePricing /> : null}
       <section className="shell py-2">
