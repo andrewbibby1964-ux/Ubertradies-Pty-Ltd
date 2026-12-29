@@ -136,7 +136,7 @@ export function RecommendationsBoard({ compact = false }: { compact?: boolean })
             ))}
           </select>
         </label>
-        <label className="sr-only" aria-hidden="true">
+        <label className="sr-only" aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
           {t("honeypotLabel")}
           <input tabIndex={-1} autoComplete="off" name="companyWebsite" />
         </label>

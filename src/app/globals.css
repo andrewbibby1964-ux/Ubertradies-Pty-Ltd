@@ -876,6 +876,7 @@ body.has-privacy-notice main {
 .contact-pair { display: inline-flex; align-items: baseline; gap: 0.35rem; white-space: nowrap; }
 .header-menu-contacts { display: none; }
 .header-menu-locale { display: none; }
+.header-locale-controls { display: inline-flex; align-items: center; gap: 0.4rem; }
 .home-quick-search-solo { grid-template-columns: 1fr; }
 @media (max-width: 767px) {
   .contact-bar { display: none; }
