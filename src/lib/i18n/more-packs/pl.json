@@ -683,5 +683,15 @@
   "readinessMarketplaceNote": "Uber Tradies to rynek, a nie regulator, ubezpieczyciel, pracodawca ani organ licencyjny. Ta lista to prywatna pomoc w planowaniu przed publikacją zlecenia, prośbą o wycenę lub przyjęciem pracy.",
   "readinessNextTitle": "Gotowy, by korzystać z żywego rynku?",
   "readinessNextBody": "Po tych kontrolach opublikuj żywe zlecenie lub przeglądaj wykonawców na ubertradies.site. Ogłoszenie, wycena lub ukończona lista nie są licencją, polisą ubezpieczeniową ani gwarancją pracy.",
-  "demoOpenReadiness": "Otwórz listę gotowości"
+  "demoOpenReadiness": "Otwórz listę gotowości",
+  "quickSearchTitle": "Szybkie wyszukiwanie",
+  "quickSearchLead": "Szukaj aktywnych ogłoszeń według zawodu i lokalizacji.",
+  "quickSearchTradeLabel": "Zawód lub usługa",
+  "quickSearchTradePlaceholder": "np. hydraulik, elektryk, budowlaniec",
+  "quickSearchLocationLabel": "Dzielnica lub kod pocztowy",
+  "quickSearchLocationPlaceholder": "Wpisz dzielnicę lub kod pocztowy",
+  "quickSearchSubmit": "Znajdź fachowca",
+  "areYouATradieTitle": "Jesteś fachowcem?",
+  "areYouATradieBody": "Dołącz do Uber Tradies i połącz się z klientami, którzy szukają Twoich umiejętności.",
+  "registerAsATradie": "Zarejestruj się jako fachowiec"
 }

@@ -683,5 +683,15 @@
   "readinessMarketplaceNote": "Uber Tradies سوق وليست جهة تنظيم أو شركة تأمين أو صاحب عمل أو سلطة ترخيص. هذه القائمة أداة تخطيط خاصة تُستخدم قبل نشر عمل أو طلب عرض سعر أو قبول عمل.",
   "readinessNextTitle": "هل أنت مستعد لاستخدام السوق الحي؟",
   "readinessNextBody": "بعد هذه الفحوصات، انشر عملاً حيًا أو تصفح مقدّمي الخدمة على ubertradies.site. الإعلان أو عرض السعر أو القائمة المكتملة ليست ترخيصًا ولا وثيقة تأمين ولا ضمانًا للعمل.",
-  "demoOpenReadiness": "افتح قائمة الجاهزية"
+  "demoOpenReadiness": "افتح قائمة الجاهزية",
+  "quickSearchTitle": "بحث سريع",
+  "quickSearchLead": "ابحث في القوائم المباشرة حسب المهنة والموقع.",
+  "quickSearchTradeLabel": "المهنة أو الخدمة",
+  "quickSearchTradePlaceholder": "مثال: سبّاك، كهربائي، بنّاء",
+  "quickSearchLocationLabel": "الحي أو الرمز البريدي",
+  "quickSearchLocationPlaceholder": "أدخل الحي أو الرمز البريدي",
+  "quickSearchSubmit": "ابحث عن حرفي",
+  "areYouATradieTitle": "هل أنت حرفي؟",
+  "areYouATradieBody": "انضم إلى Uber Tradies وتواصل مع العملاء الذين يبحثون عن مهاراتك.",
+  "registerAsATradie": "سجّل كحرفي"
 }

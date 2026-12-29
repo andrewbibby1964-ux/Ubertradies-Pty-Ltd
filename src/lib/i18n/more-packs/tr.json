@@ -683,5 +683,15 @@
   "readinessMarketplaceNote": "Uber Tradies bir pazar yeridir; düzenleyici, sigortacı, işveren veya lisans makamı değildir. Bu kontrol listesi, iş yayımlamadan, teklif istemeden veya iş kabul etmeden önce kullanılacak özel bir planlama yardımcısıdır.",
   "readinessNextTitle": "Canlı pazarı kullanmaya hazır mısınız?",
   "readinessNextBody": "Bu kontrollerden sonra ubertradies.site üzerinde canlı bir iş yayımlayın veya sağlayıcılara bakın. Bir ilan, teklif veya tamamlanmış liste; lisans, sigorta poliçesi veya iş garantisi değildir.",
-  "demoOpenReadiness": "Hazırlık kontrol listesini aç"
+  "demoOpenReadiness": "Hazırlık kontrol listesini aç",
+  "quickSearchTitle": "Hızlı arama",
+  "quickSearchLead": "Canlı ilanları meslek ve konuma göre arayın.",
+  "quickSearchTradeLabel": "Meslek veya hizmet",
+  "quickSearchTradePlaceholder": "örn. tesisatçı, elektrikçi, inşaatçı",
+  "quickSearchLocationLabel": "Mahalle veya posta kodu",
+  "quickSearchLocationPlaceholder": "Mahallenizi veya posta kodunuzu girin",
+  "quickSearchSubmit": "Usta bul",
+  "areYouATradieTitle": "Usta mısınız?",
+  "areYouATradieBody": "Uber Tradies'e katılın ve becerilerinizi arayan müşterilerle bağlantı kurun.",
+  "registerAsATradie": "Usta olarak kaydol"
 }

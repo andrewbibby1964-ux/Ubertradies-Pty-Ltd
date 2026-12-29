@@ -683,5 +683,15 @@
   "readinessMarketplaceNote": "Uber Tradies היא שוק, לא רגולטור, מבטח, מעסיק או רשות רישוי. רשימה זו היא כלי תכנון פרטי לשימוש לפני פרסום עבודה, בקשת הצעת מחיר או קבלת עבודה.",
   "readinessNextTitle": "מוכנים להשתמש בשוק החי?",
   "readinessNextBody": "אחרי הבדיקות האלה פרסמו עבודה חיה או עיינו בספקים ב-ubertradies.site. רישום, הצעת מחיר או רשימה שהושלמה אינם רישיון, פוליסת ביטוח או ערובה לעבודה.",
-  "demoOpenReadiness": "פתחו את רשימת המוכנות"
+  "demoOpenReadiness": "פתחו את רשימת המוכנות",
+  "quickSearchTitle": "חיפוש מהיר",
+  "quickSearchLead": "חפשו רשומות פעילות לפי מקצוע ומיקום.",
+  "quickSearchTradeLabel": "מקצוע או שירות",
+  "quickSearchTradePlaceholder": "לדוגמה: אינסטלטור, חשמלאי, קבלן",
+  "quickSearchLocationLabel": "פרבר או מיקוד",
+  "quickSearchLocationPlaceholder": "הזינו פרבר או מיקוד",
+  "quickSearchSubmit": "מצאו בעל מקצוע",
+  "areYouATradieTitle": "אתם בעלי מקצוע?",
+  "areYouATradieBody": "הצטרפו ל-Uber Tradies והתחברו ללקוחות שמחפשים את הכישורים שלכם.",
+  "registerAsATradie": "הירשמו כבעל מקצוע"
 }

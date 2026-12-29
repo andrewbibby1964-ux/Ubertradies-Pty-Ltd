@@ -1,8 +1,6 @@
 "use client";
 
-import { CategoryOptions } from "@/components/CategoryOptions";
 import { HomeHeroPhotos } from "@/components/HomePhotos";
-import { LIVE_COUNTRIES } from "@/lib/constants";
 import { useI18n } from "./I18nProvider";
 import Link from "next/link";
 
@@ -47,30 +45,6 @@ export function HomeHeroCopy({ showTradieEntry = false }: { showTradieEntry?: bo
         </div>
         <HomeHeroPhotos />
       </div>
-      <form action="/tradies" className="card home-hero-search grid gap-3 md:grid-cols-3">
-        <label className="field">
-          <span>{t("searchCategory")}</span>
-          <select className="input" name="trade" defaultValue="">
-            <CategoryOptions includeAll />
-          </select>
-        </label>
-        <label className="field">
-          <span>{t("searchCountry")}</span>
-          <select className="input" name="country" defaultValue="">
-            <option value="">{t("searchAllCountries")}</option>
-            {LIVE_COUNTRIES.map((country) => (
-              <option key={country} value={country}>
-                {country}
-              </option>
-            ))}
-          </select>
-        </label>
-        <div className="flex items-end">
-          <button className="btn btn-primary w-full" type="submit">
-            {t("searchSubmit")}
-          </button>
-        </div>
-      </form>
     </div>
   );
 }

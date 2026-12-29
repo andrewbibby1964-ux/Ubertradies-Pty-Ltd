@@ -683,5 +683,15 @@
   "readinessMarketplaceNote": "Uber Tradies ni soko, si mdhibiti, mtoa bima, mwajiri, au mamlaka ya leseni. Orodha hii ni msaada wa kupanga wa faragha kabla ya kuchapisha kazi, kuomba nukuu, au kukubali kazi.",
   "readinessNextTitle": "Uko tayari kutumia soko hai?",
   "readinessNextBody": "Baada ya ukaguzi huu, chapisha kazi hai au vinjari watoa huduma kwenye ubertradies.site. Tangazo, nukuu, au orodha iliyokamilika si leseni, sera ya bima, au dhamana ya kazi.",
-  "demoOpenReadiness": "Fungua orodha ya ukaguzi wa utayari"
+  "demoOpenReadiness": "Fungua orodha ya ukaguzi wa utayari",
+  "quickSearchTitle": "Utafutaji wa haraka",
+  "quickSearchLead": "Tafuta orodha hai kwa kazi na eneo.",
+  "quickSearchTradeLabel": "Kazi au huduma",
+  "quickSearchTradePlaceholder": "mf. fundi bomba, fundi umeme, mjenga",
+  "quickSearchLocationLabel": "Kitongoji au msimbo wa posta",
+  "quickSearchLocationPlaceholder": "Weka kitongoji au msimbo wa posta",
+  "quickSearchSubmit": "Tafuta fundi",
+  "areYouATradieTitle": "Wewe ni fundi?",
+  "areYouATradieBody": "Jiunge na Uber Tradies na uwasiliane na wateja wanaotafuta ujuzi wako.",
+  "registerAsATradie": "Jisajili kama fundi"
 }

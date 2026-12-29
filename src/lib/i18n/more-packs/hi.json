@@ -683,5 +683,15 @@
   "readinessMarketplaceNote": "Uber Tradies एक बाज़ार है, नियामक, बीमाकर्ता, नियोक्ता या लाइसेंस प्राधिकरण नहीं। यह सूची काम पोस्ट करने, कोट माँगने या काम स्वीकार करने से पहले उपयोग की जाने वाली निजी योजना सहायता है।",
   "readinessNextTitle": "लाइव बाज़ार उपयोग करने के लिए तैयार हैं?",
   "readinessNextBody": "इन जाँचों के बाद ubertradies.site पर लाइव काम पोस्ट करें या प्रदाता देखें। सूची, कोट या पूरी जाँच सूची लाइसेंस, बीमा पॉलिसी या काम की गारंटी नहीं है।",
-  "demoOpenReadiness": "तैयारी जाँच सूची खोलें"
+  "demoOpenReadiness": "तैयारी जाँच सूची खोलें",
+  "quickSearchTitle": "त्वरित खोज",
+  "quickSearchLead": "पेशे और स्थान के अनुसार लाइव सूचियाँ खोजें।",
+  "quickSearchTradeLabel": "पेशा या सेवा",
+  "quickSearchTradePlaceholder": "जैसे प्लंबर, इलेक्ट्रीशियन, बिल्डर",
+  "quickSearchLocationLabel": "उपनगर या पिनकोड",
+  "quickSearchLocationPlaceholder": "अपना उपनगर या पिनकोड दर्ज करें",
+  "quickSearchSubmit": "कारीगर खोजें",
+  "areYouATradieTitle": "क्या आप कारीगर हैं?",
+  "areYouATradieBody": "Uber Tradies से जुड़ें और उन ग्राहकों से जुड़ें जो आपके कौशल की तलाश में हैं।",
+  "registerAsATradie": "कारीगर के रूप में पंजीकरण करें"
 }
