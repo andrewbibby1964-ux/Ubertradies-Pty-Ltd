@@ -33,7 +33,19 @@ export function allowedCheckoutHost(host: string): boolean {
   if (hostname === "localhost" || hostname === "127.0.0.1") return true;
   if (hostname === "ubertradies.site" || hostname === "www.ubertradies.site") return true;
   if (hostname === "uber-tradies.apps.grok.bot") return true;
-  return hostname.endsWith(".vercel.app");
+  if (
+    hostname === "ubertradies.vercel.app" ||
+    hostname === "ubertradies-pty-ltd.vercel.app" ||
+    hostname === "ubertradies-pty-ltd-tlm7.vercel.app"
+  ) {
+    return true;
+  }
+  if (!hostname.endsWith("-ubertradies-ecd38f1d.vercel.app")) return false;
+  return (
+    hostname.startsWith("ubertradies-") ||
+    hostname.startsWith("ubertradies-pty-ltd-") ||
+    hostname.startsWith("ubertradies-pty-ltd-tlm7-")
+  );
 }
 
 function originFromHost(host: string, proto: string): string | null {

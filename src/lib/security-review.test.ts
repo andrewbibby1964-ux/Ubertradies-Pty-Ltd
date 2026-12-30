@@ -7,6 +7,7 @@ import { toPublicJob } from "./public-jobs.ts";
 import type { Job } from "./types.ts";
 
 const queries = readFileSync(new URL("./queries.ts", import.meta.url), "utf8");
+const ledger = readFileSync(new URL("./credit-ledger.ts", import.meta.url), "utf8");
 const alerts = readFileSync(new URL("./job-alerts.ts", import.meta.url), "utf8");
 const jobsApi = readFileSync(new URL("../app/api/jobs/route.ts", import.meta.url), "utf8");
 const messages = readFileSync(new URL("./job-messages.ts", import.meta.url), "utf8");
@@ -28,6 +29,7 @@ describe("Security review regressions", () => {
     assert.match(alerts, /monthly-lite[\s\S]*interval '31 days'/);
     assert.doesNotMatch(queries, /monthly-lite[\s\S]*interval '12 months'/);
     assert.doesNotMatch(alerts, /monthly-lite[\s\S]*interval '12 months'/);
+    assert.match(ledger, /pack_id <> all\(\$2::text\[\]\)[\s\S]*interval '31 days'/);
   });
 
   it("keeps job posting free and rate-limits repeat posts", () => {
@@ -38,8 +40,11 @@ describe("Security review regressions", () => {
 
   it("rejects attacker-controlled checkout hosts", () => {
     assert.equal(allowedCheckoutHost("ubertradies.site"), true);
+    assert.equal(allowedCheckoutHost("ubertradies-git-cursor-marketplace-94a1b9-ubertradies-ecd38f1d.vercel.app"), true);
     assert.equal(allowedCheckoutHost("evil.example"), false);
+    assert.equal(allowedCheckoutHost("evil.vercel.app"), false);
     assert.equal(allowedCheckoutHost("ubertradies.site.evil.example"), false);
+    assert.equal(allowedCheckoutHost("attacker-ubertradies-ecd38f1d.vercel.app"), false);
     const request = new Request("https://ubertradies.site/api/credits/checkout", {
       headers: { "x-forwarded-host": "evil.example", "x-forwarded-proto": "https" },
     });
