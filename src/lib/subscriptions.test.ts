@@ -1,0 +1,183 @@
+import assert from "node:assert/strict";
+import { createHmac } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { describe, it } from "node:test";
+import { CREDIT_PACKS } from "./credits.ts";
+import {
+  MONTHLY_PLANS,
+  PAYG_BEST_PER_CREDIT,
+  UNUSED_MONTHLY_CREDITS_POLICY,
+  listingExceedsPlanLimits,
+  limitsForPlan,
+  monthlyPlan,
+} from "./subscription-plans.ts";
+import { subscriptionIsCurrentlyActive } from "./subscriptions.ts";
+import { verifyStripeSignature } from "./stripe.ts";
+
+const webhook = readFileSync(new URL("../app/api/stripe/webhook/route.ts", import.meta.url), "utf8");
+const checkout = readFileSync(new URL("../app/api/subscriptions/checkout/route.ts", import.meta.url), "utf8");
+const payments = readFileSync(new URL("../app/payments/page.tsx", import.meta.url), "utf8");
+const dashboard = readFileSync(new URL("../app/dashboard/page.tsx", import.meta.url), "utf8");
+const grow = readFileSync(new URL("../app/grow/page.tsx", import.meta.url), "utf8");
+const how = readFileSync(new URL("../app/how-it-works/page.tsx", import.meta.url), "utf8");
+const queries = readFileSync(new URL("./queries.ts", import.meta.url), "utf8");
+const ledger = readFileSync(new URL("./credit-ledger.ts", import.meta.url), "utf8");
+
+describe("Monthly subscription plans", () => {
+  it("prices each monthly plan below the best pay-as-you-go credit rate", () => {
+    const enterprise = CREDIT_PACKS.find((pack) => pack.id === "enterprise");
+    assert.equal(enterprise?.perCredit, PAYG_BEST_PER_CREDIT);
+    assert.deepEqual(
+      MONTHLY_PLANS.map((plan) => [plan.id, plan.amountExGst, plan.amount, plan.credits, plan.maxTrades, plan.maxRegions]),
+      [
+        ["starter", 49, 53.9, 28, 1, 1],
+        ["pro", 99, 108.9, 64, 2, 3],
+        ["business", 199, 218.9, 140, 5, 8],
+      ],
+    );
+    for (const plan of MONTHLY_PLANS) {
+      assert.ok(plan.perCredit < PAYG_BEST_PER_CREDIT, plan.id);
+    }
+    assert.equal(monthlyPlan("pro")?.badge, "pro");
+    assert.equal(monthlyPlan("pro")?.placementBoost, 1);
+    assert.equal(UNUSED_MONTHLY_CREDITS_POLICY, "expire_at_renewal");
+  });
+
+  it("enforces trade and area limits only while a monthly plan is active", () => {
+    assert.equal(listingExceedsPlanLimits(limitsForPlan("starter"), ["plumbing", "electrical"], ["Sydney"]), "This plan allows 1 trade. Remove extra trades, or upgrade the plan.");
+    assert.equal(listingExceedsPlanLimits(limitsForPlan("starter"), ["plumbing"], ["Sydney", "Newcastle"])?.includes("service area"), true);
+    assert.equal(listingExceedsPlanLimits(limitsForPlan("pro"), ["plumbing", "electrical"], ["Sydney", "Newcastle", "Wollongong"]), null);
+    assert.equal(listingExceedsPlanLimits(limitsForPlan(null), ["plumbing", "electrical", "roofing"], ["Sydney", "Perth"]), null);
+    assert.equal(limitsForPlan("business").badge, "business");
+    assert.equal(limitsForPlan(null, true).placementBoost, 3);
+  });
+
+  it("treats cancelled plans as active only until the paid period ends", () => {
+    const future = new Date(Date.now() + 86400000).toISOString();
+    const past = new Date(Date.now() - 86400000).toISOString();
+    assert.equal(subscriptionIsCurrentlyActive({ status: "active", current_period_end: future }), true);
+    assert.equal(subscriptionIsCurrentlyActive({ status: "past_due", current_period_end: future }), true);
+    assert.equal(subscriptionIsCurrentlyActive({ status: "canceled", current_period_end: future }), false);
+    assert.equal(subscriptionIsCurrentlyActive({ status: "active", current_period_end: past }), false);
+  });
+
+  it("rejects unsigned Stripe webhooks and never trusts a client-sent price", () => {
+    assert.equal(verifyStripeSignature("{}", null), false);
+    const secret = "whsec_test_secret";
+    process.env.STRIPE_WEBHOOK_SECRET = secret;
+    const body = '{"id":"evt_test"}';
+    const timestamp = Math.floor(Date.now() / 1000).toString();
+    const signature = createHmac("sha256", secret).update(`${timestamp}.${body}`).digest("hex");
+    assert.equal(verifyStripeSignature(body, `t=${timestamp},v1=${signature}`), true);
+    assert.equal(verifyStripeSignature(body, `t=${timestamp},v1=deadbeef`), false);
+    assert.match(webhook, /verifyStripeSignature/);
+    assert.match(webhook, /invoice\.paid/);
+    assert.match(webhook, /customer\.subscription\.deleted/);
+    assert.match(checkout, /isMonthlyPlanId\(planId\)/);
+    assert.doesNotMatch(checkout, /body\.amount/);
+    assert.doesNotMatch(checkout, /body\.price/);
+    assert.match(checkout, /user\.is_demo/);
+  });
+
+  it("keeps monthly plans behind tradie sign-in and off public price pages", () => {
+    assert.match(payments, /MonthlyPlans/);
+    assert.match(payments, /canViewTradiePricing/);
+    assert.match(dashboard, /ManagePlanPanel/);
+    assert.doesNotMatch(grow, /\$49|\$99|\$199/);
+    assert.doesNotMatch(how, /\$49|\$99|\$199/);
+    assert.match(queries, /placement_rank desc/);
+    assert.match(queries, /subscription_plan/);
+    assert.match(ledger, /hasActiveMonthlySubscription/);
+    assert.match(ledger, /consumeSubscriptionCredits/);
+  });
+});
+
+describe("Subscription credit grants", () => {
+  it("grants, renews, and expires monthly credits idempotently", async () => {
+    if (process.env.DATABASE_URL || process.env.POSTGRES_URL) {
+      return;
+    }
+    const { sql, sqlOne } = await import("./db.ts");
+    const email = `sub-test-${Date.now()}@example.test`;
+    const user = await sqlOne<{ id: string }>(
+      `insert into users (email, password_hash, name, role, is_demo)
+       values ($1, 'x', 'Sub Test', 'tradie', false)
+       returning id`,
+      [email],
+    );
+    assert.ok(user?.id);
+    const demo = await sqlOne<{ id: string }>(
+      `insert into users (email, password_hash, name, role, is_demo)
+       values ($1, 'x', 'Demo Sub', 'tradie', true)
+       returning id`,
+      [`demo-${email}`],
+    );
+    const { applyLocalSubscriptionState, grantLocalPaidInvoice, expireLapsedSubscription, getActiveSubscription } =
+      await import("./subscriptions.ts");
+    const { getCreditBalance, spendCredits } = await import("./credit-ledger.ts");
+
+    await applyLocalSubscriptionState({
+      userId: user!.id,
+      planId: "starter",
+      status: "active",
+      stripeSubscriptionId: `sub_test_${Date.now()}`,
+      currentPeriodEnd: new Date(Date.now() + 7 * 86400000),
+    });
+    const first = await grantLocalPaidInvoice({
+      userId: user!.id,
+      planId: "starter",
+      invoiceId: `in_test_${Date.now()}`,
+      billingReason: "subscription_create",
+      amountPaid: 5390,
+    });
+    assert.equal(Number(first?.period_credits_remaining), 28);
+    assert.equal(await getCreditBalance(user!.id), 28);
+
+    const invoiceId = (await sqlOne<{ stripe_invoice_id: string }>(
+      `select stripe_invoice_id from subscription_invoice_grants where user_id = $1 order by created_at asc limit 1`,
+      [user!.id],
+    ))!.stripe_invoice_id;
+    await grantLocalPaidInvoice({
+      userId: user!.id,
+      planId: "starter",
+      invoiceId,
+      billingReason: "subscription_create",
+      amountPaid: 5390,
+    });
+    assert.equal(await getCreditBalance(user!.id), 28);
+
+    await spendCredits(sql, {
+      userId: user!.id,
+      credits: 8,
+      reason: "test_spend",
+      referenceType: "test",
+      referenceId: `spend-${user!.id}`,
+    });
+    assert.equal(await getCreditBalance(user!.id), 20);
+
+    await grantLocalPaidInvoice({
+      userId: user!.id,
+      planId: "starter",
+      invoiceId: `in_renew_${Date.now()}`,
+      billingReason: "subscription_cycle",
+      amountPaid: 5390,
+    });
+    assert.equal(await getCreditBalance(user!.id), 28);
+
+    await applyLocalSubscriptionState({
+      userId: user!.id,
+      planId: "starter",
+      status: "canceled",
+      stripeSubscriptionId: (await sqlOne<{ stripe_subscription_id: string }>(
+        `select stripe_subscription_id from tradie_subscriptions where user_id = $1`,
+        [user!.id],
+      ))!.stripe_subscription_id,
+      currentPeriodEnd: new Date(Date.now() - 1000),
+    });
+    await expireLapsedSubscription(user!.id);
+    assert.equal(await getActiveSubscription(user!.id), null);
+    assert.equal(await getCreditBalance(user!.id), 0);
+
+    assert.equal(await getActiveSubscription(demo!.id), null);
+  });
+});

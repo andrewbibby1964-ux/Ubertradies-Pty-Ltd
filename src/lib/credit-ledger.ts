@@ -14,6 +14,7 @@ import { convertAudAmount, type FxTable } from "./fx/convert";
 import { fallbackFxTable } from "./fx/rates";
 import { sql, sqlOne, withTransaction } from "./db";
 import { paymentIntentId, retrieveCheckoutSession, stripeConfigured } from "./stripe";
+import { consumeSubscriptionCredits, hasActiveMonthlySubscription } from "./subscriptions";
 
 export type CreditPurchase = {
   id: string;
@@ -79,7 +80,8 @@ export async function hasPaidCreditPack(userId: string): Promise<boolean> {
      limit 1`,
     [userId, [...LEGACY_LEAD_PACK_IDS]],
   );
-  return Boolean(row);
+  if (row) return true;
+  return hasActiveMonthlySubscription(userId);
 }
 
 export async function hasBusinessAdvertising(userId: string): Promise<boolean> {
@@ -105,7 +107,8 @@ export async function hasLeadCreditPack(userId: string): Promise<boolean> {
      limit 1`,
     [userId, ADVERTISING_PLAN.id, [...YEARLY_LEAD_PACK_IDS], [...LEGACY_LEAD_PACK_IDS]],
   );
-  return Boolean(row);
+  if (row) return true;
+  return hasActiveMonthlySubscription(userId);
 }
 
 export function isLeadCreditPackId(packId: string): boolean {
@@ -268,6 +271,7 @@ export async function spendCredits(
      values ($1, $2, $3, $4, $5)`,
     [input.userId, -input.credits, input.reason, input.referenceType, input.referenceId],
   );
+  await consumeSubscriptionCredits(query, input.userId, input.credits);
   return balance - input.credits;
 }
 
