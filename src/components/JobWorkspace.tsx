@@ -310,7 +310,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           <div>
             <dt className="font-semibold">{t("jobDetailWhen")}</dt>
             <dd className="muted">
-              {job.urgency.replace("_", " ")}
+              {job.urgency === "urgent" ? "Urgent" : job.urgency === "this_week" ? "This week" : "Flexible timing"}
               {job.timezone ? ` · ${job.timezone}` : ""}
             </dd>
           </div>
