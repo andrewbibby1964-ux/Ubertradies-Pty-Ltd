@@ -85,6 +85,9 @@ describe("Monthly subscription plans", () => {
     assert.match(checkout, /expireCheckoutSession/);
     assert.match(checkout, /previousSessionId/);
     assert.match(subscriptionLib, /cancelStripeSubscription/);
+    assert.match(subscriptionLib, /current\.stripe_subscription_id !== invoiceSubscriptionId/);
+    assert.match(subscriptionLib, /A plan checkout is already starting/);
+    assert.match(checkout, /previous plan checkout is still open/);
     assert.match(queries, /planLimitedLocationMatch/);
   });
 

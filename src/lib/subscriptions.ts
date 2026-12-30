@@ -164,17 +164,26 @@ export async function startSubscriptionCheckout(input: {
     }
     let previousSessionId: string | null = null;
     if (open && open.status === "incomplete") {
+      const ageMs = Date.now() - new Date(open.updated_at).getTime();
+      if (!open.stripe_checkout_session_id && Number.isFinite(ageMs) && ageMs < 120_000) {
+        throw new Error("A plan checkout is already starting. Try again in a moment.");
+      }
       previousSessionId = open.stripe_checkout_session_id;
       if (previousSessionId) {
-        await expireCheckoutSession(previousSessionId);
+        const expired = await expireCheckoutSession(previousSessionId);
         const previous = await retrieveCheckoutSession(previousSessionId);
-        if (previous.status !== "expired") {
+        if (previous.status === "complete" || previous.payment_status === "paid") {
+          throw new Error("This monthly plan checkout is already paid. Refresh Manage plan.");
+        }
+        if (!expired || previous.status !== "expired") {
           throw new Error("The previous plan checkout could not be expired. Refresh Manage plan before trying again.");
         }
-      } else if (Date.now() - new Date(open.updated_at).getTime() < 5 * 60 * 1000) {
-        throw new Error("A plan checkout is already being prepared. Please try again shortly.");
+      } else if (Number.isFinite(ageMs) && ageMs < 5 * 60 * 1000) {
+        throw new Error("A plan checkout is already starting. Try again in a moment.");
       }
-      await query(`update tradie_subscriptions set status = 'canceled', updated_at = now() where id = $1`, [open.id]);
+      await query(`update tradie_subscriptions set status = 'canceled', updated_at = now() where id = $1 and status = 'incomplete'`, [
+        open.id,
+      ]);
     }
     const created = (
       await query<TradieSubscription>(
@@ -189,11 +198,18 @@ export async function startSubscriptionCheckout(input: {
   });
 }
 
-export async function attachSubscriptionCheckoutSession(rowId: string, sessionId: string): Promise<void> {
-  await sql(`update tradie_subscriptions set stripe_checkout_session_id = $2, updated_at = now() where id = $1`, [
-    rowId,
-    sessionId,
-  ]);
+export async function attachSubscriptionCheckoutSession(rowId: string, sessionId: string): Promise<boolean> {
+  const updated = await sqlOne<{ id: string }>(
+    `update tradie_subscriptions set stripe_checkout_session_id = $2, updated_at = now()
+     where id = $1 and status = 'incomplete'
+     returning id`,
+    [rowId, sessionId],
+  );
+  return Boolean(updated);
+}
+
+export async function getSubscriptionByCheckoutSession(sessionId: string): Promise<TradieSubscription | null> {
+  return sqlOne<TradieSubscription>(`select * from tradie_subscriptions where stripe_checkout_session_id = $1`, [sessionId]);
 }
 
 export async function cancelIncompleteSubscription(rowId: string): Promise<void> {
@@ -262,7 +278,23 @@ export async function upsertSubscriptionFromStripe(input: {
           ])
         )[0]
       : null;
-    const open = existingByStripe ?? (await getOpenSubscription(input.userId, query));
+    const existingBySession = input.checkoutSessionId
+      ? (
+          await query<TradieSubscription>(`select * from tradie_subscriptions where stripe_checkout_session_id = $1`, [
+            input.checkoutSessionId,
+          ])
+        )[0]
+      : null;
+    const open = existingByStripe ?? existingBySession ?? (await getOpenSubscription(input.userId, query));
+    if (existingBySession && existingBySession.status === "canceled") {
+      const current = await getOpenSubscription(input.userId, query);
+      if (current && current.id !== existingBySession.id) {
+        if (subscriptionIsCurrentlyActive(current) || current.status === "incomplete") {
+          await cancelStripeSubscription(input.subscription.id);
+          return current;
+        }
+      }
+    }
     if (
       open &&
       open.stripe_subscription_id &&
@@ -350,6 +382,10 @@ export async function grantPaidSubscriptionInvoice(invoice: StripeInvoice): Prom
     await lockUser(query, userId);
     const current = (await query<TradieSubscription>(`select * from tradie_subscriptions where id = $1 for update`, [row.id]))[0];
     if (!current) return null;
+    const invoiceSubscriptionId = stripeObjectId(invoice.subscription);
+    if (!invoiceSubscriptionId || current.stripe_subscription_id !== invoiceSubscriptionId) {
+      return current;
+    }
     const existing = (
       await query<{ id: string }>(`select id from subscription_invoice_grants where stripe_invoice_id = $1`, [invoice.id])
     )[0];

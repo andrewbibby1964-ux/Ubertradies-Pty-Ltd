@@ -247,12 +247,18 @@ function randomLetters(length: number): string {
   return Array.from(bytes, (byte) => alphabet[byte % alphabet.length]).join("");
 }
 
-export async function expireCheckoutSession(sessionId: string): Promise<void> {
-  if (!/^cs_[A-Za-z0-9_]+$/.test(sessionId)) return;
+export async function expireCheckoutSession(sessionId: string): Promise<boolean> {
+  if (!/^cs_[A-Za-z0-9_]+$/.test(sessionId)) return false;
   try {
     await stripeRequest<StripeSession>(`/checkout/sessions/${sessionId}/expire`, new URLSearchParams());
+    return true;
   } catch {
-    // An already expired or completed session cannot be reused.
+    try {
+      const session = await retrieveCheckoutSession(sessionId);
+      return session.status !== "open";
+    } catch {
+      return false;
+    }
   }
 }
 

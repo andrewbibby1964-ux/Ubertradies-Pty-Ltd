@@ -60,9 +60,13 @@ export async function POST(request: Request) {
           return jsonError("This monthly plan checkout is already paid. Refresh Manage plan.", 409);
         }
       } catch {
-        // Expire the previous session below if Stripe can no longer open it.
+        // Confirm below that the previous session can no longer be paid.
       }
-      await expireCheckoutSession(previousSessionId);
+      const expired = await expireCheckoutSession(previousSessionId);
+      if (!expired) {
+        await cancelIncompleteSubscription(checkoutRow.id);
+        return jsonError("The previous plan checkout is still open. Finish or wait for it to expire.", 409);
+      }
     }
 
     const priceId = stripePriceIdForPlan(plan);
@@ -87,7 +91,11 @@ export async function POST(request: Request) {
         await cancelIncompleteSubscription(checkoutRow.id);
         return jsonError("Stripe did not return a checkout link.", 502);
       }
-      await attachSubscriptionCheckoutSession(checkoutRow.id, session.id);
+      const attached = await attachSubscriptionCheckoutSession(checkoutRow.id, session.id);
+      if (!attached) {
+        await expireCheckoutSession(session.id);
+        return jsonError("This plan checkout was replaced. Start again.", 409);
+      }
       return jsonOk({ url: session.url, planId: plan.id });
     } catch {
       await cancelIncompleteSubscription(checkoutRow.id);
