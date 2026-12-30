@@ -164,3 +164,16 @@ export function coveredRegions(regions: readonly string[], limits: PlanLimits): 
   if (limits.maxRegions == null) return [...regions];
   return regions.slice(0, limits.maxRegions);
 }
+
+export function planLimitedLocationMatch(
+  limits: PlanLimits,
+  covered: readonly string[],
+  job: { region?: string | null; country?: string | null },
+): boolean | null {
+  if (limits.maxRegions == null) return null;
+  const jobRegion = (job.region ?? "").trim();
+  const jobCountry = (job.country ?? "").trim();
+  if (jobRegion && covered.includes(jobRegion)) return true;
+  if (jobCountry && covered.includes(jobCountry)) return true;
+  return false;
+}

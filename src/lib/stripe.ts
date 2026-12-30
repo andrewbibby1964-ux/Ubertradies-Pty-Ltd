@@ -270,6 +270,20 @@ export async function retrieveSubscription(subscriptionId: string): Promise<Stri
   return stripeRequest<StripeSubscription>(`/subscriptions/${subscriptionId}`);
 }
 
+export async function cancelStripeSubscription(subscriptionId: string): Promise<void> {
+  if (!/^sub_[A-Za-z0-9]+$/.test(subscriptionId)) return;
+  const key = stripeSecretKey();
+  if (!key.startsWith("sk_") && !key.startsWith("rk_")) return;
+  try {
+    await fetch(`${STRIPE_API}/subscriptions/${subscriptionId}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${key}` },
+    });
+  } catch {
+    // A missing or already cancelled subscription cannot create a second local plan.
+  }
+}
+
 export async function retrieveInvoice(invoiceId: string): Promise<StripeInvoice> {
   if (!/^in_[A-Za-z0-9]+$/.test(invoiceId)) {
     throw new Error("Invalid invoice.");

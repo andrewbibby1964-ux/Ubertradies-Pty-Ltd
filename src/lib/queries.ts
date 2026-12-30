@@ -3,7 +3,7 @@ import { hasLeadCreditPack } from "./credit-ledger";
 import { sql, sqlOne } from "./db";
 import { coversJobLocation } from "./geo";
 import { resolveQuickSearchLocation } from "./home-quick-search";
-import { coveredRegions, coveredTrades, limitsForPlan } from "./subscription-plans";
+import { coveredRegions, coveredTrades, limitsForPlan, planLimitedLocationMatch } from "./subscription-plans";
 import { getActiveSubscription } from "./subscriptions";
 import type {
   ClientProfile,
@@ -814,6 +814,8 @@ export async function tradieMatchesJob(tradieProfileId: string, job: Job): Promi
   const trades = coveredTrades(Array.isArray(row.trades) ? row.trades : [], limits);
   if (!trades.includes(job.trade_slug)) return false;
   const regions = coveredRegions(Array.isArray(row.regions) ? row.regions : [], limits);
+  const limitedMatch = planLimitedLocationMatch(limits, regions, { region: job.region, country: job.country });
+  if (limitedMatch != null) return limitedMatch;
   return coversJobLocation(
     {
       country: row.country,

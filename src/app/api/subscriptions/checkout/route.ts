@@ -8,6 +8,8 @@ import {
 import {
   appOrigin,
   createSubscriptionCheckoutSession,
+  expireCheckoutSession,
+  retrieveCheckoutSession,
   stripeConfigured,
   stripeUnavailableMessage,
 } from "@/lib/stripe";
@@ -17,6 +19,7 @@ import {
   cancelIncompleteSubscription,
   startSubscriptionCheckout,
   stripeCustomerIdForUser,
+  syncSubscriptionCheckoutSession,
 } from "@/lib/subscriptions";
 import { jsonError, jsonOk } from "@/lib/validate";
 
@@ -39,10 +42,27 @@ export async function POST(request: Request) {
     if (!plan) return jsonError("Choose a monthly plan.");
 
     let checkoutRow;
+    let previousSessionId: string | null = null;
     try {
-      checkoutRow = await startSubscriptionCheckout({ userId: user.id, planId });
+      const started = await startSubscriptionCheckout({ userId: user.id, planId });
+      checkoutRow = started.row;
+      previousSessionId = started.previousSessionId;
     } catch (error) {
       return jsonError(error instanceof Error ? error.message : "Could not start plan checkout.", 409);
+    }
+
+    if (previousSessionId) {
+      try {
+        const previous = await retrieveCheckoutSession(previousSessionId);
+        if (previous.status === "complete" || previous.payment_status === "paid") {
+          await syncSubscriptionCheckoutSession(previous.id, user.id);
+          await cancelIncompleteSubscription(checkoutRow.id);
+          return jsonError("This monthly plan checkout is already paid. Refresh Manage plan.", 409);
+        }
+      } catch {
+        // Expire the previous session below if Stripe can no longer open it.
+      }
+      await expireCheckoutSession(previousSessionId);
     }
 
     const priceId = stripePriceIdForPlan(plan);

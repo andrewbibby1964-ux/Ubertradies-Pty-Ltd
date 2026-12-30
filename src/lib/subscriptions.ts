@@ -9,6 +9,7 @@ import {
   type PlanLimits,
 } from "./subscription-plans";
 import {
+  cancelStripeSubscription,
   retrieveCheckoutSession,
   retrieveInvoice,
   retrieveSubscription,
@@ -150,7 +151,7 @@ export async function planLimitsForUser(userId: string, unlimitedPack = false): 
 export async function startSubscriptionCheckout(input: {
   userId: string;
   planId: MonthlyPlanId;
-}): Promise<TradieSubscription> {
+}): Promise<{ row: TradieSubscription; previousSessionId: string | null }> {
   return withTransaction(async (query) => {
     await lockUser(query, input.userId);
     const user = (await query<{ is_demo: boolean; role: string }>(`select is_demo, role from users where id = $1`, [input.userId]))[0];
@@ -160,7 +161,9 @@ export async function startSubscriptionCheckout(input: {
     if (open && subscriptionIsCurrentlyActive(open)) {
       throw new Error("You already have an active monthly plan. Use Manage plan to change or cancel it.");
     }
+    let previousSessionId: string | null = null;
     if (open && open.status === "incomplete") {
+      previousSessionId = open.stripe_checkout_session_id;
       await query(`update tradie_subscriptions set status = 'canceled', updated_at = now() where id = $1`, [open.id]);
     }
     const created = (
@@ -172,7 +175,7 @@ export async function startSubscriptionCheckout(input: {
       )
     )[0];
     if (!created) throw new Error("Could not start plan checkout.");
-    return created;
+    return { row: created, previousSessionId };
   });
 }
 
@@ -250,6 +253,15 @@ export async function upsertSubscriptionFromStripe(input: {
         )[0]
       : null;
     const open = existingByStripe ?? (await getOpenSubscription(input.userId, query));
+    if (
+      open &&
+      open.stripe_subscription_id &&
+      open.stripe_subscription_id !== input.subscription.id &&
+      subscriptionIsCurrentlyActive(open)
+    ) {
+      await cancelStripeSubscription(input.subscription.id);
+      return open;
+    }
     const status = input.subscription.status;
     if (open) {
       await query(

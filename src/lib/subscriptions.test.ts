@@ -10,12 +10,14 @@ import {
   listingExceedsPlanLimits,
   limitsForPlan,
   monthlyPlan,
+  planLimitedLocationMatch,
 } from "./subscription-plans.ts";
 import { subscriptionIsCurrentlyActive } from "./subscriptions.ts";
 import { verifyStripeSignature } from "./stripe.ts";
 
 const webhook = readFileSync(new URL("../app/api/stripe/webhook/route.ts", import.meta.url), "utf8");
 const checkout = readFileSync(new URL("../app/api/subscriptions/checkout/route.ts", import.meta.url), "utf8");
+const subscriptionLib = readFileSync(new URL("./subscriptions.ts", import.meta.url), "utf8");
 const payments = readFileSync(new URL("../app/payments/page.tsx", import.meta.url), "utf8");
 const dashboard = readFileSync(new URL("../app/dashboard/page.tsx", import.meta.url), "utf8");
 const grow = readFileSync(new URL("../app/grow/page.tsx", import.meta.url), "utf8");
@@ -50,6 +52,9 @@ describe("Monthly subscription plans", () => {
     assert.equal(listingExceedsPlanLimits(limitsForPlan(null), ["plumbing", "electrical", "roofing"], ["Sydney", "Perth"]), null);
     assert.equal(limitsForPlan("business").badge, "business");
     assert.equal(limitsForPlan(null, true).placementBoost, 3);
+    assert.equal(planLimitedLocationMatch(limitsForPlan("starter"), ["Sydney"], { region: "Perth", country: "Australia" }), false);
+    assert.equal(planLimitedLocationMatch(limitsForPlan("starter"), ["Sydney"], { region: "Sydney", country: "Australia" }), true);
+    assert.equal(planLimitedLocationMatch(limitsForPlan(null), ["Sydney"], { region: "Perth", country: "Australia" }), null);
   });
 
   it("treats cancelled plans as active only until the paid period ends", () => {
@@ -77,6 +82,10 @@ describe("Monthly subscription plans", () => {
     assert.doesNotMatch(checkout, /body\.amount/);
     assert.doesNotMatch(checkout, /body\.price/);
     assert.match(checkout, /user\.is_demo/);
+    assert.match(checkout, /expireCheckoutSession/);
+    assert.match(checkout, /previousSessionId/);
+    assert.match(subscriptionLib, /cancelStripeSubscription/);
+    assert.match(queries, /planLimitedLocationMatch/);
   });
 
   it("keeps monthly plans behind tradie sign-in and off public price pages", () => {
