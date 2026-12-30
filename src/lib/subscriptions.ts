@@ -10,6 +10,7 @@ import {
 } from "./subscription-plans";
 import {
   cancelStripeSubscription,
+  expireCheckoutSession,
   retrieveCheckoutSession,
   retrieveInvoice,
   retrieveSubscription,
@@ -164,6 +165,15 @@ export async function startSubscriptionCheckout(input: {
     let previousSessionId: string | null = null;
     if (open && open.status === "incomplete") {
       previousSessionId = open.stripe_checkout_session_id;
+      if (previousSessionId) {
+        await expireCheckoutSession(previousSessionId);
+        const previous = await retrieveCheckoutSession(previousSessionId);
+        if (previous.status !== "expired") {
+          throw new Error("The previous plan checkout could not be expired. Refresh Manage plan before trying again.");
+        }
+      } else if (Date.now() - new Date(open.updated_at).getTime() < 5 * 60 * 1000) {
+        throw new Error("A plan checkout is already being prepared. Please try again shortly.");
+      }
       await query(`update tradie_subscriptions set status = 'canceled', updated_at = now() where id = $1`, [open.id]);
     }
     const created = (
