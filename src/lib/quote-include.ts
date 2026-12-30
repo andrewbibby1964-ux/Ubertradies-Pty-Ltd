@@ -45,3 +45,24 @@ export function cleanIsoDate(value: unknown): string | null {
   if (date.toISOString().slice(0, 10) !== trimmed) return null;
   return trimmed;
 }
+
+function isoFromDate(value: Date): string {
+  if (value.getUTCHours() === 0 && value.getUTCMinutes() === 0 && value.getUTCSeconds() === 0) {
+    return value.toISOString().slice(0, 10);
+  }
+  const year = value.getFullYear();
+  const month = String(value.getMonth() + 1).padStart(2, "0");
+  const day = String(value.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+export function formatQuoteDate(value: unknown): string | null {
+  if (value instanceof Date && !Number.isNaN(value.getTime())) return isoFromDate(value);
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  const iso = cleanIsoDate(trimmed.slice(0, 10));
+  if (iso && (trimmed.length === 10 || trimmed[10] === "T" || trimmed[10] === " ")) return iso;
+  const parsed = new Date(trimmed);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return isoFromDate(parsed);
+}

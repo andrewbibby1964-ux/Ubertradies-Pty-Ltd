@@ -13,7 +13,7 @@ import { jobNeedsHbcf } from "@/lib/credentials";
 import { quoteNeedsStagePayments } from "@/lib/quote-documents";
 import { formatDateTime, moneyForRegion, moneyRange, stars } from "@/lib/format";
 import { customerFirstName } from "@/lib/customer-name";
-import { QUOTE_INCLUDE_LABELS, quoteIncludeFromJob } from "@/lib/quote-include";
+import { formatQuoteDate, QUOTE_INCLUDE_LABELS, quoteIncludeFromJob } from "@/lib/quote-include";
 import type { Job, JobDocument, Message, Quote, Review, TradieProfile } from "@/lib/types";
 import { JobPhotoGalleryPrivate } from "@/components/JobPhotoGalleryPrivate";
 import { trackMarketplaceEvent } from "@/lib/analytics";
@@ -487,7 +487,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
               <ul className="mt-2 text-sm grid gap-1">
                 {quote.available_on ? (
                   <li>
-                    {t("quoteCompareAvailability")}: {String(quote.available_on).slice(0, 10)}
+                    {t("quoteCompareAvailability")}: {formatQuoteDate(quote.available_on) || String(quote.available_on)}
                   </li>
                 ) : null}
                 {quote.extra_fees != null && quote.extra_fees !== "" ? (

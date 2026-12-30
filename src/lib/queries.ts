@@ -482,7 +482,7 @@ export async function listJobsForTradie(tradieProfileId: string): Promise<Job[]>
 
 export async function listQuotesForJob(jobId: string): Promise<Quote[]> {
   const rows = await sql<Quote>(
-    `select q.*, p.business_name, p.verification_status, ${LIVE_RATING_AVG} as rating_avg, p.user_id as tradie_user_id,
+    `select q.*, q.available_on::text as available_on, p.business_name, p.verification_status, ${LIVE_RATING_AVG} as rating_avg, p.user_id as tradie_user_id,
             p.abn, p.licence_type, p.licence_number, p.public_liability_insurer, p.public_liability_policy,
             p.hbcf_provider, p.hbcf_policy, p.qualification_name, p.qualification_number, p.qualification_institution,
             p.professional_indemnity_insurer, p.professional_indemnity_policy, p.legal_name,

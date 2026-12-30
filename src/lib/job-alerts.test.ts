@@ -5,6 +5,7 @@ import {
   normalizeJobAlertChannel,
   normalizeJobAlertEmail,
   normalizeJobAlertRadius,
+  resolveJobAlertPreference,
 } from "./job-alerts.ts";
 import { distanceKm, coordsForPlace } from "./region-coords.ts";
 
@@ -84,5 +85,9 @@ describe("Job area alerts", () => {
     assert.equal(normalizeJobAlertEmail(undefined), true);
     assert.equal(normalizeJobAlertEmail(false), false);
     assert.equal(normalizeJobAlertEmail("off"), false);
+    assert.deepEqual(resolveJobAlertPreference("off", true), { channel: "off", email: false });
+    assert.deepEqual(resolveJobAlertPreference("sms", true), { channel: "both", email: true });
+    assert.deepEqual(resolveJobAlertPreference("sms", false), { channel: "sms", email: false });
+    assert.deepEqual(resolveJobAlertPreference("email", false), { channel: "off", email: false });
   });
 });

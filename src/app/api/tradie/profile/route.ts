@@ -5,7 +5,7 @@ import { isValidAbn, looksLikeAbn } from "@/lib/legal-identity";
 import { isSupportedCountry, isWorkMode, normalizeCountry } from "@/lib/geo";
 import { withTransaction } from "@/lib/db";
 import { getTradieByUserId } from "@/lib/queries";
-import { normalizeJobAlertChannel, normalizeJobAlertEmail, normalizeJobAlertRadius } from "@/lib/job-alerts";
+import { normalizeJobAlertRadius, resolveJobAlertPreference } from "@/lib/job-alerts";
 import { persistLeadDeliveryPreference, validateLeadDeliveryChoice } from "@/lib/lead-delivery";
 import { requirePrivacyConsent } from "@/lib/privacy-consent";
 import { cleanBusinessName, cleanMultiline, cleanText, cleanWebsite, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
@@ -106,17 +106,9 @@ export async function PUT(request: Request) {
     const foodRegistrationNumber = cleanText(body.foodRegistrationNumber, 80) || null;
     const workersCompInsurer = cleanText(body.workersCompInsurer, 80) || null;
     const workersCompPolicy = cleanText(body.workersCompPolicy, 80) || null;
-    const jobAlertEmail = normalizeJobAlertEmail(body.jobAlertEmail, true);
-    let jobAlertChannel = normalizeJobAlertChannel(body.jobAlertChannel);
-    if (!jobAlertEmail && (jobAlertChannel === "email" || jobAlertChannel === "both")) {
-      jobAlertChannel = jobAlertChannel === "both" ? "sms" : "off";
-    }
-    if (jobAlertEmail && jobAlertChannel === "sms") {
-      jobAlertChannel = "both";
-    }
-    if (jobAlertEmail && jobAlertChannel === "off") {
-      jobAlertChannel = "email";
-    }
+    const jobAlertPreference = resolveJobAlertPreference(body.jobAlertChannel, body.jobAlertEmail);
+    const jobAlertChannel = jobAlertPreference.channel;
+    const jobAlertEmail = jobAlertPreference.email;
     const jobAlertRadiusKm = normalizeJobAlertRadius(body.jobAlertRadiusKm);
     const delivery = validateLeadDeliveryChoice({
       channel: body.leadDeliveryChannel ?? user.lead_delivery_channel ?? "email",

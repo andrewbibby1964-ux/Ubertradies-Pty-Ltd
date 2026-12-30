@@ -6,6 +6,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { pageMetadata } from "@/lib/seo";
 import { moneyForRegion } from "@/lib/format";
 import { canAccessJob, getJob, getTradieByUserId, listQuotesForJob } from "@/lib/queries";
+import { formatQuoteDate } from "@/lib/quote-include";
 import { isUuid } from "@/lib/validate";
 
 export async function generateMetadata({
@@ -67,7 +68,7 @@ export default async function QuoteFormPage({
         </p>
         <p className="text-2xl">{moneyForRegion(quote.price, job.region)}</p>
         <p className="muted">{quote.timeframe}</p>
-        {quote.available_on ? <p>Available from {String(quote.available_on).slice(0, 10)}</p> : null}
+        {formatQuoteDate(quote.available_on) ? <p>Available from {formatQuoteDate(quote.available_on)}</p> : null}
         {quote.extra_fees != null && quote.extra_fees !== "" ? (
           <p>
             Extra fees: {moneyForRegion(quote.extra_fees, job.region)}

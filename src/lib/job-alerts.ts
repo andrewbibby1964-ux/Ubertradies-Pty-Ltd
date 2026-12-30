@@ -41,6 +41,19 @@ export function normalizeJobAlertEmail(value: unknown, fallback = true): boolean
   return fallback;
 }
 
+export function resolveJobAlertPreference(
+  channelValue: unknown,
+  emailValue: unknown,
+): { channel: JobAlertChannel; email: boolean } {
+  const channel = normalizeJobAlertChannel(channelValue);
+  const email = normalizeJobAlertEmail(emailValue, channel === "email" || channel === "both");
+  if (channel === "off") return { channel: "off", email: false };
+  if (!email && channel === "email") return { channel: "off", email: false };
+  if (!email && channel === "both") return { channel: "sms", email: false };
+  if (email && channel === "sms") return { channel: "both", email: true };
+  return { channel, email };
+}
+
 export function jobMatchesWorkArea(input: {
   jobRegion: string;
   jobSuburb?: string | null;
