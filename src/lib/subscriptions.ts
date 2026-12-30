@@ -260,7 +260,7 @@ export async function upsertSubscriptionFromStripe(input: {
       subscriptionIsCurrentlyActive(open)
     ) {
       await cancelStripeSubscription(input.subscription.id);
-      return open;
+      return null;
     }
     const status = input.subscription.status;
     if (open) {
