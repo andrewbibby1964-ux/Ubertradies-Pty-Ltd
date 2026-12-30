@@ -29,6 +29,8 @@ describe("Transparency and category pages", () => {
       operatorReviewed: false,
     });
     assert.equal(verificationBadgeState({ abn: "123", verificationStatus: "Unverified" }).abnFormatChecked, false);
+    assert.equal(verificationBadgeState({ licenceNumber: "N/A" }).licenceDetailsSupplied, false);
+    assert.equal(verificationBadgeState({ licenceNumber: "not applicable" }).licenceDetailsSupplied, false);
     assert.match(verification, /badgeAbnExplain/);
     assert.match(verification, /badgeLicenceExplain/);
     assert.doesNotMatch(verification, /ABN verified/i);
