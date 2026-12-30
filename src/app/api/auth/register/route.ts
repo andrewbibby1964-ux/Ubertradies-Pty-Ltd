@@ -1,3 +1,4 @@
+import { createHash, randomBytes } from "node:crypto";
 import { createSession, findUserByEmail, hashPassword, publicUser, resolveSessionViewer } from "@/lib/auth";
 import { sqlOne } from "@/lib/db";
 import { countryForRegion, isValidJobLocation, timezoneForRegion } from "@/lib/constants";
@@ -54,9 +55,17 @@ export async function POST(request: Request) {
 
     const viewer = await resolveSessionViewer(request);
     const passwordHash = await hashPassword(password);
+    const cookieDevice = request.headers
+      .get("cookie")
+      ?.split(";")
+      .map((part) => part.trim())
+      .find((part) => part.startsWith("ut_did="))
+      ?.slice("ut_did=".length);
+    const deviceId = cookieDevice && /^[a-f0-9]{32}$/.test(cookieDevice) ? cookieDevice : randomBytes(16).toString("hex");
+    const device = createHash("sha256").update(deviceId).digest("hex");
     const user = await sqlOne<User>(
-      `insert into users (email, password_hash, name, role, phone, suburb, region, country, timezone, locale, client_type, identity_sub, privacy_accepted_at, lead_delivery_channel)
-       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+      `insert into users (email, password_hash, name, role, phone, suburb, region, country, timezone, locale, client_type, identity_sub, privacy_accepted_at, lead_delivery_channel, signup_ip, signup_device)
+       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)
        returning id, email, name, role, phone, suburb, region, country, timezone, locale, client_type, is_demo, lead_delivery_channel`,
       [
         email,
@@ -73,6 +82,8 @@ export async function POST(request: Request) {
         viewer?.sub ?? null,
         consent.privacyAcceptedAt,
         delivery.channel,
+        ip,
+        device,
       ],
     );
     if (!user) return jsonError("Could not create account", 500);
@@ -86,7 +97,12 @@ export async function POST(request: Request) {
       code: typeof body.referralCode === "string" ? body.referralCode : typeof body.ref === "string" ? body.ref : null,
     }).catch(() => undefined);
     await createSession(user.id, request);
-    return jsonOk({ user: publicUser(user), privacyAcceptedAt: consent.privacyAcceptedAt }, 201);
+    const response = jsonOk({ user: publicUser(user), privacyAcceptedAt: consent.privacyAcceptedAt }, 201);
+    response.headers.append(
+      "set-cookie",
+      `ut_did=${deviceId}; Path=/; Max-Age=31536000; SameSite=Lax; Secure; HttpOnly`,
+    );
+    return response;
   } catch (error) {
     return handleApiError(error);
   }

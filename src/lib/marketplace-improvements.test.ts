@@ -66,7 +66,8 @@ describe("marketplace improvements", () => {
     assert.equal(isReferralCode("bad"), false);
     assert.match(invitePath("ABCD1234", "tradie"), /role=provider/);
     assert.match(invitePath("ABCD1234", "partner"), /partner=1/);
-    assert.match(REFERRAL_ACTIVE_TRIGGER, /accepted/);
+    assert.match(REFERRAL_ACTIVE_TRIGGER, /valid ABN/);
+    assert.match(REFERRAL_ACTIVE_TRIGGER, /completed live job/);
   });
 
   it("publishes crawlable language URLs and hreflang for key pages", () => {

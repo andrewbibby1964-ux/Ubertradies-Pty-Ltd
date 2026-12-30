@@ -2,13 +2,13 @@ import { withRole, readJson } from "@/lib/api";
 import { isActiveRegion, isTradeSlug } from "@/lib/constants";
 import { sql, sqlOne } from "@/lib/db";
 import { getTradieByUserId } from "@/lib/queries";
-import { cleanText, jsonError, jsonOk } from "@/lib/validate";
+import { cleanBusinessName, cleanText, jsonError, jsonOk } from "@/lib/validate";
 
 export async function POST(request: Request) {
   return withRole(["tradie"], async (user) => {
     const body = await readJson(request);
     if (!body) return jsonError("Invalid request");
-    const businessName = cleanText(body.businessName, 120);
+    const businessName = cleanBusinessName(body.businessName, 80);
     const trade = typeof body.trade === "string" && isTradeSlug(body.trade) ? body.trade : "";
     const region = typeof body.region === "string" && isActiveRegion(body.region.trim()) ? body.region.trim() : "";
     const suburb = cleanText(body.suburb, 80) || null;

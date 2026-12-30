@@ -16,6 +16,7 @@ import { formatDate, moneyForRegion, rateRange, stars } from "@/lib/format";
 import { publicWebsiteHref } from "@/lib/photos";
 import { getTradieById, listReviewsForTradie, listTradiePhotos } from "@/lib/queries";
 import { pageMetadata, truncateDescription } from "@/lib/seo";
+import { cleanBusinessName } from "@/lib/validate";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
@@ -30,10 +31,11 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   }
   const trades = tradie.trades.map(tradeName).join(", ");
   const regions = tradie.regions.slice(0, 3).join(", ");
+  const safeName = cleanBusinessName(tradie.business_name, 80) || "Provider";
   return pageMetadata({
-    title: tradie.business_name,
+    title: safeName,
     description: truncateDescription(
-      `${tradie.business_name} offers ${trades || "lawful work"} in ${regions || "listed markets"} on Uber Tradies. ${tradie.bio}`,
+      `${safeName} offers ${trades || "lawful work"} in ${regions || "listed markets"} on Uber Tradies. ${tradie.bio}`,
     ),
     path: `/tradies/${tradie.id}`,
   });

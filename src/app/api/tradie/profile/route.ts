@@ -8,7 +8,7 @@ import { getTradieByUserId } from "@/lib/queries";
 import { normalizeJobAlertChannel, normalizeJobAlertRadius } from "@/lib/job-alerts";
 import { persistLeadDeliveryPreference, validateLeadDeliveryChoice } from "@/lib/lead-delivery";
 import { requirePrivacyConsent } from "@/lib/privacy-consent";
-import { cleanMultiline, cleanText, cleanWebsite, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
+import { cleanBusinessName, cleanMultiline, cleanText, cleanWebsite, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
 
 export async function GET() {
   return withRole(["tradie"], async (user) => {
@@ -22,7 +22,7 @@ export async function PUT(request: Request) {
     const body = await readJson(request);
     if (!body) return jsonError("Invalid request");
 
-    const businessName = cleanText(body.businessName, 120);
+    const businessName = cleanBusinessName(body.businessName, 80);
     const bio = cleanMultiline(body.bio, 4000);
     const trades = Array.isArray(body.trades)
       ? [...new Set(body.trades.filter((t): t is string => typeof t === "string" && isTradeSlug(t)))]

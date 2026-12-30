@@ -534,8 +534,13 @@ export async function getReviewForJob(jobId: string): Promise<Review | null> {
 export async function listReviewsForTradie(tradieId: string): Promise<Review[]> {
   return sql<Review>(
     `select r.*, u.name as customer_name
-     from reviews r join users u on u.id = r.customer_id
+     from reviews r
+     join users u on u.id = r.customer_id
+     join jobs j on j.id = r.job_id
      where r.tradie_id = $1
+       and u.is_demo = false
+       and j.is_sample = false
+       and u.email not ilike '%@ubertradies.example'
      order by r.created_at desc
      limit 20`,
     [tradieId],

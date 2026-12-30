@@ -9,6 +9,9 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     const job = await getJob(id);
     if (!job) return jsonError("Job not found", 404);
     if (job.customer_id !== user.id) return jsonError("You cannot review this job", 403);
+    if (user.is_demo || job.is_sample) {
+      return jsonError("Demo and sample jobs cannot leave public reviews.", 403);
+    }
     if (job.status !== "Completed" || !job.booked_quote_id) {
       return jsonError("Reviews are available after the job is completed.");
     }
@@ -30,9 +33,25 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
       );
       await query(
         `update tradie_profiles set
-           review_count = review_count + 1,
+           review_count = (
+             select count(*)::int
+             from reviews r
+             join users u on u.id = r.customer_id
+             join jobs j on j.id = r.job_id
+             where r.tradie_id = $1
+               and u.is_demo = false
+               and j.is_sample = false
+               and u.email not ilike '%@ubertradies.example'
+           ),
            rating_avg = (
-             select round(avg(rating)::numeric, 2) from reviews where tradie_id = $1
+             select coalesce(round(avg(r.rating)::numeric, 2), 0)
+             from reviews r
+             join users u on u.id = r.customer_id
+             join jobs j on j.id = r.job_id
+             where r.tradie_id = $1
+               and u.is_demo = false
+               and j.is_sample = false
+               and u.email not ilike '%@ubertradies.example'
            ),
            updated_at = now()
          where id = $1`,

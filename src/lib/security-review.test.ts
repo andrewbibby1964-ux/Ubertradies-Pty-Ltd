@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { allowedCheckoutHost, appOrigin } from "./stripe.ts";
 import { escapeXml, tradieBadgeSvg } from "./tradie-badge.ts";
+import { serializeJsonLd } from "./json-ld.ts";
+import { cleanBusinessName } from "./validate.ts";
 import { toPublicJob } from "./public-jobs.ts";
 import type { Job } from "./types.ts";
 
@@ -10,6 +12,11 @@ const queries = readFileSync(new URL("./queries.ts", import.meta.url), "utf8");
 const ledger = readFileSync(new URL("./credit-ledger.ts", import.meta.url), "utf8");
 const alerts = readFileSync(new URL("./job-alerts.ts", import.meta.url), "utf8");
 const jobsApi = readFileSync(new URL("../app/api/jobs/route.ts", import.meta.url), "utf8");
+const reviewsApi = readFileSync(new URL("../app/api/jobs/[id]/reviews/route.ts", import.meta.url), "utf8");
+const acceptApi = readFileSync(new URL("../app/api/jobs/[id]/accept/route.ts", import.meta.url), "utf8");
+const jsonLd = readFileSync(new URL("../components/JsonLd.tsx", import.meta.url), "utf8");
+const referrals = readFileSync(new URL("./invite-referrals.ts", import.meta.url), "utf8");
+const migration = readFileSync(new URL("../../migrations/047_marketplace_improvements.sql", import.meta.url), "utf8");
 const messages = readFileSync(new URL("./job-messages.ts", import.meta.url), "utf8");
 const openJob = readFileSync(new URL("../app/api/jobs/open/[id]/route.ts", import.meta.url), "utf8");
 
@@ -17,6 +24,32 @@ describe("Security review regressions", () => {
   it("escapes provider business names in public badge markup", () => {
     assert.equal(escapeXml(`A&B <script> "x"`), "A&amp;B &lt;script&gt; &quot;x&quot;");
     assert.doesNotMatch(tradieBadgeSvg(`"><script>alert(1)</script>`), /<script>/);
+    assert.equal(cleanBusinessName(`<script>alert(1)</script>Harbour`), "alert(1) Harbour");
+    assert.equal(serializeJsonLd({ name: "</script><script>alert(1)</script>" }).includes("<"), false);
+    assert.match(jsonLd, /serializeJsonLd/);
+  });
+
+  it("keeps demo reviews and quote acceptance off live provider stats", () => {
+    assert.match(reviewsApi, /Demo and sample jobs cannot leave public reviews/);
+    assert.match(reviewsApi, /u\.is_demo = false/);
+    assert.match(acceptApi, /Demo accounts cannot accept quotes on live jobs/);
+    assert.match(queries, /j\.is_sample = false/);
+  });
+
+  it("caps paid job-alert SMS and requires a verified customer phone", () => {
+    assert.match(alerts, /JOB_ALERT_SMS_PER_JOB/);
+    assert.match(alerts, /JOB_ALERT_SMS_PER_DAY/);
+    assert.match(alerts, /Compliance Checked/);
+    assert.match(alerts, /customerMayTriggerSms/);
+    assert.match(jobsApi, /job-post-ip:/);
+  });
+
+  it("awards tradie referral credits only once after verification", () => {
+    assert.match(referrals, /isValidAbn/);
+    assert.match(referrals, /signup_ip/);
+    assert.match(referrals, /signup_device/);
+    assert.match(referrals, /on conflict \(referred_user_id\) do nothing/);
+    assert.match(migration, /unique \(referred_user_id\)/);
   });
 
   it("keeps demo customer jobs inside demo accounts", () => {

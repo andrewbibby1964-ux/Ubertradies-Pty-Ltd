@@ -12,6 +12,9 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     const job = await getJob(id);
     if (!job) return jsonError("Job not found", 404);
     if (job.customer_id !== user.id) return jsonError("You cannot book this job", 403);
+    if (!job.is_sample && user.is_demo) {
+      return jsonError("Demo accounts cannot accept quotes on live jobs.", 403);
+    }
     if (job.status !== "Open" && job.status !== "Quoted") {
       return jsonError("This job is already booked.");
     }

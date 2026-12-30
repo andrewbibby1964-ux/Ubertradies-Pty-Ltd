@@ -25,7 +25,7 @@ export function tradieBadgeHtml(tradieId: string, businessName: string): string 
 }
 
 export function tradieBadgeSvg(businessName: string): string {
-  const safeName = escapeXml(businessName.slice(0, 28));
+  const safeName = escapeXml(businessName.replace(/<[^>]*>/g, "").slice(0, 28));
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="220" height="48" viewBox="0 0 220 48" role="img" aria-label="${safeName} on Uber Tradies">
   <rect width="220" height="48" rx="10" fill="#1b5e45"/>

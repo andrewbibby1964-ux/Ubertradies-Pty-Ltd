@@ -1,4 +1,5 @@
 import { randomBytes } from "node:crypto";
+import { isValidAbn } from "./legal-identity";
 import { sql, sqlOne, withTransaction } from "./db";
 import { SITE_URL } from "./seo";
 
@@ -6,7 +7,29 @@ export const TRADIE_REFERRAL_BONUS_CREDITS = 10;
 export const TRADIE_REFERRAL_AWARD_CAP = 10;
 export const TRADIE_REFERRAL_CREDIT_CAP = 100;
 export const REFERRAL_ACTIVE_TRIGGER =
-  "Bonus credits are awarded only after the referred tradie has an active live listing and a customer has accepted that tradie's quote on a live job. The customer must be a different person, with a different email and phone, from both the referrer and the referred tradie. Creating an account or quoting on a self-posted job is not enough.";
+  "Bonus credits are awarded only after the referred tradie has a valid ABN, an active live listing, and either a paid credit purchase or a completed live job with a different customer. Self-referrals that share a user, email, phone, ABN, signup IP, or device do not earn credits.";
+
+const PUBLIC_EMAIL_DOMAINS = new Set([
+  "gmail.com",
+  "googlemail.com",
+  "outlook.com",
+  "hotmail.com",
+  "live.com",
+  "yahoo.com",
+  "icloud.com",
+  "me.com",
+  "proton.me",
+  "protonmail.com",
+]);
+
+function emailDomain(email: string): string {
+  return email.toLowerCase().split("@").pop() ?? "";
+}
+
+function sharesPrivateEmailDomain(left: string, right: string): boolean {
+  const domain = emailDomain(left);
+  return Boolean(domain) && domain === emailDomain(right) && !PUBLIC_EMAIL_DOMAINS.has(domain);
+}
 
 export type InviteKind = "tradie" | "customer" | "partner";
 
@@ -105,6 +128,7 @@ export async function attachReferralOnSignup(input: {
   if (!referrer) return;
   if (referrer.id === input.referredUserId) return;
   if (referrer.email.toLowerCase() === input.referredEmail.toLowerCase()) return;
+  if (sharesPrivateEmailDomain(referrer.email, input.referredEmail)) return;
   if (referrer.phone && input.referredPhone && referrer.phone === input.referredPhone) return;
   if (input.referredRole === "tradie" && referrer.role !== "tradie") return;
 
@@ -134,27 +158,34 @@ export async function referredTradieIsActive(referredUserId: string): Promise<bo
          and p.listing_status = 'active'
          and exists (select 1 from tradie_trades t where t.tradie_id = p.id)
          and exists (select 1 from tradie_service_areas a where a.tradie_id = p.id)
-         and exists (
-           select 1
-           from quotes q
-           join jobs j on j.id = q.job_id
-           join users customer on customer.id = j.customer_id
-           join users referrer on referrer.id = u.referred_by_user_id
-           where q.tradie_id = p.id
-             and q.is_sample = false
-             and q.status = 'accepted'
-             and j.is_sample = false
-             and j.booked_quote_id = q.id
-             and j.status in ('Booked', 'In Progress', 'Completed')
-             and customer.role = 'customer'
-             and customer.is_demo = false
-             and customer.email not ilike '%@ubertradies.example'
-             and customer.id <> u.id
-             and customer.id <> referrer.id
-             and lower(customer.email) <> lower(u.email)
-             and lower(customer.email) <> lower(referrer.email)
-             and (customer.phone is null or u.phone is null or customer.phone <> u.phone)
-             and (customer.phone is null or referrer.phone is null or customer.phone <> referrer.phone)
+         and p.abn is not null
+         and (
+           exists (
+             select 1 from credit_purchases cp
+             where cp.user_id = u.id and cp.status = 'paid'
+           )
+           or exists (
+             select 1
+             from quotes q
+             join jobs j on j.id = q.job_id
+             join users customer on customer.id = j.customer_id
+             join users referrer on referrer.id = u.referred_by_user_id
+             where q.tradie_id = p.id
+               and q.is_sample = false
+               and q.status = 'accepted'
+               and j.is_sample = false
+               and j.booked_quote_id = q.id
+               and j.status = 'Completed'
+               and customer.role = 'customer'
+               and customer.is_demo = false
+               and customer.email not ilike '%@ubertradies.example'
+               and customer.id <> u.id
+               and customer.id <> referrer.id
+               and lower(customer.email) <> lower(u.email)
+               and lower(customer.email) <> lower(referrer.email)
+               and (customer.phone is null or u.phone is null or customer.phone <> u.phone)
+               and (customer.phone is null or referrer.phone is null or customer.phone <> referrer.phone)
+           )
          )
      ) as ok`,
     [referredUserId],
@@ -170,18 +201,44 @@ export async function maybeAwardTradieReferral(referredUserId: string): Promise<
     role: string;
     referred_by_user_id: string | null;
     is_demo: boolean;
-  }>(`select id, email, phone, role, referred_by_user_id, is_demo from users where id = $1`, [referredUserId]);
+    signup_ip: string | null;
+    signup_device: string | null;
+    abn: string | null;
+  }>(
+    `select u.id, u.email, u.phone, u.role, u.referred_by_user_id, u.is_demo, u.signup_ip, u.signup_device, p.abn
+     from users u
+     left join tradie_profiles p on p.user_id = u.id
+     where u.id = $1`,
+    [referredUserId],
+  );
   if (!referred || referred.role !== "tradie" || referred.is_demo || !referred.referred_by_user_id) return false;
+  if (!isValidAbn(referred.abn)) return false;
   if (!(await referredTradieIsActive(referredUserId))) return false;
 
-  const referrer = await sqlOne<{ id: string; email: string; phone: string | null; role: string; is_demo: boolean }>(
-    `select id, email, phone, role, is_demo from users where id = $1`,
+  const referrer = await sqlOne<{
+    id: string;
+    email: string;
+    phone: string | null;
+    role: string;
+    is_demo: boolean;
+    signup_ip: string | null;
+    signup_device: string | null;
+    abn: string | null;
+  }>(
+    `select u.id, u.email, u.phone, u.role, u.is_demo, u.signup_ip, u.signup_device, p.abn
+     from users u
+     left join tradie_profiles p on p.user_id = u.id
+     where u.id = $1`,
     [referred.referred_by_user_id],
   );
   if (!referrer || referrer.role !== "tradie" || referrer.is_demo) return false;
   if (referrer.id === referred.id) return false;
   if (referrer.email.toLowerCase() === referred.email.toLowerCase()) return false;
+  if (sharesPrivateEmailDomain(referrer.email, referred.email)) return false;
   if (referrer.phone && referred.phone && referrer.phone === referred.phone) return false;
+  if (referrer.abn && referred.abn && referrer.abn.replace(/\D/g, "") === referred.abn.replace(/\D/g, "")) return false;
+  if (referrer.signup_ip && referred.signup_ip && referrer.signup_ip === referred.signup_ip) return false;
+  if (referrer.signup_device && referred.signup_device && referrer.signup_device === referred.signup_device) return false;
 
   return withTransaction(async (query) => {
     await query(`select id from users where id = $1 for update`, [referrer.id]);
