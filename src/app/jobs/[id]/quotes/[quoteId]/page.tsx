@@ -67,6 +67,14 @@ export default async function QuoteFormPage({
         </p>
         <p className="text-2xl">{moneyForRegion(quote.price, job.region)}</p>
         <p className="muted">{quote.timeframe}</p>
+        {quote.available_on ? <p>Available from {String(quote.available_on).slice(0, 10)}</p> : null}
+        {quote.extra_fees != null && quote.extra_fees !== "" ? (
+          <p>
+            Extra fees: {moneyForRegion(quote.extra_fees, job.region)}
+            {quote.extra_fees_note ? ` · ${quote.extra_fees_note}` : ""}
+          </p>
+        ) : null}
+        {quote.licence_insurance_note ? <p>{quote.licence_insurance_note}</p> : null}
         {quote.form_mode === "own" && quote.own_form_url ? (
           <p>
             <a href={quote.own_form_url} rel="noreferrer" target="_blank">

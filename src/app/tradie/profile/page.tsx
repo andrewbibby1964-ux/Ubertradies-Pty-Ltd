@@ -167,6 +167,7 @@ export default function TradieProfilePage() {
         ownQuoteFormUrl: form.get("ownQuoteFormUrl"),
         jobAlertChannel: form.get("jobAlertChannel"),
         jobAlertRadiusKm: form.get("jobAlertRadiusKm"),
+        jobAlertEmail: form.get("jobAlertEmail") === "on",
         leadDeliveryChannel: deliveryChannel,
         privacyAccepted: jobAlertChannel === "off" ? undefined : true,
         professionalIndemnityInsurer: form.get("professionalIndemnityInsurer"),
@@ -415,6 +416,15 @@ export default function TradieProfilePage() {
         <fieldset className="grid gap-3" id="job-alerts">
           <legend className="label">{t("jobAlertsLegend")}</legend>
           <p className="muted text-sm leading-6">{t("jobAlertsHelp")}</p>
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              name="jobAlertEmail"
+              defaultChecked={profile?.job_alert_email !== false && profile?.job_alert_channel !== "sms" && profile?.job_alert_channel !== "off"}
+            />
+            {t("jobAlertEmailToggle")}
+          </label>
+          <p className="muted text-sm leading-6">{t("jobAlertEmailHelp")}</p>
           <label className="field">
             <span>{t("jobAlertsContact")}</span>
             <select className="input" name="jobAlertChannel" defaultValue={profile?.job_alert_channel || "email"}>

@@ -112,6 +112,7 @@ export type TradieProfile = TradieCard & {
   website_url?: string | null;
   job_alert_channel?: "off" | "email" | "sms" | "both" | null;
   job_alert_radius_km?: number | null;
+  job_alert_email?: boolean | null;
   lead_delivery_channel?: "email" | "sms" | "both" | null;
   logo_url?: string | null;
   quote_form_mode?: "standard" | "own" | null;
@@ -151,6 +152,7 @@ export type Job = {
   allow_more_quotes?: boolean;
   lead_credits?: number;
   customer_delivery_channel?: "email" | "sms" | "both" | null;
+  quote_include?: string[] | null;
 };
 
 export type JobDocument = {
@@ -197,6 +199,10 @@ export type Quote = {
   own_form_url?: string | null;
   logo_url?: string | null;
   stage_payments?: { label: string; amount: number; due: string }[];
+  available_on?: string | null;
+  extra_fees?: string | number | null;
+  extra_fees_note?: string | null;
+  licence_insurance_note?: string | null;
   status: "submitted" | "accepted" | "declined" | "withdrawn";
   is_sample: boolean;
   created_at: string;

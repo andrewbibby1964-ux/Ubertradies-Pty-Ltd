@@ -43,7 +43,7 @@ const TRADIE_SELECT = `
   p.verification_status, p.availability, ${LIVE_RATING_AVG} as rating_avg, ${LIVE_REVIEW_COUNT} as review_count, p.is_sample, p.listing_status,
   p.abn, p.licence_number,
   p.country, p.languages, p.work_modes, p.rate_currency, p.website_url,
-  p.job_alert_channel, p.job_alert_radius_km,
+  p.job_alert_channel, p.job_alert_radius_km, p.job_alert_email,
   exists (select 1 from users founder where founder.id = p.user_id and founder.founding_tradie = true) as founding_tradie,
   exists (
     select 1 from credit_purchases cp

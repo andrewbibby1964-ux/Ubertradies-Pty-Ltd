@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { jobMatchesWorkArea, normalizeJobAlertChannel, normalizeJobAlertRadius } from "./job-alerts.ts";
+import {
+  jobMatchesWorkArea,
+  normalizeJobAlertChannel,
+  normalizeJobAlertEmail,
+  normalizeJobAlertRadius,
+} from "./job-alerts.ts";
 import { distanceKm, coordsForPlace } from "./region-coords.ts";
 
 describe("Job area alerts", () => {
@@ -76,5 +81,8 @@ describe("Job area alerts", () => {
     assert.equal(normalizeJobAlertRadius(50), 50);
     assert.equal(normalizeJobAlertRadius(2), 5);
     assert.equal(normalizeJobAlertRadius(900), 250);
+    assert.equal(normalizeJobAlertEmail(undefined), true);
+    assert.equal(normalizeJobAlertEmail(false), false);
+    assert.equal(normalizeJobAlertEmail("off"), false);
   });
 });

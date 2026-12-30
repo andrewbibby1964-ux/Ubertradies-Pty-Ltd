@@ -15,6 +15,7 @@ import {
 import { getJob, getTradieByUserId, tradieMatchesJob } from "@/lib/queries";
 import { cleanStagePayments, isQuoteFormMode, quoteNeedsStagePayments, stagePaymentTotal } from "@/lib/quote-documents";
 import { maybeAwardTradieReferral } from "@/lib/invite-referrals";
+import { cleanIsoDate, quoteIncludeFromJob } from "@/lib/quote-include";
 import { cleanMultiline, cleanText, cleanWebsite, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
@@ -71,6 +72,14 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     const price = optionalNumber(body.price);
     const timeframe = cleanText(body.timeframe, 80);
     const scopeNotes = cleanMultiline(body.scopeNotes, 2000);
+    const availableOn = cleanIsoDate(body.availableOn);
+    const extraFees = optionalNumber(body.extraFees);
+    const extraFeesNote = cleanText(body.extraFeesNote, 160);
+    const licenceInsuranceNote = cleanText(body.licenceInsuranceNote, 200);
+    const quoteInclude = quoteIncludeFromJob(job.quote_include);
+    if (quoteInclude.includes("availability") && !availableOn) {
+      return jsonError("Add the date you can start or attend.");
+    }
     const formMode = isQuoteFormMode(body.formMode) ? body.formMode : profile.quote_form_mode === "own" ? "own" : "standard";
     const ownFormUrl = cleanWebsite(body.ownFormUrl) || profile.own_quote_form_url || null;
     if (formMode === "own" && !ownFormUrl) {
@@ -152,8 +161,8 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
           ]);
         }
         const rows = await query(
-          `insert into quotes (job_id, tradie_id, price, timeframe, scope_notes, line_items, is_sample, form_mode, own_form_url, logo_url, stage_payments)
-           values ($1,$2,$3,$4,$5,$6::jsonb,$7,$8,$9,$10,$11::jsonb)
+          `insert into quotes (job_id, tradie_id, price, timeframe, scope_notes, line_items, is_sample, form_mode, own_form_url, logo_url, stage_payments, available_on, extra_fees, extra_fees_note, licence_insurance_note)
+           values ($1,$2,$3,$4,$5,$6::jsonb,$7,$8,$9,$10,$11::jsonb,$12,$13,$14,$15)
            returning *`,
           [
             job.id,
@@ -167,6 +176,10 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
             formMode === "own" ? ownFormUrl : null,
             profile.logo_url || null,
             JSON.stringify(stagePayments),
+            availableOn,
+            extraFees,
+            extraFeesNote,
+            licenceInsuranceNote,
           ],
         );
         await query(`update jobs set status = 'Quoted', updated_at = now() where id = $1 and status = 'Open'`, [job.id]);
