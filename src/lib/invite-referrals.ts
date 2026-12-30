@@ -89,11 +89,13 @@ export async function findReferrerByCode(code: string): Promise<{
   role: string;
   phone: string | null;
   is_demo: boolean;
+  signup_ip: string | null;
+  signup_device: string | null;
 } | null> {
   const normalized = normalizeReferralCode(code);
   if (!isReferralCode(normalized)) return null;
   return sqlOne(
-    `select id, email, role, phone, is_demo from users
+    `select id, email, role, phone, is_demo, signup_ip, signup_device from users
      where referral_code = $1
        and is_demo = false
        and email not ilike '%@ubertradies.example'`,
@@ -122,6 +124,8 @@ export async function attachReferralOnSignup(input: {
   referredEmail: string;
   referredPhone?: string | null;
   referredRole: string;
+  referredIp?: string | null;
+  referredDevice?: string | null;
   code: string | null | undefined;
 }): Promise<void> {
   const referrer = input.code ? await findReferrerByCode(input.code) : null;
@@ -130,6 +134,8 @@ export async function attachReferralOnSignup(input: {
   if (referrer.email.toLowerCase() === input.referredEmail.toLowerCase()) return;
   if (sharesPrivateEmailDomain(referrer.email, input.referredEmail)) return;
   if (referrer.phone && input.referredPhone && referrer.phone === input.referredPhone) return;
+  if (referrer.signup_ip && input.referredIp && referrer.signup_ip === input.referredIp) return;
+  if (referrer.signup_device && input.referredDevice && referrer.signup_device === input.referredDevice) return;
   if (input.referredRole === "tradie" && referrer.role !== "tradie") return;
 
   await sql(`update users set referred_by_user_id = $2, invite_kind = $3 where id = $1 and referred_by_user_id is null`, [

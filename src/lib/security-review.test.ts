@@ -14,6 +14,7 @@ const alerts = readFileSync(new URL("./job-alerts.ts", import.meta.url), "utf8")
 const jobsApi = readFileSync(new URL("../app/api/jobs/route.ts", import.meta.url), "utf8");
 const reviewsApi = readFileSync(new URL("../app/api/jobs/[id]/reviews/route.ts", import.meta.url), "utf8");
 const acceptApi = readFileSync(new URL("../app/api/jobs/[id]/accept/route.ts", import.meta.url), "utf8");
+const jobStatusApi = readFileSync(new URL("../app/api/jobs/[id]/route.ts", import.meta.url), "utf8");
 const jsonLd = readFileSync(new URL("../components/JsonLd.tsx", import.meta.url), "utf8");
 const referrals = readFileSync(new URL("./invite-referrals.ts", import.meta.url), "utf8");
 const migration = readFileSync(new URL("../../migrations/047_marketplace_improvements.sql", import.meta.url), "utf8");
@@ -34,6 +35,7 @@ describe("Security review regressions", () => {
     assert.match(reviewsApi, /u\.is_demo = false/);
     assert.match(acceptApi, /Demo accounts cannot accept quotes on live jobs/);
     assert.match(queries, /j\.is_sample = false/);
+    assert.match(queries, /LIVE_RATING_AVG/);
   });
 
   it("caps paid job-alert SMS and requires a verified customer phone", () => {
@@ -50,6 +52,8 @@ describe("Security review regressions", () => {
     assert.match(referrals, /signup_device/);
     assert.match(referrals, /on conflict \(referred_user_id\) do nothing/);
     assert.match(migration, /unique \(referred_user_id\)/);
+    assert.match(jobStatusApi, /maybeAwardTradieReferral/);
+    assert.match(jobStatusApi, /next === "Completed"/);
   });
 
   it("keeps demo customer jobs inside demo accounts", () => {

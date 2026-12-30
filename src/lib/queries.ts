@@ -14,11 +14,33 @@ import type {
   TradiePhoto,
   TradieProfile,
 } from "./types";
-import { isUuid } from "./validate";
+import { cleanBusinessName, isUuid } from "./validate";
+
+const LIVE_REVIEW_FILTER = `
+  cu.is_demo = false
+  and j.is_sample = false
+  and cu.email not ilike '%@ubertradies.example'
+`;
+
+const LIVE_RATING_AVG = `coalesce((
+  select round(avg(r.rating)::numeric, 2)
+  from reviews r
+  join users cu on cu.id = r.customer_id
+  join jobs j on j.id = r.job_id
+  where r.tradie_id = p.id and ${LIVE_REVIEW_FILTER}
+), 0)`;
+
+const LIVE_REVIEW_COUNT = `coalesce((
+  select count(*)::int
+  from reviews r
+  join users cu on cu.id = r.customer_id
+  join jobs j on j.id = r.job_id
+  where r.tradie_id = p.id and ${LIVE_REVIEW_FILTER}
+), 0)`;
 
 const TRADIE_SELECT = `
   p.id, p.user_id, p.business_name, p.bio, p.hourly_rate_min, p.hourly_rate_max, p.callout_fee,
-  p.verification_status, p.availability, p.rating_avg, p.review_count, p.is_sample, p.listing_status,
+  p.verification_status, p.availability, ${LIVE_RATING_AVG} as rating_avg, ${LIVE_REVIEW_COUNT} as review_count, p.is_sample, p.listing_status,
   p.abn, p.licence_number,
   p.country, p.languages, p.work_modes, p.rate_currency, p.website_url,
   p.job_alert_channel, p.job_alert_radius_km,
@@ -62,6 +84,7 @@ const PUBLIC_LIVE_JOB = `
 function mapTradie(row: TradieCard): TradieCard {
   return {
     ...row,
+    business_name: cleanBusinessName(row.business_name, 80) || "Provider",
     trades: asStringArray(row.trades),
     regions: asStringArray(row.regions),
     suburbs: asStringArray(row.suburbs),
@@ -158,7 +181,7 @@ export async function listTradies(filters: {
   }
   if (filters.minRating && filters.minRating > 0) {
     params.push(filters.minRating);
-    clauses.push(`p.rating_avg >= $${params.length}`);
+    clauses.push(`${LIVE_RATING_AVG} >= $${params.length}`);
   }
   if (filters.suburb) {
     const resolvedLocation = resolveQuickSearchLocation(filters.suburb);
@@ -213,7 +236,7 @@ export async function listTradies(filters: {
      left join tradie_service_areas a on a.tradie_id = p.id
      where ${clauses.join(" and ")}
      group by p.id
-     order by advertised desc, p.rating_avg desc, p.review_count desc, p.business_name asc
+     order by advertised desc, rating_avg desc, review_count desc, p.business_name asc
      limit 200`,
     params,
   );
@@ -459,7 +482,7 @@ export async function listJobsForTradie(tradieProfileId: string): Promise<Job[]>
 
 export async function listQuotesForJob(jobId: string): Promise<Quote[]> {
   const rows = await sql<Quote>(
-    `select q.*, p.business_name, p.verification_status, p.rating_avg, p.user_id as tradie_user_id,
+    `select q.*, p.business_name, p.verification_status, ${LIVE_RATING_AVG} as rating_avg, p.user_id as tradie_user_id,
             p.abn, p.licence_type, p.licence_number, p.public_liability_insurer, p.public_liability_policy,
             p.hbcf_provider, p.hbcf_policy, p.qualification_name, p.qualification_number, p.qualification_institution,
             p.professional_indemnity_insurer, p.professional_indemnity_policy, p.legal_name,

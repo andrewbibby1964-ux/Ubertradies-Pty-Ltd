@@ -94,6 +94,8 @@ export async function POST(request: Request) {
       referredEmail: user.email,
       referredPhone: user.phone,
       referredRole: user.role,
+      referredIp: ip,
+      referredDevice: device,
       code: typeof body.referralCode === "string" ? body.referralCode : typeof body.ref === "string" ? body.ref : null,
     }).catch(() => undefined);
     await createSession(user.id, request);
