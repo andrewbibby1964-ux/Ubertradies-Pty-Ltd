@@ -689,8 +689,8 @@
   "quickSearchTradeLabel": "Mestiere o servizio",
   "quickSearchTradePlaceholder": "es. idraulico, elettricista, costruttore",
   "quickSearchLocationLabel": "Quartiere o CAP",
-  "quickSearchLocationPlaceholder": "Inserisci il quartiere o il CAP",
-  "quickSearchSubmit": "Trova un artigiano",
+  "quickSearchLocationPlaceholder": "Sobborgo, codice postale o paese",
+  "quickSearchSubmit": "Trova un professionista",
   "areYouATradieTitle": "Sei un artigiano?",
   "areYouATradieBody": "Unisciti a Uber Tradies e entra in contatto con clienti che cercano le tue competenze.",
   "registerAsATradie": "Registrati come artigiano"

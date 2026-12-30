@@ -689,8 +689,8 @@
   "quickSearchTradeLabel": "Специальность или услуга",
   "quickSearchTradePlaceholder": "например: сантехник, электрик, строитель",
   "quickSearchLocationLabel": "Район или почтовый индекс",
-  "quickSearchLocationPlaceholder": "Введите район или почтовый индекс",
-  "quickSearchSubmit": "Найти мастера",
+  "quickSearchLocationPlaceholder": "Пригород, индекс или страна",
+  "quickSearchSubmit": "Найти специалиста",
   "areYouATradieTitle": "Вы мастер?",
   "areYouATradieBody": "Присоединяйтесь к Uber Tradies и связывайтесь с клиентами, которые ищут ваши навыки.",
   "registerAsATradie": "Зарегистрироваться как мастер"

@@ -45,6 +45,8 @@ export type TradieCard = {
   review_count: number;
   is_sample: boolean;
   listing_status: "active" | "hidden";
+  abn?: string | null;
+  licence_number?: string | null;
   trades: string[];
   regions: string[];
   suburbs: string[];

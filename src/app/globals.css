@@ -866,6 +866,7 @@ body.has-privacy-notice main {
 
 .home-hero-copy { display: block; padding: 0.5rem 0.25rem 0.25rem; }
 .home-hero-title { color: #fffdf9; }
+.home-hero-tagline { color: #fffdf9; }
 .home-choice {
   background: rgba(255, 253, 249, 0.08);
   color: #fffdf9;

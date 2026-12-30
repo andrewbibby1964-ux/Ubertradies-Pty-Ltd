@@ -201,6 +201,11 @@ function RegisterForm() {
         <p className="muted text-sm leading-6">
           {role === "customer" ? t("customerDeliveryRegisterHelp") : t("leadDeliveryRegisterHelp")}
         </p>
+        <p className="text-sm">
+          <Link href="/how-it-works">{t("navHowItWorks")}</Link>
+          {" · "}
+          <Link href="/privacy">{t("privacyTitle")}</Link>
+        </p>
         <PrivacyConsentField id="registerPrivacyAccepted" />
         {error ? <p className="text-sm text-red-700">{error}</p> : null}
         <button className="btn btn-primary" disabled={busy} type="submit">

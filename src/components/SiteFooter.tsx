@@ -56,6 +56,8 @@ export function SiteFooter() {
         <nav className="footer-nav text-sm grid gap-2" aria-label="Footer">
           <Link href="/tradies">{t("navFindProviders")}</Link>
           <Link href="/founding-tradies">{t("foundingCampaignNav")}</Link>
+          <Link href="/grow">{t("growNav")}</Link>
+          <Link href="/verification">{t("verificationPageTitle")}</Link>
           <Link href="/find-a-tradie">{t("audienceFindTradie")}</Link>
           <Link href="/find-a-contractor">{t("audienceFindContractor")}</Link>
           <Link href="/find-work">{t("audienceFindWork")}</Link>

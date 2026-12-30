@@ -42,6 +42,39 @@ export default async function HowItWorksPage() {
       <p className="notice mt-4 max-w-3xl leading-7">
         <T k="homeCostNote" />
       </p>
+      <section className="mt-8 grid gap-4">
+        {(
+          [
+            ["plainOperatorTitle", "plainOperatorBody"],
+            ["plainJobsTitle", "plainJobsBody"],
+            ["plainPayTitle", "plainPayBody"],
+            ["plainReviewsTitle", "plainReviewsBody"],
+            ["plainPrivacyTitle", "plainPrivacyBody"],
+          ] as const
+        ).map(([title, body]) => (
+          <article key={title} className="card p-5">
+            <h2 className="text-2xl">
+              <T k={title} />
+            </h2>
+            <p className="muted mt-2 leading-7">
+              <T k={body} />
+            </p>
+          </article>
+        ))}
+        <p className="text-sm">
+          <Link href="/verification">
+            <T k="verificationPageTitle" />
+          </Link>
+          {" · "}
+          <Link href="/complaints">
+            <T k="complaintsTitle" />
+          </Link>
+          {" · "}
+          <Link href="/privacy">
+            <T k="privacyTitle" />
+          </Link>
+        </p>
+      </section>
       <UponPledgeNotice k="uponHowNote" />
       {tradieViewer ? (
         <div className="mt-6">

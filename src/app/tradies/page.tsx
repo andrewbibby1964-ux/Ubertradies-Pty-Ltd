@@ -78,14 +78,15 @@ export default async function TradiesPage({
   const language = typeof params.language === "string" ? params.language : "";
   const workMode = typeof params.workMode === "string" ? params.workMode : "";
   const regionFilter = region || resolvedLocation.region;
-  const suburbFilter = resolvedLocation.region && !resolvedLocation.suburb ? "" : suburb;
+  const countryFilter = country || resolvedLocation.country;
+  const suburbFilter = (resolvedLocation.region || resolvedLocation.country) && !resolvedLocation.suburb ? "" : suburb;
   const market = regionFilter ? marketForRegion(regionFilter) : undefined;
   const stateRegions = state ? regionsForState(state) : [];
   const tradies = await listTradies({
     trade: trade || undefined,
     region: regionFilter || undefined,
-    regions: regionFilter || country ? undefined : stateRegions.length > 0 ? stateRegions : undefined,
-    country: country || undefined,
+    regions: regionFilter || countryFilter ? undefined : stateRegions.length > 0 ? stateRegions : undefined,
+    country: countryFilter || undefined,
     language: language || undefined,
     workMode: workMode || undefined,
     availability: availability || undefined,

@@ -689,8 +689,8 @@
   "quickSearchTradeLabel": "Keahlian atau layanan",
   "quickSearchTradePlaceholder": "mis. tukang ledeng, tukang listrik, pembangun",
   "quickSearchLocationLabel": "Pinggiran kota atau kode pos",
-  "quickSearchLocationPlaceholder": "Masukkan pinggiran kota atau kode pos",
-  "quickSearchSubmit": "Cari tukang",
+  "quickSearchLocationPlaceholder": "Pinggiran kota, kode pos, atau negara",
+  "quickSearchSubmit": "Cari profesional",
   "areYouATradieTitle": "Apakah Anda tukang?",
   "areYouATradieBody": "Bergabunglah dengan Uber Tradies dan terhubung dengan pelanggan yang mencari keahlian Anda.",
   "registerAsATradie": "Daftar sebagai tukang"

@@ -70,8 +70,8 @@ export default async function FoundingTradiesPage() {
         <Link href="/register?role=provider" className="btn btn-primary tap-target">
           <T k="foundingRegisterNow" />
         </Link>
-        <Link href="/find-work" className="btn btn-ghost tap-target">
-          <T k="audienceFindWork" />
+        <Link href="/grow" className="btn btn-ghost tap-target">
+          <T k="growNav" />
         </Link>
       </div>
     </div>

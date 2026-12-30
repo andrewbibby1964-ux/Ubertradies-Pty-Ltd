@@ -689,8 +689,8 @@
   "quickSearchTradeLabel": "Zawód lub usługa",
   "quickSearchTradePlaceholder": "np. hydraulik, elektryk, budowlaniec",
   "quickSearchLocationLabel": "Dzielnica lub kod pocztowy",
-  "quickSearchLocationPlaceholder": "Wpisz dzielnicę lub kod pocztowy",
-  "quickSearchSubmit": "Znajdź fachowca",
+  "quickSearchLocationPlaceholder": "Przedmieście, kod pocztowy lub kraj",
+  "quickSearchSubmit": "Znajdź specjalistę",
   "areYouATradieTitle": "Jesteś fachowcem?",
   "areYouATradieBody": "Dołącz do Uber Tradies i połącz się z klientami, którzy szukają Twoich umiejętności.",
   "registerAsATradie": "Zarejestruj się jako fachowiec"

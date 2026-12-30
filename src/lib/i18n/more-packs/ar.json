@@ -689,8 +689,8 @@
   "quickSearchTradeLabel": "المهنة أو الخدمة",
   "quickSearchTradePlaceholder": "مثال: سبّاك، كهربائي، بنّاء",
   "quickSearchLocationLabel": "الحي أو الرمز البريدي",
-  "quickSearchLocationPlaceholder": "أدخل الحي أو الرمز البريدي",
-  "quickSearchSubmit": "ابحث عن حرفي",
+  "quickSearchLocationPlaceholder": "ضاحية أو رمز بريدي أو دولة",
+  "quickSearchSubmit": "ابحث عن محترف",
   "areYouATradieTitle": "هل أنت حرفي؟",
   "areYouATradieBody": "انضم إلى Uber Tradies وتواصل مع العملاء الذين يبحثون عن مهاراتك.",
   "registerAsATradie": "سجّل كحرفي"

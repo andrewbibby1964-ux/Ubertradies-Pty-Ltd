@@ -14,6 +14,8 @@ export const HREFLANG_PATHS = [
   "/regions/singapore",
   "/regions/australia",
   "/founding-tradies",
+  "/grow",
+  "/verification",
   "/find-a-tradie",
   "/post-a-job",
 ] as const;

@@ -689,8 +689,8 @@
   "quickSearchTradeLabel": "Vak of dienst",
   "quickSearchTradePlaceholder": "bijv. loodgieter, elektricien, aannemer",
   "quickSearchLocationLabel": "Wijk of postcode",
-  "quickSearchLocationPlaceholder": "Voer uw wijk of postcode in",
-  "quickSearchSubmit": "Vind een vakman",
+  "quickSearchLocationPlaceholder": "Voorstad, postcode of land",
+  "quickSearchSubmit": "Vind een professional",
   "areYouATradieTitle": "Bent u een vakman?",
   "areYouATradieBody": "Word lid van Uber Tradies en kom in contact met klanten die uw vaardigheden zoeken.",
   "registerAsATradie": "Registreren als vakman"

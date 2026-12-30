@@ -11,6 +11,7 @@ import { legalRequirementFor } from "@/lib/legal-requirements";
 import { OCCUPATION_FAMILIES } from "@/lib/roadmap";
 import { pageMetadata } from "@/lib/seo";
 import { SEO_REGION_LANDINGS, SEO_TRADE_LANDINGS, catalogSlugToSeoTrade, seoRegionPath, seoTradePath } from "@/lib/seo-landings";
+import { CATEGORY_PAGES, categoryPagePath } from "@/lib/category-pages";
 
 export const metadata = pageMetadata({
   title: "Skills, professions, and business directory",
@@ -32,6 +33,13 @@ export default function CategoriesPage() {
       <p className="notice mt-4 leading-7">
         <T k="platformLimits" />
       </p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        {CATEGORY_PAGES.map((page) => (
+          <Link key={page.slug} href={categoryPagePath(page.slug)} className="btn btn-ghost tap-target">
+            <T k={page.titleKey} />
+          </Link>
+        ))}
+      </div>
       <DisabilitySchemesNotice />
       <SpecialtyDirectory />
       <section className="mt-8">

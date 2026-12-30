@@ -689,8 +689,8 @@
   "quickSearchTradeLabel": "Kazi au huduma",
   "quickSearchTradePlaceholder": "mf. fundi bomba, fundi umeme, mjenga",
   "quickSearchLocationLabel": "Kitongoji au msimbo wa posta",
-  "quickSearchLocationPlaceholder": "Weka kitongoji au msimbo wa posta",
-  "quickSearchSubmit": "Tafuta fundi",
+  "quickSearchLocationPlaceholder": "Kitongoji, msimbo wa posta au nchi",
+  "quickSearchSubmit": "Tafuta mtaalamu",
   "areYouATradieTitle": "Wewe ni fundi?",
   "areYouATradieBody": "Jiunge na Uber Tradies na uwasiliane na wateja wanaotafuta ujuzi wako.",
   "registerAsATradie": "Jisajili kama fundi"

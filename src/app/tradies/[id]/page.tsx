@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AvailabilityBadge, VerificationBadge } from "@/components/Badges";
+import { TrustBadges } from "@/components/TrustBadges";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
 import { TradeLabel } from "@/components/CatalogLabel";
@@ -63,6 +64,11 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
         <div className="flex flex-wrap gap-2">
           <VerificationBadge status={tradie.verification_status} />
           <AvailabilityBadge value={tradie.availability} />
+          <TrustBadges
+            abn={tradie.abn}
+            licenceNumber={tradie.licence_number}
+            verificationStatus={tradie.verification_status}
+          />
           {tradie.advertised ? (
             <span className="badge badge-ok">
               <T k="advertised" />
@@ -253,6 +259,9 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
             <T k="publicLiability" />: {tradie.public_liability_insurer || tradie.insurance_provider || <T k="notSupplied" />}
             {tradie.public_liability_policy || tradie.insurance_policy
               ? ` · ${tradie.public_liability_policy || tradie.insurance_policy}`
+              : ""}
+            {tradie.public_liability_expiry || tradie.insurance_expiry
+              ? ` · ${tradie.public_liability_expiry || tradie.insurance_expiry}`
               : ""}
           </li>
           {requirements.some((item) => item.field === "hbcf") || tradie.hbcf_policy ? (

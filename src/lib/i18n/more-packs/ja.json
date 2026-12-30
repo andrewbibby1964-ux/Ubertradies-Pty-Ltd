@@ -689,8 +689,8 @@
   "quickSearchTradeLabel": "職種またはサービス",
   "quickSearchTradePlaceholder": "例：配管工、電気工、建設業者",
   "quickSearchLocationLabel": "郊外または郵便番号",
-  "quickSearchLocationPlaceholder": "郊外または郵便番号を入力",
-  "quickSearchSubmit": "職人を探す",
+  "quickSearchLocationPlaceholder": "郊外、郵便番号、または国",
+  "quickSearchSubmit": "専門家を探す",
   "areYouATradieTitle": "職人の方ですか？",
   "areYouATradieBody": "Uber Tradies に参加して、あなたの技能を求めるお客様とつながりましょう。",
   "registerAsATradie": "職人として登録"

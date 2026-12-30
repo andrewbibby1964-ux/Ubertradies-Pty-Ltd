@@ -19,6 +19,7 @@ import { isUuid } from "./validate";
 const TRADIE_SELECT = `
   p.id, p.user_id, p.business_name, p.bio, p.hourly_rate_min, p.hourly_rate_max, p.callout_fee,
   p.verification_status, p.availability, p.rating_avg, p.review_count, p.is_sample, p.listing_status,
+  p.abn, p.licence_number,
   p.country, p.languages, p.work_modes, p.rate_currency, p.website_url,
   p.job_alert_channel, p.job_alert_radius_km,
   exists (select 1 from users founder where founder.id = p.user_id and founder.founding_tradie = true) as founding_tradie,
@@ -227,7 +228,7 @@ export async function getTradieById(
   if (!isUuid(id)) return null;
   const row = await sqlOne<TradieProfile>(
     `select ${TRADIE_SELECT},
-            p.abn, p.licence_number, p.licence_type, p.insurance_provider, p.insurance_policy,
+            p.licence_type, p.insurance_provider, p.insurance_policy,
             p.insurance_expiry::text as insurance_expiry, p.public_liability_insurer, p.public_liability_policy,
             p.public_liability_expiry::text as public_liability_expiry, p.hbcf_provider, p.hbcf_policy,
             p.qualification_name, p.qualification_number, p.qualification_institution,

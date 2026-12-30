@@ -36,7 +36,7 @@ export function HomeQuickSearch() {
           <p className="muted home-quick-search-lead">{t("homeSearchLead")}</p>
           <div className="home-quick-search-fields">
             <label className="field">
-              <span>{t("homeSearchTrade")}</span>
+              <span>{t("homeSearchTradeSkill")}</span>
               <input
                 className="input tap-target"
                 name="q"
@@ -48,13 +48,13 @@ export function HomeQuickSearch() {
               />
             </label>
             <label className="field">
-              <span>{t("homeSearchSuburb")}</span>
+              <span>{t("homeSearchLocation")}</span>
               <input
                 className="input tap-target"
                 name="suburb"
                 value={location}
                 onChange={(event) => setLocation(event.target.value)}
-                placeholder={t("quickSearchLocationPlaceholder")}
+                placeholder={t("homeSearchLocationPlaceholder")}
                 autoComplete="postal-code"
                 enterKeyHint="search"
               />
@@ -71,7 +71,7 @@ export function HomeQuickSearch() {
               </select>
             </label>
             <button className="btn btn-primary home-quick-search-submit tap-target" type="submit">
-              {t("quickSearchSubmit")}
+              {t("homeFindProfessional")}
             </button>
           </div>
         </form>

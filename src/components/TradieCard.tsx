@@ -7,6 +7,7 @@ import { TRADE_KEYS } from "@/lib/i18n/catalog";
 import { photoPublicUrl, publicWebsiteHref } from "@/lib/photos";
 import type { TradieCard as TradieCardType } from "@/lib/types";
 import { AvailabilityBadge, VerificationBadge } from "./Badges";
+import { TrustBadges } from "./TrustBadges";
 import { useI18n } from "./I18nProvider";
 
 export function TradieCard({ tradie }: { tradie: TradieCardType }) {
@@ -31,6 +32,7 @@ export function TradieCard({ tradie }: { tradie: TradieCardType }) {
       <div className="flex flex-wrap gap-2 mb-3">
         <VerificationBadge status={tradie.verification_status} />
         <AvailabilityBadge value={tradie.availability} />
+        <TrustBadges abn={tradie.abn} licenceNumber={tradie.licence_number} verificationStatus={tradie.verification_status} />
         {tradie.advertised ? <span className="badge badge-ok">{t("advertised")}</span> : null}
       </div>
       <h3 className="text-xl leading-tight">

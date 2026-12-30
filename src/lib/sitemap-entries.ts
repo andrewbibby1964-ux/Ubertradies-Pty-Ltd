@@ -8,6 +8,7 @@ import {
   tradiesDirectoryPath,
 } from "./seo";
 import { hreflangLanguages, isHreflangPath } from "./language-urls";
+import { CATEGORY_PAGES, categoryPagePath } from "./category-pages";
 import { LOCAL_LANDINGS, localLandingPath } from "./local-landings";
 import { SEO_REGION_LANDINGS, SEO_TRADE_LANDINGS, seoRegionPath, seoTradePath } from "./seo-landings";
 import type { SitemapXmlEntry } from "./sitemap-xml";
@@ -46,6 +47,12 @@ export async function buildSitemapEntries(): Promise<SitemapXmlEntry[]> {
       languages: isHreflangPath(path) ? hreflangLanguages(path) : undefined,
     };
   });
+  const categoryEntries: SitemapXmlEntry[] = CATEGORY_PAGES.map((page) => ({
+    url: `${SITE_URL}${categoryPagePath(page.slug)}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.74,
+  }));
   const localLandingEntries: SitemapXmlEntry[] = LOCAL_LANDINGS.map((landing) => ({
     url: `${SITE_URL}${localLandingPath(landing.trade, landing.place)}`,
     lastModified,
@@ -95,6 +102,7 @@ export async function buildSitemapEntries(): Promise<SitemapXmlEntry[]> {
     ...seoTradeEntries,
     ...specialtyEntries,
     ...seoRegionEntries,
+    ...categoryEntries,
     ...localLandingEntries,
     ...tradeEntries,
     ...countryEntries,

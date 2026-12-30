@@ -374,6 +374,21 @@ function NewJobForm() {
             />
           </label>
           <JobPhotoAttach files={jobPhotos} onChange={setJobPhotos} />
+          <label className="field">
+            <span>{t("urgency")}</span>
+            <select className="input" name="urgency" defaultValue={draft?.urgency || "flexible"}>
+              {URGENCY.map((item) => (
+                <option key={item.value} value={item.value}>
+                  {urgencyLabel(item.value, t)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <p className="text-sm">
+            <Link href="/how-it-works">{t("howItWorksTitle")}</Link>
+            {" · "}
+            <Link href="/verification">{t("verificationPageTitle")}</Link>
+          </p>
           <details className="card p-3">
             <summary className="tap-target cursor-pointer font-semibold">{t("jobMoreOptions")}</summary>
             <div className="mt-3 grid gap-4">
@@ -426,7 +441,7 @@ function NewJobForm() {
               {t("hbcfNote")}
             </p>
           </fieldset>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2">
             <label className="field">
               <span>{t("budgetMin", { currency })}</span>
               <input
@@ -455,16 +470,6 @@ function NewJobForm() {
                   if (jobPrefersStagePayments(next ? Number(next) : null)) setPaymentSchedule("stages");
                 }}
               />
-            </label>
-            <label className="field">
-              <span>{t("urgency")}</span>
-              <select className="input" name="urgency" defaultValue={draft?.urgency || "flexible"}>
-                {URGENCY.map((item) => (
-                  <option key={item.value} value={item.value}>
-                    {urgencyLabel(item.value, t)}
-                  </option>
-                ))}
-              </select>
             </label>
           </div>
           <fieldset className="grid gap-2">

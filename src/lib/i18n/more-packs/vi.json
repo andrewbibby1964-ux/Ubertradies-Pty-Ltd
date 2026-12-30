@@ -689,8 +689,8 @@
   "quickSearchTradeLabel": "Nghề hoặc dịch vụ",
   "quickSearchTradePlaceholder": "ví dụ: thợ ống nước, thợ điện, nhà thầu",
   "quickSearchLocationLabel": "Vùng ngoại ô hoặc mã bưu chính",
-  "quickSearchLocationPlaceholder": "Nhập vùng ngoại ô hoặc mã bưu chính",
-  "quickSearchSubmit": "Tìm thợ",
+  "quickSearchLocationPlaceholder": "Vùng ngoại ô, mã bưu điện hoặc quốc gia",
+  "quickSearchSubmit": "Tìm chuyên gia",
   "areYouATradieTitle": "Bạn là thợ?",
   "areYouATradieBody": "Tham gia Uber Tradies và kết nối với khách hàng đang tìm kỹ năng của bạn.",
   "registerAsATradie": "Đăng ký làm thợ"

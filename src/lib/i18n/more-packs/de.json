@@ -689,8 +689,8 @@
   "quickSearchTradeLabel": "Gewerk oder Leistung",
   "quickSearchTradePlaceholder": "z. B. Klempner, Elektriker, Bauunternehmer",
   "quickSearchLocationLabel": "Stadtteil oder Postleitzahl",
-  "quickSearchLocationPlaceholder": "Stadtteil oder Postleitzahl eingeben",
-  "quickSearchSubmit": "Handwerker finden",
+  "quickSearchLocationPlaceholder": "Vorort, Postleitzahl oder Land",
+  "quickSearchSubmit": "Fachkraft finden",
   "areYouATradieTitle": "Sind Sie Handwerker?",
   "areYouATradieBody": "Treten Sie Uber Tradies bei und verbinden Sie sich mit Kunden, die Ihre Fähigkeiten suchen.",
   "registerAsATradie": "Als Handwerker registrieren"

@@ -689,8 +689,8 @@
   "quickSearchTradeLabel": "직종 또는 서비스",
   "quickSearchTradePlaceholder": "예: 배관공, 전기공, 건축업자",
   "quickSearchLocationLabel": "교외 또는 우편번호",
-  "quickSearchLocationPlaceholder": "교외 또는 우편번호를 입력하세요",
-  "quickSearchSubmit": "기술자 찾기",
+  "quickSearchLocationPlaceholder": "교외, 우편번호 또는 국가",
+  "quickSearchSubmit": "전문가 찾기",
   "areYouATradieTitle": "기술자이신가요?",
   "areYouATradieBody": "Uber Tradies에 가입하고 당신의 기술을 찾는 고객과 연결하세요.",
   "registerAsATradie": "기술자로 등록"

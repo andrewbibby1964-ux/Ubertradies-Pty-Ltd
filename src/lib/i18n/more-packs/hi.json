@@ -689,8 +689,8 @@
   "quickSearchTradeLabel": "पेशा या सेवा",
   "quickSearchTradePlaceholder": "जैसे प्लंबर, इलेक्ट्रीशियन, बिल्डर",
   "quickSearchLocationLabel": "उपनगर या पिनकोड",
-  "quickSearchLocationPlaceholder": "अपना उपनगर या पिनकोड दर्ज करें",
-  "quickSearchSubmit": "कारीगर खोजें",
+  "quickSearchLocationPlaceholder": "उपनगर, पिन कोड या देश",
+  "quickSearchSubmit": "पेशेवर खोजें",
   "areYouATradieTitle": "क्या आप कारीगर हैं?",
   "areYouATradieBody": "Uber Tradies से जुड़ें और उन ग्राहकों से जुड़ें जो आपके कौशल की तलाश में हैं।",
   "registerAsATradie": "कारीगर के रूप में पंजीकरण करें"
