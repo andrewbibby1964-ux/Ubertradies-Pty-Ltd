@@ -1,0 +1,63 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { describe, it } from "node:test";
+import { allowedCheckoutHost, appOrigin } from "./stripe.ts";
+import { escapeXml, tradieBadgeSvg } from "./tradie-badge.ts";
+import { toPublicJob } from "./public-jobs.ts";
+import type { Job } from "./types.ts";
+
+const queries = readFileSync(new URL("./queries.ts", import.meta.url), "utf8");
+const alerts = readFileSync(new URL("./job-alerts.ts", import.meta.url), "utf8");
+const jobsApi = readFileSync(new URL("../app/api/jobs/route.ts", import.meta.url), "utf8");
+const messages = readFileSync(new URL("./job-messages.ts", import.meta.url), "utf8");
+const openJob = readFileSync(new URL("../app/api/jobs/open/[id]/route.ts", import.meta.url), "utf8");
+
+describe("Security review regressions", () => {
+  it("escapes provider business names in public badge markup", () => {
+    assert.equal(escapeXml(`A&B <script> "x"`), "A&amp;B &lt;script&gt; &quot;x&quot;");
+    assert.doesNotMatch(tradieBadgeSvg(`"><script>alert(1)</script>`), /<script>/);
+  });
+
+  it("keeps demo customer jobs inside demo accounts", () => {
+    assert.match(queries, /where j\.is_sample = true\s+and u\.is_demo = true/);
+    assert.match(openJob, /jobCustomerIsDemo/);
+  });
+
+  it("expires legacy monthly lead packs after 31 days", () => {
+    assert.match(queries, /monthly-lite[\s\S]*interval '31 days'/);
+    assert.match(alerts, /monthly-lite[\s\S]*interval '31 days'/);
+    assert.doesNotMatch(queries, /monthly-lite[\s\S]*interval '12 months'/);
+    assert.doesNotMatch(alerts, /monthly-lite[\s\S]*interval '12 months'/);
+  });
+
+  it("keeps job posting free and rate-limits repeat posts", () => {
+    assert.match(jobsApi, /jobPostCredits/);
+    assert.match(jobsApi, /rateLimit\(`job-post:\$\{user\.id\}`, 8/);
+    assert.match(jobsApi, /Too many job posts/);
+  });
+
+  it("rejects attacker-controlled checkout hosts", () => {
+    assert.equal(allowedCheckoutHost("ubertradies.site"), true);
+    assert.equal(allowedCheckoutHost("evil.example"), false);
+    assert.equal(allowedCheckoutHost("ubertradies.site.evil.example"), false);
+    const request = new Request("https://ubertradies.site/api/credits/checkout", {
+      headers: { "x-forwarded-host": "evil.example", "x-forwarded-proto": "https" },
+    });
+    assert.equal(appOrigin(request).includes("evil.example"), false);
+  });
+
+  it("stops unsuccessful bidders keeping a booked job", () => {
+    assert.match(queries, /job\.booked_quote_id === quote\.id/);
+    assert.match(messages, /winner\?\.user_id === input\.viewerId/);
+  });
+
+  it("keeps customer suburbs off public job listings and private suburb search", () => {
+    const job = {
+      suburb: "Westlands",
+      region: "Nairobi",
+      description: "Tap leak",
+    } as Job;
+    assert.equal(toPublicJob(job).suburb, "");
+    assert.doesNotMatch(queries, /suburb_user\.suburb ilike/);
+  });
+});

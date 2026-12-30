@@ -8,15 +8,24 @@ export function tradieBadgeSvgUrl(tradieId: string): string {
   return `${SITE_URL}/api/tradies/${tradieId}/badge.svg`;
 }
 
+export function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
 export function tradieBadgeHtml(tradieId: string, businessName: string): string {
   const profile = tradieProfileUrl(tradieId);
   const badge = tradieBadgeSvgUrl(tradieId);
-  const safeName = businessName.replace(/[<>&"]/g, "");
+  const safeName = escapeXml(businessName);
   return `<a href="${profile}" rel="noopener noreferrer"><img src="${badge}" alt="${safeName} on Uber Tradies" width="220" height="48" /></a>`;
 }
 
 export function tradieBadgeSvg(businessName: string): string {
-  const safeName = businessName.replace(/[<>&"]/g, "").slice(0, 28);
+  const safeName = escapeXml(businessName.slice(0, 28));
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="220" height="48" viewBox="0 0 220 48" role="img" aria-label="${safeName} on Uber Tradies">
   <rect width="220" height="48" rx="10" fill="#1b5e45"/>

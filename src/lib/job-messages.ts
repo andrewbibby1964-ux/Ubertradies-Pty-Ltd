@@ -63,7 +63,15 @@ export async function contactVisibleForThread(input: {
   if (await hasPaidCreditPack(input.viewerId)) return true;
   const booked =
     input.job.status === "Booked" || input.job.status === "In Progress" || input.job.status === "Completed";
-  return booked;
+  if (!booked || !input.job.booked_quote_id) return false;
+  const winner = await sqlOne<{ user_id: string }>(
+    `select p.user_id
+     from quotes q
+     join tradie_profiles p on p.id = q.tradie_id
+     where q.id = $1`,
+    [input.job.booked_quote_id],
+  );
+  return winner?.user_id === input.viewerId;
 }
 
 export function redactMessageBody(body: string, contactVisible: boolean): string {

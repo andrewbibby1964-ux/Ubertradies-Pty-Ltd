@@ -35,7 +35,7 @@ export function toPublicJob(job: Job): PublicJob {
     id: job.id,
     title: job.title,
     trade_slug: job.trade_slug,
-    suburb: job.suburb,
+    suburb: "",
     region: job.region,
     country: job.country ?? null,
     timezone: job.timezone ?? null,

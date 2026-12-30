@@ -1,4 +1,4 @@
-import { withRole, withUser, readJson } from "@/lib/api";
+import { withRole, withUser, readJson, rateLimit } from "@/lib/api";
 import {
   countryForRegion,
   currencyForRegion,
@@ -103,6 +103,9 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   return withRole(["customer"], async (user) => {
+    if (!user.is_demo && !(await rateLimit(`job-post:${user.id}`, 8, 10 * 60 * 1000))) {
+      return jsonError("Too many job posts. Try again later.", 429);
+    }
     const body = await readJson(request);
     if (!body) return jsonError("Invalid request");
     const consent = requirePrivacyConsent(body);

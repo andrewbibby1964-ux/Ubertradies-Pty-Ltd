@@ -176,11 +176,6 @@ export async function listTradies(filters: {
               or aa.region = $${params.length}
             )
         )
-        or exists (
-          select 1 from users suburb_user
-          where suburb_user.id = p.user_id
-            and suburb_user.suburb ilike $${suburbParam}
-        )
       )`);
     } else {
       clauses.push(`(
@@ -188,11 +183,6 @@ export async function listTradies(filters: {
           select 1 from tradie_service_areas aa
           where aa.tradie_id = p.id
             and (aa.suburb ilike $${suburbParam} or aa.region ilike $${suburbParam})
-        )
-        or exists (
-          select 1 from users suburb_user
-          where suburb_user.id = p.user_id
-            and suburb_user.suburb ilike $${suburbParam}
         )
       )`);
     }
@@ -355,8 +345,21 @@ export async function listDemoSampleJobs(): Promise<Job[]> {
      from jobs j
      join users u on u.id = j.customer_id
      where j.is_sample = true
+       and u.is_demo = true
      order by j.updated_at desc`,
   );
+}
+
+export async function jobCustomerIsDemo(jobId: string): Promise<boolean> {
+  if (!isUuid(jobId)) return false;
+  const row = await sqlOne<{ is_demo: boolean }>(
+    `select u.is_demo
+     from jobs j
+     join users u on u.id = j.customer_id
+     where j.id = $1`,
+    [jobId],
+  );
+  return Boolean(row?.is_demo);
 }
 
 export async function listJobsForCustomer(customerId: string): Promise<Job[]> {
@@ -475,7 +478,7 @@ export async function listQuotesForJob(jobId: string): Promise<Quote[]> {
                   or (cp.pack_id in ('yearly-lite', 'yearly-starter', 'yearly-advanced', 'yearly-premium', 'yearly-platinum')
                       and cp.paid_at >= now() - interval '12 months')
                   or (cp.pack_id in ('monthly-lite', 'monthly-starter', 'monthly-advanced', 'monthly-premium', 'monthly-platinum')
-                      and cp.paid_at >= now() - interval '12 months')
+                      and cp.paid_at >= now() - interval '31 days')
                 )
             ) as lead_pack_priority
      from quotes q
@@ -784,8 +787,15 @@ export async function canAccessJob(job: Job, userId: string, role: string, tradi
   if (role === "admin") return true;
   if (job.customer_id === userId) return true;
   if (role === "tradie" && tradieProfileId) {
-    const quote = await sqlOne("select id from quotes where job_id = $1 and tradie_id = $2", [job.id, tradieProfileId]);
-    if (quote) return true;
+    const quote = await sqlOne<{ id: string }>("select id from quotes where job_id = $1 and tradie_id = $2", [
+      job.id,
+      tradieProfileId,
+    ]);
+    if (quote) {
+      const closed = job.status === "Booked" || job.status === "In Progress" || job.status === "Completed";
+      if (!closed) return true;
+      return job.booked_quote_id === quote.id;
+    }
     if ((job.status === "Open" || job.status === "Quoted") && (await tradieMatchesJob(tradieProfileId, job))) {
       return canReceivePriorityLead({
         createdAt: job.created_at,
