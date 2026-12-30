@@ -24,30 +24,26 @@ export default function TradieSetupPage() {
   const [profileReady, setProfileReady] = useState(false);
 
   useEffect(() => {
-    fetch("/api/auth/me")
-      .then((res) => res.json())
-      .then((data) => {
+    Promise.all([
+      fetch("/api/auth/me").then((res) => res.json()),
+      fetch("/api/tradie/profile").then((res) => res.json()).catch(() => ({ profile: null })),
+    ])
+      .then(([data, profileData]) => {
         if (!data.user || data.user.role !== "tradie") {
           router.push("/login?role=tradie&next=/tradie/setup");
           return;
         }
+        const profile = profileData.profile;
         setPhone(data.user.phone || "");
         setEmail(data.user.email || "");
-        setSuburb(data.user.suburb || "");
-        if (data.user.region) setRegion(data.user.region);
+        setSuburb(profile?.suburbs?.[0] || data.user.suburb || "");
+        setRegion(profile?.regions?.[0] || data.user.region || "Sydney");
+        if (profile?.trades?.[0]) setTrade(profile.trades[0]);
+        if (profile?.business_name) setBusinessName(profile.business_name);
+        if (profile?.abn) setAbn(profile.abn);
+        if (profile?.id) setProfileReady(true);
       })
       .catch(() => setError(t("setupLoadError")));
-    fetch("/api/tradie/profile")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.profile?.business_name) setBusinessName(data.profile.business_name);
-        if (data.profile?.abn) setAbn(data.profile.abn);
-        if (Array.isArray(data.profile?.trades) && data.profile.trades[0]) setTrade(data.profile.trades[0]);
-        if (Array.isArray(data.profile?.regions) && data.profile.regions[0]) setRegion(data.profile.regions[0]);
-        if (Array.isArray(data.profile?.suburbs) && data.profile.suburbs[0]) setSuburb(data.profile.suburbs[0]);
-        if (data.profile?.id) setProfileReady(true);
-      })
-      .catch(() => undefined);
   }, [router, t]);
 
   async function saveEssentials() {
