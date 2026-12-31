@@ -307,6 +307,8 @@ export function HomeRollingSlideshow() {
   const track = useRef<HTMLDivElement>(null);
   const offset = useRef(0);
   const halfWidth = useRef(0);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const swiped = useRef(false);
   const [filter, setFilter] = useState<HomeSlideFilter>("all");
   const [playing, setPlaying] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -479,6 +481,33 @@ export function HomeRollingSlideshow() {
         role="region"
         aria-roledescription="carousel"
         aria-label={copy.rollingCarousel}
+        onTouchStart={(event) => {
+          const touch = event.touches[0];
+          touchStart.current = { x: touch.clientX, y: touch.clientY };
+          swiped.current = false;
+        }}
+        onTouchEnd={(event) => {
+          const start = touchStart.current;
+          touchStart.current = null;
+          if (!start || reducedMotion) return;
+          const touch = event.changedTouches[0];
+          const dx = touch.clientX - start.x;
+          const dy = touch.clientY - start.y;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+            swiped.current = true;
+            const forward = (dx < 0) !== (dir === "rtl");
+            nudge(forward ? 1 : -1);
+          }
+        }}
+        onTouchCancel={() => {
+          touchStart.current = null;
+        }}
+        onClickCapture={(event) => {
+          if (!swiped.current) return;
+          event.preventDefault();
+          event.stopPropagation();
+          swiped.current = false;
+        }}
       >
         <div ref={track} className="home-rolling-track">
           {loopSlides.map((slide, index) => {

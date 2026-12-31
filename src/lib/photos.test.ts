@@ -130,6 +130,12 @@ describe("homepage rolling slideshow", () => {
     assert.match(photos, /prefers-reduced-motion/);
     assert.match(photos, /scrollBy/);
     assert.match(photos, /offset\.current \+= direction \* step/);
+    assert.match(photos, /onTouchStart/);
+    assert.match(photos, /onTouchEnd/);
+    assert.match(photos, /onClickCapture/);
+    const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
+    assert.match(css, /\.home-rolling-viewport \{[^}]*touch-action:\s*pan-y;/s);
+    assert.match(css, /\.home-rolling-viewport\.is-static \{[^}]*touch-action:\s*pan-x pan-y;/s);
     assert.doesNotMatch(photos, /const signed = dir === "rtl"/);
     assert.doesNotMatch(photos, /const direction = dir === "rtl" \? -1 : 1/);
     assert.match(hero, /easyHeroTitle/);

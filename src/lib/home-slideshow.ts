@@ -141,7 +141,7 @@ export const HOME_SLIDES: readonly HomeSlide[] = [
     id: "fencing",
     file: "fencing",
     href: "/trades/fencer",
-    alt: "A fencer repairing a timber fence outdoors",
+    alt: "A person painting a timber fence outdoors",
     group: "trades",
     labelKey: "fencing",
   },
