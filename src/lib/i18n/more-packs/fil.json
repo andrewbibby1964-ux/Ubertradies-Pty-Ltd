@@ -689,8 +689,8 @@
   "quickSearchTradeLabel": "Trade o serbisyo",
   "quickSearchTradePlaceholder": "hal. tubero, elektrisyan, builder",
   "quickSearchLocationLabel": "Suburb o postcode",
-  "quickSearchLocationPlaceholder": "Ilagay ang iyong suburb o postcode",
-  "quickSearchSubmit": "Maghanap ng tradie",
+  "quickSearchLocationPlaceholder": "Suburb, postcode, o bansa",
+  "quickSearchSubmit": "Maghanap ng propesyonal",
   "areYouATradieTitle": "Ikaw ba ay tradie?",
   "areYouATradieBody": "Sumali sa Uber Tradies at makipag-ugnayan sa mga customer na naghahanap ng iyong kasanayan.",
   "registerAsATradie": "Magrehistro bilang tradie"

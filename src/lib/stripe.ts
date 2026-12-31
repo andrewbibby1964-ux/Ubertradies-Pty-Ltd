@@ -27,18 +27,48 @@ function trimOrigin(value: string): string {
   return value.replace(/\/$/, "");
 }
 
+export function allowedCheckoutHost(host: string): boolean {
+  const hostname = host.split(":")[0]?.trim().toLowerCase() ?? "";
+  if (!hostname || hostname.includes("/") || hostname.includes("\\") || hostname.includes("@")) return false;
+  if (hostname === "localhost" || hostname === "127.0.0.1") return true;
+  if (hostname === "ubertradies.site" || hostname === "www.ubertradies.site") return true;
+  if (hostname === "uber-tradies.apps.grok.bot") return true;
+  if (
+    hostname === "ubertradies.vercel.app" ||
+    hostname === "ubertradies-pty-ltd.vercel.app" ||
+    hostname === "ubertradies-pty-ltd-tlm7.vercel.app"
+  ) {
+    return true;
+  }
+  if (!hostname.endsWith("-ubertradies-ecd38f1d.vercel.app")) return false;
+  return (
+    hostname.startsWith("ubertradies-") ||
+    hostname.startsWith("ubertradies-pty-ltd-") ||
+    hostname.startsWith("ubertradies-pty-ltd-tlm7-")
+  );
+}
+
+function originFromHost(host: string, proto: string): string | null {
+  if (!allowedCheckoutHost(host)) return null;
+  const scheme = proto === "http" ? "http" : "https";
+  return `${scheme}://${host}`;
+}
+
 export function appOrigin(request?: Request): string {
   const explicit = process.env.NEXT_PUBLIC_APP_URL?.trim() || process.env.APP_URL?.trim();
   if (explicit) return trimOrigin(explicit);
 
   if (request) {
     const forwardedHost = request.headers.get("x-forwarded-host")?.split(",")[0]?.trim();
-    const forwardedProto = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim();
+    const forwardedProto = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() || "https";
     if (forwardedHost) {
-      return `${forwardedProto || "https"}://${forwardedHost}`;
+      const forwardedOrigin = originFromHost(forwardedHost, forwardedProto);
+      if (forwardedOrigin) return forwardedOrigin;
     }
     try {
-      return new URL(request.url).origin;
+      const url = new URL(request.url);
+      const requestOrigin = originFromHost(url.host, url.protocol.replace(":", ""));
+      if (requestOrigin) return requestOrigin;
     } catch {
       // Fall through to environment defaults.
     }

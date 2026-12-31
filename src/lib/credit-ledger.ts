@@ -70,8 +70,14 @@ async function balanceWith(query: QueryFn, userId: string): Promise<number> {
 
 export async function hasPaidCreditPack(userId: string): Promise<boolean> {
   const row = await sqlOne<{ id: string }>(
-    `select id from credit_purchases where user_id = $1 and status = 'paid' limit 1`,
-    [userId],
+    `select id from credit_purchases
+     where user_id = $1 and status = 'paid'
+       and (
+         pack_id <> all($2::text[])
+         or paid_at >= now() - interval '31 days'
+       )
+     limit 1`,
+    [userId, [...LEGACY_LEAD_PACK_IDS]],
   );
   return Boolean(row);
 }

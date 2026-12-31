@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AvailabilityBadge, VerificationBadge } from "@/components/Badges";
+import { TrustBadges } from "@/components/TrustBadges";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
 import { TradeLabel } from "@/components/CatalogLabel";
 import { JobPhotoGallery } from "@/components/JobPhotoGallery";
+import { ReportAccountForm } from "@/components/ReportAccountForm";
+import { ShareUberTradies } from "@/components/ShareUberTradies";
 import { sharedCurrencyRegion, tradeName } from "@/lib/constants";
 import { credentialsForTrades, needsMedicalRegistration } from "@/lib/credentials";
 import { abrLookupUrl, officialRegisterLinks } from "@/lib/legal-identity";
@@ -13,6 +16,7 @@ import { formatDate, moneyForRegion, rateRange, stars } from "@/lib/format";
 import { publicWebsiteHref } from "@/lib/photos";
 import { getTradieById, listReviewsForTradie, listTradiePhotos } from "@/lib/queries";
 import { pageMetadata, truncateDescription } from "@/lib/seo";
+import { cleanBusinessName } from "@/lib/validate";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
@@ -27,10 +31,11 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   }
   const trades = tradie.trades.map(tradeName).join(", ");
   const regions = tradie.regions.slice(0, 3).join(", ");
+  const safeName = cleanBusinessName(tradie.business_name, 80) || "Provider";
   return pageMetadata({
-    title: tradie.business_name,
+    title: safeName,
     description: truncateDescription(
-      `${tradie.business_name} offers ${trades || "lawful work"} in ${regions || "listed markets"} on Uber Tradies. ${tradie.bio}`,
+      `${safeName} offers ${trades || "lawful work"} in ${regions || "listed markets"} on Uber Tradies. ${tradie.bio}`,
     ),
     path: `/tradies/${tradie.id}`,
   });
@@ -61,6 +66,11 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
         <div className="flex flex-wrap gap-2">
           <VerificationBadge status={tradie.verification_status} />
           <AvailabilityBadge value={tradie.availability} />
+          <TrustBadges
+            abn={tradie.abn}
+            licenceNumber={tradie.licence_number}
+            verificationStatus={tradie.verification_status}
+          />
           {tradie.advertised ? (
             <span className="badge badge-ok">
               <T k="advertised" />
@@ -186,6 +196,15 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
           </div>
         </dl>
         <JobPhotoGallery photos={photos} />
+        <div className="mt-6">
+          <ShareUberTradies
+            compact
+            url={`https://ubertradies.site/tradies/${tradie.id}`}
+            text={`${tradie.business_name} on Uber Tradies`}
+            subject={`${tradie.business_name} on Uber Tradies`}
+          />
+        </div>
+        <ReportAccountForm tradieId={tradie.id} />
         <h2 className="text-2xl mt-8">
           <T k="reviews" />
         </h2>
@@ -242,6 +261,9 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
             <T k="publicLiability" />: {tradie.public_liability_insurer || tradie.insurance_provider || <T k="notSupplied" />}
             {tradie.public_liability_policy || tradie.insurance_policy
               ? ` · ${tradie.public_liability_policy || tradie.insurance_policy}`
+              : ""}
+            {tradie.public_liability_expiry || tradie.insurance_expiry
+              ? ` · ${tradie.public_liability_expiry || tradie.insurance_expiry}`
               : ""}
           </li>
           {requirements.some((item) => item.field === "hbcf") || tradie.hbcf_policy ? (

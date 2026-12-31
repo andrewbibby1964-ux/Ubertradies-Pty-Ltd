@@ -553,7 +553,7 @@ export function specialtyLandingTitle(item: Specialty): string {
 
 export function specialtyLandingDescription(item: Specialty): string {
   return truncateDescription(
-    `${item.description} ${tradeName(item.parentCategory)} in NSW, Queensland, and Victoria. Operated by ${OPERATOR.legalName}. Post a job for free.`,
+    `${item.description} ${tradeName(item.parentCategory)} in every city and region. Operated by ${OPERATOR.legalName}. Post a job for free.`,
   );
 }
 

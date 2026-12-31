@@ -89,13 +89,24 @@ export function AudienceLandingView({ landing, jsonLd }: { landing: AudienceLand
             </p>
             <ul className="mt-4 grid gap-2 list-disc pl-5 leading-7">
               <li>
-                <T k="internationalProposedNz" />
+                <Link href="/regions/new-zealand">
+                  <T k="internationalProposedNz" />
+                </Link>
               </li>
               <li>
-                <T k="internationalProposedUk" />
+                <Link href="/regions/united-kingdom">
+                  <T k="internationalProposedUk" />
+                </Link>
               </li>
               <li>
-                <T k="internationalProposedUs" />
+                <Link href="/regions/united-states">
+                  <T k="internationalProposedUs" />
+                </Link>
+              </li>
+              <li>
+                <Link href="/regions/canada">
+                  <T k="seoCanada" />
+                </Link>
               </li>
             </ul>
             <p className="notice mt-4 leading-7">

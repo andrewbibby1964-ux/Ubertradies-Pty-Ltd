@@ -14,6 +14,7 @@ import {
 } from "@/lib/lead-delivery";
 import { getJob, getTradieByUserId, tradieMatchesJob } from "@/lib/queries";
 import { cleanStagePayments, isQuoteFormMode, quoteNeedsStagePayments, stagePaymentTotal } from "@/lib/quote-documents";
+import { maybeAwardTradieReferral } from "@/lib/invite-referrals";
 import { cleanMultiline, cleanText, cleanWebsite, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
@@ -216,6 +217,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
         // Customer notification must not undo a successful lead acceptance.
       }
 
+      await maybeAwardTradieReferral(user.id).catch(() => false);
       return jsonOk(
         {
           quote,

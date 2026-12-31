@@ -215,7 +215,8 @@ export const SEO_REGION_LANDINGS: readonly SeoRegionLanding[] = [
     browsePath: "/tradies?country=New+Zealand",
     jobRegion: "Auckland",
     country: "New Zealand",
-    summary: "Post jobs or find listed providers for lawful work in New Zealand. Confirm local licences with the responsible authority.",
+    summary:
+      "Post jobs or find listed providers for lawful work in New Zealand, including Auckland, Wellington, and Christchurch. Confirm local licences with the responsible authority.",
   },
   {
     slug: "united-kingdom",
@@ -224,7 +225,8 @@ export const SEO_REGION_LANDINGS: readonly SeoRegionLanding[] = [
     browsePath: "/tradies?country=United+Kingdom",
     jobRegion: "London",
     country: "United Kingdom",
-    summary: "Post jobs or find listed providers for lawful work in the United Kingdom.",
+    summary:
+      "Post jobs or find listed providers for lawful work in the United Kingdom, including London, Manchester, and Birmingham. Check Gas Safe, electrical, and building rules for the job location.",
   },
   {
     slug: "united-states",
@@ -233,7 +235,8 @@ export const SEO_REGION_LANDINGS: readonly SeoRegionLanding[] = [
     browsePath: "/tradies?country=United+States",
     jobRegion: "New York",
     country: "United States",
-    summary: "Post jobs or find listed providers for lawful work in the United States.",
+    summary:
+      "Post jobs or find listed providers for lawful work in the United States, including New York and Los Angeles. Trade licensing is state and local.",
   },
   {
     slug: "canada",
@@ -242,7 +245,18 @@ export const SEO_REGION_LANDINGS: readonly SeoRegionLanding[] = [
     browsePath: "/tradies?country=Canada",
     jobRegion: "Toronto",
     country: "Canada",
-    summary: "Post jobs or find listed providers for lawful work in Canada.",
+    summary:
+      "Post jobs or find listed providers for lawful work in Canada, including Toronto and Vancouver. Trade rules are provincial or territorial.",
+  },
+  {
+    slug: "singapore",
+    name: "Singapore",
+    kind: "country",
+    browsePath: "/tradies?country=Singapore",
+    jobRegion: "Singapore",
+    country: "Singapore",
+    summary:
+      "Post jobs or find listed providers for lawful work in Singapore. Confirm local licences and work-pass rules with the responsible authority.",
   },
   {
     slug: "worldwide",
@@ -303,7 +317,7 @@ export function tradeLandingTitle(landing: SeoTradeLanding): string {
 
 export function tradeLandingDescription(landing: SeoTradeLanding): string {
   return truncateDescription(
-    `Post a job for free. ${landing.name} in NSW, Queensland, and Victoria. ${landing.summary}`,
+    `Post a job for free. ${landing.name} jobs and providers in every city and region. ${landing.summary}`,
   );
 }
 
@@ -313,7 +327,7 @@ export function regionLandingTitle(landing: SeoRegionLanding): string {
 
 export function regionLandingDescription(landing: SeoRegionLanding): string {
   return truncateDescription(
-    `Post a job for free. ${landing.name} trades and services. ${landing.summary} NSW, Queensland, and Victoria.`,
+    `Post a job. ${landing.name} trades and services. ${landing.summary} Uber Tradies is open worldwide.`,
   );
 }
 
@@ -325,11 +339,12 @@ export function tradeLandingMetadata(landing: SeoTradeLanding) {
   });
 }
 
-export function regionLandingMetadata(landing: SeoRegionLanding) {
+export function regionLandingMetadata(landing: SeoRegionLanding, locale?: string | null) {
   return pageMetadata({
     title: regionLandingTitle(landing),
     description: regionLandingDescription(landing),
     path: seoRegionPath(landing.slug),
+    locale,
   });
 }
 

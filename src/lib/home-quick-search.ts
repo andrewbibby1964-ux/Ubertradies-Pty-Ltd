@@ -1,4 +1,4 @@
-import { MARKETS, TRADES, isRegion, isTradeSlug, tradeName } from "./constants";
+import { LIVE_COUNTRIES, MARKETS, TRADES, isRegion, isTradeSlug, tradeName } from "./constants";
 import { SPECIALTIES, searchSpecialties, specialtyBySlug } from "./specialties";
 import { extractLocation, extractTrade } from "./voice/intent-router";
 import { foldUtterance } from "./voice/normalize";
@@ -128,23 +128,25 @@ function resolveTradeSlug(raw: string): string {
   return "";
 }
 
-export function resolveQuickSearchLocation(raw: string): { region: string; suburb: string } {
+export function resolveQuickSearchLocation(raw: string): { region: string; suburb: string; country: string } {
   const value = raw.trim();
-  if (!value) return { region: "", suburb: "" };
+  if (!value) return { region: "", suburb: "", country: "" };
   const postcode = value.replace(/\s+/g, "");
   if (/^\d{4}$/.test(postcode) && AU_POSTCODES[postcode]) {
-    return AU_POSTCODES[postcode];
+    return { ...AU_POSTCODES[postcode], country: "Australia" };
   }
   const titled = titleCaseLocation(value);
-  if (isRegion(titled)) return { region: titled, suburb: "" };
   const folded = foldUtterance(value);
+  const country = LIVE_COUNTRIES.find((item) => foldUtterance(item) === folded);
+  if (country) return { region: "", suburb: "", country };
+  if (isRegion(titled)) return { region: titled, suburb: "", country: "" };
   const market = MARKETS.find((item) => foldUtterance(item.region) === folded);
-  if (market) return { region: market.region, suburb: "" };
+  if (market) return { region: market.region, suburb: "", country: "" };
   const extracted = extractLocation(value);
-  if (extracted) return { region: extracted, suburb: "" };
+  if (extracted) return { region: extracted, suburb: "", country: "" };
   const mappedRegion = SUBURB_REGIONS[folded];
-  if (mappedRegion) return { region: mappedRegion, suburb: titled };
-  return { region: "", suburb: titled };
+  if (mappedRegion) return { region: mappedRegion, suburb: titled, country: "" };
+  return { region: "", suburb: titled, country: "" };
 }
 
 export function homeQuickSearchTarget(input: HomeQuickSearchInput): HomeQuickSearchTarget {
@@ -155,10 +157,11 @@ export function homeQuickSearchTarget(input: HomeQuickSearchInput): HomeQuickSea
   const q = trade ? "" : tradeText;
   const params = new URLSearchParams();
   if (trade) params.set("trade", trade);
+  if (location.country) params.set("country", location.country);
   if (location.region) params.set("region", location.region);
   if (location.suburb) params.set("suburb", location.suburb);
   if (q) params.set("q", q);
-  if (!trade && !q && locationText && !location.region && !location.suburb) {
+  if (!trade && !q && locationText && !location.region && !location.suburb && !location.country) {
     params.set("q", locationText);
   }
   const query = params.toString();

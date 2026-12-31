@@ -8,6 +8,7 @@ import { getPaymentForJob } from "@/lib/payments";
 import { stripeConfigured } from "@/lib/stripe";
 import { canAccessJob, getJob, getReviewForJob, getTradieByUserId, listDocumentsForJob, listQuotesForJob } from "@/lib/queries";
 import { loadCustomerContact, notifyCustomer } from "@/lib/customer-delivery";
+import { maybeAwardTradieReferral } from "@/lib/invite-referrals";
 import { jsonError, jsonOk } from "@/lib/validate";
 import type { JobStatus } from "@/lib/constants";
 
@@ -129,6 +130,13 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
       }
     } catch {
       // Status stays updated even if email or SMS is unavailable.
+    }
+    if (next === "Completed" && job.booked_quote_id && !job.is_sample) {
+      const booked = await sqlOne<{ user_id: string }>(
+        `select p.user_id from quotes q join tradie_profiles p on p.id = q.tradie_id where q.id = $1`,
+        [job.booked_quote_id],
+      );
+      if (booked?.user_id) await maybeAwardTradieReferral(booked.user_id).catch(() => false);
     }
     return jsonOk({ job: updated });
   });

@@ -1,5 +1,6 @@
 import { withUser, readJson } from "@/lib/api";
 import { confirmCreditCheckoutSession } from "@/lib/credit-ledger";
+import { maybeAwardTradieReferral } from "@/lib/invite-referrals";
 import { stripeConfigured, stripeUnavailableMessage } from "@/lib/stripe";
 import { jsonError, jsonOk } from "@/lib/validate";
 
@@ -13,6 +14,7 @@ export async function POST(request: Request) {
     const purchase = await confirmCreditCheckoutSession(sessionId, user.id);
     if (!purchase) return jsonError("Credit purchase could not be confirmed.", 400);
     if (purchase.status !== "paid") return jsonError("Payment is not complete yet.", 402);
+    if (user.role === "tradie") await maybeAwardTradieReferral(user.id).catch(() => false);
     return jsonOk({ purchase });
   });
 }

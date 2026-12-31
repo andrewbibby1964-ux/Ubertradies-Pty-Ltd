@@ -13,14 +13,22 @@ import {
 } from "@/lib/constants";
 import { OPERATOR } from "@/lib/entity";
 import { tradieCountsByRegion } from "@/lib/queries";
+import { localeFromPageSearch } from "@/lib/page-locale";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata({
-  title: "Markets",
-  description:
-    "See live Uber Tradies markets for local work in every city and region, plus international and cross-border jobs worldwide, including Australia, New Zealand, and every other country. Quotes use the job currency.",
-  path: "/markets",
-});
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ lang?: string | string[] }>;
+}) {
+  return pageMetadata({
+    title: "Live markets worldwide",
+    description:
+      "See live Uber Tradies markets for local work in every city and region, plus international and cross-border jobs worldwide.",
+    path: "/markets",
+    locale: await localeFromPageSearch(searchParams),
+  });
+}
 
 export default async function MarketsPage() {
   const counts = await tradieCountsByRegion();

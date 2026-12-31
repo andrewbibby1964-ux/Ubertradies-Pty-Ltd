@@ -689,8 +689,8 @@
   "quickSearchTradeLabel": "Фах або послуга",
   "quickSearchTradePlaceholder": "наприклад: сантехнік, електрик, будівельник",
   "quickSearchLocationLabel": "Район або поштовий індекс",
-  "quickSearchLocationPlaceholder": "Введіть район або поштовий індекс",
-  "quickSearchSubmit": "Знайти майстра",
+  "quickSearchLocationPlaceholder": "Передмістя, індекс або країна",
+  "quickSearchSubmit": "Знайти фахівця",
   "areYouATradieTitle": "Ви майстер?",
   "areYouATradieBody": "Приєднуйтеся до Uber Tradies і зв’язуйтеся з клієнтами, які шукають ваші навички.",
   "registerAsATradie": "Зареєструватися як майстер"

@@ -21,8 +21,25 @@ export default function ContactPage() {
       <p className="muted mt-3 leading-7">
         <T k="contactPageLead" />
       </p>
+      <p className="notice mt-4 leading-7">
+        <T k="officialEmailNote" />
+      </p>
       <section className="card p-6 mt-6">
-        <OfficialContacts />
+        <p className="leading-7">
+          <span className="font-semibold">
+            <T k="enquiriesLabel" />:{" "}
+          </span>
+          <a href="mailto:enquiries@ubertradies.org">enquiries@ubertradies.org</a>
+        </p>
+        <p className="mt-2 leading-7">
+          <span className="font-semibold">
+            <T k="supportLabel" />:{" "}
+          </span>
+          <a href="mailto:support@ubertradies.org">support@ubertradies.org</a>
+        </p>
+        <div className="mt-4">
+          <OfficialContacts />
+        </div>
       </section>
       <EntityBoundary />
     </div>

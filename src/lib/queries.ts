@@ -14,13 +14,37 @@ import type {
   TradiePhoto,
   TradieProfile,
 } from "./types";
-import { isUuid } from "./validate";
+import { cleanBusinessName, isUuid } from "./validate";
+
+const LIVE_REVIEW_FILTER = `
+  cu.is_demo = false
+  and j.is_sample = false
+  and cu.email not ilike '%@ubertradies.example'
+`;
+
+const LIVE_RATING_AVG = `coalesce((
+  select round(avg(r.rating)::numeric, 2)
+  from reviews r
+  join users cu on cu.id = r.customer_id
+  join jobs j on j.id = r.job_id
+  where r.tradie_id = p.id and ${LIVE_REVIEW_FILTER}
+), 0)`;
+
+const LIVE_REVIEW_COUNT = `coalesce((
+  select count(*)::int
+  from reviews r
+  join users cu on cu.id = r.customer_id
+  join jobs j on j.id = r.job_id
+  where r.tradie_id = p.id and ${LIVE_REVIEW_FILTER}
+), 0)`;
 
 const TRADIE_SELECT = `
   p.id, p.user_id, p.business_name, p.bio, p.hourly_rate_min, p.hourly_rate_max, p.callout_fee,
-  p.verification_status, p.availability, p.rating_avg, p.review_count, p.is_sample, p.listing_status,
+  p.verification_status, p.availability, ${LIVE_RATING_AVG} as rating_avg, ${LIVE_REVIEW_COUNT} as review_count, p.is_sample, p.listing_status,
+  p.abn, p.licence_number,
   p.country, p.languages, p.work_modes, p.rate_currency, p.website_url,
   p.job_alert_channel, p.job_alert_radius_km,
+  exists (select 1 from users founder where founder.id = p.user_id and founder.founding_tradie = true) as founding_tradie,
   exists (
     select 1 from credit_purchases cp
     where cp.user_id = p.user_id and cp.pack_id = 'advertise' and cp.status = 'paid'
@@ -60,6 +84,7 @@ const PUBLIC_LIVE_JOB = `
 function mapTradie(row: TradieCard): TradieCard {
   return {
     ...row,
+    business_name: cleanBusinessName(row.business_name, 80) || "Provider",
     trades: asStringArray(row.trades),
     regions: asStringArray(row.regions),
     suburbs: asStringArray(row.suburbs),
@@ -156,7 +181,7 @@ export async function listTradies(filters: {
   }
   if (filters.minRating && filters.minRating > 0) {
     params.push(filters.minRating);
-    clauses.push(`p.rating_avg >= $${params.length}`);
+    clauses.push(`${LIVE_RATING_AVG} >= $${params.length}`);
   }
   if (filters.suburb) {
     const resolvedLocation = resolveQuickSearchLocation(filters.suburb);
@@ -175,11 +200,6 @@ export async function listTradies(filters: {
               or aa.region = $${params.length}
             )
         )
-        or exists (
-          select 1 from users suburb_user
-          where suburb_user.id = p.user_id
-            and suburb_user.suburb ilike $${suburbParam}
-        )
       )`);
     } else {
       clauses.push(`(
@@ -187,11 +207,6 @@ export async function listTradies(filters: {
           select 1 from tradie_service_areas aa
           where aa.tradie_id = p.id
             and (aa.suburb ilike $${suburbParam} or aa.region ilike $${suburbParam})
-        )
-        or exists (
-          select 1 from users suburb_user
-          where suburb_user.id = p.user_id
-            and suburb_user.suburb ilike $${suburbParam}
         )
       )`);
     }
@@ -221,7 +236,7 @@ export async function listTradies(filters: {
      left join tradie_service_areas a on a.tradie_id = p.id
      where ${clauses.join(" and ")}
      group by p.id
-     order by advertised desc, p.rating_avg desc, p.review_count desc, p.business_name asc
+     order by advertised desc, rating_avg desc, review_count desc, p.business_name asc
      limit 200`,
     params,
   );
@@ -236,7 +251,7 @@ export async function getTradieById(
   if (!isUuid(id)) return null;
   const row = await sqlOne<TradieProfile>(
     `select ${TRADIE_SELECT},
-            p.abn, p.licence_number, p.licence_type, p.insurance_provider, p.insurance_policy,
+            p.licence_type, p.insurance_provider, p.insurance_policy,
             p.insurance_expiry::text as insurance_expiry, p.public_liability_insurer, p.public_liability_policy,
             p.public_liability_expiry::text as public_liability_expiry, p.hbcf_provider, p.hbcf_policy,
             p.qualification_name, p.qualification_number, p.qualification_institution,
@@ -354,8 +369,21 @@ export async function listDemoSampleJobs(): Promise<Job[]> {
      from jobs j
      join users u on u.id = j.customer_id
      where j.is_sample = true
+       and u.is_demo = true
      order by j.updated_at desc`,
   );
+}
+
+export async function jobCustomerIsDemo(jobId: string): Promise<boolean> {
+  if (!isUuid(jobId)) return false;
+  const row = await sqlOne<{ is_demo: boolean }>(
+    `select u.is_demo
+     from jobs j
+     join users u on u.id = j.customer_id
+     where j.id = $1`,
+    [jobId],
+  );
+  return Boolean(row?.is_demo);
 }
 
 export async function listJobsForCustomer(customerId: string): Promise<Job[]> {
@@ -454,7 +482,7 @@ export async function listJobsForTradie(tradieProfileId: string): Promise<Job[]>
 
 export async function listQuotesForJob(jobId: string): Promise<Quote[]> {
   const rows = await sql<Quote>(
-    `select q.*, p.business_name, p.verification_status, p.rating_avg, p.user_id as tradie_user_id,
+    `select q.*, p.business_name, p.verification_status, ${LIVE_RATING_AVG} as rating_avg, p.user_id as tradie_user_id,
             p.abn, p.licence_type, p.licence_number, p.public_liability_insurer, p.public_liability_policy,
             p.hbcf_provider, p.hbcf_policy, p.qualification_name, p.qualification_number, p.qualification_institution,
             p.professional_indemnity_insurer, p.professional_indemnity_policy, p.legal_name,
@@ -474,7 +502,7 @@ export async function listQuotesForJob(jobId: string): Promise<Quote[]> {
                   or (cp.pack_id in ('yearly-lite', 'yearly-starter', 'yearly-advanced', 'yearly-premium', 'yearly-platinum')
                       and cp.paid_at >= now() - interval '12 months')
                   or (cp.pack_id in ('monthly-lite', 'monthly-starter', 'monthly-advanced', 'monthly-premium', 'monthly-platinum')
-                      and cp.paid_at >= now() - interval '12 months')
+                      and cp.paid_at >= now() - interval '31 days')
                 )
             ) as lead_pack_priority
      from quotes q
@@ -529,8 +557,13 @@ export async function getReviewForJob(jobId: string): Promise<Review | null> {
 export async function listReviewsForTradie(tradieId: string): Promise<Review[]> {
   return sql<Review>(
     `select r.*, u.name as customer_name
-     from reviews r join users u on u.id = r.customer_id
+     from reviews r
+     join users u on u.id = r.customer_id
+     join jobs j on j.id = r.job_id
      where r.tradie_id = $1
+       and u.is_demo = false
+       and j.is_sample = false
+       and u.email not ilike '%@ubertradies.example'
      order by r.created_at desc
      limit 20`,
     [tradieId],
@@ -567,6 +600,90 @@ export type MarketplaceCounts = MarketplaceActivityCounts & {
   live: MarketplaceActivityCounts;
   sample: MarketplaceActivityCounts;
 };
+
+export type MarketplaceOutcomeCounts = {
+  registeredCustomers: number;
+  registeredTradies: number;
+  jobsPosted: number;
+  completedJobs: number;
+  completionRate: number;
+  completedProfiles: number;
+  quotesSubmitted: number;
+  successfulConnections: number;
+  customerToJobRate: number;
+  tradieToQuoteRate: number;
+  jobToConnectionRate: number;
+  foundingTradies: number;
+};
+
+export async function marketplaceOutcomeCounts(): Promise<MarketplaceOutcomeCounts> {
+  const liveUser = `u.is_demo = false and u.email not ilike '%@ubertradies.example'`;
+  const [customers, tradies, jobs, completed] = await Promise.all([
+    sqlOne<{ n: string }>(`select count(*)::text as n from users u where u.role = 'customer' and ${liveUser}`),
+    sqlOne<{ n: string }>(`select count(*)::text as n from users u where u.role = 'tradie' and ${liveUser}`),
+    sqlOne<{ n: string }>(
+      `select count(*)::text as n from jobs j
+       join users u on u.id = j.customer_id
+       where j.is_sample = false and ${liveUser}`,
+    ),
+    sqlOne<{ n: string }>(
+      `select count(*)::text as n from jobs j
+       join users u on u.id = j.customer_id
+       where j.is_sample = false and j.status = 'Completed' and ${liveUser}`,
+    ),
+  ]);
+  const jobsPosted = Number(jobs?.n ?? 0);
+  const completedJobs = Number(completed?.n ?? 0);
+  const [profiles, quotes, connections, founders] = await Promise.all([
+    sqlOne<{ n: string }>(
+      `select count(*)::text as n
+       from tradie_profiles p
+       join users u on u.id = p.user_id
+       where p.is_sample = false
+         and p.listing_status = 'active'
+         and p.business_name <> ''
+         and exists (select 1 from tradie_trades t where t.tradie_id = p.id)
+         and exists (select 1 from tradie_service_areas a where a.tradie_id = p.id)
+         and ${liveUser}`,
+    ),
+    sqlOne<{ n: string }>(
+      `select count(*)::text as n
+       from quotes q
+       join jobs j on j.id = q.job_id
+       join users u on u.id = j.customer_id
+       where q.is_sample = false and j.is_sample = false and ${liveUser}`,
+    ),
+    sqlOne<{ n: string }>(
+      `select count(*)::text as n
+       from jobs j
+       join users u on u.id = j.customer_id
+       where j.is_sample = false
+         and j.status in ('Booked', 'In Progress', 'Completed')
+         and ${liveUser}`,
+    ),
+    sqlOne<{ n: string }>(
+      `select count(*)::text as n from users u where u.founding_tradie = true and ${liveUser}`,
+    ),
+  ]);
+  const registeredCustomers = Number(customers?.n ?? 0);
+  const registeredTradies = Number(tradies?.n ?? 0);
+  const quotesSubmitted = Number(quotes?.n ?? 0);
+  const successfulConnections = Number(connections?.n ?? 0);
+  return {
+    registeredCustomers,
+    registeredTradies,
+    jobsPosted,
+    completedJobs,
+    completionRate: jobsPosted ? Math.round((completedJobs / jobsPosted) * 1000) / 10 : 0,
+    completedProfiles: Number(profiles?.n ?? 0),
+    quotesSubmitted,
+    successfulConnections,
+    customerToJobRate: registeredCustomers ? Math.round((jobsPosted / registeredCustomers) * 1000) / 10 : 0,
+    tradieToQuoteRate: registeredTradies ? Math.round((quotesSubmitted / registeredTradies) * 1000) / 10 : 0,
+    jobToConnectionRate: jobsPosted ? Math.round((successfulConnections / jobsPosted) * 1000) / 10 : 0,
+    foundingTradies: Number(founders?.n ?? 0),
+  };
+}
 
 async function activityCounts(sample: boolean): Promise<MarketplaceActivityCounts> {
   const liveTradie = sample
@@ -699,8 +816,15 @@ export async function canAccessJob(job: Job, userId: string, role: string, tradi
   if (role === "admin") return true;
   if (job.customer_id === userId) return true;
   if (role === "tradie" && tradieProfileId) {
-    const quote = await sqlOne("select id from quotes where job_id = $1 and tradie_id = $2", [job.id, tradieProfileId]);
-    if (quote) return true;
+    const quote = await sqlOne<{ id: string }>("select id from quotes where job_id = $1 and tradie_id = $2", [
+      job.id,
+      tradieProfileId,
+    ]);
+    if (quote) {
+      const closed = job.status === "Booked" || job.status === "In Progress" || job.status === "Completed";
+      if (!closed) return true;
+      return job.booked_quote_id === quote.id;
+    }
     if ((job.status === "Open" || job.status === "Quoted") && (await tradieMatchesJob(tradieProfileId, job))) {
       return canReceivePriorityLead({
         createdAt: job.created_at,

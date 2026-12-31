@@ -69,7 +69,17 @@ function LoginForm() {
       </div>
       <p className="mt-4 text-sm">
         {t("newHere")}{" "}
-        <Link href={tradieSignIn ? "/register?role=provider&next=/tradie/jobs" : "/register"}>{t("createAccount")}</Link>
+        <Link
+          href={
+            tradieSignIn
+              ? "/register?role=provider&next=/tradie/jobs"
+              : next && next.startsWith("/") && !next.startsWith("//")
+                ? `/register?next=${encodeURIComponent(next)}`
+                : "/register"
+          }
+        >
+          {t("createAccount")}
+        </Link>
       </p>
       {tradieSignIn ? (
         <div className="mt-8">

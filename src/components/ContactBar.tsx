@@ -8,15 +8,18 @@ export function ContactBar() {
   return (
     <nav className="contact-bar border-b border-[var(--line)] bg-[var(--sand)]" aria-label={t("officialContactsNav")}>
       <div className="shell py-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs sm:text-sm">
-        <span className="font-semibold">{t("administrationLabel")}</span>
-        <a href={`tel:${OPERATOR.phoneTel}`}>
+        <span className="contact-pair">
+          <span className="font-semibold">{t("enquiriesLabel")}</span>
+          <a href={`mailto:${OPERATOR.emails.enquiries}`}>{OPERATOR.emails.enquiries}</a>
+        </span>
+        <span className="contact-pair">
+          <span className="font-semibold">{t("supportLabel")}</span>
+          <a href={`mailto:${OPERATOR.emails.support}`}>{OPERATOR.emails.support}</a>
+        </span>
+        <span className="contact-extra font-semibold">{t("administrationLabel")}</span>
+        <a className="contact-extra" href={`tel:${OPERATOR.phoneTel}`}>
           <bdi dir="ltr">{OPERATOR.phone}</bdi>
         </a>
-        <a className="contact-extra" href={`mailto:${OPERATOR.emails.admin}`}>{OPERATOR.emails.admin}</a>
-        <span className="font-semibold">{t("enquiriesLabel")}</span>
-        <a href={`mailto:${OPERATOR.emails.enquiries}`}>{OPERATOR.emails.enquiries}</a>
-        <span className="contact-extra font-semibold">{t("administrationOperationsLabel")}</span>
-        <a className="contact-extra" href={`mailto:${OPERATOR.emails.operations}`}>{OPERATOR.emails.operations}</a>
       </div>
     </nav>
   );

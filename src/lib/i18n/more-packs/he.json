@@ -689,8 +689,8 @@
   "quickSearchTradeLabel": "מקצוע או שירות",
   "quickSearchTradePlaceholder": "לדוגמה: אינסטלטור, חשמלאי, קבלן",
   "quickSearchLocationLabel": "פרבר או מיקוד",
-  "quickSearchLocationPlaceholder": "הזינו פרבר או מיקוד",
-  "quickSearchSubmit": "מצאו בעל מקצוע",
+  "quickSearchLocationPlaceholder": "פרבר, מיקוד או מדינה",
+  "quickSearchSubmit": "מצאו איש מקצוע",
   "areYouATradieTitle": "אתם בעלי מקצוע?",
   "areYouATradieBody": "הצטרפו ל-Uber Tradies והתחברו ללקוחות שמחפשים את הכישורים שלכם.",
   "registerAsATradie": "הירשמו כבעל מקצוע"

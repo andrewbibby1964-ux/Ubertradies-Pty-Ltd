@@ -14,6 +14,7 @@ export type SitemapXmlEntry = {
   lastModified?: Date | string;
   changeFrequency?: SitemapChangeFrequency;
   priority?: number;
+  languages?: Record<string, string>;
 };
 
 function serializeLastModified(value: Date | string): string {
@@ -22,10 +23,16 @@ function serializeLastModified(value: Date | string): string {
 
 export function serializeSitemapXml(entries: SitemapXmlEntry[]): string {
   let content = '<?xml version="1.0" encoding="UTF-8"?>\n';
-  content += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
+  content +=
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
   for (const item of entries) {
     content += "<url>\n";
     content += `<loc>${escapeXml(item.url)}</loc>\n`;
+    if (item.languages) {
+      for (const [hreflang, href] of Object.entries(item.languages)) {
+        content += `<xhtml:link rel="alternate" hreflang="${escapeXml(hreflang)}" href="${escapeXml(href)}" />\n`;
+      }
+    }
     if (item.lastModified) {
       content += `<lastmod>${escapeXml(serializeLastModified(item.lastModified))}</lastmod>\n`;
     }

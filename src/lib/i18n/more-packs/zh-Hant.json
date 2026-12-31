@@ -689,8 +689,8 @@
   "quickSearchTradeLabel": "工種或服務",
   "quickSearchTradePlaceholder": "例如：水電工、電工、建築商",
   "quickSearchLocationLabel": "郊區或郵遞區號",
-  "quickSearchLocationPlaceholder": "輸入您的郊區或郵遞區號",
-  "quickSearchSubmit": "尋找師傅",
+  "quickSearchLocationPlaceholder": "郊區、郵遞區號或國家",
+  "quickSearchSubmit": "尋找專業人士",
   "areYouATradieTitle": "您是師傅嗎？",
   "areYouATradieBody": "加入 Uber Tradies，與正在尋找您技能的顧客建立聯繫。",
   "registerAsATradie": "註冊成為師傅"

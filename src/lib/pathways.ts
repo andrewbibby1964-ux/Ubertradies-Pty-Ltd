@@ -242,7 +242,7 @@ export const PATHWAYS: Pathway[] = [
       },
       {
         label: "Building and Plumbing Commission — Victoria",
-        href: "https://www.vba.vic.gov.au/",
+        href: "https://www.bpc.vic.gov.au/",
         note: "Victorian starting point for building and plumbing practitioner information. The Victorian Building Authority now trades as the Building and Plumbing Commission. A search is not a licence decision.",
       },
       {

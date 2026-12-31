@@ -10,6 +10,7 @@ import { useI18n } from "@/components/I18nProvider";
 import { tradeName } from "@/lib/constants";
 import { moneyRange } from "@/lib/format";
 import type { Job, TradieProfile } from "@/lib/types";
+import { InvitePanel } from "@/components/InvitePanel";
 
 type Me = { id: string; role: string; name: string; email?: string; phone?: string | null; isDemo?: boolean };
 type Counts = { tradies: number; openJobs: number; activeQuotes: number; bookings: number };
@@ -174,6 +175,7 @@ export default function DashboardPage() {
           demo={Boolean(me.isDemo)}
         />
         <JobList title={t("quotedBookedJobs")} jobs={quotedJobs} empty={t("nothingHere")} quotesLabel={(count) => t("quotesCount", { count })} />
+        <InvitePanel />
       </div>
     );
   }
@@ -209,6 +211,7 @@ export default function DashboardPage() {
       ) : (
         <JobList title={t("yourJobs")} jobs={jobs} empty={t("nothingHere")} quotesLabel={(count) => t("quotesCount", { count })} />
       )}
+      <InvitePanel />
     </div>
   );
 }

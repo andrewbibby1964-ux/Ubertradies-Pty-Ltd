@@ -8,7 +8,7 @@ import { getTradieByUserId } from "@/lib/queries";
 import { normalizeJobAlertChannel, normalizeJobAlertRadius } from "@/lib/job-alerts";
 import { persistLeadDeliveryPreference, validateLeadDeliveryChoice } from "@/lib/lead-delivery";
 import { requirePrivacyConsent } from "@/lib/privacy-consent";
-import { cleanMultiline, cleanText, cleanWebsite, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
+import { cleanBusinessName, cleanMultiline, cleanText, cleanWebsite, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
 
 export async function GET() {
   return withRole(["tradie"], async (user) => {
@@ -22,7 +22,7 @@ export async function PUT(request: Request) {
     const body = await readJson(request);
     if (!body) return jsonError("Invalid request");
 
-    const businessName = cleanText(body.businessName, 120);
+    const businessName = cleanBusinessName(body.businessName, 80);
     const bio = cleanMultiline(body.bio, 4000);
     const trades = Array.isArray(body.trades)
       ? [...new Set(body.trades.filter((t): t is string => typeof t === "string" && isTradeSlug(t)))]
@@ -361,6 +361,12 @@ export async function PUT(request: Request) {
           );
       const tradieId = rows[0]?.id;
       if (!tradieId) throw new Error("Profile save failed");
+      await query(
+        `update tradie_profiles
+         set listing_status = 'active', setup_pending = false, updated_at = now()
+         where id = $1 and setup_pending = true and listing_status = 'hidden'`,
+        [tradieId],
+      );
       await query(
         `update tradie_profiles
          set logo_url = $2, quote_form_mode = $3, own_quote_form_url = $4,

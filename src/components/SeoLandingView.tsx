@@ -14,6 +14,8 @@ import {
   type SeoRegionLanding,
   type SeoTradeLanding,
 } from "@/lib/seo-landings";
+import { countryGuide } from "@/lib/country-guides";
+import { LOCAL_LANDINGS, localLandingPath } from "@/lib/local-landings";
 
 const TRADE_NAME_KEYS: Record<string, MessageKey> = {
   plumber: "seoPlumber",
@@ -44,6 +46,7 @@ const REGION_NAME_KEYS: Record<string, MessageKey | null> = {
   "united-kingdom": "seoUnitedKingdom",
   "united-states": "seoUnitedStates",
   canada: "seoCanada",
+  singapore: "seoSingapore",
   worldwide: "seoWorldwide",
 };
 
@@ -162,6 +165,46 @@ export function RegionLandingView({ landing, jsonLd }: { landing: SeoRegionLandi
       <p className="muted mt-2 max-w-3xl leading-7">
         <T k="tradeLocationNote" />
       </p>
+      {countryGuide(landing.slug) ? (
+        <section className="card p-6 mt-6 grid gap-3">
+          <p className="leading-7">{countryGuide(landing.slug)?.intro}</p>
+          <h2 className="text-2xl">
+            <T k="countryLicensing" />
+          </h2>
+          <p className="leading-7">{countryGuide(landing.slug)?.licensing}</p>
+          <h2 className="text-2xl">
+            <T k="countryCommonWork" />
+          </h2>
+          <p className="leading-7">{countryGuide(landing.slug)?.commonWork}</p>
+          <h2 className="text-2xl">
+            <T k="countryPosting" />
+          </h2>
+          <p className="leading-7">{countryGuide(landing.slug)?.posting}</p>
+          <ul className="grid gap-2">
+            {countryGuide(landing.slug)?.links.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} rel="noreferrer" target="_blank">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      {landing.slug === "sydney" || landing.slug === "central-coast" || landing.slug === "newcastle" ? (
+        <section className="mt-6">
+          <h2 className="text-2xl">
+            <T k="localFindProviders" />
+          </h2>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {LOCAL_LANDINGS.filter((item) => item.place === landing.slug).map((item) => (
+              <Link key={`${item.trade}-${item.place}`} href={localLandingPath(item.trade, item.place)} className="btn btn-ghost tap-target">
+                {item.title}
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
       <div className="mt-6 flex flex-wrap gap-3">
         <Link href={jobPostPath({ region: landing.jobRegion })} className="btn btn-primary">
           <T k="postJob" />

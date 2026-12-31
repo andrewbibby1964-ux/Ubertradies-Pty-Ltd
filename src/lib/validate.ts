@@ -3,6 +3,18 @@ export function cleanText(value: unknown, max: number): string {
   return value.replace(/\s+/g, " ").trim().slice(0, max);
 }
 
+export function cleanBusinessName(value: unknown, max = 80): string {
+  if (typeof value !== "string") return "";
+  const stripped = value
+    .replace(/<[^>]*>/g, " ")
+    .replace(/[<>"'`]/g, " ")
+    .replace(/[^\p{L}\p{N} .,'&()/-]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, max);
+  return stripped;
+}
+
 export function cleanMultiline(value: unknown, max: number): string {
   if (typeof value !== "string") return "";
   return value.replace(/\r\n/g, "\n").trim().slice(0, max);

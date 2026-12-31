@@ -14,21 +14,23 @@ describe("Homepage quick search", () => {
   it("maps trade names and suburbs onto the live /tradies directory", () => {
     assert.equal(homeQuickSearchTarget({ trade: "Plumber", location: "Parramatta" }).href, "/tradies?trade=plumbing&region=Sydney&suburb=Parramatta");
     assert.equal(homeQuickSearchTarget({ trade: "Electrician", location: "Sydney" }).href, "/tradies?trade=electrical&region=Sydney");
-    assert.equal(homeQuickSearchTarget({ trade: "Builder", location: "2150" }).href, "/tradies?trade=building&region=Sydney&suburb=Parramatta");
+    assert.equal(homeQuickSearchTarget({ trade: "Builder", location: "2150" }).href, "/tradies?trade=building&country=Australia&region=Sydney&suburb=Parramatta");
     assert.equal(homeQuickSearchTarget({}).href, "/tradies");
     assert.equal(homeQuickSearchTarget({ trade: "custom kiln repair", location: "Byron Bay" }).href, "/tradies?suburb=Byron+Bay&q=custom+kiln+repair");
     assert.equal(homeQuickSearchTarget({ location: "Londres" }).href, "/tradies?region=London");
     assert.equal(homeQuickSearchTarget({ location: "NYC" }).href, "/tradies?region=New+York");
     assert.equal(homeQuickSearchTarget({ location: "悉尼" }).href, "/tradies?region=Sydney");
-    assert.deepEqual(resolveQuickSearchLocation("2150"), { suburb: "Parramatta", region: "Sydney" });
-    assert.deepEqual(resolveQuickSearchLocation("Londres"), { suburb: "", region: "London" });
+    assert.deepEqual(resolveQuickSearchLocation("2150"), { suburb: "Parramatta", region: "Sydney", country: "Australia" });
+    assert.deepEqual(resolveQuickSearchLocation("Londres"), { suburb: "", region: "London", country: "" });
+    assert.equal(homeQuickSearchTarget({ location: "Australia" }).href, "/tradies?country=Australia");
   });
 
   it("places the quick search and tradie callout on the homepage without changing the approved H1", () => {
     assert.match(home, /HomeQuickSearch/);
-    assert.match(search, /quickSearchSubmit/);
-    assert.match(search, /registerAsATradie/);
-    assert.match(search, /\/register\?role=provider/);
+    assert.match(search, /homeFindProfessional/);
+    assert.match(search, /foundingCampaignCta/);
+    assert.match(search, /\/founding-tradies/);
+    assert.doesNotMatch(search, /home-tradie-callout/);
     assert.match(search, /homeQuickSearchTarget/);
     assert.doesNotMatch(search, /free quotes/i);
     assert.doesNotMatch(home, /free quotes/i);
@@ -36,9 +38,11 @@ describe("Homepage quick search", () => {
     assert.doesNotMatch(hero, /find-a-tradie/);
     assert.equal(
       en.easyHeroTitle,
-      "Get the right work done by qualified, licensed, and insured tradies and professionals, at the right time.",
+      "Find a Tradie. Get the Job Done. Find More Work.",
     );
-    assert.equal(en.quickSearchSubmit, "Find a Tradie");
+    assert.equal(en.quickSearchSubmit, "Find a professional");
+    assert.match(search, /homeFindProfessional/);
+    assert.match(hero, /homeMarketplaceTagline/);
     assert.equal(en.registerAsATradie, "Register as a Tradie");
     assert.equal(en.areYouATradieBody, "Join Uber Tradies and connect with customers looking for your skills.");
     assert.match(tradies, /suburb/);

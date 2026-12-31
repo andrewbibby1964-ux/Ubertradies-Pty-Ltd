@@ -11,7 +11,7 @@ import {
   type LeadDeliveryStatus,
 } from "./lead-delivery";
 import { sendEmail, sendSms } from "./notify";
-import { toE164 } from "./phone";
+import { isValidMobilePhone, toE164 } from "./phone";
 import type { Job } from "./types";
 
 export const CUSTOMER_DELIVERY_EVENTS = ["job_posted", "quote_received", "booking_accepted", "status_updated"] as const;
@@ -82,6 +82,8 @@ export async function notifyCustomer(input: {
     let result: { status: LeadDeliveryStatus; detail: string };
     if (input.skipSend) {
       result = { status: "skipped", detail: "Sample and demo jobs stay on this page and are not sent." };
+    } else if (deliveryChannel === "sms" && !isValidMobilePhone(input.phone)) {
+      result = { status: "skipped", detail: "SMS needs a valid mobile phone number." };
     } else if (!destination) {
       result = {
         status: "failed",

@@ -78,14 +78,15 @@ export default async function TradiesPage({
   const language = typeof params.language === "string" ? params.language : "";
   const workMode = typeof params.workMode === "string" ? params.workMode : "";
   const regionFilter = region || resolvedLocation.region;
-  const suburbFilter = resolvedLocation.region && !resolvedLocation.suburb ? "" : suburb;
+  const countryFilter = country || resolvedLocation.country;
+  const suburbFilter = (resolvedLocation.region || resolvedLocation.country) && !resolvedLocation.suburb ? "" : suburb;
   const market = regionFilter ? marketForRegion(regionFilter) : undefined;
   const stateRegions = state ? regionsForState(state) : [];
   const tradies = await listTradies({
     trade: trade || undefined,
     region: regionFilter || undefined,
-    regions: regionFilter || country ? undefined : stateRegions.length > 0 ? stateRegions : undefined,
-    country: country || undefined,
+    regions: regionFilter || countryFilter ? undefined : stateRegions.length > 0 ? stateRegions : undefined,
+    country: countryFilter || undefined,
     language: language || undefined,
     workMode: workMode || undefined,
     availability: availability || undefined,
@@ -267,15 +268,22 @@ export default async function TradiesPage({
           </button>
         </div>
       </form>
-      <p className="mt-6 text-sm muted">
-        <T
-          k={tradies.length === 1 ? "listingCountLive" : "listingCountLivePlural"}
-          vars={{ count: tradies.length }}
-        />
-      </p>
+      {tradies.length > 0 ? (
+        <p className="mt-6 text-sm muted">
+          <T
+            k={tradies.length === 1 ? "listingCountLive" : "listingCountLivePlural"}
+            vars={{ count: tradies.length }}
+          />
+        </p>
+      ) : null}
       {tradies.length === 0 ? (
-        <div className="mt-4">
+        <div className="mt-4 grid gap-3">
           <FoundingTradiesEmpty />
+          <p className="leading-7">
+            <Link href="/founding-tradies" className="font-semibold">
+              <T k="foundingCampaignCta" />
+            </Link>
+          </p>
         </div>
       ) : (
         <div className="grid-cards mt-4">

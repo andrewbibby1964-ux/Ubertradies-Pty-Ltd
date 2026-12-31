@@ -1,7 +1,12 @@
-import { sql } from "./db";
+import { sql, sqlOne } from "./db";
 import { sendEmail as sendSharedEmail, sendSms as sendSharedSms } from "./notify";
+import { isValidMobilePhone } from "./phone";
 import { coordsForPlace, distanceKm } from "./region-coords";
 import type { Job } from "./types";
+
+export const JOB_ALERT_SMS_PER_JOB = 20;
+export const JOB_ALERT_SMS_PER_TRADIE_DAY = 10;
+export const JOB_ALERT_SMS_PER_DAY = 200;
 
 export const JOB_ALERT_CHANNELS = ["off", "email", "sms", "both"] as const;
 export type JobAlertChannel = (typeof JOB_ALERT_CHANNELS)[number];
@@ -56,6 +61,7 @@ type AlertRecipient = {
   tradie_id: string;
   email: string;
   phone: string | null;
+  verification_status: string;
   channel: JobAlertChannel;
   radius_km: number;
   regions: string[];
@@ -117,10 +123,36 @@ function alertCopy(job: Job): { subject: string; text: string } {
   return { subject, text };
 }
 
+async function customerMayTriggerSms(job: Job): Promise<boolean> {
+  const customer = await sqlOne<{ email: string; phone: string | null; is_demo: boolean }>(
+    `select email, phone, is_demo from users where id = $1`,
+    [job.customer_id],
+  );
+  if (!customer || customer.is_demo) return false;
+  if (!customer.email || !customer.email.includes("@")) return false;
+  return isValidMobilePhone(customer.phone);
+}
+
+async function smsCapReached(jobId: string, tradieId: string): Promise<boolean> {
+  const counts = await sqlOne<{ job_n: string; tradie_n: string; day_n: string }>(
+    `select
+       (select count(*)::text from job_alert_deliveries where job_id = $1 and channel = 'sms' and status in ('sent', 'queued')) as job_n,
+       (select count(*)::text from job_alert_deliveries where tradie_id = $2 and channel = 'sms' and status in ('sent', 'queued') and created_at >= now() - interval '1 day') as tradie_n,
+       (select count(*)::text from job_alert_deliveries where channel = 'sms' and status in ('sent', 'queued') and created_at >= now() - interval '1 day') as day_n`,
+    [jobId, tradieId],
+  );
+  return (
+    Number(counts?.job_n ?? 0) >= JOB_ALERT_SMS_PER_JOB ||
+    Number(counts?.tradie_n ?? 0) >= JOB_ALERT_SMS_PER_TRADIE_DAY ||
+    Number(counts?.day_n ?? 0) >= JOB_ALERT_SMS_PER_DAY
+  );
+}
+
 export async function notifyMatchingProviders(job: Job): Promise<number> {
   if (job.is_sample) return 0;
+  const smsAllowed = await customerMayTriggerSms(job);
   const recipients = await sql<AlertRecipient>(
-    `select p.id as tradie_id, u.email, u.phone, p.job_alert_channel as channel,
+    `select p.id as tradie_id, u.email, u.phone, p.verification_status, p.job_alert_channel as channel,
             p.job_alert_radius_km as radius_km,
             coalesce(array_agg(distinct a.region) filter (where a.region is not null), '{}') as regions,
             coalesce(array_agg(distinct t.trade_slug) filter (where t.trade_slug is not null), '{}') as trades
@@ -140,7 +172,7 @@ export async function notifyMatchingProviders(job: Job): Promise<number> {
              or (cp.pack_id in ('yearly-lite', 'yearly-starter', 'yearly-advanced', 'yearly-premium', 'yearly-platinum')
                  and cp.paid_at >= now() - interval '12 months')
              or (cp.pack_id in ('monthly-lite', 'monthly-starter', 'monthly-advanced', 'monthly-premium', 'monthly-platinum')
-                 and cp.paid_at >= now() - interval '12 months')
+                 and cp.paid_at >= now() - interval '31 days')
            )
        )
      group by p.id, u.email, u.phone`,
@@ -165,7 +197,14 @@ export async function notifyMatchingProviders(job: Job): Promise<number> {
 
     const channels: Array<"email" | "sms"> = [];
     if (recipient.channel === "email" || recipient.channel === "both") channels.push("email");
-    if (recipient.channel === "sms" || recipient.channel === "both") channels.push("sms");
+    if (
+      smsAllowed &&
+      (recipient.channel === "sms" || recipient.channel === "both") &&
+      recipient.verification_status === "Compliance Checked" &&
+      isValidMobilePhone(recipient.phone)
+    ) {
+      channels.push("sms");
+    }
 
     for (const channel of channels) {
       const destination = channel === "email" ? recipient.email : recipient.phone || "";
@@ -175,6 +214,15 @@ export async function notifyMatchingProviders(job: Job): Promise<number> {
            values ($1,$2,$3,$4,'skipped','No phone number is saved for SMS alerts.')
            on conflict (job_id, tradie_id, channel) do nothing`,
           [job.id, recipient.tradie_id, channel, ""],
+        );
+        continue;
+      }
+      if (channel === "sms" && (await smsCapReached(job.id, recipient.tradie_id))) {
+        await sql(
+          `insert into job_alert_deliveries (job_id, tradie_id, channel, destination, status, detail)
+           values ($1,$2,$3,$4,'skipped','SMS alert cap reached.')
+           on conflict (job_id, tradie_id, channel) do nothing`,
+          [job.id, recipient.tradie_id, channel, destination],
         );
         continue;
       }

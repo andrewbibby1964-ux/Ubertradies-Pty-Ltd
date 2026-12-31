@@ -1,4 +1,5 @@
 import { confirmCreditCheckoutSession } from "@/lib/credit-ledger";
+import { maybeAwardTradieReferral } from "@/lib/invite-referrals";
 import { confirmCheckoutSession } from "@/lib/payments";
 import {
   retrieveCheckoutSession,
@@ -35,7 +36,8 @@ export async function POST(request: Request) {
     if (event.data?.object?.payment_status !== "unpaid") {
       const session = await retrieveCheckoutSession(sessionId);
       if (session.metadata?.kind === "credit_pack") {
-        await confirmCreditCheckoutSession(sessionId);
+        const purchase = await confirmCreditCheckoutSession(sessionId);
+        if (purchase?.status === "paid") await maybeAwardTradieReferral(purchase.user_id).catch(() => false);
       } else {
         await confirmCheckoutSession(sessionId);
       }

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { LOCALE_COOKIE, normalizeLocale } from "@/lib/i18n/locales";
 
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
@@ -18,7 +19,19 @@ const CONTENT_SECURITY_POLICY = [
 ].join("; ");
 
 export function middleware(request: NextRequest) {
-  const response = NextResponse.next();
+  const lang = request.nextUrl.searchParams.get("lang");
+  const requestHeaders = new Headers(request.headers);
+  if (lang) {
+    requestHeaders.set("x-ut-locale", normalizeLocale(lang));
+  }
+  const response = NextResponse.next({ request: { headers: requestHeaders } });
+  if (lang) {
+    response.cookies.set(LOCALE_COOKIE, normalizeLocale(lang), {
+      path: "/",
+      maxAge: 31536000,
+      sameSite: "lax",
+    });
+  }
   response.headers.set("Content-Security-Policy", CONTENT_SECURITY_POLICY);
   response.headers.set("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
   response.headers.set("X-Frame-Options", "DENY");

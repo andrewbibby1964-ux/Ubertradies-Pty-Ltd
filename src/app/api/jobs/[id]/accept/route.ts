@@ -3,6 +3,7 @@ import { loadCustomerContact, notifyCustomer } from "@/lib/customer-delivery";
 import { withTransaction } from "@/lib/db";
 import { getJob } from "@/lib/queries";
 import { sqlOne } from "@/lib/db";
+import { maybeAwardTradieReferral } from "@/lib/invite-referrals";
 import { jsonError, jsonOk } from "@/lib/validate";
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
@@ -11,6 +12,9 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     const job = await getJob(id);
     if (!job) return jsonError("Job not found", 404);
     if (job.customer_id !== user.id) return jsonError("You cannot book this job", 403);
+    if (!job.is_sample && user.is_demo) {
+      return jsonError("Demo accounts cannot accept quotes on live jobs.", 403);
+    }
     if (job.status !== "Open" && job.status !== "Quoted") {
       return jsonError("This job is already booked.");
     }
@@ -51,6 +55,12 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     } catch {
       // Booking stays recorded even if email or SMS is unavailable.
     }
+
+    const accepted = await sqlOne<{ user_id: string }>(
+      `select p.user_id from quotes q join tradie_profiles p on p.id = q.tradie_id where q.id = $1`,
+      [quote.id],
+    );
+    if (accepted?.user_id) await maybeAwardTradieReferral(accepted.user_id).catch(() => false);
 
     return jsonOk({ ok: true, settlement: "off_platform" });
   });

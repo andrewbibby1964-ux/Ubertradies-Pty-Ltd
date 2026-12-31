@@ -15,13 +15,14 @@ export function RecommendationsBoard({ compact = false }: { compact?: boolean })
 
   useEffect(() => {
     fetch("/api/recommendations")
-      .then((res) => res.json())
-      .then((payload: { recommendations?: Recommendation[] }) => {
+      .then(async (res) => {
+        const payload = (await res.json()) as { recommendations?: Recommendation[]; error?: string };
+        if (!res.ok) throw new Error(payload.error || "load failed");
         setItems(payload.recommendations ?? []);
         setLoaded(true);
       })
       .catch(() => {
-        setError(t("recommendationError"));
+        setError(t("recommendationsLoadError"));
         setLoaded(true);
       });
   }, [t]);
@@ -78,8 +79,9 @@ export function RecommendationsBoard({ compact = false }: { compact?: boolean })
         <p className="muted mt-2 max-w-3xl leading-7">{t("recommendationsLead")}</p>
       </div>
       <div className="grid gap-4">
-        {!loaded ? <p className="muted">{t("checkingAccount")}</p> : null}
-        {loaded && items.length === 0 ? <p className="notice">{t("recommendationsEmpty")}</p> : null}
+        {!loaded ? <p className="muted">{t("recommendationsLoading")}</p> : null}
+        {loaded && error && items.length === 0 ? <p className="notice">{error}</p> : null}
+        {loaded && !error && items.length === 0 ? <p className="notice">{t("recommendationsEmpty")}</p> : null}
         {items.map((item) => (
           <article key={item.id} className="card p-5">
             <p className="font-semibold">{item.author_name}</p>
@@ -93,7 +95,7 @@ export function RecommendationsBoard({ compact = false }: { compact?: boolean })
           </article>
         ))}
       </div>
-      <form className="card p-6 grid gap-3" onSubmit={onSubmit}>
+      <form className="card p-6 grid gap-3 recommendations-form" onSubmit={onSubmit}>
         <h3 className="text-2xl">{t("recommendationsFormTitle")}</h3>
         <p className="muted text-sm leading-6">{t("recommendationsHonesty")}</p>
         <label className="field">
@@ -134,7 +136,7 @@ export function RecommendationsBoard({ compact = false }: { compact?: boolean })
             ))}
           </select>
         </label>
-        <label className="sr-only" aria-hidden="true">
+        <label className="sr-only" aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
           {t("honeypotLabel")}
           <input tabIndex={-1} autoComplete="off" name="companyWebsite" />
         </label>

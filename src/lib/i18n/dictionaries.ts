@@ -17,6 +17,8 @@ import { voiceEn } from "./voice-en";
 import { voiceDictionaries } from "./voice-locales";
 import { audienceEn } from "./audience-en";
 import { audienceDictionaries } from "./audience-locales";
+import { improvementsEn } from "./improvements-en";
+import { improvementsDictionaries } from "./improvements-locales";
 
 const enBase = {
   skipToContent: "Skip to content",
@@ -83,7 +85,7 @@ const enBase = {
     "Find local trades, labour, training, and professional services in every city and region, or post international and cross-border work worldwide. Quotes use the job currency. Uber Tradies accepts fees, commissions, and credit packs in any currency supported by Stripe, converted using daily exchange rates.",
 } as const;
 
-export const en = { ...enBase, ...extraEn, ...moreEn, ...voiceEn, ...promoEn, ...uponEn, ...benchmarksEn, ...faqEn, ...pwaEn, ...audienceEn };
+export const en = { ...enBase, ...extraEn, ...moreEn, ...voiceEn, ...promoEn, ...uponEn, ...benchmarksEn, ...faqEn, ...pwaEn, ...audienceEn, ...improvementsEn };
 
 export type MessageKey = keyof typeof en;
 export type Dictionary = Record<MessageKey, string>;
@@ -1576,7 +1578,7 @@ export function getDictionary(locale: string | null | undefined): Dictionary {
   const code = normalizeLocale(locale);
   const base = dictionaries[code] ?? dictionaries[DEFAULT_LOCALE];
   if (code === "en") return { ...en, ...base };
-  return { ...en, ...base, ...extraDictionaries[code], ...moreDictionaries[code], ...voiceDictionaries[code], ...promoDictionaries[code], ...uponDictionaries[code], ...benchmarksDictionaries[code], ...faqDictionaries[code], ...pwaDictionaries[code], ...audienceDictionaries[code] };
+  return { ...en, ...base, ...extraDictionaries[code], ...moreDictionaries[code], ...voiceDictionaries[code], ...promoDictionaries[code], ...uponDictionaries[code], ...benchmarksDictionaries[code], ...faqDictionaries[code], ...pwaDictionaries[code], ...audienceDictionaries[code], ...improvementsDictionaries[code] };
 }
 
 export function translate(locale: string | null | undefined, key: MessageKey): string {

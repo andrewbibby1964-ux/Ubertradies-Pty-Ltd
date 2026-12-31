@@ -1,7 +1,9 @@
 import { withUser, readJson } from "@/lib/api";
 import { sqlOne } from "@/lib/db";
 import { canAccessJob, getJob, getTradieByUserId, listMessages } from "@/lib/queries";
+import { canMessageOnJob, contactVisibleForThread, redactMessageBody } from "@/lib/job-messages";
 import { cleanMultiline, jsonError, jsonOk } from "@/lib/validate";
+import type { Message } from "@/lib/types";
 
 async function resolveThread(jobId: string, userId: string, role: string, tradieUserIdParam: string | null) {
   const job = await getJob(jobId);
@@ -23,17 +25,28 @@ async function resolveThread(jobId: string, userId: string, role: string, tradie
   }
   if (!tradieUserId) return { error: jsonError("Choose a tradie thread.") };
 
-  if (role === "customer") {
-    const quoted = await sqlOne(
-      `select q.id from quotes q
-       join tradie_profiles p on p.id = q.tradie_id
-       where q.job_id = $1 and p.user_id = $2`,
-      [job.id, tradieUserId],
-    );
-    if (!quoted) return { error: jsonError("You can message tradies who have quoted on this job.", 403) };
-  }
+  const access = await canMessageOnJob({
+    job,
+    userId,
+    role,
+    tradieProfileId: profile?.id,
+    tradieUserId,
+  });
+  if (!access.ok) return { error: jsonError(access.error, access.status) };
 
   return { job, tradieUserId };
+}
+
+async function redactThread(jobId: string, viewerId: string, viewerRole: string, tradieUserId: string, messages: Message[]) {
+  const job = await getJob(jobId);
+  if (!job) return messages;
+  const visible = await contactVisibleForThread({
+    job,
+    viewerId,
+    viewerRole,
+    tradieUserId,
+  });
+  return messages.map((message) => ({ ...message, body: redactMessageBody(message.body, visible) }));
 }
 
 export async function GET(request: Request, context: { params: Promise<{ id: string }> }) {
@@ -42,7 +55,13 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
     const url = new URL(request.url);
     const resolved = await resolveThread(id, user.id, user.role, url.searchParams.get("tradieUserId"));
     if ("error" in resolved && resolved.error) return resolved.error;
-    const messages = await listMessages(id, resolved.tradieUserId!);
+    const messages = await redactThread(
+      id,
+      user.id,
+      user.role,
+      resolved.tradieUserId!,
+      await listMessages(id, resolved.tradieUserId!),
+    );
     return jsonOk({ messages });
   });
 }
@@ -54,9 +73,16 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     const tradieUserIdParam = typeof body?.tradieUserId === "string" ? body.tradieUserId : null;
     const resolved = await resolveThread(id, user.id, user.role, tradieUserIdParam);
     if ("error" in resolved && resolved.error) return resolved.error;
-    const text = cleanMultiline(body?.body, 2000);
+    const visible = await contactVisibleForThread({
+      job: resolved.job!,
+      viewerId: user.id,
+      viewerRole: user.role,
+      tradieUserId: resolved.tradieUserId!,
+      isDemo: user.is_demo,
+    });
+    const text = redactMessageBody(cleanMultiline(body?.body, 2000), visible);
     if (text.length < 1) return jsonError("Message cannot be empty.");
-    const message = await sqlOne(
+    const message = await sqlOne<Message>(
       `insert into messages (job_id, sender_id, tradie_user_id, body)
        values ($1,$2,$3,$4) returning *`,
       [id, user.id, resolved.tradieUserId, text],

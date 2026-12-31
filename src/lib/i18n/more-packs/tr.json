@@ -689,8 +689,8 @@
   "quickSearchTradeLabel": "Meslek veya hizmet",
   "quickSearchTradePlaceholder": "örn. tesisatçı, elektrikçi, inşaatçı",
   "quickSearchLocationLabel": "Mahalle veya posta kodu",
-  "quickSearchLocationPlaceholder": "Mahallenizi veya posta kodunuzu girin",
-  "quickSearchSubmit": "Usta bul",
+  "quickSearchLocationPlaceholder": "Semt, posta kodu veya ülke",
+  "quickSearchSubmit": "Bir profesyonel bul",
   "areYouATradieTitle": "Usta mısınız?",
   "areYouATradieBody": "Uber Tradies'e katılın ve becerilerinizi arayan müşterilerle bağlantı kurun.",
   "registerAsATradie": "Usta olarak kaydol"

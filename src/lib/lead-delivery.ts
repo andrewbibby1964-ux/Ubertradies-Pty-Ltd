@@ -125,6 +125,8 @@ export async function deliverAcceptedLead(input: {
     let result: { status: LeadDeliveryStatus; detail: string };
     if (input.skipSend) {
       result = { status: "skipped", detail: "Sample and demo leads stay on this page and are not sent." };
+    } else if (channel === "sms" && !isValidMobilePhone(input.phone)) {
+      result = { status: "skipped", detail: "SMS needs a valid mobile phone number." };
     } else if (!destination) {
       result = {
         status: "failed",

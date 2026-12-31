@@ -689,8 +689,8 @@
   "quickSearchTradeLabel": "Métier ou service",
   "quickSearchTradePlaceholder": "ex. plombier, électricien, constructeur",
   "quickSearchLocationLabel": "Quartier ou code postal",
-  "quickSearchLocationPlaceholder": "Saisissez votre quartier ou code postal",
-  "quickSearchSubmit": "Trouver un artisan",
+  "quickSearchLocationPlaceholder": "Banlieue, code postal ou pays",
+  "quickSearchSubmit": "Trouver un professionnel",
   "areYouATradieTitle": "Vous êtes artisan ?",
   "areYouATradieBody": "Rejoignez Uber Tradies et entrez en contact avec des clients qui recherchent vos compétences.",
   "registerAsATradie": "S'inscrire comme artisan"

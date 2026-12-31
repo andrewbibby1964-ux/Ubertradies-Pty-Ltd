@@ -170,5 +170,19 @@
   "disabilitySchemesInternational": "Internacional: apoyo de discapacidad y vida independiente en otros países.",
   "disabilitySchemesDisclaimer": "Uber Tradies es un mercado y una vía neutrales. No presta atención médica ni apoyos del NDIS u otros programas gubernamentales, no verifica registros gubernamentales de forma automática, y los proveedores declaran credenciales que clientes y financiadores deben verificar de forma independiente.",
   "medicalMarketplaceDisclaimer": "Uber Tradies no presta atención médica, de enfermería ni de salud aliada. Los proveedores declaran su registro. Los clientes deben verificar Ahpra o el regulador sanitario local de forma independiente.",
-  "disabilityMarketplaceDisclaimer": "Uber Tradies no presta apoyos del NDIS ni de otros programas gubernamentales y no verifica automáticamente registros NDIS, CQC, Medicaid, VA, ACC o similares. Clientes y financiadores deben verificar las credenciales de forma independiente."
+  "disabilityMarketplaceDisclaimer": "Uber Tradies no presta apoyos del NDIS ni de otros programas gubernamentales y no verifica automáticamente registros NDIS, CQC, Medicaid, VA, ACC o similares. Clientes y financiadores deben verificar las credenciales de forma independiente.",
+  "promoCountryTitle": "Notas listas para publicar por país",
+  "promoCountryLead": "Copie una publicación o una nota breve. Cada persona las envía por su cuenta. Uber Tradies no hace campañas de pago, publicación automática ni esquemas de enlaces.",
+  "promoNzSocialTitle": "Publicación para Nueva Zelanda",
+  "promoNzOutreachTitle": "Nota de contacto para Nueva Zelanda",
+  "promoUkSocialTitle": "Publicación para el Reino Unido",
+  "promoUkOutreachTitle": "Nota de contacto para el Reino Unido",
+  "promoUsSocialTitle": "Publicación para Estados Unidos",
+  "promoUsOutreachTitle": "Nota de contacto para Estados Unidos",
+  "promoCaSocialTitle": "Publicación para Canadá",
+  "promoCaOutreachTitle": "Nota de contacto para Canadá",
+  "promoBuilderTitle": "Nota para constructores",
+  "promoPropertyTitle": "Nota para administradores de inmuebles",
+  "seoSingapore": "Singapur",
+  "promoFoundingTitle": "Kit de profesionales fundadores australianos"
 }

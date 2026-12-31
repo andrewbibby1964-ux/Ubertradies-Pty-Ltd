@@ -689,8 +689,8 @@
   "quickSearchTradeLabel": "อาชีพหรือบริการ",
   "quickSearchTradePlaceholder": "เช่น ช่างประปา ช่างไฟฟ้า ผู้รับเหมา",
   "quickSearchLocationLabel": "ชานเมืองหรือรหัสไปรษณีย์",
-  "quickSearchLocationPlaceholder": "กรอกชานเมืองหรือรหัสไปรษณีย์",
-  "quickSearchSubmit": "ค้นหาช่าง",
+  "quickSearchLocationPlaceholder": "ชานเมือง รหัสไปรษณีย์ หรือประเทศ",
+  "quickSearchSubmit": "ค้นหาผู้เชี่ยวชาญ",
   "areYouATradieTitle": "คุณเป็นช่างหรือไม่?",
   "areYouATradieBody": "เข้าร่วม Uber Tradies และเชื่อมต่อกับลูกค้าที่กำลังมองหาทักษะของคุณ",
   "registerAsATradie": "ลงทะเบียนเป็นช่าง"

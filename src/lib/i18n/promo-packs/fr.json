@@ -170,5 +170,19 @@
   "disabilitySchemesInternational": "International : aide au handicap et à la vie autonome dans d'autres pays.",
   "disabilitySchemesDisclaimer": "Uber Tradies est une place de marché et un parcours neutres. Elle ne fournit ni soins médicaux ni soutiens NDIS ou d'autres dispositifs publics, ne vérifie pas automatiquement les enregistrements officiels, et les prestataires déclarent des titres que clients et financeurs doivent vérifier eux-mêmes.",
   "medicalMarketplaceDisclaimer": "Uber Tradies ne fournit pas de soins médicaux, infirmiers ou paramédicaux. Les prestataires déclarent leur inscription. Les clients doivent vérifier Ahpra ou l'autorité sanitaire locale de façon indépendante.",
-  "disabilityMarketplaceDisclaimer": "Uber Tradies ne fournit pas de soutiens NDIS ou d'autres dispositifs publics et ne vérifie pas automatiquement les enregistrements NDIS, CQC, Medicaid, VA, ACC ou similaires. Clients et financeurs doivent vérifier les titres eux-mêmes."
+  "disabilityMarketplaceDisclaimer": "Uber Tradies ne fournit pas de soutiens NDIS ou d'autres dispositifs publics et ne vérifie pas automatiquement les enregistrements NDIS, CQC, Medicaid, VA, ACC ou similaires. Clients et financeurs doivent vérifier les titres eux-mêmes.",
+  "promoCountryTitle": "Notes prêtes à publier par pays",
+  "promoCountryLead": "Copiez une publication ou une courte note. Chacun les envoie lui-même. Uber Tradies ne lance pas de campagnes payantes, de publication automatique ni de schémas de liens.",
+  "promoNzSocialTitle": "Publication Nouvelle-Zélande",
+  "promoNzOutreachTitle": "Note Nouvelle-Zélande",
+  "promoUkSocialTitle": "Publication Royaume-Uni",
+  "promoUkOutreachTitle": "Note Royaume-Uni",
+  "promoUsSocialTitle": "Publication États-Unis",
+  "promoUsOutreachTitle": "Note États-Unis",
+  "promoCaSocialTitle": "Publication Canada",
+  "promoCaOutreachTitle": "Note Canada",
+  "promoBuilderTitle": "Note pour les constructeurs",
+  "promoPropertyTitle": "Note pour les gestionnaires immobiliers",
+  "seoSingapore": "Singapour",
+  "promoFoundingTitle": "Kit des artisans fondateurs australiens"
 }

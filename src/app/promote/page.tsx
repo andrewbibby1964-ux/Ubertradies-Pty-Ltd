@@ -12,7 +12,7 @@ import { canViewTradiePricing } from "@/lib/tradie-access";
 export const metadata = pageMetadata({
   title: "Free worldwide promotion and media kit",
   description:
-    "Copy free Uber Tradies announcements and print a QR flyer. Operated by UBERTRADIES PTY LTD, ABN 72 702 459 256.",
+    "Copy ready social posts, country outreach notes, and a QR flyer for Uber Tradies. No paid ads or automated posting.",
   path: "/promote",
 });
 

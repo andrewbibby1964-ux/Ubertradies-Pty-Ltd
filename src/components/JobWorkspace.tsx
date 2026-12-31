@@ -13,6 +13,8 @@ import { jobNeedsHbcf } from "@/lib/credentials";
 import { quoteNeedsStagePayments } from "@/lib/quote-documents";
 import { formatDateTime, moneyForRegion, moneyRange, stars } from "@/lib/format";
 import type { Job, JobDocument, Message, Quote, Review, TradieProfile } from "@/lib/types";
+import { JobPhotoGalleryPrivate } from "@/components/JobPhotoGalleryPrivate";
+import { trackMarketplaceEvent } from "@/lib/analytics";
 
 type Me = { id: string; role: string; name: string; email?: string; phone?: string | null; isDemo?: boolean; leadDeliveryChannel?: LeadDeliveryChannel };
 type Payment = { status: string; amount_cents: number; currency: string; payout_status: string };
@@ -90,6 +92,18 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
 
   useEffect(() => {
     try {
+      const failedPhotos = sessionStorage.getItem("ut_photo_upload_failed");
+      if (failedPhotos) {
+        sessionStorage.removeItem("ut_photo_upload_failed");
+        setError(`${t("jobPhotosUploadFailed")} ${failedPhotos}`);
+      }
+    } catch {
+      sessionStorage.removeItem("ut_photo_upload_failed");
+    }
+  }, [t]);
+
+  useEffect(() => {
+    try {
       const raw = sessionStorage.getItem("ut_delivery_notice");
       if (!raw) return;
       sessionStorage.removeItem("ut_delivery_notice");
@@ -128,6 +142,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
     const data = await res.json();
     if (!res.ok) setError(data.error || "Could not accept quote");
     else {
+      trackMarketplaceEvent("quote_accepted");
       setNotice("Connection accepted. Settle scope, invoicing, and payment directly with the provider.");
       await load();
     }
@@ -141,7 +156,10 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
     });
     const data = await res.json();
     if (!res.ok) setError(data.error || "Could not update status");
-    else await load();
+    else {
+      if (status === "Completed") trackMarketplaceEvent("job_completed");
+      await load();
+    }
   }
 
   async function sendMessage(event: FormEvent<HTMLFormElement>) {
@@ -810,6 +828,8 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           </div>
         </section>
       ) : null}
+
+      <JobPhotoGalleryPrivate jobId={job.id} refreshKey={`${leadUnlocked}:${myQuote?.id ?? ""}:${quotes.length}`} />
 
       {threadId ? (
         <section className="card p-6">

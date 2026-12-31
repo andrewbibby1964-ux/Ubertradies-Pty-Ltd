@@ -16,6 +16,9 @@ import { resolveTradeSelection } from "@/lib/specialties";
 import { buildingContractForJob } from "@/lib/building-contracts";
 import { jobNeedsHbcf } from "@/lib/credentials";
 import { jobPrefersStagePayments } from "@/lib/quote-documents";
+import { JobPhotoAttach, uploadJobPhotos } from "@/components/JobPhotoAttach";
+import { clearJobPhotoDraft, loadJobPhotoDraft, saveJobPhotoDraft } from "@/lib/job-photo-draft";
+import { trackMarketplaceEvent } from "@/lib/analytics";
 import {
   customerIntentFromSearch,
   jobPostCredits,
@@ -29,6 +32,8 @@ type JobDraft = {
   trade?: string;
   suburb?: string;
   region?: string;
+  country?: string;
+  workMode?: string;
   description?: string;
   urgency?: string;
 };
@@ -70,6 +75,7 @@ function NewJobForm() {
   const [deliveryChannel, setDeliveryChannel] = useState<LeadDeliveryChannel>("email");
   const [deliveryPhone, setDeliveryPhone] = useState("");
   const [deliveryEmail, setDeliveryEmail] = useState("");
+  const [jobPhotos, setJobPhotos] = useState<File[]>([]);
   const currency = currencyForRegion(region);
   const resolvedKind = listingKindForTrade(trade, listingKind);
   const creditsRequired = demo ? 0 : jobPostCredits();
@@ -86,10 +92,7 @@ function NewJobForm() {
       .then((res) => res.json())
       .then((data) => {
         if (!data.user) {
-          const query = params.toString();
-          const postPath = pathname === "/post-job" ? "/post-job" : "/jobs/new";
-          const next = query ? `${postPath}?${query}` : postPath;
-          router.push(`/login?next=${encodeURIComponent(next)}`);
+          setReady(true);
         }
         else if (data.user.role !== "customer") setError(t("switchToCustomer"));
         else {
@@ -139,13 +142,20 @@ function NewJobForm() {
       setDraft(parsed);
       if (parsed.region && !isActiveRegion(requestedRegion)) {
         setRegion(parsed.region);
-        setCountry(countryForRegion(parsed.region) || "Australia");
+        setCountry(parsed.country || countryForRegion(parsed.region) || "Australia");
+      } else if (parsed.country) {
+        setCountry(parsed.country);
       }
       if (parsed.title) setJobTitle(parsed.title);
       if (parsed.trade && !isTradeSlug(requestedTrade) && !requestedSpecialty) setTrade(parsed.trade);
     } catch {
       sessionStorage.removeItem("ut_job_draft");
     }
+    loadJobPhotoDraft()
+      .then((files) => {
+        if (files.length) setJobPhotos(files);
+      })
+      .catch(() => undefined);
   }, [ready, requestedRegion, requestedTrade, requestedSpecialty]);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -155,6 +165,39 @@ function NewJobForm() {
     const form = new FormData(event.currentTarget);
     if (!privacyAcceptedFromForm(form)) {
       setError(t("privacyConsentRequired"));
+      return;
+    }
+    const me = await fetch("/api/auth/me").then((response) => response.json()).catch(() => ({ user: null }));
+    if (!me.user) {
+      try {
+        sessionStorage.setItem(
+          "ut_job_draft",
+          JSON.stringify({
+            title: form.get("title"),
+            trade: form.get("trade"),
+            suburb: form.get("suburb"),
+            region: form.get("region"),
+            country: form.get("country"),
+            workMode: form.get("workMode"),
+            description: form.get("description"),
+            urgency: form.get("urgency"),
+          }),
+        );
+      } catch {
+        // Ignore private-mode storage failures.
+      }
+      if (jobPhotos.length) {
+        try {
+          await saveJobPhotoDraft(jobPhotos);
+        } catch {
+          setError(t("jobPhotosHelp"));
+          return;
+        }
+      }
+      const query = params.toString();
+      const postPath = pathname === "/post-job" ? "/post-job" : "/jobs/new";
+      const next = query ? `${postPath}?${query}` : postPath;
+      router.push(`/register?next=${encodeURIComponent(next)}`);
       return;
     }
     const res = await fetch("/api/jobs", {
@@ -189,7 +232,26 @@ function NewJobForm() {
       setNeedsCredits(Boolean(data.buyCreditsUrl));
       return;
     }
+    if (jobPhotos.length) {
+      try {
+        const uploaded = await uploadJobPhotos(data.job.id, jobPhotos);
+        if (uploaded.failed.length) {
+          sessionStorage.setItem("ut_photo_upload_failed", uploaded.failed.join(", "));
+        }
+      } catch {
+        try {
+          sessionStorage.setItem(
+            "ut_photo_upload_failed",
+            jobPhotos.map((file) => file.name).join(", "),
+          );
+        } catch {
+          // Ignore private-mode storage failures.
+        }
+      }
+    }
+    trackMarketplaceEvent("job_posted");
     sessionStorage.removeItem("ut_job_draft");
+    void clearJobPhotoDraft().catch(() => undefined);
     if (data.customerDelivery) {
       try {
         sessionStorage.setItem("ut_delivery_notice", JSON.stringify(data.customerDelivery));
@@ -259,15 +321,6 @@ function NewJobForm() {
               onChange={(event) => setJobTitle(event.target.value)}
             />
           </label>
-          <SpecialtyPicker
-            specialtySlug={specialtySlug}
-            onSelect={(specialty) => {
-              setSpecialtySlug(specialty.slug);
-              setTrade(specialty.parentCategory);
-              setJobTitle((current) => current || specialty.name);
-            }}
-            onClear={() => setSpecialtySlug("")}
-          />
           <label className="field">
             <span>{t("category")}</span>
             <select
@@ -285,20 +338,7 @@ function NewJobForm() {
             </select>
           </label>
           {specialtySlug ? <input type="hidden" name="specialty" value={specialtySlug} /> : null}
-          <label className="field">
-            <span>{t("listingType")}</span>
-            <select
-              className="input"
-              name="listingKind"
-              value={resolvedKind}
-              onChange={(event) => setListingKind(event.target.value as ListingKind)}
-            >
-              <option value="job">{t("listingJob")}</option>
-              <option value="service">{t("listingService")}</option>
-              <option value="training">{t("listingTraining")}</option>
-              <option value="tender">{t("listingTender")}</option>
-            </select>
-          </label>
+          <input type="hidden" name="listingKind" value={resolvedKind} />
           <p className="muted text-sm">
             {demo ? t("demoJobsFree") : FREE_LISTING_COPY[locale].post}
             {intent === "contact" && !demo ? (
@@ -314,8 +354,10 @@ function NewJobForm() {
             <input className="input" name="suburb" required defaultValue={draft?.suburb ?? ""} />
           </label>
           <LocationFields
-            defaultCountry={countryForRegion(draft?.region || accountRegion) || "Australia"}
+            compact
+            defaultCountry={draft?.country || countryForRegion(draft?.region || accountRegion) || "Australia"}
             defaultRegion={draft?.region || accountRegion}
+            defaultWorkMode={draft?.workMode || "onsite"}
             onRegionChange={(nextRegion, nextCountry) => {
               setRegion(nextRegion);
               setCountry(nextCountry);
@@ -330,6 +372,48 @@ function NewJobForm() {
               minLength={20}
               defaultValue={draft?.description ?? ""}
             />
+          </label>
+          <JobPhotoAttach files={jobPhotos} onChange={setJobPhotos} />
+          <label className="field">
+            <span>{t("urgency")}</span>
+            <select className="input" name="urgency" defaultValue={draft?.urgency || "flexible"}>
+              {URGENCY.map((item) => (
+                <option key={item.value} value={item.value}>
+                  {urgencyLabel(item.value, t)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <p className="text-sm">
+            <Link href="/how-it-works">{t("howItWorksTitle")}</Link>
+            {" · "}
+            <Link href="/verification">{t("verificationPageTitle")}</Link>
+          </p>
+          <details className="card p-3">
+            <summary className="tap-target cursor-pointer font-semibold">{t("jobMoreOptions")}</summary>
+            <div className="mt-3 grid gap-4">
+          <SpecialtyPicker
+            specialtySlug={specialtySlug}
+            onSelect={(specialty) => {
+              setSpecialtySlug(specialty.slug);
+              setTrade(specialty.parentCategory);
+              setJobTitle((current) => current || specialty.name);
+            }}
+            onClear={() => setSpecialtySlug("")}
+          />
+          <label className="field">
+            <span>{t("listingType")}</span>
+            <select
+              className="input"
+              name="listingKindVisible"
+              value={resolvedKind}
+              onChange={(event) => setListingKind(event.target.value as ListingKind)}
+            >
+              <option value="job">{t("listingJob")}</option>
+              <option value="service">{t("listingService")}</option>
+              <option value="training">{t("listingTraining")}</option>
+              <option value="tender">{t("listingTender")}</option>
+            </select>
           </label>
           <fieldset className="grid gap-2">
             <legend className="label">{t("jobType")}</legend>
@@ -357,7 +441,7 @@ function NewJobForm() {
               {t("hbcfNote")}
             </p>
           </fieldset>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2">
             <label className="field">
               <span>{t("budgetMin", { currency })}</span>
               <input
@@ -386,16 +470,6 @@ function NewJobForm() {
                   if (jobPrefersStagePayments(next ? Number(next) : null)) setPaymentSchedule("stages");
                 }}
               />
-            </label>
-            <label className="field">
-              <span>{t("urgency")}</span>
-              <select className="input" name="urgency" defaultValue={draft?.urgency || "flexible"}>
-                {URGENCY.map((item) => (
-                  <option key={item.value} value={item.value}>
-                    {urgencyLabel(item.value, t)}
-                  </option>
-                ))}
-              </select>
             </label>
           </div>
           <fieldset className="grid gap-2">
@@ -469,6 +543,8 @@ function NewJobForm() {
             onPhoneChange={setDeliveryPhone}
             variant="customer"
           />
+            </div>
+          </details>
           <PrivacyConsentField id="jobPrivacyAccepted" />
           <button className="btn btn-primary" type="submit" disabled={intent === "contact" && !demo && !paidPack}>
             {intent === "quote"

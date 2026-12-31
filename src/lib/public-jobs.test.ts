@@ -31,6 +31,7 @@ describe("Public open jobs", () => {
     const publicJob = toPublicJob(sampleJob);
     assert.equal(publicJobOmitsPrivateFields(publicJob), true);
     assert.equal(publicJob.title, sampleJob.title);
+    assert.equal(publicJob.suburb, "");
     assert.equal(publicJob.country, "Kenya");
     assert.doesNotMatch(publicJob.description, /owner@example.com/);
     assert.doesNotMatch(publicJob.description, /0412 345 678/);

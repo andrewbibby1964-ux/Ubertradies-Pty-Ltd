@@ -91,6 +91,8 @@ describe("FAQ page", () => {
     }
     assert.match(ledger, /LEGACY_LEAD_PACK_IDS/);
     assert.match(ledger, /interval '31 days'/);
+    assert.match(alerts, /interval '31 days'/);
+    assert.match(queries, /interval '31 days'/);
     assert.match(faqEn.faqPayPerLeadA, /10% off advertised pay-per-lead prices/);
     assert.match(faqEn.faqPayPerLeadA, /30-minute priority window/);
     assert.match(faqEn.faqCreditDecayA, /drops by 1 credit per day until it becomes a free lead/);
