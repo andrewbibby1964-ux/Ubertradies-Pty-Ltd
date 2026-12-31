@@ -11,6 +11,7 @@ import { tradeName } from "@/lib/constants";
 import { moneyRange } from "@/lib/format";
 import type { Job, TradieProfile } from "@/lib/types";
 import { InvitePanel } from "@/components/InvitePanel";
+import { ManagePlanPanel } from "@/components/ManagePlanPanel";
 
 type Me = { id: string; role: string; name: string; email?: string; phone?: string | null; isDemo?: boolean };
 type Counts = { tradies: number; openJobs: number; activeQuotes: number; bookings: number };
@@ -152,6 +153,7 @@ export default function DashboardPage() {
             {t("footerFinance")}
           </Link>
         </div>
+        <ManagePlanPanel demo={Boolean(me.isDemo)} />
         {me.isDemo ? (
           <>
             <p className="notice mt-6 leading-7">

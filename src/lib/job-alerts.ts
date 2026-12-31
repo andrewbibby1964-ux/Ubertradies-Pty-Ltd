@@ -12,6 +12,7 @@ import {
 import { sendEmail as sendSharedEmail, sendSms as sendSharedSms } from "./notify";
 import { isValidMobilePhone } from "./phone";
 import { coordsForPlace, distanceKm } from "./region-coords";
+import { clampAlertRadius, coveredRegions, coveredTrades, limitsForPlan } from "./subscription-plans";
 import type { Job } from "./types";
 
 export const JOB_ALERT_SMS_PER_JOB = 20;
@@ -109,6 +110,7 @@ export function providerMatchesJobAlert(input: {
 
 type AlertRecipient = {
   tradie_id: string;
+  user_id: string;
   email: string;
   phone: string | null;
   verification_status: string;
@@ -118,6 +120,7 @@ type AlertRecipient = {
   radius_km: number;
   regions: string[];
   trades: string[];
+  subscription_plan: string | null;
 };
 
 async function sendEmail(
@@ -263,12 +266,20 @@ export async function notifyMatchingProviders(job: Job): Promise<number> {
   if (!customer.email) return 0;
   const smsAllowed = await customerMayTriggerSms(job);
   const recipients = await sql<AlertRecipient>(
-    `select p.id as tradie_id, u.email, u.phone, p.verification_status, p.job_alert_channel as channel,
+    `select p.id as tradie_id, u.id as user_id, u.email, u.phone, p.verification_status, p.job_alert_channel as channel,
             coalesce(p.job_alert_email, true) as job_alert_email,
             p.job_alert_unsubscribe_token as unsubscribe_token,
             p.job_alert_radius_km as radius_km,
             coalesce(array_agg(distinct a.region) filter (where a.region is not null), '{}') as regions,
-            coalesce(array_agg(distinct t.trade_slug) filter (where t.trade_slug is not null), '{}') as trades
+            coalesce(array_agg(distinct t.trade_slug) filter (where t.trade_slug is not null), '{}') as trades,
+            (
+              select s.plan_id from tradie_subscriptions s
+              where s.user_id = u.id
+                and s.status in ('active', 'trialing', 'past_due')
+                and s.current_period_end > now()
+              order by s.updated_at desc
+              limit 1
+            ) as subscription_plan
      from tradie_profiles p
      join users u on u.id = p.user_id
      left join tradie_service_areas a on a.tradie_id = p.id
@@ -277,33 +288,45 @@ export async function notifyMatchingProviders(job: Job): Promise<number> {
        and p.is_sample = false
        and u.is_demo = false
        and p.job_alert_channel <> 'off'
-       and exists (
-         select 1 from credit_purchases cp
-         where cp.user_id = u.id and cp.status = 'paid'
-           and (
-             (cp.pack_id = 'advertise' and cp.paid_at >= now() - interval '12 months')
-             or (cp.pack_id in ('yearly-lite', 'yearly-starter', 'yearly-advanced', 'yearly-premium', 'yearly-platinum')
-                 and cp.paid_at >= now() - interval '12 months')
-             or (cp.pack_id in ('monthly-lite', 'monthly-starter', 'monthly-advanced', 'monthly-premium', 'monthly-platinum')
-                 and cp.paid_at >= now() - interval '31 days')
-           )
+       and (
+         exists (
+           select 1 from credit_purchases cp
+           where cp.user_id = u.id and cp.status = 'paid'
+             and (
+               (cp.pack_id = 'advertise' and cp.paid_at >= now() - interval '12 months')
+               or (cp.pack_id in ('yearly-lite', 'yearly-starter', 'yearly-advanced', 'yearly-premium', 'yearly-platinum')
+                   and cp.paid_at >= now() - interval '12 months')
+               or (cp.pack_id in ('monthly-lite', 'monthly-starter', 'monthly-advanced', 'monthly-premium', 'monthly-platinum')
+                   and cp.paid_at >= now() - interval '31 days')
+             )
+         )
+         or exists (
+           select 1 from tradie_subscriptions s
+           where s.user_id = u.id
+             and s.status in ('active', 'trialing', 'past_due')
+             and s.current_period_end > now()
+         )
        )
-     group by p.id, u.email, u.phone`,
+     group by p.id, u.id, u.email, u.phone`,
   );
 
   const smsText = smsAlertCopy(job);
   let delivered = 0;
   for (const recipient of recipients) {
+    const limits = limitsForPlan(recipient.subscription_plan);
+    const trades = coveredTrades(recipient.trades, limits);
+    const regions = coveredRegions(recipient.regions, limits);
+    if (!trades.includes(job.trade_slug)) continue;
     if (
       !providerMatchesJobAlert({
         jobTrade: job.trade_slug,
-        trades: recipient.trades,
+        trades,
         jobRegion: job.region,
         jobSuburb: job.suburb,
         jobCountry: job.country,
         jobWorkMode: job.work_mode,
-        serviceRegions: recipient.regions,
-        radiusKm: recipient.radius_km,
+        serviceRegions: regions,
+        radiusKm: clampAlertRadius(recipient.radius_km, limits),
       })
     ) {
       continue;

@@ -34,6 +34,8 @@ export function TradieCard({ tradie }: { tradie: TradieCardType }) {
         <AvailabilityBadge value={tradie.availability} />
         <TrustBadges abn={tradie.abn} licenceNumber={tradie.licence_number} verificationStatus={tradie.verification_status} />
         {tradie.advertised ? <span className="badge badge-ok">{t("advertised")}</span> : null}
+        {tradie.subscription_plan === "pro" ? <span className="badge badge-ok">{t("planBadgePro")}</span> : null}
+        {tradie.subscription_plan === "business" ? <span className="badge badge-ok">{t("planBadgeBusiness")}</span> : null}
       </div>
       <h3 className="text-xl leading-tight">
         <Link href={`/tradies/${tradie.id}`}>{tradie.business_name}</Link>

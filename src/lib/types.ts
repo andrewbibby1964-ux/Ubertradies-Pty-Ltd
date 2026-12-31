@@ -55,6 +55,8 @@ export type TradieCard = {
   work_modes?: string[];
   rate_currency?: string | null;
   advertised?: boolean;
+  subscription_plan?: string | null;
+  placement_rank?: number;
   cover_photo_id?: string | null;
   website_url?: string | null;
   founding_tradie?: boolean;

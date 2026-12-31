@@ -88,7 +88,7 @@ export function appOrigin(request?: Request): string {
   return "http://127.0.0.1:3000";
 }
 
-type StripeSession = {
+export type StripeSession = {
   id: string;
   url: string | null;
   status: string | null;
@@ -98,9 +98,42 @@ type StripeSession = {
   metadata?: Record<string, string>;
   amount_total?: number | null;
   currency?: string | null;
+  mode?: string | null;
+  customer?: string | { id?: string } | null;
+  subscription?: string | { id?: string } | null;
+  customer_email?: string | null;
 };
 
-async function stripeRequest(path: string, body?: URLSearchParams, idempotencyKey?: string): Promise<StripeSession> {
+export type StripeSubscription = {
+  id: string;
+  status: string;
+  customer: string | { id?: string } | null;
+  cancel_at_period_end?: boolean;
+  current_period_start?: number;
+  current_period_end?: number;
+  metadata?: Record<string, string>;
+  items?: { data?: Array<{ price?: { id?: string } | null }> };
+  latest_invoice?: string | { id?: string } | null;
+};
+
+export type StripeInvoice = {
+  id: string;
+  status: string | null;
+  paid?: boolean;
+  amount_paid?: number | null;
+  currency?: string | null;
+  billing_reason?: string | null;
+  customer?: string | { id?: string } | null;
+  subscription?: string | { id?: string } | null;
+  metadata?: Record<string, string>;
+};
+
+export type StripePortalSession = {
+  id: string;
+  url: string | null;
+};
+
+async function stripeRequest<T>(path: string, body?: URLSearchParams, idempotencyKey?: string): Promise<T> {
   const key = stripeSecretKey();
   if (!key.startsWith("sk_") && !key.startsWith("rk_")) {
     throw new Error("Stripe is not connected.");
@@ -114,11 +147,17 @@ async function stripeRequest(path: string, body?: URLSearchParams, idempotencyKe
     },
     body,
   });
-  const data = (await response.json()) as StripeSession & { error?: { message?: string } };
+  const data = (await response.json()) as T & { error?: { message?: string } };
   if (!response.ok) {
     throw new Error(data.error?.message || "Stripe request failed.");
   }
   return data;
+}
+
+export function stripeObjectId(value: string | { id?: string } | null | undefined): string | null {
+  if (!value) return null;
+  if (typeof value === "string") return value;
+  return value.id ?? null;
 }
 
 export async function createCreditCheckoutSession(input: {
@@ -169,7 +208,7 @@ export async function createCreditCheckoutSession(input: {
     ).slice(0, 120),
   );
   body.set("integration_identifier", `ubertradies_credits_${randomLetters(8)}`);
-  return stripeRequest("/checkout/sessions", body, `credits-${input.purchaseId}`);
+  return stripeRequest<StripeSession>("/checkout/sessions", body, `credits-${input.purchaseId}`);
 }
 
 export async function createCheckoutSession(input: {
@@ -199,7 +238,7 @@ export async function createCheckoutSession(input: {
   body.set("line_items[0][price_data][unit_amount]", String(input.amountCents));
   body.set("line_items[0][price_data][product_data][name]", input.title.slice(0, 120));
   body.set("integration_identifier", `ubertradies_checkout_${randomLetters(8)}`);
-  return stripeRequest("/checkout/sessions", body, `checkout-${input.paymentId}`);
+  return stripeRequest<StripeSession>("/checkout/sessions", body, `checkout-${input.paymentId}`);
 }
 
 function randomLetters(length: number): string {
@@ -208,12 +247,18 @@ function randomLetters(length: number): string {
   return Array.from(bytes, (byte) => alphabet[byte % alphabet.length]).join("");
 }
 
-export async function expireCheckoutSession(sessionId: string): Promise<void> {
-  if (!/^cs_[A-Za-z0-9_]+$/.test(sessionId)) return;
+export async function expireCheckoutSession(sessionId: string): Promise<boolean> {
+  if (!/^cs_[A-Za-z0-9_]+$/.test(sessionId)) return false;
   try {
-    await stripeRequest(`/checkout/sessions/${sessionId}/expire`, new URLSearchParams());
+    await stripeRequest<StripeSession>(`/checkout/sessions/${sessionId}/expire`, new URLSearchParams());
+    return true;
   } catch {
-    // An already expired or completed session cannot be reused.
+    try {
+      const session = await retrieveCheckoutSession(sessionId);
+      return session.status !== "open";
+    } catch {
+      return false;
+    }
   }
 }
 
@@ -221,7 +266,104 @@ export async function retrieveCheckoutSession(sessionId: string): Promise<Stripe
   if (!/^cs_[A-Za-z0-9_]+$/.test(sessionId)) {
     throw new Error("Invalid checkout session.");
   }
-  return stripeRequest(`/checkout/sessions/${sessionId}`);
+  return stripeRequest<StripeSession>(`/checkout/sessions/${sessionId}`);
+}
+
+export async function retrieveSubscription(subscriptionId: string): Promise<StripeSubscription> {
+  if (!/^sub_[A-Za-z0-9]+$/.test(subscriptionId)) {
+    throw new Error("Invalid subscription.");
+  }
+  return stripeRequest<StripeSubscription>(`/subscriptions/${subscriptionId}`);
+}
+
+export async function cancelStripeSubscription(subscriptionId: string): Promise<void> {
+  if (!/^sub_[A-Za-z0-9]+$/.test(subscriptionId)) return;
+  const key = stripeSecretKey();
+  if (!key.startsWith("sk_") && !key.startsWith("rk_")) return;
+  try {
+    await fetch(`${STRIPE_API}/subscriptions/${subscriptionId}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${key}` },
+    });
+  } catch {
+    // A missing or already cancelled subscription cannot create a second local plan.
+  }
+}
+
+export async function retrieveInvoice(invoiceId: string): Promise<StripeInvoice> {
+  if (!/^in_[A-Za-z0-9]+$/.test(invoiceId)) {
+    throw new Error("Invalid invoice.");
+  }
+  return stripeRequest<StripeInvoice>(`/invoices/${invoiceId}`);
+}
+
+export async function createSubscriptionCheckoutSession(input: {
+  userId: string;
+  planId: string;
+  planName: string;
+  amountCents: number;
+  currency: string;
+  origin?: string;
+  customerId?: string | null;
+  customerEmail?: string | null;
+  priceId?: string;
+  baseAmountAud?: number;
+  fxRate?: number;
+  fxAsOf?: string;
+}): Promise<StripeSession> {
+  const origin = input.origin || appOrigin();
+  const currency = input.currency.trim().toLowerCase();
+  if (!/^[a-z]{3}$/.test(currency)) {
+    throw new Error("Checkout currency is invalid.");
+  }
+  const body = new URLSearchParams();
+  body.set("mode", "subscription");
+  body.set("success_url", `${origin}/payments?subscription_session_id={CHECKOUT_SESSION_ID}`);
+  body.set("cancel_url", `${origin}/payments?checkout=cancelled`);
+  body.set("client_reference_id", input.userId);
+  body.set("metadata[kind]", "tradie_subscription");
+  body.set("metadata[user_id]", input.userId);
+  body.set("metadata[plan_id]", input.planId);
+  body.set("metadata[base_currency]", "AUD");
+  if (input.baseAmountAud != null) body.set("metadata[base_amount_aud]", String(input.baseAmountAud));
+  if (input.fxRate != null) body.set("metadata[fx_rate]", String(input.fxRate));
+  if (input.fxAsOf) body.set("metadata[fx_as_of]", input.fxAsOf);
+  body.set("subscription_data[metadata][kind]", "tradie_subscription");
+  body.set("subscription_data[metadata][user_id]", input.userId);
+  body.set("subscription_data[metadata][plan_id]", input.planId);
+  if (input.customerId && /^cus_[A-Za-z0-9]+$/.test(input.customerId)) {
+    body.set("customer", input.customerId);
+  } else if (input.customerEmail) {
+    body.set("customer_email", input.customerEmail);
+  }
+  body.set("line_items[0][quantity]", "1");
+  if (input.priceId && /^price_[A-Za-z0-9]+$/.test(input.priceId)) {
+    body.set("line_items[0][price]", input.priceId);
+  } else {
+    body.set("line_items[0][price_data][currency]", currency);
+    body.set("line_items[0][price_data][unit_amount]", String(input.amountCents));
+    body.set("line_items[0][price_data][recurring][interval]", "month");
+    body.set(
+      "line_items[0][price_data][product_data][name]",
+      `Uber Tradies ${input.planName} monthly plan`.slice(0, 120),
+    );
+  }
+  body.set("integration_identifier", `ubertradies_subs_${randomLetters(8)}`);
+  return stripeRequest<StripeSession>("/checkout/sessions", body, `subs-${input.userId}-${input.planId}-${Date.now()}`);
+}
+
+export async function createBillingPortalSession(input: {
+  customerId: string;
+  origin?: string;
+}): Promise<StripePortalSession> {
+  if (!/^cus_[A-Za-z0-9]+$/.test(input.customerId)) {
+    throw new Error("Invalid Stripe customer.");
+  }
+  const origin = input.origin || appOrigin();
+  const body = new URLSearchParams();
+  body.set("customer", input.customerId);
+  body.set("return_url", `${origin}/dashboard`);
+  return stripeRequest<StripePortalSession>("/billing_portal/sessions", body);
 }
 
 export function paymentIntentId(session: StripeSession): string | null {

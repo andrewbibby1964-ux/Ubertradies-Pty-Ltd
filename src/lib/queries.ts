@@ -3,6 +3,8 @@ import { hasLeadCreditPack } from "./credit-ledger";
 import { sql, sqlOne } from "./db";
 import { coversJobLocation } from "./geo";
 import { resolveQuickSearchLocation } from "./home-quick-search";
+import { coveredRegions, coveredTrades, limitsForPlan, planLimitedLocationMatch } from "./subscription-plans";
+import { getActiveSubscription } from "./subscriptions";
 import type {
   ClientProfile,
   Job,
@@ -49,6 +51,40 @@ const TRADIE_SELECT = `
     select 1 from credit_purchases cp
     where cp.user_id = p.user_id and cp.pack_id = 'advertise' and cp.status = 'paid'
   ) as advertised,
+  (
+    select s.plan_id from tradie_subscriptions s
+    join users su on su.id = s.user_id
+    where s.user_id = p.user_id
+      and su.is_demo = false
+      and s.status in ('active', 'trialing', 'past_due')
+      and s.current_period_end > now()
+    order by s.updated_at desc
+    limit 1
+  ) as subscription_plan,
+  case
+    when exists (
+      select 1 from credit_purchases cp
+      where cp.user_id = p.user_id and cp.pack_id = 'advertise' and cp.status = 'paid'
+        and cp.paid_at >= now() - interval '12 months'
+    ) then 3
+    when exists (
+      select 1 from tradie_subscriptions s
+      join users su on su.id = s.user_id
+      where s.user_id = p.user_id and su.is_demo = false
+        and s.plan_id = 'business'
+        and s.status in ('active', 'trialing', 'past_due')
+        and s.current_period_end > now()
+    ) then 2
+    when exists (
+      select 1 from tradie_subscriptions s
+      join users su on su.id = s.user_id
+      where s.user_id = p.user_id and su.is_demo = false
+        and s.plan_id = 'pro'
+        and s.status in ('active', 'trialing', 'past_due')
+        and s.current_period_end > now()
+    ) then 1
+    else 0
+  end as placement_rank,
   coalesce(array_agg(distinct t.trade_slug) filter (where t.trade_slug is not null), '{}') as trades,
   coalesce(array_agg(distinct a.region) filter (where a.region is not null), '{}') as regions,
   coalesce(array_agg(distinct a.suburb) filter (where a.suburb is not null), '{}') as suburbs,
@@ -236,7 +272,7 @@ export async function listTradies(filters: {
      left join tradie_service_areas a on a.tradie_id = p.id
      where ${clauses.join(" and ")}
      group by p.id
-     order by advertised desc, rating_avg desc, review_count desc, p.business_name asc
+     order by placement_rank desc, advertised desc, rating_avg desc, review_count desc, p.business_name asc
      limit 200`,
     params,
   );
@@ -772,12 +808,18 @@ export async function tradieMatchesJob(tradieProfileId: string, job: Job): Promi
   if (!sample || sample.is_sample || sample.is_demo || sample.email.toLowerCase().endsWith("@ubertradies.example")) {
     return false;
   }
-  const trades = Array.isArray(row.trades) ? row.trades : [];
+  const owner = await sqlOne<{ user_id: string }>(`select user_id from tradie_profiles where id = $1`, [tradieProfileId]);
+  const active = owner ? await getActiveSubscription(owner.user_id) : null;
+  const limits = limitsForPlan(active?.plan_id ?? null);
+  const trades = coveredTrades(Array.isArray(row.trades) ? row.trades : [], limits);
   if (!trades.includes(job.trade_slug)) return false;
+  const regions = coveredRegions(Array.isArray(row.regions) ? row.regions : [], limits);
+  const limitedMatch = planLimitedLocationMatch(limits, regions, { region: job.region, country: job.country });
+  if (limitedMatch != null) return limitedMatch;
   return coversJobLocation(
     {
       country: row.country,
-      regions: Array.isArray(row.regions) ? row.regions : [],
+      regions,
       serviceCountries: Array.isArray(row.service_countries) ? row.service_countries : [],
     },
     { region: job.region, country: job.country },

@@ -76,6 +76,16 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
               <T k="advertised" />
             </span>
           ) : null}
+          {tradie.subscription_plan === "pro" ? (
+            <span className="badge badge-ok">
+              <T k="planBadgePro" />
+            </span>
+          ) : null}
+          {tradie.subscription_plan === "business" ? (
+            <span className="badge badge-ok">
+              <T k="planBadgeBusiness" />
+            </span>
+          ) : null}
         </div>
         {tradie.logo_url && publicWebsiteHref(tradie.logo_url) ? (
           // eslint-disable-next-line @next/next/no-img-element

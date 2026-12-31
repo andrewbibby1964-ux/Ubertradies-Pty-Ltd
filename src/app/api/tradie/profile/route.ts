@@ -8,6 +8,9 @@ import { getTradieByUserId } from "@/lib/queries";
 import { normalizeJobAlertRadius, resolveJobAlertPreference } from "@/lib/job-alerts";
 import { persistLeadDeliveryPreference, validateLeadDeliveryChoice } from "@/lib/lead-delivery";
 import { requirePrivacyConsent } from "@/lib/privacy-consent";
+import { hasBusinessAdvertising } from "@/lib/credit-ledger";
+import { clampAlertRadius, listingExceedsPlanLimits } from "@/lib/subscription-plans";
+import { planLimitsForUser } from "@/lib/subscriptions";
 import { cleanBusinessName, cleanMultiline, cleanText, cleanWebsite, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
 
 export async function GET() {
@@ -144,6 +147,11 @@ export async function PUT(request: Request) {
         "Business name, at least one trade or training category, and at least one service region are required.",
       );
     }
+    const advertising = user.is_demo ? false : await hasBusinessAdvertising(user.id);
+    const limits = await planLimitsForUser(user.id, advertising);
+    const limitError = listingExceedsPlanLimits(limits, trades, regions);
+    if (limitError) return jsonError(limitError);
+    const allowedAlertRadiusKm = clampAlertRadius(jobAlertRadiusKm, limits);
     if (!bio) {
       return jsonError("Add a bio so clients can get to know you, your work, and your business.");
     }
@@ -382,7 +390,7 @@ export async function PUT(request: Request) {
           quoteFormMode,
           ownQuoteFormUrl,
           jobAlertChannel,
-          jobAlertRadiusKm,
+          allowedAlertRadiusKm,
           privacyAcceptedAt,
           delivery.channel,
           jobAlertEmail,

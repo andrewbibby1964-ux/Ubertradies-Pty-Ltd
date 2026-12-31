@@ -2,6 +2,8 @@ import { withRole, readJson } from "@/lib/api";
 import { isActiveRegion, isTradeSlug } from "@/lib/constants";
 import { sql, sqlOne } from "@/lib/db";
 import { getTradieByUserId } from "@/lib/queries";
+import { listingExceedsPlanLimits } from "@/lib/subscription-plans";
+import { planLimitsForUser } from "@/lib/subscriptions";
 import { cleanBusinessName, cleanText, jsonError, jsonOk } from "@/lib/validate";
 
 export async function POST(request: Request) {
@@ -17,6 +19,9 @@ export async function POST(request: Request) {
     if (!businessName || !trade || !region) {
       return jsonError("Business name, trade, and service area are required to save this step.");
     }
+    const limits = await planLimitsForUser(user.id);
+    const limitError = listingExceedsPlanLimits(limits, [trade], [region]);
+    if (limitError) return jsonError(limitError);
     const existing = await getTradieByUserId(user.id);
     const profileId = existing
       ? existing.id
