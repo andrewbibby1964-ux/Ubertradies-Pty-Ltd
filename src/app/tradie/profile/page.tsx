@@ -18,6 +18,8 @@ import type { LeadDeliveryChannel } from "@/lib/lead-delivery";
 import { resolveTradeSelection } from "@/lib/specialties";
 import type { TradieProfile } from "@/lib/types";
 
+type JobAlertChannel = "off" | "email" | "sms" | "both";
+
 export default function TradieProfilePage() {
   const { t } = useI18n();
   const router = useRouter();
@@ -31,6 +33,8 @@ export default function TradieProfilePage() {
   const [websiteNa, setWebsiteNa] = useState(false);
   const [websiteUrl, setWebsiteUrl] = useState("");
   const [deliveryChannel, setDeliveryChannel] = useState<LeadDeliveryChannel>("email");
+  const [jobAlertChannel, setJobAlertChannel] = useState<JobAlertChannel>("email");
+  const [jobAlertEmail, setJobAlertEmail] = useState(true);
 
   useEffect(() => {
     fetch("/api/auth/me")
@@ -50,6 +54,13 @@ export default function TradieProfilePage() {
         const res = await fetch("/api/tradie/profile");
         const payload = await res.json();
         setProfile(payload.profile);
+        const savedChannel = payload.profile?.job_alert_channel;
+        setJobAlertChannel(
+          savedChannel === "sms" || savedChannel === "both" || savedChannel === "off" ? savedChannel : "email",
+        );
+        setJobAlertEmail(
+          payload.profile?.job_alert_email !== false && savedChannel !== "sms" && savedChannel !== "off",
+        );
         setDeliveryChannel(
           payload.profile?.lead_delivery_channel === "sms" || payload.profile?.lead_delivery_channel === "both"
             ? payload.profile.lead_delivery_channel
@@ -92,8 +103,7 @@ export default function TradieProfilePage() {
     setError("");
     setNotice("");
     const form = new FormData(event.currentTarget);
-    const jobAlertChannel = String(form.get("jobAlertChannel") || "email");
-    if (jobAlertChannel !== "off" && !privacyAcceptedFromForm(form)) {
+    if ((jobAlertEmail || jobAlertChannel !== "off") && !privacyAcceptedFromForm(form)) {
       setError(t("privacyConsentRequired"));
       return;
     }
@@ -165,10 +175,11 @@ export default function TradieProfilePage() {
         logoUrl: form.get("logoUrl"),
         quoteFormMode: form.get("quoteFormMode"),
         ownQuoteFormUrl: form.get("ownQuoteFormUrl"),
-        jobAlertChannel: form.get("jobAlertChannel"),
+        jobAlertChannel,
         jobAlertRadiusKm: form.get("jobAlertRadiusKm"),
+        jobAlertEmail,
         leadDeliveryChannel: deliveryChannel,
-        privacyAccepted: jobAlertChannel === "off" ? undefined : true,
+        privacyAccepted: jobAlertEmail || jobAlertChannel !== "off" ? true : undefined,
         professionalIndemnityInsurer: form.get("professionalIndemnityInsurer"),
         professionalIndemnityPolicy: form.get("professionalIndemnityPolicy"),
         submitDocuments: form.get("submitDocuments") === "on",
@@ -415,9 +426,36 @@ export default function TradieProfilePage() {
         <fieldset className="grid gap-3" id="job-alerts">
           <legend className="label">{t("jobAlertsLegend")}</legend>
           <p className="muted text-sm leading-6">{t("jobAlertsHelp")}</p>
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              name="jobAlertEmail"
+              checked={jobAlertEmail}
+              onChange={(event) => {
+                const enabled = event.target.checked;
+                setJobAlertEmail(enabled);
+                if (!enabled && jobAlertChannel === "email") setJobAlertChannel("off");
+                if (!enabled && jobAlertChannel === "both") setJobAlertChannel("sms");
+                if (enabled && jobAlertChannel === "off") setJobAlertChannel("email");
+                if (enabled && jobAlertChannel === "sms") setJobAlertChannel("both");
+              }}
+            />
+            {t("jobAlertEmailToggle")}
+          </label>
+          <p className="muted text-sm leading-6">{t("jobAlertEmailHelp")}</p>
           <label className="field">
             <span>{t("jobAlertsContact")}</span>
-            <select className="input" name="jobAlertChannel" defaultValue={profile?.job_alert_channel || "email"}>
+            <select
+              className="input"
+              name="jobAlertChannel"
+              value={jobAlertChannel}
+              onChange={(event) => {
+                const next = event.target.value;
+                const channel = next === "sms" || next === "both" || next === "off" ? next : "email";
+                setJobAlertChannel(channel);
+                setJobAlertEmail(channel === "email" || channel === "both");
+              }}
+            >
               <option value="email">{t("jobAlertsEmail")}</option>
               <option value="sms">{t("jobAlertsSms")}</option>
               <option value="both">{t("jobAlertsBoth")}</option>

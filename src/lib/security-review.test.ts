@@ -43,6 +43,8 @@ describe("Security review regressions", () => {
     assert.match(alerts, /JOB_ALERT_SMS_PER_DAY/);
     assert.match(alerts, /Compliance Checked/);
     assert.match(alerts, /customerMayTriggerSms/);
+    assert.match(alerts, /JOB_ALERT_EMAIL_PER_JOB/);
+    assert.match(alerts, /job\.is_sample/);
     assert.match(jobsApi, /job-post-ip:/);
   });
 

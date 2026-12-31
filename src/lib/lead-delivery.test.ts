@@ -146,7 +146,7 @@ describe("Email and SMS dispatch", () => {
     assert.equal(email.status, "sent");
     assert.equal(sms.status, "sent");
     assert.equal(calls[0]?.url, "https://api.resend.com/emails");
-    const payload = JSON.parse(calls[0]?.body ?? "{}") as { from?: string; reply_to?: string };
+    const payload = JSON.parse(calls[0]?.body ?? "{}") as { from?: string; reply_to?: string; html?: string };
     assert.equal(payload.from, "Uber Tradies <notifications@ubertradies.site>");
     assert.equal(payload.reply_to, "operations@ubertradies.org");
     assert.match(calls[1]?.url ?? "", /api.twilio.com/);

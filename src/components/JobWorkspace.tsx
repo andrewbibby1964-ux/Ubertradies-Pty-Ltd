@@ -12,6 +12,8 @@ import { FINANCE_REFERRAL_NOTICE, INSURANCE_REFERRAL_NOTICE, REFERRAL_COMMISSION
 import { jobNeedsHbcf } from "@/lib/credentials";
 import { quoteNeedsStagePayments } from "@/lib/quote-documents";
 import { formatDateTime, moneyForRegion, moneyRange, stars } from "@/lib/format";
+import { customerFirstName } from "@/lib/customer-name";
+import { formatQuoteDate, QUOTE_INCLUDE_LABELS, quoteIncludeFromJob } from "@/lib/quote-include";
 import type { Job, JobDocument, Message, Quote, Review, TradieProfile } from "@/lib/types";
 import { JobPhotoGalleryPrivate } from "@/components/JobPhotoGalleryPrivate";
 import { trackMarketplaceEvent } from "@/lib/analytics";
@@ -191,6 +193,10 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
       body: JSON.stringify({
         price: form.get("price"),
         timeframe: form.get("timeframe"),
+        availableOn: form.get("availableOn"),
+        extraFees: form.get("extraFees"),
+        extraFeesNote: form.get("extraFeesNote"),
+        licenceInsuranceNote: form.get("licenceInsuranceNote"),
         scopeNotes: form.get("scopeNotes"),
         lineItems: [
           { label: form.get("item1"), amount: form.get("amount1") },
@@ -284,16 +290,47 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           </p>
         ) : null}
         <h1 className="text-4xl mt-3">{job.title}</h1>
-        <p className="muted mt-2">
-          {tradeName(job.trade_slug)} · {job.suburb}, {job.region}
-          {job.country ? `, ${job.country}` : ""}
-          {job.work_mode && job.work_mode !== "onsite" ? ` · ${job.work_mode.replace("_", " ")}` : ""}
-          {job.timezone ? ` · ${job.timezone}` : ""} · {job.urgency.replace("_", " ")}
-          {job.property_kind === "commercial" ? ` · ${t("commercialJob")}` : ` · ${t("residentialJob")}`}
-          {job.payment_schedule === "stages" ? ` · ${t("stagePayments")}` : ` · ${t("onePayment")}`}
-        </p>
+        <dl className="mt-4 grid gap-2 text-sm">
+          <div>
+            <dt className="font-semibold">{t("jobDetailNeed")}</dt>
+            <dd className="muted">
+              {tradeName(job.trade_slug)}
+              {job.property_kind === "commercial" ? ` · ${t("commercialJob")}` : ` · ${t("residentialJob")}`}
+              {job.payment_schedule === "stages" ? ` · ${t("stagePayments")}` : ` · ${t("onePayment")}`}
+            </dd>
+          </div>
+          <div>
+            <dt className="font-semibold">{t("jobDetailWhere")}</dt>
+            <dd className="muted">
+              {job.suburb}, {job.region}
+              {job.country ? `, ${job.country}` : ""}
+              {job.work_mode && job.work_mode !== "onsite" ? ` · ${job.work_mode.replace("_", " ")}` : ""}
+            </dd>
+          </div>
+          <div>
+            <dt className="font-semibold">{t("jobDetailWhen")}</dt>
+            <dd className="muted">
+              {job.urgency === "urgent" ? "Urgent" : job.urgency === "this_week" ? "This week" : "Flexible timing"}
+              {job.timezone ? ` · ${job.timezone}` : ""}
+            </dd>
+          </div>
+          {isTradie ? (
+            <div>
+              <dt className="font-semibold">{t("jobCustomerFirstName")}</dt>
+              <dd className="muted">{customerFirstName(job.customer_name)}</dd>
+            </div>
+          ) : null}
+        </dl>
         <p className="mt-4 leading-7">{job.description}</p>
         <p className="mt-3 font-medium">{moneyRange(job.budget_min, job.budget_max, job.region)}</p>
+        <div className="notice mt-4 text-sm leading-6">
+          <p className="font-semibold">{t("quoteIncludeLegend")}</p>
+          <ul className="mt-2 grid gap-1">
+            {quoteIncludeFromJob(job.quote_include).map((key) => (
+              <li key={key}>{QUOTE_INCLUDE_LABELS[key]}</li>
+            ))}
+          </ul>
+        </div>
         {(() => {
           const rule = buildingContractForJob({
             trade: job.trade_slug,
@@ -447,6 +484,20 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
               )}
               <p className="text-2xl mt-2">{moneyForRegion(quote.price, job.region)}</p>
               <p className="muted text-sm">{quote.timeframe} · {stars(quote.rating_avg || 0)}</p>
+              <ul className="mt-2 text-sm grid gap-1">
+                {quote.available_on ? (
+                  <li>
+                    {t("quoteCompareAvailability")}: {formatQuoteDate(quote.available_on) || String(quote.available_on)}
+                  </li>
+                ) : null}
+                {quote.extra_fees != null && quote.extra_fees !== "" ? (
+                  <li>
+                    {t("quoteCompareFees")}: {moneyForRegion(quote.extra_fees, job.region)}
+                    {quote.extra_fees_note ? ` · ${quote.extra_fees_note}` : ""}
+                  </li>
+                ) : null}
+                {quote.licence_insurance_note ? <li>{quote.licence_insurance_note}</li> : null}
+              </ul>
               <ul className="mt-3 text-sm grid gap-1">
                 <li>
                   {t("formName")}: {quote.legal_name || t("notSupplied")}
@@ -637,6 +688,14 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           ) : (
             <input type="hidden" name="ownFormUrl" value="" />
           )}
+          <div className="notice text-sm leading-6">
+            <p className="font-semibold">{t("quoteIncludeLegend")}</p>
+            <ul className="mt-2 grid gap-1">
+              {quoteIncludeFromJob(job.quote_include).map((key) => (
+                <li key={key}>{QUOTE_INCLUDE_LABELS[key]}</li>
+              ))}
+            </ul>
+          </div>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="field">
               <span>Total price ({currency})</span>
@@ -646,7 +705,30 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
               <span>Estimated timeframe</span>
               <input className="input" name="timeframe" required placeholder="e.g. 2 days" />
             </label>
+            <label className="field">
+              <span>{t("quoteAvailableOn")}</span>
+              <input
+                className="input"
+                name="availableOn"
+                type="date"
+                required={quoteIncludeFromJob(job.quote_include).includes("availability")}
+              />
+            </label>
+            <label className="field">
+              <span>
+                {t("quoteExtraFees")} ({currency})
+              </span>
+              <input className="input" name="extraFees" type="number" min={0} placeholder="0" />
+            </label>
           </div>
+          <label className="field">
+            <span>{t("quoteExtraFeesNote")}</span>
+            <input className="input" name="extraFeesNote" maxLength={160} placeholder="Call-out, delivery, or pickup" />
+          </label>
+          <label className="field">
+            <span>{t("quoteLicenceNote")}</span>
+            <input className="input" name="licenceInsuranceNote" maxLength={200} placeholder="Licence and insurance are on your profile" />
+          </label>
           <label className="field">
             <span>Scope notes</span>
             <textarea className="input min-h-24" name="scopeNotes" />

@@ -1,4 +1,14 @@
+import { randomBytes } from "node:crypto";
 import { sql, sqlOne } from "./db";
+import {
+  JOB_ALERT_EMAIL_PER_DAY,
+  JOB_ALERT_EMAIL_PER_JOB,
+  JOB_ALERT_EMAIL_PER_TRADIE_DAY,
+  channelAfterEmailUnsubscribe,
+  isJobAlertUnsubscribeToken,
+  jobAlertEmailCopy,
+  jobAlertEmailEnabled,
+} from "./job-alert-email";
 import { sendEmail as sendSharedEmail, sendSms as sendSharedSms } from "./notify";
 import { isValidMobilePhone } from "./phone";
 import { coordsForPlace, distanceKm } from "./region-coords";
@@ -23,6 +33,25 @@ export function normalizeJobAlertRadius(value: unknown): number {
   const radius = typeof value === "number" ? value : Number(value);
   if (!Number.isFinite(radius)) return 25;
   return Math.min(250, Math.max(5, Math.round(radius)));
+}
+
+export function normalizeJobAlertEmail(value: unknown, fallback = true): boolean {
+  if (value === false || value === "false" || value === "off" || value === 0 || value === "0") return false;
+  if (value === true || value === "true" || value === "on" || value === 1 || value === "1") return true;
+  return fallback;
+}
+
+export function resolveJobAlertPreference(
+  channelValue: unknown,
+  emailValue: unknown,
+): { channel: JobAlertChannel; email: boolean } {
+  const channel = normalizeJobAlertChannel(channelValue);
+  const email = normalizeJobAlertEmail(emailValue, channel === "email" || channel === "both");
+  if (channel === "off") return { channel: "off", email: false };
+  if (!email && channel === "email") return { channel: "off", email: false };
+  if (!email && channel === "both") return { channel: "sms", email: false };
+  if (email && channel === "sms") return { channel: "both", email: true };
+  return { channel, email };
 }
 
 export function jobMatchesWorkArea(input: {
@@ -57,19 +86,48 @@ export function jobMatchesWorkArea(input: {
   });
 }
 
+export function providerMatchesJobAlert(input: {
+  jobTrade: string;
+  trades: readonly string[];
+  jobRegion: string;
+  jobSuburb?: string | null;
+  jobCountry?: string | null;
+  jobWorkMode?: string | null;
+  serviceRegions: readonly string[];
+  radiusKm: number;
+}): boolean {
+  if (!input.trades.includes(input.jobTrade)) return false;
+  return jobMatchesWorkArea({
+    jobRegion: input.jobRegion,
+    jobSuburb: input.jobSuburb,
+    jobCountry: input.jobCountry,
+    jobWorkMode: input.jobWorkMode,
+    serviceRegions: input.serviceRegions,
+    radiusKm: input.radiusKm,
+  });
+}
+
 type AlertRecipient = {
   tradie_id: string;
   email: string;
   phone: string | null;
   verification_status: string;
   channel: JobAlertChannel;
+  job_alert_email: boolean;
+  unsubscribe_token: string | null;
   radius_km: number;
   regions: string[];
   trades: string[];
 };
 
-async function sendEmail(to: string, subject: string, text: string): Promise<{ status: "sent" | "queued" | "failed"; detail: string }> {
-  const result = await sendSharedEmail(to, subject, text);
+async function sendEmail(
+  to: string,
+  subject: string,
+  text: string,
+  html: string,
+  headers: Record<string, string>,
+): Promise<{ status: "sent" | "queued" | "failed"; detail: string }> {
+  const result = await sendSharedEmail(to, subject, text, { html, headers });
   return {
     status: result.status === "queued_provider_not_configured" ? "queued" : result.status,
     detail: result.detail,
@@ -110,27 +168,29 @@ async function sendSms(to: string, text: string): Promise<{ status: "sent" | "qu
   }
 }
 
-function alertCopy(job: Job): { subject: string; text: string } {
+function smsAlertCopy(job: Job): string {
   const place = [job.suburb, job.region].filter(Boolean).join(", ");
-  const subject = `New ${job.trade_slug} job in ${place}`;
-  const text = [
-    `A new job is listed in your work area.`,
-    `${job.title}`,
-    `${place}`,
-    job.description.slice(0, 280),
-    `Open the job: https://ubertradies.site/tradie/jobs`,
-  ].join("\n");
-  return { subject, text };
+  return [`A new job is listed in your work area.`, job.title, place, `Open the job: https://ubertradies.site/jobs/${job.id}`].join(
+    "\n",
+  );
+}
+
+async function customerMayTriggerAlerts(job: Job): Promise<{ email: boolean; sms: boolean; name: string | null }> {
+  const customer = await sqlOne<{ email: string; phone: string | null; is_demo: boolean; name: string }>(
+    `select email, phone, is_demo, name from users where id = $1`,
+    [job.customer_id],
+  );
+  if (!customer || customer.is_demo) return { email: false, sms: false, name: null };
+  if (!customer.email || !customer.email.includes("@")) return { email: false, sms: false, name: customer.name };
+  return {
+    email: true,
+    sms: isValidMobilePhone(customer.phone),
+    name: customer.name,
+  };
 }
 
 async function customerMayTriggerSms(job: Job): Promise<boolean> {
-  const customer = await sqlOne<{ email: string; phone: string | null; is_demo: boolean }>(
-    `select email, phone, is_demo from users where id = $1`,
-    [job.customer_id],
-  );
-  if (!customer || customer.is_demo) return false;
-  if (!customer.email || !customer.email.includes("@")) return false;
-  return isValidMobilePhone(customer.phone);
+  return (await customerMayTriggerAlerts(job)).sms;
 }
 
 async function smsCapReached(jobId: string, tradieId: string): Promise<boolean> {
@@ -148,11 +208,64 @@ async function smsCapReached(jobId: string, tradieId: string): Promise<boolean> 
   );
 }
 
+async function emailCapReached(jobId: string, tradieId: string): Promise<boolean> {
+  const counts = await sqlOne<{ job_n: string; tradie_n: string; day_n: string }>(
+    `select
+       (select count(*)::text from job_alert_deliveries where job_id = $1 and channel = 'email' and status in ('sent', 'queued')) as job_n,
+       (select count(*)::text from job_alert_deliveries where tradie_id = $2 and channel = 'email' and status in ('sent', 'queued') and created_at >= now() - interval '1 day') as tradie_n,
+       (select count(*)::text from job_alert_deliveries where channel = 'email' and status in ('sent', 'queued') and created_at >= now() - interval '1 day') as day_n`,
+    [jobId, tradieId],
+  );
+  return (
+    Number(counts?.job_n ?? 0) >= JOB_ALERT_EMAIL_PER_JOB ||
+    Number(counts?.tradie_n ?? 0) >= JOB_ALERT_EMAIL_PER_TRADIE_DAY ||
+    Number(counts?.day_n ?? 0) >= JOB_ALERT_EMAIL_PER_DAY
+  );
+}
+
+async function ensureUnsubscribeToken(tradieId: string, existing: string | null): Promise<string> {
+  if (isJobAlertUnsubscribeToken(existing)) return existing;
+  const token = randomBytes(24).toString("hex");
+  await sql(
+    `update tradie_profiles
+     set job_alert_unsubscribe_token = $2, updated_at = now()
+     where id = $1 and (job_alert_unsubscribe_token is null or job_alert_unsubscribe_token = '')`,
+    [tradieId, token],
+  );
+  const row = await sqlOne<{ job_alert_unsubscribe_token: string | null }>(
+    `select job_alert_unsubscribe_token from tradie_profiles where id = $1`,
+    [tradieId],
+  );
+  return isJobAlertUnsubscribeToken(row?.job_alert_unsubscribe_token) ? row.job_alert_unsubscribe_token : token;
+}
+
+export async function unsubscribeJobAlertEmails(token: string): Promise<boolean> {
+  if (!isJobAlertUnsubscribeToken(token)) return false;
+  const row = await sqlOne<{ id: string; job_alert_channel: JobAlertChannel }>(
+    `select id, job_alert_channel from tradie_profiles where job_alert_unsubscribe_token = $1`,
+    [token],
+  );
+  if (!row) return false;
+  await sql(
+    `update tradie_profiles
+     set job_alert_email = false,
+         job_alert_channel = $2,
+         updated_at = now()
+     where id = $1`,
+    [row.id, channelAfterEmailUnsubscribe(row.job_alert_channel)],
+  );
+  return true;
+}
+
 export async function notifyMatchingProviders(job: Job): Promise<number> {
   if (job.is_sample) return 0;
+  const customer = await customerMayTriggerAlerts(job);
+  if (!customer.email) return 0;
   const smsAllowed = await customerMayTriggerSms(job);
   const recipients = await sql<AlertRecipient>(
     `select p.id as tradie_id, u.email, u.phone, p.verification_status, p.job_alert_channel as channel,
+            coalesce(p.job_alert_email, true) as job_alert_email,
+            p.job_alert_unsubscribe_token as unsubscribe_token,
             p.job_alert_radius_km as radius_km,
             coalesce(array_agg(distinct a.region) filter (where a.region is not null), '{}') as regions,
             coalesce(array_agg(distinct t.trade_slug) filter (where t.trade_slug is not null), '{}') as trades
@@ -178,12 +291,13 @@ export async function notifyMatchingProviders(job: Job): Promise<number> {
      group by p.id, u.email, u.phone`,
   );
 
-  const copy = alertCopy(job);
+  const smsText = smsAlertCopy(job);
   let delivered = 0;
   for (const recipient of recipients) {
-    if (!recipient.trades.includes(job.trade_slug)) continue;
     if (
-      !jobMatchesWorkArea({
+      !providerMatchesJobAlert({
+        jobTrade: job.trade_slug,
+        trades: recipient.trades,
         jobRegion: job.region,
         jobSuburb: job.suburb,
         jobCountry: job.country,
@@ -196,7 +310,7 @@ export async function notifyMatchingProviders(job: Job): Promise<number> {
     }
 
     const channels: Array<"email" | "sms"> = [];
-    if (recipient.channel === "email" || recipient.channel === "both") channels.push("email");
+    if (jobAlertEmailEnabled(recipient.channel, recipient.job_alert_email)) channels.push("email");
     if (
       smsAllowed &&
       (recipient.channel === "sms" || recipient.channel === "both") &&
@@ -226,7 +340,23 @@ export async function notifyMatchingProviders(job: Job): Promise<number> {
         );
         continue;
       }
-      const result = channel === "email" ? await sendEmail(destination, copy.subject, copy.text) : await sendSms(destination, copy.text);
+      if (channel === "email" && (await emailCapReached(job.id, recipient.tradie_id))) {
+        await sql(
+          `insert into job_alert_deliveries (job_id, tradie_id, channel, destination, status, detail)
+           values ($1,$2,$3,$4,'skipped','Email alert cap reached.')
+           on conflict (job_id, tradie_id, channel) do nothing`,
+          [job.id, recipient.tradie_id, channel, destination],
+        );
+        continue;
+      }
+      let result: { status: "sent" | "queued" | "failed"; detail: string };
+      if (channel === "email") {
+        const token = await ensureUnsubscribeToken(recipient.tradie_id, recipient.unsubscribe_token);
+        const copy = jobAlertEmailCopy({ job, customerName: customer.name, unsubscribeToken: token });
+        result = await sendEmail(destination, copy.subject, copy.text, copy.html, copy.headers);
+      } else {
+        result = await sendSms(destination, smsText);
+      }
       await sql(
         `insert into job_alert_deliveries (job_id, tradie_id, channel, destination, status, detail)
          values ($1,$2,$3,$4,$5,$6)

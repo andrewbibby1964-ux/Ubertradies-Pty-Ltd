@@ -26,6 +26,8 @@ import { mergeDemoJobs } from "@/lib/demo-jobs";
 import { getTradieByUserId } from "@/lib/queries";
 import { notifyCustomer, saveCustomerDeliveryChoice, validateLeadDeliveryChoice } from "@/lib/customer-delivery";
 import { notifyMatchingProviders } from "@/lib/job-alerts";
+import { customerFirstName } from "@/lib/customer-name";
+import { normalizeQuoteInclude } from "@/lib/quote-include";
 import { jobPrefersStagePayments } from "@/lib/quote-documents";
 import { requirePrivacyConsent } from "@/lib/privacy-consent";
 import { cleanMultiline, cleanText, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
@@ -79,12 +81,20 @@ export async function GET(request: Request) {
       return jsonOk({
         jobs: jobs.map((job) => ({
           ...job,
+          customer_name: customerFirstName(job.customer_name),
+          customer_email: null,
+          customer_phone: null,
           lead_credits:
             advertising || user.is_demo
               ? 0
               : leadUnlockCreditsForJob(profile.trades, job, undefined, holdsLeadCreditPack),
         })),
-        quotedJobs: await listJobsForTradie(profile.id),
+        quotedJobs: (await listJobsForTradie(profile.id)).map((job) => ({
+          ...job,
+          customer_name: customerFirstName(job.customer_name),
+          customer_email: null,
+          customer_phone: null,
+        })),
         profile,
         advertising,
         leadCredits,
@@ -145,6 +155,7 @@ export async function POST(request: Request) {
     const intent = customerIntentFromSearch(typeof body.intent === "string" ? body.intent : null);
     const allowMoreQuotes = body.allowMoreQuotes === true;
     const maxQuotes = normalizeMaxQuotes(allowMoreQuotes, optionalNumber(body.maxQuotes));
+    const quoteInclude = normalizeQuoteInclude(body.quoteInclude);
 
     if (!title || !isTradeSlug(trade) || !suburb || !isValidJobLocation(region, country) || description.length < 20) {
       return jsonError(
@@ -177,8 +188,8 @@ export async function POST(request: Request) {
     try {
       const job = await withTransaction(async (query) => {
         const inserted = await query<Job>(
-          `insert into jobs (customer_id, title, trade_slug, suburb, region, country, timezone, work_mode, currency, property_kind, payment_schedule, description, budget_min, budget_max, urgency, is_sample, max_quotes, allow_more_quotes, privacy_accepted_at, customer_delivery_channel)
-           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20)
+          `insert into jobs (customer_id, title, trade_slug, suburb, region, country, timezone, work_mode, currency, property_kind, payment_schedule, description, budget_min, budget_max, urgency, is_sample, max_quotes, allow_more_quotes, privacy_accepted_at, customer_delivery_channel, quote_include)
+           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21::jsonb)
            returning *`,
           [
             user.id,
@@ -201,6 +212,7 @@ export async function POST(request: Request) {
             allowMoreQuotes,
             consent.privacyAcceptedAt,
             delivery.channel,
+            JSON.stringify(quoteInclude),
           ],
         );
         const created = inserted[0];

@@ -9,6 +9,7 @@ import { stripeConfigured } from "@/lib/stripe";
 import { canAccessJob, getJob, getReviewForJob, getTradieByUserId, listDocumentsForJob, listQuotesForJob } from "@/lib/queries";
 import { loadCustomerContact, notifyCustomer } from "@/lib/customer-delivery";
 import { maybeAwardTradieReferral } from "@/lib/invite-referrals";
+import { customerFirstName } from "@/lib/customer-name";
 import { jsonError, jsonOk } from "@/lib/validate";
 import type { JobStatus } from "@/lib/constants";
 
@@ -64,6 +65,7 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
     if (!contactUnlocked) {
       job.customer_email = null;
       job.customer_phone = null;
+      if (tradieView) job.customer_name = customerFirstName(job.customer_name);
       for (const quote of visibleQuotes) {
         quote.contact_email = null;
         quote.contact_phone = null;

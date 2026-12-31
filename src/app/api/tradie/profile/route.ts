@@ -5,7 +5,7 @@ import { isValidAbn, looksLikeAbn } from "@/lib/legal-identity";
 import { isSupportedCountry, isWorkMode, normalizeCountry } from "@/lib/geo";
 import { withTransaction } from "@/lib/db";
 import { getTradieByUserId } from "@/lib/queries";
-import { normalizeJobAlertChannel, normalizeJobAlertRadius } from "@/lib/job-alerts";
+import { normalizeJobAlertRadius, resolveJobAlertPreference } from "@/lib/job-alerts";
 import { persistLeadDeliveryPreference, validateLeadDeliveryChoice } from "@/lib/lead-delivery";
 import { requirePrivacyConsent } from "@/lib/privacy-consent";
 import { cleanBusinessName, cleanMultiline, cleanText, cleanWebsite, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
@@ -106,7 +106,9 @@ export async function PUT(request: Request) {
     const foodRegistrationNumber = cleanText(body.foodRegistrationNumber, 80) || null;
     const workersCompInsurer = cleanText(body.workersCompInsurer, 80) || null;
     const workersCompPolicy = cleanText(body.workersCompPolicy, 80) || null;
-    const jobAlertChannel = normalizeJobAlertChannel(body.jobAlertChannel);
+    const jobAlertPreference = resolveJobAlertPreference(body.jobAlertChannel, body.jobAlertEmail);
+    const jobAlertChannel = jobAlertPreference.channel;
+    const jobAlertEmail = jobAlertPreference.email;
     const jobAlertRadiusKm = normalizeJobAlertRadius(body.jobAlertRadiusKm);
     const delivery = validateLeadDeliveryChoice({
       channel: body.leadDeliveryChannel ?? user.lead_delivery_channel ?? "email",
@@ -371,7 +373,7 @@ export async function PUT(request: Request) {
         `update tradie_profiles
          set logo_url = $2, quote_form_mode = $3, own_quote_form_url = $4,
              job_alert_channel = $5, job_alert_radius_km = $6,
-             lead_delivery_channel = $8,
+             lead_delivery_channel = $8, job_alert_email = $9,
              privacy_accepted_at = coalesce($7, privacy_accepted_at), updated_at = now()
          where id = $1`,
         [
@@ -383,6 +385,7 @@ export async function PUT(request: Request) {
           jobAlertRadiusKm,
           privacyAcceptedAt,
           delivery.channel,
+          jobAlertEmail,
         ],
       );
       await query("delete from tradie_trades where tradie_id = $1", [tradieId]);

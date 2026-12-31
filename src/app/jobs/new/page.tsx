@@ -26,6 +26,7 @@ import {
   LISTING_KINDS,
   type ListingKind,
 } from "@/lib/credits";
+import { DEFAULT_QUOTE_INCLUDE, QUOTE_INCLUDE_KEYS, type QuoteIncludeKey } from "@/lib/quote-include";
 
 type JobDraft = {
   title?: string;
@@ -36,6 +37,7 @@ type JobDraft = {
   workMode?: string;
   description?: string;
   urgency?: string;
+  quoteInclude?: QuoteIncludeKey[];
 };
 
 function NewJobForm() {
@@ -76,6 +78,7 @@ function NewJobForm() {
   const [deliveryPhone, setDeliveryPhone] = useState("");
   const [deliveryEmail, setDeliveryEmail] = useState("");
   const [jobPhotos, setJobPhotos] = useState<File[]>([]);
+  const [quoteInclude, setQuoteInclude] = useState<QuoteIncludeKey[]>([...DEFAULT_QUOTE_INCLUDE]);
   const currency = currencyForRegion(region);
   const resolvedKind = listingKindForTrade(trade, listingKind);
   const creditsRequired = demo ? 0 : jobPostCredits();
@@ -148,6 +151,9 @@ function NewJobForm() {
       }
       if (parsed.title) setJobTitle(parsed.title);
       if (parsed.trade && !isTradeSlug(requestedTrade) && !requestedSpecialty) setTrade(parsed.trade);
+      if (Array.isArray(parsed.quoteInclude) && parsed.quoteInclude.length) {
+        setQuoteInclude(QUOTE_INCLUDE_KEYS.filter((key) => parsed.quoteInclude?.includes(key)));
+      }
     } catch {
       sessionStorage.removeItem("ut_job_draft");
     }
@@ -181,6 +187,7 @@ function NewJobForm() {
             workMode: form.get("workMode"),
             description: form.get("description"),
             urgency: form.get("urgency"),
+            quoteInclude,
           }),
         );
       } catch {
@@ -224,6 +231,7 @@ function NewJobForm() {
         leadDeliveryChannel: deliveryChannel,
         leadDeliveryPhone: deliveryPhone,
         privacyAccepted: true,
+        quoteInclude,
       }),
     });
     const data = await res.json();
@@ -384,6 +392,24 @@ function NewJobForm() {
               ))}
             </select>
           </label>
+          <fieldset className="grid gap-2">
+            <legend className="label">{t("quoteIncludeLegend")}</legend>
+            <p className="muted text-sm leading-6">{t("quoteIncludeHelp")}</p>
+            {QUOTE_INCLUDE_KEYS.map((key) => (
+              <label key={key} className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  checked={quoteInclude.includes(key)}
+                  onChange={(event) => {
+                    setQuoteInclude((current) =>
+                      event.target.checked ? [...new Set([...current, key])] : current.filter((item) => item !== key),
+                    );
+                  }}
+                />
+                {quoteIncludeLabel(key, t)}
+              </label>
+            ))}
+          </fieldset>
           <p className="text-sm">
             <Link href="/how-it-works">{t("howItWorksTitle")}</Link>
             {" · "}
@@ -559,6 +585,28 @@ function NewJobForm() {
       ) : null}
     </div>
   );
+}
+
+function quoteIncludeLabel(
+  key: QuoteIncludeKey,
+  t: (key: "quoteIncludeAvailability" | "quoteIncludePrice" | "quoteIncludeFees" | "quoteIncludeLicence" | "quoteIncludeTimeframe") => string,
+) {
+  switch (key) {
+    case "availability":
+      return t("quoteIncludeAvailability");
+    case "price":
+      return t("quoteIncludePrice");
+    case "fees":
+      return t("quoteIncludeFees");
+    case "licence_insurance":
+      return t("quoteIncludeLicence");
+    case "timeframe":
+      return t("quoteIncludeTimeframe");
+    default: {
+      const exhaustive: never = key;
+      return exhaustive;
+    }
+  }
 }
 
 function urgencyLabel(

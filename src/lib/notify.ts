@@ -40,7 +40,17 @@ export function smsProviderConfigured(): boolean {
   );
 }
 
-export async function sendEmail(to: string, subject: string, text: string): Promise<NotifyResult> {
+export type SendEmailOptions = {
+  html?: string;
+  headers?: Record<string, string>;
+};
+
+export async function sendEmail(
+  to: string,
+  subject: string,
+  text: string,
+  options?: SendEmailOptions,
+): Promise<NotifyResult> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const from = approvedFromEmail(process.env.LEAD_DELIVERY_FROM_EMAIL || process.env.JOB_ALERT_FROM_EMAIL);
   if (!apiKey) {
@@ -50,10 +60,13 @@ export async function sendEmail(to: string, subject: string, text: string): Prom
     };
   }
   try {
+    const payload: Record<string, unknown> = { from, to: [to], subject, text, reply_to: REPLY_TO };
+    if (options?.html) payload.html = options.html;
+    if (options?.headers && Object.keys(options.headers).length > 0) payload.headers = options.headers;
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
-      body: JSON.stringify({ from, to: [to], subject, text, reply_to: REPLY_TO }),
+      body: JSON.stringify(payload),
     });
     if (!response.ok) return { status: "failed", detail: `Email provider returned ${response.status}` };
     return { status: "sent", detail: "Email sent." };

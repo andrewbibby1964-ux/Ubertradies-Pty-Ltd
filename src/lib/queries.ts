@@ -43,7 +43,7 @@ const TRADIE_SELECT = `
   p.verification_status, p.availability, ${LIVE_RATING_AVG} as rating_avg, ${LIVE_REVIEW_COUNT} as review_count, p.is_sample, p.listing_status,
   p.abn, p.licence_number,
   p.country, p.languages, p.work_modes, p.rate_currency, p.website_url,
-  p.job_alert_channel, p.job_alert_radius_km,
+  p.job_alert_channel, p.job_alert_radius_km, p.job_alert_email,
   exists (select 1 from users founder where founder.id = p.user_id and founder.founding_tradie = true) as founding_tradie,
   exists (
     select 1 from credit_purchases cp
@@ -482,7 +482,7 @@ export async function listJobsForTradie(tradieProfileId: string): Promise<Job[]>
 
 export async function listQuotesForJob(jobId: string): Promise<Quote[]> {
   const rows = await sql<Quote>(
-    `select q.*, p.business_name, p.verification_status, ${LIVE_RATING_AVG} as rating_avg, p.user_id as tradie_user_id,
+    `select q.*, q.available_on::text as available_on, p.business_name, p.verification_status, ${LIVE_RATING_AVG} as rating_avg, p.user_id as tradie_user_id,
             p.abn, p.licence_type, p.licence_number, p.public_liability_insurer, p.public_liability_policy,
             p.hbcf_provider, p.hbcf_policy, p.qualification_name, p.qualification_number, p.qualification_institution,
             p.professional_indemnity_insurer, p.professional_indemnity_policy, p.legal_name,
