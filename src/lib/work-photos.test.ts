@@ -28,6 +28,11 @@ describe("Before and after job photos", () => {
     assert.equal(captionLooksLikeAddress("Bathroom retile"), false);
     assert.equal(sanitizeWorkCaption("Installed 3 downlights in place"), "Installed 3 downlights in place");
     assert.equal(sanitizeWorkCaption("Built 2 garden beds close to the fence"), "Built 2 garden beds close to the fence");
+    const emailCaption = `${"a".repeat(144)} alice@example.com`;
+    const addressCaption = `${"b".repeat(140)} 12 Smith Street`;
+    assert.equal(sanitizeWorkCaption(emailCaption).includes("alice@"), false);
+    assert.equal(sanitizeWorkCaption(addressCaption).includes("Smith"), false);
+    assert.equal(sanitizeWorkCaption(emailCaption).length <= 160, true);
   });
 
   it("re-encodes uploads so EXIF and GPS markers are stripped", async () => {
