@@ -22,7 +22,7 @@ import { hasBusinessAdvertising, hasLeadCreditPack, hasPaidCreditPack } from "@/
 import { sql, withTransaction } from "@/lib/db";
 import { listDemoJobsForAreas, listDemoJobsForCustomer } from "@/lib/demo-jobs";
 import { listDemoSampleJobs, listJobsForCustomer, listJobsForTradie, listOpenJobs } from "@/lib/queries";
-import { findJustPostedJob } from "@/lib/job-guards";
+import { findSubmittedJob } from "@/lib/job-guards";
 import { mergeDemoJobs } from "@/lib/demo-jobs";
 import { getTradieByUserId } from "@/lib/queries";
 import { notifyCustomer, saveCustomerDeliveryChoice, validateLeadDeliveryChoice } from "@/lib/customer-delivery";
@@ -170,6 +170,10 @@ export async function POST(request: Request) {
       );
     }
 
+    const submissionId =
+      typeof body.submissionId === "string" && /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(body.submissionId)
+        ? body.submissionId
+        : null;
     const sampleJob = Boolean(user.is_demo);
     const deliveryPhone = cleanText(body.leadDeliveryPhone, 30) || user.phone;
     if (!deliveryPhone) {
@@ -194,28 +198,11 @@ export async function POST(request: Request) {
 
     try {
       const { job, duplicate } = await withTransaction(async (query) => {
-        const justPosted = await findJustPostedJob(query, {
-          customerId: user.id,
-          title,
-          trade,
-          suburb,
-          region,
-          country: country || null,
-          workMode: String(workMode),
-          propertyKind,
-          paymentSchedule,
-          description,
-          budgetMin,
-          budgetMax,
-          urgency,
-          maxQuotes,
-          deliveryChannel: delivery.channel,
-          quoteInclude,
-        });
-        if (justPosted) return { job: justPosted, duplicate: true };
+        const submitted = await findSubmittedJob(query, { customerId: user.id, submissionId });
+        if (submitted) return { job: submitted, duplicate: true };
         const inserted = await query<Job>(
-          `insert into jobs (customer_id, title, trade_slug, suburb, region, country, timezone, work_mode, currency, property_kind, payment_schedule, description, budget_min, budget_max, urgency, is_sample, max_quotes, allow_more_quotes, privacy_accepted_at, customer_delivery_channel, quote_include, posted_ip)
-           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21::jsonb,$22)
+          `insert into jobs (customer_id, title, trade_slug, suburb, region, country, timezone, work_mode, currency, property_kind, payment_schedule, description, budget_min, budget_max, urgency, is_sample, max_quotes, allow_more_quotes, privacy_accepted_at, customer_delivery_channel, quote_include, posted_ip, id)
+           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21::jsonb,$22,coalesce($23::uuid, gen_random_uuid()))
            returning *`,
           [
             user.id,
@@ -240,6 +227,7 @@ export async function POST(request: Request) {
             delivery.channel,
             JSON.stringify(quoteInclude),
             ip,
+            submissionId,
           ],
         );
         const created = inserted[0];
@@ -266,6 +254,13 @@ export async function POST(request: Request) {
         }
         return { job: created, duplicate: false };
       });
+      // Saved for a retry too, because the customer may have corrected their phone number before trying again.
+      await saveCustomerDeliveryChoice({
+        userId: user.id,
+        jobId: job.id,
+        channel: delivery.channel,
+        phone: deliveryPhone !== user.phone ? deliveryPhone : null,
+      }).catch(() => undefined);
       if (duplicate) {
         return jsonOk({
           job,
@@ -275,12 +270,6 @@ export async function POST(request: Request) {
           duplicate: true,
         });
       }
-      await saveCustomerDeliveryChoice({
-        userId: user.id,
-        jobId: job.id,
-        channel: delivery.channel,
-        phone: deliveryPhone !== user.phone ? deliveryPhone : null,
-      }).catch(() => undefined);
       await notifyMatchingProviders(job).catch(() => 0);
       let customerDelivery = null;
       try {

@@ -60,6 +60,7 @@ function NewJobForm() {
   const intent = customerIntentFromSearch(params.get("intent"));
   const [error, setError] = useState("");
   const submitting = useRef(false);
+  const submission = useRef<{ contents: string; id?: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [needsCredits, setNeedsCredits] = useState(false);
   const [ready, setReady] = useState(false);
@@ -270,31 +271,40 @@ function NewJobForm() {
       router.push(`/register?next=${encodeURIComponent(next)}`);
       return true;
     }
+    const job = {
+      title: form.get("title"),
+      trade: form.get("trade"),
+      suburb: form.get("suburb"),
+      region: form.get("region"),
+      country: form.get("country"),
+      timezone: form.get("timezone"),
+      workMode: form.get("workMode"),
+      description: form.get("description"),
+      budgetMin: form.get("budgetMin"),
+      budgetMax: form.get("budgetMax"),
+      urgency: form.get("urgency"),
+      propertyKind: form.get("propertyKind"),
+      paymentSchedule: form.get("paymentSchedule"),
+      listingKind: resolvedKind,
+      intent,
+      allowMoreQuotes: form.get("allowMoreQuotes") === "on",
+      maxQuotes: form.get("maxQuotes"),
+      privacyAccepted: true,
+      quoteInclude,
+    };
+    // The same job keeps its id, so trying again after a lost reply does not post it twice. Any change makes a new one.
+    const contents = JSON.stringify([job, jobPhotos.map((file) => [file.name, file.size, file.lastModified])]);
+    if (submission.current?.contents !== contents) {
+      submission.current = { contents, id: crypto.randomUUID?.() };
+    }
     const res = await fetch("/api/jobs", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
-        title: form.get("title"),
-        trade: form.get("trade"),
-        suburb: form.get("suburb"),
-        region: form.get("region"),
-        country: form.get("country"),
-        timezone: form.get("timezone"),
-        workMode: form.get("workMode"),
-        description: form.get("description"),
-        budgetMin: form.get("budgetMin"),
-        budgetMax: form.get("budgetMax"),
-        urgency: form.get("urgency"),
-        propertyKind: form.get("propertyKind"),
-        paymentSchedule: form.get("paymentSchedule"),
-        listingKind: resolvedKind,
-        intent,
-        allowMoreQuotes: form.get("allowMoreQuotes") === "on",
-        maxQuotes: form.get("maxQuotes"),
+        ...job,
+        submissionId: submission.current.id,
         leadDeliveryChannel: deliveryChannel,
         leadDeliveryPhone: deliveryPhone,
-        privacyAccepted: true,
-        quoteInclude,
       }),
     });
     const data = await res.json();
