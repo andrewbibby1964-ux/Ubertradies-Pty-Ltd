@@ -2,6 +2,7 @@ import { withRole, readJson } from "@/lib/api";
 import { hasBusinessAdvertising, hasLeadCreditPack, InsufficientCreditsError, recordLeadUnlock, spendCredits } from "@/lib/credit-ledger";
 import { canReceivePriorityLead } from "@/lib/credits";
 import { DEFAULT_MAX_QUOTES } from "@/lib/contact";
+import { maybeNotifyQuoteLimitReached } from "@/lib/quote-limit";
 import { isNotApplicable, missingHbcfForJob, NOT_APPLICABLE } from "@/lib/credentials";
 import { leadUnlockCreditsForJob } from "@/lib/credits";
 import { loadCustomerContact, notifyCustomer } from "@/lib/customer-delivery";
@@ -231,6 +232,12 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
         }
       } catch {
         // Customer notification must not undo a successful lead acceptance.
+      }
+
+      try {
+        await maybeNotifyQuoteLimitReached(unlockedJob);
+      } catch {
+        // Quote-limit outreach must not undo a successful quote.
       }
 
       await maybeAwardTradieReferral(user.id).catch(() => false);

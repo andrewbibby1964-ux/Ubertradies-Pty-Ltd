@@ -157,6 +157,7 @@ export type Job = {
   quote_count?: number;
   max_quotes?: number;
   allow_more_quotes?: boolean;
+  quote_limit_notified_max?: number | null;
   lead_credits?: number;
   customer_delivery_channel?: "email" | "sms" | "both" | null;
   quote_include?: string[] | null;

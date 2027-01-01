@@ -1,5 +1,5 @@
 import type { sql } from "./db";
-import { DEFAULT_MAX_QUOTES } from "./contact";
+import { DEFAULT_MAX_QUOTES, MAX_QUOTE_LIMIT } from "./contact";
 import type { Job } from "./types";
 
 type QueryFn = typeof sql;
@@ -8,9 +8,12 @@ type QueryFn = typeof sql;
 export class JobConflictError extends Error {}
 
 export function quoteLimitMessage(maxQuotes: number): string {
+  if (maxQuotes >= MAX_QUOTE_LIMIT) {
+    return `This job already has the maximum of ${MAX_QUOTE_LIMIT} quotes.`;
+  }
   return maxQuotes === DEFAULT_MAX_QUOTES
     ? "This job already has 3 quotes. The client can ask for more quotes if they want them."
-    : `This job already has the ${maxQuotes} quotes the client asked for.`;
+    : `This job already has the ${maxQuotes} quotes the client asked for. The client can ask for more quotes if they want them.`;
 }
 
 /**

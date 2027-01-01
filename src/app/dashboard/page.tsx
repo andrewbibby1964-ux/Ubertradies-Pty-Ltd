@@ -4,9 +4,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SampleBadge, StatusBadge } from "@/components/Badges";
+import { GetMoreQuotesButton } from "@/components/GetMoreQuotesButton";
 import { CustomerContactDetails } from "@/components/CustomerContactDetails";
 import { DemoCustomerHub } from "@/components/DemoCustomerHub";
 import { useI18n } from "@/components/I18nProvider";
+import { canOfferMoreQuotes } from "@/lib/contact";
 import { tradeName } from "@/lib/constants";
 import { moneyRange } from "@/lib/format";
 import { jobCanBeClosed } from "@/lib/job-owner";
@@ -242,6 +244,7 @@ export default function DashboardPage() {
           quotesLabel={(count) => t("quotesCount", { count })}
           ownerId={me.id}
           onClosed={(jobId) => setJobs((current) => current.map((job) => (job.id === jobId ? { ...job, status: "Cancelled" } : job)))}
+          onMoreQuotes={(job) => setJobs((current) => current.map((item) => (item.id === job.id ? { ...item, ...job } : item)))}
         />
       )}
       <InvitePanel />
@@ -266,6 +269,7 @@ function JobList({
   demo = false,
   ownerId,
   onClosed,
+  onMoreQuotes,
 }: {
   title: string;
   jobs: Job[];
@@ -274,6 +278,7 @@ function JobList({
   demo?: boolean;
   ownerId?: string;
   onClosed?: (jobId: string) => void;
+  onMoreQuotes?: (job: Job) => void;
 }) {
   return (
     <section className="mt-8">
@@ -287,7 +292,12 @@ function JobList({
             demo={demo}
             quotesLabel={quotesLabel}
             canClose={Boolean(ownerId && job.customer_id === ownerId && jobCanBeClosed(job.status))}
+            canRequestMoreQuotes={
+              Boolean(ownerId && job.customer_id === ownerId) &&
+              canOfferMoreQuotes({ status: job.status, maxQuotes: job.max_quotes, quoteCount: job.quote_count })
+            }
             onClosed={onClosed}
+            onMoreQuotes={onMoreQuotes}
           />
         ))}
       </div>
@@ -300,13 +310,17 @@ function JobListItem({
   demo,
   quotesLabel,
   canClose,
+  canRequestMoreQuotes,
   onClosed,
+  onMoreQuotes,
 }: {
   job: Job;
   demo: boolean;
   quotesLabel: (count: number) => string;
   canClose: boolean;
+  canRequestMoreQuotes: boolean;
   onClosed?: (jobId: string) => void;
+  onMoreQuotes?: (job: Job) => void;
 }) {
   const [confirmClose, setConfirmClose] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -345,6 +359,19 @@ function JobListItem({
       </Link>
       <div className="flex flex-wrap items-center gap-2">
         {job.quote_count == null ? null : <span className="text-sm muted">{quotesLabel(job.quote_count)}</span>}
+        {canRequestMoreQuotes ? (
+          <GetMoreQuotesButton
+            jobId={job.id}
+            onUpdated={() => {
+              void fetch(`/api/jobs/${job.id}`, { cache: "no-store" })
+                .then((res) => res.json())
+                .then((data) => {
+                  if (data.job) onMoreQuotes?.(data.job as Job);
+                })
+                .catch(() => undefined);
+            }}
+          />
+        ) : null}
         {canClose && !confirmClose ? (
           <button className="btn btn-ghost" type="button" disabled={busy} onClick={() => setConfirmClose(true)}>
             Close job

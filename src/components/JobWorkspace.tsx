@@ -17,6 +17,7 @@ import { customerFirstName } from "@/lib/customer-name";
 import { formatQuoteDate, QUOTE_INCLUDE_LABELS, quoteIncludeFromJob } from "@/lib/quote-include";
 import type { Job, JobDocument, Message, Quote, Review, TradieProfile } from "@/lib/types";
 import type { JobReviewState } from "@/lib/review-types";
+import { GetMoreQuotesButton } from "@/components/GetMoreQuotesButton";
 import { JobPhotoGalleryPrivate } from "@/components/JobPhotoGalleryPrivate";
 import { trackMarketplaceEvent } from "@/lib/analytics";
 
@@ -48,6 +49,8 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
   const [leadUnlocked, setLeadUnlocked] = useState(false);
   const [contactUnlocked, setContactUnlocked] = useState(false);
   const [quoteLimitCopy, setQuoteLimitCopy] = useState("");
+  const [customerQuoteLimitCopy, setCustomerQuoteLimitCopy] = useState("");
+  const [canRequestMoreQuotes, setCanRequestMoreQuotes] = useState(false);
   const [deliveryChannel, setDeliveryChannel] = useState<LeadDeliveryChannel>("email");
   const [deliveryPhone, setDeliveryPhone] = useState("");
   const [saveDeliveryDefault, setSaveDeliveryDefault] = useState(true);
@@ -55,7 +58,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
   const [editing, setEditing] = useState(false);
 
   const load = useCallback(async () => {
-    const meRes = await fetch("/api/auth/me");
+    const meRes = await fetch("/api/auth/me", { cache: "no-store" });
     const meData = await meRes.json();
     if (!meData.user && !meData.operator) {
       setError(t("formSignIn"));
@@ -63,7 +66,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
     }
     setMe(meData.user);
     setOperator(Boolean(meData.operator));
-    const res = await fetch(`/api/jobs/${jobId}`);
+    const res = await fetch(`/api/jobs/${jobId}`, { cache: "no-store" });
     const data = await res.json();
     if (!res.ok) {
       setError(data.error || "Could not load job");
@@ -84,6 +87,8 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
     setLeadUnlocked(Boolean(data.leadUnlocked));
     setContactUnlocked(Boolean(data.contactUnlocked));
     setQuoteLimitCopy(typeof data.quoteLimitCopy === "string" ? data.quoteLimitCopy : "");
+    setCustomerQuoteLimitCopy(typeof data.customerQuoteLimitCopy === "string" ? data.customerQuoteLimitCopy : "");
+    setCanRequestMoreQuotes(Boolean(data.canRequestMoreQuotes));
     const savedChannel =
       data.profile?.lead_delivery_channel === "sms" || data.profile?.lead_delivery_channel === "both"
         ? data.profile.lead_delivery_channel
@@ -198,8 +203,16 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
     else {
       setConfirmClose(false);
       setEditing(false);
+      setCanRequestMoreQuotes(false);
+      setJob((current) =>
+        current
+          ? { ...current, ...(data.job ?? {}), status: data.job?.status ?? "Cancelled" }
+          : current,
+      );
       setNotice("This job is closed. Providers will no longer see it as an open lead.");
       await load();
+      setJob((current) => (current ? { ...current, status: "Cancelled" } : current));
+      setCanRequestMoreQuotes(false);
     }
   }
 
@@ -498,7 +511,42 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           Chat, quotes, the Fair Trading home building contract, invoices, and stage payments are all done on this job
           page.
         </p>
-        {quoteLimitCopy ? <p className="notice mt-4">{quoteLimitCopy}</p> : null}
+        {isCustomer && customerQuoteLimitCopy ? <p className="notice mt-4">{customerQuoteLimitCopy}</p> : null}
+        {isCustomer && canRequestMoreQuotes ? (
+          <div className="mt-4">
+            <GetMoreQuotesButton
+              jobId={job.id}
+              onUpdated={(payload) => {
+                setNotice("This job can receive more quotes.");
+                if (payload.customerQuoteLimitCopy) setCustomerQuoteLimitCopy(payload.customerQuoteLimitCopy);
+                setJob((current) =>
+                  current && payload.job
+                    ? {
+                        ...current,
+                        max_quotes: payload.job.max_quotes ?? current.max_quotes,
+                        allow_more_quotes: payload.job.allow_more_quotes ?? current.allow_more_quotes,
+                      }
+                    : current,
+                );
+                setCanRequestMoreQuotes(false);
+                void load().then(() => {
+                  if (payload.customerQuoteLimitCopy) setCustomerQuoteLimitCopy(payload.customerQuoteLimitCopy);
+                  setJob((current) =>
+                    current && payload.job
+                      ? {
+                          ...current,
+                          max_quotes: payload.job.max_quotes ?? current.max_quotes,
+                          allow_more_quotes: payload.job.allow_more_quotes ?? current.allow_more_quotes,
+                        }
+                      : current,
+                  );
+                  setCanRequestMoreQuotes(false);
+                });
+              }}
+            />
+          </div>
+        ) : null}
+        {!isCustomer && quoteLimitCopy ? <p className="notice mt-4">{quoteLimitCopy}</p> : null}
         {isCustomer || isTradie ? (
           <div className="mt-4 text-sm leading-6">
             {isTradie ? (
