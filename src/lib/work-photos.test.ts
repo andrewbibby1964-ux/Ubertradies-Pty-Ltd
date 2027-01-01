@@ -24,6 +24,8 @@ describe("Before and after job photos", () => {
     assert.equal(sanitizeWorkCaption("Retile at 12 Smith Street"), "Retile at [address hidden]");
     assert.equal(sanitizeWorkCaption("Retile at 12 Smith St"), "Retile at [address hidden]");
     assert.equal(sanitizeWorkCaption("Fence along 8 King Rd"), "Fence along [address hidden]");
+    assert.equal(sanitizeWorkCaption("Retile at 12 Smith St."), "Retile at [address hidden].");
+    assert.equal(sanitizeWorkCaption("Fence along 42 Jones Rd."), "Fence along [address hidden].");
     assert.equal(captionLooksLikeAddress("Retile at 12 Smith Street"), true);
     assert.equal(captionLooksLikeAddress("Bathroom retile"), false);
     assert.equal(sanitizeWorkCaption("Installed 3 downlights in place"), "Installed 3 downlights in place");

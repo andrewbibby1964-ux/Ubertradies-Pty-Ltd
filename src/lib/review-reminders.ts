@@ -4,7 +4,7 @@ import {
   reminderDayDue,
   type ReviewerRole,
 } from "./blind-reviews";
-import { sql, sqlOne } from "./db";
+import { sql, withTransaction } from "./db";
 import { sendEmail } from "./notify";
 import { reviewReminderCopy } from "./review-email";
 import { publishAllDueReviews, sentReminderDays } from "./review-store";
@@ -21,33 +21,35 @@ type PendingParty = {
   is_sample: boolean;
 };
 
-async function reminderCapReached(userId: string): Promise<boolean> {
-  const counts = await sqlOne<{ user_n: string; day_n: string }>(
-    `select
-       (select count(*)::text from review_reminder_deliveries where user_id = $1 and status in ('sent', 'reserved') and created_at >= now() - interval '1 day') as user_n,
-       (select count(*)::text from review_reminder_deliveries where status in ('sent', 'reserved') and created_at >= now() - interval '1 day') as day_n`,
-    [userId],
-  );
-  return (
-    Number(counts?.user_n ?? 0) >= REVIEW_REMINDER_EMAIL_PER_USER_DAY ||
-    Number(counts?.day_n ?? 0) >= REVIEW_REMINDER_EMAIL_PER_DAY
-  );
-}
+const REMINDER_CAP_LOCK = 7272791;
 
-async function reserveReminder(jobId: string, userId: string, day: number): Promise<boolean> {
-  const row = await sqlOne<{ id: string }>(
-    `insert into review_reminder_deliveries (job_id, user_id, reminder_day, status, detail)
-     values ($1, $2, $3, 'reserved', 'reserved for send')
-     on conflict (job_id, user_id, reminder_day) do update set
-       status = 'reserved',
-       detail = 'reserved for send',
-       created_at = now()
-     where review_reminder_deliveries.status in ('failed', 'queued', 'skipped')
-        or (review_reminder_deliveries.status = 'reserved' and review_reminder_deliveries.created_at < now() - interval '10 minutes')
-     returning id`,
-    [jobId, userId, day],
-  );
-  return Boolean(row);
+async function reserveReminderWithinCap(jobId: string, userId: string, day: number): Promise<boolean> {
+  return withTransaction(async (query) => {
+    await query(`select pg_advisory_xact_lock($1)`, [REMINDER_CAP_LOCK]);
+    const counts = await query<{ user_n: string; day_n: string }>(
+      `select
+         (select count(*)::text from review_reminder_deliveries where user_id = $1 and status in ('sent', 'reserved') and created_at >= now() - interval '1 day') as user_n,
+         (select count(*)::text from review_reminder_deliveries where status in ('sent', 'reserved') and created_at >= now() - interval '1 day') as day_n`,
+      [userId],
+    );
+    const capped =
+      Number(counts[0]?.user_n ?? 0) >= REVIEW_REMINDER_EMAIL_PER_USER_DAY ||
+      Number(counts[0]?.day_n ?? 0) >= REVIEW_REMINDER_EMAIL_PER_DAY;
+    if (capped) return false;
+    const reserved = await query<{ id: string }>(
+      `insert into review_reminder_deliveries (job_id, user_id, reminder_day, status, detail)
+       values ($1, $2, $3, 'reserved', 'reserved for send')
+       on conflict (job_id, user_id, reminder_day) do update set
+         status = 'reserved',
+         detail = 'reserved for send',
+         created_at = now()
+       where review_reminder_deliveries.status in ('failed', 'queued', 'skipped')
+          or (review_reminder_deliveries.status = 'reserved' and review_reminder_deliveries.created_at < now() - interval '10 minutes')
+       returning id`,
+      [jobId, userId, day],
+    );
+    return Boolean(reserved[0]);
+  });
 }
 
 async function finishReminder(input: {
@@ -118,11 +120,7 @@ export async function dispatchReviewReminders(now: Date = new Date()): Promise<{
       skipped += 1;
       continue;
     }
-    if (await reminderCapReached(row.user_id)) {
-      skipped += 1;
-      continue;
-    }
-    if (!(await reserveReminder(row.job_id, row.user_id, day))) {
+    if (!(await reserveReminderWithinCap(row.job_id, row.user_id, day))) {
       skipped += 1;
       continue;
     }

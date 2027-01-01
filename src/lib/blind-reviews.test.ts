@@ -14,6 +14,7 @@ const queries = readFileSync(new URL("./queries.ts", import.meta.url), "utf8");
 const reminders = readFileSync(new URL("./review-reminders.ts", import.meta.url), "utf8");
 const cron = readFileSync(new URL("../app/api/cron/reviews/route.ts", import.meta.url), "utf8");
 const migration = readFileSync(new URL("../../migrations/054_blind_reviews_and_work_pairs.sql", import.meta.url), "utf8");
+const reviewStore = readFileSync(new URL("./review-store.ts", import.meta.url), "utf8");
 const jobApi = readFileSync(new URL("../app/api/jobs/[id]/route.ts", import.meta.url), "utf8");
 const workspace = readFileSync(new URL("../components/JobWorkspace.tsx", import.meta.url), "utf8");
 const clientPage = readFileSync(new URL("../app/clients/[id]/page.tsx", import.meta.url), "utf8");
@@ -107,6 +108,8 @@ describe("Two-sided blind reviews", () => {
     assert.match(reviewsApi, /Demo and sample jobs cannot leave public reviews/);
     assert.match(reviewsApi, /u\.is_demo = false/);
     assert.match(reviewsApi, /Published reviews cannot be edited/);
+    assert.match(reviewStore, /if \(!rows\[0\]\) throw new Error\("PUBLISHED"\)/);
+    assert.match(reviewStore, /from jobs where id = \$1 for update/);
     assert.match(jobApi, /completed_at = case when \$1 = 'Completed'/);
     assert.match(workspace, /14 days/);
     assert.match(clientPage, /Customer ratings are shown to providers only/);
@@ -123,7 +126,9 @@ describe("Two-sided blind reviews", () => {
     assert.match(reminders, /interval '14 days'/);
     assert.match(reminders, /\$1::timestamptz - interval '14 days'/);
     assert.match(reminders, /now\.toISOString\(\)/);
-    assert.match(reminders, /if \(await reminderCapReached\(row\.user_id\)\) \{\s*skipped \+= 1;\s*continue;/);
+    assert.match(reminders, /pg_advisory_xact_lock/);
+    assert.match(reminders, /reserveReminderWithinCap/);
+    assert.match(reminders, /if \(capped\) return false;/);
     assert.doesNotMatch(reminders, /Review reminder rate limit reached/);
     assert.match(reminders, /is_demo = false/);
     assert.match(cron, /CRON_SECRET/);

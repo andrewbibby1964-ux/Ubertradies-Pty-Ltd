@@ -42,21 +42,38 @@ export async function listPartyReviewsForJob(jobId: string): Promise<PartyReview
 
 export async function publishDueReviewsForJob(job: Pick<Job, "id" | "status" | "completed_at" | "updated_at">): Promise<boolean> {
   if (job.status !== "Completed") return false;
-  const rows = await listPartyReviewsForJob(job.id);
-  const legacy = await getLegacyReviewForJob(job.id);
-  if (rows.length === 0) return false;
-  if (rows.every((row) => reviewIsPublished(row.published_at))) return false;
-  const customerSubmitted = Boolean(legacy) || rows.some((row) => row.reviewer_role === "customer");
-  const tradieSubmitted = rows.some((row) => row.reviewer_role === "tradie");
-  const completedAt = job.completed_at || job.updated_at;
-  if (!reviewsShouldPublish({ customerSubmitted, tradieSubmitted, completedAt })) return false;
-  await sql(
-    `update job_party_reviews
-     set published_at = coalesce(published_at, now()), updated_at = now()
-     where job_id = $1 and published_at is null`,
-    [job.id],
-  );
-  const tradieId = rows[0]?.tradie_id;
+  const tradieId = await withTransaction(async (query) => {
+    const locked = await query<{ id: string; status: string; completed_at: string | null; updated_at: string }>(
+      `select id, status, completed_at::text as completed_at, updated_at::text as updated_at
+       from jobs where id = $1 for update`,
+      [job.id],
+    );
+    const jobRow = locked[0];
+    if (!jobRow || jobRow.status !== "Completed") return null;
+    const rows = await query<PartyReview>(
+      `select r.*, u.name as reviewer_name
+       from job_party_reviews r
+       join users u on u.id = r.reviewer_user_id
+       where r.job_id = $1
+       order by r.created_at asc`,
+      [job.id],
+    );
+    const legacy = await query<{ id: string }>(`select id from reviews where job_id = $1`, [job.id]);
+    if (rows.length === 0) return null;
+    if (rows.every((row) => reviewIsPublished(row.published_at))) return null;
+    const customerSubmitted = legacy.length > 0 || rows.some((row) => row.reviewer_role === "customer");
+    const tradieSubmitted = rows.some((row) => row.reviewer_role === "tradie");
+    const completedAt = jobRow.completed_at || jobRow.updated_at;
+    if (!reviewsShouldPublish({ customerSubmitted, tradieSubmitted, completedAt })) return null;
+    await query(
+      `update job_party_reviews
+       set published_at = coalesce(published_at, now()), updated_at = now()
+       where job_id = $1 and published_at is null`,
+      [job.id],
+    );
+    return rows[0]?.tradie_id ?? "";
+  });
+  if (tradieId == null) return false;
   if (tradieId) await refreshTradieLiveRating(tradieId);
   return true;
 }
@@ -199,6 +216,7 @@ export async function savePartyReview(input: {
          returning *`,
         [input.job.id, input.reviewerRole, input.rating, input.comment],
       );
+      if (!rows[0]) throw new Error("PUBLISHED");
       return rows[0];
     }
     const rows = await query<PartyReview>(
