@@ -43,7 +43,21 @@ export function isEmergency(text: string): boolean {
   return EMERGENCY_PATTERN.test(text);
 }
 
+export function isPlatformFeeQuestion(text: string): boolean {
+  if (
+    /\b(what do (tradies|providers|tradespeople) pay|how much do (tradies|providers|tradespeople) pay|(tradie|provider)s? (fees?|pricing|plans?))\b/i.test(
+      text,
+    )
+  ) {
+    return true;
+  }
+  const posting = /\b(post(ing)? (a |the )?job|job post(ing)?|to post)\b/i.test(text);
+  const fee = /\b(cost|costs|free|fee|fees|price|pricing|charge|pay)\b/i.test(text);
+  return posting && fee;
+}
+
 export function isCostEstimateRequest(text: string): boolean {
+  if (isPlatformFeeQuestion(text)) return false;
   return COST_ESTIMATE_PATTERN.test(text) && !PRICE_PATTERN.test(text);
 }
 

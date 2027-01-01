@@ -20,6 +20,7 @@ import {
   isDispute,
   isEmergency,
   isHowToQuestion,
+  isPlatformFeeQuestion,
   isPriceQuestion,
   isUponQuestion,
   looksLikeInjection,
@@ -73,6 +74,7 @@ function isNewTopic(text: string): boolean {
     isEmergency(text) ||
     isDispute(text) ||
     isCostEstimateRequest(text) ||
+    isPlatformFeeQuestion(text) ||
     isPriceQuestion(text) ||
     isBadgeQuestion(text) ||
     isUponQuestion(text) ||
@@ -183,6 +185,16 @@ export function answerAssistant(question: string, history: ChatTurn[] = []): Sec
       links: [{ href: "/secretary", label: "Ask Dennis Cue" }],
       kind: "qa",
     };
+  }
+
+  if (isPlatformFeeQuestion(raw)) {
+    const tradieAsked = /\b(tradie|tradies|provider|providers|tradespeople)\b/i.test(raw);
+    return pageAnswer(
+      "pricing",
+      tradieAsked
+        ? "Providers pay credits to unlock or quote on leads, or they can use a yearly lead pack or Annual Unlimited. Monthly plans are closed to new purchases."
+        : "Customers can post a job for free. Providers pay credits to unlock or quote on leads.",
+    );
   }
 
   if (isCostEstimateRequest(raw)) {
