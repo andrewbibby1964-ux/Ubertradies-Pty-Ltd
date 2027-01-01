@@ -76,12 +76,11 @@ describe("Audience landing pages", () => {
 
   it("keeps homepage conversion highlights without cluttering the header or hero", () => {
     assert.match(heroSource, /easyHeroTitle/);
-    assert.doesNotMatch(heroSource, /find-a-tradie/);
+    assert.match(heroSource, /HomeQuickSearch/);
     assert.doesNotMatch(headerSource, /find-a-tradie/);
-    assert.match(listingsSource, /homePositioningLine/);
-    assert.match(listingsSource, /homeValueRegister/);
-    assert.match(listingsSource, /homeValuePost/);
-    assert.match(listingsSource, /homeValueFind/);
+    assert.match(listingsSource, /homeRecruitTitle/);
+    assert.match(listingsSource, /homeRegisterBusiness/);
+    assert.match(listingsSource, /foundingCampaignCta/);
     assert.match(homeSource, /HomeAudienceGuides/);
     assert.match(homeSource, /HomeFreeListings/);
     assert.match(footerSource, /href="\/find-a-tradie"/);

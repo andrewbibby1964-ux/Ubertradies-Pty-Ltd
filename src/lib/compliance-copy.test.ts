@@ -130,7 +130,8 @@ describe("Compliance, pricing, and language coverage", () => {
     assert.match(home, /TradieHomePricing/);
     assert.doesNotMatch(home, /<PricingChoice/);
     assert.doesNotMatch(home, /counts\.sample/);
-    assert.match(home, /FoundingTradiesEmpty/);
+    assert.match(home, /HomeLiveActivity/);
+    assert.match(home, /HomeEmptyListings/);
     assert.match(moreEn.foundingTradiesTitle, /Founding Tradies Now Open/);
     assert.match(moreEn.foundingJobsTitle, /No open jobs in this area yet/);
     assert.match(moreEn.operatorDocumentCheckNote, /not automatic government verification/);

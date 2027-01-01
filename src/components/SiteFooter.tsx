@@ -94,8 +94,12 @@ export function SiteFooter() {
           <Link href="/launch-status">{t("footerLaunch")}</Link>
         </nav>
         <div className="text-sm grid gap-2">
-          <Link href="/privacy">{t("footerPrivacy")}</Link>
-          <Link href="/terms">{t("termsOfUse")}</Link>
+          <Link href="/privacy" className="tap-target">
+            {t("footerPrivacy")}
+          </Link>
+          <Link href="/terms" className="tap-target">
+            {t("termsOfUse")}
+          </Link>
           <p className="muted leading-6">{t("footerLive")}</p>
           <p className="leading-6">
             <span className="font-semibold">{t("enquiriesLabel")}: </span>
