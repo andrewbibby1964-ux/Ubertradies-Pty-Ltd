@@ -15,6 +15,7 @@ import { FloatingSupportCall } from "@/components/SupportCall";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SkipLink } from "@/components/SkipLink";
 import { VoiceGuide } from "@/components/VoiceGuide";
+import { ListenButton } from "@/components/ListenButton";
 import { CURRENCY_COOKIE, normalizeCurrency } from "@/lib/fx/currencies";
 import { getDailyFxRates } from "@/lib/fx/rates";
 import { LOCALE_COOKIE, localeMeta, normalizeLocale } from "@/lib/i18n/locales";
@@ -100,6 +101,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             <InstallAppBar />
             <ServiceWorkerRegister />
             <main id="main-content" className="pb-24">{children}</main>
+            <ListenButton />
             <SiteFooter />
             <FloatingSupportCall />
             <VoiceGuide />

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { photoPublicUrl } from "@/lib/photos";
 import type { WorkPair } from "@/lib/work-photos";
@@ -21,15 +22,14 @@ export function RecentWorkStrip({ pairs }: { pairs: WorkPair[] }) {
             className="card overflow-hidden no-underline text-inherit"
           >
             <div className="grid grid-cols-2">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src={photoPublicUrl(pair.after_photo_id)}
-                alt={pair.caption || pair.business_name || "Recent work"}
-                width={320}
-                height={140}
-                loading="lazy"
-                decoding="async"
+                alt={pair.caption || `${pair.business_name || "Provider"} recent work`}
+                width={640}
+                height={280}
                 className="col-span-2 w-full h-36 object-cover"
+                sizes="(max-width: 768px) 100vw, 25vw"
+                unoptimized
               />
             </div>
             <div className="p-3">
