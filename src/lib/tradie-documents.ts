@@ -8,6 +8,12 @@ export function isDocumentKind(value: unknown): value is DocumentKind {
   return typeof value === "string" && (DOCUMENT_KINDS as readonly string[]).includes(value);
 }
 
+export function contentDisposition(fileName: string): string {
+  const cleaned = fileName.replace(/[\r\n"]/g, "").trim() || "document";
+  const ascii = cleaned.replace(/[^\x20-\x7E]/g, "_") || "document";
+  return `inline; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(cleaned)}`;
+}
+
 export function detectDocumentType(bytes: Uint8Array): "application/pdf" | "image/jpeg" | "image/png" | "image/webp" | null {
   if (bytes.length >= 5 && bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46) {
     return "application/pdf";

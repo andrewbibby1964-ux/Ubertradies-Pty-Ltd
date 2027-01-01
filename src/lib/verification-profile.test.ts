@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { reminderDayDue } from "./credential-expiry.ts";
-import { detectDocumentType, parseExpiryDate } from "./tradie-documents.ts";
+import { contentDisposition, detectDocumentType, parseExpiryDate } from "./tradie-documents.ts";
 import { formatResponseHours, publicRatingVisible, publicResponseTimeVisible } from "./provider-stats.ts";
 import { OPERATOR } from "./entity.ts";
 import { badgeImpliesFullyVerified, verificationBadgeState } from "./verification-badges.ts";
@@ -12,6 +12,8 @@ const registerApi = readFileSync(new URL("../app/api/auth/register/route.ts", im
 const reviews = readFileSync(new URL("../app/api/jobs/[id]/reviews/route.ts", import.meta.url), "utf8");
 const documents = readFileSync(new URL("../app/api/tradie/documents/route.ts", import.meta.url), "utf8");
 const documentFile = readFileSync(new URL("../app/api/tradie/documents/[id]/route.ts", import.meta.url), "utf8");
+const adminReview = readFileSync(new URL("../components/AdminTradieReview.tsx", import.meta.url), "utf8");
+const expiry = readFileSync(new URL("./credential-expiry.ts", import.meta.url), "utf8");
 const badges = readFileSync(new URL("../components/TrustBadges.tsx", import.meta.url), "utf8");
 const profile = readFileSync(new URL("../app/tradies/[id]/page.tsx", import.meta.url), "utf8");
 
@@ -41,6 +43,9 @@ describe("Verification, documents, profiles, and short tradie registration", () 
     assert.match(documents, /identity/);
     assert.match(documentFile, /You do not have access/);
     assert.match(documentFile, /private, no-store/);
+    assert.match(documentFile, /isOperator/);
+    assert.match(contentDisposition("保险.pdf"), /filename\*=UTF-8''/);
+    assert.match(contentDisposition("保险.pdf"), /filename="/);
   });
 
   it("hides thin public stats and reminds before expiry", () => {
@@ -55,6 +60,9 @@ describe("Verification, documents, profiles, and short tradie registration", () 
     assert.equal(reminderDayDue(31), null);
     assert.match(profile, /loadProviderPublicStats/);
     assert.match(profile, /publicRatingVisible/);
+    assert.match(adminReview, /Uploaded evidence/);
+    assert.match(adminReview, /\/api\/admin\/tradies\/\$\{tradie.id\}\/documents/);
+    assert.match(expiry, /status = 'failed'/);
   });
 
   it("starts tradie registration with the short business details and keeps reviews for engaged customers", () => {

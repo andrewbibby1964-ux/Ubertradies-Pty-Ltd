@@ -32,7 +32,11 @@ async function reserveReminder(tradieId: string, kind: string, expiry: string, d
     const inserted = await query<{ id: string }>(
       `insert into credential_expiry_reminders (tradie_id, document_kind, expiry_date, reminder_day, status)
        values ($1, $2, $3::date, $4, 'reserved')
-       on conflict (tradie_id, document_kind, expiry_date, reminder_day) do nothing
+       on conflict (tradie_id, document_kind, expiry_date, reminder_day) do update
+         set status = 'reserved', detail = '', created_at = now()
+         where credential_expiry_reminders.status = 'failed'
+            or (credential_expiry_reminders.status = 'reserved'
+                and credential_expiry_reminders.created_at < now() - interval '1 hour')
        returning id`,
       [tradieId, kind, expiry, day],
     );
@@ -86,7 +90,14 @@ export async function dispatchCredentialExpiryReminders(): Promise<{ sent: numbe
       `update credential_expiry_reminders
        set status = $5, detail = $6
        where tradie_id = $1 and document_kind = $2 and expiry_date = $3::date and reminder_day = $4`,
-      [row.tradie_id, row.document_kind, row.expiry_date, day, result.status === "sent" ? "sent" : result.status, result.detail],
+      [
+        row.tradie_id,
+        row.document_kind,
+        row.expiry_date,
+        day,
+        result.status === "sent" ? "sent" : "failed",
+        result.detail,
+      ],
     );
     if (result.status === "sent") sent += 1;
     else skipped += 1;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { VERIFICATION_STATUSES } from "@/lib/constants";
 import type { TradieCard } from "@/lib/types";
 import { SampleBadge, VerificationBadge } from "./Badges";
@@ -8,6 +8,23 @@ import { SampleBadge, VerificationBadge } from "./Badges";
 export function AdminTradieReview({ tradies }: { tradies: TradieCard[] }) {
   const [rows, setRows] = useState(tradies);
   const [message, setMessage] = useState("");
+  const [documents, setDocuments] = useState<Record<string, { id: string; kind: string; file_name: string; expiry_date: string | null }[]>>({});
+
+  useEffect(() => {
+    let cancelled = false;
+    Promise.all(
+      tradies.map(async (tradie) => {
+        const res = await fetch(`/api/admin/tradies/${tradie.id}/documents`);
+        const data = await res.json().catch(() => ({ documents: [] }));
+        return [tradie.id, Array.isArray(data.documents) ? data.documents : []] as const;
+      }),
+    ).then((entries) => {
+      if (!cancelled) setDocuments(Object.fromEntries(entries));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [tradies]);
 
   async function update(id: string, patch: Record<string, string | boolean>) {
     const res = await fetch(`/api/admin/tradies/${id}`, {
@@ -96,6 +113,23 @@ export function AdminTradieReview({ tradies }: { tradies: TradieCard[] }) {
                 <option value="yes">Checked</option>
               </select>
             </label>
+            <div className="md:col-span-3">
+              <p className="text-sm font-semibold">Uploaded evidence</p>
+              {(documents[tradie.id] ?? []).length === 0 ? (
+                <p className="muted text-sm mt-1">No uploaded documents.</p>
+              ) : (
+                <ul className="mt-2 grid gap-1">
+                  {(documents[tradie.id] ?? []).map((document) => (
+                    <li key={document.id}>
+                      <a href={`/api/tradie/documents/${document.id}`} target="_blank" rel="noreferrer">
+                        {document.kind}: {document.file_name || "document"}
+                        {document.expiry_date ? ` · expires ${document.expiry_date}` : ""}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
             <label className="field">
               <span>Listing</span>
               <select
