@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { FormEvent, Suspense, useEffect, useState } from "react";
+import { FormEvent, Suspense, useEffect, useRef, useState } from "react";
 import { LocationFields } from "@/components/LocationFields";
 import { CategoryOptions } from "@/components/CategoryOptions";
 import { PrivacyConsentField, privacyAcceptedFromForm } from "@/components/PrivacyConsentField";
@@ -38,6 +38,17 @@ type JobDraft = {
   description?: string;
   urgency?: string;
   quoteInclude?: QuoteIncludeKey[];
+  /** Set when the customer typed the draft here. Drafts from the secretary do not have it. */
+  typedByCustomer?: boolean;
+  budgetMin?: string;
+  budgetMax?: string;
+  propertyKind?: string;
+  paymentSchedule?: string;
+  listingKind?: string;
+  specialty?: string;
+  allowMoreQuotes?: boolean;
+  maxQuotes?: string;
+  deliveryChannel?: string;
 };
 
 function NewJobForm() {
@@ -47,6 +58,8 @@ function NewJobForm() {
   const params = useSearchParams();
   const intent = customerIntentFromSearch(params.get("intent"));
   const [error, setError] = useState("");
+  const submitting = useRef(false);
+  const [busy, setBusy] = useState(false);
   const [needsCredits, setNeedsCredits] = useState(false);
   const [ready, setReady] = useState(false);
   const [draft, setDraft] = useState<JobDraft | null>(null);
@@ -151,6 +164,15 @@ function NewJobForm() {
       }
       if (parsed.title) setJobTitle(parsed.title);
       if (parsed.trade && !isTradeSlug(requestedTrade) && !requestedSpecialty) setTrade(parsed.trade);
+      if (parsed.typedByCustomer) {
+        setBudgetMax(parsed.budgetMax || "");
+        setPropertyKind(parsed.propertyKind === "commercial" ? "commercial" : "residential");
+        setPaymentSchedule(parsed.paymentSchedule === "stages" ? "stages" : "full");
+        setAllowMoreQuotes(parsed.allowMoreQuotes === true);
+        if (LISTING_KINDS.includes(parsed.listingKind as ListingKind)) setListingKind(parsed.listingKind as ListingKind);
+        if (parsed.specialty && !requestedSpecialty) setSpecialtySlug(parsed.specialty);
+        if (parsed.deliveryChannel === "sms" || parsed.deliveryChannel === "both") setDeliveryChannel(parsed.deliveryChannel);
+      }
       if (Array.isArray(parsed.quoteInclude) && parsed.quoteInclude.length) {
         setQuoteInclude(QUOTE_INCLUDE_KEYS.filter((key) => parsed.quoteInclude?.includes(key)));
       }
@@ -166,6 +188,8 @@ function NewJobForm() {
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    // A second click while the first is still sending must not post the job twice.
+    if (submitting.current) return;
     setError("");
     setNeedsCredits(false);
     const form = new FormData(event.currentTarget);
@@ -173,7 +197,24 @@ function NewJobForm() {
       setError(t("privacyConsentRequired"));
       return;
     }
-    const me = await fetch("/api/auth/me").then((response) => response.json()).catch(() => ({ user: null }));
+    submitting.current = true;
+    setBusy(true);
+    let leaving = false;
+    try {
+      leaving = await sendJob(form);
+    } catch {
+      setError("Could not reach the site. Check your connection and try again.");
+    } finally {
+      if (!leaving) {
+        submitting.current = false;
+        setBusy(false);
+      }
+    }
+  }
+
+  /** Returns true when the customer is being sent to another page. */
+  async function sendJob(form: FormData): Promise<boolean> {
+    const me = await fetch("/api/auth/me").then((response) => response.json());
     if (!me.user) {
       try {
         sessionStorage.setItem(
@@ -188,6 +229,16 @@ function NewJobForm() {
             description: form.get("description"),
             urgency: form.get("urgency"),
             quoteInclude,
+            typedByCustomer: true,
+            budgetMin: form.get("budgetMin"),
+            budgetMax: form.get("budgetMax"),
+            propertyKind: form.get("propertyKind"),
+            paymentSchedule: form.get("paymentSchedule"),
+            listingKind: resolvedKind,
+            specialty: specialtySlug,
+            allowMoreQuotes: form.get("allowMoreQuotes") === "on",
+            maxQuotes: form.get("maxQuotes"),
+            deliveryChannel,
           }),
         );
       } catch {
@@ -198,14 +249,14 @@ function NewJobForm() {
           await saveJobPhotoDraft(jobPhotos);
         } catch {
           setError(t("jobPhotosHelp"));
-          return;
+          return false;
         }
       }
       const query = params.toString();
       const postPath = pathname === "/post-job" ? "/post-job" : "/jobs/new";
       const next = query ? `${postPath}?${query}` : postPath;
       router.push(`/register?next=${encodeURIComponent(next)}`);
-      return;
+      return true;
     }
     const res = await fetch("/api/jobs", {
       method: "POST",
@@ -238,7 +289,7 @@ function NewJobForm() {
     if (!res.ok) {
       setError(data.code === "privacy_consent_required" ? t("privacyConsentRequired") : data.error || "Could not post job");
       setNeedsCredits(Boolean(data.buyCreditsUrl));
-      return;
+      return false;
     }
     if (jobPhotos.length) {
       try {
@@ -268,6 +319,7 @@ function NewJobForm() {
       }
     }
     router.push(`/jobs/${data.job.id}`);
+    return true;
   }
 
   return (
@@ -315,7 +367,7 @@ function NewJobForm() {
       ) : null}
       {ready ? (
         <form key={`${draft ? "draft" : "blank"}-${accountRegion}`} onSubmit={onSubmit} className="card p-6 mt-6 grid gap-4">
-          {draft ? (
+          {draft && !draft.typedByCustomer ? (
             <p className="notice">{t("secretaryDraftNotice")}</p>
           ) : null}
           <label className="field">
@@ -475,6 +527,7 @@ function NewJobForm() {
                 name="budgetMin"
                 type="number"
                 min={0}
+                defaultValue={draft?.budgetMin ?? ""}
                 onChange={(event) => {
                   if (jobPrefersStagePayments(budgetMax ? Number(budgetMax) : null, event.target.value ? Number(event.target.value) : null)) {
                     setPaymentSchedule("stages");
@@ -536,7 +589,7 @@ function NewJobForm() {
           {allowMoreQuotes ? (
             <label className="field">
               <span>{t("maximumQuotes")}</span>
-              <input className="input" name="maxQuotes" type="number" min={4} max={10} defaultValue={5} />
+              <input className="input" name="maxQuotes" type="number" min={4} max={10} defaultValue={draft?.allowMoreQuotes ? draft.maxQuotes || 5 : 5} />
             </label>
           ) : (
             <input type="hidden" name="maxQuotes" value="3" />
@@ -572,7 +625,7 @@ function NewJobForm() {
             </div>
           </details>
           <PrivacyConsentField id="jobPrivacyAccepted" />
-          <button className="btn btn-primary" type="submit" disabled={intent === "contact" && !demo && !paidPack}>
+          <button className="btn btn-primary" type="submit" disabled={busy || (intent === "contact" && !demo && !paidPack)}>
             {intent === "quote"
               ? t("sendQuoteRequest")
               : intent === "service"

@@ -13,11 +13,13 @@ import {
 import {
   cancelStripeSubscription,
   expireCheckoutSession,
+  subscriptionIdFromInvoice,
   retrieveCheckoutSession,
   retrieveInvoice,
   retrieveSubscription,
   stripeConfigured,
   stripeObjectId,
+  subscriptionPeriod,
   type StripeInvoice,
   type StripeSubscription,
 } from "./stripe";
@@ -47,14 +49,16 @@ function asNumber(value: string | number | null | undefined): number {
   return Number(value ?? 0);
 }
 
+function unixToIso(seconds: number | null): string | null {
+  return seconds ? new Date(seconds * 1000).toISOString() : null;
+}
+
 function periodEndIso(subscription: StripeSubscription): string | null {
-  if (!subscription.current_period_end) return null;
-  return new Date(subscription.current_period_end * 1000).toISOString();
+  return unixToIso(subscriptionPeriod(subscription).end);
 }
 
 function periodStartIso(subscription: StripeSubscription): string | null {
-  if (!subscription.current_period_start) return null;
-  return new Date(subscription.current_period_start * 1000).toISOString();
+  return unixToIso(subscriptionPeriod(subscription).start);
 }
 
 function planIdFromPriceMetadata(price: {
@@ -519,7 +523,7 @@ export async function grantPaidSubscriptionInvoice(invoice: StripeInvoice): Prom
     // A zero-amount invoice can appear on trials; this marketplace does not offer trials.
     if ((invoice.amount_paid ?? 0) <= 0) return null;
   }
-  const subscriptionId = stripeObjectId(invoice.subscription);
+  const subscriptionId = subscriptionIdFromInvoice(invoice);
   if (!subscriptionId) return null;
   const stripeSub = stripeConfigured() ? await retrieveSubscription(subscriptionId) : null;
   if (!stripeSub) return null;
@@ -537,7 +541,7 @@ export async function grantPaidSubscriptionInvoice(invoice: StripeInvoice): Prom
     await lockUser(query, userId);
     const current = (await query<TradieSubscription>(`select * from tradie_subscriptions where id = $1 for update`, [row.id]))[0];
     if (!current) return null;
-    const invoiceSubscriptionId = stripeObjectId(invoice.subscription);
+    const invoiceSubscriptionId = subscriptionIdFromInvoice(invoice);
     if (!invoiceSubscriptionId || current.stripe_subscription_id !== invoiceSubscriptionId) {
       return current;
     }
@@ -611,7 +615,7 @@ export async function grantPaidSubscriptionInvoice(invoice: StripeInvoice): Prom
 }
 
 export async function markSubscriptionPaymentFailed(invoice: StripeInvoice): Promise<void> {
-  const subscriptionId = stripeObjectId(invoice.subscription);
+  const subscriptionId = subscriptionIdFromInvoice(invoice);
   if (!subscriptionId) return;
   await sql(
     `update tradie_subscriptions set status = 'past_due', updated_at = now()

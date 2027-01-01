@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { ADVERTISING_PLAN } from "@/lib/credits";
 import { MONTHLY_PLANS, PAYG_BEST_PER_CREDIT, type MonthlyPlanId } from "@/lib/subscription-plans";
+import { CHECKOUT_NOT_STARTED, PAYMENT_NOT_CONFIRMED } from "@/lib/payment-messages";
 import { useCurrency } from "./CurrencyProvider";
 import { useI18n } from "./I18nProvider";
 
@@ -46,25 +47,33 @@ export function MonthlyPlans({ stripeReady }: { stripeReady: boolean }) {
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ sessionId }),
     })
-      .then(() => load())
-      .catch(() => setError(t("recommendationError")));
-  }, [load, t]);
+      .then(async (res) => {
+        if (!res.ok) throw new Error("not confirmed");
+        await load();
+      })
+      .catch(() => setError(PAYMENT_NOT_CONFIRMED));
+  }, [load]);
 
   async function subscribe(planId: MonthlyPlanId) {
     setError("");
     setBusy(planId);
-    const res = await fetch("/api/subscriptions/checkout", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ planId, currency }),
-    });
-    const payload = await res.json();
-    setBusy("");
-    if (!res.ok) {
-      setError(payload.error || t("recommendationError"));
-      return;
+    try {
+      const res = await fetch("/api/subscriptions/checkout", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ planId, currency }),
+      });
+      const payload = await res.json();
+      if (!res.ok) {
+        setError(payload.error || CHECKOUT_NOT_STARTED);
+        return;
+      }
+      window.location.href = payload.url;
+    } catch {
+      setError(CHECKOUT_NOT_STARTED);
+    } finally {
+      setBusy("");
     }
-    window.location.href = payload.url;
   }
 
   const currentPlan = data?.active ? data.subscription?.plan_id : null;

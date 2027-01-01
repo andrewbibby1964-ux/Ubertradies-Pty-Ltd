@@ -22,6 +22,7 @@ import { hasBusinessAdvertising, hasLeadCreditPack, hasPaidCreditPack } from "@/
 import { sql, withTransaction } from "@/lib/db";
 import { listDemoJobsForAreas, listDemoJobsForCustomer } from "@/lib/demo-jobs";
 import { listDemoSampleJobs, listJobsForCustomer, listJobsForTradie, listOpenJobs } from "@/lib/queries";
+import { findJustPostedJob } from "@/lib/job-guards";
 import { mergeDemoJobs } from "@/lib/demo-jobs";
 import { getTradieByUserId } from "@/lib/queries";
 import { notifyCustomer, saveCustomerDeliveryChoice, validateLeadDeliveryChoice } from "@/lib/customer-delivery";
@@ -192,7 +193,16 @@ export async function POST(request: Request) {
     const creditsRequired = sampleJob ? 0 : jobPostCredits();
 
     try {
-      const job = await withTransaction(async (query) => {
+      const { job, duplicate } = await withTransaction(async (query) => {
+        const justPosted = await findJustPostedJob(query, {
+          customerId: user.id,
+          title,
+          trade,
+          suburb,
+          region,
+          description,
+        });
+        if (justPosted) return { job: justPosted, duplicate: true };
         const inserted = await query<Job>(
           `insert into jobs (customer_id, title, trade_slug, suburb, region, country, timezone, work_mode, currency, property_kind, payment_schedule, description, budget_min, budget_max, urgency, is_sample, max_quotes, allow_more_quotes, privacy_accepted_at, customer_delivery_channel, quote_include, posted_ip)
            values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21::jsonb,$22)
@@ -244,8 +254,17 @@ export async function POST(request: Request) {
             referenceId: created.id,
           });
         }
-        return created;
+        return { job: created, duplicate: false };
       });
+      if (duplicate) {
+        return jsonOk({
+          job,
+          creditsSpent: 0,
+          privacyAcceptedAt: consent.privacyAcceptedAt,
+          customerDelivery: null,
+          duplicate: true,
+        });
+      }
       await saveCustomerDeliveryChoice({
         userId: user.id,
         jobId: job.id,
