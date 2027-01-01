@@ -12,7 +12,18 @@ import { requirePrivacyConsent } from "@/lib/privacy-consent";
 import { hasBusinessAdvertising } from "@/lib/credit-ledger";
 import { clampAlertRadius, listingExceedsPlanLimits } from "@/lib/subscription-plans";
 import { planLimitsForUser } from "@/lib/subscriptions";
+import { parseExpiryDate } from "@/lib/tradie-documents";
 import { cleanBusinessName, cleanMultiline, cleanText, cleanWebsite, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
+
+const EXPIRY_FIELDS = [
+  "publicLiabilityExpiry",
+  "insuranceExpiry",
+  "licenceExpiry",
+  "qualificationExpiry",
+  "registrationExpiry",
+  "ndisScreeningExpiry",
+  "wwccExpiry",
+] as const;
 
 export async function GET() {
   return withRole(["tradie"], async (user) => {
@@ -25,6 +36,12 @@ export async function PUT(request: Request) {
   return withRole(["tradie"], async (user) => {
     const body = await readJson(request);
     if (!body) return jsonError("Invalid request");
+
+    const badDate = EXPIRY_FIELDS.find((field) => {
+      const value = body[field];
+      return typeof value === "string" && value.trim() !== "" && !parseExpiryDate(value);
+    });
+    if (badDate) return jsonError("Enter a real calendar date for each expiry date, or leave it blank.");
 
     const businessName = cleanBusinessName(body.businessName, 80);
     const bio = cleanMultiline(body.bio, 4000);
@@ -65,11 +82,7 @@ export async function PUT(request: Request) {
     const publicLiabilityPolicy =
       cleanText(body.publicLiabilityPolicy, 80) || cleanText(body.insurancePolicy, 80) || null;
     const publicLiabilityExpiry =
-      typeof body.publicLiabilityExpiry === "string" && /^\d{4}-\d{2}-\d{2}$/.test(body.publicLiabilityExpiry)
-        ? body.publicLiabilityExpiry
-        : typeof body.insuranceExpiry === "string" && /^\d{4}-\d{2}-\d{2}$/.test(body.insuranceExpiry)
-          ? body.insuranceExpiry
-          : null;
+      parseExpiryDate(body.publicLiabilityExpiry) ?? parseExpiryDate(body.insuranceExpiry);
     const insuranceProvider = publicLiabilityInsurer;
     const insurancePolicy = publicLiabilityPolicy;
     const insuranceExpiry = publicLiabilityExpiry;
@@ -90,12 +103,12 @@ export async function PUT(request: Request) {
       cleanText(body.creditLicenceNumber, 80) ||
       null;
     const registrationProfession = cleanText(body.registrationProfession, 80) || null;
-    const registrationExpiry = dateOrNull(body.registrationExpiry);
+    const registrationExpiry = parseExpiryDate(body.registrationExpiry);
     const medicareProviderNumber = cleanText(body.medicareProviderNumber, 40) || null;
     const ndisScreeningNumber = cleanText(body.ndisScreeningNumber, 80) || null;
-    const ndisScreeningExpiry = dateOrNull(body.ndisScreeningExpiry);
+    const ndisScreeningExpiry = parseExpiryDate(body.ndisScreeningExpiry);
     const wwccNumber = cleanText(body.wwccNumber, 80) || null;
-    const wwccExpiry = dateOrNull(body.wwccExpiry);
+    const wwccExpiry = parseExpiryDate(body.wwccExpiry);
     const policeCheckReference = cleanText(body.policeCheckReference, 80) || null;
     const whiteCardNumber = cleanText(body.whiteCardNumber, 80) || null;
     const arcLicenceNumber = cleanText(body.arcLicenceNumber, 80) || null;
@@ -401,8 +414,8 @@ export async function PUT(request: Request) {
       );
       await query(`update tradie_profiles set licence_expiry = $2, qualification_expiry = $3 where id = $1`, [
         tradieId,
-        dateOrNull(body.licenceExpiry),
-        dateOrNull(body.qualificationExpiry),
+        parseExpiryDate(body.licenceExpiry),
+        parseExpiryDate(body.qualificationExpiry),
       ]);
       if (before) await clearStaleChecks(query, tradieId, before);
       await query("delete from tradie_trades where tradie_id = $1", [tradieId]);
@@ -424,8 +437,4 @@ export async function PUT(request: Request) {
     await persistLeadDeliveryPreference({ userId: user.id, tradieId: profile, channel: delivery.channel });
     return jsonOk({ profile: await getTradieByUserId(user.id), id: profile });
   });
-}
-
-function dateOrNull(value: unknown): string | null {
-  return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : null;
 }

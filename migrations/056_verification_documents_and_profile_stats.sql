@@ -5,19 +5,6 @@ alter table tradie_profiles add column if not exists identity_checked boolean no
 alter table tradie_profiles add column if not exists licence_expiry date;
 alter table tradie_profiles add column if not exists qualification_expiry date;
 
-update tradie_profiles
-set abn_checked = true
-where verification_status = 'Compliance Checked'
-  and abn is not null
-  and btrim(abn) <> '';
-
-update tradie_profiles
-set licence_checked = true
-where verification_status = 'Compliance Checked'
-  and licence_number is not null
-  and btrim(licence_number) <> ''
-  and lower(btrim(licence_number)) not in ('n/a', 'na', 'not applicable');
-
 create table if not exists tradie_documents (
   id uuid primary key default gen_random_uuid(),
   tradie_id uuid not null references tradie_profiles(id) on delete cascade,

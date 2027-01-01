@@ -1,12 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { VERIFICATION_STATUSES } from "@/lib/constants";
-import type { CheckedDetails, CheckedDocument } from "@/lib/credential-checks";
+import type { CheckedDetails, Review } from "@/lib/credential-checks";
 import type { TradieCard } from "@/lib/types";
 import { SampleBadge, VerificationBadge } from "./Badges";
-
-type Review = { details: CheckedDetails; documents: CheckedDocument[]; version: string };
 
 function reviewLines(details: CheckedDetails): string[] {
   const line = (label: string, ...values: (string | null)[]) =>
@@ -24,28 +22,11 @@ function reviewLines(details: CheckedDetails): string[] {
   ];
 }
 
-export function AdminTradieReview({ tradies }: { tradies: TradieCard[] }) {
+export function AdminTradieReview({ tradies, reviews }: { tradies: TradieCard[]; reviews: Record<string, Review> }) {
   const [rows, setRows] = useState(tradies);
   const [message, setMessage] = useState("");
-  const [reviews, setReviews] = useState<Record<string, Review | null>>({});
   // A refused change remounts the form, so it shows what is saved.
   const [refusals, setRefusals] = useState(0);
-
-  useEffect(() => {
-    let cancelled = false;
-    Promise.all(
-      tradies.map(async (tradie) => {
-        const res = await fetch(`/api/admin/tradies/${tradie.id}/documents`);
-        const data = await res.json().catch(() => null);
-        return [tradie.id, res.ok ? (data as Review | null) : null] as const;
-      }),
-    ).then((entries) => {
-      if (!cancelled) setReviews(Object.fromEntries(entries));
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [tradies]);
 
   async function update(id: string, patch: Record<string, string | boolean>) {
     const res = await fetch(`/api/admin/tradies/${id}`, {

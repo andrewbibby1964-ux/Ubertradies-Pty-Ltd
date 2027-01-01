@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { createSession, findUserByEmail, hashPassword, publicUser, resolveSessionViewer } from "@/lib/auth";
 import { withTransaction } from "@/lib/db";
-import { countryForRegion, isActiveRegion, isTradeSlug, isValidJobLocation, timezoneForRegion } from "@/lib/constants";
+import { countryForRegion, currencyForRegion, isActiveRegion, isTradeSlug, isValidJobLocation, timezoneForRegion } from "@/lib/constants";
 import { normalizeCountry } from "@/lib/geo";
 import { handleApiError, rateLimit, readJson } from "@/lib/api";
 import { requirePrivacyConsent } from "@/lib/privacy-consent";
@@ -105,10 +105,10 @@ export async function POST(request: Request) {
       const created = users[0];
       if (!created || role !== "tradie") return created;
       const profiles = await query<{ id: string }>(
-        `insert into tradie_profiles (user_id, business_name, bio, abn, listing_status, setup_pending)
-         values ($1, $2, $3, $4, 'hidden', true)
+        `insert into tradie_profiles (user_id, business_name, bio, abn, country, rate_currency, listing_status, setup_pending)
+         values ($1, $2, $3, $4, $5, $6, 'hidden', true)
          returning id`,
-        [created.id, businessName, bio, abn],
+        [created.id, businessName, bio, abn, country, currencyForRegion(region, country)],
       );
       await query(`insert into tradie_trades (tradie_id, trade_slug) values ($1, $2)`, [profiles[0].id, trade]);
       if (region && isActiveRegion(region)) {

@@ -1,11 +1,17 @@
 import { redirect } from "next/navigation";
 import { AdminTradieReview } from "@/components/AdminTradieReview";
+import { loadReviews } from "@/lib/credential-checks";
+import { sql } from "@/lib/db";
 import { isOperator } from "@/lib/operator";
 import { listTradies } from "@/lib/queries";
 
 export default async function AdminTradiesPage() {
   if (!(await isOperator())) redirect("/");
   const tradies = await listTradies({ includeHidden: true });
+  const reviews = await loadReviews(
+    sql,
+    tradies.map((tradie) => tradie.id),
+  );
 
   return (
     <div className="shell py-10">
@@ -15,7 +21,7 @@ export default async function AdminTradiesPage() {
         reviewing submitted documents. Compliance Checked means an operator document check only. It is not automatic
         government or professional-registration verification.
       </p>
-      <AdminTradieReview tradies={tradies} />
+      <AdminTradieReview tradies={tradies} reviews={reviews} />
     </div>
   );
 }

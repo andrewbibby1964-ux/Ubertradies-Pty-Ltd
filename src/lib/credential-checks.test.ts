@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { reviewVersion, staleChecks, type CheckedDetails } from "./credential-checks.ts";
 import { contentDisposition } from "./tradie-documents.ts";
@@ -54,6 +54,23 @@ describe("Checks end when the details behind them change", () => {
     assert.match(queries, /d\.review_status = 'checked'/);
     assert.match(queries, /evidenceCurrent\("licence"\)\}\) as licence_checked/);
     assert.match(queries, /evidenceCurrent\("insurance"\)\}\) as insurance_checked/);
+  });
+
+  it("does not mark existing details as checked without a review", () => {
+    const migration = readFileSync(
+      new URL("../../migrations/056_verification_documents_and_profile_stats.sql", import.meta.url),
+      "utf8",
+    );
+    assert.doesNotMatch(migration, /_checked = true/);
+  });
+
+  it("describes the operator checks the same way in every language", () => {
+    const stale = ["badgeAbnChecked", "badgeAbnHint", "badgeAbnExplain", "badgeLicenceMissing"];
+    const packs = new URL("./i18n/improvements-packs/", import.meta.url);
+    for (const file of readdirSync(packs)) {
+      const pack = JSON.parse(readFileSync(new URL(file, packs), "utf8")) as Record<string, string>;
+      for (const key of stale) assert.equal(pack[key], undefined, `${file} ${key}`);
+    }
   });
 
   it("downloads evidence instead of opening it on the site", () => {

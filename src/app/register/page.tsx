@@ -172,7 +172,11 @@ function RegisterForm() {
                 className="input tap-target"
                 name="trade"
                 value={trade || "plumbing"}
-                onChange={(event) => setTrade(event.target.value as typeof trade)}
+                onChange={(event) => {
+                  setTrade(event.target.value as typeof trade);
+                  // A specialty belongs to one trade, and the profile page would add that trade back.
+                  setSpecialtySlug("");
+                }}
               >
                 {TRADES.map((item) => (
                   <option key={item.slug} value={item.slug}>

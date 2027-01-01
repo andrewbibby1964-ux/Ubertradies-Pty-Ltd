@@ -62,19 +62,30 @@ export function reviewVersion(details: CheckedDetails, documents: Pick<CheckedDo
   return createHash("sha256").update(JSON.stringify([values, ids])).digest("hex");
 }
 
-/** What the operator reviews. Lock the profile first when the result decides whether a check is saved. */
-export async function loadReview(
-  query: typeof sql,
-  tradieId: string,
-): Promise<{ details: CheckedDetails; documents: CheckedDocument[]; version: string } | null> {
-  const rows = await query<CheckedDetails>(`select ${CHECKED_COLUMNS} from tradie_profiles where id = $1`, [tradieId]);
-  if (!rows[0]) return null;
-  const documents = await query<CheckedDocument>(
-    `select id, kind, file_name, expiry_date::text as expiry_date
-     from tradie_documents where tradie_id = $1 order by created_at desc`,
-    [tradieId],
+export type Review = { details: CheckedDetails; documents: CheckedDocument[]; version: string };
+
+/** What the operator reviews, by provider id, in two queries however many providers are listed. */
+export async function loadReviews(query: typeof sql, tradieIds: string[]): Promise<Record<string, Review>> {
+  const rows = await query<CheckedDetails & { id: string }>(
+    `select id, ${CHECKED_COLUMNS} from tradie_profiles where id = any($1::uuid[])`,
+    [tradieIds],
   );
-  return { details: rows[0], documents, version: reviewVersion(rows[0], documents) };
+  const documents = await query<CheckedDocument & { tradie_id: string }>(
+    `select id, tradie_id, kind, file_name, expiry_date::text as expiry_date
+     from tradie_documents where tradie_id = any($1::uuid[]) order by created_at desc`,
+    [tradieIds],
+  );
+  return Object.fromEntries(
+    rows.map(({ id, ...details }) => {
+      const own = documents.filter((document) => document.tradie_id === id);
+      return [id, { details, documents: own, version: reviewVersion(details, own) }];
+    }),
+  );
+}
+
+/** Lock the profile first when the result decides whether a check is saved. */
+export async function loadReview(query: typeof sql, tradieId: string): Promise<Review | null> {
+  return (await loadReviews(query, [tradieId]))[tradieId] ?? null;
 }
 
 /** Records which files a check rests on. Files uploaded later stay "submitted" until an operator reviews them. */

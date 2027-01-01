@@ -38,6 +38,10 @@ describe("Verification, documents, profiles, and short tradie registration", () 
     assert.equal(detectDocumentType(Uint8Array.from([0x25, 0x50, 0x44, 0x46, 0x2d])), "application/pdf");
     assert.equal(parseExpiryDate("2027-06-01"), "2027-06-01");
     assert.equal(parseExpiryDate("01/06/2027"), null);
+    assert.equal(parseExpiryDate("2028-02-29"), "2028-02-29");
+    for (const impossible of ["2027-02-30", "2027-02-29", "2027-13-01", "0000-01-01"]) {
+      assert.equal(parseExpiryDate(impossible), null, impossible);
+    }
     assert.match(documents, /insurance/);
     assert.match(documents, /qualification/);
     assert.match(documents, /identity/);
@@ -62,7 +66,7 @@ describe("Verification, documents, profiles, and short tradie registration", () 
     assert.match(profile, /loadProviderPublicStats/);
     assert.match(profile, /publicRatingVisible/);
     assert.match(adminReview, /Uploaded evidence/);
-    assert.match(adminReview, /\/api\/admin\/tradies\/\$\{tradie.id\}\/documents/);
+    assert.doesNotMatch(adminReview, /useEffect/);
     assert.match(expiry, /status = 'failed'/);
   });
 

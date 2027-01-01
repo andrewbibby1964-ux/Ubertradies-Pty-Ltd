@@ -17,9 +17,9 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
     if (status !== null && !(VERIFICATION_STATUSES as readonly string[]).includes(status)) {
       return jsonError("Unknown verification status.");
     }
-    const listing = body.listingStatus === "hidden" || body.listingStatus === "active" ? body.listingStatus : existing.listing_status;
-    const notes = body.complianceNotes !== undefined ? cleanMultiline(body.complianceNotes, 2000) : existing.compliance_notes;
-    // Null leaves a check as it is now, so this cannot restore one that the provider's own edit just cleared.
+    // Null leaves a value as it is now, so a request only changes what it names.
+    const listing = body.listingStatus === "hidden" || body.listingStatus === "active" ? body.listingStatus : null;
+    const notes = body.complianceNotes !== undefined ? cleanMultiline(body.complianceNotes, 2000) : null;
     const check = (value: unknown) => (typeof value === "boolean" ? value : null);
 
     const approves =
@@ -32,7 +32,8 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
       if (approves && (await loadReview(query, id))?.version !== body.reviewVersion) return false;
       await query(
         `update tradie_profiles
-         set verification_status = coalesce($2, verification_status), listing_status = $3, compliance_notes = $4,
+         set verification_status = coalesce($2, verification_status), listing_status = coalesce($3, listing_status),
+             compliance_notes = coalesce($4, compliance_notes),
              abn_checked = coalesce($5, abn_checked), licence_checked = coalesce($6, licence_checked),
              insurance_checked = coalesce($7, insurance_checked), identity_checked = coalesce($8, identity_checked),
              setup_pending = case when $3 = 'hidden' then false else setup_pending end,
