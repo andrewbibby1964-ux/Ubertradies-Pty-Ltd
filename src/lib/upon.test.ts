@@ -41,7 +41,7 @@ describe("UPON 10% proceeds pledge", () => {
     assert.match(uponPage, /pageMetadata/);
     assert.match(uponOg, /uponOgCard/);
     assert.match(uponTwitter, /uponOgCard/);
-    assert.match(uponEn.uponPledgeBody, /10% of all proceeds from Uber Tradies go to UPON/);
+    assert.match(uponEn.uponPledgeBody, /10% of all proceeds from Ubertradies go to UPON/);
     assert.match(uponEn.uponIndependenceBody, /NOT affiliated with, endorsed by, or connected to the United Nations/);
     assert.match(uponEn.uponStatusBody, /in formation \/ being established/);
     assert.match(uponEn.uponStatusBody, /not yet a registered charity/);
@@ -73,7 +73,7 @@ describe("UPON 10% proceeds pledge", () => {
     assert.equal(PUBLIC_SITEMAP_PATHS.includes("/upon"), true);
     assert.match(seoSource, /"\/upon"/);
     assert.match(llms, /https:\/\/ubertradies\.site\/upon/);
-    assert.match(llms, /10% of all proceeds from Uber Tradies go to UPON/);
+    assert.match(llms, /10% of all proceeds from Ubertradies go to UPON/);
     assert.match(llms, /not affiliated with the United Nations/);
     assert.match(llms, /completely unaffiliated with the United Nations in any way, shape, or form/);
     assert.match(llms, /UBERTRADIES PTY LTD/);

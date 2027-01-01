@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Uber Tradies store icons and splash assets."""
+"""Generate Ubertradies store icons and splash assets."""
 
 from __future__ import annotations
 
@@ -73,10 +73,10 @@ def main() -> None:
     draw_mark(splash_draw, (392, 1089, 892, 1589), INK)
     title = font(72)
     subtitle = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 36)
-    title_box = splash_draw.textbbox((0, 0), "Uber Tradies", font=title)
+    title_box = splash_draw.textbbox((0, 0), "Ubertradies", font=title)
     splash_draw.text(
         ((1284 - (title_box[2] - title_box[0])) / 2, 1640),
-        "Uber Tradies",
+        "Ubertradies",
         font=title,
         fill=INK,
     )

@@ -211,10 +211,10 @@ export async function createCreditCheckoutSession(input: {
   body.set(
     "line_items[0][price_data][product_data][name]",
     (input.packId === "advertise"
-      ? "Uber Tradies Annual Unlimited Lead Pack ($1,200 + GST / 12 months)"
+      ? "Ubertradies Annual Unlimited Lead Pack ($1,200 + GST / 12 months)"
       : yearlyLeadPack
-        ? `Uber Tradies ${input.packName} (${input.credits} credit${input.credits === 1 ? "" : "s"} / 12 months)`
-        : `Uber Tradies ${input.packName} credit pack (${input.credits} credit${input.credits === 1 ? "" : "s"})`
+        ? `Ubertradies ${input.packName} (${input.credits} credit${input.credits === 1 ? "" : "s"} / 12 months)`
+        : `Ubertradies ${input.packName} credit pack (${input.credits} credit${input.credits === 1 ? "" : "s"})`
     ).slice(0, 120),
   );
   body.set("integration_identifier", `ubertradies_credits_${randomLetters(8)}`);
@@ -357,7 +357,7 @@ export async function createSubscriptionCheckoutSession(input: {
     body.set("line_items[0][price_data][recurring][interval]", "month");
     body.set(
       "line_items[0][price_data][product_data][name]",
-      `Uber Tradies ${input.planName} monthly plan`.slice(0, 120),
+      `Ubertradies ${input.planName} monthly plan`.slice(0, 120),
     );
     body.set("line_items[0][price_data][product_data][metadata][plan_id]", input.planId);
   }

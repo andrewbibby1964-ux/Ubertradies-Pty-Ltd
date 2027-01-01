@@ -188,7 +188,7 @@ describe("Public operator copy", () => {
     assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /booking payments/);
   });
 
-  it("gates operator tools to the Uber Tradies contact email", () => {
+  it("gates operator tools to the Ubertradies contact email", () => {
     const operatorSource = readFileSync(new URL("./operator.ts", import.meta.url), "utf8");
     assert.match(operatorSource, /OPERATOR\.emails\.admin/);
     assert.match(operatorSource, /OPERATOR\.emails\.operations/);

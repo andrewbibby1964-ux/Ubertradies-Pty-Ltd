@@ -43,7 +43,7 @@ describe("Homepage quick search", () => {
     assert.match(search, /homeFindATradie/);
     assert.match(hero, /homeDirectSubline/);
     assert.equal(en.registerAsATradie, "Register as a Tradie");
-    assert.equal(en.areYouATradieBody, "Join Uber Tradies and connect with customers looking for your skills.");
+    assert.equal(en.areYouATradieBody, "Join Ubertradies and connect with customers looking for your skills.");
     assert.match(tradies, /suburb/);
     assert.match(tradies, /resolveQuickSearchLocation/);
   });

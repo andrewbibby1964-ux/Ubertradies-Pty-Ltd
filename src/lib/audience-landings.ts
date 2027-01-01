@@ -46,7 +46,7 @@ export const AUDIENCE_LANDINGS: readonly AudienceLanding[] = [
     path: "/find-a-tradie",
     title: "Find a Tradie for household repairs",
     description:
-      "Find a qualified, licensed, and insured tradie for household repairs, maintenance, and renovations. Register or post a job on Uber Tradies.",
+      "Find a qualified, licensed, and insured tradie for household repairs, maintenance, and renovations. Register or post a job on Ubertradies.",
     titleKey: "findTradieTitle",
     leadKey: "findTradieLead",
     overviewKey: "findTradieOverview",
@@ -64,7 +64,7 @@ export const AUDIENCE_LANDINGS: readonly AudienceLanding[] = [
     path: "/find-a-contractor",
     title: "Find a Contractor",
     description:
-      "Find a contractor for business and commercial projects. Browse listed providers, register for free, or post a commercial job for free on Uber Tradies.",
+      "Find a contractor for business and commercial projects. Browse listed providers, register for free, or post a commercial job for free on Ubertradies.",
     titleKey: "findContractorTitle",
     leadKey: "findContractorLead",
     overviewKey: "findContractorOverview",
@@ -82,7 +82,7 @@ export const AUDIENCE_LANDINGS: readonly AudienceLanding[] = [
     path: "/find-work",
     title: "Find tradie jobs in Australia",
     description:
-      "Find tradie jobs in Australia. Register for free, list a lawful trade, and view open jobs after you sign in on Uber Tradies.",
+      "Find tradie jobs in Australia. Register for free, list a lawful trade, and view open jobs after you sign in on Ubertradies.",
     titleKey: "findWorkTitle",
     leadKey: "findWorkLead",
     overviewKey: "findWorkOverview",
@@ -100,7 +100,7 @@ export const AUDIENCE_LANDINGS: readonly AudienceLanding[] = [
     path: "/post-a-job",
     title: "Post a Job",
     description:
-      "Post a job for free on Uber Tradies. Describe the work, compare quotes from registered providers, and keep job payments between the parties.",
+      "Post a job for free on Ubertradies. Describe the work, compare quotes from registered providers, and keep job payments between the parties.",
     titleKey: "postAJobTitle",
     leadKey: "postAJobLead",
     overviewKey: "postAJobOverview",
@@ -118,7 +118,7 @@ export const AUDIENCE_LANDINGS: readonly AudienceLanding[] = [
     path: "/register-your-business",
     title: "Register as a tradie in Australia",
     description:
-      "Register as a tradie in Australia for free. List a lawful trade business, set service areas, and connect with customers on Uber Tradies.",
+      "Register as a tradie in Australia for free. List a lawful trade business, set service areas, and connect with customers on Ubertradies.",
     titleKey: "registerBusinessTitle",
     leadKey: "registerBusinessLead",
     overviewKey: "registerBusinessOverview",
@@ -136,7 +136,7 @@ export const AUDIENCE_LANDINGS: readonly AudienceLanding[] = [
     path: "/professional-services",
     title: "Professional Services",
     description:
-      "Find or list professional services including architects, engineers, certifiers, designers, and legal or finance partners on Uber Tradies.",
+      "Find or list professional services including architects, engineers, certifiers, designers, and legal or finance partners on Ubertradies.",
     titleKey: "professionalTitle",
     leadKey: "professionalLead",
     overviewKey: "professionalOverview",
@@ -154,7 +154,7 @@ export const AUDIENCE_LANDINGS: readonly AudienceLanding[] = [
     path: "/training-and-skills",
     title: "Training and Skills",
     description:
-      "Find training and skills pathways for learners, apprentices, and people upskilling, or register as a training provider on Uber Tradies.",
+      "Find training and skills pathways for learners, apprentices, and people upskilling, or register as a training provider on Ubertradies.",
     titleKey: "trainingTitle",
     leadKey: "trainingLead",
     overviewKey: "trainingOverview",
@@ -211,7 +211,7 @@ export function audienceLandingJsonLd(landing: AudienceLanding) {
         "@type": "WebPage",
         "@id": `${absoluteUrl(landing.path)}#webpage`,
         url: absoluteUrl(landing.path),
-        name: `${landing.title} | Uber Tradies`,
+        name: `${landing.title} | Ubertradies`,
         description: landing.description,
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@id": `${SITE_URL}/#organization` },
@@ -230,7 +230,7 @@ export function audienceLandingJsonLd(landing: AudienceLanding) {
         provider: { "@id": `${SITE_URL}/#organization` },
         areaServed: ["Worldwide", "Australia", "New Zealand", "United Kingdom", "United States", "Canada"],
         serviceType: landing.title,
-        brand: "Uber Tradies",
+        brand: "Ubertradies",
       },
       breadcrumbJsonLd([
         { name: "Home", path: "/" },

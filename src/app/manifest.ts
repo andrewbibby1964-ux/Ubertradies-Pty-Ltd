@@ -3,10 +3,10 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "Uber Tradies",
-    short_name: "Uber Tradies",
+    name: "Ubertradies",
+    short_name: "Ubertradies",
     description:
-      "Uber Tradies local and international marketplace for trades, labour, training and professional services. Operated by UBERTRADIES PTY LTD.",
+      "Ubertradies local and international marketplace for trades, labour, training and professional services. Operated by UBERTRADIES PTY LTD.",
     start_url: "/",
     scope: "/",
     display: "standalone",
@@ -66,7 +66,7 @@ export default function manifest(): MetadataRoute.Manifest {
       {
         name: "Contact",
         short_name: "Contact",
-        description: "Official Uber Tradies contacts.",
+        description: "Official Ubertradies contacts.",
         url: "/contact",
         icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }],
       },

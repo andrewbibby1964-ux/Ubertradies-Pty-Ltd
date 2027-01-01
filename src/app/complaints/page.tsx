@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Complaints and disputes",
   description:
-    "How to raise a complaint or dispute on Uber Tradies. The parties try to resolve the work first, then use the relevant local regulator. Uber Tradies is not a party to the work contract.",
+    "How to raise a complaint or dispute on Ubertradies. The parties try to resolve the work first, then use the relevant local regulator. Ubertradies is not a party to the work contract.",
   path: "/complaints",
 });
 

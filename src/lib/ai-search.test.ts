@@ -67,7 +67,7 @@ describe("AI search and crawler signals", () => {
     assert.match(llms, /Stripe multi-currency checkout/);
     assert.match(llms, /any currency Stripe supports/);
     assert.match(llms, /installable Progressive Web App \(PWA\) on iPhone and Android/);
-    assert.match(llms, /10% of all proceeds from Uber Tradies go to UPON/);
+    assert.match(llms, /10% of all proceeds from Ubertradies go to UPON/);
     assert.match(llms, /United People of Nations/);
     assert.match(llms, /completely unaffiliated with the United Nations in any way, shape, or form/);
     assert.match(llms, /Administration: \+61 420 112 731/);
@@ -182,11 +182,11 @@ describe("AI search and crawler signals", () => {
 
     const website = websiteJsonLd();
     assert.equal(website["@type"], "WebSite");
-    assert.equal(website.name, "Uber Tradies");
+    assert.equal(website.name, "Ubertradies");
     assert.equal(website.url, "https://ubertradies.site");
 
     const app = webApplicationJsonLd();
-    assert.equal(app.name, "Uber Tradies");
+    assert.equal(app.name, "Ubertradies");
     assert.equal(app.url, "https://ubertradies.site");
     assert.equal(app.applicationCategory, "BusinessApplication");
     assert.equal(app.operatingSystem, "Web, iOS, Android");

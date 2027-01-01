@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Trade and profession guides",
   description:
-    "Search the A–Z Uber Tradies specialty directory across trades, medical and health, disability and support schemes, professions, training, and labour, then open public guides for core trades, professionals, and training.",
+    "Search the A–Z Ubertradies specialty directory across trades, medical and health, disability and support schemes, professions, training, and labour, then open public guides for core trades, professionals, and training.",
   path: "/trades",
 });
 

@@ -42,13 +42,13 @@ export default function FindScreen() {
         label="Share a provider search"
         onPress={() =>
           void shareMarketplaceLink({
-            title: "Find services on Uber Tradies",
-            message: query.trim() ? `Search Uber Tradies for ${query.trim()}` : "Find listed providers on Uber Tradies.",
+            title: "Find services on Ubertradies",
+            message: query.trim() ? `Search Ubertradies for ${query.trim()}` : "Find listed providers on Ubertradies.",
             path: query.trim() ? `/tradies?q=${encodeURIComponent(query.trim())}` : "/tradies",
           })
         }
       />
-      <PrimaryButton tone="orange" label="Share Uber Tradies" onPress={() => void shareReferral()} />
+      <PrimaryButton tone="orange" label="Share Ubertradies" onPress={() => void shareReferral()} />
     </Screen>
   );
 }

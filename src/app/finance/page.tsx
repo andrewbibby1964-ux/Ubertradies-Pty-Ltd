@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Finance",
   description:
-    "Clients and contractors can ask a finance company, broker, or lender registered on Uber Tradies about finance for any lawful purpose, anywhere in the world.",
+    "Clients and contractors can ask a finance company, broker, or lender registered on Ubertradies about finance for any lawful purpose, anywhere in the world.",
   path: "/finance",
 });
 

@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Admin",
-  description: "Operator tools for the Uber Tradies marketplace.",
+  description: "Operator tools for the Ubertradies marketplace.",
   path: "/admin",
   index: false,
 });

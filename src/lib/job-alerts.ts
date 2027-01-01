@@ -153,7 +153,7 @@ async function sendSms(to: string, text: string): Promise<{ status: "sent" | "qu
   }
   const apiKey = process.env.INFOBIP_API_KEY?.trim();
   const baseUrl = process.env.INFOBIP_BASE_URL?.trim();
-  const from = process.env.INFOBIP_SMS_FROM?.trim() || "UberTradies";
+  const from = process.env.INFOBIP_SMS_FROM?.trim() || "Ubertradies";
   if (!apiKey || !baseUrl) return { status: "queued", detail: "SMS provider is not connected. The alert was recorded." };
   try {
     const response = await fetch(`${baseUrl.replace(/\/$/, "")}/sms/2/text/advanced`, {

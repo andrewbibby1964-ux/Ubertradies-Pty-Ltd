@@ -105,16 +105,18 @@ describe("Customer job notifications", () => {
 
 describe("Email and SMS dispatch", () => {
   it("defaults to the verified ubertradies.site sender and accepts approved domain overrides", () => {
-    assert.equal(approvedFromEmail(undefined), "Uber Tradies <notifications@ubertradies.site>");
-    assert.equal(approvedFromEmail(""), "Uber Tradies <notifications@ubertradies.site>");
+    assert.equal(approvedFromEmail(undefined), "Ubertradies <notifications@ubertradies.site>");
+    assert.equal(approvedFromEmail(""), "Ubertradies <notifications@ubertradies.site>");
     assert.equal(
-      approvedFromEmail("Uber Tradies <notifications@ubertradies.site>"),
-      "Uber Tradies <notifications@ubertradies.site>",
+      approvedFromEmail("Ubertradies <notifications@ubertradies.site>"),
+      "Ubertradies <notifications@ubertradies.site>",
     );
-    assert.equal(approvedFromEmail("Uber Tradies <operations@ubertradies.org>"), "Uber Tradies <operations@ubertradies.org>");
-    assert.equal(approvedFromEmail("alerts@ubertradies.site"), "Uber Tradies <alerts@ubertradies.site>");
-    assert.equal(approvedFromEmail("Bad <noreply@gmail.com>"), "Uber Tradies <notifications@ubertradies.site>");
-    assert.equal(approvedFromEmail("Other <noreply@example.com>"), "Uber Tradies <notifications@ubertradies.site>");
+    assert.equal(approvedFromEmail("Ubertradies <operations@ubertradies.org>"), "Ubertradies <operations@ubertradies.org>");
+    assert.equal(approvedFromEmail("Uber Tradies <notifications@ubertradies.site>"), "Ubertradies <notifications@ubertradies.site>");
+    assert.equal(approvedFromEmail("UberTradies <alerts@ubertradies.site>"), "Ubertradies <alerts@ubertradies.site>");
+    assert.equal(approvedFromEmail("alerts@ubertradies.site"), "Ubertradies <alerts@ubertradies.site>");
+    assert.equal(approvedFromEmail("Bad <noreply@gmail.com>"), "Ubertradies <notifications@ubertradies.site>");
+    assert.equal(approvedFromEmail("Other <noreply@example.com>"), "Ubertradies <notifications@ubertradies.site>");
   });
 
   it("queues email and SMS when provider keys are missing", async () => {
@@ -147,7 +149,7 @@ describe("Email and SMS dispatch", () => {
     assert.equal(sms.status, "sent");
     assert.equal(calls[0]?.url, "https://api.resend.com/emails");
     const payload = JSON.parse(calls[0]?.body ?? "{}") as { from?: string; reply_to?: string; html?: string };
-    assert.equal(payload.from, "Uber Tradies <notifications@ubertradies.site>");
+    assert.equal(payload.from, "Ubertradies <notifications@ubertradies.site>");
     assert.equal(payload.reply_to, "operations@ubertradies.org");
     assert.match(calls[1]?.url ?? "", /api.twilio.com/);
     assert.match(calls[1]?.body ?? "", /To=%2B61412345678/);
@@ -161,27 +163,27 @@ describe("Email and SMS dispatch", () => {
       return new Response("{}", { status: 200 });
     }) as typeof fetch;
 
-    process.env.LEAD_DELIVERY_FROM_EMAIL = "Uber Tradies <alerts@ubertradies.site>";
+    process.env.LEAD_DELIVERY_FROM_EMAIL = "Ubertradies <alerts@ubertradies.site>";
     delete process.env.JOB_ALERT_FROM_EMAIL;
     await sendEmail("tradie@example.com", "Lead accepted", "Job details");
     assert.equal(
       (JSON.parse(calls[0]?.body ?? "{}") as { from?: string; reply_to?: string }).from,
-      "Uber Tradies <alerts@ubertradies.site>",
+      "Ubertradies <alerts@ubertradies.site>",
     );
     assert.equal((JSON.parse(calls[0]?.body ?? "{}") as { reply_to?: string }).reply_to, "operations@ubertradies.org");
 
-    process.env.LEAD_DELIVERY_FROM_EMAIL = "Uber Tradies <operations@ubertradies.org>";
+    process.env.LEAD_DELIVERY_FROM_EMAIL = "Ubertradies <operations@ubertradies.org>";
     await sendEmail("tradie@example.com", "Lead accepted", "Job details");
     assert.equal(
       (JSON.parse(calls[1]?.body ?? "{}") as { from?: string }).from,
-      "Uber Tradies <operations@ubertradies.org>",
+      "Ubertradies <operations@ubertradies.org>",
     );
 
     process.env.LEAD_DELIVERY_FROM_EMAIL = "Bad <noreply@gmail.com>";
     await sendEmail("tradie@example.com", "Lead accepted", "Job details");
     assert.equal(
       (JSON.parse(calls[2]?.body ?? "{}") as { from?: string; reply_to?: string }).from,
-      "Uber Tradies <notifications@ubertradies.site>",
+      "Ubertradies <notifications@ubertradies.site>",
     );
     assert.equal((JSON.parse(calls[2]?.body ?? "{}") as { reply_to?: string }).reply_to, "operations@ubertradies.org");
   });

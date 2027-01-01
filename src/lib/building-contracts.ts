@@ -84,7 +84,7 @@ export const FAIR_TRADING_STYLE_CLAUSES: readonly { title: string; body: string 
   },
   {
     title: "Disputes",
-    body: "If a dispute arises, the parties should first try to resolve it between themselves, then use NSW Fair Trading or the local building regulator. Uber Tradies is not a party to the contract and does not decide the dispute.",
+    body: "If a dispute arises, the parties should first try to resolve it between themselves, then use NSW Fair Trading or the local building regulator. Ubertradies is not a party to the contract and does not decide the dispute.",
   },
 ];
 
