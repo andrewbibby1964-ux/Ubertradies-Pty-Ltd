@@ -665,7 +665,9 @@ export async function marketplaceOutcomeCounts(): Promise<MarketplaceOutcomeCoun
     sqlOne<{ n: string }>(
       `select count(*)::text as n from jobs j
        join users u on u.id = j.customer_id
-       where j.is_sample = false and j.status = 'Completed' and ${liveUser}`,
+       where j.is_sample = false and j.status = 'Completed'
+         and (j.completion_confirmed_at is not null or j.completion_auto_at is not null)
+         and ${liveUser}`,
     ),
   ]);
   const jobsPosted = Number(jobs?.n ?? 0);

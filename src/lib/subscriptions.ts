@@ -4,6 +4,7 @@ import {
   isMonthlyPlanId,
   limitsForPlan,
   monthlyPlan,
+  monthlyPlanAmountCents,
   stripePriceIdForPlan,
   type MonthlyPlanId,
   type PlanLimits,
@@ -55,15 +56,30 @@ function periodStartIso(subscription: StripeSubscription): string | null {
   return new Date(subscription.current_period_start * 1000).toISOString();
 }
 
+export function planIdFromStripePrice(subscription: StripeSubscription): MonthlyPlanId | null {
+  const price = subscription.items?.data?.[0]?.price;
+  const priceId = price?.id ?? "";
+  if (priceId) {
+    for (const planId of ["starter", "pro", "business"] as const) {
+      const plan = monthlyPlan(planId);
+      if (plan && stripePriceIdForPlan(plan) && stripePriceIdForPlan(plan) === priceId) return planId;
+    }
+  }
+  const unitAmount = price?.unit_amount;
+  if (typeof unitAmount === "number" && Number.isFinite(unitAmount)) {
+    for (const planId of ["starter", "pro", "business"] as const) {
+      const plan = monthlyPlan(planId);
+      if (plan && monthlyPlanAmountCents(plan) === unitAmount) return planId;
+    }
+  }
+  return null;
+}
+
 export function planIdFromStripeSubscription(subscription: StripeSubscription): MonthlyPlanId | null {
+  const fromPrice = planIdFromStripePrice(subscription);
+  if (fromPrice) return fromPrice;
   const metadataPlan = subscription.metadata?.plan_id ?? "";
   if (isMonthlyPlanId(metadataPlan)) return metadataPlan;
-  const priceId = subscription.items?.data?.[0]?.price?.id ?? "";
-  if (!priceId) return null;
-  for (const planId of ["starter", "pro", "business"] as const) {
-    const plan = monthlyPlan(planId);
-    if (plan && stripePriceIdForPlan(plan) === priceId) return planId;
-  }
   return null;
 }
 
@@ -244,6 +260,32 @@ async function expireRemainingMonthlyCredits(
   await query(`update tradie_subscriptions set period_credits_remaining = 0, updated_at = now() where id = $1`, [row.id]);
 }
 
+async function clampCreditsToPlan(query: QueryFn, row: TradieSubscription, planId: MonthlyPlanId): Promise<void> {
+  const plan = monthlyPlan(planId);
+  if (!plan) return;
+  const remaining = asNumber(row.period_credits_remaining);
+  if (remaining <= plan.credits) return;
+  const excess = remaining - plan.credits;
+  const balance = await ledgerBalance(query, row.user_id);
+  const expire = Math.min(excess, Math.max(0, balance));
+  if (expire > 0) {
+    await query(
+      `insert into credit_ledger (user_id, delta_credits, reason, reference_type, reference_id)
+       values ($1, $2, 'subscription_downgrade', 'subscription_downgrade', $3)
+       on conflict (user_id, reference_type, reference_id)
+       where reference_type is not null and reference_id is not null
+       do nothing`,
+      [row.user_id, -expire, `${row.id}:${planId}:${row.current_period_end ?? "none"}`],
+    );
+  }
+  await query(
+    `update tradie_subscriptions
+     set period_credits_remaining = $2, updated_at = now()
+     where id = $1`,
+    [row.id, plan.credits],
+  );
+}
+
 export async function consumeSubscriptionCredits(query: QueryFn, userId: string, credits: number): Promise<void> {
   if (credits <= 0) return;
   const row = await getOpenSubscription(userId, query);
@@ -331,6 +373,12 @@ export async function upsertSubscriptionFromStripe(input: {
           `update tradie_subscriptions set period_credits_remaining = 0, updated_at = now() where id = $1`,
           [updated.id],
         );
+      } else if (updated && open.plan_id !== input.planId) {
+        const previous = monthlyPlan(open.plan_id);
+        const next = monthlyPlan(input.planId);
+        if (previous && next && next.credits < previous.credits) {
+          await clampCreditsToPlan(query, updated, input.planId);
+        }
       }
       return (await query<TradieSubscription>(`select * from tradie_subscriptions where id = $1`, [open.id]))[0] ?? null;
     }
@@ -361,7 +409,7 @@ export async function upsertSubscriptionFromStripe(input: {
 
 export async function grantPaidSubscriptionInvoice(invoice: StripeInvoice): Promise<TradieSubscription | null> {
   if (!invoice.id || invoice.paid === false || invoice.status === "open" || invoice.status === "void") return null;
-  if ((invoice.amount_paid ?? 0) <= 0 && invoice.billing_reason !== "subscription_create") {
+  if ((invoice.amount_paid ?? 0) <= 0 && invoice.billing_reason !== "subscription_create" && invoice.billing_reason !== "subscription_update") {
     // A zero-amount invoice can appear on trials; this marketplace does not offer trials.
     if ((invoice.amount_paid ?? 0) <= 0) return null;
   }
@@ -442,6 +490,8 @@ export async function grantPaidSubscriptionInvoice(invoice: StripeInvoice): Prom
          where id = $1`,
         [current.id, planId, extra],
       );
+      const latest = (await query<TradieSubscription>(`select * from tradie_subscriptions where id = $1`, [current.id]))[0];
+      if (latest) await clampCreditsToPlan(query, latest, planId);
     } else {
       await query(
         `insert into subscription_invoice_grants (user_id, subscription_row_id, stripe_invoice_id, plan_id, credits)
@@ -533,7 +583,12 @@ export async function handleSubscriptionWebhookEvent(event: {
   if (event.type === "customer.subscription.updated") {
     const subscription = await retrieveSubscription(objectId);
     const userId = subscription.metadata?.user_id;
-    const planId = planIdFromStripeSubscription(subscription);
+    const existing = await sqlOne<TradieSubscription>(
+      `select * from tradie_subscriptions where stripe_subscription_id = $1`,
+      [subscription.id],
+    );
+    const pricedPlan = planIdFromStripePrice(subscription);
+    const planId = pricedPlan ?? existing?.plan_id ?? planIdFromStripeSubscription(subscription);
     if (!userId || !planId) return;
     if (subscription.status === "canceled" || subscription.status === "unpaid" || subscription.status === "incomplete_expired") {
       await endSubscriptionFromStripe(subscription);
@@ -602,7 +657,7 @@ export async function grantLocalPaidInvoice(input: {
       await query<{ id: string }>(`select id from subscription_invoice_grants where stripe_invoice_id = $1`, [input.invoiceId])
     )[0];
     if (existing) return current;
-    if ((input.amountPaid ?? 1) <= 0) return current;
+    if ((input.amountPaid ?? 1) <= 0 && input.billingReason !== "subscription_update") return current;
 
     if (input.billingReason === "subscription_cycle") {
       await expireRemainingMonthlyCredits(query, current, "subscription_renewal");
@@ -641,6 +696,8 @@ export async function grantLocalPaidInvoice(input: {
          where id = $1`,
         [current.id, input.planId, credits],
       );
+      const latest = (await query<TradieSubscription>(`select * from tradie_subscriptions where id = $1`, [current.id]))[0];
+      if (latest) await clampCreditsToPlan(query, latest, input.planId);
     } else {
       await query(
         `update tradie_subscriptions

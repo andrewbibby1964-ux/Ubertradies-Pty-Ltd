@@ -191,6 +191,9 @@ export async function referredTradieIsActive(referredUserId: string): Promise<bo
                and lower(customer.email) <> lower(referrer.email)
                and (customer.phone is null or u.phone is null or customer.phone <> u.phone)
                and (customer.phone is null or referrer.phone is null or customer.phone <> referrer.phone)
+               and (customer.signup_ip is null or u.signup_ip is null or customer.signup_ip <> u.signup_ip)
+               and (customer.signup_device is null or u.signup_device is null or customer.signup_device <> u.signup_device)
+               and (j.completion_confirmed_at is not null or j.completion_auto_at is not null)
            )
          )
      ) as ok`,

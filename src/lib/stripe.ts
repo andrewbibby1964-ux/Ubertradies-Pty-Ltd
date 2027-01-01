@@ -112,7 +112,7 @@ export type StripeSubscription = {
   current_period_start?: number;
   current_period_end?: number;
   metadata?: Record<string, string>;
-  items?: { data?: Array<{ price?: { id?: string } | null }> };
+  items?: { data?: Array<{ price?: { id?: string; unit_amount?: number | null } | null }> };
   latest_invoice?: string | { id?: string } | null;
 };
 

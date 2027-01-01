@@ -17,10 +17,10 @@ export function TrustBadges({
   const state = verificationBadgeState({ abn, licenceNumber, verificationStatus });
   return (
     <div className="flex flex-wrap gap-2">
-      <span className={`badge ${state.abnFormatChecked ? "badge-ok" : "badge-muted"}`} title={t("badgeAbnHint")}>
+      <span className={`badge ${state.abnFormatChecked && state.operatorReviewed ? "badge-ok" : "badge-muted"}`} title={t("badgeAbnHint")}>
         {state.abnFormatChecked ? t("badgeAbnChecked") : t("badgeAbnMissing")}
       </span>
-      <span className={`badge ${state.licenceDetailsSupplied ? "badge-ok" : "badge-muted"}`} title={t("badgeLicenceHint")}>
+      <span className={`badge ${state.licenceDetailsSupplied && state.operatorReviewed ? "badge-ok" : "badge-muted"}`} title={t("badgeLicenceHint")}>
         {state.licenceDetailsSupplied ? t("badgeLicenceSupplied") : t("badgeLicenceMissing")}
       </span>
       {state.operatorReviewed ? (

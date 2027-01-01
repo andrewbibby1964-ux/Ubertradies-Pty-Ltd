@@ -13,7 +13,16 @@ import type { Job, TradieProfile } from "@/lib/types";
 import { InvitePanel } from "@/components/InvitePanel";
 import { ManagePlanPanel } from "@/components/ManagePlanPanel";
 
-type Me = { id: string; role: string; name: string; email?: string; phone?: string | null; isDemo?: boolean };
+type Me = {
+  id: string;
+  role: string;
+  name: string;
+  email?: string;
+  phone?: string | null;
+  isDemo?: boolean;
+  emailVerified?: boolean;
+  phoneVerified?: boolean;
+};
 type Counts = { tradies: number; openJobs: number; activeQuotes: number; bookings: number };
 
 export default function DashboardPage() {
@@ -186,6 +195,20 @@ export default function DashboardPage() {
     <div className="shell py-10">
       <h1 className="text-4xl">{t("customerDashboard")}</h1>
       <p className="muted mt-2">{t("signedInAs", { name: me.name })}</p>
+      {!me.isDemo && !me.emailVerified && !me.phoneVerified ? (
+        <div className="notice mt-4">
+          Confirm your email before job posts can send SMS alerts. Email alerts still go out.{" "}
+          <button
+            className="btn btn-ghost"
+            type="button"
+            onClick={() => {
+              void fetch("/api/auth/verify-email", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+            }}
+          >
+            Resend confirmation email
+          </button>
+        </div>
+      ) : null}
       <CustomerContactDetails
         email={me.email}
         phone={me.phone}

@@ -7,6 +7,7 @@ import { handleApiError, rateLimit, readJson } from "@/lib/api";
 import { requirePrivacyConsent } from "@/lib/privacy-consent";
 import { persistLeadDeliveryPreference, validateLeadDeliveryChoice } from "@/lib/lead-delivery";
 import { attachReferralOnSignup } from "@/lib/invite-referrals";
+import { issueEmailVerification } from "@/lib/email-verify";
 import { maybeMarkFoundingTradie } from "@/lib/founding-tradies";
 import { isValidMobilePhone } from "@/lib/phone";
 import { cleanEmail, cleanText, jsonError, jsonOk } from "@/lib/validate";
@@ -87,6 +88,7 @@ export async function POST(request: Request) {
       ],
     );
     if (!user) return jsonError("Could not create account", 500);
+    await issueEmailVerification(user.id, user.email);
     await persistLeadDeliveryPreference({ userId: user.id, channel: delivery.channel });
     await maybeMarkFoundingTradie(user.id).catch(() => false);
     await attachReferralOnSignup({

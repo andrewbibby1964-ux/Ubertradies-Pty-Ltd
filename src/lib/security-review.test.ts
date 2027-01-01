@@ -41,21 +41,30 @@ describe("Security review regressions", () => {
   it("caps paid job-alert SMS and requires a verified customer phone", () => {
     assert.match(alerts, /JOB_ALERT_SMS_PER_JOB/);
     assert.match(alerts, /JOB_ALERT_SMS_PER_DAY/);
+    assert.match(alerts, /JOB_ALERT_SMS_PER_CUSTOMER_DAY/);
+    assert.match(alerts, /JOB_ALERT_SMS_PER_IP_DAY/);
     assert.match(alerts, /Compliance Checked/);
     assert.match(alerts, /customerMayTriggerSms/);
+    assert.match(alerts, /customerIsVerified/);
+    assert.match(alerts, /email_verified_at/);
     assert.match(alerts, /JOB_ALERT_EMAIL_PER_JOB/);
     assert.match(alerts, /job\.is_sample/);
     assert.match(jobsApi, /job-post-ip:/);
+    assert.match(jobsApi, /job-post-day:/);
+    assert.match(jobsApi, /job-post-ip-day:/);
   });
 
   it("awards tradie referral credits only once after verification", () => {
     assert.match(referrals, /isValidAbn/);
     assert.match(referrals, /signup_ip/);
     assert.match(referrals, /signup_device/);
+    assert.match(referrals, /completion_confirmed_at/);
     assert.match(referrals, /on conflict \(referred_user_id\) do nothing/);
     assert.match(migration, /unique \(referred_user_id\)/);
-    assert.match(jobStatusApi, /maybeAwardTradieReferral/);
-    assert.match(jobStatusApi, /next === "Completed"/);
+    assert.match(jobStatusApi, /confirmJobCompletion/);
+    assert.match(jobStatusApi, /The customer must confirm that this job is complete/);
+    assert.match(acceptApi, /Linked accounts cannot book this job/);
+    assert.match(reviewsApi, /customer confirms the job is completed/);
   });
 
   it("keeps demo customer jobs inside demo accounts", () => {

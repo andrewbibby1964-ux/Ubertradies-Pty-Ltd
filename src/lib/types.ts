@@ -17,6 +17,8 @@ export type User = {
   is_demo: boolean;
   identity_sub?: string | null;
   lead_delivery_channel?: "email" | "sms" | "both" | null;
+  email_verified_at?: string | null;
+  phone_verified_at?: string | null;
 };
 
 export type ClientProfile = {
@@ -155,6 +157,12 @@ export type Job = {
   lead_credits?: number;
   customer_delivery_channel?: "email" | "sms" | "both" | null;
   quote_include?: string[] | null;
+  posted_ip?: string | null;
+  completion_requested_at?: string | null;
+  completion_requested_by?: string | null;
+  completion_confirmed_at?: string | null;
+  completion_disputed_at?: string | null;
+  completion_auto_at?: string | null;
 };
 
 export type JobDocument = {

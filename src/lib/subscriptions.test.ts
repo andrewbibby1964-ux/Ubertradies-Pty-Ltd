@@ -12,7 +12,7 @@ import {
   monthlyPlan,
   planLimitedLocationMatch,
 } from "./subscription-plans.ts";
-import { subscriptionIsCurrentlyActive } from "./subscriptions.ts";
+import { planIdFromStripePrice, planIdFromStripeSubscription, subscriptionIsCurrentlyActive } from "./subscriptions.ts";
 import { verifyStripeSignature } from "./stripe.ts";
 
 const webhook = readFileSync(new URL("../app/api/stripe/webhook/route.ts", import.meta.url), "utf8");
@@ -89,6 +89,35 @@ describe("Monthly subscription plans", () => {
     assert.match(subscriptionLib, /A plan checkout is already starting/);
     assert.match(checkout, /previous plan checkout is still open/);
     assert.match(queries, /planLimitedLocationMatch/);
+    assert.match(subscriptionLib, /planIdFromStripePrice/);
+    assert.match(subscriptionLib, /subscription_downgrade/);
+    assert.match(webhook, /customer\.subscription\.updated/);
+  });
+
+  it("re-derives the plan from the Stripe price and ignores stale metadata", () => {
+    process.env.STRIPE_PRICE_STARTER = "price_starter";
+    process.env.STRIPE_PRICE_PRO = "price_pro";
+    process.env.STRIPE_PRICE_BUSINESS = "price_business";
+    assert.equal(
+      planIdFromStripePrice({
+        id: "sub_1",
+        status: "active",
+        customer: "cus_1",
+        metadata: { plan_id: "business" },
+        items: { data: [{ price: { id: "price_starter", unit_amount: 5390 } }] },
+      }),
+      "starter",
+    );
+    assert.equal(
+      planIdFromStripeSubscription({
+        id: "sub_1",
+        status: "active",
+        customer: "cus_1",
+        metadata: { plan_id: "business" },
+        items: { data: [{ price: { id: "price_unknown", unit_amount: 5390 } }] },
+      }),
+      "starter",
+    );
   });
 
   it("keeps monthly plans behind tradie sign-in and off public price pages", () => {
@@ -175,6 +204,46 @@ describe("Subscription credit grants", () => {
       amountPaid: 5390,
     });
     assert.equal(await getCreditBalance(user!.id), 28);
+
+    await applyLocalSubscriptionState({
+      userId: user!.id,
+      planId: "business",
+      status: "active",
+      stripeSubscriptionId: (await sqlOne<{ stripe_subscription_id: string }>(
+        `select stripe_subscription_id from tradie_subscriptions where user_id = $1`,
+        [user!.id],
+      ))!.stripe_subscription_id,
+      currentPeriodEnd: new Date(Date.now() + 7 * 86400000),
+    });
+    await grantLocalPaidInvoice({
+      userId: user!.id,
+      planId: "business",
+      invoiceId: `in_upgrade_${Date.now()}`,
+      billingReason: "subscription_update",
+      amountPaid: 21890,
+    });
+    assert.equal(await getCreditBalance(user!.id), 140);
+
+    await applyLocalSubscriptionState({
+      userId: user!.id,
+      planId: "starter",
+      status: "active",
+      stripeSubscriptionId: (await sqlOne<{ stripe_subscription_id: string }>(
+        `select stripe_subscription_id from tradie_subscriptions where user_id = $1`,
+        [user!.id],
+      ))!.stripe_subscription_id,
+      currentPeriodEnd: new Date(Date.now() + 7 * 86400000),
+    });
+    const afterDowngrade = await grantLocalPaidInvoice({
+      userId: user!.id,
+      planId: "starter",
+      invoiceId: `in_downgrade_${Date.now()}`,
+      billingReason: "subscription_update",
+      amountPaid: 0,
+    });
+    assert.equal(afterDowngrade?.plan_id, "starter");
+    assert.equal(Number(afterDowngrade?.period_credits_remaining) <= 28, true);
+    assert.equal((await getCreditBalance(user!.id)) <= 28, true);
 
     await applyLocalSubscriptionState({
       userId: user!.id,
