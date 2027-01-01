@@ -66,8 +66,8 @@ describe("Tradie pricing visibility", () => {
     assert.match(home, /TRAINING_SLUGS/);
     assert.match(home, /WIDER_PROVIDER_SLUGS/);
     assert.match(hero, /easyHeroTitle/);
-    assert.match(hero, /homeNeedTradieTitle/);
-    assert.match(hero, /homeImTradieTitle/);
+    assert.match(hero, /homeBrandName/);
+    assert.match(hero, /HomeQuickSearch/);
     assert.match(categoryCards, /cardCustomersTitle/);
     assert.match(categoryCards, /cardProfessionalsTitle/);
     assert.match(categoryCards, /cardEducatorsTitle/);
@@ -75,7 +75,7 @@ describe("Tradie pricing visibility", () => {
     assert.match(startingGate, /NEED_WORKERS/);
     assert.equal(
       en.easyHeroTitle,
-      "Find a Tradie. Get the Job Done. Find More Work.",
+      "Find a Tradie. Get the Job Done.",
     );
     assert.match(header, /homePage = pathname === "\/"/);
     assert.match(header, /<BrandMark prominent=\{homePage\} \/>/);

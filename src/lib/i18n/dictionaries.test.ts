@@ -82,7 +82,7 @@ describe("Full-site dictionaries", () => {
   it("keeps the two-sided homepage tagline in English", () => {
     assert.equal(
       en.easyHeroTitle,
-      "Find a Tradie. Get the Job Done. Find More Work.",
+      "Find a Tradie. Get the Job Done.",
     );
   });
 

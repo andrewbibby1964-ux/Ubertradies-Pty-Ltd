@@ -30,7 +30,7 @@ describe("SEO metadata helpers", () => {
     assert.match(layoutSource, /apple-touch-icon\.png/);
     assert.match(seoSource, /local and international marketplace/);
     assert.match(seoSource, /every city and region/);
-    assert.match(seoSource, /Find a Tradie\. Get the Job Done\. Find More Work/);
+    assert.match(seoSource, /Find a Tradie\. Get the Job Done/);
     assert.match(layoutSource, /HOME_DESCRIPTION/);
   });
 

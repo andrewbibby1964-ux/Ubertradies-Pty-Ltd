@@ -116,7 +116,7 @@ export const improvementsEn = {
   setupSkip: "Skip setup",
   setupLoadError: "Could not load setup.",
   setupSaveError: "Could not save this step.",
-  homeMarketplaceTagline: "One Marketplace. Every Skill. Every Trade. Everywhere.",
+  homeMarketplaceTagline: "The marketplace for trades, skills and professional services.",
   homeNeedJobKicker: "I need a job done",
   homeOfferServicesKicker: "I offer services",
   homeSearchTradeSkill: "Trade, skill or service",
@@ -242,6 +242,39 @@ export const improvementsEn = {
   afterPhoto: "After",
   recentWorkTitle: "Recent work",
   recentWorkLead: "Approved before and after photos from live provider listings.",
+  homeBrandName: "UBER TRADIES",
+  homeDirectSubline: "The marketplace for trades, skills and professional services.",
+  homeWhatDoYouNeed: "What do you need?",
+  homeSearchTradePlaceholder: "Search plumber, electrician, builder...",
+  homeSearchSuburbPlaceholder: "Enter your suburb or postcode",
+  homeFindATradie: "FIND A TRADIE",
+  homeRegisterBusiness: "REGISTER YOUR BUSINESS",
+  homePostJobsFree: "Customers can post jobs for free.",
+  homeRecruitTitle: "Register your business",
+  homeRecruitLead:
+    "List a lawful trade, skill, or professional service. Customers can find your listing and post jobs. Verification and extra profile details can wait until after you start.",
+  homeRecruitFounding: "Founding Tradies",
+  homeRecruitFoundingLead:
+    "Australian trade businesses that register while founding places remain can be recorded as Founding Tradies. Founding status is not a credit, discount, or verification badge.",
+  homeEmptyListings: "No listed providers in this area yet.",
+  homeLiveActivityTitle: "Recent marketplace activity",
+  homeLiveActivityLead:
+    "This list shows only genuine live activity. Sample and demo records are excluded. Job locations are shown at suburb or region level only.",
+  homeLiveBusinesses: "Recently registered businesses",
+  homeLiveOpenJobs: "Latest open job requests",
+  homeLiveCompletedJobs: "Recently completed jobs",
+  homeLiveReviews: "Latest reviews",
+  homeLivePrivacyNote: "Customer names, phone numbers, emails, and street addresses are not shown here.",
+  homeCheckProviderTitle: "How to check a provider",
+  homeCheckProviderLead:
+    "Uber Tradies can review documents a provider submits. That operator document check is not the same as official government verification.",
+  homeCheckOperatorTitle: "Operator document check",
+  homeCheckOperatorBody:
+    "Compliance Checked means an operator has reviewed documents the provider uploaded, such as an ABN, licence details, or insurance evidence. It does not mean every credential has been confirmed with a government register.",
+  homeCheckGovernmentTitle: "Official government verification",
+  homeCheckGovernmentBody:
+    "Licences, registrations, and insurance still need to be confirmed with the relevant authority for the job location. Use the official registers linked from the Safety page before work starts.",
+  homeCheckReadSafety: "Read the full Safety guide",
 } as const;
 
 export type ImprovementsMessageKey = keyof typeof improvementsEn;
