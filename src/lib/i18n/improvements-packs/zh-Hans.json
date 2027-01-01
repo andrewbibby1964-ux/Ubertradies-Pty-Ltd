@@ -128,7 +128,7 @@
   "growReputationTitle": "建立信誉",
   "growReputationBody": "只有在工作完成后才能留下评价。Uber Tradies 不发布虚构评价。",
   "growFeesTitle": "技工支付什么",
-  "growFeesBody": "回复线索会使用积分。技工可以按条付费，或选择无锁定期的月付方案。价格在登录后显示，不会出现在公开页面。",
+  "growFeesBody": "回复线索会使用积分。技工可以按条付费，或选择无锁定期的月付方案。当前价格见 Pricing 页面。结账仍需技工登录。",
   "growFeesSignIn": "登录后查看积分详情",
   "verificationPageTitle": "验证徽章的含义",
   "verificationPageLead": "徽章说明 Uber Tradies 检查了什么。它们不保证工作质量。",
