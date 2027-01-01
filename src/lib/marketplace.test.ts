@@ -120,6 +120,9 @@ describe("Worldwide launch", () => {
     assert.equal(currencyForRegion("Cardiff"), "GBP");
     assert.equal(currencyForRegion("Belfast"), "GBP");
     assert.equal(currencyForRegion("Glasgow", "United Kingdom"), "GBP");
+    assert.equal(currencyForRegion("Belfast", "United States"), "USD");
+    assert.equal(currencyForRegion("Sydney", "Canada"), "CAD");
+    assert.equal(currencyForRegion("Sydney", "Remote"), "AUD");
     assert.equal(currencyForRegion("Toronto"), "CAD");
     assert.equal(currencyForRegion("New York"), "USD");
     assert.equal(currencyForRegion("Singapore"), "SGD");

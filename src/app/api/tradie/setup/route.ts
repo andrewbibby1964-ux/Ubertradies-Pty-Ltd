@@ -35,25 +35,23 @@ export async function POST(request: Request) {
           )
         )?.id;
     if (!profileId) return jsonError("Could not save setup.", 500);
-    if (existing) {
-      await withTransaction(async (query) => {
-        const before = await lockCheckedDetails(query, profileId);
-        await query(`update tradie_profiles set business_name = $2, abn = coalesce($3, abn) where id = $1`, [
-          profileId,
-          businessName,
-          abn,
-        ]);
-        if (before) await clearStaleChecks(query, profileId, before);
-      });
-    }
-    await sql(`delete from tradie_trades where tradie_id = $1`, [profileId]);
-    await sql(`insert into tradie_trades (tradie_id, trade_slug) values ($1, $2)`, [profileId, trade]);
-    await sql(`delete from tradie_service_areas where tradie_id = $1`, [profileId]);
-    await sql(`insert into tradie_service_areas (tradie_id, region, suburb) values ($1, $2, $3)`, [
-      profileId,
-      region,
-      suburb,
-    ]);
+    await withTransaction(async (query) => {
+      const before = await lockCheckedDetails(query, profileId);
+      await query(`update tradie_profiles set business_name = $2, abn = coalesce($3, abn) where id = $1`, [
+        profileId,
+        businessName,
+        abn,
+      ]);
+      await query(`delete from tradie_trades where tradie_id = $1`, [profileId]);
+      await query(`insert into tradie_trades (tradie_id, trade_slug) values ($1, $2)`, [profileId, trade]);
+      await query(`delete from tradie_service_areas where tradie_id = $1`, [profileId]);
+      await query(`insert into tradie_service_areas (tradie_id, region, suburb) values ($1, $2, $3)`, [
+        profileId,
+        region,
+        suburb,
+      ]);
+      if (before) await clearStaleChecks(query, profileId, before);
+    });
     if (phone) {
       await sql(
         `update users

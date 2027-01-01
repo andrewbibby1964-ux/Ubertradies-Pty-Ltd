@@ -92,6 +92,7 @@
   "setupStep": "Bước {n} / {total}",
   "setupBusinessName": "Tên doanh nghiệp",
   "setupAbn": "ABN, nếu có",
+  "setupAbnHint": "Nhập ABN hoặc số đăng ký kinh doanh tại địa phương. Nếu không có cả hai, hãy nhập N/A.",
   "setupTrade": "Nghề",
   "setupSuburb": "Vùng ngoại ô",
   "setupRegion": "Khu vực phục vụ",

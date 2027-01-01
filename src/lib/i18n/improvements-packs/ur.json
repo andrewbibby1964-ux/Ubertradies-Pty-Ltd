@@ -92,6 +92,7 @@
   "setupStep": "مرحلہ {n} از {total}",
   "setupBusinessName": "کاروبار کا نام",
   "setupAbn": "ABN، جہاں لاگو ہو",
+  "setupAbnHint": "اپنا ABN یا مقامی کاروباری رجسٹریشن نمبر درج کریں۔ اگر دونوں میں سے کوئی نہیں ہے تو N/A لکھیں۔",
   "setupTrade": "ٹریڈ",
   "setupSuburb": "مضافات",
   "setupRegion": "سروس کا علاقہ",

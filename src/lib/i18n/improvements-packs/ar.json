@@ -92,6 +92,7 @@
   "setupStep": "الخطوة {n} من {total}",
   "setupBusinessName": "اسم النشاط",
   "setupAbn": "رقم ABN إن وُجد",
+  "setupAbnHint": "أدخل رقم ABN أو رقم تسجيل النشاط التجاري المحلي. إذا لم يكن لديك أي منهما، فأدخل N/A.",
   "setupTrade": "المهنة",
   "setupSuburb": "الضاحية",
   "setupRegion": "منطقة الخدمة",

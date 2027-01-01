@@ -92,6 +92,7 @@
   "setupStep": "ขั้นตอน {n} จาก {total}",
   "setupBusinessName": "ชื่อธุรกิจ",
   "setupAbn": "ABN หากมี",
+  "setupAbnHint": "กรอก ABN หรือเลขทะเบียนธุรกิจในพื้นที่ของคุณ หากไม่มีทั้งสองอย่าง ให้กรอก N/A",
   "setupTrade": "อาชีพ",
   "setupSuburb": "ชานเมือง",
   "setupRegion": "พื้นที่ให้บริการ",

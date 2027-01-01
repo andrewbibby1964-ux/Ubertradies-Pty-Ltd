@@ -68,6 +68,8 @@ describe("Verification, documents, profiles, and short tradie registration", () 
     assert.match(adminReview, /Uploaded evidence/);
     assert.doesNotMatch(adminReview, /useEffect/);
     assert.match(expiry, /status = 'failed'/);
+    assert.match(expiry, /order by docs\.expiry_date/);
+    assert.match(expiry, /date_trunc\('day', now\(\)\)/);
   });
 
   it("starts tradie registration with the short business details and keeps reviews for engaged customers", () => {

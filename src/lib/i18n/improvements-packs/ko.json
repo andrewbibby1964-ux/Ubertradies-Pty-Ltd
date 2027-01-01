@@ -92,6 +92,7 @@
   "setupStep": "{total}단계 중 {n}단계",
   "setupBusinessName": "사업체 이름",
   "setupAbn": "해당 시 ABN",
+  "setupAbnHint": "ABN 또는 현지 사업자 등록번호를 입력하세요. 둘 다 없으면 N/A를 입력하세요.",
   "setupTrade": "직종",
   "setupSuburb": "교외",
   "setupRegion": "서비스 지역",

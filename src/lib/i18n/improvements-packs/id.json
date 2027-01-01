@@ -92,6 +92,7 @@
   "setupStep": "Langkah {n} dari {total}",
   "setupBusinessName": "Nama bisnis",
   "setupAbn": "ABN, jika berlaku",
+  "setupAbnHint": "Masukkan ABN atau nomor pendaftaran usaha setempat. Jika tidak punya keduanya, masukkan N/A.",
   "setupTrade": "Keahlian",
   "setupSuburb": "Pinggiran kota",
   "setupRegion": "Area layanan",

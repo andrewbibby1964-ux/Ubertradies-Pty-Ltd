@@ -92,6 +92,7 @@
   "setupStep": "Hakbang {n} ng {total}",
   "setupBusinessName": "Pangalan ng negosyo",
   "setupAbn": "ABN, kung naaangkop",
+  "setupAbnHint": "Ilagay ang iyong ABN o lokal na numero ng rehistro ng negosyo. Kung wala ka ng alinman, ilagay ang N/A.",
   "setupTrade": "Trade",
   "setupSuburb": "Suburb",
   "setupRegion": "Lugar ng serbisyo",

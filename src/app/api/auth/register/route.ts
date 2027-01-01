@@ -115,10 +115,11 @@ export async function POST(request: Request) {
       );
       await query(`insert into tradie_trades (tradie_id, trade_slug) values ($1, $2)`, [profiles[0].id, trade]);
       if (region && isActiveRegion(region)) {
-        await query(`insert into tradie_service_areas (tradie_id, region, suburb) values ($1, $2, $3)`, [
+        await query(`insert into tradie_service_areas (tradie_id, region, suburb, country) values ($1, $2, $3, $4)`, [
           profiles[0].id,
           region,
           suburb,
+          country,
         ]);
       }
       return created;

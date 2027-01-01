@@ -92,6 +92,7 @@
   "setupStep": "ステップ {n} / {total}",
   "setupBusinessName": "事業名",
   "setupAbn": "該当する場合はABN",
+  "setupAbnHint": "ABNまたは現地の事業者登録番号を入力してください。どちらもない場合は「N/A」と入力してください。",
   "setupTrade": "職種",
   "setupSuburb": "郊外",
   "setupRegion": "対応エリア",

@@ -422,7 +422,7 @@ export default function TradieProfilePage() {
         <fieldset>
           <legend className="label mb-2">Featured service regions</legend>
           <div className="grid gap-2 sm:grid-cols-3">
-            {ACTIVE_REGIONS.map((region) => (
+            {[...new Set([...ACTIVE_REGIONS, ...(profile?.regions ?? [])])].map((region) => (
               <label key={region} className="flex items-center gap-2 text-sm">
                 <input type="checkbox" name="regions" value={region} defaultChecked={profile?.regions.includes(region)} />
                 {region}

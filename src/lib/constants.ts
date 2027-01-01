@@ -907,8 +907,15 @@ export function countryForRegion(region: string | null | undefined, country?: st
   return "";
 }
 
-export function currencyForRegion(region: string | null | undefined, country?: string | null): CurrencyCode {
+/** City names repeat across countries, so a market only counts when it is in the country that was given. */
+function marketInCountry(region: string | null | undefined, country?: string | null): Market | undefined {
   const market = marketForRegion(region ?? "");
+  const nation = normalizeCountry(country);
+  return market && isSupportedCountry(nation) && !isSpecialLocation(nation) && nation !== market.country ? undefined : market;
+}
+
+export function currencyForRegion(region: string | null | undefined, country?: string | null): CurrencyCode {
+  const market = marketInCountry(region, country);
   if (market) return market.currency;
   const nation = countryForRegion(region, country);
   if (nation) return currencyForCountry(nation);
@@ -916,7 +923,7 @@ export function currencyForRegion(region: string | null | undefined, country?: s
 }
 
 export function timezoneForRegion(region: string | null | undefined, country?: string | null): string {
-  const market = marketForRegion(region ?? "");
+  const market = marketInCountry(region, country);
   if (market) return market.timezone;
   return timezoneForCountry(countryForRegion(region, country) || country);
 }
@@ -939,7 +946,7 @@ export function stripeCurrencyForRegion(region: string | null | undefined): stri
 }
 
 export function localeForRegion(region: string | null | undefined, country?: string | null): string {
-  const market = marketForRegion(region ?? "");
+  const market = marketInCountry(region, country);
   if (market) return market.locale;
   return localeForCountry(countryForRegion(region, country) || country);
 }

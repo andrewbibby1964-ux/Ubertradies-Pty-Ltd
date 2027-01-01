@@ -26,7 +26,7 @@ async function reserveReminder(tradieId: string, kind: string, expiry: string, d
     await query(`select pg_advisory_xact_lock($1)`, [REMINDER_CAP_LOCK]);
     const counts = await query<{ n: string }>(
       `select count(*)::text as n from credential_expiry_reminders
-       where status in ('sent', 'reserved') and created_at >= now() - interval '1 day'`,
+       where status in ('sent', 'reserved') and created_at >= date_trunc('day', now())`,
     );
     if (Number(counts[0]?.n ?? 0) >= EMAIL_PER_DAY) return false;
     const inserted = await query<{ id: string }>(
@@ -64,7 +64,8 @@ export async function dispatchCredentialExpiryReminders(): Promise<{ sent: numbe
        and u.is_demo = false
        and u.email not ilike '%@ubertradies.example'
        and docs.expiry_date >= current_date
-       and docs.expiry_date <= current_date + 30`,
+       and docs.expiry_date <= current_date + 30
+     order by docs.expiry_date, p.id`,
   );
 
   let sent = 0;

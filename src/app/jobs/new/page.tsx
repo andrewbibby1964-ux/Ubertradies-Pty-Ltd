@@ -79,7 +79,7 @@ function NewJobForm() {
   const [deliveryEmail, setDeliveryEmail] = useState("");
   const [jobPhotos, setJobPhotos] = useState<File[]>([]);
   const [quoteInclude, setQuoteInclude] = useState<QuoteIncludeKey[]>([...DEFAULT_QUOTE_INCLUDE]);
-  const currency = currencyForRegion(region);
+  const currency = currencyForRegion(region, country);
   const resolvedKind = listingKindForTrade(trade, listingKind);
   const creditsRequired = demo ? 0 : jobPostCredits();
   const contractRule = buildingContractForJob({

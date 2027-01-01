@@ -92,6 +92,7 @@
   "setupStep": "Hatua {n} kati ya {total}",
   "setupBusinessName": "Jina la biashara",
   "setupAbn": "ABN, inapohusika",
+  "setupAbnHint": "Weka ABN yako au nambari ya usajili wa biashara ya eneo lako. Kama huna yoyote kati ya hizo, andika N/A.",
   "setupTrade": "Taaluma",
   "setupSuburb": "Kitongoji",
   "setupRegion": "Eneo la huduma",

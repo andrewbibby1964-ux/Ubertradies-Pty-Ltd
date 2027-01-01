@@ -66,12 +66,12 @@ export default async function QuoteFormPage({
         <p>
           Job: {job.title} · {job.suburb}, {job.region}
         </p>
-        <p className="text-2xl">{moneyForRegion(quote.price, job.region)}</p>
+        <p className="text-2xl">{moneyForRegion(quote.price, job.region, job.country)}</p>
         <p className="muted">{quote.timeframe}</p>
         {formatQuoteDate(quote.available_on) ? <p>Available from {formatQuoteDate(quote.available_on)}</p> : null}
         {quote.extra_fees != null && quote.extra_fees !== "" ? (
           <p>
-            Extra fees: {moneyForRegion(quote.extra_fees, job.region)}
+            Extra fees: {moneyForRegion(quote.extra_fees, job.region, job.country)}
             {quote.extra_fees_note ? ` · ${quote.extra_fees_note}` : ""}
           </p>
         ) : null}
@@ -88,7 +88,7 @@ export default async function QuoteFormPage({
           {(quote.line_items || []).map((item) => (
             <li key={item.label} className="flex justify-between gap-3">
               <span>{item.label}</span>
-              <span>{moneyForRegion(item.amount, job.region)}</span>
+              <span>{moneyForRegion(item.amount, job.region, job.country)}</span>
             </li>
           ))}
         </ul>
@@ -105,7 +105,7 @@ export default async function QuoteFormPage({
                     {stage.label}
                     {stage.due ? ` · ${stage.due}` : ""}
                   </span>
-                  <span>{moneyForRegion(stage.amount, job.region)}</span>
+                  <span>{moneyForRegion(stage.amount, job.region, job.country)}</span>
                 </li>
               ))}
             </ul>

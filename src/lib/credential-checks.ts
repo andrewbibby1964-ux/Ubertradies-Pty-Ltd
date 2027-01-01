@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
+import { marketForRegion } from "./constants";
 import { isNotApplicable } from "./credentials";
 import type { sql } from "./db";
+import { normalizeCountry } from "./geo";
 
 /** The details an operator looks at before marking a check as done. */
 export type CheckedDetails = {
@@ -13,7 +15,12 @@ export type CheckedDetails = {
   public_liability_insurer: string | null;
   public_liability_policy: string | null;
   public_liability_expiry: string | null;
+  trades: string[];
+  places: string[];
 };
+
+type DetailRow = Omit<CheckedDetails, "trades" | "places"> & { id: string };
+type DetailField = Exclude<keyof CheckedDetails, "trades" | "places">;
 
 const CHECKED_COLUMNS = `business_name, legal_name, abn, licence_number, licence_type,
   licence_expiry::text as licence_expiry, public_liability_insurer, public_liability_policy,
@@ -27,8 +34,22 @@ function detail(value: string | null): string {
   return isNotApplicable(text) ? "" : text;
 }
 
-function changed(before: CheckedDetails, after: CheckedDetails, keys: (keyof CheckedDetails)[]): boolean {
+function changed(before: CheckedDetails, after: CheckedDetails, keys: DetailField[]): boolean {
   return keys.some((key) => detail(before[key]) !== detail(after[key]));
+}
+
+/** Where a licence has to hold: the state inside Australia, and the place itself elsewhere. */
+export function licencePlace(region: string, country: string | null): string {
+  const nation = normalizeCountry(country) || (country ?? "");
+  const market = marketForRegion(region);
+  if (market?.state && (!nation || nation === market.country)) return `${market.state}, ${market.country}`;
+  const home = nation || market?.country || "";
+  return !home || home === region ? region : `${region}, ${home}`;
+}
+
+/** Dropping a trade or place leaves the rest covered. Adding one asks for a licence nobody has looked at. */
+function widened(before: string[], after: string[]): boolean {
+  return after.some((item) => !before.includes(item));
 }
 
 /** A check only covers the details it was made against, so changing them, or whose they are, ends it. */
@@ -36,7 +57,11 @@ export function staleChecks(before: CheckedDetails, after: CheckedDetails): Stal
   const holder = changed(before, after, ["business_name", "legal_name"]);
   return {
     abn: holder || changed(before, after, ["abn"]),
-    licence: holder || changed(before, after, ["licence_number", "licence_type", "licence_expiry"]),
+    licence:
+      holder ||
+      changed(before, after, ["licence_number", "licence_type", "licence_expiry"]) ||
+      widened(before.trades, after.trades) ||
+      widened(before.places, after.places),
     insurance:
       holder ||
       changed(before, after, ["public_liability_insurer", "public_liability_policy", "public_liability_expiry"]),
@@ -44,13 +69,38 @@ export function staleChecks(before: CheckedDetails, after: CheckedDetails): Stal
   };
 }
 
-/** Lock the profile until the transaction ends, so an operator check cannot land on details that are changing. */
+async function withScope(query: typeof sql, rows: DetailRow[]): Promise<Map<string, CheckedDetails>> {
+  const ids = [rows.map((row) => row.id)];
+  const trades = await query<{ tradie_id: string; trade_slug: string }>(
+    `select tradie_id, trade_slug from tradie_trades where tradie_id = any($1::uuid[])`,
+    ids,
+  );
+  const areas = await query<{ tradie_id: string; region: string; country: string | null }>(
+    `select a.tradie_id, a.region, coalesce(a.country, p.country) as country
+     from tradie_service_areas a join tradie_profiles p on p.id = a.tradie_id
+     where a.tradie_id = any($1::uuid[])`,
+    ids,
+  );
+  return new Map(
+    rows.map(({ id, ...details }) => {
+      const own = trades.filter((row) => row.tradie_id === id).map((row) => row.trade_slug);
+      const places = areas.filter((row) => row.tradie_id === id).map((row) => licencePlace(row.region, row.country));
+      return [id, { ...details, trades: [...new Set(own)].sort(), places: [...new Set(places)].sort() }];
+    }),
+  );
+}
+
+/**
+ * Lock the profile until the transaction ends, so an operator check cannot land on details that are changing.
+ * Anything that adds trades or service areas has to hold this lock too.
+ */
 export async function lockCheckedDetails(query: typeof sql, tradieId: string): Promise<CheckedDetails | null> {
-  const rows = await query<CheckedDetails>(
-    `select ${CHECKED_COLUMNS} from tradie_profiles where id = $1 for update`,
+  const rows = await query<DetailRow>(
+    `select id, ${CHECKED_COLUMNS} from tradie_profiles where id = $1 for update`,
     [tradieId],
   );
-  return rows[0] ?? null;
+  // The trades and areas are read after the lock is held, so they include what its last holder saved.
+  return (await withScope(query, rows)).get(tradieId) ?? null;
 }
 
 export type CheckedDocument = { id: string; kind: string; file_name: string; expiry_date: string | null };
@@ -64,9 +114,9 @@ export function reviewVersion(details: CheckedDetails, documents: Pick<CheckedDo
 
 export type Review = { details: CheckedDetails; documents: CheckedDocument[]; version: string };
 
-/** What the operator reviews, by provider id, in two queries however many providers are listed. */
+/** What the operator reviews, by provider id, in a fixed number of queries however many providers are listed. */
 export async function loadReviews(query: typeof sql, tradieIds: string[]): Promise<Record<string, Review>> {
-  const rows = await query<CheckedDetails & { id: string }>(
+  const rows = await query<DetailRow>(
     `select id, ${CHECKED_COLUMNS} from tradie_profiles where id = any($1::uuid[])`,
     [tradieIds],
   );
@@ -76,7 +126,7 @@ export async function loadReviews(query: typeof sql, tradieIds: string[]): Promi
     [tradieIds],
   );
   return Object.fromEntries(
-    rows.map(({ id, ...details }) => {
+    [...(await withScope(query, rows))].map(([id, details]) => {
       const own = documents.filter((document) => document.tradie_id === id);
       return [id, { details, documents: own, version: reviewVersion(details, own) }];
     }),

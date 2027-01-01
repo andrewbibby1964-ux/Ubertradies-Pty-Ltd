@@ -92,6 +92,7 @@
   "setupStep": "Schritt {n} von {total}",
   "setupBusinessName": "Betriebsname",
   "setupAbn": "ABN, falls zutreffend",
+  "setupAbnHint": "Geben Sie Ihre ABN oder örtliche Handelsregisternummer ein. Wenn Sie keine von beiden haben, geben Sie N/A ein.",
   "setupTrade": "Gewerk",
   "setupSuburb": "Vorort",
   "setupRegion": "Einsatzgebiet",

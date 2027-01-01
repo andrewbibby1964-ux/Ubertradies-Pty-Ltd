@@ -68,7 +68,7 @@ export default async function JobDocumentPage({
             <p>
               Job: {job.title} · {job.suburb}, {job.region}
             </p>
-            <p className="text-2xl">{moneyForRegion(document.amount, job.region)}</p>
+            <p className="text-2xl">{moneyForRegion(document.amount, job.region, job.country)}</p>
             {details.timeframe ? <p className="muted">{details.timeframe}</p> : null}
             {details.workDescription ? <p className="leading-7">{details.workDescription}</p> : null}
             {details.ruleSummary ? <p className="leading-7">{details.ruleSummary}</p> : null}
@@ -112,7 +112,7 @@ export default async function JobDocumentPage({
             <p>
               Job: {job.title} · {job.suburb}, {job.region}
             </p>
-            <p className="text-2xl">{moneyForRegion(document.amount, job.region)}</p>
+            <p className="text-2xl">{moneyForRegion(document.amount, job.region, job.country)}</p>
           </>
         )}
         {document.stages.length > 0 ? (
@@ -123,7 +123,7 @@ export default async function JobDocumentPage({
                   {stage.label}
                   {stage.due ? ` · ${stage.due}` : ""}
                 </span>
-                <span>{moneyForRegion(stage.amount, job.region)}</span>
+                <span>{moneyForRegion(stage.amount, job.region, job.country)}</span>
               </li>
             ))}
           </ul>

@@ -92,6 +92,7 @@
   "setupStep": "Passo {n} di {total}",
   "setupBusinessName": "Nome dell’attività",
   "setupAbn": "ABN, se applicabile",
+  "setupAbnHint": "Inserisci il tuo ABN o il numero di registrazione locale dell’attività. Se non hai nessuno dei due, inserisci N/A.",
   "setupTrade": "Mestiere",
   "setupSuburb": "Sobborgo",
   "setupRegion": "Area di servizio",

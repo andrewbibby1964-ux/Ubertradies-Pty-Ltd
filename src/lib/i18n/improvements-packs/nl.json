@@ -92,6 +92,7 @@
   "setupStep": "Stap {n} van {total}",
   "setupBusinessName": "Bedrijfsnaam",
   "setupAbn": "ABN, indien van toepassing",
+  "setupAbnHint": "Vul je ABN of lokale bedrijfsregistratienummer in. Heb je geen van beide, vul dan N/A in.",
   "setupTrade": "Vak",
   "setupSuburb": "Voorstad",
   "setupRegion": "Werkgebied",

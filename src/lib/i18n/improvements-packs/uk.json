@@ -92,6 +92,7 @@
   "setupStep": "Крок {n} з {total}",
   "setupBusinessName": "Назва бізнесу",
   "setupAbn": "ABN, якщо застосовно",
+  "setupAbnHint": "Вкажіть ABN або місцевий реєстраційний номер компанії. Якщо у вас немає жодного з них, введіть N/A.",
   "setupTrade": "Фах",
   "setupSuburb": "Передмістя",
   "setupRegion": "Зона обслуговування",

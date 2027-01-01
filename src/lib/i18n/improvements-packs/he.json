@@ -92,6 +92,7 @@
   "setupStep": "שלב {n} מתוך {total}",
   "setupBusinessName": "שם העסק",
   "setupAbn": "ABN, אם רלוונטי",
+  "setupAbnHint": "הזינו ABN או מספר רישום עסק מקומי. אם אין לכם אף אחד מהם, הזינו N/A.",
   "setupTrade": "מקצוע",
   "setupSuburb": "פרבר",
   "setupRegion": "אזור שירות",

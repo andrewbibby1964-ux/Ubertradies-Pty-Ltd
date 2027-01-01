@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, it } from "node:test";
-import { reviewVersion, staleChecks, type CheckedDetails } from "./credential-checks.ts";
+import { licencePlace, reviewVersion, staleChecks, type CheckedDetails } from "./credential-checks.ts";
 import { contentDisposition } from "./tradie-documents.ts";
 
 const details: CheckedDetails = {
@@ -14,6 +14,8 @@ const details: CheckedDetails = {
   public_liability_insurer: "Insurer",
   public_liability_policy: "PL-1",
   public_liability_expiry: "2027-06-01",
+  trades: ["plumbing"],
+  places: ["NSW, Australia"],
 };
 const none = { abn: false, licence: false, insurance: false, identity: false };
 
@@ -39,6 +41,18 @@ describe("Checks end when the details behind them change", () => {
     assert.deepEqual(staleChecks(details, { ...details, legal_name: "Someone Else" }), all);
   });
 
+  it("ends the licence check when a trade or place is added, and keeps it when one is dropped", () => {
+    const wider = { ...none, licence: true };
+    assert.deepEqual(staleChecks(details, { ...details, trades: ["electrical", "plumbing"] }), wider);
+    assert.deepEqual(staleChecks(details, { ...details, trades: ["electrical"] }), wider);
+    assert.deepEqual(staleChecks(details, { ...details, places: ["NSW, Australia", "VIC, Australia"] }), wider);
+    assert.deepEqual(staleChecks({ ...details, trades: ["electrical", "plumbing"] }, details), none);
+    assert.equal(licencePlace("Sydney", "Australia"), licencePlace("Newcastle", null));
+    assert.notEqual(licencePlace("Sydney", "Australia"), licencePlace("Melbourne", "Australia"));
+    assert.equal(licencePlace("Belfast", "United States"), "Belfast, United States");
+    assert.equal(licencePlace("Kenya", "Kenya"), "Kenya");
+  });
+
   it("ties an operator check to the details and evidence that were shown", () => {
     const version = reviewVersion(details, [{ id: "a" }, { id: "b" }]);
     assert.equal(reviewVersion({ ...details }, [{ id: "b" }, { id: "a" }]), version);
@@ -54,6 +68,7 @@ describe("Checks end when the details behind them change", () => {
     assert.match(queries, /d\.review_status = 'checked'/);
     assert.match(queries, /evidenceCurrent\("licence"\)\}\) as licence_checked/);
     assert.match(queries, /evidenceCurrent\("insurance"\)\}\) as insurance_checked/);
+    assert.match(queries, /evidenceCurrent\("identity"\)\}\) as identity_checked/);
   });
 
   it("does not mark existing details as checked without a review", () => {

@@ -105,6 +105,7 @@ export const improvementsEn = {
   setupStep: "Step {n} of {total}",
   setupBusinessName: "Business name",
   setupAbn: "ABN, where applicable",
+  setupAbnHint: "Enter your ABN or local business registration number. If you have neither, enter N/A.",
   setupTrade: "Trade",
   setupSuburb: "Suburb",
   setupRegion: "Service area",

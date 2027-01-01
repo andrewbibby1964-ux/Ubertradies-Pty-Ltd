@@ -54,7 +54,7 @@ export async function PUT(request: Request) {
     const extraCountry = normalizeCountry(typeof body.country === "string" ? body.country : "");
     const extraCity = typeof body.city === "string" ? body.city.trim().slice(0, 80) : "";
     if (extraCountry && extraCity && !regions.includes(extraCity)) regions.push(extraCity);
-    if (extraCountry && !extraCity && !regions.includes(extraCountry)) regions.push(extraCountry);
+    if (extraCountry && regions.length === 0) regions.push(extraCountry);
     const languages = Array.isArray(body.languages)
       ? [...new Set(body.languages.filter((item): item is string => typeof item === "string" && item.trim().length > 0))].slice(
           0,
@@ -417,7 +417,6 @@ export async function PUT(request: Request) {
         parseExpiryDate(body.licenceExpiry),
         parseExpiryDate(body.qualificationExpiry),
       ]);
-      if (before) await clearStaleChecks(query, tradieId, before);
       await query("delete from tradie_trades where tradie_id = $1", [tradieId]);
       for (const trade of trades) {
         await query("insert into tradie_trades (tradie_id, trade_slug) values ($1, $2)", [tradieId, trade]);
@@ -431,6 +430,8 @@ export async function PUT(request: Request) {
           workModes[0] ?? null,
         ]);
       }
+      // After the trades and areas, because a licence check covers only the ones it was made for.
+      if (before) await clearStaleChecks(query, tradieId, before);
       return tradieId;
     });
 

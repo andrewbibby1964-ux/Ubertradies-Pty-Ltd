@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { VERIFICATION_STATUSES } from "@/lib/constants";
+import { tradeName, VERIFICATION_STATUSES } from "@/lib/constants";
 import type { CheckedDetails, Review } from "@/lib/credential-checks";
 import type { TradieCard } from "@/lib/types";
 import { SampleBadge, VerificationBadge } from "./Badges";
@@ -13,6 +13,8 @@ function reviewLines(details: CheckedDetails): string[] {
     line("Business and legal name", details.business_name, details.legal_name),
     line("ABN", details.abn),
     line("Licence", details.licence_type, details.licence_number, details.licence_expiry),
+    line("Trades", ...details.trades.map(tradeName)),
+    line("Works in", ...details.places),
     line(
       "Insurance",
       details.public_liability_insurer,

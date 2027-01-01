@@ -92,6 +92,7 @@
   "setupStep": "Étape {n} sur {total}",
   "setupBusinessName": "Nom de l’entreprise",
   "setupAbn": "ABN, le cas échéant",
+  "setupAbnHint": "Saisissez votre ABN ou votre numéro d’immatriculation local. Si vous n’avez ni l’un ni l’autre, saisissez N/A.",
   "setupTrade": "Métier",
   "setupSuburb": "Banlieue",
   "setupRegion": "Zone d’intervention",

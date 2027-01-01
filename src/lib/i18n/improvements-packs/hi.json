@@ -92,6 +92,7 @@
   "setupStep": "चरण {n} / {total}",
   "setupBusinessName": "व्यवसाय का नाम",
   "setupAbn": "ABN, जहाँ लागू हो",
+  "setupAbnHint": "अपना ABN या स्थानीय व्यवसाय पंजीकरण संख्या दर्ज करें। अगर दोनों में से कोई नहीं है, तो N/A लिखें।",
   "setupTrade": "ट्रेड",
   "setupSuburb": "उपनगर",
   "setupRegion": "सेवा क्षेत्र",

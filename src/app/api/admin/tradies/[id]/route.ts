@@ -26,10 +26,20 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
       status === "Compliance Checked" ||
       [body.abnChecked, body.licenceChecked, body.insuranceChecked, body.identityChecked].includes(true);
 
-    const saved = await withTransaction(async (query) => {
+    const problem = await withTransaction(async (query) => {
       // The lock holds the details still while they are compared with the ones the operator was shown.
-      if (!(await lockCheckedDetails(query, id))) return false;
-      if (approves && (await loadReview(query, id))?.version !== body.reviewVersion) return false;
+      if (!(await lockCheckedDetails(query, id))) return "changed";
+      if (approves) {
+        const review = await loadReview(query, id);
+        if (review?.version !== body.reviewVersion) return "changed";
+        // An ABN or licence number can be looked up in a public register. These two rest only on a document.
+        for (const [kind, value] of [
+          ["insurance", body.insuranceChecked],
+          ["identity", body.identityChecked],
+        ] as const) {
+          if (value === true && !review?.documents.some((document) => document.kind === kind)) return kind;
+        }
+      }
       await query(
         `update tradie_profiles
          set verification_status = coalesce($2, verification_status), listing_status = coalesce($3, listing_status),
@@ -58,9 +68,12 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
       ] as const) {
         if (value !== null) await markEvidence(query, id, kind, value ? "checked" : "submitted");
       }
-      return true;
+      return null;
     });
-    if (!saved) {
+    if (problem === "insurance" || problem === "identity") {
+      return jsonError(`No ${problem} document has been uploaded, so this check cannot be marked as done.`);
+    }
+    if (problem) {
       return jsonError("This provider's details or evidence changed. Reload the page and review them again.", 409);
     }
     return jsonOk({ profile: await getTradieById(id, true, true) });

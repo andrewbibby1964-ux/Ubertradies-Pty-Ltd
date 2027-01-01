@@ -92,6 +92,7 @@
   "setupStep": "Adım {n} / {total}",
   "setupBusinessName": "İşletme adı",
   "setupAbn": "Varsa ABN",
+  "setupAbnHint": "ABN'nizi veya yerel işletme kayıt numaranızı girin. İkisi de yoksa N/A yazın.",
   "setupTrade": "Meslek",
   "setupSuburb": "Semt",
   "setupRegion": "Hizmet alanı",

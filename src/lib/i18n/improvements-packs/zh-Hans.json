@@ -92,6 +92,7 @@
   "setupStep": "第 {n} 步，共 {total} 步",
   "setupBusinessName": "业务名称",
   "setupAbn": "ABN（如适用）",
+  "setupAbnHint": "请输入您的 ABN 或当地商业登记号码。如果两者都没有，请输入 N/A。",
   "setupTrade": "工种",
   "setupSuburb": "郊区",
   "setupRegion": "服务区域",

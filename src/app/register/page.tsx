@@ -164,7 +164,10 @@ function RegisterForm() {
             </label>
             <label className="field">
               <span>{t("setupAbn")}</span>
-              <input className="input tap-target" name="abn" required />
+              <input className="input tap-target" name="abn" required aria-describedby="abn-hint" />
+              <span id="abn-hint" className="muted text-sm font-normal">
+                {t("setupAbnHint")}
+              </span>
             </label>
             <label className="field">
               <span>{t("setupTrade")}</span>
