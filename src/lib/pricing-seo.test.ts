@@ -32,6 +32,9 @@ describe("Public pricing, SEO, international, admin metrics, and smoke coverage"
     assert.equal(YEARLY_LEAD_PACKS[0].amountExGst, 30);
     assert.equal(ADVERTISING_PLAN.amountExGst, 1200);
     assert.equal(MONTHLY_PLANS[0].amountExGst, 49);
+    assert.doesNotMatch(pricing, /MONTHLY_PLANS/);
+    assert.doesNotMatch(pricing, />Monthly plans</);
+    assert.match(pricing, /closed to new purchases/);
     assert.equal(CREDIT_PACKS.find((pack) => pack.id === "lead")?.amount, 10);
   });
 
