@@ -115,6 +115,9 @@ describe("Dennis Cue assistant", () => {
     assert.ok(licensedListing.listing);
     const insuranceListing = answerSecretary("I'm an insurance broker in Newcastle. Help me write my listing");
     assert.ok(insuranceListing.listing);
+    const ndisListing = answerSecretary("I'm an NDIS plan manager in Newcastle. Help me write my listing");
+    assert.ok(ndisListing.listing);
+    assert.equal(ndisListing.kind, "listing");
   });
 
   it("uses the contact page details and refuses secrets", () => {

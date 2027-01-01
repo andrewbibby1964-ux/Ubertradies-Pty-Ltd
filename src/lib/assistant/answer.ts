@@ -199,6 +199,12 @@ export function answerAssistant(question: string, history: ChatTurn[] = []): Sec
     return pageAnswer("upon", "Here is what the UPON page says.");
   }
 
+  const conversation = conversationText(raw, history);
+  if (looksLikeProviderListing(raw) || looksLikeProviderListing(conversation)) {
+    const listing = listingFromConversation(conversation);
+    if (listing) return listing;
+  }
+
   if (isPriceQuestion(raw) || /(quote on a job|how many credits)/.test(text)) {
     const pricing = getSitePage("pricing");
     const tradieTier = FEE_TIERS.find((tier) => tier.id === "tradie");
@@ -221,12 +227,6 @@ export function answerAssistant(question: string, history: ChatTurn[] = []): Sec
       links: [{ href: "/pricing", label: "Pricing" }],
       kind: "qa",
     };
-  }
-
-  const conversation = conversationText(raw, history);
-  if (looksLikeProviderListing(raw) || looksLikeProviderListing(conversation)) {
-    const listing = listingFromConversation(conversation);
-    if (listing) return listing;
   }
 
   if (/(privacy)/.test(text)) return pageAnswer("privacy", "Here is what the Privacy page says.");
