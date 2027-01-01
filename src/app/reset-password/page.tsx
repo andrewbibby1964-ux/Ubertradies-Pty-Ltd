@@ -1,15 +1,40 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { useI18n } from "@/components/I18nProvider";
 import { authApiErrorMessage, readAuthApiResponse } from "@/lib/auth-response";
+import { forgetStoredToken, RESET_TOKEN_KEY } from "@/lib/reset-token";
 
 export default function ResetPasswordPage() {
   const { t } = useI18n();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
+  const token = useRef("");
+
+  // Takes the token out of the address at once, so it never stays in the browser history for later pages to read.
+  // This tab keeps it until it is used or the person leaves the page, so a refresh does not lose it.
+  useEffect(() => {
+    function takeToken() {
+      const fromLink = new URLSearchParams(window.location.hash.slice(1)).get("token");
+      try {
+        token.current = fromLink || token.current || window.sessionStorage.getItem(RESET_TOKEN_KEY) || "";
+        if (token.current) window.sessionStorage.setItem(RESET_TOKEN_KEY, token.current);
+      } catch {
+        token.current = fromLink || token.current;
+      }
+      if (fromLink) window.history.replaceState(null, "", window.location.pathname);
+    }
+    // Waits for the router to start, so that it also forgets the address with the token.
+    const timer = window.setTimeout(takeToken, 0);
+    window.addEventListener("hashchange", takeToken);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("hashchange", takeToken);
+      forgetStoredToken();
+    };
+  }, []);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -21,17 +46,16 @@ export default function ResetPasswordPage() {
       return;
     }
     setBusy(true);
-    // The token stays in the address until it is used, so refreshing the page does not lose it.
-    const token = new URLSearchParams(window.location.hash.slice(1)).get("token") ?? "";
     try {
       const res = await fetch("/api/auth/reset-password", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ token, password: form.get("password") }),
+        body: JSON.stringify({ token: token.current, password: form.get("password") }),
       });
       const data = await readAuthApiResponse(res);
-      if (res.ok) {
-        window.history.replaceState(null, "", window.location.pathname);
+      if (res.ok && data.ok === true) {
+        token.current = "";
+        forgetStoredToken();
         setDone(true);
       } else setError(authApiErrorMessage(res, data, "Could not save the new password. Try again."));
     } catch {
