@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { CURRENT_STATUS, licencePlace, reviewVersion, staleChecks, STANDING_CHECKS, type CheckedDetails } from "./credential-checks.ts";
+import { MARKETS } from "./constants.ts";
+import { isSpecialLocation } from "./geo.ts";
 import { isMistypedAbn } from "./legal-identity.ts";
 import { contentDisposition } from "./tradie-documents.ts";
 
@@ -69,6 +71,7 @@ describe("Checks end when the details behind them change", () => {
     const all = { abn: true, licence: true, insurance: true, identity: true, other: false };
     assert.deepEqual(staleChecks(details, { ...details, business_name: "Someone Else" }), all);
     assert.deepEqual(staleChecks(details, { ...details, legal_name: "Someone Else" }), all);
+    assert.deepEqual(staleChecks({ ...details, legal_name: "Na" }, { ...details, legal_name: "N/A" }), all);
   });
 
   it("ends the licence check when a trade or place is added, and keeps it when one is dropped", () => {
@@ -118,7 +121,31 @@ describe("Checks end when the details behind them change", () => {
     }
   });
 
-  it("shows Compliance Checked only while at least one check stands", () => {
+  it("refuses a check that would not stand, whichever one is asked for", () => {
+    const route = readFileSync(new URL("../app/api/admin/tradies/[id]/route.ts", import.meta.url), "utf8");
+    for (const kind of ["licence", "insurance", "identity"]) {
+      assert.ok(route.includes(`body.${kind}Checked === true && !saved?.${kind}`), kind);
+    }
+  });
+
+  it("writes down the country that older areas in a listed city were already shown with", () => {
+    const migration = readFileSync(new URL("../../migrations/059_service_area_countries.sql", import.meta.url), "utf8");
+    const pairs = [...migration.matchAll(/\('([^']+)', '([^']+)'\)/g)].map(([, region, country]) => `${region}, ${country}`);
+    const added = ["Glasgow", "Edinburgh", "Cardiff", "Belfast"];
+    const listed = MARKETS.filter((market) => !isSpecialLocation(market.region) && !added.includes(market.region)).map(
+      (market) => `${market.region}, ${market.country}`,
+    );
+    assert.deepEqual(pairs.sort(), listed.sort());
+  });
+
+  it("limits how many reminder emails one run attempts, and frees interrupted ones", () => {
+    const expiry = readFileSync(new URL("./credential-expiry.ts", import.meta.url), "utf8");
+    assert.match(expiry, /if \(attempts >= EMAIL_PER_DAY\) break;/);
+    assert.match(expiry, /status = 'reserved' and created_at >= now\(\) - interval '1 hour'/);
+  });
+
+  it("shows Compliance Checked only while a check made against a document stands", () => {
+    assert.doesNotMatch(CURRENT_STATUS, /abn_checked/);
     for (const check of Object.values(STANDING_CHECKS)) assert.ok(CURRENT_STATUS.includes(check));
     for (const file of ["./queries.ts", "./job-alerts.ts", "./briefing.ts", "../app/api/admin/metrics/route.ts"]) {
       const source = readFileSync(new URL(file, import.meta.url), "utf8");

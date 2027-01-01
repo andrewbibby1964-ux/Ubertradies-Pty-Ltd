@@ -32,8 +32,6 @@ function reviewLines(details: CheckedDetails): string[] {
 export function AdminTradieReview({ tradies, reviews }: { tradies: TradieCard[]; reviews: Record<string, Review> }) {
   const [rows, setRows] = useState(tradies);
   const [message, setMessage] = useState("");
-  // A refused change remounts the form, so it shows what is saved.
-  const [refusals, setRefusals] = useState(0);
 
   async function update(id: string, patch: Record<string, string | boolean>) {
     const res = await fetch(`/api/admin/tradies/${id}`, {
@@ -44,7 +42,6 @@ export function AdminTradieReview({ tradies, reviews }: { tradies: TradieCard[];
     const data = await res.json();
     if (!res.ok) {
       setMessage(data.error || "Update failed");
-      setRefusals((count) => count + 1);
       return;
     }
     setRows((current) => current.map((row) => (row.id === id ? { ...row, ...data.profile } : row)));
@@ -55,7 +52,7 @@ export function AdminTradieReview({ tradies, reviews }: { tradies: TradieCard[];
     <div className="grid gap-4 mt-6">
       {message ? <p className="text-sm text-[var(--forest)]">{message}</p> : null}
       {rows.map((tradie) => (
-        <article key={`${tradie.id}-${refusals}`} className="card p-5">
+        <article key={tradie.id} className="card p-5">
           <div className="flex flex-wrap gap-2">
             <SampleBadge show={tradie.is_sample} />
             <VerificationBadge status={tradie.verification_status} />
@@ -64,12 +61,13 @@ export function AdminTradieReview({ tradies, reviews }: { tradies: TradieCard[];
           </div>
           <h2 className="text-xl mt-2">{tradie.business_name}</h2>
           <p className="muted text-sm mt-1">{tradie.regions.join(" · ")}</p>
+          {/* Each choice shows what is saved, so a refused or knock-on change is visible straight away. */}
           <div className="mt-4 grid gap-3 md:grid-cols-3">
             <label className="field">
               <span>Verification status</span>
               <select
                 className="input"
-                defaultValue={tradie.verification_status}
+                value={tradie.verification_status}
                 onChange={(event) => update(tradie.id, { verificationStatus: event.target.value })}
               >
                 {VERIFICATION_STATUSES.map((status) => (
@@ -83,7 +81,7 @@ export function AdminTradieReview({ tradies, reviews }: { tradies: TradieCard[];
               <span>ABN checked</span>
               <select
                 className="input"
-                defaultValue={tradie.abn_checked ? "yes" : "no"}
+                value={tradie.abn_checked ? "yes" : "no"}
                 onChange={(event) => update(tradie.id, { abnChecked: event.target.value === "yes" })}
               >
                 <option value="no">Not checked</option>
@@ -94,7 +92,7 @@ export function AdminTradieReview({ tradies, reviews }: { tradies: TradieCard[];
               <span>Licence checked</span>
               <select
                 className="input"
-                defaultValue={tradie.licence_checked ? "yes" : "no"}
+                value={tradie.licence_checked ? "yes" : "no"}
                 onChange={(event) => update(tradie.id, { licenceChecked: event.target.value === "yes" })}
               >
                 <option value="no">Not checked</option>
@@ -105,7 +103,7 @@ export function AdminTradieReview({ tradies, reviews }: { tradies: TradieCard[];
               <span>Insurance evidence checked</span>
               <select
                 className="input"
-                defaultValue={tradie.insurance_checked ? "yes" : "no"}
+                value={tradie.insurance_checked ? "yes" : "no"}
                 onChange={(event) => update(tradie.id, { insuranceChecked: event.target.value === "yes" })}
               >
                 <option value="no">Not checked</option>
@@ -116,7 +114,7 @@ export function AdminTradieReview({ tradies, reviews }: { tradies: TradieCard[];
               <span>Identity checked</span>
               <select
                 className="input"
-                defaultValue={tradie.identity_checked ? "yes" : "no"}
+                value={tradie.identity_checked ? "yes" : "no"}
                 onChange={(event) => update(tradie.id, { identityChecked: event.target.value === "yes" })}
               >
                 <option value="no">Not checked</option>
@@ -152,7 +150,7 @@ export function AdminTradieReview({ tradies, reviews }: { tradies: TradieCard[];
               <span>Listing</span>
               <select
                 className="input"
-                defaultValue={tradie.listing_status}
+                value={tradie.listing_status}
                 onChange={(event) => update(tradie.id, { listingStatus: event.target.value })}
               >
                 <option value="active">Active</option>

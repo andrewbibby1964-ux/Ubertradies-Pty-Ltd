@@ -57,10 +57,11 @@ describe("Job area alerts", () => {
   });
 
   it("does not match a city of the same name in another country", () => {
-    const match = (jobCountry: string, serviceCountries: Record<string, string>) =>
+    const match = (jobCountry: string, serviceCountries: Record<string, string>, jobWorkMode = "onsite") =>
       jobMatchesWorkArea({
         jobRegion: "Belfast",
         jobCountry,
+        jobWorkMode,
         serviceRegions: Object.keys(serviceCountries),
         serviceCountries,
         radiusKm: 250,
@@ -69,6 +70,9 @@ describe("Job area alerts", () => {
     assert.equal(match("United States", { Belfast: "United Kingdom" }), false);
     assert.equal(match("United States", { Belfast: "United States" }), true);
     assert.equal(match("United Kingdom", { Glasgow: "United Kingdom" }), true);
+    assert.equal(match("United States", { Belfast: "United Kingdom" }, "remote"), false);
+    assert.equal(match("United States", { Belfast: "United States" }, "remote"), true);
+    assert.equal(match("United States", { Worldwide: "Worldwide" }, "remote"), true);
   });
 
   it("does not match a distant city outside the radius", () => {

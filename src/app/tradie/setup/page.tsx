@@ -4,7 +4,8 @@ import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { JobPhotoManager } from "@/components/JobPhotoManager";
-import { TRADES } from "@/lib/constants";
+import { countryForRegion, TRADES } from "@/lib/constants";
+import { MARKETPLACE_COUNTRIES } from "@/lib/geo";
 import { useI18n } from "@/components/I18nProvider";
 
 const STEPS = ["business", "abn", "trade", "areas", "photos", "contact", "publish"] as const;
@@ -19,6 +20,7 @@ export default function TradieSetupPage() {
   const [trade, setTrade] = useState("plumbing");
   const [suburb, setSuburb] = useState("");
   const [region, setRegion] = useState("Sydney");
+  const [country, setCountry] = useState("Australia");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [profileReady, setProfileReady] = useState(false);
@@ -37,7 +39,10 @@ export default function TradieSetupPage() {
         setPhone(data.user.phone || "");
         setEmail(data.user.email || "");
         setSuburb(profile?.suburbs?.[0] || data.user.suburb || "");
-        setRegion(profile?.regions?.[0] || data.user.region || "Sydney");
+        const area = profile?.regions?.[0] || data.user.region || "Sydney";
+        const saved = profile?.regions?.[0] ? profile.region_countries?.[area] || profile.country : data.user.country;
+        setRegion(area);
+        setCountry(countryForRegion(area, saved) || "Australia");
         if (profile?.trades?.[0]) setTrade(profile.trades[0]);
         if (profile?.business_name) setBusinessName(profile.business_name);
         if (profile?.abn) setAbn(profile.abn);
@@ -50,7 +55,7 @@ export default function TradieSetupPage() {
     const res = await fetch("/api/tradie/setup", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ businessName, abn, trade, suburb, region, phone, email }),
+      body: JSON.stringify({ businessName, abn, trade, suburb, region, country, phone, email }),
     });
     const data = await res.json();
     if (!res.ok) {
@@ -120,7 +125,26 @@ export default function TradieSetupPage() {
             </label>
             <label className="field">
               <span>{t("setupRegion")}</span>
-              <input className="input" value={region} onChange={(event) => setRegion(event.target.value)} required />
+              <input
+                className="input"
+                value={region}
+                onChange={(event) => {
+                  setRegion(event.target.value);
+                  // A listed city suggests its country. The provider can still choose another one below.
+                  setCountry((current) => countryForRegion(event.target.value) || current);
+                }}
+                required
+              />
+            </label>
+            <label className="field">
+              <span>{t("country")}</span>
+              <select className="input" value={country} onChange={(event) => setCountry(event.target.value)}>
+                {MARKETPLACE_COUNTRIES.map((name) => (
+                  <option key={name} value={name}>
+                    {name}
+                  </option>
+                ))}
+              </select>
             </label>
           </>
         ) : null}

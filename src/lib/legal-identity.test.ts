@@ -8,6 +8,8 @@ describe("Legal identification", () => {
     assert.equal(isValidAbn(OPERATOR.abn), true);
     assert.equal(isValidAbn("72 702 459 256"), true);
     assert.equal(isValidAbn("12 345 678 901"), false);
+    assert.equal(isValidAbn("ABN 72-702-459-256"), true);
+    assert.equal(isValidAbn("NZBN 72 702 459 256"), false);
     assert.equal(looksLikeAbn("NZBN 9429041234567"), false);
     assert.equal(abrLookupUrl(OPERATOR.abn), "https://abr.business.gov.au/ABN/View?abn=72702459256");
   });

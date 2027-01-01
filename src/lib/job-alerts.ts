@@ -80,11 +80,14 @@ export function jobMatchesWorkArea(input: {
     input.jobWorkMode === "remote" ||
     input.jobWorkMode === "cross_border" ||
     input.jobWorkMode === "international";
+  const countryOf = (area: string) => input.serviceCountries?.[area];
   if (jobSpecial) {
-    return areas.some((area) => SPECIAL_AREAS.has(area) || area === jobRegion);
+    return areas.some(
+      (area) =>
+        SPECIAL_AREAS.has(area) || (area === jobRegion && mayBeSameCountry(countryOf(area), input.jobCountry)),
+    );
   }
 
-  const countryOf = (area: string) => input.serviceCountries?.[area];
   if (
     areas.some(
       (area) => (area === jobRegion || area === input.jobSuburb) && mayBeSameCountry(countryOf(area), input.jobCountry),

@@ -94,12 +94,16 @@ export const STANDING_CHECKS = {
 };
 
 /**
- * The status to show and act on, for a query that names tradie_profiles "p". "Compliance Checked" rests on at least one
- * check that still stands, so a status given before these checks existed reads as waiting for review.
+ * The status to show and act on, for a query that names tradie_profiles "p". The site describes "Compliance Checked" as
+ * a review of documents, so it rests on at least one check that still stands and was made against an uploaded file.
+ * An ABN or a licence number that was only looked up keeps its own badge.
  */
 export const CURRENT_STATUS = `case
   when p.verification_status = 'Compliance Checked'
-    and not (p.abn_checked or ${Object.values(STANDING_CHECKS).join(" or ")}) then 'Under Review'
+    and not (${STANDING_CHECKS.insurance} or ${STANDING_CHECKS.identity} or (${STANDING_CHECKS.licence} and exists (
+      select 1 from tradie_documents d
+      where d.tradie_id = p.id and d.kind = 'licence' and d.review_status = 'checked'
+    ))) then 'Under Review'
   else p.verification_status
 end`;
 
@@ -131,7 +135,10 @@ function widened(before: string[], after: string[]): boolean {
 
 /** A check only covers the details it was made against, so changing them, or whose they are, ends it. */
 export function staleChecks(before: CheckedDetails, after: CheckedDetails): StaleChecks {
-  const holder = changed(before, after, ["business_name", "legal_name"]);
+  // Names are compared as written, because "Na" can be a real name.
+  const holder = (["business_name", "legal_name"] as const).some(
+    (key) => (before[key] ?? "").trim() !== (after[key] ?? "").trim(),
+  );
   return {
     abn: holder || changed(before, after, ["abn"]),
     licence:

@@ -1,6 +1,6 @@
 import { withOperator, readJson } from "@/lib/api";
 import { VERIFICATION_STATUSES } from "@/lib/constants";
-import { CURRENT_STATUS, loadReview, lockCheckedDetails, markEvidence } from "@/lib/credential-checks";
+import { CURRENT_STATUS, loadReview, lockCheckedDetails, markEvidence, STANDING_CHECKS } from "@/lib/credential-checks";
 import { isNotApplicable } from "@/lib/credentials";
 import { withTransaction } from "@/lib/db";
 import { isValidAbn } from "@/lib/legal-identity";
@@ -8,7 +8,11 @@ import { getTradieById } from "@/lib/queries";
 import { cleanMultiline, jsonError, jsonOk } from "@/lib/validate";
 
 /** Thrown after the checks are saved, so that the transaction undoes them. */
-class NothingStanding extends Error {}
+class NotStanding extends Error {
+  constructor(readonly problem: "expired" | "nothing standing") {
+    super(problem);
+  }
+}
 
 export async function PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
   return withOperator(request, async () => {
@@ -82,17 +86,26 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
       ] as const) {
         if (value !== null) await markEvidence(query, id, kind, value ? "checked" : "submitted");
       }
-      if (status === "Compliance Checked") {
+      if (approves) {
         // Asked after saving, so expiry dates and the files just approved count as they do on the site.
-        const [saved] = await query<{ status: string }>(
-          `select ${CURRENT_STATUS} as status from tradie_profiles p where p.id = $1`,
+        const [saved] = await query<{ status: string; licence: boolean; insurance: boolean; identity: boolean }>(
+          `select ${CURRENT_STATUS} as status, ${STANDING_CHECKS.licence} as licence,
+                  ${STANDING_CHECKS.insurance} as insurance, ${STANDING_CHECKS.identity} as identity
+           from tradie_profiles p where p.id = $1`,
           [id],
         );
-        if (saved?.status !== status) throw new NothingStanding();
+        if (
+          (body.licenceChecked === true && !saved?.licence) ||
+          (body.insuranceChecked === true && !saved?.insurance) ||
+          (body.identityChecked === true && !saved?.identity)
+        ) {
+          throw new NotStanding("expired");
+        }
+        if (status === "Compliance Checked" && saved?.status !== status) throw new NotStanding("nothing standing");
       }
       return null;
     }).catch((error: unknown) => {
-      if (error instanceof NothingStanding) return "nothing standing" as const;
+      if (error instanceof NotStanding) return error.problem;
       throw error;
     });
     if (problem === "abn") {
@@ -107,8 +120,13 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
     if (problem === "licence") {
       return jsonError("No licence number or document has been supplied, so this check cannot be marked as done.");
     }
+    if (problem === "expired") {
+      return jsonError("These details or documents have expired, so this check cannot be marked as done.");
+    }
     if (problem === "nothing standing") {
-      return jsonError("Compliance Checked needs at least one check that is marked as done and has not expired.");
+      return jsonError(
+        "Compliance Checked needs a licence, insurance or identity document that is marked as checked and has not expired.",
+      );
     }
     if (problem) {
       return jsonError("This provider's details or evidence changed. Reload the page and review them again.", 409);

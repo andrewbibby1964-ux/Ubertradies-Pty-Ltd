@@ -2,6 +2,7 @@ import { withRole, readJson } from "@/lib/api";
 import { isActiveRegion, isTradeSlug, serviceAreaCountry } from "@/lib/constants";
 import { clearStaleChecks, lockCheckedDetails } from "@/lib/credential-checks";
 import { sql, sqlOne, withTransaction } from "@/lib/db";
+import { normalizeCountry } from "@/lib/geo";
 import { getTradieByUserId } from "@/lib/queries";
 import { listingExceedsPlanLimits } from "@/lib/subscription-plans";
 import { planLimitsForUser } from "@/lib/subscriptions";
@@ -14,6 +15,7 @@ export async function POST(request: Request) {
     const businessName = cleanBusinessName(body.businessName, 80);
     const trade = typeof body.trade === "string" && isTradeSlug(body.trade) ? body.trade : "";
     const region = typeof body.region === "string" && isActiveRegion(body.region.trim()) ? body.region.trim() : "";
+    const country = normalizeCountry(typeof body.country === "string" ? body.country : "");
     const suburb = cleanText(body.suburb, 80) || null;
     const abn = cleanText(body.abn, 40) || null;
     const phone = cleanText(body.phone, 30) || null;
@@ -37,10 +39,11 @@ export async function POST(request: Request) {
     if (!profileId) return jsonError("Could not save setup.", 500);
     await withTransaction(async (query) => {
       const before = await lockCheckedDetails(query, profileId);
-      await query(`update tradie_profiles set business_name = $2, abn = coalesce($3, abn) where id = $1`, [
+      await query(`update tradie_profiles set business_name = $2, abn = coalesce($3, abn), country = coalesce($4, country) where id = $1`, [
         profileId,
         businessName,
         abn,
+        country || null,
       ]);
       await query(`delete from tradie_trades where tradie_id = $1`, [profileId]);
       await query(`insert into tradie_trades (tradie_id, trade_slug) values ($1, $2)`, [profileId, trade]);
@@ -55,7 +58,7 @@ export async function POST(request: Request) {
         profileId,
         region,
         suburb,
-        serviceAreaCountry(region, areas[0]?.country),
+        serviceAreaCountry(region, areas[0]?.country, { city: region, country }),
       ]);
       if (before) await clearStaleChecks(query, profileId, before);
     });

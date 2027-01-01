@@ -29,9 +29,11 @@ async function reserveReminder(
 ): Promise<"reserved" | "taken" | "full"> {
   return withTransaction(async (query) => {
     await query(`select pg_advisory_xact_lock($1)`, [REMINDER_CAP_LOCK]);
+    // A reservation interrupted over an hour ago is free to be taken again, so it does not use up the day's limit.
     const counts = await query<{ n: string }>(
       `select count(*)::text as n from credential_expiry_reminders
-       where status in ('sent', 'reserved') and created_at >= date_trunc('day', now())`,
+       where created_at >= date_trunc('day', now())
+         and (status = 'sent' or (status = 'reserved' and created_at >= now() - interval '1 hour'))`,
     );
     if (Number(counts[0]?.n ?? 0) >= EMAIL_PER_DAY) return "full";
     const inserted = await query<{ id: string }>(
@@ -83,7 +85,10 @@ export async function dispatchCredentialExpiryReminders(): Promise<{ sent: numbe
 
   let sent = 0;
   let skipped = 0;
+  let attempts = 0;
   for (const row of rows) {
+    // Failed emails do not count towards the daily limit, so an outage has to stop the run here. They are retried later.
+    if (attempts >= EMAIL_PER_DAY) break;
     const daysLeft = Number(row.days_left);
     const day = reminderDayDue(daysLeft);
     if (!day) {
@@ -96,6 +101,7 @@ export async function dispatchCredentialExpiryReminders(): Promise<{ sent: numbe
       skipped += 1;
       continue;
     }
+    attempts += 1;
     const result = await sendEmail(
       row.email,
       `Uber Tradies: ${row.document_kind} evidence expires on ${row.expiry_date}`,
