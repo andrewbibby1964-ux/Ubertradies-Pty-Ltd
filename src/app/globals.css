@@ -34,11 +34,11 @@ html, body {
   overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
-  padding-left: env(safe-area-inset-left);
-  padding-right: env(safe-area-inset-right);
 }
 
 body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
   font-family: var(--font-outfit), "Segoe UI", "Noto Sans", "Noto Sans Arabic", "Noto Sans Hebrew",
     "Noto Sans Devanagari", "Noto Sans SC", "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", "Noto Sans Thai",
     sans-serif;
@@ -676,6 +676,11 @@ body.has-privacy-notice .voice-guide {
   bottom: calc(var(--privacy-notice-height, 6.5rem) + 0.75rem);
 }
 
+/* Leaves room for the notice, the microphone button and the gaps, so the close button stays on screen. */
+body.has-privacy-notice .voice-guide-panel {
+  max-height: min(38.5rem, calc(100dvh - var(--privacy-notice-height, 6.5rem) - 6rem));
+}
+
 body.has-privacy-notice main {
   padding-bottom: calc(var(--privacy-notice-height, 6.5rem) + 6.5rem);
 }
@@ -943,7 +948,7 @@ body.has-privacy-notice main {
 .home-hero-direct .home-quick-search .input {
   background: #1c1c1c;
   color: #fffdf9;
-  border-color: #3a3a3a;
+  border-color: #8a8a8a;
 }
 
 .home-hero-direct .home-quick-search .input::placeholder {
@@ -1458,6 +1463,11 @@ body.has-privacy-notice .support-call-fab {
   bottom: calc(var(--privacy-notice-height, 6.5rem) + 0.75rem + 3.6rem + 1rem);
 }
 
+/* The open voice panel covers this corner, so the call button steps aside until it closes. */
+body:has(.voice-guide-panel) .support-call-fab {
+  display: none;
+}
+
 .secretary-chat {
   padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
 }
@@ -1538,5 +1548,43 @@ body.has-privacy-notice .support-call-fab {
   .brand-crown {
     top: 1.05rem;
     width: 1.65rem;
+  }
+}
+
+.home-more > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.home-more > summary::-webkit-details-marker { display: none; }
+.home-more > summary::after { content: "+"; margin-inline-start: 0.6rem; }
+.home-more[open] > summary::after { content: "\2212"; }
+.home-more .shell { width: 100%; }
+
+/* On phones the first-visit notice stays short, and the microphone sits in the space it reserves. */
+@media (max-width: 639px) {
+  .privacy-notice {
+    gap: 0.35rem;
+    padding-block-start: 0.5rem;
+    padding-block-end: calc(0.5rem + env(safe-area-inset-bottom));
+  }
+
+  .privacy-notice-copy {
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+
+  .voice-guide-fab {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  /* Only while closed: the open panel stays above the notice. */
+  body.has-privacy-notice .voice-guide:not(:has(.voice-guide-panel)) {
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  body.has-privacy-notice .support-call-fab {
+    bottom: calc(var(--privacy-notice-height, 6.5rem) + 0.75rem);
   }
 }

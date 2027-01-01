@@ -170,5 +170,7 @@
   "plainReviewsTitle": "Comment fonctionnent les avis",
   "plainReviewsBody": "Seul le client d’un travail terminé peut laisser un avis. Ubertradies n’ajoute pas de faux avis ni de témoignages.",
   "plainPrivacyTitle": "Comment la confidentialité est protégée",
-  "plainPrivacyBody": "Les coordonnées du client restent privées jusqu’à ce que les règles de contact de ce travail soient remplies. Les pages publiques du travail masquent la banlieue et les coordonnées."
+  "plainPrivacyBody": "Les coordonnées du client restent privées jusqu’à ce que les règles de contact de ce travail soient remplies. Les pages publiques du travail masquent la banlieue et les coordonnées.",
+  "homeLaunchTitle": "Nous commençons à Sydney, Newcastle et sur la Central Coast",
+  "homeMoreTitle": "Autres façons d’utiliser Ubertradies"
 }

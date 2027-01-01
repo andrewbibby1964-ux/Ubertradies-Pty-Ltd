@@ -46,7 +46,7 @@ export const AUDIENCE_LANDINGS: readonly AudienceLanding[] = [
     path: "/find-a-tradie",
     title: "Find a Tradie for household repairs",
     description:
-      "Find a qualified, licensed, and insured tradie for household repairs, maintenance, and renovations. Register or post a job on Ubertradies.",
+      "Find a tradie for household repairs, maintenance, and renovations. Register or post a job on Ubertradies.",
     titleKey: "findTradieTitle",
     leadKey: "findTradieLead",
     overviewKey: "findTradieOverview",

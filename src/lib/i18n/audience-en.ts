@@ -19,7 +19,7 @@ export const audienceEn = {
   audienceProfessional: "Professional Services",
   audienceTraining: "Training and Skills",
   audienceInternational: "International Marketplace",
-  audienceFindTradieCard: "Homeowners can find qualified, licensed, and insured tradies for household work.",
+  audienceFindTradieCard: "Homeowners can find tradies for household work and compare quotes.",
   audienceFindContractorCard: "Businesses can find contractors for commercial projects and site work.",
   audienceFindWorkCard: "Tradespeople and service providers can find work and connect with customers.",
   audiencePostJobCard: "Customers can post a job for free and compare quotes from registered providers.",
@@ -40,7 +40,7 @@ export const audienceEn = {
     "Local work can be posted in every city and region. International and cross-border jobs can also be posted. Ubertradies is open worldwide.",
   findTradieTitle: "Find a Tradie",
   findTradieLead:
-    "Homeowners can find qualified, licensed, and insured tradies for repairs, maintenance, and renovations.",
+    "Homeowners can find tradies for repairs, maintenance, and renovations. Check licences and insurance before you hire.",
   findTradieOverview:
     "Use Ubertradies to browse real registered tradies, post the household job you need done, and compare quotes. Registration is free. Posting a job is free. Providers self-declare credentials, and you should verify licences independently.",
   findTradiePoint1: "Browse listed plumbers, electricians, carpenters, painters, and other household trades.",

@@ -79,7 +79,7 @@ describe("Audience landing pages", () => {
     assert.match(heroSource, /HomeQuickSearch/);
     assert.doesNotMatch(headerSource, /find-a-tradie/);
     assert.match(listingsSource, /homeRecruitTitle/);
-    assert.match(listingsSource, /homeRegisterBusiness/);
+    assert.match(listingsSource, /role === "tradie" \? "editProfile" : "homeRegisterBusiness"/);
     assert.match(listingsSource, /foundingCampaignCta/);
     assert.match(homeSource, /HomeAudienceGuides/);
     assert.match(homeSource, /HomeFreeListings/);

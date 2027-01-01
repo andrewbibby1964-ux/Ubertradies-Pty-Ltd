@@ -93,7 +93,6 @@ export function CustomerInformationForm() {
           return (
             <article key={action.id} className="card p-5">
               <h3 className="text-xl">{action.id === "quote" ? t("requestQuote") : action.id === "service" ? t("signUpService") : t("requestContact")}</h3>
-              <p className="muted text-sm mt-2 leading-6">{t("postJobLead")}</p>
               {contactLocked ? (
                 <p className="notice mt-3 text-sm leading-6">
                   {t("contactClosed")}
