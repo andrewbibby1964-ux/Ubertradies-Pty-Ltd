@@ -13,6 +13,7 @@ const footer = readFileSync(new URL("../components/SiteFooter.tsx", import.meta.
 const layout = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
 const supportUi = readFileSync(new URL("../components/SupportCall.tsx", import.meta.url), "utf8");
 const entity = readFileSync(new URL("./entity.ts", import.meta.url), "utf8");
+const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
 
 describe("Tap-to-call support", () => {
   it("hides the button when the support phone env is unset or unsafe", () => {
@@ -41,5 +42,7 @@ describe("Tap-to-call support", () => {
     assert.doesNotMatch(supportUi, /420 112 731/);
     assert.doesNotMatch(supportUi, /\+61420112731/);
     assert.match(entity, /phoneTel/);
+    assert.match(css, /\.support-call-fab \{[^}]*bottom:\s*calc\(max\(1rem, env\(safe-area-inset-bottom\)\) \+ 3\.6rem \+ 1rem\)/s);
+    assert.match(css, /body\.has-privacy-notice \.support-call-fab/);
   });
 });

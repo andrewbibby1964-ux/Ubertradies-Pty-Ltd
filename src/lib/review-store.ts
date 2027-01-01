@@ -263,7 +263,7 @@ export async function buildJobReviewState(input: {
 
 export async function reminderAlreadySent(jobId: string, userId: string, day: number): Promise<boolean> {
   const row = await sqlOne<{ id: string }>(
-    `select id from review_reminder_deliveries where job_id = $1 and user_id = $2 and reminder_day = $3`,
+    `select id from review_reminder_deliveries where job_id = $1 and user_id = $2 and reminder_day = $3 and status = 'sent'`,
     [jobId, userId, day],
   );
   return Boolean(row);
@@ -271,7 +271,7 @@ export async function reminderAlreadySent(jobId: string, userId: string, day: nu
 
 export async function sentReminderDays(jobId: string, userId: string): Promise<number[]> {
   const rows = await sql<{ reminder_day: number }>(
-    `select reminder_day from review_reminder_deliveries where job_id = $1 and user_id = $2`,
+    `select reminder_day from review_reminder_deliveries where job_id = $1 and user_id = $2 and status = 'sent'`,
     [jobId, userId],
   );
   return rows.map((row) => row.reminder_day);

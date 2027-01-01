@@ -24,8 +24,8 @@ type PendingParty = {
 async function reminderCapReached(userId: string): Promise<boolean> {
   const counts = await sqlOne<{ user_n: string; day_n: string }>(
     `select
-       (select count(*)::text from review_reminder_deliveries where user_id = $1 and status in ('sent', 'queued') and created_at >= now() - interval '1 day') as user_n,
-       (select count(*)::text from review_reminder_deliveries where status in ('sent', 'queued') and created_at >= now() - interval '1 day') as day_n`,
+       (select count(*)::text from review_reminder_deliveries where user_id = $1 and status = 'sent' and created_at >= now() - interval '1 day') as user_n,
+       (select count(*)::text from review_reminder_deliveries where status = 'sent' and created_at >= now() - interval '1 day') as day_n`,
     [userId],
   );
   return (
@@ -44,7 +44,11 @@ async function recordReminder(input: {
   await sql(
     `insert into review_reminder_deliveries (job_id, user_id, reminder_day, status, detail)
      values ($1, $2, $3, $4, $5)
-     on conflict (job_id, user_id, reminder_day) do nothing`,
+     on conflict (job_id, user_id, reminder_day) do update set
+       status = excluded.status,
+       detail = excluded.detail,
+       created_at = now()
+     where review_reminder_deliveries.status <> 'sent'`,
     [input.jobId, input.userId, input.day, input.status, input.detail],
   );
 }
@@ -98,13 +102,6 @@ export async function dispatchReviewReminders(now: Date = new Date()): Promise<{
       continue;
     }
     if (await reminderCapReached(row.user_id)) {
-      await recordReminder({
-        jobId: row.job_id,
-        userId: row.user_id,
-        day,
-        status: "queued",
-        detail: "Review reminder rate limit reached.",
-      });
       skipped += 1;
       continue;
     }
