@@ -980,12 +980,17 @@ body.has-privacy-notice main {
 
 .listen-bar {
   position: sticky;
-  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 4.5rem);
   z-index: 25;
   display: flex;
   gap: 0.5rem;
-  justify-content: flex-end;
+  justify-content: flex-start;
   padding: 0.5rem 1rem;
+  pointer-events: none;
+}
+
+.listen-bar .btn {
+  pointer-events: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
