@@ -9,6 +9,7 @@ const quotesApi = readFileSync(new URL("../app/api/jobs/[id]/quotes/route.ts", i
 const moreQuotesApi = readFileSync(new URL("../app/api/jobs/[id]/more-quotes/route.ts", import.meta.url), "utf8");
 const jobApi = readFileSync(new URL("../app/api/jobs/[id]/route.ts", import.meta.url), "utf8");
 const workspace = readFileSync(new URL("../components/JobWorkspace.tsx", import.meta.url), "utf8");
+const moreQuotesButton = readFileSync(new URL("../components/GetMoreQuotesButton.tsx", import.meta.url), "utf8");
 const dashboard = readFileSync(new URL("../app/dashboard/page.tsx", import.meta.url), "utf8");
 const quoteLimit = readFileSync(new URL("./quote-limit.ts", import.meta.url), "utf8");
 const migration = readFileSync(new URL("../../migrations/060_quote_limit_prompt.sql", import.meta.url), "utf8");
@@ -33,9 +34,10 @@ describe("Quote limit outreach and more quotes", () => {
   });
 
   it("shows Get more quotes on the job page and dashboard", () => {
-    assert.match(workspace, /Get more quotes/);
+    assert.match(workspace, /GetMoreQuotesButton/);
     assert.match(workspace, /canRequestMoreQuotes/);
-    assert.match(dashboard, /Get more quotes|GetMoreQuotesButton/);
+    assert.match(moreQuotesButton, /Get more quotes/);
+    assert.match(dashboard, /GetMoreQuotesButton/);
     assert.match(dashboard, /yourJobs/);
   });
 
