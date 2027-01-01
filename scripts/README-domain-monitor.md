@@ -3,8 +3,8 @@
 `monitor_domain.py` is a read-only, dependency-free checker for the live website and official mail domain. It queries DNS over HTTPS and checks:
 
 - root A/AAAA records and the `www` CNAME for `ubertradies.site`
-- Google Workspace MX (`smtp.google.com`) on `ubertradies.org`
-- exactly one Google Workspace SPF record on `ubertradies.org`
+- Microsoft 365 MX (`ubertradies-org.mail.protection.outlook.com`) on `ubertradies.org`
+- exactly one SPF record on `ubertradies.org`, and that it includes `secureserver.net` (Microsoft 365 bought through GoDaddy) or `spf.protection.outlook.com`
 - exactly one DMARC record on `ubertradies.org`
 - HTTPS reachability for root and `www`
 - TLS certificate validity and days remaining
@@ -28,6 +28,8 @@ python3 scripts/monitor_domain.py
 ```
 
 Do not use example IPs. Replace them with the exact live values.
+
+If the mail provider changes, set `EXPECTED_MX` and `EXPECTED_SPF_INCLUDES` (comma-separated) to the new values.
 
 ## Run on a schedule
 

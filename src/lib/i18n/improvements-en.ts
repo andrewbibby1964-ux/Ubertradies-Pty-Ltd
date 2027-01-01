@@ -268,6 +268,10 @@ export const improvementsEn = {
   homeRecruitFounding: "Founding Tradies",
   homeRecruitFoundingLead:
     "Australian trade businesses that register while founding places remain can be recorded as Founding Tradies. Founding status is not a credit, discount, or verification badge.",
+  homeLaunchTitle: "Starting in Sydney, Newcastle and the Central Coast",
+  homeLaunchLead:
+    "We are signing up local trade businesses here first. You can still post a job or register from anywhere.",
+  homeMoreTitle: "More ways to use Ubertradies",
   homeEmptyListings: "No listed providers in this area yet.",
   homeLiveActivityTitle: "Recent marketplace activity",
   homeLiveActivityLead:
@@ -276,7 +280,7 @@ export const improvementsEn = {
   homeLiveOpenJobs: "Latest open job requests",
   homeLiveCompletedJobs: "Recently completed jobs",
   homeLiveReviews: "Latest reviews",
-  homeLivePrivacyNote: "Customer names, phone numbers, emails, and street addresses are not shown here.",
+  homeLivePrivacyNote: "Jobs show only the trade and region. Phone numbers and emails are removed from reviews.",
   homeCheckProviderTitle: "How to check a provider",
   homeCheckProviderLead:
     "Ubertradies can review documents a provider submits. That operator document check is not the same as official government verification.",

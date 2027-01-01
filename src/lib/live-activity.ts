@@ -1,6 +1,7 @@
-import { tradeName } from "./constants";
+import { isRegion, tradeName } from "./constants";
 import { sql } from "./db";
 import { redactPublicContactDetails } from "./public-jobs";
+import { NOT_A_TEST_PROFILE } from "./queries";
 import { cleanBusinessName, cleanText } from "./validate";
 
 export type LiveActivityBusiness = {
@@ -9,9 +10,9 @@ export type LiveActivityBusiness = {
   region: string;
 };
 
+/* No job title: customers type it freely, so it can hold a name or street address. */
 export type LiveActivityJob = {
   id: string;
-  title: string;
   tradeName: string;
   location: string;
 };
@@ -36,8 +37,15 @@ const LIVE_USER = `
   and u.email not ilike '%@ubertradies.example'
 `;
 
+/* Redact before shortening: a cut through an email or phone number stops it being recognised. */
+function publicText(value: unknown, max: number): string {
+  return cleanText(redactPublicContactDetails(cleanText(value, Infinity)), max);
+}
+
+/* Regions are free text too, so show only the ones on our own list: anything else could be a street address. */
 export function suburbLevelLocation(_suburb?: string | null, region?: string | null): string {
-  return cleanText(region, 80);
+  const name = cleanText(region, 80);
+  return isRegion(name) ? name : "";
 }
 
 export function liveActivityHasItems(feed: LiveActivityFeed): boolean {
@@ -49,12 +57,8 @@ export function liveActivityHasItems(feed: LiveActivityFeed): boolean {
   );
 }
 
-function publicJobTitle(title: string): string {
-  return redactPublicContactDetails(cleanText(title, 120)) || "Job request";
-}
-
-function publicReviewComment(comment: string): string {
-  return redactPublicContactDetails(cleanText(comment, 180));
+export function publicReviewComment(comment: string): string {
+  return publicText(comment, 180);
 }
 
 export async function loadLiveActivityFeed(limit = 5): Promise<LiveActivityFeed> {
@@ -68,13 +72,14 @@ export async function loadLiveActivityFeed(limit = 5): Promise<LiveActivityFeed>
        where p.is_sample = false
          and p.listing_status = 'active'
          and p.business_name <> ''
+         and ${NOT_A_TEST_PROFILE}
          and ${LIVE_USER}
        order by p.created_at desc
        limit $1`,
       [cap],
     ),
-    sql<{ id: string; title: string; trade_slug: string; region: string }>(
-      `select j.id, j.title, j.trade_slug, j.region
+    sql<{ id: string; trade_slug: string; region: string }>(
+      `select j.id, j.trade_slug, j.region
        from jobs j
        join users u on u.id = j.customer_id
        where j.is_sample = false
@@ -84,8 +89,8 @@ export async function loadLiveActivityFeed(limit = 5): Promise<LiveActivityFeed>
        limit $1`,
       [cap],
     ),
-    sql<{ id: string; title: string; trade_slug: string; region: string }>(
-      `select j.id, j.title, j.trade_slug, j.region
+    sql<{ id: string; trade_slug: string; region: string }>(
+      `select j.id, j.trade_slug, j.region
        from jobs j
        join users u on u.id = j.customer_id
        where j.is_sample = false
@@ -101,10 +106,13 @@ export async function loadLiveActivityFeed(limit = 5): Promise<LiveActivityFeed>
          select r.id, r.tradie_id, p.business_name, r.rating, r.comment, r.created_at
          from reviews r
          join tradie_profiles p on p.id = r.tradie_id
+         join users u on u.id = p.user_id
          join users cu on cu.id = r.customer_id
          join jobs j on j.id = r.job_id
          where p.is_sample = false
            and p.listing_status = 'active'
+           and ${NOT_A_TEST_PROFILE}
+           and ${LIVE_USER}
            and cu.is_demo = false
            and j.is_sample = false
            and cu.email not ilike '%@ubertradies.example'
@@ -112,6 +120,7 @@ export async function loadLiveActivityFeed(limit = 5): Promise<LiveActivityFeed>
          select pr.id, pr.tradie_id, p.business_name, pr.rating, pr.comment, pr.created_at
          from job_party_reviews pr
          join tradie_profiles p on p.id = pr.tradie_id
+         join users u on u.id = p.user_id
          join users cu on cu.id = pr.customer_id
          join users tu on tu.id = pr.reviewer_user_id
          join jobs j on j.id = pr.job_id
@@ -119,6 +128,8 @@ export async function loadLiveActivityFeed(limit = 5): Promise<LiveActivityFeed>
            and pr.published_at is not null
            and p.is_sample = false
            and p.listing_status = 'active'
+           and ${NOT_A_TEST_PROFILE}
+           and ${LIVE_USER}
            and cu.is_demo = false
            and tu.is_demo = false
            and j.is_sample = false
@@ -135,17 +146,15 @@ export async function loadLiveActivityFeed(limit = 5): Promise<LiveActivityFeed>
     businesses: businesses.map((row) => ({
       id: row.id,
       businessName: cleanBusinessName(row.business_name, 80) || "Provider",
-      region: cleanText(row.region, 80),
+      region: suburbLevelLocation(null, row.region),
     })),
     openJobs: openJobs.map((row) => ({
       id: row.id,
-      title: publicJobTitle(row.title),
       tradeName: tradeName(row.trade_slug),
       location: suburbLevelLocation(null, row.region),
     })),
     completedJobs: completedJobs.map((row) => ({
       id: row.id,
-      title: publicJobTitle(row.title),
       tradeName: tradeName(row.trade_slug),
       location: suburbLevelLocation(null, row.region),
     })),

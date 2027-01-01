@@ -27,10 +27,23 @@ import ur from "./improvements-packs/ur.json" with { type: "json" };
 
 type ImprovementsDict = Record<ImprovementsMessageKey, string>;
 
+/** Newer homepage keys reuse an existing translation with the same meaning instead of showing English. */
+const TRANSLATED_EQUIVALENTS: Partial<Record<ImprovementsMessageKey, ImprovementsMessageKey>> = {
+  homeDirectSubline: "homeMarketplaceTagline",
+  homeWhatDoYouNeed: "homeNeedJobKicker",
+  homeSearchTradePlaceholder: "homeSearchTradeSkill",
+  homeSearchSuburbPlaceholder: "homeSearchLocationPlaceholder",
+  homeFindATradie: "homeFindProfessional",
+  homeRegisterBusiness: "homeRegisterFree",
+  homeRecruitTitle: "homeRegisterFree",
+  homeRecruitLead: "homeRegisterFreeBody",
+};
+
 function pack(values: Record<string, string>): ImprovementsDict {
   const next = { ...improvementsEn } as ImprovementsDict;
   for (const key of Object.keys(improvementsEn) as ImprovementsMessageKey[]) {
-    if (typeof values[key] === "string" && values[key].trim()) next[key] = values[key];
+    const value = values[key] ?? values[TRANSLATED_EQUIVALENTS[key] ?? key];
+    if (typeof value === "string" && value.trim()) next[key] = value;
   }
   return next;
 }

@@ -18,7 +18,7 @@ export function HomeFreeListings({ role }: { role?: string }) {
         <p className="leading-7">{t("homeRecruitFoundingLead")}</p>
         <div className="flex flex-wrap gap-3">
           <Link href={providerHref} className="btn btn-primary tap-target">
-            {t("homeRegisterBusiness")}
+            {t(role === "tradie" ? "editProfile" : "homeRegisterBusiness")}
           </Link>
           <Link href="/founding-tradies" className="btn btn-ghost tap-target">
             {t("foundingCampaignCta")}

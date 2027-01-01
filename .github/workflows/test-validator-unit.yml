@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "scripts/validate_deployment_secrets.py"
+      - "scripts/monitor_domain.py"
       - "scripts/check_ubertradies_dns.py"
       - "scripts/has_project_source.sh"
       - "tests/**"
@@ -12,6 +13,7 @@ on:
   pull_request:
     paths:
       - "scripts/validate_deployment_secrets.py"
+      - "scripts/monitor_domain.py"
       - "scripts/check_ubertradies_dns.py"
       - "scripts/has_project_source.sh"
       - "tests/**"

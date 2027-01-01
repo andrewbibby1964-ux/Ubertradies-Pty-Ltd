@@ -94,8 +94,8 @@ describe("customer journey", () => {
     assert.match(quickSearchSource, /href="\/jobs\/new"/);
   });
 
-  it("only calls a state live when a provider is listed and hides empty sections", () => {
-    assert.match(homePage, /liveStates\.has\(state\.code\)/);
+  it("never calls an empty market live and hides empty sections", () => {
+    assert.doesNotMatch(homePage, /liveAustralianMarket/);
     for (const name of ["Interstate", "NewZealand", "Worldwide", "Trainers", "Ndis", "Wider"]) {
       assert.match(homePage, new RegExp(`featured${name}\\.length > 0 \\?`));
     }

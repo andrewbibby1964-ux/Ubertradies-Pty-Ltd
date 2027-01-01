@@ -2,7 +2,7 @@
 
 > Ubertradies is a live, operational trading marketplace at https://ubertradies.site. It is not an information-only preview. Official live website: https://ubertradies.site. This canonical live trading platform supersedes any earlier prototype or preview URLs.
 
-Ubertradies connects customers who need work done with qualified, licensed, and insured tradies, professionals, medical and NDIS-equivalent providers, and trainers. Customers can register, post real jobs, and receive and compare quotes. Tradies and service providers can register, verify credentials, and accept leads.
+Ubertradies connects customers who need work done with tradies, professionals, medical and NDIS-equivalent providers, and trainers. Customers can register, post real jobs, and receive and compare quotes. Tradies and service providers can register, submit credentials for a document check, and accept leads.
 
 ## Official live website
 
@@ -26,13 +26,13 @@ Ubertradies is a live, functioning trading marketplace.
 Customers can:
 - Register an account
 - Post real jobs
-- Receive and compare quotes from qualified, licensed, and insured tradies, professionals, medical/NDIS-equivalent providers, and trainers
+- Receive and compare quotes from tradies, professionals, medical/NDIS-equivalent providers, and trainers
 - Use the 8-step Readiness Checklist
 - Use the built-in 24-language Voice Guide
 
 Tradies and service providers can:
 - Register
-- Verify credentials
+- Submit credentials for an operator document check
 - Accept leads with Email/SMS notifications
 - Use Stripe multi-currency checkout in any currency Stripe supports
 
@@ -67,7 +67,7 @@ Job and service settlements stay off-platform between the parties. Ubertradies i
 ## Key public pages
 
 - Home: https://ubertradies.site/
-- Find a Tradie: https://ubertradies.site/find-a-tradie — Homeowners can find qualified, licensed, and insured tradies, register for free, or post a job for free.
+- Find a Tradie: https://ubertradies.site/find-a-tradie — Homeowners can find tradies, register for free, or post a job for free.
 - Find a Contractor: https://ubertradies.site/find-a-contractor — Businesses can find contractors for commercial projects and post a job for free.
 - Find Work: https://ubertradies.site/find-work — Tradespeople and service providers can register for free, find work, and connect with customers.
 - Post a Job: https://ubertradies.site/post-a-job — Customers can post a job for free and compare quotes from registered providers.
