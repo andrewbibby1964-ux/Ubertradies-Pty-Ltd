@@ -271,6 +271,53 @@ describe("Subscription credit grants", () => {
     assert.equal(Number(reupgrade?.period_credits_remaining), 140);
     assert.equal(await getCreditBalance(user!.id), 140);
 
+    await spendCredits(sql, {
+      userId: user!.id,
+      credits: 120,
+      reason: "test_spend",
+      referenceType: "test",
+      referenceId: `spend-reupgrade-${user!.id}`,
+    });
+    assert.equal(await getCreditBalance(user!.id), 20);
+    await applyLocalSubscriptionState({
+      userId: user!.id,
+      planId: "starter",
+      status: "active",
+      stripeSubscriptionId: (await sqlOne<{ stripe_subscription_id: string }>(
+        `select stripe_subscription_id from tradie_subscriptions where user_id = $1`,
+        [user!.id],
+      ))!.stripe_subscription_id,
+      currentPeriodEnd: new Date(Date.now() + 7 * 86400000),
+    });
+    const spentDowngrade = await grantLocalPaidInvoice({
+      userId: user!.id,
+      planId: "starter",
+      invoiceId: `in_spent_downgrade_${Date.now()}`,
+      billingReason: "subscription_update",
+      amountPaid: 0,
+    });
+    assert.equal(Number(spentDowngrade?.period_credits_remaining), 20);
+    assert.equal(Number(spentDowngrade?.period_credits_granted), 140);
+    await applyLocalSubscriptionState({
+      userId: user!.id,
+      planId: "business",
+      status: "active",
+      stripeSubscriptionId: (await sqlOne<{ stripe_subscription_id: string }>(
+        `select stripe_subscription_id from tradie_subscriptions where user_id = $1`,
+        [user!.id],
+      ))!.stripe_subscription_id,
+      currentPeriodEnd: new Date(Date.now() + 7 * 86400000),
+    });
+    const spentReupgrade = await grantLocalPaidInvoice({
+      userId: user!.id,
+      planId: "business",
+      invoiceId: `in_spent_reupgrade_${Date.now()}`,
+      billingReason: "subscription_update",
+      amountPaid: 21890,
+    });
+    assert.equal(Number(spentReupgrade?.period_credits_remaining), 20);
+    assert.equal(await getCreditBalance(user!.id), 20);
+
     await applyLocalSubscriptionState({
       userId: user!.id,
       planId: "starter",

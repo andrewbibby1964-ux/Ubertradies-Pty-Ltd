@@ -266,10 +266,10 @@ async function clampCreditsToPlan(query: QueryFn, row: TradieSubscription, planI
   if (!plan) return;
   const remaining = asNumber(row.period_credits_remaining);
   const granted = asNumber(row.period_credits_granted);
-  const nextRemaining = Math.min(remaining, plan.credits);
-  const nextGranted = Math.min(granted, plan.credits);
-  if (remaining > plan.credits) {
-    const excess = remaining - plan.credits;
+  const excess = Math.max(0, remaining - plan.credits);
+  const nextRemaining = remaining - excess;
+  const nextGranted = Math.max(0, granted - excess);
+  if (excess > 0) {
     const balance = await ledgerBalance(query, row.user_id);
     const expire = Math.min(excess, Math.max(0, balance));
     if (expire > 0) {

@@ -67,6 +67,7 @@ describe("Security review regressions", () => {
     assert.match(queries, /coveredTradeSql/);
     assert.match(queries, /coveredRegionSql/);
     assert.match(subscriptionLib, /clampListingToPlan/);
+    assert.match(subscriptionLib, /nextGranted = Math.max\(0, granted - excess\)/);
     assert.match(subscriptionLib, /planIdFromStripePrice\(subscription\)/);
     assert.doesNotMatch(subscriptionLib, /pricedPlan \?\? existing\?\.plan_id \?\? planIdFromStripeSubscription/);
   });
