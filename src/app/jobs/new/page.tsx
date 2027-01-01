@@ -191,6 +191,9 @@ function NewJobForm() {
           setDeliveryChannel(parsed.deliveryChannel);
         }
         if (parsed.deliveryPhone) setDeliveryPhone(parsed.deliveryPhone);
+      } else if (parsed.budgetMax) {
+        // An assistant draft can still suggest a budget for the customer to check.
+        setBudgetMax(String(parsed.budgetMax));
       }
       if (Array.isArray(parsed.quoteInclude) && parsed.quoteInclude.length) {
         setQuoteInclude(QUOTE_INCLUDE_KEYS.filter((key) => parsed.quoteInclude?.includes(key)));

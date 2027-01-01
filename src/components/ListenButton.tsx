@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-const KEY_PATHS = ["/", "/how-it-works", "/pricing", "/safety"];
+const KEY_PATHS = ["/", "/how-it-works", "/pricing", "/safety", "/secretary"];
 
 function isKeyPage(pathname: string): boolean {
   if (KEY_PATHS.includes(pathname)) return true;
