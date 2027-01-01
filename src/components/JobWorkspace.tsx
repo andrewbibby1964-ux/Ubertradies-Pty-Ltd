@@ -16,6 +16,7 @@ import { customerFirstName } from "@/lib/customer-name";
 import { formatQuoteDate, QUOTE_INCLUDE_LABELS, quoteIncludeFromJob } from "@/lib/quote-include";
 import type { Job, JobDocument, Message, Quote, Review, TradieProfile } from "@/lib/types";
 import type { JobReviewState } from "@/lib/review-types";
+import { GetMoreQuotesButton } from "@/components/GetMoreQuotesButton";
 import { JobPhotoGalleryPrivate } from "@/components/JobPhotoGalleryPrivate";
 import { trackMarketplaceEvent } from "@/lib/analytics";
 
@@ -47,6 +48,8 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
   const [leadUnlocked, setLeadUnlocked] = useState(false);
   const [contactUnlocked, setContactUnlocked] = useState(false);
   const [quoteLimitCopy, setQuoteLimitCopy] = useState("");
+  const [customerQuoteLimitCopy, setCustomerQuoteLimitCopy] = useState("");
+  const [canRequestMoreQuotes, setCanRequestMoreQuotes] = useState(false);
   const [deliveryChannel, setDeliveryChannel] = useState<LeadDeliveryChannel>("email");
   const [deliveryPhone, setDeliveryPhone] = useState("");
   const [saveDeliveryDefault, setSaveDeliveryDefault] = useState(true);
@@ -81,6 +84,8 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
     setLeadUnlocked(Boolean(data.leadUnlocked));
     setContactUnlocked(Boolean(data.contactUnlocked));
     setQuoteLimitCopy(typeof data.quoteLimitCopy === "string" ? data.quoteLimitCopy : "");
+    setCustomerQuoteLimitCopy(typeof data.customerQuoteLimitCopy === "string" ? data.customerQuoteLimitCopy : "");
+    setCanRequestMoreQuotes(Boolean(data.canRequestMoreQuotes));
     const savedChannel =
       data.profile?.lead_delivery_channel === "sms" || data.profile?.lead_delivery_channel === "both"
         ? data.profile.lead_delivery_channel
@@ -390,7 +395,19 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           Chat, quotes, the Fair Trading home building contract, invoices, and stage payments are all done on this job
           page.
         </p>
-        {quoteLimitCopy ? <p className="notice mt-4">{quoteLimitCopy}</p> : null}
+        {isCustomer && customerQuoteLimitCopy ? <p className="notice mt-4">{customerQuoteLimitCopy}</p> : null}
+        {isCustomer && canRequestMoreQuotes ? (
+          <div className="mt-4">
+            <GetMoreQuotesButton
+              jobId={job.id}
+              onUpdated={() => {
+                setNotice("This job can receive more quotes.");
+                void load();
+              }}
+            />
+          </div>
+        ) : null}
+        {!isCustomer && quoteLimitCopy ? <p className="notice mt-4">{quoteLimitCopy}</p> : null}
         {isCustomer || isTradie ? (
           <div className="mt-4 text-sm leading-6">
             {isTradie ? (

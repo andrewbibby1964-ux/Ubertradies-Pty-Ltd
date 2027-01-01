@@ -4,9 +4,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SampleBadge, StatusBadge } from "@/components/Badges";
+import { GetMoreQuotesButton } from "@/components/GetMoreQuotesButton";
 import { CustomerContactDetails } from "@/components/CustomerContactDetails";
 import { DemoCustomerHub } from "@/components/DemoCustomerHub";
 import { useI18n } from "@/components/I18nProvider";
+import { canOfferMoreQuotes } from "@/lib/contact";
 import { tradeName } from "@/lib/constants";
 import { moneyRange } from "@/lib/format";
 import type { Job, TradieProfile } from "@/lib/types";
@@ -234,7 +236,14 @@ export default function DashboardPage() {
       {me.isDemo ? (
         <DemoCustomerHub jobs={jobs} />
       ) : (
-        <JobList title={t("yourJobs")} jobs={jobs} empty={t("nothingHere")} quotesLabel={(count) => t("quotesCount", { count })} />
+        <JobList
+          title={t("yourJobs")}
+          jobs={jobs}
+          empty={t("nothingHere")}
+          quotesLabel={(count) => t("quotesCount", { count })}
+          ownerId={me.id}
+          onMoreQuotes={(job) => setJobs((current) => current.map((item) => (item.id === job.id ? { ...item, ...job } : item)))}
+        />
       )}
       <InvitePanel />
     </div>
@@ -256,34 +265,57 @@ function JobList({
   empty,
   quotesLabel,
   demo = false,
+  ownerId,
+  onMoreQuotes,
 }: {
   title: string;
   jobs: Job[];
   empty: string;
   quotesLabel: (count: number) => string;
   demo?: boolean;
+  ownerId?: string;
+  onMoreQuotes?: (job: Job) => void;
 }) {
   return (
     <section className="mt-8">
       <h2 className="text-2xl">{title}</h2>
       <div className="grid gap-3 mt-4">
         {jobs.length === 0 ? <p className="muted">{empty}</p> : null}
-        {jobs.map((job) => (
-          <Link key={job.id} href={demo ? `/demo/jobs/${job.id}` : `/jobs/${job.id}`} className="card p-4 no-underline flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div className="flex gap-2 mb-1">
-                <SampleBadge show={job.is_sample} />
-                <StatusBadge status={job.status} />
+        {jobs.map((job) => {
+          const showMoreQuotes =
+            Boolean(ownerId && job.customer_id === ownerId) &&
+            canOfferMoreQuotes({ status: job.status, maxQuotes: job.max_quotes, quoteCount: job.quote_count });
+          return (
+            <div key={job.id} className="card p-4 flex flex-wrap items-center justify-between gap-3">
+              <Link href={demo ? `/demo/jobs/${job.id}` : `/jobs/${job.id}`} className="no-underline flex-1">
+                <div className="flex gap-2 mb-1">
+                  <SampleBadge show={job.is_sample} />
+                  <StatusBadge status={job.status} />
+                </div>
+                <p className="font-semibold">{job.title}</p>
+                <p className="muted text-sm">
+                  {tradeName(job.trade_slug)} · {job.suburb}, {job.region} · {moneyRange(job.budget_min, job.budget_max, job.region)}
+                  {job.payment_schedule === "stages" ? " · Stage payments" : ""}
+                </p>
+              </Link>
+              <div className="flex flex-wrap items-center gap-2">
+                {job.quote_count == null ? null : <span className="text-sm muted">{quotesLabel(job.quote_count)}</span>}
+                {showMoreQuotes ? (
+                  <GetMoreQuotesButton
+                    jobId={job.id}
+                    onUpdated={() => {
+                      void fetch(`/api/jobs/${job.id}`)
+                        .then((res) => res.json())
+                        .then((data) => {
+                          if (data.job) onMoreQuotes?.(data.job as Job);
+                        });
+                    }}
+                  />
+                ) : null}
               </div>
-              <p className="font-semibold">{job.title}</p>
-              <p className="muted text-sm">
-                {tradeName(job.trade_slug)} · {job.suburb}, {job.region} · {moneyRange(job.budget_min, job.budget_max, job.region)}
-                {job.payment_schedule === "stages" ? " · Stage payments" : ""}
-              </p>
             </div>
-            {job.quote_count == null ? null : <span className="text-sm muted">{quotesLabel(job.quote_count)}</span>}
-          </Link>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

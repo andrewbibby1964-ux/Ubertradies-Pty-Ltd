@@ -2,7 +2,13 @@ import { withUser, readJson } from "@/lib/api";
 import { sqlOne } from "@/lib/db";
 import { isOperator } from "@/lib/operator";
 import { getCreditBalance, hasBusinessAdvertising, hasLeadCreditPack, hasLeadUnlock, hasPaidCreditPack } from "@/lib/credit-ledger";
-import { DEFAULT_MAX_QUOTES, quoteLimitCopy } from "@/lib/contact";
+import {
+  canOfferMoreQuotes,
+  customerQuoteLimitCopy,
+  DEFAULT_MAX_QUOTES,
+  quoteLimitCopy,
+  quotePlacesRemaining,
+} from "@/lib/contact";
 import { leadUnlockCreditsForJob, listingModelForTrades } from "@/lib/credits";
 import { getPaymentForJob } from "@/lib/payments";
 import { stripeConfigured } from "@/lib/stripe";
@@ -95,6 +101,7 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
       }
     }
     const maxQuotes = job.max_quotes ?? DEFAULT_MAX_QUOTES;
+    const isOwner = job.customer_id === user.id;
     return jsonOk({
       job,
       quotes: visibleQuotes,
@@ -111,6 +118,9 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
       leadUnlocked,
       contactUnlocked,
       quoteLimitCopy: quoteLimitCopy(maxQuotes, job.quote_count),
+      customerQuoteLimitCopy: isOwner ? customerQuoteLimitCopy(maxQuotes, job.quote_count) : null,
+      quotePlacesRemaining: quotePlacesRemaining(maxQuotes, job.quote_count),
+      canRequestMoreQuotes: isOwner && canOfferMoreQuotes({ status: job.status, maxQuotes, quoteCount: job.quote_count }),
     });
   });
 }
