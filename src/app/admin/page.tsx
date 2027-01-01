@@ -70,7 +70,7 @@ export default async function AdminPage() {
         </ul>
       </section>
       <h2 className="text-2xl mt-6">This week</h2>
-      <p className="muted mt-1">New customer registrations, new tradie registrations, genuine job requests, and accepted quotes from the last 7 days. Demo and sample records are excluded.</p>
+      <p className="muted mt-1">New customer registrations, new tradie registrations, genuine job requests, and quotes accepted in the last 7 days. Later job updates do not change the connection count. Demo and sample records are excluded.</p>
       <div className="grid-cards mt-4">
         <Metric label="New customer registrations" value={weekly.newCustomers} />
         <Metric label="New tradie registrations" value={weekly.newTradies} />

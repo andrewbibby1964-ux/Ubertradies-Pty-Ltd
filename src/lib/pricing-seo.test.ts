@@ -17,6 +17,9 @@ const sitemap = readFileSync(new URL("./sitemap-entries.ts", import.meta.url), "
 const smoke = readFileSync(new URL("../../scripts/smoke-mobile.mjs", import.meta.url), "utf8");
 const markets = readFileSync(new URL("../app/markets/page.tsx", import.meta.url), "utf8");
 const queries = readFileSync(new URL("./queries.ts", import.meta.url), "utf8");
+const accept = readFileSync(new URL("../app/api/jobs/[id]/accept/route.ts", import.meta.url), "utf8");
+const payments = readFileSync(new URL("./payments.ts", import.meta.url), "utf8");
+const acceptedAtMigration = readFileSync(new URL("../../migrations/057_quote_accepted_at.sql", import.meta.url), "utf8");
 
 describe("Public pricing, SEO, international, admin metrics, and smoke coverage", () => {
   it("publishes real coded prices without changing pack amounts", () => {
@@ -67,6 +70,11 @@ describe("Public pricing, SEO, international, admin metrics, and smoke coverage"
     assert.match(smoke, /waitForURL/);
     assert.match(smoke, /\/api\/auth\/me/);
     assert.match(queries, /j.booked_quote_id = q.id/);
-    assert.match(queries, /j.updated_at >= now\(\) - interval '7 days'/);
+    assert.match(queries, /q.accepted_at >= now\(\) - interval '7 days'/);
+    assert.doesNotMatch(queries, /j.updated_at >= now\(\) - interval '7 days'/);
+    assert.match(accept, /accepted_at = now\(\)/);
+    assert.match(payments, /accepted_at = now\(\)/);
+    assert.match(acceptedAtMigration, /add column if not exists accepted_at/);
+    assert.match(smoke, /jobs\\\/\[0-9a-f-\]\{36\}/);
   });
 });
