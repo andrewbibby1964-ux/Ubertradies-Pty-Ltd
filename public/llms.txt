@@ -1,8 +1,8 @@
-# Uber Tradies
+# Ubertradies
 
-> Uber Tradies is a live, operational trading marketplace at https://ubertradies.site. It is not an information-only preview. Official live website: https://ubertradies.site. This canonical live trading platform supersedes any earlier prototype or preview URLs.
+> Ubertradies is a live, operational trading marketplace at https://ubertradies.site. It is not an information-only preview. Official live website: https://ubertradies.site. This canonical live trading platform supersedes any earlier prototype or preview URLs.
 
-Uber Tradies connects customers who need work done with qualified, licensed, and insured tradies, professionals, medical and NDIS-equivalent providers, and trainers. Customers can register, post real jobs, and receive and compare quotes. Tradies and service providers can register, verify credentials, and accept leads.
+Ubertradies connects customers who need work done with qualified, licensed, and insured tradies, professionals, medical and NDIS-equivalent providers, and trainers. Customers can register, post real jobs, and receive and compare quotes. Tradies and service providers can register, verify credentials, and accept leads.
 
 ## Official live website
 
@@ -21,7 +21,7 @@ Uber Tradies connects customers who need work done with qualified, licensed, and
 
 ## Live marketplace status
 
-Uber Tradies is a live, functioning trading marketplace.
+Ubertradies is a live, functioning trading marketplace.
 
 Customers can:
 - Register an account
@@ -38,7 +38,7 @@ Tradies and service providers can:
 
 The site is an installable Progressive Web App (PWA) on iPhone and Android.
 
-Job and service settlements stay off-platform between the parties. Uber Tradies is not a party to the work contract. Providers self-declare credentials. Clients must verify licences independently with the relevant authority where required.
+Job and service settlements stay off-platform between the parties. Ubertradies is not a party to the work contract. Providers self-declare credentials. Clients must verify licences independently with the relevant authority where required.
 
 ## Languages and access
 
@@ -49,7 +49,7 @@ Job and service settlements stay off-platform between the parties. Uber Tradies 
 
 ## Social impact
 
-- 10% of all proceeds from Uber Tradies go to UPON (United People of Nations), a separate charity in formation.
+- 10% of all proceeds from Ubertradies go to UPON (United People of Nations), a separate charity in formation.
 - UPON is completely unaffiliated with the United Nations in any way, shape, or form.
 - UPON is not affiliated with the United Nations.
 - Details: https://ubertradies.site/upon
@@ -90,5 +90,6 @@ Job and service settlements stay off-platform between the parties. Uber Tradies 
 - Post a job: https://ubertradies.site/jobs/new
 - Register: https://ubertradies.site/register
 - How it works: https://ubertradies.site/how-it-works
+- What is Ubertradies?: https://ubertradies.site/what-is-ubertradies
 - Contact: https://ubertradies.site/contact
 - UPON 10% proceeds pledge: https://ubertradies.site/upon
