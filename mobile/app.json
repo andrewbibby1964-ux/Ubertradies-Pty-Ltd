@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Uber Tradies",
+    "name": "Ubertradies",
     "slug": "ubertradies",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -16,10 +16,10 @@
       "icon": "./assets/icon.png",
       "associatedDomains": ["applinks:ubertradies.site", "applinks:www.ubertradies.site"],
       "infoPlist": {
-        "CFBundleDisplayName": "Uber Tradies",
-        "NSCameraUsageDescription": "Uber Tradies uses the camera so you can attach job photos and profile photos.",
-        "NSPhotoLibraryUsageDescription": "Uber Tradies uses your photo library so you can attach job photos and profile photos.",
-        "NSPhotoLibraryAddUsageDescription": "Uber Tradies can save a captured job or profile photo when you ask it to.",
+        "CFBundleDisplayName": "Ubertradies",
+        "NSCameraUsageDescription": "Ubertradies uses the camera so you can attach job photos and profile photos.",
+        "NSPhotoLibraryUsageDescription": "Ubertradies uses your photo library so you can attach job photos and profile photos.",
+        "NSPhotoLibraryAddUsageDescription": "Ubertradies can save a captured job or profile photo when you ask it to.",
         "ITSAppUsesNonExemptEncryption": false
       },
       "privacyManifests": {
@@ -80,8 +80,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Uber Tradies uses your photo library so you can attach job photos and profile photos.",
-          "cameraPermission": "Uber Tradies uses the camera so you can attach job photos and profile photos.",
+          "photosPermission": "Ubertradies uses your photo library so you can attach job photos and profile photos.",
+          "cameraPermission": "Ubertradies uses the camera so you can attach job photos and profile photos.",
           "microphonePermission": false
         }
       ],

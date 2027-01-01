@@ -4,7 +4,7 @@ import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
 import { UponPledgeNotice } from "@/components/UponPledgeNotice";
 import { PricingChoice } from "@/components/PricingChoice";
-import { MonthlyPlans } from "@/components/MonthlyPlans";
+import { SubscriptionReturnConfirm } from "@/components/SubscriptionReturnConfirm";
 import { ComplianceCheckNotice } from "@/components/ComplianceCheckNotice";
 import { TradiePricingPrompt } from "@/components/TradiePricingPrompt";
 import { OPERATOR } from "@/lib/entity";
@@ -16,7 +16,7 @@ import { canViewTradiePricing } from "@/lib/tradie-access";
 export const metadata = pageMetadata({
   title: "Fees and credits",
   description:
-    "Sign in to manage Uber Tradies platform credits. Tradie pricing and lead packs are available after you sign in as a tradie. Operated by UBERTRADIES PTY LTD.",
+    "Sign in to manage Ubertradies platform credits. Tradie pricing and lead packs are available after you sign in as a tradie. Operated by UBERTRADIES PTY LTD.",
   path: "/payments",
 });
 
@@ -70,9 +70,7 @@ export default async function PaymentsPage() {
       <div className="mt-6">
         <PricingChoice compact />
       </div>
-      <div className="mt-6">
-        <MonthlyPlans stripeReady={ready} />
-      </div>
+      <SubscriptionReturnConfirm />
       <div className="mt-4">
         <ComplianceCheckNotice />
       </div>

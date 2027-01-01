@@ -254,7 +254,7 @@ export default function SecretaryPage() {
           </p>
         ) : null}
         <div className="flex flex-wrap gap-2">
-          <VoiceDictateButton label={t("secretaryMicStart")} onText={setQuestion} />
+          <VoiceDictateButton label={t("secretaryDictate")} onText={setQuestion} />
           <button className="btn btn-primary tap-target" disabled={busy} type="submit">
             {busy ? t("checking") : t("askSecretary", { name: SECRETARY.displayName })}
           </button>

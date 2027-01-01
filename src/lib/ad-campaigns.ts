@@ -19,7 +19,7 @@ export type AdSitelink = {
 export const GOOGLE_CUSTOMER_ADS: GoogleAdGroup = {
   id: "customer",
   headlines: [
-    "Uber Tradies Sydney",
+    "Ubertradies Sydney",
     "Post a Trade Job",
     "Find Local Providers",
     "Central Coast Trades",
@@ -50,7 +50,7 @@ export const GOOGLE_TRADIE_ADS: GoogleAdGroup = {
     "Register for Work",
     "Get Paid Job Leads",
     "Advertise Your Trade",
-    "Uber Tradies Providers",
+    "Ubertradies Providers",
     "Join as a Provider",
     "List Labour or Training",
     "Work Leads in Sydney",
@@ -106,11 +106,11 @@ export const GOOGLE_KEYWORDS = {
 
 export const META_ADS = {
   primaryText: [
-    "Need lawful trade, labour, training, or professional work done? Post a job on Uber Tradies and compare quotes from listed providers. Local work in Sydney, the Central Coast, Newcastle, and every region, plus international jobs. ubertradies.site",
-    "Have a lawful skill, trade, or profession? Register on Uber Tradies and quote on listed work. Trade leads and directory fees are paid. Operated by UBERTRADIES PTY LTD. Administration +61 420 112 731.",
+    "Need lawful trade, labour, training, or professional work done? Post a job on Ubertradies and compare quotes from listed providers. Local work in Sydney, the Central Coast, Newcastle, and every region, plus international jobs. ubertradies.site",
+    "Have a lawful skill, trade, or profession? Register on Ubertradies and quote on listed work. Trade leads and directory fees are paid. Operated by UBERTRADIES PTY LTD. Administration +61 420 112 731.",
   ],
   headlines: [
-    "Post a job on Uber Tradies",
+    "Post a job on Ubertradies",
     "Register your trade today",
     "Local and global work",
     "Sydney to worldwide jobs",
@@ -136,8 +136,8 @@ export const LINKEDIN_ADS = {
     "Find providers for multi-site property work",
   ],
   body: [
-    "Uber Tradies is the local and international marketplace for trades, labour, training and professional services, operated by UBERTRADIES PTY LTD (ABN 72 702 459 256). Builders, strata managers, real estate agents, and commercial teams can post lawful work and compare listed providers. Job settlements stay off-platform. https://ubertradies.site — Administration +61 420 112 731, enquiries@ubertradies.org.",
-    "Partner with Uber Tradies to point clients, tenants, and project teams to a public marketplace. Providers self-declare credentials. Clients verify licences independently. Platform fees use Stripe Checkout. https://ubertradies.site/advertise",
+    "Ubertradies is the local and international marketplace for trades, labour, training and professional services, operated by UBERTRADIES PTY LTD (ABN 72 702 459 256). Builders, strata managers, real estate agents, and commercial teams can post lawful work and compare listed providers. Job settlements stay off-platform. https://ubertradies.site — Administration +61 420 112 731, enquiries@ubertradies.org.",
+    "Partner with Ubertradies to point clients, tenants, and project teams to a public marketplace. Providers self-declare credentials. Clients verify licences independently. Platform fees use Stripe Checkout. https://ubertradies.site/advertise",
   ],
   ctas: ["Learn more", "Visit website", "Contact us"],
 } as const;
@@ -146,17 +146,17 @@ export const SHORT_SCRIPTS = {
   radio15:
     "Need a tradie, or have a lawful skill? Visit ubertradies.site. Post a job or register for work. Administration +61 420 112 731.",
   radio30:
-    "Uber Tradies is the local and international marketplace for trades, labour, training and professional services. Post a job or register for work at ubertradies.site. Operated by UBERTRADIES PTY LTD, ABN 72 702 459 256. Administration +61 420 112 731.",
+    "Ubertradies is the local and international marketplace for trades, labour, training and professional services. Post a job or register for work at ubertradies.site. Operated by UBERTRADIES PTY LTD, ABN 72 702 459 256. Administration +61 420 112 731.",
   video15:
     "Need work done, or looking for work? Open ubertradies.site. Post a job or register your skill. Administration +61 420 112 731.",
   video30:
-    "Uber Tradies connects customers and providers for lawful local and international work. Post a job or list a trade, labour role, training service, or profession at ubertradies.site. Administration +61 420 112 731.",
+    "Ubertradies connects customers and providers for lawful local and international work. Post a job or list a trade, labour role, training service, or profession at ubertradies.site. Administration +61 420 112 731.",
 } as const;
 
 export const PRINT_ASSETS = {
   posterHeadline: "Find lawful work or list a lawful skill",
-  posterScan: "Scan to open Uber Tradies",
-  pocketHeadline: "Scan for Uber Tradies",
+  posterScan: "Scan to open Ubertradies",
+  pocketHeadline: "Scan for Ubertradies",
   site: "ubertradies.site",
   phone: OPERATOR.phone,
   email: OPERATOR.emails.enquiries,

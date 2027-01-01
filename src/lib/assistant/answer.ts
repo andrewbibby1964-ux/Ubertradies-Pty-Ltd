@@ -34,7 +34,7 @@ export type ChatTurn = {
 };
 
 const CLARIFY =
-  "Do you need work done, do you offer a service, or do you have a question about Uber Tradies?";
+  "Do you need work done, do you offer a service, or do you have a question about Ubertradies?";
 
 function contactLine(): string {
   const contact = siteContactDetails();
@@ -118,7 +118,7 @@ function listingFromConversation(text: string): SecretaryReply | null {
     ? `The Safety page lists the details this site asks for. ${safety.url}`
     : contactLine();
   return {
-    answer: `Here is a listing draft from what you said. Qualifications stay your own claims, not checked by Uber Tradies. I cannot register you or promise work.\n\n${draft}\n\n${safetyNote} Check the draft, then register yourself at /register?role=provider.`,
+    answer: `Here is a listing draft from what you said. Qualifications stay your own claims, not checked by Ubertradies. I cannot register you or promise work.\n\n${draft}\n\n${safetyNote} Check the draft, then register yourself at /register?role=provider.`,
     links: [
       { href: listingRegisterHref(listing), label: "Open provider registration" },
       LINKS.safety,
@@ -162,7 +162,7 @@ export function answerAssistant(question: string, history: ChatTurn[] = []): Sec
 
   if (/(your name|who are you|who is cue|who is q|who is dennis|dennis cue|are you (?:a )?(?:person|human|ai))\b/.test(text) || /^(cue|q|dennis|dennis cue)\??$/.test(text)) {
     return {
-      answer: `I am ${SECRETARY.displayName}, the Uber Tradies AI assistant. I am an AI, not a person. I can draft a job or a provider listing, and answer questions from the site pages. I cannot post, register, pay, refund, or read accounts.`,
+      answer: `I am ${SECRETARY.displayName}, the Ubertradies AI assistant. I am an AI, not a person. I can draft a job or a provider listing, and answer questions from the site pages. I cannot post, register, pay, refund, or read accounts.`,
       links: [{ href: "/secretary", label: "Ask Dennis Cue" }],
       kind: "qa",
     };
@@ -196,13 +196,34 @@ export function answerAssistant(question: string, history: ChatTurn[] = []): Sec
   }
 
   if (isUponQuestion(raw)) {
-    return pageAnswer("upon", "Here is what the UPON page says.");
+    return pageAnswer(
+      "upon",
+      "Here is what the UPON page says. UPON is an independent initiative of Ubertradies founder Andrew Bibby, with no connection to the United Nations.",
+    );
+  }
+
+  if (/(what is ubertradies|what is uber tradies|what does ubertradies mean)/.test(text)) {
+    return pageAnswer("what-is-ubertradies", "Here is what the What is Ubertradies page says.");
   }
 
   const conversation = conversationText(raw, history);
   if (looksLikeProviderListing(raw) || looksLikeProviderListing(conversation)) {
     const listing = listingFromConversation(conversation);
     if (listing) return listing;
+  }
+
+  if (/(monthly plan|starter monthly|pro monthly|business monthly)/.test(text)) {
+    return pageAnswer(
+      "pricing",
+      "Monthly plans are no longer available for new purchases. Existing monthly subscribers can keep their current plan until they cancel. Pay per lead and yearly packs stay available.",
+    );
+  }
+
+  if (/(providers pay|pay for leads|how do providers pay)/.test(text)) {
+    return pageAnswer(
+      "pricing",
+      "Providers pay per lead with credits, or they can use a yearly lead pack or Annual Unlimited. Monthly plans are closed to new purchases.",
+    );
   }
 
   if (isPriceQuestion(raw) || /(quote on a job|how many credits)/.test(text)) {
@@ -233,7 +254,7 @@ export function answerAssistant(question: string, history: ChatTurn[] = []): Sec
   if (/(terms|platform services)/.test(text)) return pageAnswer("terms", "Here is what the terms page says.");
   if (/(insurance)/.test(text)) return pageAnswer("insurance", "Here is what the Insurance page says.");
   if (/(readiness)/.test(text)) return pageAnswer("readiness", "Here is what the Readiness page says.");
-  if (/(how (?:the site|uber tradies) works|how it works|how do i post|how to post)/.test(text)) {
+  if (/(how (?:the site|uber tradies|ubertradies) works|how it works|how do i post|how to post)/.test(text)) {
     return pageAnswer("post-a-job", "Customers post jobs themselves. Here is what the Post a job page says.", [LINKS.job]);
   }
   if (/(register|join|list my|founding)/.test(text) && isHowToQuestion(raw)) {
@@ -249,14 +270,14 @@ export function answerAssistant(question: string, history: ChatTurn[] = []): Sec
   if (/(who is the legal operator|who operates|abn)/.test(text)) {
     return pageAnswer(
       "terms",
-      `${OPERATOR.legalName} operates Uber Tradies. Check that ABN on ABN Lookup.`,
+      `${OPERATOR.legalName} operates Ubertradies. Check that ABN on ABN Lookup.`,
     );
   }
 
   if (/(building contract|written contract)/.test(text)) {
     return {
       answer:
-        "Uber Tradies uses the Fair Trading home building contract because it is fair for the client and the contractor. In NSW, residential work over $5,000 needs that written contract, and work over $20,000 uses the large jobs contract. Uber Tradies is not a party to that contract. See /building-contracts. This is not legal advice.",
+        "Ubertradies uses the Fair Trading home building contract because it is fair for the client and the contractor. In NSW, residential work over $5,000 needs that written contract, and work over $20,000 uses the large jobs contract. Ubertradies is not a party to that contract. See /building-contracts. This is not legal advice.",
       links: [{ href: "/building-contracts", label: "Building contracts" }, LINKS.safety],
       kind: "qa",
     };
@@ -265,7 +286,7 @@ export function answerAssistant(question: string, history: ChatTurn[] = []): Sec
   if (/(finance|loan|lend)/.test(text)) {
     return {
       answer:
-        "Uber Tradies does not lend money. Independent finance providers can list on the site. See /finance. This is not financial advice.",
+        "Ubertradies does not lend money. Independent finance providers can list on the site. See /finance. This is not financial advice.",
       links: [{ href: "/finance", label: "Finance" }],
       kind: "qa",
     };

@@ -14,8 +14,17 @@ import { interpolate } from "../i18n/interpolate";
 import { LEGAL_REQUIREMENTS } from "../legal-requirements";
 import { READINESS_CHECKS } from "../readiness";
 import { INSURANCE_REFERRAL_NOTICE, REFERRAL_COMMISSION_NOTICE } from "../referrals";
-import { SITE_URL } from "../seo";
-import { MONTHLY_PLANS } from "../subscription-plans";
+import {
+  SITE_URL,
+  WHAT_IS_UBERTRADIES_BODY,
+  WHAT_IS_UBERTRADIES_DEFINITION,
+  WHAT_IS_UBERTRADIES_TITLE,
+} from "../seo";
+import {
+  MONTHLY_PLAN_CHECKOUT_CLOSED_MESSAGE,
+  MONTHLY_PLANS,
+  MONTHLY_PLANS_OPEN_FOR_NEW_PURCHASE,
+} from "../subscription-plans";
 
 export const SITE_PAGE_NAMES = [
   "pricing",
@@ -33,6 +42,7 @@ export const SITE_PAGE_NAMES = [
   "terms",
   "contact",
   "upon",
+  "what-is-ubertradies",
 ] as const;
 
 export type SitePageName = (typeof SITE_PAGE_NAMES)[number];
@@ -53,6 +63,7 @@ export const SITE_PAGE_ROUTES: Record<SitePageName, string> = {
   terms: "/terms",
   contact: "/contact",
   upon: "/upon",
+  "what-is-ubertradies": "/what-is-ubertradies",
 };
 
 export type SitePageResult = {
@@ -84,6 +95,8 @@ const PAGE_ALIASES: Record<string, SitePageName> = {
   terms: "terms",
   contact: "contact",
   upon: "upon",
+  "what-is-ubertradies": "what-is-ubertradies",
+  whatisubertradies: "what-is-ubertradies",
 };
 
 function nowIso(): string {
@@ -134,7 +147,7 @@ function pricingText(): string {
   const payg = CREDIT_PACKS.filter((pack) => pack.group !== "yearly");
   return lines([
     "Pricing",
-    `These figures come from the live Uber Tradies price list operated by ${OPERATOR.legalName}. Prices are in Australian dollars.`,
+    `These figures come from the live Ubertradies price list operated by ${OPERATOR.legalName}. Prices are in Australian dollars.`,
     "What is free",
     "Customers can post a job for free.",
     "Browsing public provider listings is free.",
@@ -154,11 +167,13 @@ function pricingText(): string {
         `${pack.name}: ${pack.credits} credits for ${aud(pack.amountExGst)} + GST (${aud(pack.amount)}), lasting ${pack.durationMonths} months.`,
     ),
     `${ADVERTISING_PLAN.name}: ${aud(ADVERTISING_PLAN.amountExGst)} + GST (${aud(ADVERTISING_PLAN.amount)}) for ${ADVERTISING_PLAN.durationMonths} months.`,
-    "Monthly plans",
-    ...MONTHLY_PLANS.map(
-      (plan) =>
-        `${plan.name}: ${aud(plan.amountExGst)} + GST (${aud(plan.amount)}) per month, ${plan.credits} credits, up to ${plan.maxTrades} ${plan.maxTrades === 1 ? "trade" : "trades"} and ${plan.maxRegions} ${plan.maxRegions === 1 ? "region" : "regions"}.`,
-    ),
+    MONTHLY_PLANS_OPEN_FOR_NEW_PURCHASE ? "Monthly plans" : `Monthly plans are closed to new purchases. ${MONTHLY_PLAN_CHECKOUT_CLOSED_MESSAGE}`,
+    ...(MONTHLY_PLANS_OPEN_FOR_NEW_PURCHASE
+      ? MONTHLY_PLANS.map(
+          (plan) =>
+            `${plan.name}: ${aud(plan.amountExGst)} + GST (${aud(plan.amount)}) per month, ${plan.credits} credits, up to ${plan.maxTrades} ${plan.maxTrades === 1 ? "trade" : "trades"} and ${plan.maxRegions} ${plan.maxRegions === 1 ? "region" : "regions"}.`,
+        )
+      : []),
     "Do credits expire?",
     "Pay-as-you-go credit balances stay on the account. The code does not expire those balances.",
     "Yearly lead pack benefits last 12 months from payment.",
@@ -167,9 +182,9 @@ function pricingText(): string {
     "Annual Unlimited Lead Pack benefits last 12 months.",
     "An open job with no quotes can drop by 1 credit per day after 7 days until it becomes a free lead.",
     "When a customer receives a quote",
-    "The customer can compare quotes on the job, message the provider, and accept one quote. Accepting a quote books that provider. Uber Tradies does not take the job payment.",
+    "The customer can compare quotes on the job, message the provider, and accept one quote. Accepting a quote books that provider. Ubertradies does not take the job payment.",
     "Do providers pay for leads or registration?",
-    "Providers pay credits to unlock or quote on leads, or they can use a yearly lead pack, Annual Unlimited, or a monthly plan. Registration is currently described on the site as free for trade businesses.",
+    "Providers pay credits to unlock or quote on leads, or they can use a yearly lead pack or Annual Unlimited. Monthly plans are closed to new purchases. Registration is currently described on the site as free for trade businesses.",
   ]);
 }
 
@@ -401,6 +416,7 @@ function uponText(): string {
     t("uponPledgeTitle"),
     t("uponPledgeBody"),
     t("uponIndependenceTitle"),
+    t("uponFounderStatement"),
     t("uponIndependenceBody"),
     t("uponStatusTitle"),
     t("uponStatusBody"),
@@ -445,6 +461,8 @@ function pageText(page: SitePageName): string {
       return contactText();
     case "upon":
       return uponText();
+    case "what-is-ubertradies":
+      return lines([WHAT_IS_UBERTRADIES_TITLE, WHAT_IS_UBERTRADIES_DEFINITION, ...WHAT_IS_UBERTRADIES_BODY]);
     default: {
       const exhaustive: never = page;
       return exhaustive;

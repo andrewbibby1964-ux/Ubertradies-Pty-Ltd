@@ -123,7 +123,8 @@ describe("Tradie pricing visibility", () => {
     assert.match(payments, /CreditsHub/);
     assert.match(pricing, /What is free/);
     assert.match(pricing, /YEARLY_LEAD_PACKS/);
-    assert.match(pricing, /MONTHLY_PLANS/);
+    assert.doesNotMatch(pricing, /MONTHLY_PLANS/);
+    assert.doesNotMatch(pricing, />Monthly plans</);
     assert.match(pricing, /ADVERTISING_PLAN/);
     assert.doesNotMatch(pricing, /PaymentsPage/);
     assert.match(credits, /PaymentsPage/);

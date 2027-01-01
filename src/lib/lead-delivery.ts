@@ -67,7 +67,7 @@ export function leadDeliveryCopy(input: {
   const subject = `Lead accepted: ${input.job.title}`;
   const text = [
     `${OPERATOR.legalName} (ABN ${OPERATOR.abn}, ACN ${OPERATOR.acn})`,
-    `You accepted this Uber Tradies lead.`,
+    `You accepted this Ubertradies lead.`,
     input.job.title,
     place,
     input.job.description.slice(0, 600),
@@ -75,7 +75,7 @@ export function leadDeliveryCopy(input: {
     `Open the lead: ${link}`,
   ].join("\n");
   const sms = [
-    `Uber Tradies lead accepted: ${input.job.title}`,
+    `Ubertradies lead accepted: ${input.job.title}`,
     place,
     input.includeContact && input.job.customer_phone ? `Customer ${input.job.customer_phone}` : "",
     link,

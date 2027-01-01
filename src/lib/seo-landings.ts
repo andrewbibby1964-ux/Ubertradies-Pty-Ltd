@@ -327,7 +327,7 @@ export function regionLandingTitle(landing: SeoRegionLanding): string {
 
 export function regionLandingDescription(landing: SeoRegionLanding): string {
   return truncateDescription(
-    `Post a job. ${landing.name} trades and services. ${landing.summary} Uber Tradies is open worldwide.`,
+    `Post a job. ${landing.name} trades and services. ${landing.summary} Ubertradies is open worldwide.`,
   );
 }
 
@@ -364,7 +364,7 @@ function serviceJsonLd(input: {
     serviceType: input.serviceType,
     provider: { "@id": `${SITE_URL}/#organization` },
     areaServed: input.areaServed,
-    brand: "Uber Tradies",
+    brand: "Ubertradies",
   };
 }
 
@@ -376,7 +376,7 @@ export function tradeLandingJsonLd(landing: SeoTradeLanding) {
     "@graph": [
       organizationJsonLd(),
       serviceJsonLd({
-        name: `${landing.name} marketplace listing on Uber Tradies`,
+        name: `${landing.name} marketplace listing on Ubertradies`,
         description: tradeLandingDescription(landing),
         path,
         areaServed: ["Worldwide", "Australia"],
@@ -398,7 +398,7 @@ export function regionLandingJsonLd(landing: SeoRegionLanding) {
     "@graph": [
       organizationJsonLd(),
       serviceJsonLd({
-        name: `Uber Tradies in ${landing.name}`,
+        name: `Ubertradies in ${landing.name}`,
         description: regionLandingDescription(landing),
         path,
         areaServed: landing.kind === "worldwide" ? ["Worldwide"] : [landing.name],

@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Genuine recommendations",
   description:
-    "Read genuine recommendations from real Uber Tradies customers, tradies, professionals, and partners, or share your own. Sample testimonials are not published.",
+    "Read genuine recommendations from real Ubertradies customers, tradies, professionals, and partners, or share your own. Sample testimonials are not published.",
   path: "/recommendations",
 });
 

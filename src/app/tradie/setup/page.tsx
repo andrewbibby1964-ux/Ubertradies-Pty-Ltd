@@ -43,7 +43,7 @@ export default function TradieSetupPage() {
         if (profile?.abn) setAbn(profile.abn);
         if (profile?.id) setProfileReady(true);
         try {
-          const raw = sessionStorage.getItem("ut_listing_draft");
+          const raw = sessionStorage.getItem("ut_listing_draft") || sessionStorage.getItem("ut_provider_draft");
           if (raw) {
             const draft = JSON.parse(raw) as { trade?: string; serviceAreas?: string; businessName?: string };
             if (!profile?.trades?.[0] && draft.trade) setTrade(draft.trade);
@@ -60,6 +60,7 @@ export default function TradieSetupPage() {
           }
         } catch {
           sessionStorage.removeItem("ut_listing_draft");
+          sessionStorage.removeItem("ut_provider_draft");
         }
       })
       .catch(() => setError(t("setupLoadError")));

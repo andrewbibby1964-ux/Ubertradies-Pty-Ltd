@@ -18,23 +18,23 @@ export async function shareMarketplaceLink(options: {
 
 export async function shareJob(jobId: string, title: string): Promise<void> {
   await shareMarketplaceLink({
-    title: `Uber Tradies job: ${title}`,
-    message: `View this Uber Tradies job: ${title}`,
+    title: `Ubertradies job: ${title}`,
+    message: `View this Ubertradies job: ${title}`,
     path: `/jobs/${jobId}`,
   });
 }
 
 export async function shareProvider(providerId: string, name: string): Promise<void> {
   await shareMarketplaceLink({
-    title: `${name} on Uber Tradies`,
-    message: `View ${name} on the Uber Tradies marketplace.`,
+    title: `${name} on Ubertradies`,
+    message: `View ${name} on the Ubertradies marketplace.`,
     path: `/tradies/${providerId}`,
   });
 }
 
 export async function shareReferral(): Promise<void> {
   await shareMarketplaceLink({
-    title: "Join Uber Tradies",
+    title: "Join Ubertradies",
     message: `Post lawful work or list a trade on ${BRAND.name}, operated by ${BRAND.operator}.`,
     path: "/",
   });

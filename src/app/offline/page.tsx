@@ -6,7 +6,7 @@ import { OPERATOR } from "@/lib/entity";
 
 export const metadata: Metadata = {
   title: "Offline",
-  description: "Uber Tradies is unavailable while this device has no internet connection.",
+  description: "Ubertradies is unavailable while this device has no internet connection.",
   robots: { index: false, follow: false },
 };
 

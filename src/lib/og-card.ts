@@ -17,7 +17,7 @@ export type OgCardModel = {
 
 export function homeOgCard(): OgCardModel {
   return {
-    headline: "Uber Tradies",
+    headline: "Ubertradies",
     kicker: "Home",
     alt: `${OG_OPERATOR} — ${OG_TAGLINE}`,
   };
@@ -25,7 +25,7 @@ export function homeOgCard(): OgCardModel {
 
 export function advertiseOgCard(): OgCardModel {
   return {
-    headline: "Advertise Uber Tradies",
+    headline: "Advertise Ubertradies",
     kicker: "Advertise",
     alt: `Advertise ${OG_OPERATOR} — ${OG_TAGLINE}`,
   };
@@ -33,7 +33,7 @@ export function advertiseOgCard(): OgCardModel {
 
 export function promoteOgCard(): OgCardModel {
   return {
-    headline: "Promote Uber Tradies",
+    headline: "Promote Ubertradies",
     kicker: "Promote",
     alt: `Promote ${OG_OPERATOR} — ${OG_TAGLINE}`,
   };
@@ -43,7 +43,7 @@ export function uponOgCard(): OgCardModel {
   return {
     headline: "10% of proceeds to UPON",
     kicker: "Community pledge",
-    alt: `10% of Uber Tradies proceeds to UPON — ${OG_OPERATOR}`,
+    alt: `10% of Ubertradies proceeds to UPON — ${OG_OPERATOR}`,
   };
 }
 

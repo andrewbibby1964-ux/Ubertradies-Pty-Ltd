@@ -13,7 +13,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Platform Services Agreement",
   description:
-    "Platform Services Agreement for the Uber Tradies marketplace operated by UBERTRADIES PTY LTD, ABN 72 702 459 256, ACN 702 459 256.",
+    "Platform Services Agreement for the Ubertradies marketplace operated by UBERTRADIES PTY LTD, ABN 72 702 459 256, ACN 702 459 256.",
   path: "/terms",
 });
 

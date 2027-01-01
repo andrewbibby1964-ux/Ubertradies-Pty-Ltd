@@ -1,10 +1,10 @@
 {
-  "installAppTitle": "Uber Tradies をインストール",
+  "installAppTitle": "Ubertradies をインストール",
   "installAppIosHint": "共有をタップし、「ホーム画面に追加」を選んでください。",
   "installAppAndroidHint": "この端末ですばやく開くために、このサイトをアプリとしてインストールしてください。",
   "installAppDismiss": "後で",
   "offlineTitle": "オフラインです",
-  "offlineLead": "Uber Tradies の最新一覧、ログイン、支払いにはインターネット接続が必要です。再接続してからもう一度お試しください。",
+  "offlineLead": "Ubertradies の最新一覧、ログイン、支払いにはインターネット接続が必要です。再接続してからもう一度お試しください。",
   "offlineRetry": "再試行",
   "offlineHome": "ホームに戻る"
 }

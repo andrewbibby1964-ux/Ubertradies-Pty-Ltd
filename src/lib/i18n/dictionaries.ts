@@ -37,7 +37,7 @@ const enBase = {
   navDashboard: "Dashboard",
   navOperator: "Operator",
   heroBadge: "Local and international live trading",
-  heroTitle: "Uber Tradies — the local and international marketplace for trades, labour, training and professional services",
+  heroTitle: "Ubertradies — the local and international marketplace for trades, labour, training and professional services",
   heroBody:
     "Find local trades, labour, training, and professional services in every city and region, or post international and cross-border work worldwide. Compare quotes and settle the job directly. Anyone offering lawful work can list a trade, labour role, apprenticeship, licensed profession, training service, or business.",
   searchCategory: "Category",
@@ -57,9 +57,9 @@ const enBase = {
   trustBody:
     "Providers self-declare credentials. Clients and government buyers must independently verify licences, registrations, insurance, and local regulatory compliance before engaging.",
   licensingNotice:
-    "Uber Tradies does not claim automatic government licence, medical, legal, or credential verification.",
+    "Ubertradies does not claim automatic government licence, medical, legal, or credential verification.",
   signInTitle: "Sign in",
-  joinTitle: "Join Uber Tradies",
+  joinTitle: "Join Ubertradies",
   country: "Country",
   city: "City or region",
   timezone: "Time zone",
@@ -82,7 +82,7 @@ const enBase = {
   joinLead: "Create a client account, or list a lawful skill, trade, profession, training service, or business.",
   bannerTitle: "Local and international live trading",
   bannerBody:
-    "Find local trades, labour, training, and professional services in every city and region, or post international and cross-border work worldwide. Quotes use the job currency. Uber Tradies accepts fees, commissions, and credit packs in any currency supported by Stripe, converted using daily exchange rates.",
+    "Find local trades, labour, training, and professional services in every city and region, or post international and cross-border work worldwide. Quotes use the job currency. Ubertradies accepts fees, commissions, and credit packs in any currency supported by Stripe, converted using daily exchange rates.",
 } as const;
 
 export const en = { ...enBase, ...extraEn, ...moreEn, ...voiceEn, ...promoEn, ...uponEn, ...benchmarksEn, ...faqEn, ...pwaEn, ...audienceEn, ...improvementsEn };
@@ -110,7 +110,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     navDashboard: "Panel",
     navOperator: "Operador",
     heroBadge: "Comercio local e internacional en vivo",
-    heroTitle: "Uber Tradies — el mercado local e internacional de oficios, trabajo, formación y servicios profesionales",
+    heroTitle: "Ubertradies — el mercado local e internacional de oficios, trabajo, formación y servicios profesionales",
     heroBody:
       "Encuentre oficios, trabajo, formación y servicios profesionales locales en cada ciudad y región, o publique trabajo internacional y transfronterizo en todo el mundo. Compare presupuestos y liquide el trabajo directamente. Cualquier persona con un trabajo lícito puede publicar un oficio, un puesto de peón, una formación o una profesión.",
     searchCategory: "Categoría",
@@ -130,9 +130,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     trustBody:
       "Los proveedores declaran sus credenciales. Los clientes y las administraciones deben verificar de forma independiente licencias, seguros y el cumplimiento local.",
     licensingNotice:
-      "Uber Tradies no afirma una verificación automática de licencias, títulos médicos, jurídicos u otras credenciales.",
+      "Ubertradies no afirma una verificación automática de licencias, títulos médicos, jurídicos u otras credenciales.",
     signInTitle: "Iniciar sesión",
-    joinTitle: "Únase a Uber Tradies",
+    joinTitle: "Únase a Ubertradies",
     country: "País",
     city: "Ciudad o región",
     timezone: "Zona horaria",
@@ -155,7 +155,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     joinLead: "Cree una cuenta de cliente o publique un oficio, profesión, formación o empresa lícita.",
     bannerTitle: "Comercio mundial en vivo",
     bannerBody:
-      "Cualquier persona en cualquier país puede publicar un trabajo, y los proveedores de otro país pueden verlo y cotizar. Los presupuestos usan la moneda del trabajo. Uber Tradies acepta tarifas, comisiones y paquetes de créditos en cualquier moneda compatible con Stripe, convertida con los tipos de cambio diarios.",
+      "Cualquier persona en cualquier país puede publicar un trabajo, y los proveedores de otro país pueden verlo y cotizar. Los presupuestos usan la moneda del trabajo. Ubertradies acepta tarifas, comisiones y paquetes de créditos en cualquier moneda compatible con Stripe, convertida con los tipos de cambio diarios.",
   },
   fr: {
     ...en,
@@ -175,7 +175,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     navDashboard: "Tableau de bord",
     navOperator: "Opérateur",
     heroBadge: "Échanges locaux et internationaux en direct",
-    heroTitle: "Uber Tradies — la place de marché locale et internationale des métiers, du travail, de la formation et des services professionnels",
+    heroTitle: "Ubertradies — la place de marché locale et internationale des métiers, du travail, de la formation et des services professionnels",
     heroBody:
       "Trouvez des métiers, du travail, de la formation et des services professionnels locaux dans chaque ville et région, ou publiez un travail international et transfrontalier dans le monde entier. Comparez les devis et réglez le travail directement. Toute personne proposant un travail licite peut publier un métier, un poste d’ouvrier, une formation ou une profession.",
     searchCategory: "Catégorie",
@@ -195,9 +195,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     trustBody:
       "Les prestataires déclarent eux-mêmes leurs titres. Les clients et acheteurs publics doivent vérifier indépendamment licences, assurances et règles locales.",
     licensingNotice:
-      "Uber Tradies ne revendique aucune vérification automatique des licences, titres médicaux, juridiques ou autres.",
+      "Ubertradies ne revendique aucune vérification automatique des licences, titres médicaux, juridiques ou autres.",
     signInTitle: "Connexion",
-    joinTitle: "Rejoindre Uber Tradies",
+    joinTitle: "Rejoindre Ubertradies",
     country: "Pays",
     city: "Ville ou région",
     timezone: "Fuseau horaire",
@@ -220,7 +220,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     joinLead: "Créez un compte client, ou publiez une compétence, un métier, une profession, une formation ou une entreprise licite.",
     bannerTitle: "Commerce local et international en direct",
     bannerBody:
-      "Trouvez des métiers, de la main-d'œuvre, de la formation et des services professionnels locaux dans chaque ville et région, ou publiez un travail international et transfrontalier dans le monde entier. Les devis utilisent la devise du travail. Uber Tradies accepte les frais, commissions et packs de crédits dans toute devise prise en charge par Stripe, convertie selon les taux de change quotidiens.",
+      "Trouvez des métiers, de la main-d'œuvre, de la formation et des services professionnels locaux dans chaque ville et région, ou publiez un travail international et transfrontalier dans le monde entier. Les devis utilisent la devise du travail. Ubertradies accepte les frais, commissions et packs de crédits dans toute devise prise en charge par Stripe, convertie selon les taux de change quotidiens.",
   },
   de: {
     ...en,
@@ -240,7 +240,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     navDashboard: "Übersicht",
     navOperator: "Betreiber",
     heroBadge: "Lokaler und internationaler Live-Handel",
-    heroTitle: "Uber Tradies — der lokale und internationale Marktplatz für Handwerk, Arbeit, Ausbildung und professionelle Dienste",
+    heroTitle: "Ubertradies — der lokale und internationale Marktplatz für Handwerk, Arbeit, Ausbildung und professionelle Dienste",
     heroBody:
       "Finden Sie lokales Handwerk, Arbeit, Ausbildung und professionelle Dienste in jeder Stadt und Region, oder stellen Sie internationale und grenzüberschreitende Aufträge weltweit ein. Vergleichen Sie Angebote und rechnen Sie die Arbeit direkt ab. Wer rechtmäßige Arbeit anbietet, kann ein Gewerk, eine Helferstelle, eine Ausbildung oder einen Beruf listen.",
     searchCategory: "Kategorie",
@@ -260,9 +260,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     trustBody:
       "Anbieter erklären ihre Nachweise selbst. Kunden und öffentliche Auftraggeber müssen Lizenzen, Versicherungen und lokale Vorschriften selbst prüfen.",
     licensingNotice:
-      "Uber Tradies behauptet keine automatische behördliche, medizinische, rechtliche oder sonstige Nachweisprüfung.",
+      "Ubertradies behauptet keine automatische behördliche, medizinische, rechtliche oder sonstige Nachweisprüfung.",
     signInTitle: "Anmelden",
-    joinTitle: "Uber Tradies beitreten",
+    joinTitle: "Ubertradies beitreten",
     country: "Land",
     city: "Stadt oder Region",
     timezone: "Zeitzone",
@@ -285,7 +285,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     joinLead: "Erstellen Sie ein Kundenkonto oder listen Sie eine rechtmäßige Fähigkeit, ein Gewerk, einen Beruf, eine Ausbildung oder einen Betrieb.",
     bannerTitle: "Lokaler und internationaler Live-Handel",
     bannerBody:
-      "Finden Sie lokale Handwerke, Arbeit, Ausbildung und professionelle Dienste in jeder Stadt und Region, oder veröffentlichen Sie internationale und grenzüberschreitende Arbeit weltweit. Angebote verwenden die Währung des Auftrags. Uber Tradies akzeptiert Gebühren, Provisionen und Credit-Pakete in jeder von Stripe unterstützten Währung, umgerechnet mit den täglichen Wechselkursen.",
+      "Finden Sie lokale Handwerke, Arbeit, Ausbildung und professionelle Dienste in jeder Stadt und Region, oder veröffentlichen Sie internationale und grenzüberschreitende Arbeit weltweit. Angebote verwenden die Währung des Auftrags. Ubertradies akzeptiert Gebühren, Provisionen und Credit-Pakete in jeder von Stripe unterstützten Währung, umgerechnet mit den täglichen Wechselkursen.",
   },
   pt: {
     ...en,
@@ -305,7 +305,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     navDashboard: "Painel",
     navOperator: "Operador",
     heroBadge: "Comércio local e internacional em direto",
-    heroTitle: "Uber Tradies — o mercado local e internacional de ofícios, trabalho, formação e serviços profissionais",
+    heroTitle: "Ubertradies — o mercado local e internacional de ofícios, trabalho, formação e serviços profissionais",
     heroBody:
       "Encontre ofícios, trabalho, formação e serviços profissionais locais em cada cidade e região, ou publique trabalho internacional e transfronteiriço em todo o mundo. Compare orçamentos e liquide o trabalho diretamente. Qualquer pessoa com trabalho lícito pode anunciar um ofício, função de ajudante, formação ou profissão.",
     searchCategory: "Categoria",
@@ -325,9 +325,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     trustBody:
       "Os prestadores declaram as suas credenciais. Clientes e compradores públicos devem verificar de forma independente licenças, seguros e regras locais.",
     licensingNotice:
-      "A Uber Tradies não afirma verificação automática de licenças, títulos médicos, jurídicos ou outras credenciais.",
+      "A Ubertradies não afirma verificação automática de licenças, títulos médicos, jurídicos ou outras credenciais.",
     signInTitle: "Entrar",
-    joinTitle: "Aderir à Uber Tradies",
+    joinTitle: "Aderir à Ubertradies",
     country: "País",
     city: "Cidade ou região",
     timezone: "Fuso horário",
@@ -350,7 +350,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     joinLead: "Crie uma conta de cliente ou anuncie uma competência, ofício, profissão, formação ou empresa lícita.",
     bannerTitle: "Comércio local e internacional em direto",
     bannerBody:
-      "Encontre ofícios, trabalho, formação e serviços profissionais locais em cada cidade e região, ou publique trabalho internacional e transfronteiriço em todo o mundo. Os orçamentos usam a moeda do trabalho. A Uber Tradies aceita taxas, comissões e pacotes de créditos em qualquer moeda suportada pelo Stripe, convertida com as taxas de câmbio diárias.",
+      "Encontre ofícios, trabalho, formação e serviços profissionais locais em cada cidade e região, ou publique trabalho internacional e transfronteiriço em todo o mundo. Os orçamentos usam a moeda do trabalho. A Ubertradies aceita taxas, comissões e pacotes de créditos em qualquer moeda suportada pelo Stripe, convertida com as taxas de câmbio diárias.",
   },
   it: {
     ...en,
@@ -370,7 +370,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     navDashboard: "Bacheca",
     navOperator: "Operatore",
     heroBadge: "Scambi locali e internazionali attivi",
-    heroTitle: "Uber Tradies — il mercato locale e internazionale di mestieri, lavoro, formazione e servizi professionali",
+    heroTitle: "Ubertradies — il mercato locale e internazionale di mestieri, lavoro, formazione e servizi professionali",
     heroBody:
       "Trova mestieri, lavoro, formazione e servizi professionali locali in ogni città e regione, oppure pubblica lavoro internazionale e transfrontaliero in tutto il mondo. Confronta i preventivi e regola il lavoro direttamente. Chi offre lavoro lecito può inserire un mestiere, un ruolo di manovale, una formazione o una professione.",
     searchCategory: "Categoria",
@@ -390,9 +390,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     trustBody:
       "I fornitori dichiarano da soli le proprie credenziali. Clienti e acquirenti pubblici devono verificare in modo indipendente licenze, assicurazioni e norme locali.",
     licensingNotice:
-      "Uber Tradies non dichiara una verifica automatica di licenze, titoli medici, legali o altre credenziali.",
+      "Ubertradies non dichiara una verifica automatica di licenze, titoli medici, legali o altre credenziali.",
     signInTitle: "Accedi",
-    joinTitle: "Unisciti a Uber Tradies",
+    joinTitle: "Unisciti a Ubertradies",
     country: "Paese",
     city: "Città o regione",
     timezone: "Fuso orario",
@@ -415,7 +415,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     joinLead: "Crei un account cliente oppure pubblichi una competenza, un mestiere, una professione, una formazione o un’attività lecita.",
     bannerTitle: "Scambi locali e internazionali attivi",
     bannerBody:
-      "Trova mestieri, lavoro, formazione e servizi professionali locali in ogni città e regione, oppure pubblica lavoro internazionale e transfrontaliero in tutto il mondo. I preventivi usano la valuta del lavoro. Uber Tradies accetta commissioni, provvigioni e pacchetti di crediti in qualsiasi valuta supportata da Stripe, convertita con i tassi di cambio giornalieri.",
+      "Trova mestieri, lavoro, formazione e servizi professionali locali in ogni città e regione, oppure pubblica lavoro internazionale e transfrontaliero in tutto il mondo. I preventivi usano la valuta del lavoro. Ubertradies accetta commissioni, provvigioni e pacchetti di crediti in qualsiasi valuta supportata da Stripe, convertita con i tassi di cambio giornalieri.",
   },
   nl: {
     ...en,
@@ -435,7 +435,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     navDashboard: "Dashboard",
     navOperator: "Beheerder",
     heroBadge: "Lokale en internationale live handel",
-    heroTitle: "Uber Tradies — de lokale en internationale marktplaats voor vakwerk, arbeid, opleiding en professionele diensten",
+    heroTitle: "Ubertradies — de lokale en internationale marktplaats voor vakwerk, arbeid, opleiding en professionele diensten",
     heroBody:
       "Vind lokaal vakwerk, arbeid, opleiding en professionele diensten in elke stad en regio, of plaats internationaal en grensoverschrijdend werk wereldwijd. Vergelijk offertes en reken het werk rechtstreeks af. Iedereen met rechtmatig werk kan een vak, hulpkrachtrol, opleiding of beroep plaatsen.",
     searchCategory: "Categorie",
@@ -455,9 +455,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     trustBody:
       "Aanbieders verklaren hun bevoegdheden zelf. Klanten en overheidsinkopers moeten vergunningen, verzekeringen en lokale regels zelf controleren.",
     licensingNotice:
-      "Uber Tradies claimt geen automatische overheids-, medische, juridische of andere verificatie van bevoegdheden.",
+      "Ubertradies claimt geen automatische overheids-, medische, juridische of andere verificatie van bevoegdheden.",
     signInTitle: "Inloggen",
-    joinTitle: "Word lid van Uber Tradies",
+    joinTitle: "Word lid van Ubertradies",
     country: "Land",
     city: "Stad of regio",
     timezone: "Tijdzone",
@@ -480,7 +480,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     joinLead: "Maak een klantaccount of vermeld een rechtmatige vaardigheid, vak, beroep, opleiding of bedrijf.",
     bannerTitle: "Lokale en internationale live handel",
     bannerBody:
-      "Vind lokale vakken, arbeid, opleiding en professionele diensten in elke stad en regio, of plaats internationaal en grensoverschrijdend werk wereldwijd. Offertes gebruiken de valuta van de klus. Uber Tradies accepteert kosten, commissies en creditpakketten in elke door Stripe ondersteunde valuta, omgerekend met de dagelijkse wisselkoersen.",
+      "Vind lokale vakken, arbeid, opleiding en professionele diensten in elke stad en regio, of plaats internationaal en grensoverschrijdend werk wereldwijd. Offertes gebruiken de valuta van de klus. Ubertradies accepteert kosten, commissies en creditpakketten in elke door Stripe ondersteunde valuta, omgerekend met de dagelijkse wisselkoersen.",
   },
   pl: {
     ...en,
@@ -500,7 +500,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     navDashboard: "Panel",
     navOperator: "Operator",
     heroBadge: "Lokalny i międzynarodowy handel na żywo",
-    heroTitle: "Uber Tradies — lokalny i międzynarodowy rynek rzemiosła, pracy, szkoleń i usług profesjonalnych",
+    heroTitle: "Ubertradies — lokalny i międzynarodowy rynek rzemiosła, pracy, szkoleń i usług profesjonalnych",
     heroBody:
       "Znajdź lokalne rzemiosło, pracę, szkolenia i usługi profesjonalne w każdym mieście i regionie albo opublikuj pracę międzynarodową i transgraniczną na całym świecie. Porównaj oferty i rozlicz pracę bezpośrednio. Każda osoba oferująca legalną pracę może dodać zawód, pracę pomocniczą, szkolenie lub profesję.",
     searchCategory: "Kategoria",
@@ -520,9 +520,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     trustBody:
       "Wykonawcy sami deklarują uprawnienia. Klienci i zamawiający publiczni muszą samodzielnie sprawdzić licencje, ubezpieczenia i lokalne przepisy.",
     licensingNotice:
-      "Uber Tradies nie twierdzi, że automatycznie weryfikuje licencje, uprawnienia medyczne, prawne ani inne.",
+      "Ubertradies nie twierdzi, że automatycznie weryfikuje licencje, uprawnienia medyczne, prawne ani inne.",
     signInTitle: "Zaloguj się",
-    joinTitle: "Dołącz do Uber Tradies",
+    joinTitle: "Dołącz do Ubertradies",
     country: "Kraj",
     city: "Miasto lub region",
     timezone: "Strefa czasowa",
@@ -545,7 +545,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     joinLead: "Utwórz konto klienta albo opublikuj zgodną z prawem umiejętność, zawód, profesję, szkolenie lub firmę.",
     bannerTitle: "Lokalny i międzynarodowy handel na żywo",
     bannerBody:
-      "Znajdź lokalne zawody, pracę, szkolenia i usługi profesjonalne w każdym mieście i regionie albo opublikuj pracę międzynarodową i transgraniczną na całym świecie. Wyceny używają waluty zlecenia. Uber Tradies przyjmuje opłaty, prowizje i pakiety kredytów w każdej walucie obsługiwanej przez Stripe, przeliczonej według dziennych kursów.",
+      "Znajdź lokalne zawody, pracę, szkolenia i usługi profesjonalne w każdym mieście i regionie albo opublikuj pracę międzynarodową i transgraniczną na całym świecie. Wyceny używają waluty zlecenia. Ubertradies przyjmuje opłaty, prowizje i pakiety kredytów w każdej walucie obsługiwanej przez Stripe, przeliczonej według dziennych kursów.",
   },
   tr: {
     ...en,
@@ -565,7 +565,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     navDashboard: "Panel",
     navOperator: "Operatör",
     heroBadge: "Yerel ve uluslararası canlı ticaret",
-    heroTitle: "Uber Tradies — meslek, işgücü, eğitim ve profesyonel hizmetler için yerel ve uluslararası pazar",
+    heroTitle: "Ubertradies — meslek, işgücü, eğitim ve profesyonel hizmetler için yerel ve uluslararası pazar",
     heroBody:
       "Her şehir ve bölgede yerel meslek, işgücü, eğitim ve profesyonel hizmet bulun veya dünya çapında uluslararası ve sınır ötesi iş yayınlayın. Teklifleri karşılaştırın ve işi doğrudan sonuçlandırın. Yasal iş sunan herkes bir meslek, işçi rolü, eğitim veya uzmanlık listeleyebilir.",
     searchCategory: "Kategori",
@@ -585,9 +585,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     trustBody:
       "Sağlayıcılar belgelerini kendileri beyan eder. Müşteriler ve kamu alıcıları lisans, sigorta ve yerel kuralları bağımsız olarak doğrulamalıdır.",
     licensingNotice:
-      "Uber Tradies otomatik resmi, tıbbi, hukuki veya başka bir belge doğrulaması iddia etmez.",
+      "Ubertradies otomatik resmi, tıbbi, hukuki veya başka bir belge doğrulaması iddia etmez.",
     signInTitle: "Giriş yap",
-    joinTitle: "Uber Tradies’e katılın",
+    joinTitle: "Ubertradies’e katılın",
     country: "Ülke",
     city: "Şehir veya bölge",
     timezone: "Saat dilimi",
@@ -610,7 +610,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     joinLead: "Bir müşteri hesabı oluşturun veya yasal bir beceri, meslek, uzmanlık, eğitim ya da işletme listeleyin.",
     bannerTitle: "Yerel ve uluslararası canlı ticaret",
     bannerBody:
-      "Her şehir ve bölgede yerel meslek, işgücü, eğitim ve profesyonel hizmetleri bulun veya dünya çapında uluslararası ve sınır ötesi iş yayınlayın. Teklifler işin para birimini kullanır. Uber Tradies, Stripe tarafından desteklenen herhangi bir para biriminde ücret, komisyon ve kredi paketlerini günlük döviz kurlarıyla kabul eder.",
+      "Her şehir ve bölgede yerel meslek, işgücü, eğitim ve profesyonel hizmetleri bulun veya dünya çapında uluslararası ve sınır ötesi iş yayınlayın. Teklifler işin para birimini kullanır. Ubertradies, Stripe tarafından desteklenen herhangi bir para biriminde ücret, komisyon ve kredi paketlerini günlük döviz kurlarıyla kabul eder.",
   },
   ar: {
     ...en,
@@ -740,7 +740,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     joinLead: "ग्राहक खाता बनाएँ, या कोई वैध कौशल, पेशा, व्यवसाय, प्रशिक्षण या उद्यम सूचीबद्ध करें।",
     bannerTitle: "स्थानीय और अंतरराष्ट्रीय लाइव व्यापार",
     bannerBody:
-      "हर शहर और क्षेत्र में स्थानीय ट्रेड, श्रम, प्रशिक्षण और पेशेवर सेवाएँ खोजें, या दुनिया भर में अंतरराष्ट्रीय और सीमा-पार काम पोस्ट करें। कोटेशन काम की मुद्रा का उपयोग करते हैं। Uber Tradies Stripe द्वारा समर्थित किसी भी मुद्रा में शुल्क, कमीशन और क्रेडिट पैक स्वीकार करता है, जिन्हें दैनिक विनिमय दरों से बदला जाता है।",
+      "हर शहर और क्षेत्र में स्थानीय ट्रेड, श्रम, प्रशिक्षण और पेशेवर सेवाएँ खोजें, या दुनिया भर में अंतरराष्ट्रीय और सीमा-पार काम पोस्ट करें। कोटेशन काम की मुद्रा का उपयोग करते हैं। Ubertradies Stripe द्वारा समर्थित किसी भी मुद्रा में शुल्क, कमीशन और क्रेडिट पैक स्वीकार करता है, जिन्हें दैनिक विनिमय दरों से बदला जाता है।",
   },
   "zh-Hans": {
     ...en,
@@ -760,7 +760,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     navDashboard: "控制台",
     navOperator: "运营方",
     heroBadge: "本地与国际实时交易",
-    heroTitle: "Uber Tradies — 面向工种、劳务、培训与专业服务的本地与国际市场",
+    heroTitle: "Ubertradies — 面向工种、劳务、培训与专业服务的本地与国际市场",
     heroBody:
       "可在每个城市和地区寻找本地工种、劳务、培训与专业服务，也可在全球发布国际与跨境工作。比较报价并直接结算。任何提供合法工作的人都可以列出工种、普工岗位、培训或专业服务。",
     searchCategory: "分类",
@@ -777,9 +777,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     footerLive: "全球实时交易。报价使用工作所在地货币。",
     trustTitle: "信任、安全与政府采购准备",
     trustBody: "服务方自行申报资质。客户和政府采购方必须独立核验执照、保险和当地合规要求。",
-    licensingNotice: "Uber Tradies 不声称自动核验政府执照、医疗、法律或其他资质。",
+    licensingNotice: "Ubertradies 不声称自动核验政府执照、医疗、法律或其他资质。",
     signInTitle: "登录",
-    joinTitle: "加入 Uber Tradies",
+    joinTitle: "加入 Ubertradies",
     country: "国家",
     city: "城市或地区",
     timezone: "时区",
@@ -802,7 +802,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     joinLead: "创建客户账户，或发布合法的技能、工种、职业、培训或企业。",
     bannerTitle: "本地与国际实时交易",
     bannerBody:
-      "在每个城市和地区查找本地工种、劳务、培训和专业服务，或在全球发布国际与跨境工作。报价使用工作货币。Uber Tradies 接受 Stripe 支持的任何货币支付费用、佣金和积分套餐，并按每日汇率换算。",
+      "在每个城市和地区查找本地工种、劳务、培训和专业服务，或在全球发布国际与跨境工作。报价使用工作货币。Ubertradies 接受 Stripe 支持的任何货币支付费用、佣金和积分套餐，并按每日汇率换算。",
   },
   "zh-Hant": {
     ...en,
@@ -822,7 +822,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     navDashboard: "控制台",
     navOperator: "營運方",
     heroBadge: "本地與國際即時交易",
-    heroTitle: "Uber Tradies — 面向工種、勞務、培訓與專業服務的本地與國際市場",
+    heroTitle: "Ubertradies — 面向工種、勞務、培訓與專業服務的本地與國際市場",
     heroBody:
       "可在每個城市和地區尋找本地工種、勞務、培訓與專業服務，也可在全球發布國際與跨境工作。比較報價並直接結算。任何提供合法工作的人都可以列出工種、普工崗位、培訓或專業服務。",
     searchCategory: "分類",
@@ -839,9 +839,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     footerLive: "全球即時交易。報價使用工作所在地貨幣。",
     trustTitle: "信任、安全與政府採購準備",
     trustBody: "服務方自行申報資質。客戶和政府採購方必須獨立核驗執照、保險和當地合規要求。",
-    licensingNotice: "Uber Tradies 不聲稱自動核驗政府執照、醫療、法律或其他資質。",
+    licensingNotice: "Ubertradies 不聲稱自動核驗政府執照、醫療、法律或其他資質。",
     signInTitle: "登入",
-    joinTitle: "加入 Uber Tradies",
+    joinTitle: "加入 Ubertradies",
     country: "國家",
     city: "城市或地區",
     timezone: "時區",
@@ -864,7 +864,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     joinLead: "建立客戶帳戶，或發布合法的技能、工種、職業、培訓或企業。",
     bannerTitle: "本地與國際即時交易",
     bannerBody:
-      "在每個城市和地區尋找本地工種、勞務、培訓和專業服務，或在全球發布國際與跨境工作。報價使用工作貨幣。Uber Tradies 接受 Stripe 支援的任何貨幣支付費用、佣金和點數套餐，並按每日匯率換算。",
+      "在每個城市和地區尋找本地工種、勞務、培訓和專業服務，或在全球發布國際與跨境工作。報價使用工作貨幣。Ubertradies 接受 Stripe 支援的任何貨幣支付費用、佣金和點數套餐，並按每日匯率換算。",
   },
   ja: {
     ...en,
@@ -884,7 +884,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     navDashboard: "ダッシュボード",
     navOperator: "運営者",
     heroBadge: "地域および国際のライブ取引",
-    heroTitle: "Uber Tradies — 職種、労働、研修、専門サービスの地域および国際市場",
+    heroTitle: "Ubertradies — 職種、労働、研修、専門サービスの地域および国際市場",
     heroBody:
       "各都市と地域で地元の職種、労働、研修、専門サービスを探すか、世界中で国際および越境の仕事を投稿できます。見積を比較し、作業は当事者間で直接精算できます。合法な仕事を提供する人は、職種、作業員、研修、専門サービスを掲載できます。",
     searchCategory: "カテゴリ",
@@ -902,9 +902,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     trustTitle: "信頼、安全、政府調達への備え",
     trustBody:
       "提供者は資格を自己申告します。顧客と政府の調達担当者は、免許、保険、現地規制を独自に確認する必要があります。",
-    licensingNotice: "Uber Tradies は政府免許、医療、法律その他の資格を自動確認するとは主張しません。",
+    licensingNotice: "Ubertradies は政府免許、医療、法律その他の資格を自動確認するとは主張しません。",
     signInTitle: "ログイン",
-    joinTitle: "Uber Tradies に登録",
+    joinTitle: "Ubertradies に登録",
     country: "国",
     city: "都市または地域",
     timezone: "タイムゾーン",
@@ -927,7 +927,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     joinLead: "顧客アカウントを作成するか、合法な技能、職種、専門職、研修、事業を掲載します。",
     bannerTitle: "地域および国際のライブ取引",
     bannerBody:
-      "各都市と地域で地元の職種、労働、研修、専門サービスを探すか、世界中で国際および越境の仕事を投稿できます。見積は仕事の通貨を使います。Uber Tradies は Stripe が対応する任意の通貨で手数料、コミッション、クレジットパックを受け付け、日次為替レートで換算します。",
+      "各都市と地域で地元の職種、労働、研修、専門サービスを探すか、世界中で国際および越境の仕事を投稿できます。見積は仕事の通貨を使います。Ubertradies は Stripe が対応する任意の通貨で手数料、コミッション、クレジットパックを受け付け、日次為替レートで換算します。",
   },
   ko: {
     ...en,
@@ -947,7 +947,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     navDashboard: "대시보드",
     navOperator: "운영자",
     heroBadge: "지역 및 국제 실시간 거래",
-    heroTitle: "Uber Tradies — 직종, 노동, 교육 및 전문 서비스의 지역 및 국제 시장",
+    heroTitle: "Ubertradies — 직종, 노동, 교육 및 전문 서비스의 지역 및 국제 시장",
     heroBody:
       "모든 도시와 지역에서 현지 직종, 노동, 교육 및 전문 서비스를 찾거나, 전 세계 국제 및 국경 간 작업을 게시하세요. 견적을 비교한 뒤 작업은 당사자끼리 직접 정산합니다. 합법적인 일을 제공하는 누구나 직종, 현장 보조, 교육 또는 전문 서비스를 등록할 수 있습니다.",
     searchCategory: "분류",
@@ -965,9 +965,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     trustTitle: "신뢰, 안전 및 공공 조달 준비",
     trustBody:
       "제공자는 자격을 스스로 신고합니다. 고객과 공공 구매자는 면허, 보험, 현지 규정을 독립적으로 확인해야 합니다.",
-    licensingNotice: "Uber Tradies는 정부 면허, 의료, 법률 또는 기타 자격의 자동 검증을 주장하지 않습니다.",
+    licensingNotice: "Ubertradies는 정부 면허, 의료, 법률 또는 기타 자격의 자동 검증을 주장하지 않습니다.",
     signInTitle: "로그인",
-    joinTitle: "Uber Tradies 가입",
+    joinTitle: "Ubertradies 가입",
     country: "국가",
     city: "도시 또는 지역",
     timezone: "시간대",
@@ -990,7 +990,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     joinLead: "고객 계정을 만들거나 합법적인 기술, 직종, 전문직, 교육 또는 사업을 등록하세요.",
     bannerTitle: "지역 및 국제 실시간 거래",
     bannerBody:
-      "모든 도시와 지역에서 현지 직종, 노동, 교육, 전문 서비스를 찾거나 전 세계 국제 및 국경 간 작업을 게시하세요. 견적은 작업 통화를 사용합니다. Uber Tradies는 Stripe가 지원하는 모든 통화로 수수료, 커미션, 크레딧 팩을 받으며 일일 환율로 환산합니다.",
+      "모든 도시와 지역에서 현지 직종, 노동, 교육, 전문 서비스를 찾거나 전 세계 국제 및 국경 간 작업을 게시하세요. 견적은 작업 통화를 사용합니다. Ubertradies는 Stripe가 지원하는 모든 통화로 수수료, 커미션, 크레딧 팩을 받으며 일일 환율로 환산합니다.",
   },
   vi: {
     ...en,
@@ -1010,7 +1010,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     navDashboard: "Bảng điều khiển",
     navOperator: "Người vận hành",
     heroBadge: "Giao dịch địa phương và quốc tế trực tiếp",
-    heroTitle: "Uber Tradies — thị trường địa phương và quốc tế về nghề, lao động, đào tạo và dịch vụ chuyên môn",
+    heroTitle: "Ubertradies — thị trường địa phương và quốc tế về nghề, lao động, đào tạo và dịch vụ chuyên môn",
     heroBody:
       "Tìm nghề, lao động, đào tạo và dịch vụ chuyên môn địa phương tại mọi thành phố và khu vực, hoặc đăng việc quốc tế và xuyên biên giới trên toàn thế giới. So sánh báo giá và thanh toán công việc trực tiếp. Bất kỳ ai cung cấp công việc hợp pháp đều có thể đăng nghề, lao động phổ thông, đào tạo hoặc chuyên môn.",
     searchCategory: "Danh mục",
@@ -1030,9 +1030,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     trustBody:
       "Nhà cung cấp tự khai báo chứng chỉ. Khách hàng và bên mua công phải tự xác minh giấy phép, bảo hiểm và quy định địa phương.",
     licensingNotice:
-      "Uber Tradies không tuyên bố xác minh tự động giấy phép nhà nước, y tế, pháp lý hoặc chứng chỉ khác.",
+      "Ubertradies không tuyên bố xác minh tự động giấy phép nhà nước, y tế, pháp lý hoặc chứng chỉ khác.",
     signInTitle: "Đăng nhập",
-    joinTitle: "Tham gia Uber Tradies",
+    joinTitle: "Tham gia Ubertradies",
     country: "Quốc gia",
     city: "Thành phố hoặc khu vực",
     timezone: "Múi giờ",
@@ -1055,7 +1055,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     joinLead: "Tạo tài khoản khách hàng, hoặc đăng kỹ năng, ngành nghề, chuyên môn, đào tạo hoặc doanh nghiệp hợp pháp.",
     bannerTitle: "Giao dịch địa phương và quốc tế trực tiếp",
     bannerBody:
-      "Tìm ngành nghề, lao động, đào tạo và dịch vụ chuyên môn địa phương ở mọi thành phố và khu vực, hoặc đăng việc quốc tế và xuyên biên giới trên toàn thế giới. Báo giá dùng tiền tệ của công việc. Uber Tradies chấp nhận phí, hoa hồng và gói tín dụng bằng mọi loại tiền Stripe hỗ trợ, quy đổi theo tỷ giá hàng ngày.",
+      "Tìm ngành nghề, lao động, đào tạo và dịch vụ chuyên môn địa phương ở mọi thành phố và khu vực, hoặc đăng việc quốc tế và xuyên biên giới trên toàn thế giới. Báo giá dùng tiền tệ của công việc. Ubertradies chấp nhận phí, hoa hồng và gói tín dụng bằng mọi loại tiền Stripe hỗ trợ, quy đổi theo tỷ giá hàng ngày.",
   },
   id: {
     ...en,
@@ -1075,7 +1075,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     navDashboard: "Dasbor",
     navOperator: "Operator",
     heroBadge: "Perdagangan lokal dan internasional langsung",
-    heroTitle: "Uber Tradies — pasar lokal dan internasional untuk keahlian, tenaga kerja, pelatihan, dan jasa profesional",
+    heroTitle: "Ubertradies — pasar lokal dan internasional untuk keahlian, tenaga kerja, pelatihan, dan jasa profesional",
     heroBody:
       "Temukan keahlian, tenaga kerja, pelatihan, dan jasa profesional lokal di setiap kota dan wilayah, atau pasang pekerjaan internasional dan lintas batas di seluruh dunia. Bandingkan penawaran dan selesaikan pekerjaan secara langsung. Siapa pun yang menawarkan pekerjaan sah dapat mencantumkan keahlian, peran pekerja, pelatihan, atau profesi.",
     searchCategory: "Kategori",
@@ -1095,9 +1095,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     trustBody:
       "Penyedia menyatakan kredensial sendiri. Klien dan pembeli pemerintah harus memverifikasi lisensi, asuransi, dan kepatuhan lokal secara mandiri.",
     licensingNotice:
-      "Uber Tradies tidak mengklaim verifikasi otomatis lisensi pemerintah, medis, hukum, atau kredensial lain.",
+      "Ubertradies tidak mengklaim verifikasi otomatis lisensi pemerintah, medis, hukum, atau kredensial lain.",
     signInTitle: "Masuk",
-    joinTitle: "Gabung Uber Tradies",
+    joinTitle: "Gabung Ubertradies",
     country: "Negara",
     city: "Kota atau wilayah",
     timezone: "Zona waktu",
@@ -1120,7 +1120,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     joinLead: "Buat akun pelanggan, atau daftarkan keahlian, bidang, profesi, pelatihan, atau usaha yang sah.",
     bannerTitle: "Perdagangan lokal dan internasional langsung",
     bannerBody:
-      "Temukan jasa, tenaga kerja, pelatihan, dan layanan profesional lokal di setiap kota dan wilayah, atau posting pekerjaan internasional dan lintas batas di seluruh dunia. Penawaran memakai mata uang pekerjaan. Uber Tradies menerima biaya, komisi, dan paket kredit dalam mata uang apa pun yang didukung Stripe, dikonversi dengan kurs harian.",
+      "Temukan jasa, tenaga kerja, pelatihan, dan layanan profesional lokal di setiap kota dan wilayah, atau posting pekerjaan internasional dan lintas batas di seluruh dunia. Penawaran memakai mata uang pekerjaan. Ubertradies menerima biaya, komisi, dan paket kredit dalam mata uang apa pun yang didukung Stripe, dikonversi dengan kurs harian.",
   },
   th: {
     ...en,
@@ -1140,7 +1140,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     navDashboard: "แดชบอร์ด",
     navOperator: "ผู้ดูแล",
     heroBadge: "การซื้อขายท้องถิ่นและระหว่างประเทศแบบสด",
-    heroTitle: "Uber Tradies — ตลาดท้องถิ่นและระหว่างประเทศสำหรับวิชาชีพ แรงงาน การฝึกอบรม และบริการมืออาชีพ",
+    heroTitle: "Ubertradies — ตลาดท้องถิ่นและระหว่างประเทศสำหรับวิชาชีพ แรงงาน การฝึกอบรม และบริการมืออาชีพ",
     heroBody:
       "ค้นหาวิชาชีพ แรงงาน การฝึกอบรม และบริการมืออาชีพในทุกเมืองและภูมิภาค หรือโพสต์งานระหว่างประเทศและข้ามพรมแดนทั่วโลก เปรียบเทียบใบเสนอราคาและชำระงานโดยตรง ผู้ที่เสนองานที่ชอบด้วยกฎหมายสามารถลงประกาศวิชาชีพ แรงงานทั่วไป การฝึกอบรม หรือวิชาชีพเฉพาะได้",
     searchCategory: "หมวดหมู่",
@@ -1158,9 +1158,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     trustTitle: "ความเชื่อถือ ความปลอดภัย และความพร้อมด้านการจัดซื้อภาครัฐ",
     trustBody:
       "ผู้ให้บริการแจ้งคุณสมบัติด้วยตนเอง ลูกค้าและผู้ซื้อภาครัฐต้องตรวจสอบใบอนุญาต ประกัน และกฎท้องถิ่นด้วยตนเอง",
-    licensingNotice: "Uber Tradies ไม่อ้างว่ามีการตรวจสอบใบอนุญาต ทางการแพทย์ กฎหมาย หรือคุณสมบัติอื่นโดยอัตโนมัติ",
+    licensingNotice: "Ubertradies ไม่อ้างว่ามีการตรวจสอบใบอนุญาต ทางการแพทย์ กฎหมาย หรือคุณสมบัติอื่นโดยอัตโนมัติ",
     signInTitle: "เข้าสู่ระบบ",
-    joinTitle: "เข้าร่วม Uber Tradies",
+    joinTitle: "เข้าร่วม Ubertradies",
     country: "ประเทศ",
     city: "เมืองหรือภูมิภาค",
     timezone: "เขตเวลา",
@@ -1183,7 +1183,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     joinLead: "สร้างบัญชีลูกค้า หรือลงทักษะ งานช่าง วิชาชีพ การฝึกอบรม หรือธุรกิจที่ถูกกฎหมาย",
     bannerTitle: "การซื้อขายท้องถิ่นและระหว่างประเทศแบบสด",
     bannerBody:
-      "ค้นหางานช่าง แรงงาน การฝึกอบรม และบริการวิชาชีพในทุกเมืองและภูมิภาค หรือโพสต์งานระหว่างประเทศและข้ามพรมแดนทั่วโลก ใบเสนอราคาใช้สกุลเงินของงาน Uber Tradies รับค่าธรรมเนียม ค่านายหน้า และแพ็กเครดิตในสกุลเงินที่ Stripe รองรับ โดยแปลงตามอัตราแลกเปลี่ยนรายวัน",
+      "ค้นหางานช่าง แรงงาน การฝึกอบรม และบริการวิชาชีพในทุกเมืองและภูมิภาค หรือโพสต์งานระหว่างประเทศและข้ามพรมแดนทั่วโลก ใบเสนอราคาใช้สกุลเงินของงาน Ubertradies รับค่าธรรมเนียม ค่านายหน้า และแพ็กเครดิตในสกุลเงินที่ Stripe รองรับ โดยแปลงตามอัตราแลกเปลี่ยนรายวัน",
   },
   fil: {
     ...en,
@@ -1203,7 +1203,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     navDashboard: "Dashboard",
     navOperator: "Operator",
     heroBadge: "Lokal at internasyonal na live na kalakalan",
-    heroTitle: "Uber Tradies — ang lokal at internasyonal na pamilihan ng hanapbuhay, paggawa, pagsasanay at propesyonal na serbisyo",
+    heroTitle: "Ubertradies — ang lokal at internasyonal na pamilihan ng hanapbuhay, paggawa, pagsasanay at propesyonal na serbisyo",
     heroBody:
       "Maghanap ng lokal na hanapbuhay, paggawa, pagsasanay, at propesyonal na serbisyo sa bawat lungsod at rehiyon, o mag-post ng internasyonal at cross-border na trabaho sa buong mundo. Ihambing ang mga quote at ayusin ang trabaho nang direkta. Sinumang nag-aalok ng legal na trabaho ay maaaring maglista ng hanapbuhay, tungkulin ng manggagawa, pagsasanay, o propesyon.",
     searchCategory: "Kategorya",
@@ -1223,9 +1223,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     trustBody:
       "Sariling pahayag ang mga kredensyal ng provider. Dapat independiyenteng beripikahin ng mga kliyente at bumibili ng pamahalaan ang mga lisensya, insurance, at lokal na tuntunin.",
     licensingNotice:
-      "Hindi inaangkin ng Uber Tradies ang awtomatikong beripikasyon ng lisensya ng pamahalaan, medikal, legal, o iba pang kredensyal.",
+      "Hindi inaangkin ng Ubertradies ang awtomatikong beripikasyon ng lisensya ng pamahalaan, medikal, legal, o iba pang kredensyal.",
     signInTitle: "Mag-sign in",
-    joinTitle: "Sumali sa Uber Tradies",
+    joinTitle: "Sumali sa Ubertradies",
     country: "Bansa",
     city: "Lungsod o rehiyon",
     timezone: "Sona ng oras",
@@ -1248,7 +1248,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     joinLead: "Gumawa ng customer account, o maglista ng legal na kasanayan, trade, propesyon, pagsasanay, o negosyo.",
     bannerTitle: "Lokal at internasyonal na live na kalakalan",
     bannerBody:
-      "Maghanap ng lokal na trades, paggawa, pagsasanay, at propesyonal na serbisyo sa bawat lungsod at rehiyon, o mag-post ng internasyonal at cross-border na trabaho sa buong mundo. Ginagamit ng mga quote ang pera ng trabaho. Tumatanggap ang Uber Tradies ng bayarin, komisyon, at credit pack sa anumang perang sinusuportahan ng Stripe, na kino-convert gamit ang araw-araw na palitan.",
+      "Maghanap ng lokal na trades, paggawa, pagsasanay, at propesyonal na serbisyo sa bawat lungsod at rehiyon, o mag-post ng internasyonal at cross-border na trabaho sa buong mundo. Ginagamit ng mga quote ang pera ng trabaho. Tumatanggap ang Ubertradies ng bayarin, komisyon, at credit pack sa anumang perang sinusuportahan ng Stripe, na kino-convert gamit ang araw-araw na palitan.",
   },
   ru: {
     ...en,
@@ -1268,7 +1268,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     navDashboard: "Кабинет",
     navOperator: "Оператор",
     heroBadge: "Местная и международная торговля в реальном времени",
-    heroTitle: "Uber Tradies — местный и международный рынок ремёсел, труда, обучения и профессиональных услуг",
+    heroTitle: "Ubertradies — местный и международный рынок ремёсел, труда, обучения и профессиональных услуг",
     heroBody:
       "Найдите местные ремёсла, труд, обучение и профессиональные услуги в каждом городе и регионе или разместите международную и трансграничную работу по всему миру. Сравните предложения и рассчитайтесь за работу напрямую. Любой, кто предлагает законную работу, может указать ремесло, роль рабочего, обучение или профессию.",
     searchCategory: "Категория",
@@ -1288,9 +1288,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     trustBody:
       "Исполнители сами заявляют свои квалификации. Клиенты и государственные заказчики должны самостоятельно проверять лицензии, страховку и местные требования.",
     licensingNotice:
-      "Uber Tradies не заявляет об автоматической проверке государственных, медицинских, юридических или иных квалификаций.",
+      "Ubertradies не заявляет об автоматической проверке государственных, медицинских, юридических или иных квалификаций.",
     signInTitle: "Войти",
-    joinTitle: "Присоединиться к Uber Tradies",
+    joinTitle: "Присоединиться к Ubertradies",
     country: "Страна",
     city: "Город или регион",
     timezone: "Часовой пояс",
@@ -1313,7 +1313,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     joinLead: "Создайте аккаунт клиента или разместите законный навык, ремесло, профессию, обучение или бизнес.",
     bannerTitle: "Местная и международная торговля в реальном времени",
     bannerBody:
-      "Найдите местные специальности, труд, обучение и профессиональные услуги в каждом городе и регионе или разместите международную и трансграничную работу по всему миру. Сметы используют валюту работы. Uber Tradies принимает сборы, комиссии и пакеты кредитов в любой валюте, поддерживаемой Stripe, с пересчётом по ежедневным курсам.",
+      "Найдите местные специальности, труд, обучение и профессиональные услуги в каждом городе и регионе или разместите международную и трансграничную работу по всему миру. Сметы используют валюту работы. Ubertradies принимает сборы, комиссии и пакеты кредитов в любой валюте, поддерживаемой Stripe, с пересчётом по ежедневным курсам.",
   },
   uk: {
     ...en,
@@ -1333,7 +1333,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     navDashboard: "Кабінет",
     navOperator: "Оператор",
     heroBadge: "Місцева та міжнародна торгівля наживо",
-    heroTitle: "Uber Tradies — місцевий і міжнародний ринок ремесел, праці, навчання та професійних послуг",
+    heroTitle: "Ubertradies — місцевий і міжнародний ринок ремесел, праці, навчання та професійних послуг",
     heroBody:
       "Знайдіть місцеві ремесла, працю, навчання та професійні послуги в кожному місті й регіоні або опублікуйте міжнародну та транскордонну роботу в усьому світі. Порівняйте пропозиції й розрахуйтеся за роботу безпосередньо. Будь-хто, хто пропонує законну роботу, може вказати ремесло, роль робітника, навчання чи професію.",
     searchCategory: "Категорія",
@@ -1353,9 +1353,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     trustBody:
       "Виконавці самі заявляють свої кваліфікації. Клієнти та державні замовники мають самостійно перевіряти ліцензії, страхування та місцеві вимоги.",
     licensingNotice:
-      "Uber Tradies не заявляє про автоматичну перевірку державних, медичних, юридичних чи інших кваліфікацій.",
+      "Ubertradies не заявляє про автоматичну перевірку державних, медичних, юридичних чи інших кваліфікацій.",
     signInTitle: "Увійти",
-    joinTitle: "Приєднатися до Uber Tradies",
+    joinTitle: "Приєднатися до Ubertradies",
     country: "Країна",
     city: "Місто або регіон",
     timezone: "Часовий пояс",
@@ -1378,7 +1378,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     joinLead: "Створіть обліковий запис клієнта або розмістіть законну навичку, ремесло, професію, навчання чи бізнес.",
     bannerTitle: "Місцева та міжнародна торгівля наживо",
     bannerBody:
-      "Знайдіть місцеві спеціальності, працю, навчання та професійні послуги в кожному місті й регіоні або опублікуйте міжнародну та транскордонну роботу в усьому світі. Кошториси використовують валюту роботи. Uber Tradies приймає збори, комісії та пакети кредитів у будь-якій валюті, яку підтримує Stripe, з перерахунком за щоденними курсами.",
+      "Знайдіть місцеві спеціальності, працю, навчання та професійні послуги в кожному місті й регіоні або опублікуйте міжнародну та транскордонну роботу в усьому світі. Кошториси використовують валюту роботи. Ubertradies приймає збори, комісії та пакети кредитів у будь-якій валюті, яку підтримує Stripe, з перерахунком за щоденними курсами.",
   },
   sw: {
     ...en,
@@ -1398,7 +1398,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     navDashboard: "Dashibodi",
     navOperator: "Mwendeshaji",
     heroBadge: "Biashara hai ya ndani na kimataifa",
-    heroTitle: "Uber Tradies — soko la ndani na kimataifa la ufundi, kazi, mafunzo na huduma za kitaalamu",
+    heroTitle: "Ubertradies — soko la ndani na kimataifa la ufundi, kazi, mafunzo na huduma za kitaalamu",
     heroBody:
       "Tafuta ufundi, kazi, mafunzo na huduma za kitaalamu za ndani katika kila jiji na eneo, au chapisha kazi ya kimataifa na kuvuka mipaka duniani kote. Linganisha bei na maliza kazi moja kwa moja. Yeyote anayetoa kazi halali anaweza kuorodhesha ufundi, kazi ya kawaida, mafunzo au taaluma.",
     searchCategory: "Kategoria",
@@ -1418,9 +1418,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     trustBody:
       "Watoa huduma hutangaza sifa zao wenyewe. Wateja na wanunuzi wa serikali lazima wathibitishe leseni, bima na sheria za mahali husika kwa kujitegemea.",
     licensingNotice:
-      "Uber Tradies haidai uthibitishaji otomatiki wa leseni za serikali, matibabu, sheria au sifa nyingine.",
+      "Ubertradies haidai uthibitishaji otomatiki wa leseni za serikali, matibabu, sheria au sifa nyingine.",
     signInTitle: "Ingia",
-    joinTitle: "Jiunge na Uber Tradies",
+    joinTitle: "Jiunge na Ubertradies",
     country: "Nchi",
     city: "Jiji au eneo",
     timezone: "Saa za eneo",
@@ -1443,7 +1443,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     joinLead: "Fungua akaunti ya mteja, au orodhesha ujuzi, ufundi, taaluma, mafunzo au biashara halali.",
     bannerTitle: "Biashara hai ya ndani na kimataifa",
     bannerBody:
-      "Tafuta kazi za ufundi, ajira, mafunzo na huduma za kitaalamu za ndani katika kila jiji na eneo, au chapisha kazi ya kimataifa na kuvuka mipaka duniani kote. Nukuu hutumia sarafu ya kazi. Uber Tradies inakubali ada, kamisheni na vifurushi vya mikopo kwa sarafu yoyote inayoungwa mkono na Stripe, ikibadilishwa kwa viwango vya kila siku.",
+      "Tafuta kazi za ufundi, ajira, mafunzo na huduma za kitaalamu za ndani katika kila jiji na eneo, au chapisha kazi ya kimataifa na kuvuka mipaka duniani kote. Nukuu hutumia sarafu ya kazi. Ubertradies inakubali ada, kamisheni na vifurushi vya mikopo kwa sarafu yoyote inayoungwa mkono na Stripe, ikibadilishwa kwa viwango vya kila siku.",
   },
   he: {
     ...en,
@@ -1463,7 +1463,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     navDashboard: "לוח בקרה",
     navOperator: "מפעיל",
     heroBadge: "מסחר מקומי ובינלאומי חי",
-    heroTitle: "Uber Tradies — השוק המקומי והבינלאומי למקצועות, עבודה, הכשרה ושירותים מקצועיים",
+    heroTitle: "Ubertradies — השוק המקומי והבינלאומי למקצועות, עבודה, הכשרה ושירותים מקצועיים",
     heroBody:
       "מצאו מקצועות, עבודה, הכשרה ושירותים מקצועיים מקומיים בכל עיר ואזור, או פרסמו עבודה בינלאומית וחוצת גבולות ברחבי העולם. השוו הצעות וסגרו את העבודה ישירות. כל מי שמציע עבודה חוקית יכול לפרסם מקצוע, תפקיד עובד, הכשרה או מומחיות.",
     searchCategory: "קטגוריה",
@@ -1481,9 +1481,9 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     trustTitle: "אמון, בטיחות ומוכנות לרכש ממשלתי",
     trustBody:
       "ספקים מצהירים בעצמם על כישוריהם. לקוחות ורוכשים ממשלתיים חייבים לאמת באופן עצמאי רישיונות, ביטוח ועמידה בכללים המקומיים.",
-    licensingNotice: "Uber Tradies אינה טוענת לאימות אוטומטי של רישיונות ממשלתיים, רפואיים, משפטיים או אחרים.",
+    licensingNotice: "Ubertradies אינה טוענת לאימות אוטומטי של רישיונות ממשלתיים, רפואיים, משפטיים או אחרים.",
     signInTitle: "התחברות",
-    joinTitle: "הצטרפות ל-Uber Tradies",
+    joinTitle: "הצטרפות ל-Ubertradies",
     country: "מדינה",
     city: "עיר או אזור",
     timezone: "אזור זמן",
@@ -1506,7 +1506,7 @@ const dictionaries: Record<LocaleCode, Dictionary> = {
     joinLead: "צרו חשבון לקוח, או פרסמו כישור, מקצוע, התמחות, הכשרה או עסק חוקיים.",
     bannerTitle: "מסחר מקומי ובינלאומי חי",
     bannerBody:
-      "מצאו מקצועות, עבודה, הכשרה ושירותים מקצועיים מקומיים בכל עיר ואזור, או פרסמו עבודה בינלאומית וחוצת גבולות ברחבי העולם. הצעות המחיר משתמשות במטבע העבודה. Uber Tradies מקבלת עמלות, דמי תיווך וחבילות קרדיט בכל מטבע שנתמך ב-Stripe, בהמרה לפי שערי החליפין היומיים.",
+      "מצאו מקצועות, עבודה, הכשרה ושירותים מקצועיים מקומיים בכל עיר ואזור, או פרסמו עבודה בינלאומית וחוצת גבולות ברחבי העולם. הצעות המחיר משתמשות במטבע העבודה. Ubertradies מקבלת עמלות, דמי תיווך וחבילות קרדיט בכל מטבע שנתמך ב-Stripe, בהמרה לפי שערי החליפין היומיים.",
   },
   ur: {
     ...en,

@@ -51,12 +51,24 @@ export async function generateMetadata({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }): Promise<Metadata> {
   const filters = directoryFilters(await searchParams);
+  const filtered = Boolean(filters.trade || filters.country || filters.state || filters.region);
+  // Keep the main directory indexed, but not filtered pages with nobody listed.
+  const hasResults =
+    !filtered ||
+    (await listTradies({
+      trade: filters.trade || undefined,
+      region: filters.region || undefined,
+      regions: !filters.region && !filters.country && isAustralianStateCode(filters.state) ? regionsForState(filters.state) : undefined,
+      country: filters.country || undefined,
+    })
+      .then((tradies) => tradies.length > 0)
+      .catch(() => true));
   const copy = tradiesDirectoryCopy(filters);
   return pageMetadata({
     title: copy.title,
     description: copy.description,
     path: tradiesDirectoryPath(filters),
-    index: filters.q === "",
+    index: filters.q === "" && hasResults,
   });
 }
 

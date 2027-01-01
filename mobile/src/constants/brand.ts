@@ -1,5 +1,5 @@
 export const BRAND = {
-  name: "Uber Tradies",
+  name: "Ubertradies",
   operator: "UBERTRADIES PTY LTD",
   abn: "72 702 459 256",
   acn: "702 459 256",

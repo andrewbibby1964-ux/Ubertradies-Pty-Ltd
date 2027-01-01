@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Building contracts",
   description:
-    "The Fair Trading home building contract, when a written contract is required, and how Uber Tradies puts that contract on the job.",
+    "The Fair Trading home building contract, when a written contract is required, and how Ubertradies puts that contract on the job.",
   path: "/building-contracts",
 });
 

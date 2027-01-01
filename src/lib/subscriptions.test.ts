@@ -5,6 +5,8 @@ import { describe, it } from "node:test";
 import { CREDIT_PACKS } from "./credits.ts";
 import {
   MONTHLY_PLANS,
+  MONTHLY_PLAN_CHECKOUT_CLOSED_MESSAGE,
+  MONTHLY_PLANS_OPEN_FOR_NEW_PURCHASE,
   PAYG_BEST_PER_CREDIT,
   UNUSED_MONTHLY_CREDITS_POLICY,
   listingExceedsPlanLimits,
@@ -13,14 +15,17 @@ import {
   planLimitedLocationMatch,
 } from "./subscription-plans.ts";
 import { planIdFromStripePrice, planIdFromStripeSubscription, subscriptionIsCurrentlyActive } from "./subscriptions.ts";
-import { verifyStripeSignature } from "./stripe.ts";
+import { subscriptionIdFromInvoice, subscriptionPeriod, verifyStripeSignature } from "./stripe.ts";
 
 const webhook = readFileSync(new URL("../app/api/stripe/webhook/route.ts", import.meta.url), "utf8");
 const checkout = readFileSync(new URL("../app/api/subscriptions/checkout/route.ts", import.meta.url), "utf8");
 const subscriptionLib = readFileSync(new URL("./subscriptions.ts", import.meta.url), "utf8");
 const stripeLib = readFileSync(new URL("./stripe.ts", import.meta.url), "utf8");
 const payments = readFileSync(new URL("../app/payments/page.tsx", import.meta.url), "utf8");
+const pricing = readFileSync(new URL("../app/pricing/page.tsx", import.meta.url), "utf8");
 const dashboard = readFileSync(new URL("../app/dashboard/page.tsx", import.meta.url), "utf8");
+const managePlan = readFileSync(new URL("../components/ManagePlanPanel.tsx", import.meta.url), "utf8");
+const subscriptionsApi = readFileSync(new URL("../app/api/subscriptions/route.ts", import.meta.url), "utf8");
 const grow = readFileSync(new URL("../app/grow/page.tsx", import.meta.url), "utf8");
 const how = readFileSync(new URL("../app/how-it-works/page.tsx", import.meta.url), "utf8");
 const queries = readFileSync(new URL("./queries.ts", import.meta.url), "utf8");
@@ -44,6 +49,21 @@ describe("Monthly subscription plans", () => {
     assert.equal(monthlyPlan("pro")?.badge, "pro");
     assert.equal(monthlyPlan("pro")?.placementBoost, 1);
     assert.equal(UNUSED_MONTHLY_CREDITS_POLICY, "expire_at_renewal");
+  });
+
+  it("reads the plan period and invoice link from older and newer Stripe API versions", () => {
+    const base = { id: "sub_1", status: "active", customer: "cus_1" };
+    const period = { current_period_start: 100, current_period_end: 200 };
+    assert.deepEqual(subscriptionPeriod({ ...base, ...period }), { start: 100, end: 200 });
+    assert.deepEqual(subscriptionPeriod({ ...base, items: { data: [period] } }), { start: 100, end: 200 });
+    assert.deepEqual(subscriptionPeriod(base), { start: null, end: null });
+    const invoice = { id: "in_1", status: "paid" };
+    assert.equal(subscriptionIdFromInvoice({ ...invoice, subscription: "sub_1" }), "sub_1");
+    assert.equal(
+      subscriptionIdFromInvoice({ ...invoice, parent: { subscription_details: { subscription: "sub_1" } } }),
+      "sub_1",
+    );
+    assert.equal(subscriptionIdFromInvoice(invoice), null);
   });
 
   it("enforces trade and area limits only while a monthly plan is active", () => {
@@ -78,16 +98,23 @@ describe("Monthly subscription plans", () => {
     assert.equal(verifyStripeSignature(body, `t=${timestamp},v1=deadbeef`), false);
     assert.match(webhook, /verifyStripeSignature/);
     assert.match(webhook, /invoice\.paid/);
+    assert.match(webhook, /handleSubscriptionWebhookEvent/);
     assert.match(webhook, /customer\.subscription\.deleted/);
+    assert.match(subscriptionLib, /grantPaidSubscriptionInvoice/);
     assert.match(checkout, /isMonthlyPlanId\(planId\)/);
     assert.doesNotMatch(checkout, /body\.amount/);
     assert.doesNotMatch(checkout, /body\.price/);
     assert.match(checkout, /user\.is_demo/);
+    assert.match(checkout, /MONTHLY_PLANS_OPEN_FOR_NEW_PURCHASE/);
+    assert.match(checkout, /MONTHLY_PLAN_CHECKOUT_CLOSED_MESSAGE/);
     assert.match(checkout, /expireCheckoutSession/);
     assert.match(checkout, /previousSessionId/);
+    assert.match(checkout, /stripePriceIdForPlan/);
+    assert.match(checkout, /monthlyPlanAmountCents/);
     assert.match(subscriptionLib, /cancelStripeSubscription/);
     assert.match(subscriptionLib, /current\.stripe_subscription_id !== invoiceSubscriptionId/);
     assert.match(subscriptionLib, /A plan checkout is already starting/);
+    assert.match(subscriptionLib, /MONTHLY_PLANS_OPEN_FOR_NEW_PURCHASE/);
     assert.match(checkout, /previous plan checkout is still open/);
     assert.match(queries, /planLimitedLocationMatch/);
     assert.match(subscriptionLib, /planIdFromStripePrice/);
@@ -142,10 +169,18 @@ describe("Monthly subscription plans", () => {
     );
   });
 
-  it("keeps monthly plans behind tradie sign-in and off public price pages", () => {
-    assert.match(payments, /MonthlyPlans/);
+  it("closes monthly plans to new purchases while keeping existing subscriber management", () => {
+    assert.equal(MONTHLY_PLANS_OPEN_FOR_NEW_PURCHASE, false);
+    assert.match(MONTHLY_PLAN_CHECKOUT_CLOSED_MESSAGE, /no longer available for new purchases/);
+    assert.doesNotMatch(payments, /MonthlyPlans/);
+    assert.match(payments, /SubscriptionReturnConfirm/);
     assert.match(payments, /canViewTradiePricing/);
+    assert.doesNotMatch(pricing, /MONTHLY_PLANS/);
+    assert.doesNotMatch(pricing, /Monthly plans<\/h2>/);
     assert.match(dashboard, /ManagePlanPanel/);
+    assert.match(managePlan, /\/api\/subscriptions\/portal/);
+    assert.doesNotMatch(managePlan, /\/payments#monthly-plans/);
+    assert.match(subscriptionsApi, /purchasableMonthlyPlans/);
     assert.doesNotMatch(grow, /\$49|\$99|\$199/);
     assert.doesNotMatch(how, /\$49|\$99|\$199/);
     assert.match(queries, /placement_rank desc/);
@@ -161,6 +196,26 @@ describe("Monthly subscription plans", () => {
 });
 
 describe("Subscription credit grants", () => {
+  it("rejects a new monthly plan checkout", async () => {
+    if (process.env.DATABASE_URL || process.env.POSTGRES_URL) {
+      return;
+    }
+    const { sqlOne } = await import("./db.ts");
+    const email = `sub-closed-${Date.now()}@example.test`;
+    const user = await sqlOne<{ id: string }>(
+      `insert into users (email, password_hash, name, role, is_demo)
+       values ($1, 'x', 'Closed Plan', 'tradie', false)
+       returning id`,
+      [email],
+    );
+    assert.ok(user?.id);
+    const { startSubscriptionCheckout } = await import("./subscriptions.ts");
+    await assert.rejects(
+      () => startSubscriptionCheckout({ userId: user!.id, planId: "starter" }),
+      (error: unknown) => error instanceof Error && error.message === MONTHLY_PLAN_CHECKOUT_CLOSED_MESSAGE,
+    );
+  });
+
   it("grants, renews, and expires monthly credits idempotently", async () => {
     if (process.env.DATABASE_URL || process.env.POSTGRES_URL) {
       return;

@@ -30,8 +30,8 @@ export async function POST(request: Request) {
       ok: true,
       notice:
         body.kind === "finance"
-          ? "Uber Tradies recorded your finance request. You can also open a registered finance broker or lender on the site."
-          : "Uber Tradies recorded your insurance request. You can also open a registered insurance broker or insurer on the site.",
+          ? "Ubertradies recorded your finance request. You can also open a registered finance broker or lender on the site."
+          : "Ubertradies recorded your insurance request. You can also open a registered insurance broker or insurer on the site.",
     });
   } catch (error) {
     return handleApiError(error);

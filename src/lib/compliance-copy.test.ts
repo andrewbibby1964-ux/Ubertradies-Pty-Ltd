@@ -235,8 +235,8 @@ describe("Compliance, pricing, and language coverage", () => {
     assert.doesNotMatch(llms, /currently under.{0,80}legal review/i);
   });
 
-  it("publishes what Uber Tradies can and cannot verify on safety and related pages", () => {
-    assert.match(moreEn.verifySectionTitle, /What Uber Tradies Can & Cannot Verify/);
+  it("publishes what Ubertradies can and cannot verify on safety and related pages", () => {
+    assert.match(moreEn.verifySectionTitle, /What Ubertradies Can & Cannot Verify/);
     assert.match(moreEn.verifyCanBusinessBody, /Australian Business Register \(ABR\)/);
     assert.match(moreEn.verifyCanRegistersBody, /Verify\.licence NSW/);
     assert.match(moreEn.verifyCanRegistersBody, /AHPRA/);

@@ -4,7 +4,7 @@ import { T } from "@/components/T";
 
 export const metadata: Metadata = {
   title: "Page not found",
-  description: "That Uber Tradies listing or page is not available.",
+  description: "That Ubertradies listing or page is not available.",
   robots: { index: false, follow: true },
 };
 

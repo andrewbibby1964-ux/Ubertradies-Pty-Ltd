@@ -1,6 +1,6 @@
 export const DEMO_CAPTIONS = {
   en: {
-    customersStart: "Customers start on the Uber Tradies homepage.",
+    customersStart: "Customers start on the Ubertradies homepage.",
     customersBrowse: "Browse listed providers by trade, region, and rating.",
     customersListing: "Open a listing to see details, credentials, and contact options.",
     customersProfile: "Clients add a bio and website so contractors can get to know them.",
@@ -28,7 +28,7 @@ export const DEMO_CAPTIONS = {
     onestopLicence: "Open licensing pathways, insurance, and finance from the same site.",
   },
   es: {
-    customersStart: "Los clientes empiezan en la página de inicio de Uber Tradies.",
+    customersStart: "Los clientes empiezan en la página de inicio de Ubertradies.",
     customersBrowse: "Explore proveedores por oficio, región y valoración.",
     customersListing: "Abra un anuncio para ver detalles, credenciales y opciones de contacto.",
     customersProfile: "Los clientes añaden una biografía y un sitio web para que los contratistas los conozcan.",
@@ -56,7 +56,7 @@ export const DEMO_CAPTIONS = {
     onestopLicence: "Abra itinerarios de licencias, seguro y financiación en el mismo sitio.",
   },
   fr: {
-    customersStart: "Les clients commencent sur la page d’accueil d’Uber Tradies.",
+    customersStart: "Les clients commencent sur la page d’accueil d’Ubertradies.",
     customersBrowse: "Parcourez les prestataires par métier, région et note.",
     customersListing: "Ouvrez une fiche pour voir les détails, justificatifs et contacts.",
     customersProfile: "Les clients ajoutent une bio et un site pour que les prestataires les connaissent.",
@@ -84,7 +84,7 @@ export const DEMO_CAPTIONS = {
     onestopLicence: "Ouvrez les parcours de licence, l’assurance et le financement sur le même site.",
   },
   de: {
-    customersStart: "Kunden starten auf der Startseite von Uber Tradies.",
+    customersStart: "Kunden starten auf der Startseite von Ubertradies.",
     customersBrowse: "Durchsuchen Sie Anbieter nach Gewerk, Region und Bewertung.",
     customersListing: "Öffnen Sie einen Eintrag für Details, Nachweise und Kontakt.",
     customersProfile: "Kunden ergänzen Bio und Website, damit Anbieter sie kennenlernen.",
@@ -112,7 +112,7 @@ export const DEMO_CAPTIONS = {
     onestopLicence: "Öffnen Sie Lizenzwege, Versicherung und Finanzierung auf derselben Website.",
   },
   pt: {
-    customersStart: "Os clientes começam na página inicial do Uber Tradies.",
+    customersStart: "Os clientes começam na página inicial do Ubertradies.",
     customersBrowse: "Explore prestadores por ofício, região e avaliação.",
     customersListing: "Abra um anúncio para ver detalhes, credenciais e contactos.",
     customersProfile: "Os clientes adicionam biografia e site para os prestadores os conhecerem.",
@@ -140,7 +140,7 @@ export const DEMO_CAPTIONS = {
     onestopLicence: "Abra percursos de licenças, seguro e financiamento no mesmo site.",
   },
   it: {
-    customersStart: "I clienti iniziano dalla home di Uber Tradies.",
+    customersStart: "I clienti iniziano dalla home di Ubertradies.",
     customersBrowse: "Sfoglia i fornitori per mestiere, regione e valutazione.",
     customersListing: "Apri una scheda per vedere dettagli, credenziali e contatti.",
     customersProfile: "I clienti aggiungono bio e sito così i fornitori possono conoscerli.",
@@ -168,7 +168,7 @@ export const DEMO_CAPTIONS = {
     onestopLicence: "Apri percorsi di licenza, assicurazione e finanziamento sullo stesso sito.",
   },
   nl: {
-    customersStart: "Klanten beginnen op de homepage van Uber Tradies.",
+    customersStart: "Klanten beginnen op de homepage van Ubertradies.",
     customersBrowse: "Bekijk aanbieders op vak, regio en beoordeling.",
     customersListing: "Open een vermelding voor details, credentials en contact.",
     customersProfile: "Klanten voegen een bio en website toe zodat aanbieders hen leren kennen.",
@@ -196,7 +196,7 @@ export const DEMO_CAPTIONS = {
     onestopLicence: "Open licentieroutes, verzekering en financiering op dezelfde site.",
   },
   pl: {
-    customersStart: "Klienci zaczynają na stronie głównej Uber Tradies.",
+    customersStart: "Klienci zaczynają na stronie głównej Ubertradies.",
     customersBrowse: "Przeglądaj wykonawców według zawodu, regionu i oceny.",
     customersListing: "Otwórz wizytówkę, aby zobaczyć szczegóły, uprawnienia i kontakt.",
     customersProfile: "Klienci dodają biografię i stronę, aby wykonawcy mogli ich poznać.",
@@ -224,7 +224,7 @@ export const DEMO_CAPTIONS = {
     onestopLicence: "Otwórz ścieżki licencji, ubezpieczenie i finansowanie w tym samym serwisie.",
   },
   tr: {
-    customersStart: "Müşteriler Uber Tradies ana sayfasından başlar.",
+    customersStart: "Müşteriler Ubertradies ana sayfasından başlar.",
     customersBrowse: "Sağlayıcıları meslek, bölge ve puana göre inceleyin.",
     customersListing: "Ayrıntı, belge ve iletişim için bir ilanı açın.",
     customersProfile: "Müşteriler, yüklenicilerin onları tanıması için biyografi ve site ekler.",
@@ -252,7 +252,7 @@ export const DEMO_CAPTIONS = {
     onestopLicence: "Lisans yollarını, sigortayı ve finansmanı aynı siteden açın.",
   },
   ar: {
-    customersStart: "يبدأ العملاء من الصفحة الرئيسية لـ Uber Tradies.",
+    customersStart: "يبدأ العملاء من الصفحة الرئيسية لـ Ubertradies.",
     customersBrowse: "تصفح المزودين حسب المهنة والمنطقة والتقييم.",
     customersListing: "افتح إعلاناً لرؤية التفاصيل والاعتمادات وخيارات التواصل.",
     customersProfile: "يضيف العملاء نبذة وموقعاً حتى يتعرف عليهم المقاولون.",
@@ -280,7 +280,7 @@ export const DEMO_CAPTIONS = {
     onestopLicence: "افتح مسارات الترخيص والتأمين والتمويل من الموقع نفسه.",
   },
   hi: {
-    customersStart: "ग्राहक Uber Tradies के मुखपृष्ठ से शुरू करते हैं।",
+    customersStart: "ग्राहक Ubertradies के मुखपृष्ठ से शुरू करते हैं।",
     customersBrowse: "पेशे, क्षेत्र और रेटिंग के अनुसार प्रदाता देखें।",
     customersListing: "विवरण, प्रमाण और संपर्क विकल्प देखने के लिए सूची खोलें।",
     customersProfile: "ग्राहक जीवनी और वेबसाइट जोड़ते हैं ताकि ठेकेदार उन्हें जान सकें।",
@@ -308,7 +308,7 @@ export const DEMO_CAPTIONS = {
     onestopLicence: "उसी साइट से लाइसेंस मार्ग, बीमा और वित्त खोलें।",
   },
   "zh-Hans": {
-    customersStart: "客户从 Uber Tradies 首页开始。",
+    customersStart: "客户从 Ubertradies 首页开始。",
     customersBrowse: "按工种、地区和评分浏览服务方。",
     customersListing: "打开列表查看详情、资质和联系方式。",
     customersProfile: "客户添加简介和网站，方便承包方了解他们。",
@@ -336,7 +336,7 @@ export const DEMO_CAPTIONS = {
     onestopLicence: "在同一网站打开执照路径、保险和融资。",
   },
   "zh-Hant": {
-    customersStart: "客戶從 Uber Tradies 首頁開始。",
+    customersStart: "客戶從 Ubertradies 首頁開始。",
     customersBrowse: "依工種、地區和評分瀏覽服務方。",
     customersListing: "開啟列表查看詳情、資格和聯絡方式。",
     customersProfile: "客戶加入簡介和網站，方便承包方了解他們。",
@@ -364,7 +364,7 @@ export const DEMO_CAPTIONS = {
     onestopLicence: "在同一網站打開執照路徑、保險和融資。",
   },
   ja: {
-    customersStart: "お客様は Uber Tradies のホームページから始めます。",
+    customersStart: "お客様は Ubertradies のホームページから始めます。",
     customersBrowse: "職種、地域、評価で提供者を探します。",
     customersListing: "詳細、資格、連絡方法を見るために掲載を開きます。",
     customersProfile: "お客様は自己紹介とウェブサイトを追加し、業者が把握できるようにします。",
@@ -392,7 +392,7 @@ export const DEMO_CAPTIONS = {
     onestopLicence: "同じサイトで免許の道筋、保険、資金を開けます。",
   },
   ko: {
-    customersStart: "고객은 Uber Tradies 홈페이지에서 시작합니다.",
+    customersStart: "고객은 Ubertradies 홈페이지에서 시작합니다.",
     customersBrowse: "직종, 지역, 평점으로 제공자를 살펴봅니다.",
     customersListing: "세부 정보, 자격, 연락 방법을 보려면 목록을 엽니다.",
     customersProfile: "고객은 소개와 웹사이트를 추가해 시공업체가 알아볼 수 있게 합니다.",
@@ -420,7 +420,7 @@ export const DEMO_CAPTIONS = {
     onestopLicence: "같은 사이트에서 면허 경로, 보험, 금융을 여세요.",
   },
   vi: {
-    customersStart: "Khách hàng bắt đầu từ trang chủ Uber Tradies.",
+    customersStart: "Khách hàng bắt đầu từ trang chủ Ubertradies.",
     customersBrowse: "Xem nhà cung cấp theo nghề, khu vực và đánh giá.",
     customersListing: "Mở hồ sơ để xem chi tiết, chứng chỉ và cách liên hệ.",
     customersProfile: "Khách hàng thêm tiểu sử và trang web để nhà thầu hiểu họ.",
@@ -448,7 +448,7 @@ export const DEMO_CAPTIONS = {
     onestopLicence: "Mở lộ trình giấy phép, bảo hiểm và tài chính trên cùng một trang.",
   },
   id: {
-    customersStart: "Pelanggan mulai dari beranda Uber Tradies.",
+    customersStart: "Pelanggan mulai dari beranda Ubertradies.",
     customersBrowse: "Telusuri penyedia menurut keahlian, wilayah, dan penilaian.",
     customersListing: "Buka daftar untuk melihat detail, kredensial, dan kontak.",
     customersProfile: "Pelanggan menambahkan bio dan situs agar kontraktor mengenal mereka.",
@@ -476,7 +476,7 @@ export const DEMO_CAPTIONS = {
     onestopLicence: "Buka jalur lisensi, asuransi, dan pembiayaan di situs yang sama.",
   },
   th: {
-    customersStart: "ลูกค้าเริ่มจากหน้าแรกของ Uber Tradies",
+    customersStart: "ลูกค้าเริ่มจากหน้าแรกของ Ubertradies",
     customersBrowse: "ดูผู้ให้บริการตามอาชีพ พื้นที่ และคะแนน",
     customersListing: "เปิดรายการเพื่อดูรายละเอียด หลักฐาน และช่องทางติดต่อ",
     customersProfile: "ลูกค้าเพิ่มประวัติและเว็บไซต์เพื่อให้ผู้รับเหมารู้จัก",
@@ -504,7 +504,7 @@ export const DEMO_CAPTIONS = {
     onestopLicence: "เปิดเส้นทางใบอนุญาต ประกัน และการเงินในเว็บไซต์เดียวกัน",
   },
   fil: {
-    customersStart: "Nagsisimula ang mga customer sa homepage ng Uber Tradies.",
+    customersStart: "Nagsisimula ang mga customer sa homepage ng Ubertradies.",
     customersBrowse: "Tingnan ang mga provider ayon sa trade, rehiyon, at rating.",
     customersListing: "Buksan ang listing para makita ang detalye, kredensyal, at contact.",
     customersProfile: "Nagdaragdag ang mga kliyente ng bio at website para makilala sila ng contractor.",
@@ -532,7 +532,7 @@ export const DEMO_CAPTIONS = {
     onestopLicence: "Buksan ang mga landas ng lisensya, insurance, at pananalapi sa iisang site.",
   },
   ru: {
-    customersStart: "Клиенты начинают с главной страницы Uber Tradies.",
+    customersStart: "Клиенты начинают с главной страницы Ubertradies.",
     customersBrowse: "Просматривайте исполнителей по профессии, региону и рейтингу.",
     customersListing: "Откройте карточку, чтобы увидеть сведения, документы и контакты.",
     customersProfile: "Клиенты добавляют описание и сайт, чтобы подрядчики могли их узнать.",
@@ -560,7 +560,7 @@ export const DEMO_CAPTIONS = {
     onestopLicence: "Откройте пути лицензий, страховку и финансирование на том же сайте.",
   },
   uk: {
-    customersStart: "Клієнти починають із головної сторінки Uber Tradies.",
+    customersStart: "Клієнти починають із головної сторінки Ubertradies.",
     customersBrowse: "Переглядайте виконавців за фахом, регіоном і рейтингом.",
     customersListing: "Відкрийте картку, щоб побачити відомості, документи й контакти.",
     customersProfile: "Клієнти додають опис і сайт, щоб підрядники могли їх пізнати.",
@@ -588,7 +588,7 @@ export const DEMO_CAPTIONS = {
     onestopLicence: "Відкрийте шляхи ліцензій, страхування та фінансування на тому самому сайті.",
   },
   sw: {
-    customersStart: "Wateja huanza kwenye ukurasa wa mwanzo wa Uber Tradies.",
+    customersStart: "Wateja huanza kwenye ukurasa wa mwanzo wa Ubertradies.",
     customersBrowse: "Vinjari watoa huduma kwa kazi, eneo, na ukadiriaji.",
     customersListing: "Fungua orodha ili kuona maelezo, vyeti, na mawasiliano.",
     customersProfile: "Wateja huongeza wasifu na tovuti ili wakandarasi wawajue.",
@@ -616,7 +616,7 @@ export const DEMO_CAPTIONS = {
     onestopLicence: "Fungua njia za leseni, bima na fedha kwenye tovuti ileile.",
   },
   he: {
-    customersStart: "לקוחות מתחילים בדף הבית של Uber Tradies.",
+    customersStart: "לקוחות מתחילים בדף הבית של Ubertradies.",
     customersBrowse: "עיינו בספקים לפי מקצוע, אזור ודירוג.",
     customersListing: "פתחו רישום כדי לראות פרטים, הסמכות ואפשרויות יצירת קשר.",
     customersProfile: "לקוחות מוסיפים ביוגרפיה ואתר כדי שהקבלנים יכירו אותם.",
@@ -644,7 +644,7 @@ export const DEMO_CAPTIONS = {
     onestopLicence: "פתחו מסלולי רישוי, ביטוח ומימון באותו אתר.",
   },
   ur: {
-    customersStart: "گاہک Uber Tradies کے ہوم پیج سے شروع کرتے ہیں۔",
+    customersStart: "گاہک Ubertradies کے ہوم پیج سے شروع کرتے ہیں۔",
     customersBrowse: "پیشے، علاقے اور درجہ بندی کے مطابق فراہم کنندگان دیکھیں۔",
     customersListing: "تفصیل، اسناد اور رابطے کے لیے فہرست کھولیں۔",
     customersProfile: "گاہک سوانح اور ویب سائٹ شامل کرتے ہیں تاکہ ٹھیکیدار انہیں جان سکیں۔",

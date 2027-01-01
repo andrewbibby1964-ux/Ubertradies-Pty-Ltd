@@ -15,6 +15,9 @@ export function UponHighlight() {
           <p className="mt-3 leading-7 opacity-95">
             <T k="uponHomeBody" />
           </p>
+          <p className="mt-3 text-sm leading-6 font-semibold">
+            <T k="uponFounderStatement" />
+          </p>
           <p className="mt-3 text-sm leading-6 opacity-90">
             <T k="uponHomeDisclaimer" />
           </p>

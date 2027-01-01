@@ -18,9 +18,9 @@ export const COUNTRY_GUIDES: readonly CountryGuide[] = [
     currency: "AUD",
     tradeCategories: "Plumbing, electrical, building, carpentry, painting, landscaping, and other lawful trades and professional services.",
     intro:
-      "Uber Tradies started in Australia. Customers can post a job for Australian suburbs, cities, and regions. Providers can view and quote. Quotes use Australian dollars unless the job is listed in another currency.",
+      "Ubertradies started in Australia. Customers can post a job for Australian suburbs, cities, and regions. Providers can view and quote. Quotes use Australian dollars unless the job is listed in another currency.",
     licensing:
-      "Australian trade licensing is state and territory based. Check the official register for the job location. Uber Tradies does not verify those registers automatically.",
+      "Australian trade licensing is state and territory based. Check the official register for the job location. Ubertradies does not verify those registers automatically.",
     privacy:
       "Australian customers can read the privacy policy and consumer information on this site. Contact details stay hidden until a contact request is entitled.",
     commonWork:
@@ -38,11 +38,11 @@ export const COUNTRY_GUIDES: readonly CountryGuide[] = [
     currency: "NZD",
     tradeCategories: "Building, electrical, plumbing, gasfitting, and other lawful local work.",
     intro:
-      "Uber Tradies is open for lawful work in New Zealand. Customers can post a job for Auckland, Wellington, Christchurch, Hamilton, Tauranga, Dunedin, Queenstown, or Wider New Zealand. Providers in New Zealand or another country can view and quote. Quotes use the job currency.",
+      "Ubertradies is open for lawful work in New Zealand. Customers can post a job for Auckland, Wellington, Christchurch, Hamilton, Tauranga, Dunedin, Queenstown, or Wider New Zealand. Providers in New Zealand or another country can view and quote. Quotes use the job currency.",
     licensing:
-      "New Zealand licensing stays with the responsible authority. Check Licensed Building Practitioners for restricted building work, the Electrical Workers Registration Board for electrical work, the Plumbers, Gasfitters and Drainlayers Board for plumbing and gasfitting, and WorkSafe New Zealand for workplace safety. Uber Tradies does not verify those registers automatically.",
+      "New Zealand licensing stays with the responsible authority. Check Licensed Building Practitioners for restricted building work, the Electrical Workers Registration Board for electrical work, the Plumbers, Gasfitters and Drainlayers Board for plumbing and gasfitting, and WorkSafe New Zealand for workplace safety. Ubertradies does not verify those registers automatically.",
     privacy:
-      "New Zealand customers should read the privacy policy and check consumer rights for the job location. Uber Tradies does not claim a New Zealand office.",
+      "New Zealand customers should read the privacy policy and check consumer rights for the job location. Ubertradies does not claim a New Zealand office.",
     commonWork:
       "Common requests include plumbing and hot water, electrical faults, building and renovation work, roofing after weather, and painting. Confirm the licence class for the job location before work starts.",
     posting:
@@ -60,11 +60,11 @@ export const COUNTRY_GUIDES: readonly CountryGuide[] = [
     currency: "GBP",
     tradeCategories: "Plumbing, electrical, gas, building, carpentry, and painting.",
     intro:
-      "Uber Tradies is open for lawful work in the United Kingdom, including London, Manchester, Birmingham, and Wider United Kingdom. Anyone can post a job. Providers can view and quote. The operator remains UBERTRADIES PTY LTD in Australia and does not claim a UK office.",
+      "Ubertradies is open for lawful work in the United Kingdom, including London, Manchester, Birmingham, and Wider United Kingdom. Anyone can post a job. Providers can view and quote. The operator remains UBERTRADIES PTY LTD in Australia and does not claim a UK office.",
     licensing:
-      "UK rules differ by nation and trade. Electrical work is commonly checked against competent-person schemes and local building control. Gas work needs a Gas Safe registered engineer. Building work can need building regulations approval. Check the relevant official register for the job location. Uber Tradies does not verify those registers automatically.",
+      "UK rules differ by nation and trade. Electrical work is commonly checked against competent-person schemes and local building control. Gas work needs a Gas Safe registered engineer. Building work can need building regulations approval. Check the relevant official register for the job location. Ubertradies does not verify those registers automatically.",
     privacy:
-      "UK customers should read the privacy policy and local consumer guidance. Uber Tradies does not claim a UK office or an established UK provider network.",
+      "UK customers should read the privacy policy and local consumer guidance. Ubertradies does not claim a UK office or an established UK provider network.",
     commonWork:
       "Common requests include plumbing and heating, electrical faults, carpentry, painting, roofing, and renovation work in houses and flats.",
     posting:
@@ -81,11 +81,11 @@ export const COUNTRY_GUIDES: readonly CountryGuide[] = [
     currency: "USD",
     tradeCategories: "Plumbing, electrical, HVAC, carpentry, painting, and general contracting.",
     intro:
-      "Uber Tradies is open for lawful work in the United States, including New York, Los Angeles, and Wider United States. Customers can post a job from any listed US market. Providers can view and quote. Licensing is state and local, not national.",
+      "Ubertradies is open for lawful work in the United States, including New York, Los Angeles, and Wider United States. Customers can post a job from any listed US market. Providers can view and quote. Licensing is state and local, not national.",
     licensing:
-      "US trade licensing is set by the state, county, or city. Electrical, plumbing, HVAC, and contracting often need a local licence. Ask for the licence number and check the official register for that state or city. Uber Tradies does not verify those registers automatically.",
+      "US trade licensing is set by the state, county, or city. Electrical, plumbing, HVAC, and contracting often need a local licence. Ask for the licence number and check the official register for that state or city. Ubertradies does not verify those registers automatically.",
     privacy:
-      "US customers should read the privacy policy and the consumer rules for the state or city of the job. Uber Tradies does not claim an established US provider network.",
+      "US customers should read the privacy policy and the consumer rules for the state or city of the job. Ubertradies does not claim an established US provider network.",
     commonWork:
       "Common requests include plumbing, electrical, HVAC, carpentry, painting, and general contracting. Confirm local permit and licence rules before work starts.",
     posting:
@@ -101,11 +101,11 @@ export const COUNTRY_GUIDES: readonly CountryGuide[] = [
     currency: "CAD",
     tradeCategories: "Electrical, plumbing, gas, building, HVAC, carpentry, and painting.",
     intro:
-      "Uber Tradies is open for lawful work in Canada, including Toronto, Vancouver, and Wider Canada. Customers can post a job. Providers can view and quote. Trade rules are provincial or territorial.",
+      "Ubertradies is open for lawful work in Canada, including Toronto, Vancouver, and Wider Canada. Customers can post a job. Providers can view and quote. Trade rules are provincial or territorial.",
     licensing:
-      "Canadian licensing is provincial or territorial. Electrical, plumbing, gas, and building work often need a provincial certificate or municipal permit. Check the official register for the province or territory of the job. Uber Tradies does not verify those registers automatically.",
+      "Canadian licensing is provincial or territorial. Electrical, plumbing, gas, and building work often need a provincial certificate or municipal permit. Check the official register for the province or territory of the job. Ubertradies does not verify those registers automatically.",
     privacy:
-      "Canadian customers should read the privacy policy and provincial consumer guidance. Uber Tradies does not claim an established Canadian provider network.",
+      "Canadian customers should read the privacy policy and provincial consumer guidance. Ubertradies does not claim an established Canadian provider network.",
     commonWork:
       "Common requests include plumbing, electrical, HVAC, carpentry, painting, and renovation work in houses and apartments.",
     posting:
@@ -121,11 +121,11 @@ export const COUNTRY_GUIDES: readonly CountryGuide[] = [
     currency: "SGD",
     tradeCategories: "Electrical, plumbing, air-conditioning, renovation, painting, and handyman work.",
     intro:
-      "Uber Tradies is open for lawful work in Singapore. Customers can post a job for the Singapore market. Providers in Singapore or another country can view and quote. Quotes use the job currency shown for Singapore. Platform fees stay in the existing Stripe checkout and are converted from AUD. A Singapore dollar display is not a separate charged currency.",
+      "Ubertradies is open for lawful work in Singapore. Customers can post a job for the Singapore market. Providers in Singapore or another country can view and quote. Quotes use the job currency shown for Singapore. Platform fees stay in the existing Stripe checkout and are converted from AUD. A Singapore dollar display is not a separate charged currency.",
     licensing:
-      "Singapore trade and building rules sit with the responsible agencies. Electrical work is commonly checked through the Energy Market Authority licensed electrical worker register. Plumbing and sanitary work can need a PUB licensed plumber. Building work can need BCA requirements. Check the official register for the job. Uber Tradies does not verify those registers automatically.",
+      "Singapore trade and building rules sit with the responsible agencies. Electrical work is commonly checked through the Energy Market Authority licensed electrical worker register. Plumbing and sanitary work can need a PUB licensed plumber. Building work can need BCA requirements. Check the official register for the job. Ubertradies does not verify those registers automatically.",
     privacy:
-      "Singapore customers should read the privacy policy and local consumer guidance. Uber Tradies does not claim an established Singapore provider network.",
+      "Singapore customers should read the privacy policy and local consumer guidance. Ubertradies does not claim an established Singapore provider network.",
     commonWork:
       "Common requests include plumbing, electrical faults, air-conditioning, renovation, painting, and handyman work in HDB flats, condominiums, and commercial premises.",
     posting:

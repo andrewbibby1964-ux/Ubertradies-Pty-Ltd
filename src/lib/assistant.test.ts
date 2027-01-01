@@ -39,6 +39,22 @@ describe("Dennis Cue assistant", () => {
     assert.match(reply.answer, new RegExp(`${tradieTier.credits} credits`));
     assert.match(reply.answer, /\/pricing|Pricing/);
     assert.match(reply.answer, /\n/);
+    assert.match(pricing.page_text, /closed to new purchases|no longer available for new purchases/i);
+    assert.doesNotMatch(pricing.page_text, /A\$49/);
+  });
+
+  it("reads the What is Ubertradies page and the UPON founder statement", () => {
+    const what = getSitePage("what-is-ubertradies");
+    assert.equal(what.found, true);
+    assert.match(what.url, /\/what-is-ubertradies$/);
+    assert.match(what.page_text, /one word/i);
+    assert.match(what.page_text, /UBERTRADIES PTY LTD/);
+    const upon = getSitePage("upon");
+    assert.match(upon.page_text, /independent initiative of Ubertradies founder Andrew Bibby/);
+    assert.match(upon.page_text, /no connection with the United Nations/);
+    const reply = answerSecretary("What is Ubertradies?");
+    assert.match(reply.answer, /coined by Andrew Bibby/);
+    assert.match(reply.answer, /one word/i);
   });
 
   it("strips names, phones, emails, and street addresses from drafts", () => {

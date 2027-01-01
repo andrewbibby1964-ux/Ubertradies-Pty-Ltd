@@ -13,7 +13,7 @@ const homeSource = readFileSync(new URL("../app/page.tsx", import.meta.url), "ut
 describe("SEO metadata helpers", () => {
   it("removes the global homepage canonical from the root layout", () => {
     assert.match(layoutSource, /metadataBase: new URL\(SITE_URL\)/);
-    assert.match(layoutSource, /template: "%s \| Uber Tradies"/);
+    assert.match(layoutSource, /template: "%s \| Ubertradies"/);
     assert.doesNotMatch(layoutSource, /alternates:\s*\{\s*canonical:\s*"\/"\s*\}/);
     assert.doesNotMatch(layoutSource, /url: "https:\/\/ubertradies.site"/);
   });
