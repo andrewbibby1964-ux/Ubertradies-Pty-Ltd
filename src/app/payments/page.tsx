@@ -4,7 +4,7 @@ import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
 import { UponPledgeNotice } from "@/components/UponPledgeNotice";
 import { PricingChoice } from "@/components/PricingChoice";
-import { MonthlyPlans } from "@/components/MonthlyPlans";
+import { SubscriptionReturnConfirm } from "@/components/SubscriptionReturnConfirm";
 import { ComplianceCheckNotice } from "@/components/ComplianceCheckNotice";
 import { TradiePricingPrompt } from "@/components/TradiePricingPrompt";
 import { OPERATOR } from "@/lib/entity";
@@ -70,9 +70,7 @@ export default async function PaymentsPage() {
       <div className="mt-6">
         <PricingChoice compact />
       </div>
-      <div className="mt-6">
-        <MonthlyPlans stripeReady={ready} />
-      </div>
+      <SubscriptionReturnConfirm />
       <div className="mt-4">
         <ComplianceCheckNotice />
       </div>

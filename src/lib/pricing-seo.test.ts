@@ -25,11 +25,16 @@ describe("Public pricing, SEO, international, admin metrics, and smoke coverage"
   it("publishes real coded prices without changing pack amounts", () => {
     assert.match(pricing, /What is free/);
     assert.match(pricing, /Do credits expire/);
+    assert.match(pricing, /Trade businesses can register for free/);
+    assert.doesNotMatch(pricing, /owner decision|site copy|coded checkout|live code|does not change/i);
     assert.match(header, /\/pricing/);
     assert.match(home, /\/pricing/);
     assert.equal(YEARLY_LEAD_PACKS[0].amountExGst, 30);
     assert.equal(ADVERTISING_PLAN.amountExGst, 1200);
     assert.equal(MONTHLY_PLANS[0].amountExGst, 49);
+    assert.doesNotMatch(pricing, /MONTHLY_PLANS/);
+    assert.doesNotMatch(pricing, />Monthly plans</);
+    assert.match(pricing, /closed to new purchases/);
     assert.equal(CREDIT_PACKS.find((pack) => pack.id === "lead")?.amount, 10);
   });
 

@@ -53,6 +53,12 @@ export function DemoVideos() {
                 <source src={`${src}.webm`} type="video/webm" />
                 <source src={`${src}.mp4`} type="video/mp4" />
               </video>
+              <details className="mt-3">
+                <summary className="tap-target cursor-pointer font-semibold">Transcript</summary>
+                <p className="muted text-sm mt-2 leading-6">
+                  <T k={demo.body} />
+                </p>
+              </details>
             </article>
           );
         })}

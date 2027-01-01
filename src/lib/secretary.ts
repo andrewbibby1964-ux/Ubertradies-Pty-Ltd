@@ -248,10 +248,18 @@ export function answerSecretary(question: string): SecretaryReply {
     return jobReply(earlyJob);
   }
 
-  if (/(pay|payment|payout|paid lead|fee|invoice)/.test(text)) {
+  if (/(monthly plan|monthly plans|starter plan|pro plan|business plan|subscribe monthly|monthly subscription)/.test(text)) {
     return {
       answer:
-        "Platform credits and fees are paid with Stripe Checkout to UBERTRADIES PTY LTD. In every region, including Australia, providers can advertise for unlimited leads, pay per lead, or buy a credit pack. Job payments are settled directly between the parties. See the Credits page, Platform Services Agreement, and Privacy Policy.",
+        "Monthly credit plans, including Starter, Pro, and Business, are no longer available for new purchases. Existing monthly subscribers keep their current plan, credits, and Stripe billing until they cancel. Providers can still pay per lead, buy a yearly lead pack, or buy the Annual Unlimited Lead Pack. See the Pricing page and Fees & credits.",
+      links: [{ href: "/pricing", label: "Pricing" }, LINKS.credits, LINKS.how],
+    };
+  }
+
+  if (/(pay|payment|payout|paid lead|fee|invoice|credit pack|yearly pack|pay per lead)/.test(text)) {
+    return {
+      answer:
+        "Platform credits and fees are paid with Stripe Checkout to UBERTRADIES PTY LTD. In every region, including Australia, providers can advertise for unlimited leads, pay per lead, or buy a yearly credit pack. Monthly plans are closed to new purchases. Existing monthly subscribers keep their current plan until they cancel. Job payments are settled directly between the parties. See the Credits page, Platform Services Agreement, and Privacy Policy.",
       links: [LINKS.credits, LINKS.how, LINKS.privacy],
     };
   }

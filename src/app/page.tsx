@@ -2,9 +2,13 @@ import Link from "next/link";
 import { FourStepRoute } from "@/components/FourStepRoute";
 import { HomeAudienceGuides } from "@/components/HomeAudienceGuides";
 import { HomeCategoryCards } from "@/components/HomeCategoryCards";
+import { HomeCheckProvider } from "@/components/HomeCheckProvider";
+import { HomeEmptyListings } from "@/components/HomeEmptyListings";
 import { HomeFreeListings } from "@/components/HomeFreeListings";
 import { HomeHeroCopy } from "@/components/HomeHeroCopy";
-import { HomeQuickSearch } from "@/components/HomeQuickSearch";
+import { HomeLiveActivity } from "@/components/HomeLiveActivity";
+import { HomeTradeTiles } from "@/components/HomeTradeTiles";
+import { ReviewShowcase } from "@/components/ReviewShowcase";
 import { HomeRollingSlideshow } from "@/components/HomePhotos";
 import { RecentWorkStrip } from "@/components/RecentWorkStrip";
 import { JsonLd } from "@/components/JsonLd";
@@ -15,10 +19,9 @@ import { RecommendationsBoard } from "@/components/RecommendationsBoard";
 import { StartingPoints } from "@/components/StartingPoints";
 import { UponHighlight } from "@/components/UponHighlight";
 import { TradieHomePricing } from "@/components/TradieHomePricing";
-import { FamilyCopy, GroupLabel, TradeLabel } from "@/components/CatalogLabel";
+import { GroupLabel, TradeLabel } from "@/components/CatalogLabel";
 import { T } from "@/components/T";
 import { TradieCard } from "@/components/TradieCard";
-import { FoundingTradiesEmpty } from "@/components/FoundingEmptyState";
 import {
   AU_LAUNCH_REGIONS,
   AUSTRALIAN_REGIONS,
@@ -37,10 +40,12 @@ import {
   WIDER_PROVIDER_SLUGS,
   WORLD_REGIONS,
   marketsForPhase,
+  regionsForState,
 } from "@/lib/constants";
-import { READINESS_PILLARS } from "@/lib/readiness";
 import { listTradies } from "@/lib/queries";
 import { listRecentApprovedWorkPairs } from "@/lib/work-photo-store";
+import { loadLiveActivityFeed } from "@/lib/live-activity";
+import { customerCanWriteReview, loadShowcase, MIN_HOMEPAGE_REVIEWS, showcaseVisible } from "@/lib/review-showcase";
 import { localeFromPageSearch } from "@/lib/page-locale";
 import { HOME_DESCRIPTION, HOME_TITLE, homepageJsonLd, pageMetadata } from "@/lib/seo";
 import { getCurrentUser } from "@/lib/auth";
@@ -70,7 +75,7 @@ export default async function HomePage() {
   ];
   const user = await getCurrentUser();
   const tradieViewer = canViewTradiePricing(user);
-  const [nswTradies, trainers, ndisProviders, widerProviders, interstate, newZealand, worldwide, recentWork] =
+  const [nswTradies, trainers, ndisProviders, widerProviders, interstate, newZealand, worldwide, recentWork, liveActivity, showcase] =
     await Promise.all([
       listTradies({ regions: [...AU_LAUNCH_REGIONS], trades: [...TRADE_SLUGS] }),
       listTradies({ regions: [...LIVE_REGIONS], trades: [...TRAINING_SLUGS] }),
@@ -80,7 +85,19 @@ export default async function HomePage() {
       listTradies({ regions: [...NEW_ZEALAND_REGIONS] }),
       listTradies({ regions: worldwideRegions }),
       listRecentApprovedWorkPairs(8).catch(() => []),
+      loadLiveActivityFeed(5).catch(() => ({ businesses: [], openJobs: [], completedJobs: [], reviews: [] })),
+      loadShowcase(undefined, 8).catch(() => ({ reviews: [], reviewCount: 0, ratingAvg: 0 })),
     ]);
+  const canWriteReview = user?.role === "customer" ? await customerCanWriteReview(user.id).catch(() => false) : false;
+  const coveredRegions = new Set(
+    [...nswTradies, ...interstate, ...trainers, ...ndisProviders, ...widerProviders].flatMap((tradie) => tradie.regions),
+  );
+  // Only call a state live once a real provider is listed there.
+  const liveStates = new Set<string>(
+    AUSTRALIAN_STATES.filter((state) => regionsForState(state.code).some((region) => coveredRegions.has(region))).map(
+      (state) => state.code,
+    ),
+  );
   const featuredNsw = nswTradies.slice(0, 6);
   const featuredInterstate = representativeInterstate(interstate);
   const featuredNewZealand = representativeNewZealand(newZealand);
@@ -100,11 +117,10 @@ export default async function HomePage() {
       <section className="shell home-wide pt-4 pb-6 sm:pt-6">
         <HomeHeroCopy showTradieEntry={tradieViewer} />
       </section>
-      <HomeQuickSearch />
       <section className="shell py-4">
         <p className="notice leading-7">
           <T k="homeCostNote" />{" "}
-          <Link href="/how-it-works" className="font-semibold">
+          <Link href="/how-it-works" className="font-semibold tap-target">
             <T k="navHowItWorks" />
           </Link>
           {" · "}
@@ -113,87 +129,26 @@ export default async function HomePage() {
           </Link>
         </p>
       </section>
-      <HomeRollingSlideshow />
       <RecentWorkStrip pairs={recentWork} />
+      <HomeLiveActivity feed={liveActivity} />
+      <HomeTradeTiles />
+      {showcaseVisible(showcase.reviewCount, MIN_HOMEPAGE_REVIEWS) ? (
+        <ReviewShowcase
+          reviews={showcase.reviews}
+          reviewCount={showcase.reviewCount}
+          ratingAvg={showcase.ratingAvg}
+          canWrite={canWriteReview}
+          writeHref="/dashboard"
+        />
+      ) : null}
+      <HomeCheckProvider />
       <PrelaunchBanner showTradieCopy={tradieViewer} />
       <HomeFreeListings role={user?.role} />
       {tradieViewer ? <TradieHomePricing /> : null}
       <HomeCategoryCards />
 
       <section className="shell py-6">
-        <h2 className="text-3xl">
-          <T k="liveTradingTitle" />
-        </h2>
-        <p className="muted mt-1 mb-5">
-          <T k="liveTradingBody" />
-        </p>
-        <LaunchRoadmap />
-      </section>
-
-      <section className="shell py-6">
-        <div className="card p-6 grid gap-4 lg:grid-cols-[1.2fr_0.8fr] items-center">
-          <div>
-            <p className="text-sm font-semibold text-[var(--forest)]">
-              <T k="readinessChecklist" />
-            </p>
-            <h2 className="text-3xl mt-1">
-              <T k="workLocalCapabilityGlobal" />
-            </h2>
-            <p className="muted mt-2 leading-7">
-              <T k="readinessHomeBody" />
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3 lg:justify-end">
-            <Link href="/readiness" className="btn btn-primary">
-              <T k="openReadiness" />
-            </Link>
-            <Link href="/pathways" className="btn btn-ghost">
-              <T k="officialSources" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="shell py-6">
         <FourStepRoute />
-      </section>
-
-      <section className="shell py-6">
-        <div className="flex items-end justify-between gap-4 mb-5">
-          <div>
-            <h2 className="text-3xl">
-              <T k="australiaWideMarkets" />
-            </h2>
-            <p className="muted mt-1">
-              <T k="australiaWideLead" />
-            </p>
-          </div>
-          <Link href="/markets" className="btn btn-ghost">
-            <T k="allMarkets" />
-          </Link>
-        </div>
-        <div className="grid-cards">
-          {AUSTRALIAN_STATES.map((state) => (
-            <Link
-              key={state.code}
-              href={`/tradies?state=${encodeURIComponent(state.code)}`}
-              className="card p-5 no-underline"
-            >
-              <p className="text-sm font-semibold text-[var(--forest)]">{state.code} · AUD</p>
-              <h3 className="text-xl mt-1">{state.name}</h3>
-              <p className="muted text-sm mt-2">
-                <T k="liveAustralianMarket" />
-              </p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <HomeAudienceGuides />
-      <UponHighlight />
-      <section className="shell py-6">
-        <StartingPoints />
-        <CustomerInformationForm />
       </section>
 
       <section className="shell py-6">
@@ -230,18 +185,6 @@ export default async function HomePage() {
             </Link>
           ))}
         </div>
-        <div className="grid-cards mt-4">
-          {READINESS_PILLARS.map((pillar) => (
-            <Link key={pillar.id} href={`/categories#${pillar.id}`} className="card p-5 no-underline">
-              <h3 className="text-xl">
-                <FamilyCopy id={pillar.id} field="title" fallback={pillar.title} />
-              </h3>
-              <p className="muted text-sm mt-2">
-                <FamilyCopy id={pillar.id} field="summary" fallback={pillar.summary} />
-              </p>
-            </Link>
-          ))}
-        </div>
       </section>
 
       <section className="shell py-8">
@@ -259,7 +202,7 @@ export default async function HomePage() {
           </Link>
         </div>
         {featuredNsw.length === 0 ? (
-          <FoundingTradiesEmpty compact />
+          <HomeEmptyListings />
         ) : (
           <div className="grid-cards">
             {featuredNsw.map((tradie) => (
@@ -269,64 +212,73 @@ export default async function HomePage() {
         )}
       </section>
 
-      <section className="shell py-8">
-        <div className="flex items-end justify-between gap-4 mb-5">
-          <div>
-            <h2 className="text-3xl">
-              <T k="interstateCoverage" />
-            </h2>
-            <p className="muted mt-1">
-              <T k="interstateLead" />
-            </p>
+      {featuredInterstate.length > 0 ? (
+        <section className="shell py-8">
+          <div className="flex items-end justify-between gap-4 mb-5">
+            <div>
+              <h2 className="text-3xl">
+                <T k="interstateCoverage" />
+              </h2>
+              <p className="muted mt-1">
+                <T k="interstateLead" />
+              </p>
+            </div>
+            <Link href="/tradies?region=Melbourne" className="btn btn-ghost">
+              <T k="seeMelbourne" />
+            </Link>
           </div>
-          <Link href="/tradies?region=Melbourne" className="btn btn-ghost">
-            <T k="seeMelbourne" />
-          </Link>
-        </div>
-        {featuredInterstate.length === 0 ? (
-          <FoundingTradiesEmpty compact />
-        ) : (
           <div className="grid-cards">
             {featuredInterstate.map((tradie) => (
               <TradieCard key={tradie.id} tradie={tradie} />
             ))}
           </div>
-        )}
+        </section>
+      ) : null}
+
+      <HomeRollingSlideshow />
+
+      <section className="shell py-6">
+        <h2 className="text-3xl">
+          <T k="liveTradingTitle" />
+        </h2>
+        <p className="muted mt-1 mb-5">
+          <T k="liveTradingBody" />
+        </p>
+        <LaunchRoadmap />
       </section>
 
-      <section className="shell py-8">
-        <div className="flex items-end justify-between gap-4 mb-5">
+      <section className="shell py-6">
+        <div className="card p-6 grid gap-4 lg:grid-cols-[1.2fr_0.8fr] items-center">
           <div>
-            <h2 className="text-3xl">
-              <T k="nzCoverage" />
+            <p className="text-sm font-semibold text-[var(--forest)]">
+              <T k="readinessChecklist" />
+            </p>
+            <h2 className="text-3xl mt-1">
+              <T k="workLocalCapabilityGlobal" />
             </h2>
-            <p className="muted mt-1">
-              <T k="nzCoverageLead" />
+            <p className="muted mt-2 leading-7">
+              <T k="readinessHomeBody" />
             </p>
           </div>
-          <Link href="/tradies?country=New%20Zealand" className="btn btn-ghost">
-            <T k="seeNewZealand" />
-          </Link>
-        </div>
-        {featuredNewZealand.length === 0 ? (
-          <FoundingTradiesEmpty compact />
-        ) : (
-          <div className="grid-cards">
-            {featuredNewZealand.map((tradie) => (
-              <TradieCard key={tradie.id} tradie={tradie} />
-            ))}
+          <div className="flex flex-wrap gap-3 lg:justify-end">
+            <Link href="/readiness" className="btn btn-primary">
+              <T k="openReadiness" />
+            </Link>
+            <Link href="/pathways" className="btn btn-ghost">
+              <T k="officialSources" />
+            </Link>
           </div>
-        )}
+        </div>
       </section>
 
       <section className="shell py-6">
         <div className="flex items-end justify-between gap-4 mb-5">
           <div>
             <h2 className="text-3xl">
-              <T k="nzMarkets" />
+              <T k="australiaWideMarkets" />
             </h2>
             <p className="muted mt-1">
-              <T k="nzMarketsLead" />
+              <T k="australiaWideLead" />
             </p>
           </div>
           <Link href="/markets" className="btn btn-ghost">
@@ -334,119 +286,174 @@ export default async function HomePage() {
           </Link>
         </div>
         <div className="grid-cards">
-          {marketsForPhase("new_zealand").map((market) => (
+          {AUSTRALIAN_STATES.map((state) => (
             <Link
-              key={market.region}
-              href={`/tradies?region=${encodeURIComponent(market.region)}`}
+              key={state.code}
+              href={`/tradies?state=${encodeURIComponent(state.code)}`}
               className="card p-5 no-underline"
             >
-              <p className="text-sm font-semibold text-[var(--forest)]">NZ · NZD</p>
-              <h3 className="text-xl mt-1">{market.region}</h3>
-              <p className="muted text-sm mt-2">{market.blurb}</p>
+              <p className="text-sm font-semibold text-[var(--forest)]">{state.code} · AUD</p>
+              <h3 className="text-xl mt-1">{state.name}</h3>
+              <p className="muted text-sm mt-2">
+                <T k={liveStates.has(state.code) ? "liveAustralianMarket" : "homeRecruitFounding"} />
+              </p>
             </Link>
           ))}
         </div>
       </section>
 
-      <section className="shell py-8">
-        <div className="flex items-end justify-between gap-4 mb-5">
-          <div>
-            <h2 className="text-3xl">
-              <T k="worldwideCoverage" />
-            </h2>
-            <p className="muted mt-1">
-              <T k="worldwideLead" />
-            </p>
+      <HomeAudienceGuides />
+      <UponHighlight />
+      <section className="shell py-6">
+        <StartingPoints />
+        <CustomerInformationForm />
+      </section>
+
+      {featuredNewZealand.length > 0 ? (
+        <section className="shell py-8">
+          <div className="flex items-end justify-between gap-4 mb-5">
+            <div>
+              <h2 className="text-3xl">
+                <T k="nzCoverage" />
+              </h2>
+              <p className="muted mt-1">
+                <T k="nzCoverageLead" />
+              </p>
+            </div>
+            <Link href="/tradies?country=New%20Zealand" className="btn btn-ghost">
+              <T k="seeNewZealand" />
+            </Link>
           </div>
-          <Link href="/tradies?region=London" className="btn btn-ghost">
-            <T k="seeLondon" />
-          </Link>
-        </div>
-        {featuredWorldwide.length === 0 ? (
-          <FoundingTradiesEmpty compact />
-        ) : (
+          <div className="grid-cards">
+            {featuredNewZealand.map((tradie) => (
+              <TradieCard key={tradie.id} tradie={tradie} />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {featuredNewZealand.length > 0 ? (
+        <section className="shell py-6">
+          <div className="flex items-end justify-between gap-4 mb-5">
+            <div>
+              <h2 className="text-3xl">
+                <T k="nzMarkets" />
+              </h2>
+              <p className="muted mt-1">
+                <T k="nzMarketsLead" />
+              </p>
+            </div>
+            <Link href="/markets" className="btn btn-ghost">
+              <T k="allMarkets" />
+            </Link>
+          </div>
+          <div className="grid-cards">
+            {marketsForPhase("new_zealand").map((market) => (
+              <Link
+                key={market.region}
+                href={`/tradies?region=${encodeURIComponent(market.region)}`}
+                className="card p-5 no-underline"
+              >
+                <p className="text-sm font-semibold text-[var(--forest)]">NZ · NZD</p>
+                <h3 className="text-xl mt-1">{market.region}</h3>
+                <p className="muted text-sm mt-2">{market.blurb}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {featuredWorldwide.length > 0 ? (
+        <section className="shell py-8">
+          <div className="flex items-end justify-between gap-4 mb-5">
+            <div>
+              <h2 className="text-3xl">
+                <T k="worldwideCoverage" />
+              </h2>
+              <p className="muted mt-1">
+                <T k="worldwideLead" />
+              </p>
+            </div>
+            <Link href="/tradies?region=London" className="btn btn-ghost">
+              <T k="seeLondon" />
+            </Link>
+          </div>
           <div className="grid-cards">
             {featuredWorldwide.map((tradie) => (
               <TradieCard key={tradie.id} tradie={tradie} />
             ))}
           </div>
-        )}
-      </section>
+        </section>
+      ) : null}
 
-      <section className="shell py-8">
-        <div className="flex items-end justify-between gap-4 mb-5">
-          <div>
-            <h2 className="text-3xl">
-              <T k="trainersEducators" />
-            </h2>
-            <p className="muted mt-1">
-              <T k="trainersLead" />
-            </p>
+      {featuredTrainers.length > 0 ? (
+        <section className="shell py-8">
+          <div className="flex items-end justify-between gap-4 mb-5">
+            <div>
+              <h2 className="text-3xl">
+                <T k="trainersEducators" />
+              </h2>
+              <p className="muted mt-1">
+                <T k="trainersLead" />
+              </p>
+            </div>
+            <Link href="/tradies?trade=english-teaching" className="btn btn-ghost">
+              <T k="seeEnglishTeachers" />
+            </Link>
           </div>
-          <Link href="/tradies?trade=english-teaching" className="btn btn-ghost">
-            <T k="seeEnglishTeachers" />
-          </Link>
-        </div>
-        {featuredTrainers.length === 0 ? (
-          <FoundingTradiesEmpty compact />
-        ) : (
           <div className="grid-cards">
             {featuredTrainers.map((tradie) => (
               <TradieCard key={tradie.id} tradie={tradie} />
             ))}
           </div>
-        )}
-      </section>
+        </section>
+      ) : null}
 
-      <section className="shell py-8">
-        <div className="flex items-end justify-between gap-4 mb-5">
-          <div>
-            <h2 className="text-3xl">
-              <T k="ndisTitle" />
-            </h2>
-            <p className="muted mt-1">
-              <T k="ndisLead" />
-            </p>
+      {featuredNdis.length > 0 ? (
+        <section className="shell py-8">
+          <div className="flex items-end justify-between gap-4 mb-5">
+            <div>
+              <h2 className="text-3xl">
+                <T k="ndisTitle" />
+              </h2>
+              <p className="muted mt-1">
+                <T k="ndisLead" />
+              </p>
+            </div>
+            <Link href="/tradies?trade=ndis-support" className="btn btn-ghost">
+              <T k="seeNdis" />
+            </Link>
           </div>
-          <Link href="/tradies?trade=ndis-support" className="btn btn-ghost">
-            <T k="seeNdis" />
-          </Link>
-        </div>
-        {featuredNdis.length === 0 ? (
-          <FoundingTradiesEmpty compact />
-        ) : (
           <div className="grid-cards">
             {featuredNdis.map((tradie) => (
               <TradieCard key={tradie.id} tradie={tradie} />
             ))}
           </div>
-        )}
-      </section>
+        </section>
+      ) : null}
 
-      <section className="shell py-8">
-        <div className="flex items-end justify-between gap-4 mb-5">
-          <div>
-            <h2 className="text-3xl">
-              <T k="widerProfessions" />
-            </h2>
-            <p className="muted mt-1">
-              <T k="widerLead" />
-            </p>
+      {featuredWider.length > 0 ? (
+        <section className="shell py-8">
+          <div className="flex items-end justify-between gap-4 mb-5">
+            <div>
+              <h2 className="text-3xl">
+                <T k="widerProfessions" />
+              </h2>
+              <p className="muted mt-1">
+                <T k="widerLead" />
+              </p>
+            </div>
+            <Link href="/tradies?trade=nursing" className="btn btn-ghost">
+              <T k="seeNurses" />
+            </Link>
           </div>
-          <Link href="/tradies?trade=nursing" className="btn btn-ghost">
-            <T k="seeNurses" />
-          </Link>
-        </div>
-        {featuredWider.length === 0 ? (
-          <FoundingTradiesEmpty compact />
-        ) : (
           <div className="grid-cards">
             {featuredWider.map((tradie) => (
               <TradieCard key={tradie.id} tradie={tradie} />
             ))}
           </div>
-        )}
-      </section>
+        </section>
+      ) : null}
       <RecommendationsBoard compact />
     </div>
   );

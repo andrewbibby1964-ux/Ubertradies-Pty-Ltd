@@ -13,7 +13,14 @@ import {
   stripeConfigured,
   stripeUnavailableMessage,
 } from "@/lib/stripe";
-import { isMonthlyPlanId, monthlyPlan, monthlyPlanAmountCents, stripePriceIdForPlan } from "@/lib/subscription-plans";
+import {
+  isMonthlyPlanId,
+  monthlyPlan,
+  monthlyPlanAmountCents,
+  stripePriceIdForPlan,
+  MONTHLY_PLAN_CHECKOUT_CLOSED_MESSAGE,
+  MONTHLY_PLANS_OPEN_FOR_NEW_PURCHASE,
+} from "@/lib/subscription-plans";
 import {
   attachSubscriptionCheckoutSession,
   cancelIncompleteSubscription,
@@ -28,15 +35,18 @@ export async function POST(request: Request) {
     if (user.is_demo) {
       return jsonError("Sample and demo accounts are never charged.", 400);
     }
-    if (!stripeConfigured()) {
-      return jsonError(stripeUnavailableMessage(), 503);
-    }
 
     const body = await readJson(request);
     const planId = typeof body?.planId === "string" ? body.planId : "";
     const currencyRaw = typeof body?.currency === "string" ? body.currency.toUpperCase() : "AUD";
     if (!isMonthlyPlanId(planId)) return jsonError("Choose a monthly plan.");
     if (!isCreditCurrency(currencyRaw)) return jsonError("Choose a Stripe-supported payment currency.");
+    if (!MONTHLY_PLANS_OPEN_FOR_NEW_PURCHASE) {
+      return jsonError(MONTHLY_PLAN_CHECKOUT_CLOSED_MESSAGE, 410);
+    }
+    if (!stripeConfigured()) {
+      return jsonError(stripeUnavailableMessage(), 503);
+    }
 
     const plan = monthlyPlan(planId);
     if (!plan) return jsonError("Choose a monthly plan.");
