@@ -24,3 +24,20 @@ export async function insertSession(
   );
   return rows.length > 0;
 }
+
+/** Links the account to a viewer, unless its password changed after it was checked. */
+export async function bindUserIdentity(
+  query: typeof sql,
+  userId: string,
+  identitySub: string,
+  checkedPasswordHash: string,
+): Promise<boolean> {
+  const rows = await query<{ id: string }>(
+    `update users
+     set identity_sub = $2
+     where id = $1 and (identity_sub is null or identity_sub = $2) and password_hash = $3
+     returning id`,
+    [userId, identitySub, checkedPasswordHash],
+  );
+  return rows.length > 0;
+}
