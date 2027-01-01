@@ -948,7 +948,7 @@ body.has-privacy-notice main {
 .home-hero-direct .home-quick-search .input {
   background: #1c1c1c;
   color: #fffdf9;
-  border-color: #3a3a3a;
+  border-color: #8a8a8a;
 }
 
 .home-hero-direct .home-quick-search .input::placeholder {
@@ -1428,6 +1428,11 @@ html[dir="rtl"] .home-photo-directional { transform: scaleX(-1); }
 
 body.has-privacy-notice .support-call-fab {
   bottom: calc(var(--privacy-notice-height, 6.5rem) + 0.75rem + 3.6rem + 1rem);
+}
+
+/* The open voice panel covers this corner, so the call button steps aside until it closes. */
+body:has(.voice-guide-panel) .support-call-fab {
+  display: none;
 }
 
 .site-header-home {
