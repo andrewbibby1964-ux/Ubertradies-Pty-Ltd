@@ -91,8 +91,11 @@ function conversationText(question: string, history: ChatTurn[]): string {
   const answeringClarification = Boolean(
     lastAssistant && /(still need|which trade|which suburb|Do you need work done)/i.test(lastAssistant.text),
   );
+  const currentDraft = draftJob(question);
+  const startsNewRequest = Boolean(currentDraft?.trade && currentDraft.suburb);
   const continuingDraft =
     !isNewTopic(question) &&
+    !startsNewRequest &&
     isDraftDetailFollowUp(question) &&
     (looksLikeJobRequest(prior) || looksLikeProviderListing(prior) || Boolean(draftJob(prior)?.trade));
   if (answeringClarification || continuingDraft) {

@@ -180,5 +180,13 @@ describe("Dennis Cue assistant", () => {
     assert.ok(timing.job);
     assert.match(timing.draft ?? "", /Gosford/);
     assert.match(timing.draft ?? "", /this week/i);
+    const nextJob = answerSecretary("I need an electrician in Newcastle this week", [
+      { role: "user", text: "My deck is rotting and I need someone in Gosford to fix it" },
+      { role: "assistant", text: first.answer },
+    ]);
+    assert.ok(nextJob.job);
+    assert.match(nextJob.draft ?? "", /Newcastle/);
+    assert.match(nextJob.draft ?? "", /Electrical/);
+    assert.doesNotMatch(nextJob.draft ?? "", /Gosford|deck is rotting/i);
   });
 });
