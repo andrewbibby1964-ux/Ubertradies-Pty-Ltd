@@ -223,6 +223,12 @@ export function answerAssistant(question: string, history: ChatTurn[] = []): Sec
     };
   }
 
+  const conversation = conversationText(raw, history);
+  if (looksLikeProviderListing(raw) || looksLikeProviderListing(conversation)) {
+    const listing = listingFromConversation(conversation);
+    if (listing) return listing;
+  }
+
   if (/(privacy)/.test(text)) return pageAnswer("privacy", "Here is what the Privacy page says.");
   if (/(terms|platform services)/.test(text)) return pageAnswer("terms", "Here is what the terms page says.");
   if (/(insurance)/.test(text)) return pageAnswer("insurance", "Here is what the Insurance page says.");
@@ -263,12 +269,6 @@ export function answerAssistant(question: string, history: ChatTurn[] = []): Sec
       links: [{ href: "/finance", label: "Finance" }],
       kind: "qa",
     };
-  }
-
-  const conversation = conversationText(raw, history);
-  if (looksLikeProviderListing(raw) || looksLikeProviderListing(conversation)) {
-    const listing = listingFromConversation(conversation);
-    if (listing) return listing;
   }
 
   if (looksLikeJobRequest(raw) || looksLikeJobRequest(conversation) || draftJob(raw)?.trade) {

@@ -63,6 +63,8 @@ describe("Dennis Cue assistant", () => {
   it("rate-limits the chat endpoint", () => {
     assert.match(secretaryApi, /rateLimit\(`secretary:\$\{ip\}`, 30\)/);
     assert.match(secretaryApi, /Too many questions/);
+    const setup = readFileSync(new URL("../app/tradie/setup/page.tsx", import.meta.url), "utf8");
+    assert.match(setup, /parts\[1\] \|\| parts\[0\]/);
   });
 
   it("puts emergency advice first for a gas smell and does not draft a job", () => {
@@ -106,6 +108,13 @@ describe("Dennis Cue assistant", () => {
     ]);
     assert.doesNotMatch(followUp.listing?.about ?? "", /deck is rotting/i);
     assert.equal(followUp.listing?.serviceAreas, "Newcastle");
+    const customerJob = answerSecretary("I need an electrician in Newcastle to install a ceiling fan");
+    assert.ok(customerJob.job);
+    assert.equal(customerJob.listing, undefined);
+    const licensedListing = answerSecretary("I'm a licensed electrician in Newcastle. Help me write my listing");
+    assert.ok(licensedListing.listing);
+    const insuranceListing = answerSecretary("I'm an insurance broker in Newcastle. Help me write my listing");
+    assert.ok(insuranceListing.listing);
   });
 
   it("uses the contact page details and refuses secrets", () => {

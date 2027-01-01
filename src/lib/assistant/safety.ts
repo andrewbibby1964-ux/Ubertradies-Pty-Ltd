@@ -25,7 +25,10 @@ const PRICE_PATTERN =
 const UPON_PATTERN = /\bupon\b/i;
 
 const PROVIDER_PATTERN =
-  /\b(i(?:'m| am) an? |i offer|my listing|write my listing|register (?:my|as)|help me (?:register|list)|electrician in|plumber in|provider|tradie listing)\b/i;
+  /\b(i(?:'m| am) an? |i offer|my listing|write my listing|register (?:my|as)|help me (?:register|list)|provider|tradie listing)\b/i;
+
+const CUSTOMER_JOB_PATTERN =
+  /\b(i need|need (?:a|an|someone)|someone to|can you (?:post|draft)|post a job|draft a job)\b/i;
 
 const JOB_PATTERN =
   /\b(need (?:a|an|someone)|fix|repair|install|rotting|leak|post a job|draft a job|job post)\b/i;
@@ -69,7 +72,8 @@ export function isHowToQuestion(text: string): boolean {
 }
 
 export function looksLikeProviderListing(text: string): boolean {
-  return PROVIDER_PATTERN.test(text) && !HOW_TO_PATTERN.test(text);
+  if (HOW_TO_PATTERN.test(text) || CUSTOMER_JOB_PATTERN.test(text)) return false;
+  return PROVIDER_PATTERN.test(text);
 }
 
 export function looksLikeJobRequest(text: string): boolean {

@@ -48,7 +48,9 @@ export default function TradieSetupPage() {
             const draft = JSON.parse(raw) as { trade?: string; serviceAreas?: string; businessName?: string };
             if (!profile?.trades?.[0] && draft.trade) setTrade(draft.trade);
             if (draft.serviceAreas && draft.serviceAreas !== "Not provided") {
-              const [draftSuburb, draftRegion] = draft.serviceAreas.split(",").map((part) => part.trim());
+              const parts = draft.serviceAreas.split(",").map((part) => part.trim()).filter(Boolean);
+              const draftSuburb = parts[0];
+              const draftRegion = parts[1] || parts[0];
               if (!profile?.suburbs?.[0] && draftSuburb) setSuburb(draftSuburb);
               if (!profile?.regions?.[0] && draftRegion) setRegion(draftRegion);
             }
