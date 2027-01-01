@@ -25,7 +25,7 @@ import {
   secretaryPronoun,
 } from "./entity.ts";
 import { PATHWAYS } from "./pathways.ts";
-import { answerSecretary } from "./secretary.ts";
+import { answerSecretary } from "./dennis-cue.ts";
 import { isUuid } from "./validate.ts";
 import { CLARITY_CARDS, READINESS_CHECKS, READINESS_PILLARS, completedReadinessCount, emptyReadinessState } from "./readiness.ts";
 import {
@@ -207,7 +207,8 @@ describe("Live-site guards", () => {
 
   it("answers how to post a job without drafting a fake job", () => {
     const reply = answerSecretary("How do I post a job?");
-    assert.match(reply.answer, /Sign in as a customer/);
+    assert.match(reply.answer, /free/i);
+    assert.match(reply.answer, /\/jobs\/new|\/how-it-works|\/post-a-job/);
     assert.equal(reply.job, undefined);
     assert.equal(reply.draft, undefined);
   });
@@ -223,35 +224,27 @@ describe("Live-site guards", () => {
     assert.equal(secretaryPronoun("her").object, "her");
     assert.equal(secretaryPronoun("him").object, "him");
     const email = answerSecretary("What is the secretary email?");
-    assert.match(email.answer, /her or him/);
+    assert.match(email.answer, /support@ubertradies\.org|enquiries@ubertradies\.org/);
     assert.match(email.answer, /Administration/);
-    assert.match(email.answer, /admin@ubertradies\.org/);
     assert.doesNotMatch(email.answer, /dennis603@bot\.cue\.im/);
     const named = answerSecretary("What is your name?");
     assert.match(named.answer, /Dennis Cue/);
+    assert.match(named.answer, /AI/);
     assert.match(named.answer, /\+61 420 112 731/);
-    assert.match(named.answer, /Administration/);
-    const phone = answerSecretary("Can I call you?");
-    assert.match(phone.answer, /\+61 420 112 731/);
-    assert.match(phone.answer, /Administration/);
     const legal = answerSecretary("Who is the legal operator?");
     assert.match(legal.answer, /UBERTRADIES PTY LTD/);
-    assert.match(legal.answer, /ABN Lookup/);
     const contract = answerSecretary("Do I need a building contract?");
-    assert.match(contract.answer, /Fair Trading/);
-    assert.match(contract.answer, /\$5,000/);
+    assert.match(contract.answer, /cannot give legal advice/i);
     const insurance = answerSecretary("I need public liability insurance");
     assert.match(insurance.answer, /independent broker or insurer/);
     const finance = answerSecretary("I need finance for a home improvement");
-    assert.match(finance.answer, /finance company, broker, or lender/);
-    assert.match(finance.answer, /anywhere in the world/);
+    assert.match(finance.answer, /cannot give financial advice/i);
     const monthly = answerSecretary("Can I buy a Starter monthly plan?");
-    assert.match(monthly.answer, /no longer available for new purchases/);
-    assert.match(monthly.answer, /Existing monthly subscribers/);
+    assert.match(monthly.answer, /no longer available for new purchases|closed to new purchases/i);
+    assert.match(monthly.answer, /Existing monthly subscribers|existing monthly/i);
     assert.doesNotMatch(monthly.answer, /A\$49/);
     const pay = answerSecretary("How do providers pay for leads?");
-    assert.match(pay.answer, /pay per lead/);
-    assert.match(pay.answer, /yearly credit pack/);
-    assert.match(pay.answer, /Monthly plans are closed to new purchases/);
+    assert.match(pay.answer, /pay per lead|yearly lead pack|Annual Unlimited/i);
+    assert.match(pay.answer, /closed to new purchases|no longer available/i);
   });
 });

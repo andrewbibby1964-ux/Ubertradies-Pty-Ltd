@@ -114,6 +114,8 @@ export type StripeSubscription = {
   metadata?: Record<string, string>;
   items?: {
     data?: Array<{
+      current_period_start?: number;
+      current_period_end?: number;
       price?: {
         id?: string;
         unit_amount?: number | null;
@@ -135,6 +137,9 @@ export type StripeInvoice = {
   billing_reason?: string | null;
   customer?: string | { id?: string } | null;
   subscription?: string | { id?: string } | null;
+  parent?: {
+    subscription_details?: { subscription?: string | { id?: string } | null } | null;
+  } | null;
   metadata?: Record<string, string>;
 };
 
@@ -168,6 +173,22 @@ export function stripeObjectId(value: string | { id?: string } | null | undefine
   if (!value) return null;
   if (typeof value === "string") return value;
   return value.id ?? null;
+}
+
+/** Stripe API 2025-03-31 and later moved this field from the invoice to invoice.parent. */
+export function subscriptionIdFromInvoice(invoice: StripeInvoice): string | null {
+  return (
+    stripeObjectId(invoice.subscription) || stripeObjectId(invoice.parent?.subscription_details?.subscription) || null
+  );
+}
+
+/** Stripe API 2025-03-31 and later moved the billing period from the subscription to its items. */
+export function subscriptionPeriod(subscription: StripeSubscription): { start: number | null; end: number | null } {
+  const item = subscription.items?.data?.[0];
+  return {
+    start: subscription.current_period_start ?? item?.current_period_start ?? null,
+    end: subscription.current_period_end ?? item?.current_period_end ?? null,
+  };
 }
 
 export async function createCreditCheckoutSession(input: {

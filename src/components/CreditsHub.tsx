@@ -16,6 +16,7 @@ import { CurrencySelector } from "./CurrencySelector";
 import { useCurrency } from "./CurrencyProvider";
 import { useI18n } from "./I18nProvider";
 import { FREE_LISTING_COPY } from "@/lib/i18n/free-listings";
+import { CHECKOUT_NOT_STARTED, PAYMENT_NOT_CONFIRMED } from "@/lib/payment-messages";
 
 type LedgerEntry = {
   id: string;
@@ -81,31 +82,36 @@ export function CreditsHub({
     })
       .then(async (res) => {
         const payload = await res.json();
-        if (!res.ok) setError(payload.error || t("recommendationError"));
+        if (!res.ok) setError(payload.error || PAYMENT_NOT_CONFIRMED);
         else {
           setNotice(t("creditPaid"));
           await load();
         }
       })
-      .catch(() => setError("Credit purchase could not be confirmed."));
+      .catch(() => setError(PAYMENT_NOT_CONFIRMED));
   }, [load, t]);
 
   async function buyPack(packId: string) {
     setError("");
     setNotice("");
     setBusyPack(packId);
-    const res = await fetch("/api/credits/checkout", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ packId, currency }),
-    });
-    const payload = await res.json();
-    setBusyPack("");
-    if (!res.ok) {
-      setError(payload.error || t("recommendationError"));
-      return;
+    try {
+      const res = await fetch("/api/credits/checkout", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ packId, currency }),
+      });
+      const payload = await res.json();
+      if (!res.ok) {
+        setError(payload.error || CHECKOUT_NOT_STARTED);
+        return;
+      }
+      window.location.href = payload.url;
+    } catch {
+      setError(CHECKOUT_NOT_STARTED);
+    } finally {
+      setBusyPack("");
     }
-    window.location.href = payload.url;
   }
 
   return (

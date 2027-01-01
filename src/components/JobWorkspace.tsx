@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
+import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FreeLeadBadge, SampleBadge, StatusBadge, VerificationBadge } from "@/components/Badges";
 import { useI18n } from "@/components/I18nProvider";
 import { LeadDeliveryFields } from "@/components/LeadDeliveryFields";
@@ -37,6 +37,8 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const sending = useRef(false);
+  const [busy, setBusy] = useState(false);
   const [payment, setPayment] = useState<Payment | null>(null);
   const [creditBalance, setCreditBalance] = useState<number | null>(null);
   const [unlockCredits, setUnlockCredits] = useState(0);
@@ -137,6 +139,21 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
     () => quotes.find((quote) => quote.tradie_id === profile?.id),
     [quotes, profile],
   );
+
+  /** Runs one action at a time, so a double click cannot send it twice, and reports a lost connection. */
+  async function runOnce(action: () => Promise<void>) {
+    if (sending.current) return;
+    sending.current = true;
+    setBusy(true);
+    try {
+      await action();
+    } catch {
+      setError("The connection dropped, so this may or may not have gone through. Refresh the page and check before you try again.");
+    } finally {
+      sending.current = false;
+      setBusy(false);
+    }
+  }
 
   async function acceptQuote(quoteId: string) {
     const res = await fetch(`/api/jobs/${jobId}/accept`, {
@@ -428,22 +445,22 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
         </ol>
         <div className="mt-4 flex flex-wrap gap-2">
           {job.status === "Booked" ? (
-            <button className="btn btn-forest" type="button" onClick={() => updateStatus("In Progress")}>
+            <button className="btn btn-forest" type="button" disabled={busy} onClick={() => void runOnce(() => updateStatus("In Progress"))}>
               Mark in progress
             </button>
           ) : null}
           {job.status === "In Progress" && isTradie && !job.completion_requested_at ? (
-            <button className="btn btn-forest" type="button" onClick={() => updateCompletion("request_completion")}>
+            <button className="btn btn-forest" type="button" disabled={busy} onClick={() => void runOnce(() => updateCompletion("request_completion"))}>
               Ask customer to confirm completion
             </button>
           ) : null}
           {job.status === "In Progress" && isCustomer ? (
             <>
-              <button className="btn btn-forest" type="button" onClick={() => updateCompletion("confirm_completion")}>
+              <button className="btn btn-forest" type="button" disabled={busy} onClick={() => void runOnce(() => updateCompletion("confirm_completion"))}>
                 Confirm completed
               </button>
               {job.completion_requested_at ? (
-                <button className="btn btn-ghost" type="button" onClick={() => updateCompletion("dispute_completion")}>
+                <button className="btn btn-ghost" type="button" disabled={busy} onClick={() => void runOnce(() => updateCompletion("dispute_completion"))}>
                   Dispute completion
                 </button>
               ) : null}
@@ -631,7 +648,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
               </ul>
               {isCustomer && quote.status === "submitted" && (job.status === "Open" || job.status === "Quoted") ? (
                 <div className="mt-4 grid gap-2">
-                  <button className="btn btn-primary" type="button" onClick={() => acceptQuote(quote.id)}>
+                  <button className="btn btn-primary" type="button" disabled={busy} onClick={() => void runOnce(() => acceptQuote(quote.id))}>
                     Accept quote and connect
                   </button>
                   <p className="text-sm muted">
@@ -652,7 +669,10 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
       </section>
 
       {isTradie && !myQuote && (job.status === "Open" || job.status === "Quoted") ? (
-        <form onSubmit={submitQuote} className="card p-6 grid gap-3">
+        <form onSubmit={(event) => {
+            event.preventDefault();
+            void runOnce(() => submitQuote(event));
+          }} className="card p-6 grid gap-3">
           <h2 className="text-2xl">{listingModel === "directory" ? "Respond to this enquiry and quote" : "Accept this lead and quote"}</h2>
           <p className="notice text-sm leading-6">
             {quoteLimitCopy || "This job accepts up to 3 quotes unless the client asks for more."}
@@ -838,7 +858,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
             onSaveDefaultChange={setSaveDeliveryDefault}
             showSaveDefault
           />
-          <button className="btn btn-primary" type="submit">
+          <button className="btn btn-primary" type="submit" disabled={busy}>
             {listingModel === "directory" ? "Respond and send quote" : "Accept lead and send quote"}
           </button>
         </form>
@@ -863,9 +883,10 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           {isTradie && (job.status === "Booked" || job.status === "In Progress" || job.status === "Completed") ? (
             <form
               className="grid gap-3"
-              onSubmit={async (event) => {
+              onSubmit={(event) => {
                 event.preventDefault();
                 const form = new FormData(event.currentTarget);
+                void runOnce(async () => {
                 const res = await fetch(`/api/jobs/${jobId}/documents`, {
                   method: "POST",
                   headers: { "content-type": "application/json" },
@@ -887,6 +908,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                 }
                 setNotice("Form issued on the website.");
                 await load();
+                });
               }}
             >
               <label className="field">
@@ -918,7 +940,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                 jobs need that contract before work starts. Ubertradies is not a party to the contract.
               </p>
               <textarea className="input min-h-20" name="notes" placeholder="Notes for the client" />
-              <button className="btn btn-primary" type="submit">
+              <button className="btn btn-primary" type="submit" disabled={busy}>
                 Issue form on the website
               </button>
             </form>
@@ -957,9 +979,12 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
               </div>
             ))}
           </div>
-          <form onSubmit={sendMessage} className="mt-4 grid gap-3">
+          <form onSubmit={(event) => {
+            event.preventDefault();
+            void runOnce(() => sendMessage(event));
+          }} className="mt-4 grid gap-3">
             <textarea className="input min-h-20" name="body" required placeholder="Write a message" />
-            <button className="btn btn-forest" type="submit">
+            <button className="btn btn-forest" type="submit" disabled={busy}>
               Send message
             </button>
           </form>
@@ -969,7 +994,10 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
       {(isCustomer || (isTradie && profile && quotes.some((quote) => quote.id === job.booked_quote_id && quote.tradie_id === profile.id))) &&
       job.status === "Completed" &&
       (reviewState?.canSubmit || reviewState?.canEdit) ? (
-        <form onSubmit={submitReview} className="card p-6 grid gap-3">
+        <form onSubmit={(event) => {
+            event.preventDefault();
+            void runOnce(() => submitReview(event));
+          }} className="card p-6 grid gap-3">
           <h2 className="text-2xl">{reviewState?.canEdit ? "Update your review" : "Leave a review"}</h2>
           <p className="muted text-sm leading-6">
             Reviews stay hidden from the other person and the public until both of you submit, or until 14 days after
@@ -991,7 +1019,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
             defaultValue={reviewState?.myReview?.comment ?? ""}
             placeholder="How did the job go?"
           />
-          <button className="btn btn-primary" type="submit">
+          <button className="btn btn-primary" type="submit" disabled={busy}>
             {reviewState?.canEdit ? "Save review" : "Submit review"}
           </button>
         </form>
