@@ -68,6 +68,8 @@ export type TradiePhoto = {
   caption: string;
   content_type: string;
   created_at: string;
+  pair_id?: string | null;
+  photo_role?: "gallery" | "before" | "after";
 };
 
 export type TradieProfile = TradieCard & {
@@ -146,6 +148,7 @@ export type Job = {
   is_sample: boolean;
   created_at: string;
   updated_at: string;
+  completed_at?: string | null;
   customer_name?: string;
   customer_email?: string | null;
   customer_phone?: string | null;

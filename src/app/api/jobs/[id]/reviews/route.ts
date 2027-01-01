@@ -1,65 +1,74 @@
-import { withRole, readJson } from "@/lib/api";
-import { sqlOne, withTransaction } from "@/lib/db";
-import { getJob, getReviewForJob } from "@/lib/queries";
+import { rateLimit, readJson, withUser } from "@/lib/api";
+import { sqlOne } from "@/lib/db";
+import { getJob, getTradieByUserId } from "@/lib/queries";
+import { getLegacyReviewForJob, savePartyReview } from "@/lib/review-store";
 import { cleanMultiline, jsonError, jsonOk } from "@/lib/validate";
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
-  return withRole(["customer"], async (user) => {
+  return withUser(async (user) => {
+    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+    if (!(await rateLimit(`review-submit:${user.id}`, 8, 10 * 60 * 1000))) {
+      return jsonError("Too many review submissions. Try again later.", 429);
+    }
+    if (!(await rateLimit(`review-submit-ip:${ip}`, 12, 10 * 60 * 1000))) {
+      return jsonError("Too many review submissions. Try again later.", 429);
+    }
+
     const { id } = await context.params;
     const job = await getJob(id);
     if (!job) return jsonError("Job not found", 404);
-    if (job.customer_id !== user.id) return jsonError("You cannot review this job", 403);
     if (user.is_demo || job.is_sample) {
       return jsonError("Demo and sample jobs cannot leave public reviews.", 403);
     }
     if (job.status !== "Completed" || !job.booked_quote_id) {
       return jsonError("Reviews are available after the job is completed.");
     }
-    if (await getReviewForJob(job.id)) return jsonError("This job already has a review.", 409);
+
+    const quote = await sqlOne<{ tradie_id: string; tradie_user_id: string }>(
+      `select q.tradie_id, p.user_id as tradie_user_id
+       from quotes q
+       join tradie_profiles p on p.id = q.tradie_id
+       join users u on u.id = p.user_id
+       where q.id = $1
+         and u.is_demo = false`,
+      [job.booked_quote_id],
+    );
+    if (!quote) return jsonError("Booked quote not found", 404);
+
+    const isCustomer = job.customer_id === user.id;
+    const profile = user.role === "tradie" ? await getTradieByUserId(user.id) : null;
+    const isBookedTradie = Boolean(profile && profile.id === quote.tradie_id);
+    if (!isCustomer && !isBookedTradie) return jsonError("You cannot review this job", 403);
+
+    const reviewerRole = isCustomer ? "customer" : "tradie";
+    if (isCustomer && (await getLegacyReviewForJob(job.id))) {
+      return jsonError("This job already has a review.", 409);
+    }
 
     const body = await readJson(request);
     const rating = Number(body?.rating);
     const comment = cleanMultiline(body?.comment, 1000);
     if (!Number.isInteger(rating) || rating < 1 || rating > 5) return jsonError("Choose a rating from 1 to 5.");
 
-    const quote = await sqlOne<{ tradie_id: string }>("select tradie_id from quotes where id = $1", [job.booked_quote_id]);
-    if (!quote) return jsonError("Booked quote not found", 404);
-
-    const review = await withTransaction(async (query) => {
-      const rows = await query(
-        `insert into reviews (job_id, customer_id, tradie_id, rating, comment)
-         values ($1,$2,$3,$4,$5) returning *`,
-        [job.id, user.id, quote.tradie_id, rating, comment],
-      );
-      await query(
-        `update tradie_profiles set
-           review_count = (
-             select count(*)::int
-             from reviews r
-             join users u on u.id = r.customer_id
-             join jobs j on j.id = r.job_id
-             where r.tradie_id = $1
-               and u.is_demo = false
-               and j.is_sample = false
-               and u.email not ilike '%@ubertradies.example'
-           ),
-           rating_avg = (
-             select coalesce(round(avg(r.rating)::numeric, 2), 0)
-             from reviews r
-             join users u on u.id = r.customer_id
-             join jobs j on j.id = r.job_id
-             where r.tradie_id = $1
-               and u.is_demo = false
-               and j.is_sample = false
-               and u.email not ilike '%@ubertradies.example'
-           ),
-           updated_at = now()
-         where id = $1`,
-        [quote.tradie_id],
-      );
-      return rows[0];
-    });
-
-    return jsonOk({ review }, 201);
+    try {
+      const review = await savePartyReview({
+        job,
+        reviewerUserId: user.id,
+        reviewerRole,
+        revieweeUserId: isCustomer ? quote.tradie_user_id : job.customer_id,
+        tradieId: quote.tradie_id,
+        rating,
+        comment,
+      });
+      return jsonOk({ review }, review.published_at ? 200 : 201);
+    } catch (error) {
+      if (error instanceof Error && error.message === "PUBLISHED") {
+        return jsonError("Published reviews cannot be edited.", 409);
+      }
+      if (error instanceof Error && error.message === "WINDOW_CLOSED") {
+        return jsonError("The review window for this job has closed.", 409);
+      }
+      throw error;
+    }
   });
 }

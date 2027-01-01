@@ -1,4 +1,4 @@
-import { withUser } from "@/lib/api";
+import { rateLimit, withUser } from "@/lib/api";
 import { sqlOne } from "@/lib/db";
 import { processUploadedPhoto, MAX_UPLOAD_PHOTO_BYTES } from "@/lib/image-process";
 import { countJobPhotos, listJobPhotos, MAX_JOB_PHOTOS, viewerCanSeeJobPhotos } from "@/lib/job-photos";
@@ -19,6 +19,13 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
   return withUser(async (user) => {
+    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+    if (!(await rateLimit(`job-photo:${user.id}`, 12, 10 * 60 * 1000))) {
+      return jsonError("Too many photo uploads. Try again later.", 429);
+    }
+    if (!(await rateLimit(`job-photo-ip:${ip}`, 20, 10 * 60 * 1000))) {
+      return jsonError("Too many photo uploads. Try again later.", 429);
+    }
     const { id } = await context.params;
     const job = await getJob(id);
     if (!job) return jsonError("Job not found", 404);

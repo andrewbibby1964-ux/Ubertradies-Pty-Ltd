@@ -835,6 +835,7 @@ body.has-privacy-notice main {
 
   .no-print,
   .voice-guide,
+  .support-call-fab,
   .privacy-notice,
   header,
   footer,
@@ -1336,6 +1337,34 @@ html[dir="rtl"] .home-photo-directional { transform: scaleX(-1); }
   .home-photo-card:hover,
   .home-photo-card:hover .home-photo-card-image img { transform: none; }
   .home-rolling-track { transform: none !important; }
+}
+
+.support-call-fab {
+  position: fixed;
+  inset-inline-end: 1rem;
+  bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 3.6rem + 1rem);
+  z-index: 44;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  background: var(--forest);
+  color: #fffdf9;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(18, 33, 28, 0.22);
+}
+
+@media (min-width: 768px) {
+  .support-call-fab {
+    display: none;
+  }
+}
+
+body.has-privacy-notice .support-call-fab {
+  bottom: calc(var(--privacy-notice-height, 6.5rem) + 0.75rem + 3.6rem + 1rem);
 }
 
 .site-header-home {

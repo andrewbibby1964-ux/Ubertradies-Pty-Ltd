@@ -11,6 +11,7 @@ import { LanguageSelector } from "./LanguageSelector";
 import { LogoutButton } from "./LogoutButton";
 import { PartnersMenu } from "./PartnersMenu";
 import { useI18n } from "./I18nProvider";
+import { SupportCallLink } from "./SupportCall";
 
 type HeaderUser = {
   role: string;
@@ -161,6 +162,8 @@ export function SiteHeader() {
               <a href="mailto:enquiries@ubertradies.org">{t("enquiriesLabel")}: enquiries@ubertradies.org</a>
               {" · "}
               <a href="mailto:support@ubertradies.org">{t("supportLabel")}: support@ubertradies.org</a>
+              {" · "}
+              <SupportCallLink compact />
             </p>
           </div>
         </div>
