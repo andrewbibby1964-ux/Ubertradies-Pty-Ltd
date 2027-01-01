@@ -77,6 +77,20 @@ export async function loadReview(
   return { details: rows[0], documents, version: reviewVersion(rows[0], documents) };
 }
 
+/** Records which files a check rests on. Files uploaded later stay "submitted" until an operator reviews them. */
+export async function markEvidence(
+  query: typeof sql,
+  tradieId: string,
+  kind: string,
+  status: "checked" | "submitted",
+): Promise<void> {
+  await query(`update tradie_documents set review_status = $3 where tradie_id = $1 and kind = $2`, [
+    tradieId,
+    kind,
+    status,
+  ]);
+}
+
 /** Removed evidence may be what the check was based on, even when other files of that kind remain. */
 export async function endCheckForDocument(query: typeof sql, tradieId: string, kind: string): Promise<void> {
   await query(
@@ -91,6 +105,7 @@ export async function endCheckForDocument(query: typeof sql, tradieId: string, k
      where id = $1`,
     [tradieId, kind],
   );
+  await markEvidence(query, tradieId, kind, "submitted");
 }
 
 /** Call after the new details are saved, in the transaction that locked the old ones. */
@@ -112,4 +127,7 @@ export async function clearStaleChecks(query: typeof sql, tradieId: string, befo
      where id = $1`,
     [tradieId, stale.abn, stale.licence, stale.insurance, stale.identity],
   );
+  for (const kind of ["licence", "insurance", "identity"] as const) {
+    if (stale[kind]) await markEvidence(query, tradieId, kind, "submitted");
+  }
 }

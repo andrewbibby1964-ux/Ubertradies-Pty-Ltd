@@ -1,6 +1,6 @@
 import { withOperator, readJson } from "@/lib/api";
 import { VERIFICATION_STATUSES } from "@/lib/constants";
-import { loadReview, lockCheckedDetails } from "@/lib/credential-checks";
+import { loadReview, lockCheckedDetails, markEvidence } from "@/lib/credential-checks";
 import { withTransaction } from "@/lib/db";
 import { getTradieById } from "@/lib/queries";
 import { cleanMultiline, jsonError, jsonOk } from "@/lib/validate";
@@ -50,6 +50,13 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
           check(body.identityChecked),
         ],
       );
+      for (const [kind, value] of [
+        ["licence", check(body.licenceChecked)],
+        ["insurance", check(body.insuranceChecked)],
+        ["identity", check(body.identityChecked)],
+      ] as const) {
+        if (value !== null) await markEvidence(query, id, kind, value ? "checked" : "submitted");
+      }
       return true;
     });
     if (!saved) {

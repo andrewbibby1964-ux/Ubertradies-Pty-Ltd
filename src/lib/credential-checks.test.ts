@@ -49,6 +49,13 @@ describe("Checks end when the details behind them change", () => {
     assert.match(route, /version !== body\.reviewVersion/);
   });
 
+  it("ends a badge when the files reviewed for it expire, and ignores newer files until they are reviewed", () => {
+    const queries = readFileSync(new URL("./queries.ts", import.meta.url), "utf8");
+    assert.match(queries, /d\.review_status = 'checked'/);
+    assert.match(queries, /evidenceCurrent\("licence"\)\}\) as licence_checked/);
+    assert.match(queries, /evidenceCurrent\("insurance"\)\}\) as insurance_checked/);
+  });
+
   it("downloads evidence instead of opening it on the site", () => {
     assert.match(contentDisposition("a.pdf"), /^attachment;/);
     assert.equal(contentDisposition(`a'(1)\\".pdf`), `attachment; filename="a'(1).pdf"; filename*=UTF-8''a%27%281%29.pdf`);

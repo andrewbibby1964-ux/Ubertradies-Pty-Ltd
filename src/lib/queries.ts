@@ -73,12 +73,21 @@ const LIVE_REVIEW_COUNT = `coalesce((
   ) live_reviews
 ), 0)`;
 
+// A check lapses once every file the operator reviewed for it has expired. Newer files count after their own review.
+const evidenceCurrent = (kind: "licence" | "insurance") => `coalesce((
+  select bool_or(d.expiry_date is null or d.expiry_date >= current_date)
+  from tradie_documents d
+  where d.tradie_id = p.id and d.kind = '${kind}' and d.review_status = 'checked'
+), true)`;
+
 const TRADIE_SELECT = `
   p.id, p.user_id, p.business_name, p.bio, p.hourly_rate_min, p.hourly_rate_max, p.callout_fee,
   p.verification_status, p.availability, ${LIVE_RATING_AVG} as rating_avg, ${LIVE_REVIEW_COUNT} as review_count, p.is_sample, p.listing_status,
   p.abn, p.licence_number, p.abn_checked, p.identity_checked,
-  (p.licence_checked and (p.licence_expiry is null or p.licence_expiry >= current_date)) as licence_checked,
-  (p.insurance_checked and (p.public_liability_expiry is null or p.public_liability_expiry >= current_date)) as insurance_checked,
+  (p.licence_checked and (p.licence_expiry is null or p.licence_expiry >= current_date)
+    and ${evidenceCurrent("licence")}) as licence_checked,
+  (p.insurance_checked and (p.public_liability_expiry is null or p.public_liability_expiry >= current_date)
+    and ${evidenceCurrent("insurance")}) as insurance_checked,
   p.country, p.languages, p.work_modes, p.rate_currency, p.website_url,
   p.job_alert_channel, p.job_alert_radius_km, p.job_alert_email,
   exists (select 1 from users founder where founder.id = p.user_id and founder.founding_tradie = true) as founding_tradie,
