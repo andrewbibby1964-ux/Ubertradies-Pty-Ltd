@@ -485,7 +485,8 @@ export async function grantPaidSubscriptionInvoice(invoice: StripeInvoice): Prom
   if (!subscriptionId) return null;
   const stripeSub = stripeConfigured() ? await retrieveSubscription(subscriptionId) : null;
   if (!stripeSub) return null;
-  const planId = planIdFromStripePrice(stripeSub) ?? planIdFromStripeSubscription(stripeSub);
+  const pricedPlan = planIdFromStripePrice(stripeSub);
+  const planId = pricedPlan ?? (stripeSub.items?.data?.[0]?.price ? null : planIdFromStripeSubscription(stripeSub));
   const userId = stripeSub.metadata?.user_id ?? "";
   if (!planId || !userId) return null;
   const plan = monthlyPlan(planId);

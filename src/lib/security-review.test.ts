@@ -49,6 +49,8 @@ describe("Security review regressions", () => {
     assert.match(alerts, /customerMayTriggerSms/);
     assert.match(alerts, /customerIsVerified/);
     assert.match(alerts, /email_verified_at/);
+    assert.match(alerts, /customer_deliveries where user_id = \$3/);
+    assert.match(alerts, /customer_deliveries where channel = 'sms'/);
     assert.match(alerts, /JOB_ALERT_EMAIL_PER_JOB/);
     assert.match(alerts, /job\.is_sample/);
     assert.match(customerDelivery, /customerIsVerified/);

@@ -212,9 +212,18 @@ async function smsCapReached(job: Job, tradieId: string): Promise<boolean> {
     `select
        (select count(*)::text from job_alert_deliveries where job_id = $1 and channel = 'sms' and status in ('sent', 'queued')) as job_n,
        (select count(*)::text from job_alert_deliveries where tradie_id = $2 and channel = 'sms' and status in ('sent', 'queued') and created_at >= now() - interval '1 day') as tradie_n,
-       (select count(*)::text from job_alert_deliveries d join jobs j on j.id = d.job_id where j.customer_id = $3 and d.channel = 'sms' and d.status in ('sent', 'queued') and d.created_at >= now() - interval '1 day') as customer_n,
-       (select count(*)::text from job_alert_deliveries d join jobs j on j.id = d.job_id where $4 <> '' and j.posted_ip = $4 and d.channel = 'sms' and d.status in ('sent', 'queued') and d.created_at >= now() - interval '1 day') as ip_n,
-       (select count(*)::text from job_alert_deliveries where channel = 'sms' and status in ('sent', 'queued') and created_at >= now() - interval '1 day') as day_n`,
+       (
+         (select count(*) from job_alert_deliveries d join jobs j on j.id = d.job_id where j.customer_id = $3 and d.channel = 'sms' and d.status in ('sent', 'queued') and d.created_at >= now() - interval '1 day')
+         + (select count(*) from customer_deliveries where user_id = $3 and channel = 'sms' and status in ('sent', 'queued_provider_not_configured') and created_at >= now() - interval '1 day')
+       )::text as customer_n,
+       (
+         (select count(*) from job_alert_deliveries d join jobs j on j.id = d.job_id where $4 <> '' and j.posted_ip = $4 and d.channel = 'sms' and d.status in ('sent', 'queued') and d.created_at >= now() - interval '1 day')
+         + (select count(*) from customer_deliveries d join jobs j on j.id = d.job_id where $4 <> '' and j.posted_ip = $4 and d.channel = 'sms' and d.status in ('sent', 'queued_provider_not_configured') and d.created_at >= now() - interval '1 day')
+       )::text as ip_n,
+       (
+         (select count(*) from job_alert_deliveries where channel = 'sms' and status in ('sent', 'queued') and created_at >= now() - interval '1 day')
+         + (select count(*) from customer_deliveries where channel = 'sms' and status in ('sent', 'queued_provider_not_configured') and created_at >= now() - interval '1 day')
+       )::text as day_n`,
     [job.id, tradieId, job.customer_id, job.posted_ip ?? ""],
   );
   return (
