@@ -38,19 +38,64 @@ export async function publishDueReviewsForJob(jobId: string): Promise<boolean> {
   return true;
 }
 
-export async function publishAllDueReviews(): Promise<number> {
-  const jobs = await sql<{ id: string }>(
-    `select distinct j.id
-     from jobs j
-     join reviews r on r.job_id = j.id
-     where j.status = 'Completed'
-       and r.published_at is null`,
-  );
-  let published = 0;
-  for (const job of jobs) {
-    if (await publishDueReviewsForJob(job.id)) published += 1;
+const DUE_REVIEW_SQL = `
+  j.status = 'Completed'
+  and r.published_at is null
+  and (
+    (j.completed_at is not null and j.completed_at <= now() - interval '14 days')
+    or (
+      exists (select 1 from reviews c where c.job_id = j.id and c.reviewer_role = 'customer')
+      and exists (select 1 from reviews t where t.job_id = j.id and t.reviewer_role = 'tradie')
+    )
+  )
+`;
+
+async function publishDueReviews(scope?: { tradieId?: string; customerId?: string }): Promise<number> {
+  const params: unknown[] = [];
+  const filters = [DUE_REVIEW_SQL];
+  if (scope?.tradieId) {
+    params.push(scope.tradieId);
+    filters.push(`r.tradie_id = $${params.length}`);
   }
-  return published;
+  if (scope?.customerId) {
+    params.push(scope.customerId);
+    filters.push(`r.customer_id = $${params.length}`);
+  }
+
+  const due = await sql<{ job_id: string; tradie_id: string }>(
+    `select distinct r.job_id, r.tradie_id
+     from reviews r
+     join jobs j on j.id = r.job_id
+     where ${filters.join(" and ")}`,
+    params,
+  );
+  if (due.length === 0) return 0;
+
+  await sql(
+    `update reviews
+     set published_at = coalesce(published_at, now())
+     where job_id = any($1::uuid[])
+       and published_at is null`,
+    [due.map((row) => row.job_id)],
+  );
+
+  const tradieIds = [...new Set(due.map((row) => row.tradie_id))];
+  for (const tradieId of tradieIds) {
+    await refreshTradieRating(tradieId);
+  }
+  return due.length;
+}
+
+export async function publishAllDueReviews(): Promise<number> {
+  return publishDueReviews();
+}
+
+export async function publishDueReviewsForTradie(tradieId: string): Promise<number> {
+  return publishDueReviews({ tradieId });
+}
+
+export async function publishDueReviewsForCustomer(customerId: string): Promise<number> {
+  return publishDueReviews({ customerId });
 }
 
 export async function refreshTradieRating(tradieId: string): Promise<void> {

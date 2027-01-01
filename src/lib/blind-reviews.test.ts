@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import {
   canEditReview,
@@ -6,6 +7,9 @@ import {
   reviewsAreDue,
   shouldPublishReviews,
 } from "./blind-reviews.ts";
+
+const queries = readFileSync(new URL("./queries.ts", import.meta.url), "utf8");
+const publish = readFileSync(new URL("./review-publish.ts", import.meta.url), "utf8");
 
 describe("Blind reviews", () => {
   it("publishes when both sides have submitted", () => {
@@ -54,5 +58,13 @@ describe("Blind reviews", () => {
   it("blocks edits after publishing", () => {
     assert.equal(canEditReview(null), true);
     assert.equal(canEditReview("2026-12-20T00:00:00.000Z"), false);
+  });
+
+  it("publishes only due reviews for the tradie or customer being viewed", () => {
+    assert.match(queries, /publishDueReviewsForTradie\(tradieId\)/);
+    assert.match(queries, /publishDueReviewsForCustomer\(customerId\)/);
+    assert.doesNotMatch(queries, /publishAllDueReviews/);
+    assert.match(publish, /completed_at <= now\(\) - interval '14 days'/);
+    assert.doesNotMatch(publish, /publishDueReviewsForJob\(job\.id\)/);
   });
 });

@@ -703,8 +703,8 @@ export async function listReviewsForJob(jobId: string): Promise<Review[]> {
 }
 
 export async function listReviewsForTradie(tradieId: string): Promise<Review[]> {
-  const { publishAllDueReviews } = await import("./review-publish");
-  await publishAllDueReviews();
+  const { publishDueReviewsForTradie } = await import("./review-publish");
+  await publishDueReviewsForTradie(tradieId);
   return sql<Review>(
     `select r.*, u.name as customer_name
      from reviews r
@@ -724,8 +724,8 @@ export async function listReviewsForTradie(tradieId: string): Promise<Review[]> 
 
 export async function listPublishedCustomerRatings(customerId: string): Promise<Review[]> {
   if (!isUuid(customerId)) return [];
-  const { publishAllDueReviews } = await import("./review-publish");
-  await publishAllDueReviews();
+  const { publishDueReviewsForCustomer } = await import("./review-publish");
+  await publishDueReviewsForCustomer(customerId);
   return sql<Review>(
     `select r.*, p.business_name as customer_name
      from reviews r
