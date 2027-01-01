@@ -264,25 +264,30 @@ async function clampCreditsToPlan(query: QueryFn, row: TradieSubscription, planI
   const plan = monthlyPlan(planId);
   if (!plan) return;
   const remaining = asNumber(row.period_credits_remaining);
-  if (remaining <= plan.credits) return;
-  const excess = remaining - plan.credits;
-  const balance = await ledgerBalance(query, row.user_id);
-  const expire = Math.min(excess, Math.max(0, balance));
-  if (expire > 0) {
-    await query(
-      `insert into credit_ledger (user_id, delta_credits, reason, reference_type, reference_id)
-       values ($1, $2, 'subscription_downgrade', 'subscription_downgrade', $3)
-       on conflict (user_id, reference_type, reference_id)
-       where reference_type is not null and reference_id is not null
-       do nothing`,
-      [row.user_id, -expire, `${row.id}:${planId}:${row.current_period_end ?? "none"}`],
-    );
+  const granted = asNumber(row.period_credits_granted);
+  const nextRemaining = Math.min(remaining, plan.credits);
+  const nextGranted = Math.min(granted, plan.credits);
+  if (remaining > plan.credits) {
+    const excess = remaining - plan.credits;
+    const balance = await ledgerBalance(query, row.user_id);
+    const expire = Math.min(excess, Math.max(0, balance));
+    if (expire > 0) {
+      await query(
+        `insert into credit_ledger (user_id, delta_credits, reason, reference_type, reference_id)
+         values ($1, $2, 'subscription_downgrade', 'subscription_downgrade', $3)
+         on conflict (user_id, reference_type, reference_id)
+         where reference_type is not null and reference_id is not null
+         do nothing`,
+        [row.user_id, -expire, `${row.id}:${planId}:${row.current_period_end ?? "none"}`],
+      );
+    }
   }
+  if (nextRemaining === remaining && nextGranted === granted) return;
   await query(
     `update tradie_subscriptions
-     set period_credits_remaining = $2, updated_at = now()
+     set period_credits_remaining = $2, period_credits_granted = $3, updated_at = now()
      where id = $1`,
-    [row.id, plan.credits],
+    [row.id, nextRemaining, nextGranted],
   );
 }
 

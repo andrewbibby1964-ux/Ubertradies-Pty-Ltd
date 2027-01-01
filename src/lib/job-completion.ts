@@ -38,7 +38,6 @@ export async function requestJobCompletion(job: Job, tradieUserId: string): Prom
     `update jobs
      set completion_requested_at = coalesce(completion_requested_at, now()),
          completion_requested_by = coalesce(completion_requested_by, $2),
-         completion_disputed_at = null,
          updated_at = now()
      where id = $1 and status = 'In Progress'
      returning *`,

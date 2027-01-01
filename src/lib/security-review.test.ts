@@ -63,6 +63,11 @@ describe("Security review regressions", () => {
     assert.match(migration, /unique \(referred_user_id\)/);
     assert.match(jobStatusApi, /confirmJobCompletion/);
     assert.match(jobStatusApi, /The customer must confirm that this job is complete/);
+    assert.match(jobStatusApi, /confirm this job is complete/);
+    assert.match(
+      readFileSync(new URL("./job-completion.ts", import.meta.url), "utf8"),
+      /completion_requested_by = coalesce\(completion_requested_by, \$2\),\s+updated_at = now\(\)/,
+    );
     assert.match(acceptApi, /Linked accounts cannot book this job/);
     assert.match(reviewsApi, /customer confirms the job is completed/);
   });

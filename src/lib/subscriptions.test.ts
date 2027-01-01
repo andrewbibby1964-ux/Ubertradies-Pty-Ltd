@@ -243,7 +243,29 @@ describe("Subscription credit grants", () => {
     });
     assert.equal(afterDowngrade?.plan_id, "starter");
     assert.equal(Number(afterDowngrade?.period_credits_remaining) <= 28, true);
+    assert.equal(Number(afterDowngrade?.period_credits_granted) <= 28, true);
     assert.equal((await getCreditBalance(user!.id)) <= 28, true);
+
+    await applyLocalSubscriptionState({
+      userId: user!.id,
+      planId: "business",
+      status: "active",
+      stripeSubscriptionId: (await sqlOne<{ stripe_subscription_id: string }>(
+        `select stripe_subscription_id from tradie_subscriptions where user_id = $1`,
+        [user!.id],
+      ))!.stripe_subscription_id,
+      currentPeriodEnd: new Date(Date.now() + 7 * 86400000),
+    });
+    const reupgrade = await grantLocalPaidInvoice({
+      userId: user!.id,
+      planId: "business",
+      invoiceId: `in_reupgrade_${Date.now()}`,
+      billingReason: "subscription_update",
+      amountPaid: 21890,
+    });
+    assert.equal(reupgrade?.plan_id, "business");
+    assert.equal(Number(reupgrade?.period_credits_remaining), 140);
+    assert.equal(await getCreditBalance(user!.id), 140);
 
     await applyLocalSubscriptionState({
       userId: user!.id,

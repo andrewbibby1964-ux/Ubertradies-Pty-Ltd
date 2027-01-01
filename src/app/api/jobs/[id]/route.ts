@@ -123,6 +123,23 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
       }
       const updated = await requestJobCompletion(job, user.id);
       if (!updated) return jsonError("That status change is not allowed.");
+      try {
+        const customer = await loadCustomerContact(job.customer_id);
+        if (customer) {
+          await notifyCustomer({
+            job: { ...job, ...updated },
+            userId: job.customer_id,
+            email: customer.email,
+            phone: customer.phone,
+            channel: updated.customer_delivery_channel ?? job.customer_delivery_channel ?? customer.lead_delivery_channel,
+            event: "status_updated",
+            extra: "The provider asked you to confirm this job is complete. Open the job to confirm or dispute within 7 days.",
+            skipSend: Boolean(job.is_sample || customer.is_demo),
+          });
+        }
+      } catch {
+        // The completion request stays recorded even if email or SMS is unavailable.
+      }
       return jsonOk({ job: updated });
     }
     if (action === "confirm_completion" || (typeof body?.status === "string" && body.status === "Completed")) {
