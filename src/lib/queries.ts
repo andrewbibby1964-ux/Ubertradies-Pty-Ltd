@@ -844,6 +844,45 @@ export type MarketplaceOutcomeCounts = {
   foundingTradies: number;
 };
 
+export type WeeklyMarketplaceMetrics = {
+  newCustomers: number;
+  newTradies: number;
+  genuineJobs: number;
+  successfulConnections: number;
+};
+
+export async function weeklyMarketplaceMetrics(): Promise<WeeklyMarketplaceMetrics> {
+  const liveUser = `u.is_demo = false and u.email not ilike '%@ubertradies.example'`;
+  const [customers, tradies, jobs, connections] = await Promise.all([
+    sqlOne<{ n: string }>(
+      `select count(*)::text as n from users u
+       where u.role = 'customer' and u.created_at >= now() - interval '7 days' and ${liveUser}`,
+    ),
+    sqlOne<{ n: string }>(
+      `select count(*)::text as n from users u
+       where u.role = 'tradie' and u.created_at >= now() - interval '7 days' and ${liveUser}`,
+    ),
+    sqlOne<{ n: string }>(
+      `select count(*)::text as n from jobs j
+       join users u on u.id = j.customer_id
+       where j.is_sample = false and j.created_at >= now() - interval '7 days' and ${liveUser}`,
+    ),
+    sqlOne<{ n: string }>(
+      `select count(*)::text as n from quotes q
+       join jobs j on j.id = q.job_id
+       join users u on u.id = j.customer_id
+       where q.status = 'accepted' and q.is_sample = false and j.is_sample = false
+         and q.created_at >= now() - interval '7 days' and ${liveUser}`,
+    ),
+  ]);
+  return {
+    newCustomers: Number(customers?.n ?? 0),
+    newTradies: Number(tradies?.n ?? 0),
+    genuineJobs: Number(jobs?.n ?? 0),
+    successfulConnections: Number(connections?.n ?? 0),
+  };
+}
+
 export async function marketplaceOutcomeCounts(): Promise<MarketplaceOutcomeCounts> {
   const liveUser = `u.is_demo = false and u.email not ilike '%@ubertradies.example'`;
   const [customers, tradies, jobs, completed] = await Promise.all([

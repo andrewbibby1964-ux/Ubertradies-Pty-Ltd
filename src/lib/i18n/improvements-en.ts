@@ -242,6 +242,7 @@ export const improvementsEn = {
   afterPhoto: "After",
   recentWorkTitle: "Recent work",
   recentWorkLead: "Approved before and after photos from live provider listings.",
+  navPricing: "Pricing",
 } as const;
 
 export type ImprovementsMessageKey = keyof typeof improvementsEn;

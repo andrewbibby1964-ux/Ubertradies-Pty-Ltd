@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { isOperator } from "@/lib/operator";
 import { sql } from "@/lib/db";
-import { marketplaceCounts, marketplaceOutcomeCounts } from "@/lib/queries";
+import { marketplaceCounts, marketplaceOutcomeCounts, weeklyMarketplaceMetrics } from "@/lib/queries";
 import { buildOperatorBriefing } from "@/lib/briefing";
 import { AdminReports } from "@/components/AdminReports";
 
@@ -11,6 +11,7 @@ export default async function AdminPage() {
 
   const counts = await marketplaceCounts();
   const outcomes = await marketplaceOutcomeCounts();
+  const weekly = await weeklyMarketplaceMetrics();
   const briefing = await buildOperatorBriefing();
   const byRegion = await sql<{ region: string; n: string }>(
     `select a.region, count(distinct p.id)::text as n
@@ -68,6 +69,14 @@ export default async function AdminPage() {
           ))}
         </ul>
       </section>
+      <h2 className="text-2xl mt-6">This week</h2>
+      <p className="muted mt-1">New customer registrations, new tradie registrations, genuine job requests, and accepted quotes from the last 7 days. Demo and sample records are excluded.</p>
+      <div className="grid-cards mt-4">
+        <Metric label="New customer registrations" value={weekly.newCustomers} />
+        <Metric label="New tradie registrations" value={weekly.newTradies} />
+        <Metric label="Genuine job requests" value={weekly.genuineJobs} />
+        <Metric label="Successful connections" value={weekly.successfulConnections} />
+      </div>
       <h2 className="text-2xl mt-6">Marketplace outcomes</h2>
       <p className="muted mt-1">Registered customers, tradies, jobs posted, completed jobs, and completion rate. Demo and sample records are excluded.</p>
       <div className="grid-cards mt-4">

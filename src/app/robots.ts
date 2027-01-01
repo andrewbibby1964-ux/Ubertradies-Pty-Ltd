@@ -16,7 +16,6 @@ const DISALLOW_PATHS = [
   "/api/",
   "/dashboard",
   "/admin",
-  "/pricing",
   "/credits",
   "/payments",
   "/benchmarks",

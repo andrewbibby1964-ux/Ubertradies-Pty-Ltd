@@ -15,7 +15,7 @@ import {
   type SeoTradeLanding,
 } from "@/lib/seo-landings";
 import { countryGuide } from "@/lib/country-guides";
-import { LOCAL_LANDINGS, localLandingPath } from "@/lib/local-landings";
+import { LOCAL_LANDINGS, localLandingPathFor } from "@/lib/local-landings";
 
 const TRADE_NAME_KEYS: Record<string, MessageKey> = {
   plumber: "seoPlumber",
@@ -198,7 +198,7 @@ export function RegionLandingView({ landing, jsonLd }: { landing: SeoRegionLandi
           </h2>
           <div className="mt-4 flex flex-wrap gap-2">
             {LOCAL_LANDINGS.filter((item) => item.place === landing.slug).map((item) => (
-              <Link key={`${item.trade}-${item.place}`} href={localLandingPath(item.trade, item.place)} className="btn btn-ghost tap-target">
+              <Link key={`${item.trade}-${item.place}`} href={localLandingPathFor(item)} className="btn btn-ghost tap-target">
                 {item.title}
               </Link>
             ))}

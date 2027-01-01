@@ -1,0 +1,67 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { describe, it } from "node:test";
+import { COUNTRY_GUIDES } from "./country-guides.ts";
+import { LOCAL_LANDINGS, localLanding, localLandingPathFor } from "./local-landings.ts";
+import { CREDIT_PACKS, YEARLY_LEAD_PACKS, ADVERTISING_PLAN } from "./credits.ts";
+import { MONTHLY_PLANS } from "./subscription-plans.ts";
+import { tradieIdFromParam, tradiePublicPath } from "./tradie-urls.ts";
+
+const pricing = readFileSync(new URL("../app/pricing/page.tsx", import.meta.url), "utf8");
+const header = readFileSync(new URL("../components/SiteHeader.tsx", import.meta.url), "utf8");
+const home = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
+const admin = readFileSync(new URL("../app/admin/page.tsx", import.meta.url), "utf8");
+const profile = readFileSync(new URL("../app/tradies/[id]/page.tsx", import.meta.url), "utf8");
+const landing = readFileSync(new URL("../app/trades/[slug]/[place]/page.tsx", import.meta.url), "utf8");
+const sitemap = readFileSync(new URL("./sitemap-entries.ts", import.meta.url), "utf8");
+const smoke = readFileSync(new URL("../../scripts/smoke-mobile.mjs", import.meta.url), "utf8");
+const markets = readFileSync(new URL("../app/markets/page.tsx", import.meta.url), "utf8");
+
+describe("Public pricing, SEO, international, admin metrics, and smoke coverage", () => {
+  it("publishes real coded prices without changing pack amounts", () => {
+    assert.match(pricing, /What is free/);
+    assert.match(pricing, /Do credits expire/);
+    assert.match(header, /\/pricing/);
+    assert.match(home, /\/pricing/);
+    assert.equal(YEARLY_LEAD_PACKS[0].amountExGst, 30);
+    assert.equal(ADVERTISING_PLAN.amountExGst, 1200);
+    assert.equal(MONTHLY_PLANS[0].amountExGst, 49);
+    assert.equal(CREDIT_PACKS.find((pack) => pack.id === "lead")?.amount, 10);
+  });
+
+  it("adds the requested local pages and keeps empty pages out of the index and sitemap", () => {
+    assert.equal(localLanding("plumber", "central-coast")?.title.includes("Central Coast"), true);
+    assert.equal(localLanding("electrician", "sydney")?.title.includes("Sydney"), true);
+    assert.equal(localLanding("builder", "brisbane")?.title.includes("Brisbane"), true);
+    assert.equal(localLanding("landscaper", "newcastle")?.title.includes("Newcastle"), true);
+    assert.equal(localLandingPathFor(localLanding("pool-builder", "nsw")!), "/trades/pool-builder/nsw");
+    assert.equal(localLandingPathFor(localLanding("commercial", "melbourne")!), "/trades/commercial/melbourne");
+    assert.equal(LOCAL_LANDINGS.length, 22);
+    assert.match(landing, /index, tradies.length > 0|localLandingMetadata\(landing, tradies.length > 0\)/);
+    assert.match(sitemap, /tradies.length === 0/);
+    assert.match(profile, /LocalBusiness/);
+    assert.equal(
+      tradieIdFromParam("harbour-spark-11111111-1111-4111-8111-111111111111"),
+      "11111111-1111-4111-8111-111111111111",
+    );
+    assert.match(tradiePublicPath("11111111-1111-4111-8111-111111111111", "Harbour Spark"), /harbour-spark-/);
+  });
+
+  it("makes country guides more prominent without inventing provider networks", () => {
+    assert.equal(COUNTRY_GUIDES[0].slug, "australia");
+    assert.match(COUNTRY_GUIDES.find((guide) => guide.slug === "united-kingdom")!.privacy, /does not claim/);
+    assert.match(markets, /Choose a country/);
+    assert.match(markets, /No established provider network/);
+  });
+
+  it("adds weekly admin metrics and a mobile smoke script", () => {
+    assert.match(admin, /weeklyMarketplaceMetrics/);
+    assert.match(admin, /New customer registrations/);
+    assert.match(admin, /Successful connections/);
+    assert.match(smoke, /viewport: \{ width: 390, height: 844 \}/);
+    assert.match(smoke, /register/);
+    assert.match(smoke, /jobs\/new/);
+    assert.match(smoke, /quotes/);
+    assert.match(smoke, /payments\/confirm/);
+  });
+});

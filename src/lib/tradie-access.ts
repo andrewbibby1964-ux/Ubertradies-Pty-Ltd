@@ -1,7 +1,6 @@
 import type { Role } from "./constants";
 
 export const TRADIE_PRICING_PATHS = [
-  "/pricing",
   "/credits",
   "/payments",
   "/benchmarks",
