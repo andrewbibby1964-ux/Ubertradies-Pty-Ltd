@@ -20,6 +20,11 @@ describe("Review showcase, visuals, and listen controls", () => {
     assert.match(home, /ReviewShowcase/);
     assert.match(profile, /ReviewShowcase/);
     assert.match(home, /MIN_HOMEPAGE_REVIEWS/);
+    assert.match(home, /showcase.reviewCount/);
+    const showcase = readFileSync(new URL("./review-showcase.ts", import.meta.url), "utf8");
+    assert.match(showcase, /interval '14 days'/);
+    assert.match(showcase, /pr.published_at is not null/);
+    assert.doesNotMatch(showcase, /row.comment\);/);
   });
 
   it("adds listen, dictation, trade tiles, and video transcripts", () => {

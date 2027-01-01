@@ -20,7 +20,7 @@ import { listWorkPairsForTradie } from "@/lib/work-photo-store";
 import { pageMetadata, truncateDescription } from "@/lib/seo";
 import { cleanBusinessName } from "@/lib/validate";
 import { ReviewShowcase } from "@/components/ReviewShowcase";
-import { customerCanWriteReview, listShowcaseReviews, MIN_PROFILE_REVIEWS, showcaseVisible } from "@/lib/review-showcase";
+import { customerCanWriteReview, loadShowcase, MIN_PROFILE_REVIEWS, showcaseVisible } from "@/lib/review-showcase";
 import { getCurrentUser } from "@/lib/auth";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
@@ -53,7 +53,7 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
   const reviews = await listReviewsForTradie(tradie.id);
   const photos = await listTradiePhotos(tradie.id);
   const workPairs = await listWorkPairsForTradie(tradie.id);
-  const showcaseReviews = await listShowcaseReviews(tradie.id, 8).catch(() => []);
+  const showcase = await loadShowcase(tradie.id, 8).catch(() => ({ reviews: [], reviewCount: 0, ratingAvg: 0 }));
   const viewer = await getCurrentUser();
   const canWriteReview =
     viewer?.role === "customer" ? await customerCanWriteReview(viewer.id, tradie.id).catch(() => false) : false;
@@ -226,9 +226,15 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
           />
         </div>
         <ReportAccountForm tradieId={tradie.id} />
-        {showcaseVisible(showcaseReviews.length, MIN_PROFILE_REVIEWS) ? (
+        {showcaseVisible(showcase.reviewCount, MIN_PROFILE_REVIEWS) ? (
           <div className="mt-8">
-            <ReviewShowcase reviews={showcaseReviews} canWrite={canWriteReview} writeHref="/dashboard" />
+            <ReviewShowcase
+              reviews={showcase.reviews}
+              reviewCount={showcase.reviewCount}
+              ratingAvg={showcase.ratingAvg}
+              canWrite={canWriteReview}
+              writeHref="/dashboard"
+            />
           </div>
         ) : null}
         <h2 className="text-2xl mt-8">

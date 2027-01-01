@@ -93,7 +93,58 @@ export async function listShowcaseReviews(tradieId?: string, limit = 8): Promise
      limit $2`,
     [tradieId ?? null, limit],
   );
-  return rows.map(mapReview).filter((row) => row.rating >= 1 && row.rating <= 5 && row.comment);
+  return rows.map(mapReview).filter((row) => row.rating >= 1 && row.rating <= 5);
+}
+
+export type ShowcaseSummary = {
+  reviews: ShowcaseReview[];
+  reviewCount: number;
+  ratingAvg: number;
+};
+
+export async function loadShowcase(tradieId?: string, limit = 8): Promise<ShowcaseSummary> {
+  const reviews = await listShowcaseReviews(tradieId, limit);
+  const summary = await sql<{ review_count: number; rating_avg: string }>(
+    `select count(*)::int as review_count, coalesce(round(avg(rating)::numeric, 2), 0)::text as rating_avg
+     from (
+       select r.rating
+       from reviews r
+       join tradie_profiles p on p.id = r.tradie_id
+       join users u on u.id = r.customer_id
+       join jobs j on j.id = r.job_id
+       where p.is_sample = false
+         and p.listing_status = 'active'
+         and u.is_demo = false
+         and j.is_sample = false
+         and u.email not ilike '%@ubertradies.example'
+         and r.rating between 1 and 5
+         and ($1::uuid is null or r.tradie_id = $1)
+       union all
+       select pr.rating
+       from job_party_reviews pr
+       join tradie_profiles p on p.id = pr.tradie_id
+       join users cu on cu.id = pr.customer_id
+       join users tu on tu.id = pr.reviewer_user_id
+       join jobs j on j.id = pr.job_id
+       where pr.reviewer_role = 'customer'
+         and pr.published_at is not null
+         and pr.rating between 1 and 5
+         and p.is_sample = false
+         and p.listing_status = 'active'
+         and cu.is_demo = false
+         and tu.is_demo = false
+         and j.is_sample = false
+         and cu.email not ilike '%@ubertradies.example'
+         and tu.email not ilike '%@ubertradies.example'
+         and ($1::uuid is null or pr.tradie_id = $1)
+     ) published`,
+    [tradieId ?? null],
+  );
+  return {
+    reviews,
+    reviewCount: Number(summary[0]?.review_count ?? 0),
+    ratingAvg: Number(summary[0]?.rating_avg ?? 0),
+  };
 }
 
 export async function customerCanWriteReview(userId: string, tradieId?: string): Promise<boolean> {
@@ -105,7 +156,15 @@ export async function customerCanWriteReview(userId: string, tradieId?: string):
        and j.is_sample = false
        and j.status = 'Completed'
        and (j.completion_confirmed_at is not null or j.completion_auto_at is not null)
+       and coalesce(j.completed_at, j.completion_confirmed_at, j.completion_auto_at) > now() - interval '14 days'
        and ($2::uuid is null or q.tradie_id = $2)
+       and not exists (select 1 from reviews r where r.job_id = j.id)
+       and not exists (
+         select 1 from job_party_reviews pr
+         where pr.job_id = j.id
+           and pr.reviewer_role = 'customer'
+           and pr.published_at is not null
+       )
      limit 1`,
     [userId, tradieId ?? null],
   );

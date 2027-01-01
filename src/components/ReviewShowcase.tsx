@@ -6,16 +6,19 @@ import type { ShowcaseReview } from "@/lib/review-showcase";
 
 export function ReviewShowcase({
   reviews,
+  reviewCount,
+  ratingAvg,
   canWrite,
   writeHref,
 }: {
   reviews: ShowcaseReview[];
+  reviewCount: number;
+  ratingAvg: number;
   canWrite: boolean;
   writeHref: string;
 }) {
   const scroller = useRef<HTMLDivElement>(null);
-  if (reviews.length === 0) return null;
-  const average = reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length;
+  if (reviews.length === 0 || reviewCount === 0) return null;
 
   function scrollByCard(direction: number) {
     scroller.current?.scrollBy({ left: direction * 280, behavior: "smooth" });
@@ -27,9 +30,9 @@ export function ReviewShowcase({
         <div>
           <p className="text-sm font-semibold text-[var(--forest)]">Overall rating</p>
           <h2 id="review-showcase-heading" className="text-4xl mt-1">
-            {average.toFixed(1)} ★
+            {ratingAvg.toFixed(1)} ★
           </h2>
-          <p className="muted mt-1">{reviews.length} published {reviews.length === 1 ? "review" : "reviews"}</p>
+          <p className="muted mt-1">{reviewCount} published {reviewCount === 1 ? "review" : "reviews"}</p>
           {canWrite ? (
             <Link href={writeHref} className="btn btn-primary tap-target mt-4">
               Write a review
@@ -62,7 +65,7 @@ export function ReviewShowcase({
                   {review.reviewerLabel} · {review.rating} ★
                 </p>
                 <p className="muted text-sm mt-1">{new Date(review.publishedAt).toLocaleDateString("en-AU")}</p>
-                <p className="mt-2 leading-6">{review.comment}</p>
+                {review.comment ? <p className="mt-2 leading-6">{review.comment}</p> : null}
                 <p className="mt-2 text-sm">
                   <Link href={`/tradies/${review.tradieId}`}>{review.businessName}</Link>
                 </p>
