@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, it } from "node:test";
-import { licencePlace, reviewVersion, staleChecks, type CheckedDetails } from "./credential-checks.ts";
+import { CURRENT_STATUS, licencePlace, reviewVersion, staleChecks, type CheckedDetails } from "./credential-checks.ts";
+import { isMistypedAbn } from "./legal-identity.ts";
 import { contentDisposition } from "./tradie-documents.ts";
 
 const details: CheckedDetails = {
@@ -86,6 +87,22 @@ describe("Checks end when the details behind them change", () => {
       const pack = JSON.parse(readFileSync(new URL(file, packs), "utf8")) as Record<string, string>;
       for (const key of stale) assert.equal(pack[key], undefined, `${file} ${key}`);
     }
+  });
+
+  it("shows Compliance Checked only while at least one check stands", () => {
+    assert.match(CURRENT_STATUS, /not \(p\.abn_checked or p\.licence_checked/);
+    for (const file of ["./queries.ts", "./job-alerts.ts", "./briefing.ts", "../app/api/admin/metrics/route.ts"]) {
+      const source = readFileSync(new URL(file, import.meta.url), "utf8");
+      assert.match(source, /\$\{CURRENT_STATUS\}/, file);
+      assert.doesNotMatch(source, /p\.verification_status/, file);
+    }
+  });
+
+  it("applies the ABN checksum only to Australian businesses", () => {
+    assert.equal(isMistypedAbn("11111111111", "Australia"), true);
+    assert.equal(isMistypedAbn("11111111111", null), true);
+    assert.equal(isMistypedAbn("11111111111", "Germany"), false);
+    assert.equal(isMistypedAbn("N/A", "Australia"), false);
   });
 
   it("downloads evidence instead of opening it on the site", () => {

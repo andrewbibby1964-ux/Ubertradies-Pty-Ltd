@@ -33,16 +33,16 @@ export function TrustBadges({
   });
   return (
     <div className="flex flex-wrap gap-2">
-      <span className={`badge ${state.abnChecked ? "badge-ok" : "badge-muted"}`} title={t("badgeAbnHint")}>
+      <span className={`badge ${state.abnChecked ? "badge-ok" : "badge-muted"}`} title={state.abnChecked ? t("badgeAbnHint") : undefined}>
         {state.abnChecked ? t("badgeAbnChecked") : t("badgeAbnMissing")}
       </span>
-      <span className={`badge ${state.licenceChecked ? "badge-ok" : "badge-muted"}`} title={t("badgeLicenceHint")}>
+      <span className={`badge ${state.licenceChecked ? "badge-ok" : "badge-muted"}`} title={state.licenceChecked ? t("badgeLicenceHint") : undefined}>
         {state.licenceChecked ? t("badgeLicenceChecked") : t("badgeLicenceMissing")}
       </span>
-      <span className={`badge ${state.insuranceChecked ? "badge-ok" : "badge-muted"}`} title={t("badgeInsuranceHint")}>
+      <span className={`badge ${state.insuranceChecked ? "badge-ok" : "badge-muted"}`} title={state.insuranceChecked ? t("badgeInsuranceHint") : undefined}>
         {state.insuranceChecked ? t("badgeInsuranceChecked") : t("badgeInsuranceMissing")}
       </span>
-      <span className={`badge ${state.identityChecked ? "badge-ok" : "badge-muted"}`} title={t("badgeIdentityHint")}>
+      <span className={`badge ${state.identityChecked ? "badge-ok" : "badge-muted"}`} title={state.identityChecked ? t("badgeIdentityHint") : undefined}>
         {state.identityChecked ? t("badgeIdentityChecked") : t("badgeIdentityMissing")}
       </span>
       {state.operatorReviewed ? (

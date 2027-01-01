@@ -28,12 +28,11 @@ export async function loadProviderPublicStats(tradieId: string): Promise<Provide
   const completed = await sqlOne<{ n: string }>(
     `select count(*)::text as n
      from quotes q
-     join jobs j on j.id = q.job_id
+     join jobs j on j.booked_quote_id = q.id
      join users cu on cu.id = j.customer_id
      join tradie_profiles p on p.id = q.tradie_id
      join users tu on tu.id = p.user_id
      where q.tradie_id = $1
-       and q.status = 'accepted'
        and q.is_sample = false
        and j.is_sample = false
        and j.status = 'Completed'

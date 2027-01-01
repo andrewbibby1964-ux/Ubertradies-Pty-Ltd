@@ -28,7 +28,7 @@ export function verificationBadgeState(input: {
     abnFormatChecked: isValidAbn(input.abn),
     abnChecked: Boolean(input.abnChecked) && isValidAbn(input.abn),
     licenceDetailsSupplied,
-    licenceChecked: Boolean(input.licenceChecked) && licenceDetailsSupplied,
+    licenceChecked: Boolean(input.licenceChecked),
     insuranceChecked: Boolean(input.insuranceChecked),
     identityChecked: Boolean(input.identityChecked),
     operatorReviewed,

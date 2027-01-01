@@ -26,6 +26,16 @@ const CHECKED_COLUMNS = `business_name, legal_name, abn, licence_number, licence
   licence_expiry::text as licence_expiry, public_liability_insurer, public_liability_policy,
   public_liability_expiry::text as public_liability_expiry`;
 
+/**
+ * The status to show and act on, for a query that names tradie_profiles "p". "Compliance Checked" rests on at least one
+ * check that still stands, so a status given before these checks existed reads as waiting for review.
+ */
+export const CURRENT_STATUS = `case
+  when p.verification_status = 'Compliance Checked'
+    and not (p.abn_checked or p.licence_checked or p.insurance_checked or p.identity_checked) then 'Under Review'
+  else p.verification_status
+end`;
+
 export type StaleChecks = { abn: boolean; licence: boolean; insurance: boolean; identity: boolean };
 
 /** "N/A" and an empty field both mean that the provider gave no detail. */

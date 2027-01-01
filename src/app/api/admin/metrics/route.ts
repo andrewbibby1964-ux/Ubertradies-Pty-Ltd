@@ -1,3 +1,4 @@
+import { CURRENT_STATUS } from "@/lib/credential-checks";
 import { withOperator } from "@/lib/api";
 import { sql } from "@/lib/db";
 import { marketplaceCounts, marketplaceOutcomeCounts } from "@/lib/queries";
@@ -16,10 +17,10 @@ export async function GET(request: Request) {
        order by count(distinct p.id) desc, a.region`,
     );
     const byStatus = await sql<{ verification_status: string; n: string }>(
-      `select verification_status, count(*)::text as n
-       from tradie_profiles
-       group by verification_status
-       order by verification_status`,
+      `select ${CURRENT_STATUS} as verification_status, count(*)::text as n
+       from tradie_profiles p
+       group by 1
+       order by 1`,
     );
     const jobsByStatus = await sql<{ status: string; n: string }>(
       `select status, count(*)::text as n from jobs group by status order by status`,

@@ -9,7 +9,7 @@ import { persistLeadDeliveryPreference, validateLeadDeliveryChoice } from "@/lib
 import { attachReferralOnSignup } from "@/lib/invite-referrals";
 import { issueEmailVerification } from "@/lib/email-verify";
 import { maybeMarkFoundingTradie } from "@/lib/founding-tradies";
-import { isValidAbn, looksLikeAbn } from "@/lib/legal-identity";
+import { isMistypedAbn } from "@/lib/legal-identity";
 import { newPasswordProblem } from "@/lib/password";
 import { isValidMobilePhone } from "@/lib/phone";
 import { cleanBusinessName, cleanEmail, cleanMultiline, cleanText, jsonError, jsonOk } from "@/lib/validate";
@@ -65,7 +65,7 @@ export async function POST(request: Request) {
         return jsonError("Business name, trade, location, and a short description of at least 20 characters are required to start.");
       }
       if (!abn) return jsonError("Enter an ABN or business registration number.");
-      if (looksLikeAbn(abn) && !isValidAbn(abn)) {
+      if (isMistypedAbn(abn, country)) {
         return jsonError("Enter a valid ABN, or the local business registration number.");
       }
     }

@@ -1,3 +1,4 @@
+import { CURRENT_STATUS } from "./credential-checks";
 import { canReceivePriorityLead } from "./credits";
 import { hasLeadCreditPack } from "./credit-ledger";
 import { sql, sqlOne } from "./db";
@@ -83,7 +84,7 @@ const evidenceCurrent = (kind: "licence" | "insurance" | "identity") => `coalesc
 
 const TRADIE_SELECT = `
   p.id, p.user_id, p.business_name, p.bio, p.hourly_rate_min, p.hourly_rate_max, p.callout_fee,
-  p.verification_status, p.availability, ${LIVE_RATING_AVG} as rating_avg, ${LIVE_REVIEW_COUNT} as review_count, p.is_sample, p.listing_status,
+  ${CURRENT_STATUS} as verification_status, p.availability, ${LIVE_RATING_AVG} as rating_avg, ${LIVE_REVIEW_COUNT} as review_count, p.is_sample, p.listing_status,
   p.abn, p.licence_number, p.abn_checked,
   (p.identity_checked and ${evidenceCurrent("identity")}) as identity_checked,
   (p.licence_checked and (p.licence_expiry is null or p.licence_expiry >= current_date)
@@ -250,6 +251,8 @@ function mapTradie(row: TradieCard, clampToPlan = true): TradieCard {
   };
 }
 
+export const TRADIES_PER_PAGE = 200;
+
 export async function listTradies(filters: {
   trade?: string;
   trades?: string[];
@@ -263,6 +266,7 @@ export async function listTradies(filters: {
   q?: string;
   suburb?: string;
   includeHidden?: boolean;
+  page?: number;
 }): Promise<TradieCard[]> {
   const clauses = ["1=1"];
   const params: unknown[] = [];
@@ -419,6 +423,7 @@ export async function listTradies(filters: {
     )`);
   }
 
+  params.push(((filters.page ?? 1) - 1) * TRADIES_PER_PAGE);
   const rows = await sql<TradieCard>(
     `select ${TRADIE_SELECT}
      from tradie_profiles p
@@ -426,8 +431,8 @@ export async function listTradies(filters: {
      left join tradie_service_areas a on a.tradie_id = p.id
      where ${clauses.join(" and ")}
      group by p.id
-     order by placement_rank desc, advertised desc, rating_avg desc, review_count desc, p.business_name asc
-     limit 200`,
+     order by placement_rank desc, advertised desc, rating_avg desc, review_count desc, p.business_name asc, p.id
+     limit ${TRADIES_PER_PAGE} offset $${params.length}`,
     params,
   );
   return rows.map((row) => mapTradie(row));
@@ -708,7 +713,7 @@ export async function listJobsForTradie(tradieProfileId: string): Promise<Job[]>
 
 export async function listQuotesForJob(jobId: string): Promise<Quote[]> {
   const rows = await sql<Quote>(
-    `select q.*, q.available_on::text as available_on, p.business_name, p.verification_status, ${LIVE_RATING_AVG} as rating_avg, p.user_id as tradie_user_id,
+    `select q.*, q.available_on::text as available_on, p.business_name, ${CURRENT_STATUS} as verification_status, ${LIVE_RATING_AVG} as rating_avg, p.user_id as tradie_user_id,
             p.abn, p.licence_type, p.licence_number, p.public_liability_insurer, p.public_liability_policy,
             p.hbcf_provider, p.hbcf_policy, p.qualification_name, p.qualification_number, p.qualification_institution,
             p.professional_indemnity_insurer, p.professional_indemnity_policy, p.legal_name,

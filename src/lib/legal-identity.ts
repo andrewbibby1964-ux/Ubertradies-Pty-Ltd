@@ -22,6 +22,11 @@ export function isValidAbn(value: string | null | undefined): boolean {
   return sum % 89 === 0;
 }
 
+/** Other countries also use 11-digit identifiers, so the ABN checksum applies only to a business in Australia. */
+export function isMistypedAbn(value: string | null | undefined, country: string | null | undefined): boolean {
+  return (!country || country === "Australia") && looksLikeAbn(value) && !isValidAbn(value);
+}
+
 export function abrLookupUrl(value: string | null | undefined): string | null {
   if (!isValidAbn(value)) return null;
   return `https://abr.business.gov.au/ABN/View?abn=${abnDigits(value)}`;

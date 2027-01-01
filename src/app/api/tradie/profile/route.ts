@@ -1,7 +1,7 @@
 import { withRole, readJson } from "@/lib/api";
 import { countryForRegion, currencyForRegion, isActiveRegion, isTradeSlug } from "@/lib/constants";
 import { isNotApplicable, missingProfileDetails, NOT_APPLICABLE } from "@/lib/credentials";
-import { isValidAbn, looksLikeAbn } from "@/lib/legal-identity";
+import { isMistypedAbn } from "@/lib/legal-identity";
 import { isSupportedCountry, isWorkMode, normalizeCountry } from "@/lib/geo";
 import { clearStaleChecks, lockCheckedDetails } from "@/lib/credential-checks";
 import { withTransaction } from "@/lib/db";
@@ -173,7 +173,7 @@ export async function PUT(request: Request) {
       return jsonError("Choose a supported country, or Remote, Cross-Border, or International.");
     }
     const existingProfile = await getTradieByUserId(user.id);
-    if (abn && looksLikeAbn(abn) && !isValidAbn(abn) && !existingProfile?.is_sample) {
+    if (isMistypedAbn(abn, profileCountry) && !existingProfile?.is_sample) {
       return jsonError("Enter a valid ABN, or the local business registration number, or mark ABN N/A.");
     }
     const missing = missingProfileDetails({
@@ -219,8 +219,7 @@ export async function PUT(request: Request) {
     }
 
     const existing = existingProfile;
-    let nextStatus = existing?.verification_status ?? "Unverified";
-    if (
+    const nextStatus =
       submitDocuments &&
       (abn ||
         licenceNumber ||
@@ -231,9 +230,8 @@ export async function PUT(request: Request) {
         registrationNumber ||
         ndisScreeningNumber ||
         wwccNumber)
-    ) {
-      if (nextStatus === "Unverified") nextStatus = "Documents Submitted";
-    }
+        ? "Documents Submitted"
+        : "Unverified";
 
     const profile = await withTransaction(async (query) => {
       const before = existing ? await lockCheckedDetails(query, existing.id) : null;

@@ -1,3 +1,4 @@
+import { CURRENT_STATUS } from "./credential-checks";
 import { randomBytes } from "node:crypto";
 import { sql, sqlOne } from "./db";
 import {
@@ -290,7 +291,7 @@ export async function notifyMatchingProviders(job: Job): Promise<number> {
   if (!customer.email) return 0;
   const smsAllowed = await customerMayTriggerSms(job);
   const recipients = await sql<AlertRecipient>(
-    `select p.id as tradie_id, u.id as user_id, u.email, u.phone, p.verification_status, p.job_alert_channel as channel,
+    `select p.id as tradie_id, u.id as user_id, u.email, u.phone, ${CURRENT_STATUS} as verification_status, p.job_alert_channel as channel,
             coalesce(p.job_alert_email, true) as job_alert_email,
             p.job_alert_unsubscribe_token as unsubscribe_token,
             p.job_alert_radius_km as radius_km,

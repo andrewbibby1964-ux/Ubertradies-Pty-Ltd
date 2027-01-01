@@ -21,14 +21,19 @@ export function reminderDayDue(daysLeft: number): (typeof EXPIRY_REMINDER_DAYS)[
   return null;
 }
 
-async function reserveReminder(tradieId: string, kind: string, expiry: string, day: number): Promise<boolean> {
+async function reserveReminder(
+  tradieId: string,
+  kind: string,
+  expiry: string,
+  day: number,
+): Promise<"reserved" | "taken" | "full"> {
   return withTransaction(async (query) => {
     await query(`select pg_advisory_xact_lock($1)`, [REMINDER_CAP_LOCK]);
     const counts = await query<{ n: string }>(
       `select count(*)::text as n from credential_expiry_reminders
        where status in ('sent', 'reserved') and created_at >= date_trunc('day', now())`,
     );
-    if (Number(counts[0]?.n ?? 0) >= EMAIL_PER_DAY) return false;
+    if (Number(counts[0]?.n ?? 0) >= EMAIL_PER_DAY) return "full";
     const inserted = await query<{ id: string }>(
       `insert into credential_expiry_reminders (tradie_id, document_kind, expiry_date, reminder_day, status)
        values ($1, $2, $3::date, $4, 'reserved')
@@ -40,7 +45,7 @@ async function reserveReminder(tradieId: string, kind: string, expiry: string, d
        returning id`,
       [tradieId, kind, expiry, day],
     );
-    return inserted.length > 0;
+    return inserted.length > 0 ? "reserved" : "taken";
   });
 }
 
@@ -65,6 +70,14 @@ export async function dispatchCredentialExpiryReminders(): Promise<{ sent: numbe
        and u.email not ilike '%@ubertradies.example'
        and docs.expiry_date >= current_date
        and docs.expiry_date <= current_date + 30
+       and not exists (
+         select 1 from credential_expiry_reminders r
+         where r.tradie_id = p.id
+           and r.document_kind = docs.document_kind
+           and r.expiry_date = docs.expiry_date
+           and r.reminder_day = case when docs.expiry_date - current_date <= 7 then 7 else 30 end
+           and (r.status = 'sent' or (r.status = 'reserved' and r.created_at >= now() - interval '1 hour'))
+       )
      order by docs.expiry_date, p.id`,
   );
 
@@ -78,7 +91,8 @@ export async function dispatchCredentialExpiryReminders(): Promise<{ sent: numbe
       continue;
     }
     const reserved = await reserveReminder(row.tradie_id, row.document_kind, row.expiry_date, day);
-    if (!reserved) {
+    if (reserved === "full") break;
+    if (reserved === "taken") {
       skipped += 1;
       continue;
     }
