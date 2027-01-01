@@ -1338,6 +1338,24 @@ html[dir="rtl"] .home-photo-directional { transform: scaleX(-1); }
   .home-rolling-track { transform: none !important; }
 }
 
+.support-call-fab {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  background: var(--forest);
+  color: #fffdf9;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(18, 33, 28, 0.22);
+}
+
 .site-header-home {
   overflow: visible;
 }

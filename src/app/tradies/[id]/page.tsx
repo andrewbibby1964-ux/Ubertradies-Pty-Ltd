@@ -6,6 +6,7 @@ import { TrustBadges } from "@/components/TrustBadges";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
 import { TradeLabel } from "@/components/CatalogLabel";
+import { BeforeAfterGallery } from "@/components/BeforeAfterGallery";
 import { JobPhotoGallery } from "@/components/JobPhotoGallery";
 import { ReportAccountForm } from "@/components/ReportAccountForm";
 import { ShareUberTradies } from "@/components/ShareUberTradies";
@@ -15,6 +16,7 @@ import { abrLookupUrl, officialRegisterLinks } from "@/lib/legal-identity";
 import { formatDate, moneyForRegion, rateRange, stars } from "@/lib/format";
 import { publicWebsiteHref } from "@/lib/photos";
 import { getTradieById, listReviewsForTradie, listTradiePhotos } from "@/lib/queries";
+import { listWorkPairsForTradie } from "@/lib/work-photo-store";
 import { pageMetadata, truncateDescription } from "@/lib/seo";
 import { cleanBusinessName } from "@/lib/validate";
 
@@ -47,6 +49,7 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
   if (!tradie) notFound();
   const reviews = await listReviewsForTradie(tradie.id);
   const photos = await listTradiePhotos(tradie.id);
+  const workPairs = await listWorkPairsForTradie(tradie.id);
   const website = publicWebsiteHref(tradie.website_url);
   const rateRegion = sharedCurrencyRegion(tradie.regions);
   const requirements = credentialsForTrades(tradie.trades);
@@ -206,6 +209,7 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
           </div>
         </dl>
         <JobPhotoGallery photos={photos} />
+        <BeforeAfterGallery pairs={workPairs} />
         <div className="mt-6">
           <ShareUberTradies
             compact

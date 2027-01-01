@@ -7,6 +7,7 @@ import { leadUnlockCreditsForJob, listingModelForTrades } from "@/lib/credits";
 import { getPaymentForJob } from "@/lib/payments";
 import { stripeConfigured } from "@/lib/stripe";
 import { canAccessJob, getJob, getReviewForJob, getTradieByUserId, listDocumentsForJob, listQuotesForJob } from "@/lib/queries";
+import { buildJobReviewState } from "@/lib/review-store";
 import { loadCustomerContact, notifyCustomer } from "@/lib/customer-delivery";
 import { maybeAwardTradieReferral } from "@/lib/invite-referrals";
 import { customerFirstName } from "@/lib/customer-name";
@@ -29,8 +30,14 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
     if (!job) return jsonError("Job not found", 404);
     const quotes = await listQuotesForJob(job.id);
     const review = await getReviewForJob(job.id);
+    const reviewState = await buildJobReviewState({
+      job,
+      viewerUserId: null,
+      viewerRole: "admin",
+      operator: true,
+    });
     const payment = await getPaymentForJob(job.id);
-    return jsonOk({ job, quotes, review, profile: null, payment, stripeReady: stripeConfigured() });
+    return jsonOk({ job, quotes, review, reviewState, profile: null, payment, stripeReady: stripeConfigured() });
   }
   return withUser(async (user) => {
     const { id } = await context.params;
@@ -45,6 +52,15 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
     const visibleQuotes = tradieView ? quotes.filter((quote) => quote.tradie_id === profile?.id) : quotes;
     if (tradieView && job.quote_count == null) job.quote_count = 0;
     const review = await getReviewForJob(job.id);
+    const bookedTradie =
+      Boolean(profile && job.booked_quote_id && visibleQuotes.some((quote) => quote.id === job.booked_quote_id));
+    const reviewState = await buildJobReviewState({
+      job,
+      viewerUserId: user.id,
+      viewerRole: user.role,
+      tradieProfileId: bookedTradie ? profile?.id : null,
+      operator: user.role === "admin",
+    });
     const payment = isOwnerPayment(user.id, job.customer_id) || user.role === "admin" ? await getPaymentForJob(job.id) : null;
     const quoteIsSample = Boolean(job.is_sample || user.is_demo || profile?.is_sample);
     const advertising = profile && !quoteIsSample ? await hasBusinessAdvertising(user.id) : false;
@@ -77,6 +93,7 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
       quotes: visibleQuotes,
       documents: await listDocumentsForJob(job.id),
       review,
+      reviewState,
       profile,
       payment,
       stripeReady: stripeConfigured(),
@@ -113,7 +130,12 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
       return jsonError("That status change is not allowed.");
     }
     const updated = await sqlOne<typeof job>(
-      `update jobs set status = $1, updated_at = now() where id = $2 returning *`,
+      `update jobs
+       set status = $1,
+           updated_at = now(),
+           completed_at = case when $1 = 'Completed' then coalesce(completed_at, now()) else completed_at end
+       where id = $2
+       returning *`,
       [next, job.id],
     );
     try {

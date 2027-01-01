@@ -1,0 +1,69 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { describe, it } from "node:test";
+import sharp from "sharp";
+import { jpegHasExifMarker, processUploadedPhoto } from "./image-process.ts";
+import { captionLooksLikeAddress, sanitizeWorkCaption } from "./work-photos.ts";
+
+const uploadApi = readFileSync(new URL("../app/api/tradie/photos/route.ts", import.meta.url), "utf8");
+const pairApi = readFileSync(new URL("../app/api/tradie/work-pairs/route.ts", import.meta.url), "utf8");
+const photoFile = readFileSync(new URL("../app/api/photos/[id]/route.ts", import.meta.url), "utf8");
+const queries = readFileSync(new URL("./queries.ts", import.meta.url), "utf8");
+const store = readFileSync(new URL("./work-photo-store.ts", import.meta.url), "utf8");
+const home = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
+const profile = readFileSync(new URL("../app/tradies/[id]/page.tsx", import.meta.url), "utf8");
+const gallery = readFileSync(new URL("../components/BeforeAfterGallery.tsx", import.meta.url), "utf8");
+const strip = readFileSync(new URL("../components/RecentWorkStrip.tsx", import.meta.url), "utf8");
+const migration = readFileSync(new URL("../../migrations/054_blind_reviews_and_work_pairs.sql", import.meta.url), "utf8");
+
+describe("Before and after job photos", () => {
+  it("escapes captions, strips contact details, and hides street addresses", () => {
+    assert.equal(sanitizeWorkCaption(`  Kitchen <script>alert(1)</script>  `), "Kitchen alert(1)");
+    assert.match(sanitizeWorkCaption("Call 0412 345 678 after the job"), /\[contact hidden\]/);
+    assert.equal(sanitizeWorkCaption("Retile at 12 Smith Street"), "Retile at [address hidden]");
+    assert.equal(captionLooksLikeAddress("Retile at 12 Smith Street"), true);
+    assert.equal(captionLooksLikeAddress("Bathroom retile"), false);
+  });
+
+  it("re-encodes uploads so EXIF and GPS markers are stripped", async () => {
+    const jpeg = await sharp({
+      create: { width: 24, height: 24, channels: 3, background: "#88aa66" },
+    })
+      .jpeg()
+      .withMetadata({
+        exif: {
+          IFD0: { ImageDescription: "GPSLatitude=-33.8" },
+        },
+      })
+      .toBuffer();
+    assert.equal(jpegHasExifMarker(jpeg), true);
+    const processed = await processUploadedPhoto(jpeg);
+    assert.equal("error" in processed, false);
+    if ("error" in processed) return;
+    assert.equal(jpegHasExifMarker(processed.bytes), false);
+  });
+
+  it("reuses existing photo processing, rate limits uploads, and keeps demo photos private", () => {
+    assert.match(uploadApi, /processUploadedPhoto/);
+    assert.match(uploadApi, /rateLimit\(`tradie-photo:\$\{user\.id\}`/);
+    assert.match(pairApi, /processUploadedPhoto/);
+    assert.match(pairApi, /rateLimit\(`tradie-photo:\$\{user\.id\}`/);
+    assert.match(pairApi, /sanitizeWorkCaption/);
+    assert.match(pairApi, /Demo accounts cannot publish before and after photos/);
+    assert.match(queries, /u\.is_demo = false/);
+    assert.match(store, /u\.is_demo = false/);
+    assert.match(store, /moderation_status = 'approved'/);
+    assert.match(photoFile, /listing_status !== "active"/);
+    assert.match(migration, /create table if not exists tradie_work_pairs/);
+  });
+
+  it("shows approved pairs on public profiles and hides the homepage strip when empty", () => {
+    assert.match(profile, /BeforeAfterGallery/);
+    assert.match(home, /RecentWorkStrip/);
+    assert.match(home, /listRecentApprovedWorkPairs/);
+    assert.match(strip, /if \(pairs.length === 0\) return null/);
+    assert.match(gallery, /pair.caption/);
+    assert.doesNotMatch(gallery, /dangerouslySetInnerHTML/);
+    assert.doesNotMatch(strip, /dangerouslySetInnerHTML/);
+  });
+});

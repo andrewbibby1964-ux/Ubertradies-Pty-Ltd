@@ -36,6 +36,8 @@ describe("Security review regressions", () => {
     assert.match(acceptApi, /Demo accounts cannot accept quotes on live jobs/);
     assert.match(queries, /j\.is_sample = false/);
     assert.match(queries, /LIVE_RATING_AVG/);
+    assert.match(queries, /pr.published_at is not null/);
+    assert.match(reviewsApi, /rateLimit\(`review-submit:/);
   });
 
   it("caps paid job-alert SMS and requires a verified customer phone", () => {

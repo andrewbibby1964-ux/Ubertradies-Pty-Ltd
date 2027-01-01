@@ -11,6 +11,7 @@ import { I18nProvider } from "@/components/I18nProvider";
 import { InstallAppBar } from "@/components/InstallAppBar";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 import { SiteFooter } from "@/components/SiteFooter";
+import { FloatingSupportCall } from "@/components/SupportCall";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SkipLink } from "@/components/SkipLink";
 import { VoiceGuide } from "@/components/VoiceGuide";
@@ -99,6 +100,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             <ServiceWorkerRegister />
             <main id="main-content" className="pb-24">{children}</main>
             <SiteFooter />
+            <FloatingSupportCall />
             <VoiceGuide />
             <PrivacyNotice />
             <Analytics />

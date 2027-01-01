@@ -24,20 +24,52 @@ const LIVE_REVIEW_FILTER = `
   and cu.email not ilike '%@ubertradies.example'
 `;
 
+const LIVE_PARTY_REVIEW_FILTER = `
+  cu.is_demo = false
+  and tu.is_demo = false
+  and j.is_sample = false
+  and cu.email not ilike '%@ubertradies.example'
+  and tu.email not ilike '%@ubertradies.example'
+`;
+
 const LIVE_RATING_AVG = `coalesce((
-  select round(avg(r.rating)::numeric, 2)
-  from reviews r
-  join users cu on cu.id = r.customer_id
-  join jobs j on j.id = r.job_id
-  where r.tradie_id = p.id and ${LIVE_REVIEW_FILTER}
+  select round(avg(rating)::numeric, 2) from (
+    select r.rating
+    from reviews r
+    join users cu on cu.id = r.customer_id
+    join jobs j on j.id = r.job_id
+    where r.tradie_id = p.id and ${LIVE_REVIEW_FILTER}
+    union all
+    select pr.rating
+    from job_party_reviews pr
+    join users cu on cu.id = pr.customer_id
+    join users tu on tu.id = pr.reviewer_user_id
+    join jobs j on j.id = pr.job_id
+    where pr.tradie_id = p.id
+      and pr.reviewer_role = 'customer'
+      and pr.published_at is not null
+      and ${LIVE_PARTY_REVIEW_FILTER}
+  ) live_ratings
 ), 0)`;
 
 const LIVE_REVIEW_COUNT = `coalesce((
-  select count(*)::int
-  from reviews r
-  join users cu on cu.id = r.customer_id
-  join jobs j on j.id = r.job_id
-  where r.tradie_id = p.id and ${LIVE_REVIEW_FILTER}
+  select count(*)::int from (
+    select r.id
+    from reviews r
+    join users cu on cu.id = r.customer_id
+    join jobs j on j.id = r.job_id
+    where r.tradie_id = p.id and ${LIVE_REVIEW_FILTER}
+    union all
+    select pr.id
+    from job_party_reviews pr
+    join users cu on cu.id = pr.customer_id
+    join users tu on tu.id = pr.reviewer_user_id
+    join jobs j on j.id = pr.job_id
+    where pr.tradie_id = p.id
+      and pr.reviewer_role = 'customer'
+      and pr.published_at is not null
+      and ${LIVE_PARTY_REVIEW_FILTER}
+  ) live_reviews
 ), 0)`;
 
 const TRADIE_SELECT = `
@@ -327,6 +359,7 @@ export async function listTradiePhotos(tradieId: string): Promise<TradiePhoto[]>
     `select id, tradie_id, caption, content_type, created_at::text as created_at
      from tradie_photos
      where tradie_id = $1
+       and coalesce(photo_role, 'gallery') = 'gallery'
      order by created_at asc`,
     [tradieId],
   );
@@ -346,10 +379,12 @@ export async function getTradiePhotoFile(
      from tradie_photos ph
      join tradie_profiles p on p.id = ph.tradie_id
      join users u on u.id = p.user_id
+     left join tradie_work_pairs wp on wp.id = ph.pair_id
      where ph.id = $1
        and p.is_sample = false
        and u.is_demo = false
-       and u.email not ilike '%@ubertradies.example'`,
+       and u.email not ilike '%@ubertradies.example'
+       and (ph.pair_id is null or wp.moderation_status = 'approved')`,
     [photoId],
   );
   if (!row) return null;
@@ -358,6 +393,15 @@ export async function getTradiePhotoFile(
 }
 
 export async function countTradiePhotos(tradieId: string): Promise<number> {
+  if (!isUuid(tradieId)) return 0;
+  const row = await sqlOne<{ n: string }>(
+    "select count(*)::text as n from tradie_photos where tradie_id = $1 and coalesce(photo_role, 'gallery') = 'gallery'",
+    [tradieId],
+  );
+  return Number(row?.n ?? 0);
+}
+
+export async function countAllTradiePhotos(tradieId: string): Promise<number> {
   if (!isUuid(tradieId)) return 0;
   const row = await sqlOne<{ n: string }>("select count(*)::text as n from tradie_photos where tradie_id = $1", [tradieId]);
   return Number(row?.n ?? 0);
@@ -592,15 +636,31 @@ export async function getReviewForJob(jobId: string): Promise<Review | null> {
 
 export async function listReviewsForTradie(tradieId: string): Promise<Review[]> {
   return sql<Review>(
-    `select r.*, u.name as customer_name
-     from reviews r
-     join users u on u.id = r.customer_id
-     join jobs j on j.id = r.job_id
-     where r.tradie_id = $1
-       and u.is_demo = false
-       and j.is_sample = false
-       and u.email not ilike '%@ubertradies.example'
-     order by r.created_at desc
+    `select * from (
+       select r.id, r.job_id, r.customer_id, r.tradie_id, r.rating, r.comment, r.created_at, u.name as customer_name
+       from reviews r
+       join users u on u.id = r.customer_id
+       join jobs j on j.id = r.job_id
+       where r.tradie_id = $1
+         and u.is_demo = false
+         and j.is_sample = false
+         and u.email not ilike '%@ubertradies.example'
+       union all
+       select pr.id, pr.job_id, pr.customer_id, pr.tradie_id, pr.rating, pr.comment, pr.created_at, cu.name as customer_name
+       from job_party_reviews pr
+       join users cu on cu.id = pr.customer_id
+       join users tu on tu.id = pr.reviewer_user_id
+       join jobs j on j.id = pr.job_id
+       where pr.tradie_id = $1
+         and pr.reviewer_role = 'customer'
+         and pr.published_at is not null
+         and cu.is_demo = false
+         and tu.is_demo = false
+         and j.is_sample = false
+         and cu.email not ilike '%@ubertradies.example'
+         and tu.email not ilike '%@ubertradies.example'
+     ) live_reviews
+     order by created_at desc
      limit 20`,
     [tradieId],
   );

@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { BeforeAfterPhotoManager } from "@/components/BeforeAfterPhotoManager";
 import { JobPhotoManager } from "@/components/JobPhotoManager";
 import { TradieBadgePanel } from "@/components/TradieBadgePanel";
 import { ACTIVE_REGIONS, AVAILABILITY, CATEGORY_GROUPS, TRADES } from "@/lib/constants";
@@ -522,6 +523,7 @@ export default function TradieProfilePage() {
         </p>
       ) : null}
       <JobPhotoManager />
+      <BeforeAfterPhotoManager />
       {profile ? <TradieBadgePanel tradieId={profile.id} businessName={profile.business_name} /> : null}
     </div>
   );

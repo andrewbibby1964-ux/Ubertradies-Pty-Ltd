@@ -15,6 +15,7 @@ import { formatDateTime, moneyForRegion, moneyRange, stars } from "@/lib/format"
 import { customerFirstName } from "@/lib/customer-name";
 import { formatQuoteDate, QUOTE_INCLUDE_LABELS, quoteIncludeFromJob } from "@/lib/quote-include";
 import type { Job, JobDocument, Message, Quote, Review, TradieProfile } from "@/lib/types";
+import type { JobReviewState } from "@/lib/review-types";
 import { JobPhotoGalleryPrivate } from "@/components/JobPhotoGalleryPrivate";
 import { trackMarketplaceEvent } from "@/lib/analytics";
 
@@ -30,6 +31,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
   const [documents, setDocuments] = useState<JobDocument[]>([]);
   const [quoteFormMode, setQuoteFormMode] = useState<"standard" | "own">("standard");
   const [review, setReview] = useState<Review | null>(null);
+  const [reviewState, setReviewState] = useState<JobReviewState | null>(null);
   const [profile, setProfile] = useState<TradieProfile | null>(null);
   const [threadId, setThreadId] = useState<string>("");
   const [messages, setMessages] = useState<Message[]>([]);
@@ -66,6 +68,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
     setQuotes(data.quotes || []);
     setDocuments(data.documents || []);
     setReview(data.review);
+    setReviewState(data.reviewState ?? null);
     setProfile(data.profile);
     if (data.profile?.quote_form_mode === "own") setQuoteFormMode("own");
     setPayment(data.payment || null);
@@ -934,12 +937,18 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
         </section>
       ) : null}
 
-      {isCustomer && job.status === "Completed" && !review ? (
+      {(isCustomer || (isTradie && profile && quotes.some((quote) => quote.id === job.booked_quote_id && quote.tradie_id === profile.id))) &&
+      job.status === "Completed" &&
+      (reviewState?.canSubmit || reviewState?.canEdit) ? (
         <form onSubmit={submitReview} className="card p-6 grid gap-3">
-          <h2 className="text-2xl">Leave a review</h2>
+          <h2 className="text-2xl">{reviewState?.canEdit ? "Update your review" : "Leave a review"}</h2>
+          <p className="muted text-sm leading-6">
+            Reviews stay hidden from the other person and the public until both of you submit, or until 14 days after
+            the job was completed. Then both reviews publish together. Published reviews cannot be edited.
+          </p>
           <label className="field">
             <span>Rating</span>
-            <select className="input" name="rating" defaultValue="5">
+            <select className="input" name="rating" defaultValue={String(reviewState?.myReview?.rating ?? 5)}>
               {[5, 4, 3, 2, 1].map((n) => (
                 <option key={n} value={n}>
                   {n} stars
@@ -947,18 +956,54 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
               ))}
             </select>
           </label>
-          <textarea className="input min-h-20" name="comment" placeholder="How did the job go?" />
+          <textarea
+            className="input min-h-20"
+            name="comment"
+            defaultValue={reviewState?.myReview?.comment ?? ""}
+            placeholder="How did the job go?"
+          />
           <button className="btn btn-primary" type="submit">
-            Submit review
+            {reviewState?.canEdit ? "Save review" : "Submit review"}
           </button>
         </form>
       ) : null}
-      {review ? (
+      {reviewState?.myReview ? (
+        <div className="card p-6">
+          <h2 className="text-2xl">Your review</h2>
+          <p className="mt-2">
+            {reviewState.myReview.rating} ★ · {reviewState.myReview.comment}
+          </p>
+          <p className="muted text-sm mt-2">
+            {reviewState.myReview.published_at
+              ? "This review is published."
+              : "This review stays hidden until the other review is in, or 14 days have passed."}
+          </p>
+        </div>
+      ) : null}
+      {reviewState?.counterpartReview ? (
+        <div className="card p-6">
+          <h2 className="text-2xl">Review from the other party</h2>
+          <p className="mt-2">
+            {reviewState.counterpartReview.rating} ★ · {reviewState.counterpartReview.comment}
+          </p>
+        </div>
+      ) : null}
+      {review && !reviewState?.myReview ? (
         <div className="card p-6">
           <h2 className="text-2xl">Review</h2>
           <p className="mt-2">
             {review.rating} ★ · {review.comment}
           </p>
+        </div>
+      ) : null}
+      {isTradie && reviewState?.customerRating && reviewState.customerRating.review_count > 0 ? (
+        <div className="card p-6">
+          <h2 className="text-2xl">Customer rating</h2>
+          <p className="mt-2">
+            {stars(reviewState.customerRating.rating_avg)} · {reviewState.customerRating.review_count} published review
+            {reviewState.customerRating.review_count === 1 ? "" : "s"}
+          </p>
+          <p className="muted text-sm mt-2">Customer ratings are shown to providers only. They are not public.</p>
         </div>
       ) : null}
     </div>

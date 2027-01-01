@@ -8,6 +8,7 @@ import { OPERATOR } from "@/lib/entity";
 import { OfficialContacts } from "./OfficialContacts";
 import { ShareUberTradies } from "./ShareUberTradies";
 import { useI18n } from "./I18nProvider";
+import { SupportCallLink } from "./SupportCall";
 
 export function SiteFooter() {
   const { t } = useI18n();
@@ -103,6 +104,7 @@ export function SiteFooter() {
             <span className="font-semibold">{t("supportLabel")}: </span>
             <a href="mailto:support@ubertradies.org">support@ubertradies.org</a>
           </p>
+          <SupportCallLink />
           <p className="muted leading-6">{t("officialEmailNote")}</p>
           <OfficialContacts compact />
           <p className="muted leading-6">{t("licensingNotice")}</p>

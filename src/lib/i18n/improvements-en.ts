@@ -236,6 +236,12 @@ export const improvementsEn = {
   managePlanViewPlans: "View plans",
   planBadgePro: "Pro",
   planBadgeBusiness: "Business",
+  callUberTradies: "Call Uber Tradies",
+  beforeAfterTitle: "Before and after",
+  beforePhoto: "Before",
+  afterPhoto: "After",
+  recentWorkTitle: "Recent work",
+  recentWorkLead: "Approved before and after photos from live provider listings.",
 } as const;
 
 export type ImprovementsMessageKey = keyof typeof improvementsEn;
