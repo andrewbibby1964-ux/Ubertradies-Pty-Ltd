@@ -547,7 +547,10 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
   const showLicence =
     needed.has("professionalRegistration") || show("licence", profile?.licence_type, profile?.licence_number);
   const needsMedical = needed.has("medicalRegistration");
-  const registrationNumber = ownRegistrationNumber(profile);
+  const registrationNumber = ownRegistrationNumber(
+    profile,
+    needsMedical || needed.has("professionalRegistration"),
+  );
   const showRegistration = show(
     "medicalRegistration",
     profile?.registration_body,

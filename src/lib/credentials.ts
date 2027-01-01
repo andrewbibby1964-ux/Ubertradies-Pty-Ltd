@@ -17,8 +17,9 @@ export function credentialSupplied(...values: (string | null | undefined)[]): bo
 }
 
 /**
- * The registration number the provider typed themselves. Saving a profile with no registration number copies in
- * a practising, TPB, AFSL, or credit licence number, and that copy is refreshed on the next save.
+ * The registration number to show for editing. Saving a profile with no registration number copies in the first of
+ * the practising, TPB, AFSL, and credit licence numbers, so for trades that need no registration a number equal to
+ * that one is left out and copied again on the next save. Anything else is kept as the provider's own.
  */
 export function ownRegistrationNumber(
   profile?: {
@@ -28,16 +29,17 @@ export function ownRegistrationNumber(
     afsl_number?: string | null;
     credit_licence_number?: string | null;
   } | null,
+  registrationNeeded = false,
 ): string {
   const saved = profile?.registration_number || "";
-  if (!credentialSupplied(saved)) return saved;
+  if (registrationNeeded || !credentialSupplied(saved)) return saved;
   const copied = [
     profile?.practising_certificate_number,
     profile?.tpb_registration_number,
     profile?.afsl_number,
     profile?.credit_licence_number,
-  ].includes(saved);
-  return copied ? "" : saved;
+  ].find(credentialProvided);
+  return saved === copied ? "" : saved;
 }
 
 export type CredentialField =

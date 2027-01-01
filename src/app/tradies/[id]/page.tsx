@@ -11,7 +11,7 @@ import { JobPhotoGallery } from "@/components/JobPhotoGallery";
 import { ReportAccountForm } from "@/components/ReportAccountForm";
 import { ShareUberTradies } from "@/components/ShareUberTradies";
 import { sharedCurrencyRegion, tradeName } from "@/lib/constants";
-import { credentialsForTrades, needsMedicalRegistration } from "@/lib/credentials";
+import { credentialsForTrades, credentialSupplied, needsMedicalRegistration } from "@/lib/credentials";
 import { abrLookupUrl, officialRegisterLinks } from "@/lib/legal-identity";
 import { formatDate, moneyForRegion, rateRange, stars } from "@/lib/format";
 import { publicWebsiteHref } from "@/lib/photos";
@@ -285,12 +285,14 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
             </li>
           ) : null}
           {requirements.some((item) => item.field === "publicLiability") ||
-          tradie.public_liability_insurer ||
-          tradie.insurance_provider ||
-          tradie.public_liability_policy ||
-          tradie.insurance_policy ||
-          tradie.public_liability_expiry ||
-          tradie.insurance_expiry ? (
+          credentialSupplied(
+            tradie.public_liability_insurer,
+            tradie.insurance_provider,
+            tradie.public_liability_policy,
+            tradie.insurance_policy,
+            tradie.public_liability_expiry,
+            tradie.insurance_expiry,
+          ) ? (
             <li>
               <T k="publicLiability" />: {tradie.public_liability_insurer || tradie.insurance_provider || <T k="notSupplied" />}
               {tradie.public_liability_policy || tradie.insurance_policy

@@ -192,5 +192,8 @@ describe("Saved credentials", () => {
     assert.equal(ownRegistrationNumber({ registration_number: "PC-1", practising_certificate_number: "PC-1" }), "");
     assert.equal(ownRegistrationNumber({ registration_number: "N/A", afsl_number: "N/A" }), "N/A");
     assert.equal(ownRegistrationNumber(null), "");
+    const shared = { registration_number: "12345", practising_certificate_number: "67890", tpb_registration_number: "12345" };
+    assert.equal(ownRegistrationNumber(shared), "12345");
+    assert.equal(ownRegistrationNumber({ ...shared, practising_certificate_number: "12345" }, true), "12345");
   });
 });
