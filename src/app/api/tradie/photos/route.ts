@@ -1,4 +1,4 @@
-import { withRole } from "@/lib/api";
+import { rateLimit, withRole } from "@/lib/api";
 import { sqlOne } from "@/lib/db";
 import { MAX_UPLOAD_PHOTO_BYTES, processUploadedPhoto } from "@/lib/image-process";
 import { MAX_TRADIE_PHOTOS } from "@/lib/photos";
@@ -15,6 +15,9 @@ export async function GET() {
 
 export async function POST(request: Request) {
   return withRole(["tradie"], async (user) => {
+    if (!(await rateLimit(`tradie-photo:${user.id}`, 12, 10 * 60 * 1000))) {
+      return jsonError("Too many photo uploads. Try again later.", 429);
+    }
     const profile = await getTradieByUserId(user.id);
     if (!profile) return jsonError("Save the provider profile before adding job photos.", 400);
     const form = await request.formData().catch(() => null);

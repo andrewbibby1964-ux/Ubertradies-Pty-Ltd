@@ -178,7 +178,7 @@ export const improvementsEn = {
   plainPayTitle: "What customers and tradies pay",
   plainPayBody: "Posting a job costs the customer nothing. A direct contact request needs the customer to buy a credit pack. Tradies buy lead credits to respond, or they can choose a month-to-month plan and cancel anytime. Tradie prices are shown after sign-in.",
   plainReviewsTitle: "How reviews work",
-  plainReviewsBody: "Only the customer on a completed job can leave a review. Uber Tradies does not add fake reviews or testimonials.",
+  plainReviewsBody: "After a job is completed, the customer and the booked tradie can each leave a review. Neither review is shown until both have submitted, or until 14 days have passed. Published reviews cannot be edited. Uber Tradies does not add fake reviews or testimonials.",
   plainPrivacyTitle: "How privacy is protected",
   plainPrivacyBody: "Customer contact details stay private until the contact rules for that job are met. Public job pages hide the suburb and contact details.",
   quoteIncludeLegend: "Please include in your quote",

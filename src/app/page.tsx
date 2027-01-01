@@ -6,6 +6,7 @@ import { HomeFreeListings } from "@/components/HomeFreeListings";
 import { HomeHeroCopy } from "@/components/HomeHeroCopy";
 import { HomeQuickSearch } from "@/components/HomeQuickSearch";
 import { HomeRollingSlideshow } from "@/components/HomePhotos";
+import { RecentWorkStrip } from "@/components/RecentWorkStrip";
 import { JsonLd } from "@/components/JsonLd";
 import { LaunchRoadmap } from "@/components/LaunchRoadmap";
 import { PrelaunchBanner } from "@/components/PrelaunchBanner";
@@ -107,6 +108,7 @@ export default async function HomePage() {
         </p>
       </section>
       <HomeRollingSlideshow />
+      <RecentWorkStrip />
       <PrelaunchBanner showTradieCopy={tradieViewer} />
       <HomeFreeListings role={user?.role} />
       {tradieViewer ? <TradieHomePricing /> : null}

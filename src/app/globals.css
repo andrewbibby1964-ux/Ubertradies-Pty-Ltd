@@ -461,6 +461,22 @@ input[type="checkbox"] {
   opacity: 0.35;
 }
 
+.support-call-fab {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .support-call-fab {
+    display: inline-flex;
+    position: fixed;
+    inset-inline-start: 1rem;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 44;
+    min-height: 2.75rem;
+    box-shadow: 0 12px 28px rgba(18, 33, 28, 0.22);
+  }
+}
+
 .voice-guide {
   position: fixed;
   inset-inline-end: 1rem;

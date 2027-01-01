@@ -32,7 +32,7 @@ describe("Security review regressions", () => {
 
   it("keeps demo reviews and quote acceptance off live provider stats", () => {
     assert.match(reviewsApi, /Demo and sample jobs cannot leave public reviews/);
-    assert.match(reviewsApi, /u\.is_demo = false/);
+    assert.match(reviewsApi, /user\.is_demo \|\| job\.is_sample/);
     assert.match(acceptApi, /Demo accounts cannot accept quotes on live jobs/);
     assert.match(queries, /j\.is_sample = false/);
     assert.match(queries, /LIVE_RATING_AVG/);

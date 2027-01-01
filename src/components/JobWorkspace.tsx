@@ -29,7 +29,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
   const [quotes, setQuotes] = useState<Quote[]>([]);
   const [documents, setDocuments] = useState<JobDocument[]>([]);
   const [quoteFormMode, setQuoteFormMode] = useState<"standard" | "own">("standard");
-  const [review, setReview] = useState<Review | null>(null);
+  const [reviews, setReviews] = useState<Review[]>([]);
   const [profile, setProfile] = useState<TradieProfile | null>(null);
   const [threadId, setThreadId] = useState<string>("");
   const [messages, setMessages] = useState<Message[]>([]);
@@ -65,7 +65,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
     setJob(data.job);
     setQuotes(data.quotes || []);
     setDocuments(data.documents || []);
-    setReview(data.review);
+    setReviews(Array.isArray(data.reviews) ? data.reviews : data.review ? [data.review] : []);
     setProfile(data.profile);
     if (data.profile?.quote_form_mode === "own") setQuoteFormMode("own");
     setPayment(data.payment || null);
@@ -269,6 +269,8 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
 
   const isCustomer = me?.role === "customer" && job.customer_id === me.id;
   const isTradie = me?.role === "tradie";
+  const bookedQuote = quotes.find((quote) => quote.id === job.booked_quote_id);
+  const isBookedTradie = Boolean(isTradie && me && bookedQuote?.tradie_user_id === me.id);
   const currency = currencyForRegion(job.region);
   const heldMarket = !isActiveRegion(job.region);
   const sampleBooking = job.is_sample || Boolean(me?.isDemo) || heldMarket;
@@ -934,9 +936,12 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
         </section>
       ) : null}
 
-      {isCustomer && job.status === "Completed" && !review ? (
+      {job.status === "Completed" && (isCustomer || isBookedTradie) && !reviews.some((item) => item.reviewer_role === (isBookedTradie ? "tradie" : "customer")) ? (
         <form onSubmit={submitReview} className="card p-6 grid gap-3">
           <h2 className="text-2xl">Leave a review</h2>
+          <p className="muted text-sm leading-6">
+            Reviews stay hidden until both sides submit, or until 14 days after the job is completed. Published reviews cannot be edited.
+          </p>
           <label className="field">
             <span>Rating</span>
             <select className="input" name="rating" defaultValue="5">
@@ -953,12 +958,20 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           </button>
         </form>
       ) : null}
-      {review ? (
-        <div className="card p-6">
-          <h2 className="text-2xl">Review</h2>
-          <p className="mt-2">
-            {review.rating} ★ · {review.comment}
-          </p>
+      {reviews.length > 0 ? (
+        <div className="card p-6 grid gap-3">
+          <h2 className="text-2xl">Reviews</h2>
+          {reviews.map((item) => (
+            <div key={item.id}>
+              <p className="font-semibold">
+                {item.reviewer_role === "tradie" ? "Tradie review of the customer" : "Customer review of the tradie"}
+                {item.published_at ? "" : " · waiting to publish"}
+              </p>
+              <p className="mt-1">
+                {item.rating} ★ · {item.comment}
+              </p>
+            </div>
+          ))}
         </div>
       ) : null}
     </div>

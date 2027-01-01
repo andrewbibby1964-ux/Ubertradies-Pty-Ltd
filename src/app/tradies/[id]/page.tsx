@@ -7,6 +7,7 @@ import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { T } from "@/components/T";
 import { TradeLabel } from "@/components/CatalogLabel";
 import { JobPhotoGallery } from "@/components/JobPhotoGallery";
+import { WorkPhotoGallery } from "@/components/WorkPhotoGallery";
 import { ReportAccountForm } from "@/components/ReportAccountForm";
 import { ShareUberTradies } from "@/components/ShareUberTradies";
 import { sharedCurrencyRegion, tradeName } from "@/lib/constants";
@@ -14,7 +15,7 @@ import { credentialsForTrades, needsMedicalRegistration } from "@/lib/credential
 import { abrLookupUrl, officialRegisterLinks } from "@/lib/legal-identity";
 import { formatDate, moneyForRegion, rateRange, stars } from "@/lib/format";
 import { publicWebsiteHref } from "@/lib/photos";
-import { getTradieById, listReviewsForTradie, listTradiePhotos } from "@/lib/queries";
+import { getTradieById, listReviewsForTradie, listTradiePhotos, listTradieWorkPairs } from "@/lib/queries";
 import { pageMetadata, truncateDescription } from "@/lib/seo";
 import { cleanBusinessName } from "@/lib/validate";
 
@@ -47,6 +48,7 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
   if (!tradie) notFound();
   const reviews = await listReviewsForTradie(tradie.id);
   const photos = await listTradiePhotos(tradie.id);
+  const workPairs = await listTradieWorkPairs(tradie.id);
   const website = publicWebsiteHref(tradie.website_url);
   const rateRegion = sharedCurrencyRegion(tradie.regions);
   const requirements = credentialsForTrades(tradie.trades);
@@ -206,6 +208,7 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
           </div>
         </dl>
         <JobPhotoGallery photos={photos} />
+        <WorkPhotoGallery pairs={workPairs} />
         <div className="mt-6">
           <ShareUberTradies
             compact

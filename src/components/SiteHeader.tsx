@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AUTH_CHANGED_EVENT, DEMO_SWITCHED_EVENT } from "@/lib/auth-events";
 import { BrandMark } from "./BrandMark";
+import { SupportCallButton } from "./SupportCallButton";
 import { CurrencySelector } from "./CurrencySelector";
 import { DemoSwitcher } from "./DemoSwitcher";
 import { LanguageSelector } from "./LanguageSelector";
@@ -88,6 +89,7 @@ export function SiteHeader() {
             ))}
           </nav>
           <div className="flex min-w-0 flex-wrap items-center justify-end gap-1.5 sm:gap-2">
+            <SupportCallButton compact />
             <span className="header-locale-controls">
               <LanguageSelector />
               <CurrencySelector compact />

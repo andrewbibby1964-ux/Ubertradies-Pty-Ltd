@@ -270,4 +270,22 @@ export type Review = {
   comment: string;
   created_at: string;
   customer_name?: string;
+  reviewer_role?: "customer" | "tradie";
+  published_at?: string | null;
+};
+
+export type TradieWorkPhoto = {
+  id: string;
+  pair_id: string;
+  kind: "before" | "after";
+  content_type: string;
+};
+
+export type TradieWorkPair = {
+  id: string;
+  tradie_id: string;
+  caption: string;
+  status: "pending" | "approved" | "hidden";
+  created_at: string;
+  photos: TradieWorkPhoto[];
 };

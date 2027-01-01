@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { AUTH_CHANGED_EVENT, DEMO_SWITCHED_EVENT } from "@/lib/auth-events";
 import { OPERATOR } from "@/lib/entity";
 import { OfficialContacts } from "./OfficialContacts";
+import { SupportCallButton } from "./SupportCallButton";
 import { ShareUberTradies } from "./ShareUberTradies";
 import { useI18n } from "./I18nProvider";
 
@@ -104,6 +105,7 @@ export function SiteFooter() {
             <a href="mailto:support@ubertradies.org">support@ubertradies.org</a>
           </p>
           <p className="muted leading-6">{t("officialEmailNote")}</p>
+          <SupportCallButton />
           <OfficialContacts compact />
           <p className="muted leading-6">{t("licensingNotice")}</p>
           <p className="muted leading-6">{t("marketplaceDisclaimer")}</p>

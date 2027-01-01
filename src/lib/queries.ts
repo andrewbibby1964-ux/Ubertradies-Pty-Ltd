@@ -15,6 +15,8 @@ import type {
   TradieCard,
   TradiePhoto,
   TradieProfile,
+  TradieWorkPair,
+  TradieWorkPhoto,
 } from "./types";
 import { cleanBusinessName, isUuid } from "./validate";
 
@@ -22,6 +24,8 @@ const LIVE_REVIEW_FILTER = `
   cu.is_demo = false
   and j.is_sample = false
   and cu.email not ilike '%@ubertradies.example'
+  and r.published_at is not null
+  and r.reviewer_role = 'customer'
 `;
 
 const LIVE_RATING_AVG = `coalesce((
@@ -363,6 +367,100 @@ export async function countTradiePhotos(tradieId: string): Promise<number> {
   return Number(row?.n ?? 0);
 }
 
+export async function listTradieWorkPairs(tradieId: string, approvedOnly = true): Promise<TradieWorkPair[]> {
+  if (!isUuid(tradieId)) return [];
+  const pairs = await sql<Omit<TradieWorkPair, "photos">>(
+    `select id, tradie_id, caption, status, created_at::text as created_at
+     from tradie_work_pairs
+     where tradie_id = $1
+       ${approvedOnly ? "and status = 'approved'" : ""}
+     order by created_at desc`,
+    [tradieId],
+  );
+  if (pairs.length === 0) return [];
+  const photos = await sql<TradieWorkPhoto>(
+    `select id, pair_id, kind, content_type
+     from tradie_work_photos
+     where pair_id = any($1::uuid[])
+     order by kind desc`,
+    [pairs.map((pair) => pair.id)],
+  );
+  return pairs.map((pair) => ({
+    ...pair,
+    photos: photos.filter((photo) => photo.pair_id === pair.id),
+  }));
+}
+
+export async function listRecentApprovedWorkPairs(limit = 8): Promise<
+  Array<TradieWorkPair & { business_name: string }>
+> {
+  const pairs = await sql<Omit<TradieWorkPair, "photos"> & { business_name: string }>(
+    `select w.id, w.tradie_id, w.caption, w.status, w.created_at::text as created_at, p.business_name
+     from tradie_work_pairs w
+     join tradie_profiles p on p.id = w.tradie_id
+     join users u on u.id = p.user_id
+     where w.status = 'approved'
+       and p.listing_status = 'active'
+       and p.is_sample = false
+       and u.is_demo = false
+       and u.email not ilike '%@ubertradies.example'
+     order by w.created_at desc
+     limit $1`,
+    [limit],
+  );
+  if (pairs.length === 0) return [];
+  const photos = await sql<TradieWorkPhoto>(
+    `select id, pair_id, kind, content_type
+     from tradie_work_photos
+     where pair_id = any($1::uuid[])`,
+    [pairs.map((pair) => pair.id)],
+  );
+  return pairs.map((pair) => ({
+    ...pair,
+    photos: photos.filter((photo) => photo.pair_id === pair.id),
+  }));
+}
+
+export async function getWorkPhotoFile(
+  photoId: string,
+): Promise<{ content_type: string; image_bytes: Uint8Array; listing_status: string; pair_status: string } | null> {
+  if (!isUuid(photoId)) return null;
+  const row = await sqlOne<{
+    content_type: string;
+    image_bytes: Uint8Array | Buffer;
+    listing_status: string;
+    pair_status: string;
+  }>(
+    `select ph.content_type, ph.image_bytes, p.listing_status, w.status as pair_status
+     from tradie_work_photos ph
+     join tradie_work_pairs w on w.id = ph.pair_id
+     join tradie_profiles p on p.id = w.tradie_id
+     join users u on u.id = p.user_id
+     where ph.id = $1
+       and p.is_sample = false
+       and u.is_demo = false
+       and u.email not ilike '%@ubertradies.example'`,
+    [photoId],
+  );
+  if (!row) return null;
+  const bytes = row.image_bytes instanceof Uint8Array ? row.image_bytes : new Uint8Array(row.image_bytes);
+  return {
+    content_type: row.content_type,
+    image_bytes: bytes,
+    listing_status: row.listing_status,
+    pair_status: row.pair_status,
+  };
+}
+
+export async function countTradieWorkPairs(tradieId: string): Promise<number> {
+  if (!isUuid(tradieId)) return 0;
+  const row = await sqlOne<{ n: string }>(
+    "select count(*)::text as n from tradie_work_pairs where tradie_id = $1",
+    [tradieId],
+  );
+  return Number(row?.n ?? 0);
+}
+
 export async function getTradieByUserId(userId: string): Promise<TradieProfile | null> {
   if (!isUuid(userId)) return null;
   const row = await sqlOne<{ id: string }>("select id from tradie_profiles where user_id = $1", [userId]);
@@ -585,24 +683,63 @@ export async function listMessages(jobId: string, tradieUserId: string): Promise
 
 export async function getReviewForJob(jobId: string): Promise<Review | null> {
   return sqlOne<Review>(
-    `select r.*, u.name as customer_name from reviews r join users u on u.id = r.customer_id where r.job_id = $1`,
+    `select r.*, u.name as customer_name
+     from reviews r
+     join users u on u.id = r.customer_id
+     where r.job_id = $1 and r.reviewer_role = 'customer'`,
+    [jobId],
+  );
+}
+
+export async function listReviewsForJob(jobId: string): Promise<Review[]> {
+  return sql<Review>(
+    `select r.*, u.name as customer_name
+     from reviews r
+     join users u on u.id = r.customer_id
+     where r.job_id = $1
+     order by r.created_at asc`,
     [jobId],
   );
 }
 
 export async function listReviewsForTradie(tradieId: string): Promise<Review[]> {
+  const { publishAllDueReviews } = await import("./review-publish");
+  await publishAllDueReviews();
   return sql<Review>(
     `select r.*, u.name as customer_name
      from reviews r
      join users u on u.id = r.customer_id
      join jobs j on j.id = r.job_id
      where r.tradie_id = $1
+       and r.reviewer_role = 'customer'
+       and r.published_at is not null
        and u.is_demo = false
        and j.is_sample = false
        and u.email not ilike '%@ubertradies.example'
      order by r.created_at desc
      limit 20`,
     [tradieId],
+  );
+}
+
+export async function listPublishedCustomerRatings(customerId: string): Promise<Review[]> {
+  if (!isUuid(customerId)) return [];
+  const { publishAllDueReviews } = await import("./review-publish");
+  await publishAllDueReviews();
+  return sql<Review>(
+    `select r.*, p.business_name as customer_name
+     from reviews r
+     join tradie_profiles p on p.id = r.tradie_id
+     join users u on u.id = r.customer_id
+     join jobs j on j.id = r.job_id
+     where r.customer_id = $1
+       and r.reviewer_role = 'tradie'
+       and r.published_at is not null
+       and u.is_demo = false
+       and j.is_sample = false
+     order by r.published_at desc
+     limit 20`,
+    [customerId],
   );
 }
 

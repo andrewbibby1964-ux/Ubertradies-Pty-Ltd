@@ -6,7 +6,7 @@ import { T } from "@/components/T";
 import { getCurrentUser } from "@/lib/auth";
 import { pageMetadata } from "@/lib/seo";
 import { publicWebsiteHref } from "@/lib/photos";
-import { canViewClient, getClientProfile, getTradieByUserId } from "@/lib/queries";
+import { canViewClient, getClientProfile, getTradieByUserId, listPublishedCustomerRatings } from "@/lib/queries";
 import { isUuid } from "@/lib/validate";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
@@ -29,6 +29,7 @@ export default async function ClientInformationPage({ params }: { params: Promis
   const client = await getClientProfile(id);
   if (!client) notFound();
   const website = publicWebsiteHref(client.website_url);
+  const ratings = user.role === "tradie" || user.role === "admin" ? await listPublishedCustomerRatings(client.id) : [];
 
   return (
     <div className="shell py-10 max-w-3xl">
@@ -51,6 +52,22 @@ export default async function ClientInformationPage({ params }: { params: Promis
               {website}
             </a>
           </p>
+        ) : null}
+        {ratings.length > 0 ? (
+          <section className="mt-6">
+            <h2 className="text-2xl">Customer ratings</h2>
+            <p className="muted text-sm mt-1">Visible to tradies after both reviews publish. Not shown on public pages.</p>
+            <div className="mt-3 grid gap-3">
+              {ratings.map((review) => (
+                <div key={review.id} className="border border-[var(--line)] rounded-xl p-3">
+                  <p className="font-semibold">
+                    {review.rating} ★ · {review.customer_name}
+                  </p>
+                  <p className="muted text-sm mt-1">{review.comment}</p>
+                </div>
+              ))}
+            </div>
+          </section>
         ) : null}
         <h2 className="text-2xl mt-6">About</h2>
         <p className="mt-3 leading-7">{client.bio || "This client has not added a bio yet."}</p>
