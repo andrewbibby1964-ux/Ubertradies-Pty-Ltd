@@ -90,6 +90,19 @@ export default function TradieProfilePage() {
         setSelectedTrades(nextTrade ? [...new Set([...existingTrades, nextTrade])] : existingTrades);
         setWebsiteNa(isNotApplicable(payload.profile?.website_url));
         setWebsiteUrl(isNotApplicable(payload.profile?.website_url) ? "" : payload.profile?.website_url || "");
+        try {
+          const rawDraft = sessionStorage.getItem("ut_listing_draft");
+          if (rawDraft && payload.profile && !payload.profile.bio) {
+            const draft = JSON.parse(rawDraft) as { about?: string; services?: string };
+            const bio = [draft.about, draft.services].filter(Boolean).join(" ");
+            if (bio) setProfile({ ...payload.profile, bio });
+            else setProfile(payload.profile);
+          } else {
+            setProfile(payload.profile);
+          }
+        } catch {
+          setProfile(payload.profile);
+        }
         setReady(true);
       });
   }, [router]);

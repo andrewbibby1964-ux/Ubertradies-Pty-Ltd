@@ -76,7 +76,15 @@ export const moreEn = {
   switchCustomerForDraft: "Switch to a customer account to post this draft.",
   couldNotAnswer: "Could not answer",
   secretaryLead:
-    "{name} is the Uber Tradies AI secretary. {pronoun} answers from the trading rules and can draft a job from what you type. {name} is not a person and not legal advice. Administration phone {phone}. {name} does not post jobs, contact tradies, or take payments.",
+    "{name} is the Uber Tradies AI assistant. {name} is an AI, not a person, and not legal advice. It can draft a job or a provider listing and answer from the site pages. Administration phone {phone}. {name} does not post jobs, register people, contact providers, or take payments.",
+  secretaryChatLog: "Conversation with Dennis Cue",
+  secretaryChatEmpty: "Ask a question, describe a job, or ask for help writing a provider listing.",
+  secretaryChatInput: "Message",
+  secretaryYou: "You",
+  secretaryListen: "Listen",
+  secretaryMicStart: "Dictate",
+  secretaryMicStop: "Stop dictation",
+  openDraftOnRegisterForm: "Open this draft on the registration form",
   secretaryEmailLead:
     "Send a message for {name} using the form below. Official operator emails are listed on the Contact page. You can ask for her or him.",
   secretaryCallLead: "Call Administration on {phone}.",

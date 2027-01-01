@@ -1485,6 +1485,56 @@ body.has-privacy-notice .support-call-fab {
   transform: translate(-50%, -70%);
 }
 
+.secretary-chat {
+  padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+}
+
+.secretary-log {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem;
+  max-height: none;
+  overflow: visible;
+}
+
+.secretary-bubble {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 0.85rem 1rem;
+  background: white;
+}
+
+.secretary-bubble.is-user {
+  background: var(--sand);
+  margin-left: 1.25rem;
+}
+
+.secretary-bubble.is-assistant {
+  margin-right: 1.25rem;
+}
+
+.secretary-role {
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.secretary-composer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding-right: 4.75rem;
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 639px) {
+  .secretary-bubble.is-user,
+  .secretary-bubble.is-assistant {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
 @media (min-width: 640px) {
   .brand-lockup-home {
     padding-top: 1.05rem;

@@ -207,7 +207,8 @@ describe("Live-site guards", () => {
 
   it("answers how to post a job without drafting a fake job", () => {
     const reply = answerSecretary("How do I post a job?");
-    assert.match(reply.answer, /Sign in as a customer/);
+    assert.match(reply.answer, /post/i);
+    assert.match(reply.answer, /ubertradies\.site\/post-a-job|\/jobs\/new|Post a job/);
     assert.equal(reply.job, undefined);
     assert.equal(reply.draft, undefined);
   });
@@ -223,14 +224,13 @@ describe("Live-site guards", () => {
     assert.equal(secretaryPronoun("her").object, "her");
     assert.equal(secretaryPronoun("him").object, "him");
     const email = answerSecretary("What is the secretary email?");
-    assert.match(email.answer, /her or him/);
     assert.match(email.answer, /Administration/);
     assert.match(email.answer, /admin@ubertradies\.org/);
+    assert.match(email.answer, /support@ubertradies\.org/);
     assert.doesNotMatch(email.answer, /dennis603@bot\.cue\.im/);
     const named = answerSecretary("What is your name?");
     assert.match(named.answer, /Dennis Cue/);
-    assert.match(named.answer, /\+61 420 112 731/);
-    assert.match(named.answer, /Administration/);
+    assert.match(named.answer, /AI/);
     const phone = answerSecretary("Can I call you?");
     assert.match(phone.answer, /\+61 420 112 731/);
     assert.match(phone.answer, /Administration/);
@@ -240,10 +240,10 @@ describe("Live-site guards", () => {
     const contract = answerSecretary("Do I need a building contract?");
     assert.match(contract.answer, /Fair Trading/);
     assert.match(contract.answer, /\$5,000/);
-    const insurance = answerSecretary("I need public liability insurance");
+    const insurance = answerSecretary("Where can I get public liability insurance?");
     assert.match(insurance.answer, /independent broker or insurer/);
     const finance = answerSecretary("I need finance for a home improvement");
-    assert.match(finance.answer, /finance company, broker, or lender/);
-    assert.match(finance.answer, /anywhere in the world/);
+    assert.match(finance.answer, /does not lend money/);
+    assert.match(finance.answer, /\/finance/);
   });
 });

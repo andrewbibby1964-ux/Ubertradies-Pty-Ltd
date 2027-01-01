@@ -38,6 +38,7 @@ type JobDraft = {
   workMode?: string;
   description?: string;
   urgency?: string;
+  budget?: string;
   quoteInclude?: QuoteIncludeKey[];
 };
 
@@ -154,6 +155,10 @@ function NewJobForm() {
       }
       if (parsed.title) setJobTitle(parsed.title);
       if (parsed.trade && !isTradeSlug(requestedTrade) && !requestedSpecialty) setTrade(parsed.trade);
+      if (parsed.budget && parsed.budget !== "Not provided") {
+        const amount = parsed.budget.replace(/[^\d.]/g, "");
+        if (amount) setBudgetMax(amount);
+      }
       if (Array.isArray(parsed.quoteInclude) && parsed.quoteInclude.length) {
         setQuoteInclude(QUOTE_INCLUDE_KEYS.filter((key) => parsed.quoteInclude?.includes(key)));
       }
