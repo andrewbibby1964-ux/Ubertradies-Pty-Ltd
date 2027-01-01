@@ -58,14 +58,44 @@ function pageAnswer(page: SitePageName, lead: string, extraLinks: { href: string
   };
 }
 
+function safeUserTurns(history: ChatTurn[]): string[] {
+  return history
+    .filter((turn) => turn.role === "user" && !containsSecretRequestOrShare(turn.text))
+    .map((turn) => turn.text);
+}
+
 function combinedUserText(question: string, history: ChatTurn[]): string {
-  const prior = history.filter((turn) => turn.role === "user").map((turn) => turn.text);
-  return [...prior, question].join("\n");
+  return [...safeUserTurns(history), question].join("\n");
+}
+
+function isNewTopic(text: string): boolean {
+  return (
+    isEmergency(text) ||
+    isDispute(text) ||
+    isCostEstimateRequest(text) ||
+    isPriceQuestion(text) ||
+    isBadgeQuestion(text) ||
+    isUponQuestion(text) ||
+    isHowToQuestion(text) ||
+    /\b(privacy|your name|who are you|what is ubertradies)\b/i.test(text)
+  );
+}
+
+function isDraftDetailFollowUp(question: string): boolean {
+  return /\b(budget|timing|this week|next week|tomorrow|today|tonight|urgent|asap|before\s+[a-z]+)\b/i.test(question);
 }
 
 function conversationText(question: string, history: ChatTurn[]): string {
   const lastAssistant = [...history].reverse().find((turn) => turn.role === "assistant");
-  if (lastAssistant && /(still need|which trade|which suburb|Do you need work done)/i.test(lastAssistant.text)) {
+  const prior = safeUserTurns(history).join("\n");
+  const answeringClarification = Boolean(
+    lastAssistant && /(still need|which trade|which suburb|Do you need work done)/i.test(lastAssistant.text),
+  );
+  const continuingDraft =
+    !isNewTopic(question) &&
+    isDraftDetailFollowUp(question) &&
+    (looksLikeJobRequest(prior) || looksLikeProviderListing(prior) || Boolean(draftJob(prior)?.trade));
+  if (answeringClarification || continuingDraft) {
     return combinedUserText(question, history);
   }
   return question;

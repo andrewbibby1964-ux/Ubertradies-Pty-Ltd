@@ -207,7 +207,7 @@ export function draftJob(question: string): JobDraft | null {
   const where = place?.suburb || "the confirmed suburb";
   const title = redactDraftText(`${trade ? tradeName(trade) : "Trade"} job in ${where}`).slice(0, 120);
   const description = redactDraftText(jobDescription(cleaned));
-  const budgetMatch = cleaned.match(/\bbudget(?:\s+of)?\s+\$?\s*([\d,]+)/i);
+  const budgetMatch = cleaned.match(/\bbudget\b[^0-9$]{0,16}\$?\s*([\d,]+)/i);
 
   return {
     title: title || "Job draft",

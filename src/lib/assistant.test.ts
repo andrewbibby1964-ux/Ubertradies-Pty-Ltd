@@ -146,4 +146,39 @@ describe("Dennis Cue assistant", () => {
     assert.match(reply.answer, /do not share passwords/i);
     assert.doesNotMatch(reply.answer, /hunter2|4111111111111111/);
   });
+
+  it("does not copy a rejected secret into a later job draft", () => {
+    const secret = answerSecretary("My password is hunter2");
+    const clarify = answerSecretary("I need a plumber", [
+      { role: "user", text: "My password is hunter2" },
+      { role: "assistant", text: secret.answer },
+    ]);
+    const reply = answerSecretary("Bondi", [
+      { role: "user", text: "My password is hunter2" },
+      { role: "assistant", text: secret.answer },
+      { role: "user", text: "I need a plumber" },
+      { role: "assistant", text: clarify.answer },
+    ]);
+    assert.ok(reply.job);
+    assert.match(reply.draft ?? "", /Bondi/);
+    assert.doesNotMatch(`${reply.answer}\n${reply.draft ?? ""}\n${reply.job?.description ?? ""}`, /hunter2|password/i);
+  });
+
+  it("keeps the earlier job when a follow-up adds budget or timing", () => {
+    const first = answerSecretary("My deck is rotting and I need someone in Gosford to fix it");
+    const budget = answerSecretary("My budget is $800", [
+      { role: "user", text: "My deck is rotting and I need someone in Gosford to fix it" },
+      { role: "assistant", text: first.answer },
+    ]);
+    assert.ok(budget.job);
+    assert.match(budget.draft ?? "", /Gosford/);
+    assert.match(budget.draft ?? "", /\$800|800/);
+    const timing = answerSecretary("I need it this week", [
+      { role: "user", text: "My deck is rotting and I need someone in Gosford to fix it" },
+      { role: "assistant", text: first.answer },
+    ]);
+    assert.ok(timing.job);
+    assert.match(timing.draft ?? "", /Gosford/);
+    assert.match(timing.draft ?? "", /this week/i);
+  });
 });
