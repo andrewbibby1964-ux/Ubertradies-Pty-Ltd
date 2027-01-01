@@ -1,13 +1,20 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, type ReactNode, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { BeforeAfterPhotoManager } from "@/components/BeforeAfterPhotoManager";
 import { JobPhotoManager } from "@/components/JobPhotoManager";
 import { TradieBadgePanel } from "@/components/TradieBadgePanel";
 import { ACTIVE_REGIONS, AVAILABILITY, CATEGORY_GROUPS, TRADES } from "@/lib/constants";
-import { credentialsForTrades, isNotApplicable, NOT_APPLICABLE } from "@/lib/credentials";
+import {
+  type CredentialField,
+  credentialsForTrades,
+  credentialSupplied,
+  isNotApplicable,
+  NOT_APPLICABLE,
+  ownRegistrationNumber,
+} from "@/lib/credentials";
 import { COUNTRIES, SPECIAL_LOCATIONS, WORK_MODES } from "@/lib/geo";
 import { LOCALES } from "@/lib/i18n/locales";
 import { TRADE_KEYS } from "@/lib/i18n/catalog";
@@ -532,29 +539,62 @@ export default function TradieProfilePage() {
 function CredentialFields({ profile, trades }: { profile: TradieProfile | null; trades: string[] }) {
   const requirements = credentialsForTrades(trades);
   const needed = new Set(requirements.map((item) => item.field));
-  // Only the details the chosen trades need are shown. Hidden inputs keep anything saved earlier.
+  // A section shows when the chosen trades need it, or when it holds saved details that may need renewing or removing.
+  // Hidden sections stay mounted, so switching trades never loses what was typed or saved.
+  const show = (field: CredentialField, ...saved: (string | null | undefined)[]) =>
+    needed.has(field) || credentialSupplied(...saved);
   const showTradeLicence = needed.has("licence");
-  const showLicence = showTradeLicence || needed.has("professionalRegistration");
-  const showPublicLiability = needed.has("publicLiability");
-  const showHbcf = needed.has("hbcf");
-  const showQualification = needed.has("qualification");
-  const showMedical = needed.has("medicalRegistration");
-  const showMedicare = needed.has("medicareProvider");
-  const showNdis = needed.has("ndisScreening");
-  const showWwcc = needed.has("wwcc");
-  const showPolice = needed.has("policeCheck");
-  const showIndemnity = needed.has("professionalIndemnity");
-  const showWhiteCard = needed.has("whiteCard");
-  const showArc = needed.has("arcLicence");
-  const showPractising = needed.has("practisingCertificate");
-  const showTpb = needed.has("tpbRegistration");
-  const showAfsl = needed.has("afsl");
-  const showCredit = needed.has("creditLicence");
-  const showRto = needed.has("rtoNumber");
-  const showTrainerCredential = needed.has("trainerCredential");
-  const showTrainingScope = needed.has("trainingScope");
-  const showFood = needed.has("foodRegistration");
-  const showWorkersComp = needed.has("workersComp");
+  const showLicence =
+    needed.has("professionalRegistration") || show("licence", profile?.licence_type, profile?.licence_number);
+  const needsMedical = needed.has("medicalRegistration");
+  const registrationNumber = ownRegistrationNumber(profile);
+  const showRegistration = show(
+    "medicalRegistration",
+    profile?.registration_body,
+    profile?.registration_profession,
+    registrationNumber,
+    profile?.registration_expiry,
+  );
+  const showPublicLiability = show(
+    "publicLiability",
+    profile?.public_liability_insurer,
+    profile?.public_liability_policy,
+    profile?.public_liability_expiry,
+    profile?.insurance_provider,
+    profile?.insurance_policy,
+    profile?.insurance_expiry,
+  );
+  const showHbcf = show("hbcf", profile?.hbcf_provider, profile?.hbcf_policy);
+  const showQualification = show(
+    "qualification",
+    profile?.qualification_name,
+    profile?.qualification_institution,
+    profile?.qualification_number,
+  );
+  const showMedicare = show("medicareProvider", profile?.medicare_provider_number);
+  const showNdis = show("ndisScreening", profile?.ndis_screening_number, profile?.ndis_screening_expiry);
+  const showWwcc = show("wwcc", profile?.wwcc_number, profile?.wwcc_expiry);
+  const showPolice = show("policeCheck", profile?.police_check_reference);
+  const showIndemnity = show(
+    "professionalIndemnity",
+    profile?.professional_indemnity_insurer,
+    profile?.professional_indemnity_policy,
+  );
+  const showWhiteCard = show("whiteCard", profile?.white_card_number);
+  const showArc = show("arcLicence", profile?.arc_licence_number);
+  const showPractising = show("practisingCertificate", profile?.practising_certificate_number);
+  const showTpb = show("tpbRegistration", profile?.tpb_registration_number);
+  const showAfsl = show("afsl", profile?.afsl_number);
+  const showCredit = show("creditLicence", profile?.credit_licence_number);
+  const showRto = show("rtoNumber", profile?.rto_number);
+  const showTrainerCredential = show(
+    "trainerCredential",
+    profile?.trainer_credential_name,
+    profile?.trainer_credential_number,
+  );
+  const showTrainingScope = show("trainingScope", profile?.training_scope);
+  const showFood = show("foodRegistration", profile?.food_registration_number);
+  const showWorkersComp = show("workersComp", profile?.workers_comp_insurer, profile?.workers_comp_policy);
 
   return (
     <section className="grid gap-4">
@@ -583,8 +623,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
         <input className="input" name="abn" defaultValue={profile?.abn || ""} />
       </label>
       <NaToggle names={["abn"]} active={isNotApplicable(profile?.abn)} />
-      {showLicence ? (
-        <>
+      <CredentialSection show={showLicence}>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="field">
             <span>
@@ -612,14 +651,8 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
           </label>
         </div>
         <NaToggle names={["licenceType", "licenceNumber"]} active={isNotApplicable(profile?.licence_number)} />
-        </>
-      ) : (
-        <>
-          <input type="hidden" name="licenceType" value={profile?.licence_type || ""} />
-          <input type="hidden" name="licenceNumber" value={profile?.licence_number || ""} />
-        </>
-      )}
-      {showPublicLiability ? (
+      </CredentialSection>
+      <CredentialSection show={showPublicLiability}>
         <fieldset className="grid gap-3">
           <legend className="label mb-2">Public and products liability</legend>
           <div className="grid gap-3 sm:grid-cols-3">
@@ -654,26 +687,8 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
             active={isNotApplicable(profile?.public_liability_insurer || profile?.insurance_provider)}
           />
         </fieldset>
-      ) : (
-        <>
-          <input
-            type="hidden"
-            name="publicLiabilityInsurer"
-            value={profile?.public_liability_insurer || profile?.insurance_provider || ""}
-          />
-          <input
-            type="hidden"
-            name="publicLiabilityPolicy"
-            value={profile?.public_liability_policy || profile?.insurance_policy || ""}
-          />
-          <input
-            type="hidden"
-            name="publicLiabilityExpiry"
-            value={profile?.public_liability_expiry || profile?.insurance_expiry || ""}
-          />
-        </>
-      )}
-      {showHbcf ? (
+      </CredentialSection>
+      <CredentialSection show={showHbcf}>
         <fieldset className="grid gap-3">
           <legend className="label mb-2">HBCF for residential jobs over $20,000</legend>
           <p className="muted text-sm leading-6">
@@ -693,18 +708,14 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
           </div>
           <NaToggle names={["hbcfProvider", "hbcfPolicy"]} active={isNotApplicable(profile?.hbcf_provider)} />
         </fieldset>
-      ) : (
-        <>
-          <input type="hidden" name="hbcfProvider" value={profile?.hbcf_provider || ""} />
-          <input type="hidden" name="hbcfPolicy" value={profile?.hbcf_policy || ""} />
-        </>
-      )}
-      {showMedical ? (
+      </CredentialSection>
+      <CredentialSection show={showRegistration}>
         <fieldset className="grid gap-3">
-          <legend className="label mb-2">Medical registration</legend>
+          <legend className="label mb-2">{needsMedical ? "Medical registration" : "Professional registration"}</legend>
           <p className="muted text-sm leading-6">
-            List the Ahpra or local medical registration body, profession, and registration number. Clients should
-            cross-check the official register before care starts.
+            {needsMedical
+              ? "List the Ahpra or local medical registration body, profession, and registration number. Clients should cross-check the official register before care starts."
+              : "These are the registration details you saved earlier. Update them, or clear any that no longer apply."}
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="field">
@@ -712,7 +723,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               <input
                 className="input"
                 name="registrationBody"
-                placeholder="Ahpra or local medical register"
+                placeholder={needsMedical ? "Ahpra or local medical register" : undefined}
                 defaultValue={profile?.registration_body || ""}
               />
             </label>
@@ -721,7 +732,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               <input
                 className="input"
                 name="registrationProfession"
-                placeholder="Registered nurse, medical practitioner, physiotherapist"
+                placeholder={needsMedical ? "Registered nurse, medical practitioner, physiotherapist" : undefined}
                 defaultValue={profile?.registration_profession || ""}
               />
             </label>
@@ -730,7 +741,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               <input
                 className="input"
                 name="registrationNumber"
-                defaultValue={profile?.registration_number || ""}
+                defaultValue={registrationNumber}
               />
             </label>
             <label className="field">
@@ -748,15 +759,8 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
             active={isNotApplicable(profile?.registration_number)}
           />
         </fieldset>
-      ) : (
-        <>
-          <input type="hidden" name="registrationBody" value={profile?.registration_body || ""} />
-          <input type="hidden" name="registrationProfession" value={profile?.registration_profession || ""} />
-          <input type="hidden" name="registrationNumber" value={profile?.registration_number || ""} />
-          <input type="hidden" name="registrationExpiry" value={profile?.registration_expiry || ""} />
-        </>
-      )}
-      {showMedicare ? (
+      </CredentialSection>
+      <CredentialSection show={showMedicare}>
         <label className="field">
           <span>Medicare provider number</span>
           <input
@@ -766,10 +770,8 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
           />
           <NaToggle names={["medicareProviderNumber"]} active={isNotApplicable(profile?.medicare_provider_number)} />
         </label>
-      ) : (
-        <input type="hidden" name="medicareProviderNumber" value={profile?.medicare_provider_number || ""} />
-      )}
-      {showQualification ? (
+      </CredentialSection>
+      <CredentialSection show={showQualification}>
         <fieldset className="grid gap-3">
           <legend className="label mb-2">Qualification</legend>
           <div className="grid gap-3 sm:grid-cols-3">
@@ -803,14 +805,8 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
             active={isNotApplicable(profile?.qualification_number)}
           />
         </fieldset>
-      ) : (
-        <>
-          <input type="hidden" name="qualificationName" value={profile?.qualification_name || ""} />
-          <input type="hidden" name="qualificationInstitution" value={profile?.qualification_institution || ""} />
-          <input type="hidden" name="qualificationNumber" value={profile?.qualification_number || ""} />
-        </>
-      )}
-      {showNdis ? (
+      </CredentialSection>
+      <CredentialSection show={showNdis}>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="field">
             <span>NDIS Worker Screening Check number</span>
@@ -827,13 +823,8 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
             />
           </label>
         </div>
-      ) : (
-        <>
-          <input type="hidden" name="ndisScreeningNumber" value={profile?.ndis_screening_number || ""} />
-          <input type="hidden" name="ndisScreeningExpiry" value={profile?.ndis_screening_expiry || ""} />
-        </>
-      )}
-      {showWwcc ? (
+      </CredentialSection>
+      <CredentialSection show={showWwcc}>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="field">
             <span>Working With Children Check number</span>
@@ -845,40 +836,29 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
             <input className="input" name="wwccExpiry" type="date" defaultValue={profile?.wwcc_expiry || ""} />
           </label>
         </div>
-      ) : (
-        <>
-          <input type="hidden" name="wwccNumber" value={profile?.wwcc_number || ""} />
-          <input type="hidden" name="wwccExpiry" value={profile?.wwcc_expiry || ""} />
-        </>
-      )}
-      {showPolice ? (
+      </CredentialSection>
+      <CredentialSection show={showPolice}>
         <label className="field">
           <span>National Police Check reference</span>
           <input className="input" name="policeCheckReference" defaultValue={profile?.police_check_reference || ""} />
           <NaToggle names={["policeCheckReference"]} active={isNotApplicable(profile?.police_check_reference)} />
         </label>
-      ) : (
-        <input type="hidden" name="policeCheckReference" value={profile?.police_check_reference || ""} />
-      )}
-      {showWhiteCard ? (
+      </CredentialSection>
+      <CredentialSection show={showWhiteCard}>
         <label className="field">
           <span>White card number</span>
           <input className="input" name="whiteCardNumber" defaultValue={profile?.white_card_number || ""} />
           <NaToggle names={["whiteCardNumber"]} active={isNotApplicable(profile?.white_card_number)} />
         </label>
-      ) : (
-        <input type="hidden" name="whiteCardNumber" value={profile?.white_card_number || ""} />
-      )}
-      {showArc ? (
+      </CredentialSection>
+      <CredentialSection show={showArc}>
         <label className="field">
           <span>ARC refrigerant handling licence number</span>
           <input className="input" name="arcLicenceNumber" defaultValue={profile?.arc_licence_number || ""} />
           <NaToggle names={["arcLicenceNumber"]} active={isNotApplicable(profile?.arc_licence_number)} />
         </label>
-      ) : (
-        <input type="hidden" name="arcLicenceNumber" value={profile?.arc_licence_number || ""} />
-      )}
-      {showPractising ? (
+      </CredentialSection>
+      <CredentialSection show={showPractising}>
         <label className="field">
           <span>Practising certificate number</span>
           <input
@@ -888,37 +868,29 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
           />
           <NaToggle names={["practisingCertificateNumber"]} active={isNotApplicable(profile?.practising_certificate_number)} />
         </label>
-      ) : (
-        <input type="hidden" name="practisingCertificateNumber" value={profile?.practising_certificate_number || ""} />
-      )}
-      {showTpb ? (
+      </CredentialSection>
+      <CredentialSection show={showTpb}>
         <label className="field">
           <span>Tax Practitioners Board registration number</span>
           <input className="input" name="tpbRegistrationNumber" defaultValue={profile?.tpb_registration_number || ""} />
           <NaToggle names={["tpbRegistrationNumber"]} active={isNotApplicable(profile?.tpb_registration_number)} />
         </label>
-      ) : (
-        <input type="hidden" name="tpbRegistrationNumber" value={profile?.tpb_registration_number || ""} />
-      )}
-      {showAfsl ? (
+      </CredentialSection>
+      <CredentialSection show={showAfsl}>
         <label className="field">
           <span>AFSL, authorised representative, or local insurance licence number</span>
           <input className="input" name="afslNumber" defaultValue={profile?.afsl_number || ""} />
           <NaToggle names={["afslNumber"]} active={isNotApplicable(profile?.afsl_number)} />
         </label>
-      ) : (
-        <input type="hidden" name="afslNumber" value={profile?.afsl_number || ""} />
-      )}
-      {showCredit ? (
+      </CredentialSection>
+      <CredentialSection show={showCredit}>
         <label className="field">
           <span>Credit licence, credit representative, or local finance licence number</span>
           <input className="input" name="creditLicenceNumber" defaultValue={profile?.credit_licence_number || ""} />
           <NaToggle names={["creditLicenceNumber"]} active={isNotApplicable(profile?.credit_licence_number)} />
         </label>
-      ) : (
-        <input type="hidden" name="creditLicenceNumber" value={profile?.credit_licence_number || ""} />
-      )}
-      {showRto ? (
+      </CredentialSection>
+      <CredentialSection show={showRto}>
         <label className="field">
           <span>
             RTO or training provider number
@@ -930,10 +902,8 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
           />
           <NaToggle names={["rtoNumber"]} active={isNotApplicable(profile?.rto_number)} />
         </label>
-      ) : (
-        <input type="hidden" name="rtoNumber" value={profile?.rto_number || ""} />
-      )}
-      {showTrainerCredential ? (
+      </CredentialSection>
+      <CredentialSection show={showTrainerCredential}>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="field">
             <span>Trainer and assessor credential</span>
@@ -957,13 +927,8 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
             active={isNotApplicable(profile?.trainer_credential_number)}
           />
         </div>
-      ) : (
-        <>
-          <input type="hidden" name="trainerCredentialName" value={profile?.trainer_credential_name || ""} />
-          <input type="hidden" name="trainerCredentialNumber" value={profile?.trainer_credential_number || ""} />
-        </>
-      )}
-      {showTrainingScope ? (
+      </CredentialSection>
+      <CredentialSection show={showTrainingScope}>
         <label className="field">
           <span>Training scope or units delivered</span>
           <textarea
@@ -973,10 +938,8 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
           />
           <NaToggle names={["trainingScope"]} active={isNotApplicable(profile?.training_scope)} />
         </label>
-      ) : (
-        <input type="hidden" name="trainingScope" value={profile?.training_scope || ""} />
-      )}
-      {showFood ? (
+      </CredentialSection>
+      <CredentialSection show={showFood}>
         <label className="field">
           <span>Food business registration or notification number</span>
           <input
@@ -986,10 +949,8 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
           />
           <NaToggle names={["foodRegistrationNumber"]} active={isNotApplicable(profile?.food_registration_number)} />
         </label>
-      ) : (
-        <input type="hidden" name="foodRegistrationNumber" value={profile?.food_registration_number || ""} />
-      )}
-      {showWorkersComp ? (
+      </CredentialSection>
+      <CredentialSection show={showWorkersComp}>
         <fieldset className="grid gap-3">
           <legend className="label mb-2">Workers compensation (if you employ workers)</legend>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -1004,13 +965,8 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
           </div>
           <NaToggle names={["workersCompInsurer", "workersCompPolicy"]} active={isNotApplicable(profile?.workers_comp_policy)} />
         </fieldset>
-      ) : (
-        <>
-          <input type="hidden" name="workersCompInsurer" value={profile?.workers_comp_insurer || ""} />
-          <input type="hidden" name="workersCompPolicy" value={profile?.workers_comp_policy || ""} />
-        </>
-      )}
-      {showIndemnity ? (
+      </CredentialSection>
+      <CredentialSection show={showIndemnity}>
         <fieldset className="grid gap-3">
           <legend className="label mb-2">Professional indemnity</legend>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -1036,17 +992,16 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
             active={isNotApplicable(profile?.professional_indemnity_policy)}
           />
         </fieldset>
-      ) : (
-        <>
-          <input
-            type="hidden"
-            name="professionalIndemnityInsurer"
-            value={profile?.professional_indemnity_insurer || ""}
-          />
-          <input type="hidden" name="professionalIndemnityPolicy" value={profile?.professional_indemnity_policy || ""} />
-        </>
-      )}
+      </CredentialSection>
     </section>
+  );
+}
+
+function CredentialSection({ show, children }: { show: boolean; children: ReactNode }) {
+  return (
+    <div className="grid gap-4" hidden={!show}>
+      {children}
+    </div>
   );
 }
 

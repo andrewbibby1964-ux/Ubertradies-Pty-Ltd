@@ -3,10 +3,12 @@ import { describe, it } from "node:test";
 import { TRADES } from "./constants.ts";
 import {
   credentialsForTrades,
+  credentialSupplied,
   jobNeedsHbcf,
   missingCredentialLabels,
   missingHbcfForJob,
   missingProfileDetails,
+  ownRegistrationNumber,
 } from "./credentials.ts";
 import { LEGAL_REQUIREMENTS } from "./legal-requirements.ts";
 
@@ -176,5 +178,19 @@ describe("Credential categories", () => {
       workersCompPolicy: "N/A",
     });
     assert.deepEqual(missing, []);
+  });
+});
+
+describe("Saved credentials", () => {
+  it("counts only real details as supplied", () => {
+    assert.equal(credentialSupplied(null, undefined, " ", "N/A"), false);
+    assert.equal(credentialSupplied("N/A", null, "2027-06-30"), true);
+  });
+
+  it("keeps a typed registration number but not one copied from another licence", () => {
+    assert.equal(ownRegistrationNumber({ registration_number: "ENG-1", tpb_registration_number: "TPB-1" }), "ENG-1");
+    assert.equal(ownRegistrationNumber({ registration_number: "PC-1", practising_certificate_number: "PC-1" }), "");
+    assert.equal(ownRegistrationNumber({ registration_number: "N/A", afsl_number: "N/A" }), "N/A");
+    assert.equal(ownRegistrationNumber(null), "");
   });
 });

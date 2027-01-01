@@ -11,6 +11,35 @@ export function credentialProvided(value?: string | null): boolean {
   return Boolean(value && value.trim());
 }
 
+/** True when any value holds a real detail, not blank and not marked N/A. */
+export function credentialSupplied(...values: (string | null | undefined)[]): boolean {
+  return values.some((value) => credentialProvided(value) && !isNotApplicable(value));
+}
+
+/**
+ * The registration number the provider typed themselves. Saving a profile with no registration number copies in
+ * a practising, TPB, AFSL, or credit licence number, and that copy is refreshed on the next save.
+ */
+export function ownRegistrationNumber(
+  profile?: {
+    registration_number?: string | null;
+    practising_certificate_number?: string | null;
+    tpb_registration_number?: string | null;
+    afsl_number?: string | null;
+    credit_licence_number?: string | null;
+  } | null,
+): string {
+  const saved = profile?.registration_number || "";
+  if (!credentialSupplied(saved)) return saved;
+  const copied = [
+    profile?.practising_certificate_number,
+    profile?.tpb_registration_number,
+    profile?.afsl_number,
+    profile?.credit_licence_number,
+  ].includes(saved);
+  return copied ? "" : saved;
+}
+
 export type CredentialField =
   | "legalName"
   | "abn"

@@ -286,7 +286,11 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
           ) : null}
           {requirements.some((item) => item.field === "publicLiability") ||
           tradie.public_liability_insurer ||
-          tradie.insurance_provider ? (
+          tradie.insurance_provider ||
+          tradie.public_liability_policy ||
+          tradie.insurance_policy ||
+          tradie.public_liability_expiry ||
+          tradie.insurance_expiry ? (
             <li>
               <T k="publicLiability" />: {tradie.public_liability_insurer || tradie.insurance_provider || <T k="notSupplied" />}
               {tradie.public_liability_policy || tradie.insurance_policy
