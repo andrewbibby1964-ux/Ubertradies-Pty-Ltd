@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import socket
 import ssl
 import sys
@@ -54,12 +55,21 @@ def add(check: str, status: str, detail: str, **extra: Any) -> None:
     results.append({"check": check, "status": status, "detail": detail, **extra})
 
 
+def txt_value(data: str) -> str:
+    """Some resolvers quote TXT answers, and split long ones into several quoted parts."""
+    parts = re.findall(r'"((?:[^"\\]|\\.)*)"', data)
+    return "".join(parts) if data.lstrip().startswith('"') and parts else data
+
+
 def dns(name: str, record_type: str) -> list[str]:
     query = urllib.parse.urlencode({"name": name, "type": record_type})
     req = urllib.request.Request(f"{DNS_RESOLVER}?{query}", headers={"User-Agent": "ubertradies-domain-monitor/1.0"})
     with urllib.request.urlopen(req, timeout=15) as response:
         payload = json.load(response)
-    return [str(item["data"]).rstrip(".").lower() for item in payload.get("Answer", []) if "data" in item]
+    values = [str(item["data"]) for item in payload.get("Answer", []) if "data" in item]
+    if record_type == "TXT":
+        values = [txt_value(value) for value in values]
+    return [value.rstrip(".").lower() for value in values]
 
 
 def spf_authorizes_mail_host(record: str) -> bool:

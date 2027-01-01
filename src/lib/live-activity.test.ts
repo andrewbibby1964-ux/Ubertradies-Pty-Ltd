@@ -26,6 +26,12 @@ describe("Homepage live activity and first screen", () => {
     assert.match(NOT_A_TEST_PROFILE, /launch check/);
   });
 
+  it("leaves out reviews of providers owned by demo accounts", () => {
+    const reviewQueries = source.slice(source.indexOf("from reviews r"), source.indexOf("live_reviews"));
+    assert.equal(reviewQueries.match(/join users u on u\.id = p\.user_id/g)?.length, 2);
+    assert.equal(reviewQueries.match(/\$\{LIVE_USER\}/g)?.length, 2);
+  });
+
   it("strips contact details from regions, and before shortening comments", () => {
     assert.doesNotMatch(suburbLevelLocation(null, "Sydney 0412 345 678"), /0412|678/);
     assert.match(suburbLevelLocation(null, "Sydney 0412 345 678"), /Sydney/);
@@ -77,7 +83,7 @@ describe("Homepage live activity and first screen", () => {
     assert.match(hero, /HomeQuickSearch/);
     assert.match(search, /homeWhatDoYouNeed/);
     assert.match(search, /homeFindATradie/);
-    assert.match(search, /homeRegisterBusiness/);
+    assert.match(search, /showTradieEntry \? "openJobs" : "homeRegisterBusiness"/);
     assert.match(search, /homePostJobsFree/);
     assert.match(search, /homeSearchSuburbPlaceholder/);
   });

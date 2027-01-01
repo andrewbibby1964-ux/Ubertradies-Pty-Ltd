@@ -104,11 +104,13 @@ export async function loadLiveActivityFeed(limit = 5): Promise<LiveActivityFeed>
          select r.id, r.tradie_id, p.business_name, r.rating, r.comment, r.created_at
          from reviews r
          join tradie_profiles p on p.id = r.tradie_id
+         join users u on u.id = p.user_id
          join users cu on cu.id = r.customer_id
          join jobs j on j.id = r.job_id
          where p.is_sample = false
            and p.listing_status = 'active'
            and ${NOT_A_TEST_PROFILE}
+           and ${LIVE_USER}
            and cu.is_demo = false
            and j.is_sample = false
            and cu.email not ilike '%@ubertradies.example'
@@ -116,6 +118,7 @@ export async function loadLiveActivityFeed(limit = 5): Promise<LiveActivityFeed>
          select pr.id, pr.tradie_id, p.business_name, pr.rating, pr.comment, pr.created_at
          from job_party_reviews pr
          join tradie_profiles p on p.id = pr.tradie_id
+         join users u on u.id = p.user_id
          join users cu on cu.id = pr.customer_id
          join users tu on tu.id = pr.reviewer_user_id
          join jobs j on j.id = pr.job_id
@@ -124,6 +127,7 @@ export async function loadLiveActivityFeed(limit = 5): Promise<LiveActivityFeed>
            and p.is_sample = false
            and p.listing_status = 'active'
            and ${NOT_A_TEST_PROFILE}
+           and ${LIVE_USER}
            and cu.is_demo = false
            and tu.is_demo = false
            and j.is_sample = false

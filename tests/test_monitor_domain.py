@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import io
+import json
 import unittest
 from unittest.mock import patch
 
@@ -28,6 +30,17 @@ class MonitorDomainMailTests(unittest.TestCase):
 
     def test_lookalike_spf_include_is_rejected(self) -> None:
         self.assertFalse(monitor.spf_authorizes_mail_host("v=spf1 include:secureserver.net.attacker.example -all"))
+
+    def test_quoted_resolver_answers_are_decoded(self) -> None:
+        for data, expected in (
+            ("v=spf1 include:secureserver.net -all", "v=spf1 include:secureserver.net -all"),
+            ('"v=spf1 include:secureserver.net -all"', "v=spf1 include:secureserver.net -all"),
+            ('"v=spf1 include:secure" "server.net -all"', "v=spf1 include:secureserver.net -all"),
+            ('"v=DMARC1; p=none"', "v=dmarc1; p=none"),
+        ):
+            reply = io.BytesIO(json.dumps({"Answer": [{"data": data}]}).encode())
+            with self.subTest(data=data), patch.object(monitor.urllib.request, "urlopen", return_value=reply):
+                self.assertEqual(monitor.dns("example.com", "TXT"), [expected])
 
 
 if __name__ == "__main__":

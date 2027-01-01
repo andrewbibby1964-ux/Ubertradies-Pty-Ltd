@@ -55,7 +55,7 @@ export function HomeQuickSearch({ showTradieEntry = false }: { showTradieEntry?:
         href={showTradieEntry ? "/tradie/jobs" : "/register?role=provider"}
         className="btn btn-ghost home-register-business tap-target"
       >
-        {t("homeRegisterBusiness")}
+        {t(showTradieEntry ? "openJobs" : "homeRegisterBusiness")}
       </Link>
       <p className="home-post-jobs-free">{t("homePostJobsFree")}</p>
     </form>
