@@ -176,7 +176,8 @@ describe("spec scenarios", () => {
     assert.match(packs.answer, /A\$/);
     assert.match(packs.answer, /\/pricing/);
     const plans = answerDennisCue({ question: "What do the monthly plans cost?" });
-    assert.match(plans.answer, /per month|A\$/);
+    assert.match(plans.answer, /closed to new purchases|no longer available/i);
+    assert.doesNotMatch(plans.answer, /A\$49/);
     const expiry = answerDennisCue({ question: "Do credits expire?" });
     assert.match(expiry.answer, /expire/i);
   });

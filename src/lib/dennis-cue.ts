@@ -94,7 +94,9 @@ function isCostEstimate(text: string): boolean {
 }
 
 function isPriceQuestion(text: string): boolean {
-  return /\b(credit|credits|price|pricing|plan|plans|pack|packs|how much does it cost to quote|fee|fees)\b/i.test(text);
+  return /\b(credit|credits|price|pricing|plan|plans|pack|packs|how much does it cost to quote|fee|fees|pay for leads|pay per lead)\b/i.test(
+    text,
+  );
 }
 
 function isBadgeQuestion(text: string): boolean {
@@ -280,8 +282,16 @@ function priceReply(question: string): DennisCueReply {
   const packLines = lines.filter((line) => /credits for|per month|lead pack|credit pack/i.test(line)).slice(0, 6);
   let detail = excerpt(pricing.text, 700);
   if (/quote/i.test(question) && quoteLine) detail = quoteLine;
-  else if (/expire/i.test(question) && expiryLine) detail = expiryLine;
-  else if (/\b(pack|packs|plan|plans)\b/i.test(question) && packLines.length) detail = packLines.join(" ");
+  else if (/pay for leads|pay per lead/i.test(question)) {
+    detail =
+      lines.find((line) => /Providers pay credits to unlock/i.test(line)) ??
+      excerpt(pricing.text, 700);
+  } else if (/expire/i.test(question) && expiryLine) detail = expiryLine;
+  else if (/\b(monthly plan|monthly plans|starter plan|pro plan|business plan)\b/i.test(question)) {
+    detail =
+      lines.find((line) => /closed to new purchases|no longer available/i.test(line)) ??
+      "Monthly plans are closed to new purchases. Existing monthly subscribers keep their current plan until they cancel.";
+  } else if (/\b(pack|packs|plan|plans)\b/i.test(question) && packLines.length) detail = packLines.join(" ");
   return {
     answer: `From the pricing page: ${detail} See /pricing. I do not quote prices from memory.`,
     links: [{ href: "/pricing", label: "Pricing" }],

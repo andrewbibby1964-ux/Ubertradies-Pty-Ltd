@@ -6,7 +6,11 @@ import { en } from "./i18n/dictionaries";
 import { LEGAL_REQUIREMENTS } from "./legal-requirements";
 import { INSURANCE_REFERRAL_NOTICE, REFERRAL_COMMISSION_NOTICE } from "./referrals";
 import { READINESS_CHECKS, READINESS_PILLARS } from "./readiness";
-import { MONTHLY_PLANS } from "./subscription-plans";
+import {
+  MONTHLY_PLAN_CHECKOUT_CLOSED_MESSAGE,
+  MONTHLY_PLANS,
+  MONTHLY_PLANS_OPEN_FOR_NEW_PURCHASE,
+} from "./subscription-plans";
 import { isTradiePricingFaqId } from "./tradie-access";
 
 export const SITE_PAGE_IDS = [
@@ -137,12 +141,17 @@ function pricingText(): string {
         `${pack.name}: ${pack.credits} credits for ${aud(pack.amountExGst)} + GST (${aud(pack.amount)}), lasting ${pack.durationMonths} months.`,
     ),
     `${ADVERTISING_PLAN.name}: ${aud(ADVERTISING_PLAN.amountExGst)} + GST (${aud(ADVERTISING_PLAN.amount)}) for ${ADVERTISING_PLAN.durationMonths} months.`,
-    "Monthly plans:",
-    ...MONTHLY_PLANS.map(
-      (plan) =>
-        `${plan.name}: ${aud(plan.amountExGst)} + GST (${aud(plan.amount)}) per month, ${plan.credits} credits, up to ${plan.maxTrades} ${plan.maxTrades === 1 ? "trade" : "trades"} and ${plan.maxRegions} ${plan.maxRegions === 1 ? "region" : "regions"}.`,
-    ),
-    "Do credits expire? Pay-as-you-go credit balances stay on the account. The code does not expire those balances. Yearly lead pack benefits last 12 months from payment. Unused monthly plan credits expire when the plan renews. An open job with no quotes can drop by 1 credit per day after 7 days until it becomes a free lead.",
+    MONTHLY_PLANS_OPEN_FOR_NEW_PURCHASE
+      ? "Monthly plans:"
+      : `Monthly plans are closed to new purchases. ${MONTHLY_PLAN_CHECKOUT_CLOSED_MESSAGE} Existing monthly subscribers keep their current plan until they cancel.`,
+    ...(MONTHLY_PLANS_OPEN_FOR_NEW_PURCHASE
+      ? MONTHLY_PLANS.map(
+          (plan) =>
+            `${plan.name}: ${aud(plan.amountExGst)} + GST (${aud(plan.amount)}) per month, ${plan.credits} credits, up to ${plan.maxTrades} ${plan.maxTrades === 1 ? "trade" : "trades"} and ${plan.maxRegions} ${plan.maxRegions === 1 ? "region" : "regions"}.`,
+        )
+      : []),
+    "Do credits expire? Pay-as-you-go credit balances stay on the account and do not expire. Yearly lead pack benefits last 12 months from payment. Existing monthly subscriptions keep their current credits until the plan renews or is cancelled. Unused monthly plan credits expire when that plan renews. An open job with no quotes can drop by 1 credit per day after 7 days until it becomes a free lead.",
+    "Providers pay credits to unlock or quote on leads, or they can use a yearly lead pack or Annual Unlimited. Monthly plans are closed to new purchases.",
     "When a customer receives a quote, they can compare quotes, message the provider, and accept one quote. Uber Tradies does not take the job payment.",
   ].join("\n");
 }
