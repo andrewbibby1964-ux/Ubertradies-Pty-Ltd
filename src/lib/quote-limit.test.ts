@@ -23,8 +23,7 @@ describe("Quote limit outreach and more quotes", () => {
     assert.match(quoteLimit, /event: "quote_limit_reached"/);
     assert.match(migration, /quote_limit_notified_max/);
     assert.match(migration, /quote_limit_reached/);
-    assert.match(quoteLimit, /ensureQuoteLimitSchema/);
-    assert.match(quoteLimit, /add column if not exists quote_limit_notified_max/);
+    assert.doesNotMatch(quoteLimit, /drop constraint if exists customer_deliveries_event_check/);
   });
 
   it("lets only the job owner raise the quote cap", () => {

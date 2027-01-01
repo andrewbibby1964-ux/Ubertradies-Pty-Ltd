@@ -1,37 +1,13 @@
 import { DEFAULT_MAX_QUOTES, MAX_QUOTE_LIMIT, canOfferMoreQuotes, nextMaxQuotes, quoteLimitReachedNotice } from "./contact";
 import { loadCustomerContact, notifyCustomer } from "./customer-delivery";
-import { sql, sqlOne } from "./db";
+import { sqlOne } from "./db";
 import type { Job } from "./types";
-
-let schemaReady: Promise<void> | null = null;
-
-/** Apply the quote-limit schema if Vercel skipped migrate.mjs because no DB URL was present at build time. */
-export async function ensureQuoteLimitSchema(): Promise<void> {
-  schemaReady ??= (async () => {
-    await sql(`alter table jobs add column if not exists quote_limit_notified_max integer`);
-    await sql(`alter table customer_deliveries drop constraint if exists customer_deliveries_event_check`);
-    await sql(
-      `alter table customer_deliveries add constraint customer_deliveries_event_check
-       check (event in ('job_posted', 'quote_received', 'booking_accepted', 'status_updated', 'quote_limit_reached'))`,
-    );
-  })().catch((error: unknown) => {
-    schemaReady = null;
-    throw error;
-  });
-  await schemaReady;
-}
 
 export async function maybeNotifyQuoteLimitReached(job: Job): Promise<boolean> {
   if (job.is_sample) return false;
   const maxQuotes = job.max_quotes ?? DEFAULT_MAX_QUOTES;
   const quoteCount = job.quote_count ?? 0;
   if (quoteCount < maxQuotes) return false;
-
-  try {
-    await ensureQuoteLimitSchema();
-  } catch {
-    return false;
-  }
 
   const claimed = await sqlOne<Job>(
     `update jobs
