@@ -57,6 +57,20 @@ function periodStartIso(subscription: StripeSubscription): string | null {
   return new Date(subscription.current_period_start * 1000).toISOString();
 }
 
+function planIdFromPriceMetadata(price: {
+  metadata?: Record<string, string>;
+  product?: string | { metadata?: Record<string, string> } | null;
+} | null | undefined): MonthlyPlanId | null {
+  const fromPrice = price?.metadata?.plan_id ?? "";
+  if (isMonthlyPlanId(fromPrice)) return fromPrice;
+  const product = price?.product;
+  if (product && typeof product === "object") {
+    const fromProduct = product.metadata?.plan_id ?? "";
+    if (isMonthlyPlanId(fromProduct)) return fromProduct;
+  }
+  return null;
+}
+
 export function planIdFromStripePrice(subscription: StripeSubscription): MonthlyPlanId | null {
   const price = subscription.items?.data?.[0]?.price;
   const priceId = price?.id ?? "";
@@ -66,8 +80,11 @@ export function planIdFromStripePrice(subscription: StripeSubscription): Monthly
       if (plan && stripePriceIdForPlan(plan) && stripePriceIdForPlan(plan) === priceId) return planId;
     }
   }
+  const fromMetadata = planIdFromPriceMetadata(price);
+  if (fromMetadata) return fromMetadata;
   const unitAmount = price?.unit_amount;
-  if (typeof unitAmount === "number" && Number.isFinite(unitAmount)) {
+  const currency = (price?.currency ?? "aud").trim().toLowerCase();
+  if (currency === "aud" && typeof unitAmount === "number" && Number.isFinite(unitAmount)) {
     for (const planId of ["starter", "pro", "business"] as const) {
       const plan = monthlyPlan(planId);
       if (plan && monthlyPlanAmountCents(plan) === unitAmount) return planId;
@@ -149,6 +166,26 @@ export async function expireLapsedSubscription(userId: string, query?: QueryFn):
   return withTransaction(run);
 }
 
+export async function refreshLiveSubscriptionForUser(userId: string): Promise<TradieSubscription | null> {
+  const latest = await getLatestSubscription(userId);
+  if (!latest?.stripe_subscription_id || !stripeConfigured()) return latest;
+  try {
+    const subscription = await retrieveSubscription(latest.stripe_subscription_id);
+    const userFromStripe = subscription.metadata?.user_id;
+    if (userFromStripe && userFromStripe !== userId) return latest;
+    if (subscription.status === "canceled" || subscription.status === "unpaid" || subscription.status === "incomplete_expired") {
+      await endSubscriptionFromStripe(subscription);
+      return getLatestSubscription(userId);
+    }
+    const pricedPlan = planIdFromStripePrice(subscription);
+    const planId = pricedPlan ?? (subscription.items?.data?.[0]?.price ? null : latest.plan_id);
+    if (!planId) return latest;
+    return (await upsertSubscriptionFromStripe({ userId, planId, subscription })) ?? latest;
+  } catch {
+    return latest;
+  }
+}
+
 export async function getActiveSubscription(userId: string): Promise<TradieSubscription | null> {
   const demo = await sqlOne<{ is_demo: boolean }>(`select is_demo from users where id = $1`, [userId]);
   if (!demo || demo.is_demo) return null;
@@ -162,6 +199,7 @@ export async function hasActiveMonthlySubscription(userId: string): Promise<bool
 
 export async function planLimitsForUser(userId: string, unlimitedPack = false): Promise<PlanLimits> {
   if (unlimitedPack) return limitsForPlan(null, true);
+  await refreshLiveSubscriptionForUser(userId);
   const active = await getActiveSubscription(userId);
   return limitsForPlan(active?.plan_id ?? null, false);
 }

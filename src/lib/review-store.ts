@@ -41,16 +41,36 @@ export async function listPartyReviewsForJob(jobId: string): Promise<PartyReview
   );
 }
 
-export async function publishDueReviewsForJob(job: Pick<Job, "id" | "status" | "completed_at" | "updated_at">): Promise<boolean> {
+export async function publishDueReviewsForJob(
+  job: Pick<Job, "id" | "status" | "completed_at" | "updated_at" | "completion_confirmed_at" | "completion_auto_at" | "is_sample">,
+): Promise<boolean> {
   if (job.status !== "Completed") return false;
   const tradieId = await withTransaction(async (query) => {
-    const locked = await query<{ id: string; status: string; completed_at: string | null; updated_at: string }>(
-      `select id, status, completed_at::text as completed_at, updated_at::text as updated_at
+    const locked = await query<{
+      id: string;
+      status: string;
+      completed_at: string | null;
+      updated_at: string;
+      completion_confirmed_at: string | null;
+      completion_auto_at: string | null;
+      is_sample: boolean;
+    }>(
+      `select id, status, completed_at::text as completed_at, updated_at::text as updated_at,
+              completion_confirmed_at::text as completion_confirmed_at,
+              completion_auto_at::text as completion_auto_at,
+              is_sample
        from jobs where id = $1 for update`,
       [job.id],
     );
     const jobRow = locked[0];
-    if (!jobRow || jobRow.status !== "Completed") return null;
+    if (
+      !jobRow ||
+      jobRow.status !== "Completed" ||
+      jobRow.is_sample ||
+      !(jobRow.completion_confirmed_at || jobRow.completion_auto_at)
+    ) {
+      return null;
+    }
     const rows = await query<PartyReview>(
       `select r.*, u.name as reviewer_name
        from job_party_reviews r
@@ -80,11 +100,24 @@ export async function publishDueReviewsForJob(job: Pick<Job, "id" | "status" | "
 }
 
 export async function publishAllDueReviews(): Promise<number> {
-  const jobs = await sql<{ id: string; status: Job["status"]; completed_at: string | null; updated_at: string }>(
-    `select distinct j.id, j.status, j.completed_at::text as completed_at, j.updated_at::text as updated_at
+  const jobs = await sql<{
+    id: string;
+    status: Job["status"];
+    completed_at: string | null;
+    updated_at: string;
+    completion_confirmed_at: string | null;
+    completion_auto_at: string | null;
+    is_sample: boolean;
+  }>(
+    `select distinct j.id, j.status, j.completed_at::text as completed_at, j.updated_at::text as updated_at,
+            j.completion_confirmed_at::text as completion_confirmed_at,
+            j.completion_auto_at::text as completion_auto_at,
+            j.is_sample
      from jobs j
      join job_party_reviews r on r.job_id = j.id
      where j.status = 'Completed'
+       and j.is_sample = false
+       and (j.completion_confirmed_at is not null or j.completion_auto_at is not null)
        and r.published_at is null`,
   );
   let published = 0;

@@ -53,6 +53,7 @@ export async function confirmJobCompletion(job: Job): Promise<Job | null> {
      set status = 'Completed',
          completion_confirmed_at = now(),
          completion_disputed_at = null,
+         completed_at = coalesce(completed_at, now()),
          updated_at = now()
      where id = $1 and status = 'In Progress'
      returning *`,
@@ -85,6 +86,7 @@ export async function finalizeTimedOutCompletion(job: Job): Promise<Job> {
     `update jobs
      set status = 'Completed',
          completion_auto_at = now(),
+         completed_at = coalesce(completed_at, now()),
          updated_at = now()
      where id = $1
        and status = 'In Progress'

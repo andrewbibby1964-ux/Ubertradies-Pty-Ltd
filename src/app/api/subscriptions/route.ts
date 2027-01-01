@@ -1,7 +1,12 @@
 import { optionalUser } from "@/lib/api";
 import { hasBusinessAdvertising } from "@/lib/credit-ledger";
 import { MONTHLY_PLANS, UNLIMITED_PLAN_LIMITS } from "@/lib/subscription-plans";
-import { getActiveSubscription, getLatestSubscription, planLimitsForUser } from "@/lib/subscriptions";
+import {
+  getActiveSubscription,
+  getLatestSubscription,
+  planLimitsForUser,
+  refreshLiveSubscriptionForUser,
+} from "@/lib/subscriptions";
 import { stripeConfigured, stripeWebhookConfigured } from "@/lib/stripe";
 import { jsonOk } from "@/lib/validate";
 
@@ -22,6 +27,7 @@ export async function GET() {
     });
   }
   const advertising = await hasBusinessAdvertising(user.id);
+  await refreshLiveSubscriptionForUser(user.id);
   const active = await getActiveSubscription(user.id);
   const latest = active ?? (await getLatestSubscription(user.id));
   return jsonOk({

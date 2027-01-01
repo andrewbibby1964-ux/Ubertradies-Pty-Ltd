@@ -119,6 +119,27 @@ describe("Monthly subscription plans", () => {
       }),
       "starter",
     );
+    assert.equal(
+      planIdFromStripePrice({
+        id: "sub_fx",
+        status: "active",
+        customer: "cus_1",
+        metadata: { plan_id: "business" },
+        items: {
+          data: [
+            {
+              price: {
+                id: "price_fx_starter",
+                unit_amount: 1200,
+                currency: "kes",
+                product: { metadata: { plan_id: "starter" } },
+              },
+            },
+          ],
+        },
+      }),
+      "starter",
+    );
   });
 
   it("keeps monthly plans behind tradie sign-in and off public price pages", () => {
@@ -132,6 +153,8 @@ describe("Monthly subscription plans", () => {
     assert.match(queries, /coveredTradeSql/);
     assert.match(subscriptionLib, /clampListingToPlan/);
     assert.match(stripeLib, /expand\[\]=items.data.price/);
+    assert.match(stripeLib, /expand\[\]=items.data.price.product/);
+    assert.match(subscriptionLib, /refreshLiveSubscriptionForUser/);
     assert.match(ledger, /hasActiveMonthlySubscription/);
     assert.match(ledger, /consumeSubscriptionCredits/);
   });

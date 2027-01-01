@@ -49,7 +49,15 @@ export async function POST(request: Request) {
       region,
       suburb,
     ]);
-    if (phone) await sql(`update users set phone = $2 where id = $1`, [user.id, phone]);
+    if (phone) {
+      await sql(
+        `update users
+         set phone = $2,
+             phone_verified_at = case when phone is distinct from $2 then null else phone_verified_at end
+         where id = $1`,
+        [user.id, phone],
+      );
+    }
     return jsonOk({ ok: true, listingStatus: existing?.listing_status ?? "hidden" });
   });
 }

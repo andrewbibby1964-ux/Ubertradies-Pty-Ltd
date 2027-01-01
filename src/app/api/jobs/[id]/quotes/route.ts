@@ -187,7 +187,13 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
       });
 
       if (deliveryPhone && deliveryPhone !== user.phone) {
-        await sql(`update users set phone = $2 where id = $1`, [user.id, deliveryPhone]);
+        await sql(
+          `update users
+           set phone = $2,
+               phone_verified_at = case when phone is distinct from $2 then null else phone_verified_at end
+           where id = $1`,
+          [user.id, deliveryPhone],
+        );
       }
       if (body.saveLeadDeliveryDefault === true) {
         await persistLeadDeliveryPreference({ userId: user.id, tradieId: profile.id, channel: delivery.channel });

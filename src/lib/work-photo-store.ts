@@ -1,6 +1,10 @@
 import { sql, sqlOne } from "./db";
 import { isUuid } from "./validate";
-import type { WorkPair } from "./work-photos";
+import { sanitizeWorkCaption, type WorkPair } from "./work-photos";
+
+function withSanitizedCaption<T extends { caption: string }>(row: T): T {
+  return { ...row, caption: sanitizeWorkCaption(row.caption) };
+}
 
 const LIVE_PAIR_FILTER = `
   p.listing_status = 'active'
@@ -13,15 +17,16 @@ const LIVE_PAIR_FILTER = `
 export async function listWorkPairsForTradie(tradieId: string, includeHidden = false): Promise<WorkPair[]> {
   if (!isUuid(tradieId)) return [];
   if (includeHidden) {
-    return sql<WorkPair>(
+    const rows = await sql<WorkPair>(
       `select id, tradie_id, caption, before_photo_id, after_photo_id, moderation_status, created_at::text as created_at
        from tradie_work_pairs
        where tradie_id = $1
        order by created_at desc`,
       [tradieId],
     );
+    return rows.map(withSanitizedCaption);
   }
-  return sql<WorkPair>(
+  const rows = await sql<WorkPair>(
     `select wp.id, wp.tradie_id, wp.caption, wp.before_photo_id, wp.after_photo_id, wp.moderation_status,
             wp.created_at::text as created_at
      from tradie_work_pairs wp
@@ -32,10 +37,11 @@ export async function listWorkPairsForTradie(tradieId: string, includeHidden = f
      order by wp.created_at desc`,
     [tradieId],
   );
+  return rows.map(withSanitizedCaption);
 }
 
 export async function listRecentApprovedWorkPairs(limit = 8): Promise<WorkPair[]> {
-  return sql<WorkPair>(
+  const rows = await sql<WorkPair>(
     `select wp.id, wp.tradie_id, wp.caption, wp.before_photo_id, wp.after_photo_id, wp.moderation_status,
             wp.created_at::text as created_at, p.business_name
      from tradie_work_pairs wp
@@ -46,6 +52,7 @@ export async function listRecentApprovedWorkPairs(limit = 8): Promise<WorkPair[]
      limit $1`,
     [limit],
   );
+  return rows.map(withSanitizedCaption);
 }
 
 export async function countWorkPairs(tradieId: string): Promise<number> {
@@ -56,12 +63,13 @@ export async function countWorkPairs(tradieId: string): Promise<number> {
 
 export async function getWorkPairForTradie(pairId: string, tradieId: string): Promise<WorkPair | null> {
   if (!isUuid(pairId) || !isUuid(tradieId)) return null;
-  return sqlOne<WorkPair>(
+  const row = await sqlOne<WorkPair>(
     `select id, tradie_id, caption, before_photo_id, after_photo_id, moderation_status, created_at::text as created_at
      from tradie_work_pairs
      where id = $1 and tradie_id = $2`,
     [pairId, tradieId],
   );
+  return row ? withSanitizedCaption(row) : null;
 }
 
 export async function photoIsPubliclyVisible(photoId: string): Promise<boolean> {

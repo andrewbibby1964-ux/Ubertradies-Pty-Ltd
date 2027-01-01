@@ -17,6 +17,7 @@ import type {
   TradieProfile,
 } from "./types";
 import { cleanBusinessName, isUuid } from "./validate";
+import { sanitizeWorkCaption } from "./work-photos";
 
 const LIVE_REVIEW_FILTER = `
   cu.is_demo = false
@@ -469,7 +470,7 @@ export async function getTradieById(
 
 export async function listTradiePhotos(tradieId: string): Promise<TradiePhoto[]> {
   if (!isUuid(tradieId)) return [];
-  return sql<TradiePhoto>(
+  const rows = await sql<TradiePhoto>(
     `select id, tradie_id, caption, content_type, created_at::text as created_at
      from tradie_photos
      where tradie_id = $1
@@ -477,6 +478,7 @@ export async function listTradiePhotos(tradieId: string): Promise<TradiePhoto[]>
      order by created_at asc`,
     [tradieId],
   );
+  return rows.map((row) => ({ ...row, caption: sanitizeWorkCaption(row.caption) }));
 }
 
 export async function getTradiePhotoFile(
