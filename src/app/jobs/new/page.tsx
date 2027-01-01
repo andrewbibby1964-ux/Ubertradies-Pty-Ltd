@@ -29,6 +29,8 @@ import {
 } from "@/lib/credits";
 import { DEFAULT_QUOTE_INCLUDE, QUOTE_INCLUDE_KEYS, type QuoteIncludeKey } from "@/lib/quote-include";
 
+const ACCOUNT_CHECK_TIMEOUT_MS = 5000;
+
 type JobDraft = {
   title?: string;
   trade?: string;
@@ -93,10 +95,24 @@ function NewJobForm() {
   });
 
   useEffect(() => {
-    fetch("/api/auth/me")
+    // Guests can fill in the form, so a slow or failed account check must never hide it.
+    fetch("/api/auth/me", { signal: AbortSignal.timeout(ACCOUNT_CHECK_TIMEOUT_MS) })
       .then((res) => res.json())
+      .catch(() => ({ user: null }))
       .then((data) => {
         if (!data.user) {
+          const resolved = resolveTradeSelection({ trade: requestedTrade, specialty: requestedSpecialty });
+          if (resolved.trade) setTrade(resolved.trade);
+          else if (isTradeSlug(requestedTrade)) setTrade(requestedTrade);
+          if (resolved.specialty) {
+            setSpecialtySlug(resolved.specialty.slug);
+            setJobTitle((current) => current || resolved.specialty?.name || "");
+          }
+          if (isActiveRegion(requestedRegion)) {
+            setAccountRegion(requestedRegion);
+            setRegion(requestedRegion);
+            setCountry(countryForRegion(requestedRegion) || "Australia");
+          }
           setReady(true);
         }
         else if (data.user.role !== "customer") setError(t("switchToCustomer"));
