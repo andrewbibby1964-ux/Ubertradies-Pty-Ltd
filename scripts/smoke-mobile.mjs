@@ -54,7 +54,7 @@ async function main() {
   const privacy = page.locator('input[name="privacyAccepted"]');
   if (await privacy.count()) await privacy.check();
   await page.click('button[type="submit"]');
-  await page.waitForURL(/\/jobs\/|\/dashboard/, { timeout: 15000 });
+  await page.waitForURL(/\/jobs\/[0-9a-f-]{36}(?:[?#]|$)/i, { timeout: 15000 });
   if (page.url().includes("/jobs/new") || page.url().includes("/register")) {
     throw new Error("Job posting did not leave the new-job form.");
   }
