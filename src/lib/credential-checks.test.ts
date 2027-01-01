@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, it } from "node:test";
-import { CURRENT_STATUS, licencePlace, reviewVersion, staleChecks, type CheckedDetails } from "./credential-checks.ts";
+import { CURRENT_STATUS, licencePlace, reviewVersion, staleChecks, STANDING_CHECKS, type CheckedDetails } from "./credential-checks.ts";
 import { isMistypedAbn } from "./legal-identity.ts";
 import { contentDisposition } from "./tradie-documents.ts";
 
@@ -66,10 +66,10 @@ describe("Checks end when the details behind them change", () => {
 
   it("ends a badge when the files reviewed for it expire, and ignores newer files until they are reviewed", () => {
     const queries = readFileSync(new URL("./queries.ts", import.meta.url), "utf8");
-    assert.match(queries, /d\.review_status = 'checked'/);
-    assert.match(queries, /evidenceCurrent\("licence"\)\}\) as licence_checked/);
-    assert.match(queries, /evidenceCurrent\("insurance"\)\}\) as insurance_checked/);
-    assert.match(queries, /evidenceCurrent\("identity"\)\}\) as identity_checked/);
+    for (const kind of ["licence", "insurance", "identity"] as const) {
+      assert.match(STANDING_CHECKS[kind], /d\.review_status = 'checked'/);
+      assert.ok(queries.includes("${STANDING_CHECKS." + kind + "} as " + kind + "_checked"), kind);
+    }
   });
 
   it("does not mark existing details as checked without a review", () => {
@@ -90,7 +90,7 @@ describe("Checks end when the details behind them change", () => {
   });
 
   it("shows Compliance Checked only while at least one check stands", () => {
-    assert.match(CURRENT_STATUS, /not \(p\.abn_checked or p\.licence_checked/);
+    for (const check of Object.values(STANDING_CHECKS)) assert.ok(CURRENT_STATUS.includes(check));
     for (const file of ["./queries.ts", "./job-alerts.ts", "./briefing.ts", "../app/api/admin/metrics/route.ts"]) {
       const source = readFileSync(new URL(file, import.meta.url), "utf8");
       assert.match(source, /\$\{CURRENT_STATUS\}/, file);

@@ -26,13 +26,30 @@ const CHECKED_COLUMNS = `business_name, legal_name, abn, licence_number, licence
   licence_expiry::text as licence_expiry, public_liability_insurer, public_liability_policy,
   public_liability_expiry::text as public_liability_expiry`;
 
+// A check lapses once every file the operator reviewed for it has expired. Newer files count after their own review.
+// A licence can be checked in a public register without a file. Insurance and identity always need one.
+const evidenceCurrent = (kind: "licence" | "insurance" | "identity") => `coalesce((
+  select bool_or(d.expiry_date is null or d.expiry_date >= current_date)
+  from tradie_documents d
+  where d.tradie_id = p.id and d.kind = '${kind}' and d.review_status = 'checked'
+), ${kind === "licence"})`;
+
+/** Whether each check still stands today, for a query that names tradie_profiles "p". */
+export const STANDING_CHECKS = {
+  licence: `(p.licence_checked and (p.licence_expiry is null or p.licence_expiry >= current_date)
+    and ${evidenceCurrent("licence")})`,
+  insurance: `(p.insurance_checked and (p.public_liability_expiry is null or p.public_liability_expiry >= current_date)
+    and ${evidenceCurrent("insurance")})`,
+  identity: `(p.identity_checked and ${evidenceCurrent("identity")})`,
+};
+
 /**
  * The status to show and act on, for a query that names tradie_profiles "p". "Compliance Checked" rests on at least one
  * check that still stands, so a status given before these checks existed reads as waiting for review.
  */
 export const CURRENT_STATUS = `case
   when p.verification_status = 'Compliance Checked'
-    and not (p.abn_checked or p.licence_checked or p.insurance_checked or p.identity_checked) then 'Under Review'
+    and not (p.abn_checked or ${Object.values(STANDING_CHECKS).join(" or ")}) then 'Under Review'
   else p.verification_status
 end`;
 
