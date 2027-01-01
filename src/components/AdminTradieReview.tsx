@@ -16,6 +16,7 @@ function reviewLines(details: CheckedDetails): string[] {
     line("Licence", details.licence_type, details.licence_number, details.licence_expiry),
     line("Trades", ...details.trades.map(tradeName)),
     line("Works in", ...details.places),
+    line("Main country", details.country),
     line(
       "Insurance",
       details.public_liability_insurer,

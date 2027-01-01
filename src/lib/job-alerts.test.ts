@@ -56,6 +56,21 @@ describe("Job area alerts", () => {
     assert.equal(near(25), false);
   });
 
+  it("does not match a city of the same name in another country", () => {
+    const match = (jobCountry: string, serviceCountries: Record<string, string>) =>
+      jobMatchesWorkArea({
+        jobRegion: "Belfast",
+        jobCountry,
+        serviceRegions: Object.keys(serviceCountries),
+        serviceCountries,
+        radiusKm: 250,
+      });
+    assert.equal(match("United States", { Glasgow: "United Kingdom" }), false);
+    assert.equal(match("United States", { Belfast: "United Kingdom" }), false);
+    assert.equal(match("United States", { Belfast: "United States" }), true);
+    assert.equal(match("United Kingdom", { Glasgow: "United Kingdom" }), true);
+  });
+
   it("does not match a distant city outside the radius", () => {
     assert.equal(
       jobMatchesWorkArea({

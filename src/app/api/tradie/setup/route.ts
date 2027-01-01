@@ -45,7 +45,9 @@ export async function POST(request: Request) {
       await query(`delete from tradie_trades where tradie_id = $1`, [profileId]);
       await query(`insert into tradie_trades (tradie_id, trade_slug) values ($1, $2)`, [profileId, trade]);
       const areas = await query<{ country: string | null }>(
-        `delete from tradie_service_areas where tradie_id = $1 and region = $2 returning country`,
+        `delete from tradie_service_areas a using tradie_profiles p
+         where a.tradie_id = $1 and a.region = $2 and p.id = a.tradie_id
+         returning coalesce(a.country, p.country) as country`,
         [profileId, region],
       );
       await query(`delete from tradie_service_areas where tradie_id = $1`, [profileId]);

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { marketForRegion } from "./constants";
+import { countryForRegion, marketForRegion } from "./constants";
 import { isNotApplicable } from "./credentials";
 import type { sql } from "./db";
 import { normalizeCountry } from "./geo";
@@ -17,6 +17,8 @@ export type CheckedDetails = {
   public_liability_expiry: string | null;
   /** Credentials without a check of their own. "Compliance Checked" covers them too. */
   other: Record<string, string | null>;
+  /** The listing's main country. It is shown publicly and decides which jobs the provider may quote on. */
+  country: string | null;
   trades: string[];
   places: string[];
 };
@@ -61,7 +63,9 @@ const OTHER_CREDENTIALS = [
   "insurance_expiry",
 ];
 
-const CHECKED_COLUMNS = `business_name, legal_name, abn, licence_number, licence_type,
+// The public listing names the account holder when there is no legal name, so the operator has to see that name too.
+const CHECKED_COLUMNS = `business_name, country, abn,
+  coalesce(nullif(trim(legal_name), ''), (select u.name from users u where u.id = tradie_profiles.user_id)) as legal_name, licence_number, licence_type,
   licence_expiry::text as licence_expiry, public_liability_insurer, public_liability_policy,
   public_liability_expiry::text as public_liability_expiry,
   jsonb_build_object(${OTHER_CREDENTIALS.map((name) => `'${name}', ${name}`).join(", ")}) as other`;
@@ -133,6 +137,7 @@ export function staleChecks(before: CheckedDetails, after: CheckedDetails): Stal
     licence:
       holder ||
       changed(before, after, ["licence_number", "licence_type", "licence_expiry"]) ||
+      changed(before, after, ["country"]) ||
       widened(before.trades, after.trades) ||
       widened(before.places, after.places),
     insurance:
@@ -154,14 +159,17 @@ async function withScope(query: typeof sql, rows: DetailRow[]): Promise<Map<stri
   const areas = await query<{ tradie_id: string; region: string; country: string | null }>(
     `select a.tradie_id, a.region, coalesce(a.country, p.country) as country
      from tradie_service_areas a join tradie_profiles p on p.id = a.tradie_id
-     where a.tradie_id = any($1::uuid[])`,
+     where a.tradie_id = any($1::uuid[]) order by a.region`,
     ids,
   );
   return new Map(
     rows.map(({ id, ...details }) => {
       const own = trades.filter((row) => row.tradie_id === id).map((row) => row.trade_slug);
-      const places = areas.filter((row) => row.tradie_id === id).map((row) => licencePlace(row.region, row.country));
-      return [id, { ...details, trades: [...new Set(own)].sort(), places: [...new Set(places)].sort() }];
+      const served = areas.filter((row) => row.tradie_id === id);
+      const places = served.map((row) => licencePlace(row.region, row.country));
+      // An older listing without a country is in the one its area belongs to.
+      const country = countryForRegion(served[0]?.region, details.country) || details.country;
+      return [id, { ...details, country, trades: [...new Set(own)].sort(), places: [...new Set(places)].sort() }];
     }),
   );
 }

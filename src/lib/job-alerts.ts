@@ -10,6 +10,8 @@ import {
   jobAlertEmailCopy,
   jobAlertEmailEnabled,
 } from "./job-alert-email";
+import type { RegionCountries } from "./constants";
+import { mayBeSameCountry } from "./geo";
 import { customerIsVerified } from "./email-verify";
 import { sendEmail as sendSharedEmail, sendSms as sendSharedSms } from "./notify";
 import { isValidMobilePhone } from "./phone";
@@ -65,6 +67,7 @@ export function jobMatchesWorkArea(input: {
   jobCountry?: string | null;
   jobWorkMode?: string | null;
   serviceRegions: readonly string[];
+  serviceCountries?: RegionCountries;
   radiusKm: number;
 }): boolean {
   const jobRegion = input.jobRegion.trim();
@@ -81,12 +84,19 @@ export function jobMatchesWorkArea(input: {
     return areas.some((area) => SPECIAL_AREAS.has(area) || area === jobRegion);
   }
 
-  if (areas.some((area) => area === jobRegion || area === input.jobSuburb)) return true;
+  const countryOf = (area: string) => input.serviceCountries?.[area];
+  if (
+    areas.some(
+      (area) => (area === jobRegion || area === input.jobSuburb) && mayBeSameCountry(countryOf(area), input.jobCountry),
+    )
+  ) {
+    return true;
+  }
 
-  const jobCoord = coordsForPlace(jobRegion) ?? coordsForPlace(input.jobSuburb);
+  const jobCoord = coordsForPlace(jobRegion, input.jobCountry) ?? coordsForPlace(input.jobSuburb, input.jobCountry);
   if (!jobCoord) return false;
   return areas.some((area) => {
-    const areaCoord = coordsForPlace(area);
+    const areaCoord = coordsForPlace(area, countryOf(area));
     return Boolean(areaCoord && distanceKm(jobCoord, areaCoord) <= input.radiusKm);
   });
 }
@@ -99,6 +109,7 @@ export function providerMatchesJobAlert(input: {
   jobCountry?: string | null;
   jobWorkMode?: string | null;
   serviceRegions: readonly string[];
+  serviceCountries?: RegionCountries;
   radiusKm: number;
 }): boolean {
   if (!input.trades.includes(input.jobTrade)) return false;
@@ -108,6 +119,7 @@ export function providerMatchesJobAlert(input: {
     jobCountry: input.jobCountry,
     jobWorkMode: input.jobWorkMode,
     serviceRegions: input.serviceRegions,
+    serviceCountries: input.serviceCountries,
     radiusKm: input.radiusKm,
   });
 }
@@ -123,6 +135,7 @@ type AlertRecipient = {
   unsubscribe_token: string | null;
   radius_km: number;
   regions: string[];
+  region_countries: RegionCountries;
   trades: string[];
   subscription_plan: string | null;
 };
@@ -296,6 +309,7 @@ export async function notifyMatchingProviders(job: Job): Promise<number> {
             p.job_alert_unsubscribe_token as unsubscribe_token,
             p.job_alert_radius_km as radius_km,
             coalesce(array_agg(distinct a.region) filter (where a.region is not null), '{}') as regions,
+            coalesce(jsonb_object_agg(a.region, coalesce(a.country, p.country)) filter (where a.region is not null), '{}') as region_countries,
             coalesce(array_agg(distinct t.trade_slug) filter (where t.trade_slug is not null), '{}') as trades,
             (
               select s.plan_id from tradie_subscriptions s
@@ -351,6 +365,7 @@ export async function notifyMatchingProviders(job: Job): Promise<number> {
         jobCountry: job.country,
         jobWorkMode: job.work_mode,
         serviceRegions: regions,
+        serviceCountries: recipient.region_countries,
         radiusKm: clampAlertRadius(recipient.radius_km, limits),
       })
     ) {

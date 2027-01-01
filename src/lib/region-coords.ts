@@ -1,3 +1,6 @@
+import { countryForRegion } from "./constants";
+import { mayBeSameCountry } from "./geo";
+
 export type Coord = { lat: number; lng: number };
 
 export const REGION_COORDS: Record<string, Coord> = {
@@ -42,9 +45,11 @@ export const REGION_COORDS: Record<string, Coord> = {
   "São Paulo": { lat: -23.5558, lng: -46.6396 },
 };
 
-export function coordsForPlace(place: string | null | undefined): Coord | null {
+/** Without a country, the name means the listed city. With one, a namesake in another country has no coordinates. */
+export function coordsForPlace(place: string | null | undefined, country?: string | null): Coord | null {
   const key = (place ?? "").trim();
-  return REGION_COORDS[key] ?? null;
+  const coord = REGION_COORDS[key];
+  return coord && mayBeSameCountry(countryForRegion(key), country) ? coord : null;
 }
 
 export function distanceKm(a: Coord, b: Coord): number {

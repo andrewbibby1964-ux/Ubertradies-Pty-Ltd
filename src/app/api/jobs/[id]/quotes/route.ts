@@ -2,6 +2,7 @@ import { withRole, readJson } from "@/lib/api";
 import { hasBusinessAdvertising, hasLeadCreditPack, InsufficientCreditsError, recordLeadUnlock, spendCredits } from "@/lib/credit-ledger";
 import { canReceivePriorityLead } from "@/lib/credits";
 import { DEFAULT_MAX_QUOTES } from "@/lib/contact";
+import { clearStaleChecks, lockCheckedDetails } from "@/lib/credential-checks";
 import { isNotApplicable, missingHbcfForJob, NOT_APPLICABLE } from "@/lib/credentials";
 import { leadUnlockCreditsForJob } from "@/lib/credits";
 import { loadCustomerContact, notifyCustomer } from "@/lib/customer-delivery";
@@ -155,10 +156,12 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
           }
         }
         if (hbcfPolicy && hbcfPolicy !== profile.hbcf_policy) {
+          const before = await lockCheckedDetails(query, profile.id);
           await query(`update tradie_profiles set hbcf_policy = $2, updated_at = now() where id = $1`, [
             profile.id,
             hbcfPolicy,
           ]);
+          if (before) await clearStaleChecks(query, profile.id, before);
         }
         const rows = await query(
           `insert into quotes (job_id, tradie_id, price, timeframe, scope_notes, line_items, is_sample, form_mode, own_form_url, logo_url, stage_payments, available_on, extra_fees, extra_fees_note, licence_insurance_note)

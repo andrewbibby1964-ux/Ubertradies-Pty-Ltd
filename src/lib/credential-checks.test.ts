@@ -16,6 +16,7 @@ const details: CheckedDetails = {
   public_liability_policy: "PL-1",
   public_liability_expiry: "2027-06-01",
   other: { qualification_number: "Q-1", wwcc_expiry: null },
+  country: "Australia",
   trades: ["plumbing"],
   places: ["NSW, Australia"],
 };
@@ -46,6 +47,22 @@ describe("Checks end when the details behind them change", () => {
       ...none,
       insurance: true,
     });
+  });
+
+  it("ends stale checks wherever a provider can change a reviewed detail", () => {
+    const app = new URL("../app/api/", import.meta.url);
+    const writers = (readdirSync(app, { recursive: true }) as string[])
+      .filter((file) => file.endsWith("route.ts"))
+      .map((file) => ({ file, source: readFileSync(new URL(file, app), "utf8") }))
+      .filter(({ source }) =>
+        /update tradie_profiles\s+set[^`]*\b(business_name|legal_name|abn|country|licence_number|public_liability_\w+|hbcf_\w+) =/.test(source),
+      );
+    assert.ok(writers.length >= 3);
+    for (const { file, source } of writers) assert.match(source, /clearStaleChecks\(query/, file);
+  });
+
+  it("ends the licence check when the listing moves to another country", () => {
+    assert.deepEqual(staleChecks(details, { ...details, country: "New Zealand" }), { ...none, licence: true });
   });
 
   it("ends every check when the listing takes another name", () => {
