@@ -1,4 +1,4 @@
-import { tradeName } from "./constants";
+import { isRegion, tradeName } from "./constants";
 import { sql } from "./db";
 import { redactPublicContactDetails } from "./public-jobs";
 import { NOT_A_TEST_PROFILE } from "./queries";
@@ -42,8 +42,10 @@ function publicText(value: unknown, max: number): string {
   return cleanText(redactPublicContactDetails(cleanText(value, Infinity)), max);
 }
 
+/* Regions are free text too, so show only the ones on our own list: anything else could be a street address. */
 export function suburbLevelLocation(_suburb?: string | null, region?: string | null): string {
-  return publicText(region, 80);
+  const name = cleanText(region, 80);
+  return isRegion(name) ? name : "";
 }
 
 export function liveActivityHasItems(feed: LiveActivityFeed): boolean {
@@ -144,7 +146,7 @@ export async function loadLiveActivityFeed(limit = 5): Promise<LiveActivityFeed>
     businesses: businesses.map((row) => ({
       id: row.id,
       businessName: cleanBusinessName(row.business_name, 80) || "Provider",
-      region: publicText(row.region, 80),
+      region: suburbLevelLocation(null, row.region),
     })),
     openJobs: openJobs.map((row) => ({
       id: row.id,

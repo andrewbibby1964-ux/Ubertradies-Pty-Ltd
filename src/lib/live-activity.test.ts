@@ -32,9 +32,14 @@ describe("Homepage live activity and first screen", () => {
     assert.equal(reviewQueries.match(/\$\{LIVE_USER\}/g)?.length, 2);
   });
 
-  it("strips contact details from regions, and before shortening comments", () => {
-    assert.doesNotMatch(suburbLevelLocation(null, "Sydney 0412 345 678"), /0412|678/);
-    assert.match(suburbLevelLocation(null, "Sydney 0412 345 678"), /Sydney/);
+  it("shows only regions from our own list, never typed-in text", () => {
+    for (const typed of ["12 Smith Street", "Sydney 0412 345 678", "Unit 3, Sydney", "", null]) {
+      assert.equal(suburbLevelLocation(null, typed), "");
+    }
+    assert.doesNotMatch(source, /publicText\(row\.region/);
+  });
+
+  it("strips contact details before shortening comments", () => {
     const max = 180;
     for (const contact of ["andrew@example.com", "0412 345 678"]) {
       for (let cut = 1; cut < contact.length; cut += 1) {
