@@ -103,7 +103,7 @@ export async function POST(request: Request) {
       referredDevice: device,
       code: typeof body.referralCode === "string" ? body.referralCode : typeof body.ref === "string" ? body.ref : null,
     }).catch(() => undefined);
-    await createSession(user.id, request);
+    await createSession(user.id, request, passwordHash);
     const response = jsonOk({ user: publicUser(user), privacyAcceptedAt: consent.privacyAcceptedAt }, 201);
     response.headers.append(
       "set-cookie",

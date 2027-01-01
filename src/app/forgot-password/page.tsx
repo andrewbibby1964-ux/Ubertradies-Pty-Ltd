@@ -24,7 +24,7 @@ export default function ForgotPasswordPage() {
         body: JSON.stringify({ email }),
       });
       const data = await readAuthApiResponse(res);
-      if (res.ok) setSent(true);
+      if (res.ok && data.ok === true) setSent(true);
       else setError(authApiErrorMessage(res, data, "Could not send the reset link. Try again."));
     } catch {
       setError("Could not reach the site. Check your connection and try again.");

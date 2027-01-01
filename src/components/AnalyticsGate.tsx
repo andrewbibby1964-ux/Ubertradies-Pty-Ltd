@@ -6,8 +6,8 @@ import { useState } from "react";
 const PRIVATE_PATH = "/reset-password";
 
 /**
- * Keeps analytics scripts off the reset page, because its address holds a one-time password token.
- * A visit that starts there stays without them until the next full page load, so going back is safe too.
+ * Keeps analytics scripts off the reset page, because its address arrives with a one-time password token.
+ * A visit that starts there stays without them until the next full page load.
  */
 export function AnalyticsGate({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
