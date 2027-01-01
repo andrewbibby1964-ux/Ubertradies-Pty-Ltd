@@ -200,7 +200,17 @@ export async function POST(request: Request) {
           trade,
           suburb,
           region,
+          country: country || null,
+          workMode: String(workMode),
+          propertyKind,
+          paymentSchedule,
           description,
+          budgetMin,
+          budgetMax,
+          urgency,
+          maxQuotes,
+          deliveryChannel: delivery.channel,
+          quoteInclude,
         });
         if (justPosted) return { job: justPosted, duplicate: true };
         const inserted = await query<Job>(

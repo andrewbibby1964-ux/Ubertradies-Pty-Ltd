@@ -7,13 +7,34 @@ import { assertJobAcceptsQuote, assertQuoteCanBeAccepted, findJustPostedJob } fr
 describe("Double submit guards", () => {
   let db: PGlite;
   const query = (async (text: string, params: unknown[] = []) => (await db.query(text, params)).rows) as typeof sql;
-  const post = { customerId: "c1", title: "Leaking tap", trade: "plumbing", suburb: "Parramatta", region: "Sydney", description: "Kitchen tap leaking badly." };
+  const post = {
+    customerId: "c1",
+    title: "Leaking tap",
+    trade: "plumbing",
+    suburb: "Parramatta",
+    region: "Sydney",
+    country: null,
+    workMode: "onsite",
+    propertyKind: "residential",
+    paymentSchedule: "full",
+    description: "Kitchen tap leaking badly.",
+    budgetMin: null,
+    budgetMax: 250.5,
+    urgency: "flexible",
+    maxQuotes: 2,
+    deliveryChannel: "email",
+    quoteInclude: ["gst", "materials"],
+  };
 
   before(async () => {
     db = new PGlite();
     await db.exec(`
       create table users (id text primary key);
       create table jobs (id text primary key, customer_id text, title text, trade_slug text, suburb text, region text,
+        country text, work_mode text default 'onsite', property_kind text default 'residential',
+        payment_schedule text default 'full', budget_min numeric(10,2), budget_max numeric(10,2),
+        urgency text default 'flexible', customer_delivery_channel text default 'email',
+        quote_include jsonb default '["gst", "materials"]',
         description text, status text default 'Open', max_quotes int, created_at timestamptz default now());
       create table quotes (id text primary key, job_id text, tradie_id text, status text default 'submitted');
       insert into users values ('c1'), ('c2');
@@ -21,13 +42,29 @@ describe("Double submit guards", () => {
   });
   beforeEach(async () => {
     await db.exec(`delete from quotes; delete from jobs;
-      insert into jobs (id, customer_id, title, trade_slug, suburb, region, description, max_quotes)
-      values ('j1', 'c1', 'Leaking tap', 'plumbing', 'Parramatta', 'Sydney', 'Kitchen tap leaking badly.', 2);`);
+      insert into jobs (id, customer_id, title, trade_slug, suburb, region, description, max_quotes, budget_max)
+      values ('j1', 'c1', 'Leaking tap', 'plumbing', 'Parramatta', 'Sydney', 'Kitchen tap leaking badly.', 2, 250.5);`);
   });
   after(() => db.close());
 
   it("recognises the same job posted moments ago", async () => {
     assert.equal((await findJustPostedJob(query, post))?.id, "j1");
+  });
+
+  it("lets a repost through when any chosen setting changed", async () => {
+    const changes: Partial<typeof post>[] = [
+      { budgetMax: 400 },
+      { propertyKind: "commercial" },
+      { paymentSchedule: "stages" },
+      { urgency: "urgent" },
+      { maxQuotes: 5 },
+      { workMode: "remote" },
+      { deliveryChannel: "sms" },
+      { quoteInclude: ["gst"] },
+    ];
+    for (const change of changes) {
+      assert.equal(await findJustPostedJob(query, { ...post, ...change }), null, JSON.stringify(change));
+    }
   });
 
   it("lets a different job, another customer, or a later repeat through", async () => {
