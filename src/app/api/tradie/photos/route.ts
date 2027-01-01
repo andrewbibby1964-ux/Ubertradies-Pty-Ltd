@@ -1,9 +1,10 @@
-import { withRole } from "@/lib/api";
+import { rateLimit, withRole } from "@/lib/api";
 import { sqlOne } from "@/lib/db";
 import { MAX_UPLOAD_PHOTO_BYTES, processUploadedPhoto } from "@/lib/image-process";
 import { MAX_TRADIE_PHOTOS } from "@/lib/photos";
 import { countTradiePhotos, getTradieByUserId, listTradiePhotos } from "@/lib/queries";
-import { cleanText, jsonError, jsonOk } from "@/lib/validate";
+import { jsonError, jsonOk } from "@/lib/validate";
+import { sanitizeWorkCaption } from "@/lib/work-photos";
 
 export async function GET() {
   return withRole(["tradie"], async (user) => {
@@ -15,6 +16,13 @@ export async function GET() {
 
 export async function POST(request: Request) {
   return withRole(["tradie"], async (user) => {
+    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+    if (!(await rateLimit(`tradie-photo:${user.id}`, 12, 10 * 60 * 1000))) {
+      return jsonError("Too many photo uploads. Try again later.", 429);
+    }
+    if (!(await rateLimit(`tradie-photo-ip:${ip}`, 20, 10 * 60 * 1000))) {
+      return jsonError("Too many photo uploads. Try again later.", 429);
+    }
     const profile = await getTradieByUserId(user.id);
     if (!profile) return jsonError("Save the provider profile before adding job photos.", 400);
     const form = await request.formData().catch(() => null);
@@ -30,7 +38,7 @@ export async function POST(request: Request) {
     if (existing >= MAX_TRADIE_PHOTOS) {
       return jsonError(`You can show up to ${MAX_TRADIE_PHOTOS} job photos on the listing.`);
     }
-    const caption = cleanText(form.get("caption"), 160);
+    const caption = sanitizeWorkCaption(form.get("caption"), 160);
     const row = await sqlOne<{ id: string }>(
       `insert into tradie_photos (tradie_id, caption, content_type, image_bytes)
        values ($1, $2, $3, $4)

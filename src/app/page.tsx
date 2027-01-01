@@ -6,6 +6,7 @@ import { HomeFreeListings } from "@/components/HomeFreeListings";
 import { HomeHeroCopy } from "@/components/HomeHeroCopy";
 import { HomeQuickSearch } from "@/components/HomeQuickSearch";
 import { HomeRollingSlideshow } from "@/components/HomePhotos";
+import { RecentWorkStrip } from "@/components/RecentWorkStrip";
 import { JsonLd } from "@/components/JsonLd";
 import { LaunchRoadmap } from "@/components/LaunchRoadmap";
 import { PrelaunchBanner } from "@/components/PrelaunchBanner";
@@ -39,6 +40,7 @@ import {
 } from "@/lib/constants";
 import { READINESS_PILLARS } from "@/lib/readiness";
 import { listTradies } from "@/lib/queries";
+import { listRecentApprovedWorkPairs } from "@/lib/work-photo-store";
 import { localeFromPageSearch } from "@/lib/page-locale";
 import { HOME_DESCRIPTION, HOME_TITLE, homepageJsonLd, pageMetadata } from "@/lib/seo";
 import { getCurrentUser } from "@/lib/auth";
@@ -68,7 +70,7 @@ export default async function HomePage() {
   ];
   const user = await getCurrentUser();
   const tradieViewer = canViewTradiePricing(user);
-  const [nswTradies, trainers, ndisProviders, widerProviders, interstate, newZealand, worldwide] =
+  const [nswTradies, trainers, ndisProviders, widerProviders, interstate, newZealand, worldwide, recentWork] =
     await Promise.all([
       listTradies({ regions: [...AU_LAUNCH_REGIONS], trades: [...TRADE_SLUGS] }),
       listTradies({ regions: [...LIVE_REGIONS], trades: [...TRAINING_SLUGS] }),
@@ -77,6 +79,7 @@ export default async function HomePage() {
       listTradies({ regions: [...WIDER_AUSTRALIA_REGIONS] }),
       listTradies({ regions: [...NEW_ZEALAND_REGIONS] }),
       listTradies({ regions: worldwideRegions }),
+      listRecentApprovedWorkPairs(8).catch(() => []),
     ]);
   const featuredNsw = nswTradies.slice(0, 6);
   const featuredInterstate = representativeInterstate(interstate);
@@ -107,6 +110,7 @@ export default async function HomePage() {
         </p>
       </section>
       <HomeRollingSlideshow />
+      <RecentWorkStrip pairs={recentWork} />
       <PrelaunchBanner showTradieCopy={tradieViewer} />
       <HomeFreeListings role={user?.role} />
       {tradieViewer ? <TradieHomePricing /> : null}

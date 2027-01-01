@@ -13,3 +13,9 @@ alter table jobs add column if not exists completion_auto_at timestamptz;
 create index if not exists jobs_posted_ip_created_idx on jobs (posted_ip, created_at desc)
   where posted_ip is not null;
 create index if not exists jobs_customer_created_idx on jobs (customer_id, created_at desc);
+
+update jobs
+set completion_confirmed_at = coalesce(completion_confirmed_at, completed_at, updated_at)
+where status = 'Completed'
+  and completion_confirmed_at is null
+  and completion_auto_at is null;
