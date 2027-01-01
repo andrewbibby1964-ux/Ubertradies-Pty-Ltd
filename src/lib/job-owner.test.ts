@@ -49,6 +49,8 @@ describe("Customer job close and edit", () => {
     assert.match(workspace, /Confirm close/);
     assert.match(workspace, /Keep job open/);
     assert.match(workspace, /Edit job/);
+    assert.match(workspace, /status: data.job\?\.status \?\? "Cancelled"/);
+    assert.match(workspace, /cache: "no-store"/);
     assert.match(dashboard, /Close job/);
     assert.match(dashboard, /Confirm close/);
     assert.match(dashboard, /yourJobs/);

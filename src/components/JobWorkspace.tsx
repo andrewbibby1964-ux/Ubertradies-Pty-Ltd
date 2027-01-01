@@ -58,7 +58,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
   const [editing, setEditing] = useState(false);
 
   const load = useCallback(async () => {
-    const meRes = await fetch("/api/auth/me");
+    const meRes = await fetch("/api/auth/me", { cache: "no-store" });
     const meData = await meRes.json();
     if (!meData.user && !meData.operator) {
       setError(t("formSignIn"));
@@ -66,7 +66,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
     }
     setMe(meData.user);
     setOperator(Boolean(meData.operator));
-    const res = await fetch(`/api/jobs/${jobId}`);
+    const res = await fetch(`/api/jobs/${jobId}`, { cache: "no-store" });
     const data = await res.json();
     if (!res.ok) {
       setError(data.error || "Could not load job");
@@ -203,8 +203,16 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
     else {
       setConfirmClose(false);
       setEditing(false);
+      setCanRequestMoreQuotes(false);
+      setJob((current) =>
+        current
+          ? { ...current, ...(data.job ?? {}), status: data.job?.status ?? "Cancelled" }
+          : current,
+      );
       setNotice("This job is closed. Providers will no longer see it as an open lead.");
       await load();
+      setJob((current) => (current ? { ...current, status: "Cancelled" } : current));
+      setCanRequestMoreQuotes(false);
     }
   }
 
@@ -508,9 +516,32 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           <div className="mt-4">
             <GetMoreQuotesButton
               jobId={job.id}
-              onUpdated={() => {
+              onUpdated={(payload) => {
                 setNotice("This job can receive more quotes.");
-                void load();
+                if (payload.customerQuoteLimitCopy) setCustomerQuoteLimitCopy(payload.customerQuoteLimitCopy);
+                setJob((current) =>
+                  current && payload.job
+                    ? {
+                        ...current,
+                        max_quotes: payload.job.max_quotes ?? current.max_quotes,
+                        allow_more_quotes: payload.job.allow_more_quotes ?? current.allow_more_quotes,
+                      }
+                    : current,
+                );
+                setCanRequestMoreQuotes(false);
+                void load().then(() => {
+                  if (payload.customerQuoteLimitCopy) setCustomerQuoteLimitCopy(payload.customerQuoteLimitCopy);
+                  setJob((current) =>
+                    current && payload.job
+                      ? {
+                          ...current,
+                          max_quotes: payload.job.max_quotes ?? current.max_quotes,
+                          allow_more_quotes: payload.job.allow_more_quotes ?? current.allow_more_quotes,
+                        }
+                      : current,
+                  );
+                  setCanRequestMoreQuotes(false);
+                });
               }}
             />
           </div>
