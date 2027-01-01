@@ -1,6 +1,7 @@
 import { tradeName } from "./constants";
 import { sql } from "./db";
 import { redactPublicContactDetails } from "./public-jobs";
+import { NOT_A_TEST_PROFILE } from "./queries";
 import { cleanBusinessName, cleanText } from "./validate";
 
 export type LiveActivityBusiness = {
@@ -9,9 +10,9 @@ export type LiveActivityBusiness = {
   region: string;
 };
 
+/* No job title: customers type it freely, so it can hold a name or street address. */
 export type LiveActivityJob = {
   id: string;
-  title: string;
   tradeName: string;
   location: string;
 };
@@ -54,10 +55,6 @@ export function liveActivityHasItems(feed: LiveActivityFeed): boolean {
   );
 }
 
-export function publicJobTitle(title: string): string {
-  return publicText(title, 120) || "Job request";
-}
-
 export function publicReviewComment(comment: string): string {
   return publicText(comment, 180);
 }
@@ -73,13 +70,14 @@ export async function loadLiveActivityFeed(limit = 5): Promise<LiveActivityFeed>
        where p.is_sample = false
          and p.listing_status = 'active'
          and p.business_name <> ''
+         and ${NOT_A_TEST_PROFILE}
          and ${LIVE_USER}
        order by p.created_at desc
        limit $1`,
       [cap],
     ),
-    sql<{ id: string; title: string; trade_slug: string; region: string }>(
-      `select j.id, j.title, j.trade_slug, j.region
+    sql<{ id: string; trade_slug: string; region: string }>(
+      `select j.id, j.trade_slug, j.region
        from jobs j
        join users u on u.id = j.customer_id
        where j.is_sample = false
@@ -89,8 +87,8 @@ export async function loadLiveActivityFeed(limit = 5): Promise<LiveActivityFeed>
        limit $1`,
       [cap],
     ),
-    sql<{ id: string; title: string; trade_slug: string; region: string }>(
-      `select j.id, j.title, j.trade_slug, j.region
+    sql<{ id: string; trade_slug: string; region: string }>(
+      `select j.id, j.trade_slug, j.region
        from jobs j
        join users u on u.id = j.customer_id
        where j.is_sample = false
@@ -110,6 +108,7 @@ export async function loadLiveActivityFeed(limit = 5): Promise<LiveActivityFeed>
          join jobs j on j.id = r.job_id
          where p.is_sample = false
            and p.listing_status = 'active'
+           and ${NOT_A_TEST_PROFILE}
            and cu.is_demo = false
            and j.is_sample = false
            and cu.email not ilike '%@ubertradies.example'
@@ -124,6 +123,7 @@ export async function loadLiveActivityFeed(limit = 5): Promise<LiveActivityFeed>
            and pr.published_at is not null
            and p.is_sample = false
            and p.listing_status = 'active'
+           and ${NOT_A_TEST_PROFILE}
            and cu.is_demo = false
            and tu.is_demo = false
            and j.is_sample = false
@@ -144,13 +144,11 @@ export async function loadLiveActivityFeed(limit = 5): Promise<LiveActivityFeed>
     })),
     openJobs: openJobs.map((row) => ({
       id: row.id,
-      title: publicJobTitle(row.title),
       tradeName: tradeName(row.trade_slug),
       location: suburbLevelLocation(null, row.region),
     })),
     completedJobs: completedJobs.map((row) => ({
       id: row.id,
-      title: publicJobTitle(row.title),
       tradeName: tradeName(row.trade_slug),
       location: suburbLevelLocation(null, row.region),
     })),

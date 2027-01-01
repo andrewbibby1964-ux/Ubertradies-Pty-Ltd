@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
-import { liveActivityHasItems, publicJobTitle, publicReviewComment, suburbLevelLocation } from "./live-activity.ts";
+import { liveActivityHasItems, publicReviewComment, suburbLevelLocation } from "./live-activity.ts";
+import { NOT_A_TEST_PROFILE } from "./queries.ts";
 
 const home = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
 const hero = readFileSync(new URL("../components/HomeHeroCopy.tsx", import.meta.url), "utf8");
@@ -16,19 +17,25 @@ describe("Homepage live activity and first screen", () => {
     assert.equal(suburbLevelLocation("Call 0412 345 678", "Sydney"), "Sydney");
     assert.equal(suburbLevelLocation("", "Sydney"), "Sydney");
     assert.doesNotMatch(source, /j\.suburb/);
+    assert.doesNotMatch(source, /j\.title/);
+    assert.doesNotMatch(activity, /item\.title/);
   });
 
-  it("strips contact details from regions, and before shortening titles and comments", () => {
+  it("leaves internal check profiles out of businesses and reviews", () => {
+    assert.equal(source.match(/\$\{NOT_A_TEST_PROFILE\}/g)?.length, 3);
+    assert.match(NOT_A_TEST_PROFILE, /launch check/);
+  });
+
+  it("strips contact details from regions, and before shortening comments", () => {
     assert.doesNotMatch(suburbLevelLocation(null, "Sydney 0412 345 678"), /0412|678/);
     assert.match(suburbLevelLocation(null, "Sydney 0412 345 678"), /Sydney/);
-    for (const [clean, max] of [[publicJobTitle, 120], [publicReviewComment, 180]] as const) {
-      for (const contact of ["andrew@example.com", "0412 345 678"]) {
-        for (let cut = 1; cut < contact.length; cut += 1) {
-          const lead = "word ".repeat(40).slice(0, max - cut - 1);
-          const out = clean(`${lead} ${contact} thanks`);
-          assert.ok(out.length <= max);
-          assert.doesNotMatch(out, /andrew|@|\d/, `cut at ${cut}: ${out.slice(-30)}`);
-        }
+    const max = 180;
+    for (const contact of ["andrew@example.com", "0412 345 678"]) {
+      for (let cut = 1; cut < contact.length; cut += 1) {
+        const lead = "word ".repeat(40).slice(0, max - cut - 1);
+        const out = publicReviewComment(`${lead} ${contact} thanks`);
+        assert.ok(out.length <= max);
+        assert.doesNotMatch(out, /andrew|@|\d/, `cut at ${cut}: ${out.slice(-30)}`);
       }
     }
   });

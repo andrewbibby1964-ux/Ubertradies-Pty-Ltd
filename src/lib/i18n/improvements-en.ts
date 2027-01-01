@@ -269,7 +269,7 @@ export const improvementsEn = {
   homeLiveOpenJobs: "Latest open job requests",
   homeLiveCompletedJobs: "Recently completed jobs",
   homeLiveReviews: "Latest reviews",
-  homeLivePrivacyNote: "Customer names, phone numbers, emails, and street addresses are not shown here.",
+  homeLivePrivacyNote: "Jobs show only the trade and region. Phone numbers and emails are removed from reviews.",
   homeCheckProviderTitle: "How to check a provider",
   homeCheckProviderLead:
     "Uber Tradies can review documents a provider submits. That operator document check is not the same as official government verification.",

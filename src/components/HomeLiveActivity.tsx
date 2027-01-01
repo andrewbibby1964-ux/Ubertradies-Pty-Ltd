@@ -43,13 +43,9 @@ export function HomeLiveActivity({ feed }: { feed: LiveActivityFeed }) {
               {feed.openJobs.map((item) => (
                 <li key={item.id}>
                   <Link href={`/jobs/${item.id}`} className="font-semibold tap-target">
-                    {item.title}
+                    {item.tradeName}
                   </Link>
-                  <span className="muted">
-                    {" "}
-                    · {item.tradeName}
-                    {item.location ? ` · ${item.location}` : ""}
-                  </span>
+                  {item.location ? <span className="muted"> · {item.location}</span> : null}
                 </li>
               ))}
             </ul>

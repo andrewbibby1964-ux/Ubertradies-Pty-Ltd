@@ -145,6 +145,17 @@ const PUBLIC_LIVE_TRADIE = `
   )
 `;
 
+/* Internal check profiles are not flagged as samples, so public lists leave them out by name. */
+export const NOT_A_TEST_PROFILE = `(
+  p.business_name not ilike '%browser plumbing%'
+  and p.business_name not ilike '%durable plumbing%'
+  and p.business_name not ilike '%flow plumbing%'
+  and p.business_name not ilike '%launch check%'
+  and p.business_name not ilike '%public check%'
+  and p.business_name not ilike '%status check%'
+  and p.business_name not ilike '%worldwide check%'
+)`;
+
 const PUBLIC_LIVE_JOB = `
   j.is_sample = false
   and u.is_demo = false
@@ -256,15 +267,7 @@ export async function listTradies(filters: {
   if (!filters.includeHidden) {
     clauses.push("p.listing_status = 'active'");
     clauses.push(PUBLIC_LIVE_TRADIE);
-    clauses.push(`(
-      p.business_name not ilike '%browser plumbing%'
-      and p.business_name not ilike '%durable plumbing%'
-      and p.business_name not ilike '%flow plumbing%'
-      and p.business_name not ilike '%launch check%'
-      and p.business_name not ilike '%public check%'
-      and p.business_name not ilike '%status check%'
-      and p.business_name not ilike '%worldwide check%'
-    )`);
+    clauses.push(NOT_A_TEST_PROFILE);
   }
   if (filters.trade) {
     params.push(filters.trade);
