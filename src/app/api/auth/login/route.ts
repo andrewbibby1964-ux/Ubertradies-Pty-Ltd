@@ -1,5 +1,4 @@
 import {
-  bindUserIdentity,
   createSession,
   findUserByEmail,
   publicUser,
@@ -7,6 +6,8 @@ import {
   verifyPassword,
 } from "@/lib/auth";
 import { handleApiError, rateLimit, readJson } from "@/lib/api";
+import { sql } from "@/lib/db";
+import { bindUserIdentity } from "@/lib/session-store";
 import { cleanEmail, jsonError, jsonOk } from "@/lib/validate";
 
 export async function POST(request: Request) {
@@ -34,11 +35,11 @@ export async function POST(request: Request) {
       if (user.identity_sub && user.identity_sub !== viewer.sub) {
         return jsonError("This marketplace account is linked to a different signed-in viewer.", 403);
       }
-      if (!(await bindUserIdentity(user.id, viewer.sub))) {
+      if (!(await bindUserIdentity(sql, user.id, viewer.sub, user.password_hash))) {
         return jsonError("This marketplace account is linked to a different signed-in viewer.", 403);
       }
     }
-    await createSession(user.id, request);
+    await createSession(user.id, request, user.password_hash);
     return jsonOk({ user: publicUser(user) });
   } catch (error) {
     return handleApiError(error);

@@ -1,5 +1,6 @@
 import { AUSTRALIAN_STATES, LIVE_COUNTRIES, LIVE_REGIONS, TRADES } from "./constants";
 import { listTradies } from "./queries";
+import { tradiePublicPath } from "./tradie-urls";
 import {
   PUBLIC_SITEMAP_PATHS,
   SITEMAP_PRIORITIES,
@@ -9,7 +10,7 @@ import {
 } from "./seo";
 import { hreflangLanguages, isHreflangPath } from "./language-urls";
 import { CATEGORY_PAGES, categoryPagePath } from "./category-pages";
-import { LOCAL_LANDINGS, localLandingPath } from "./local-landings";
+import { LOCAL_LANDINGS, localLandingPathFor } from "./local-landings";
 import { SEO_REGION_LANDINGS, SEO_TRADE_LANDINGS, seoRegionPath, seoTradePath } from "./seo-landings";
 import type { SitemapXmlEntry } from "./sitemap-xml";
 import { SPECIALTIES, specialtyPath } from "./specialties";
@@ -53,12 +54,21 @@ export async function buildSitemapEntries(): Promise<SitemapXmlEntry[]> {
     changeFrequency: "weekly",
     priority: 0.74,
   }));
-  const localLandingEntries: SitemapXmlEntry[] = LOCAL_LANDINGS.map((landing) => ({
-    url: `${SITE_URL}${localLandingPath(landing.trade, landing.place)}`,
-    lastModified,
-    changeFrequency: "weekly",
-    priority: 0.72,
-  }));
+  const localLandingEntries: SitemapXmlEntry[] = [];
+  for (const landing of LOCAL_LANDINGS) {
+    try {
+      const tradies = await listTradies({ trade: landing.catalogSlug, region: landing.region });
+      if (tradies.length === 0) continue;
+    } catch {
+      continue;
+    }
+    localLandingEntries.push({
+      url: `${SITE_URL}${localLandingPathFor(landing)}`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.72,
+    });
+  }
   const tradeEntries: SitemapXmlEntry[] = TRADES.map((trade) => ({
     url: `${SITE_URL}${tradiesDirectoryPath({ trade: trade.slug })}`,
     lastModified,
@@ -88,7 +98,7 @@ export async function buildSitemapEntries(): Promise<SitemapXmlEntry[]> {
   try {
     const tradies = await listTradies({});
     profileEntries = tradies.map((tradie) => ({
-      url: `${SITE_URL}/tradies/${tradie.id}`,
+      url: `${SITE_URL}${tradiePublicPath(tradie.id, tradie.business_name)}`,
       lastModified,
       changeFrequency: "weekly",
       priority: 0.5,

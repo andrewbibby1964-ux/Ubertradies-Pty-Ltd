@@ -3,6 +3,7 @@ import { Fraunces, Outfit } from "next/font/google";
 import { cookies, headers } from "next/headers";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { AnalyticsGate } from "@/components/AnalyticsGate";
 import { ContactBar } from "@/components/ContactBar";
 import { GoogleTagManager, GoogleTagManagerNoscript } from "@/components/GoogleTagManager";
 import { PrivacyNotice } from "@/components/PrivacyNotice";
@@ -90,8 +91,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html lang={meta.htmlLang} dir={meta.dir}>
       <body className={`${outfit.variable} ${fraunces.variable} antialiased`}>
-        <GoogleTagManagerNoscript />
-        <GoogleTagManager />
+        <AnalyticsGate>
+          <GoogleTagManagerNoscript />
+          <GoogleTagManager />
+        </AnalyticsGate>
         <I18nProvider initialLocale={locale}>
           <CurrencyProvider initialCurrency={currency} initialFx={fx}>
             <SkipLink />
@@ -104,8 +107,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             <FloatingSupportCall />
             <VoiceGuide />
             <PrivacyNotice />
-            <Analytics />
-            <SpeedInsights />
+            <AnalyticsGate>
+              <Analytics />
+              <SpeedInsights />
+            </AnalyticsGate>
           </CurrencyProvider>
         </I18nProvider>
       </body>

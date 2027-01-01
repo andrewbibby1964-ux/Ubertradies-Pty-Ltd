@@ -113,7 +113,7 @@ describe("Australian tradie benchmarks hub", () => {
     assert.match(paymentsSource, /BenchmarksCta/);
     assert.match(tradiesSource, /BenchmarksCta/);
     assert.match(postJobLayout, /BenchmarksCta/);
-    assert.match(pricingAlias, /canonical: "\/payments"/);
+    assert.match(pricingAlias, /path: "\/pricing"/);
     assert.match(postJobAlias, /jobs\/new\/page/);
     assert.doesNotMatch(llms, /https:\/\/ubertradies\.site\/benchmarks/);
     assert.doesNotMatch(llms, /A\$\s*\d/);

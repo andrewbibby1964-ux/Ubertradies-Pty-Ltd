@@ -1,0 +1,28 @@
+import type { LocaleCode } from "./locales";
+
+export const FORGOT_PASSWORD_COPY: Record<LocaleCode, string> = {
+  en: "Forgot your password?",
+  es: "¿Olvidaste tu contraseña?",
+  fr: "Mot de passe oublié ?",
+  de: "Passwort vergessen?",
+  pt: "Esqueceu a senha?",
+  it: "Password dimenticata?",
+  nl: "Wachtwoord vergeten?",
+  pl: "Nie pamiętasz hasła?",
+  tr: "Şifrenizi mi unuttunuz?",
+  ar: "هل نسيت كلمة المرور؟",
+  hi: "पासवर्ड भूल गए?",
+  "zh-Hans": "忘记密码？",
+  "zh-Hant": "忘記密碼？",
+  ja: "パスワードをお忘れですか？",
+  ko: "비밀번호를 잊으셨나요?",
+  vi: "Quên mật khẩu?",
+  id: "Lupa kata sandi?",
+  th: "ลืมรหัสผ่าน?",
+  fil: "Nakalimutan ang password?",
+  ru: "Забыли пароль?",
+  uk: "Забули пароль?",
+  sw: "Umesahau nenosiri?",
+  he: "שכחת את הסיסמה?",
+  ur: "پاس ورڈ بھول گئے؟",
+};

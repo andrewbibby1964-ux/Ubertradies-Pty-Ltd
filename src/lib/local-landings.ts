@@ -248,10 +248,56 @@ function buildLanding(trade: LocalTradeSlug, place: LocalPlaceSlug): LocalLandin
 
 const NSW_PLACES = ["sydney", "central-coast", "newcastle"] as const;
 
+const EXTRA_LANDINGS: readonly LocalLanding[] = [
+  {
+    trade: "builder",
+    place: "sydney",
+    tradeName: "Pool builder",
+    placeName: "NSW",
+    catalogSlug: "landscaping-pools",
+    region: "Sydney",
+    title: "Pool builders in NSW",
+    description:
+      "Find listed pool builders covering NSW, or post a lawful pool job. Public listings show real registered providers only.",
+    intro:
+      "Use this page to look for listed pool and landscaping providers covering New South Wales, starting with Sydney listings, or to post a lawful job for that work. Public listings show real registered providers only.",
+    licensing:
+      "Pool building in NSW can need the correct contractor licence and, for residential work over the HBCF threshold, home building compensation cover. Check the official NSW register before work starts. Uber Tradies does not verify that register automatically.",
+    commonWork:
+      "NSW pool jobs commonly include new pool builds, renovations, equipment replacement, fencing coordination, and leak finding after wet weather.",
+    postJob:
+      "Post a job with the suburb, timing, and a short description of the work. Providers can then quote. Job payments stay between you and the provider. Uber Tradies is not a party to the work contract.",
+    officialLabel: "Verify NSW contractor licences",
+    officialHref: "https://www.nsw.gov.au/departments-and-agencies/building-commission",
+  },
+  {
+    trade: "builder",
+    place: "melbourne",
+    tradeName: "Commercial contractor",
+    placeName: "Melbourne",
+    catalogSlug: "building",
+    region: "Melbourne",
+    title: "Commercial contractors in Melbourne",
+    description:
+      "Find listed commercial contractors covering Melbourne, or post a lawful commercial job. Public listings show real registered providers only.",
+    intro:
+      "Use this page to look for listed building and commercial contractors covering Melbourne, or to post a lawful commercial job. Public listings show real registered providers only.",
+    licensing:
+      "Commercial building work in Victoria still needs the right registration or licence for the work. Ask for those details and check the official register. Uber Tradies does not verify that register automatically.",
+    commonWork:
+      "Melbourne commercial jobs commonly include office fit-outs, shopfront repairs, make-good works, and maintenance for strata or business premises.",
+    postJob:
+      "Post a job with the suburb, timing, and a short description of the work. Providers can then quote. Job payments stay between you and the provider. Uber Tradies is not a party to the work contract.",
+    officialLabel: "Building and Plumbing Commission",
+    officialHref: "https://www.bpc.vic.gov.au/",
+  },
+];
+
 export const LOCAL_LANDINGS: readonly LocalLanding[] = [
   ...LOCAL_TRADE_SLUGS.flatMap((trade) => NSW_PLACES.map((place) => buildLanding(trade, place))),
   buildLanding("builder", "brisbane"),
   buildLanding("landscaper", "melbourne"),
+  ...EXTRA_LANDINGS,
 ];
 
 export function localLandingPath(trade: string, place: string): string {
@@ -259,13 +305,26 @@ export function localLandingPath(trade: string, place: string): string {
 }
 
 export function localLanding(trade: string, place: string): LocalLanding | undefined {
-  return LOCAL_LANDINGS.find((item) => item.trade === trade && item.place === place);
+  if (trade === "pool-builder" && place === "nsw") {
+    return LOCAL_LANDINGS.find((item) => item.title === "Pool builders in NSW");
+  }
+  if (trade === "commercial" && place === "melbourne") {
+    return LOCAL_LANDINGS.find((item) => item.title === "Commercial contractors in Melbourne");
+  }
+  return LOCAL_LANDINGS.find((item) => item.trade === trade && item.place === place && !item.title.startsWith("Pool ") && !item.title.startsWith("Commercial "));
 }
 
-export function localLandingMetadata(landing: LocalLanding) {
+export function localLandingPathFor(landing: LocalLanding): string {
+  if (landing.title === "Pool builders in NSW") return "/trades/pool-builder/nsw";
+  if (landing.title === "Commercial contractors in Melbourne") return "/trades/commercial/melbourne";
+  return localLandingPath(landing.trade, landing.place);
+}
+
+export function localLandingMetadata(landing: LocalLanding, index = true) {
   return pageMetadata({
     title: landing.title,
     description: landing.description,
-    path: localLandingPath(landing.trade, landing.place),
+    path: localLandingPathFor(landing),
+    index,
   });
 }

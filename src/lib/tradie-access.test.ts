@@ -121,7 +121,11 @@ describe("Tradie pricing visibility", () => {
     assert.match(payments, /TradiePricingPrompt/);
     assert.match(payments, /PricingChoice/);
     assert.match(payments, /CreditsHub/);
-    assert.match(pricing, /PaymentsPage/);
+    assert.match(pricing, /What is free/);
+    assert.match(pricing, /YEARLY_LEAD_PACKS/);
+    assert.match(pricing, /MONTHLY_PLANS/);
+    assert.match(pricing, /ADVERTISING_PLAN/);
+    assert.doesNotMatch(pricing, /PaymentsPage/);
     assert.match(credits, /PaymentsPage/);
     assert.match(benchmarks, /TradiePricingGate/);
     assert.match(advertise, /TradiePricingGate/);

@@ -1,4 +1,5 @@
 export type AuthApiPayload = {
+  ok?: boolean;
   error?: string;
   code?: string;
   user?: { role?: string };
