@@ -38,6 +38,7 @@ type JobDraft = {
   workMode?: string;
   description?: string;
   urgency?: string;
+  budgetMax?: string;
   quoteInclude?: QuoteIncludeKey[];
 };
 
@@ -154,6 +155,7 @@ function NewJobForm() {
       }
       if (parsed.title) setJobTitle(parsed.title);
       if (parsed.trade && !isTradeSlug(requestedTrade) && !requestedSpecialty) setTrade(parsed.trade);
+      if (parsed.budgetMax) setBudgetMax(String(parsed.budgetMax));
       if (Array.isArray(parsed.quoteInclude) && parsed.quoteInclude.length) {
         setQuoteInclude(QUOTE_INCLUDE_KEYS.filter((key) => parsed.quoteInclude?.includes(key)));
       }
