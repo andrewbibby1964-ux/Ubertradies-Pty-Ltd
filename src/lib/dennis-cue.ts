@@ -72,8 +72,12 @@ function isNewTopic(text: string): boolean {
   );
 }
 
-function isFollowUp(question: string): boolean {
-  return !isNewTopic(question) && !isProviderIntent(question) && !isCustomerIntent(question);
+function isFollowUp(question: string, history: ChatTurn[]): boolean {
+  if (isNewTopic(question)) return false;
+  const prior = safeUserTurns(history).join("\n");
+  if (!isCustomerIntent(prior) && !isProviderIntent(prior)) return false;
+  const startsNewRequest = Boolean(detectTrade(question) && detectPlace(question));
+  return !startsNewRequest;
 }
 
 function isEmergency(text: string): boolean {
@@ -420,7 +424,7 @@ function identityReply(): DennisCueReply {
 export function answerDennisCue(input: { question: string; history?: ChatTurn[] }): DennisCueReply {
   const question = input.question.trim();
   const history = input.history ?? [];
-  const followUp = history.length > 0 && isFollowUp(question);
+  const followUp = history.length > 0 && isFollowUp(question, history);
   const text = followUp ? combinedUserText(question, history) : question;
   const lower = text.toLowerCase();
 

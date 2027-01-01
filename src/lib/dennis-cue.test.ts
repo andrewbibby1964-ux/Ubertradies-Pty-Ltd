@@ -182,6 +182,17 @@ describe("spec scenarios", () => {
     assert.match(expiry.answer, /expire/i);
   });
 
+  it("keeps the earlier job details when the customer adds timing", () => {
+    const reply = answerDennisCue({
+      question: "I need it this week",
+      history: [{ role: "user", content: "My deck is rotting and I need someone in Gosford to fix it" }],
+    });
+    assert.ok(reply.job);
+    assert.match(reply.jobDraftText ?? "", /Gosford/);
+    assert.match(reply.jobDraftText ?? "", /rotting|deck/i);
+    assert.match(reply.jobDraftText ?? "", /this week/i);
+  });
+
   it("still drafts a listing when the provider says they are licensed", () => {
     const reply = answerDennisCue({
       question: "I'm a licensed electrician in Newcastle. Help me write my listing",
