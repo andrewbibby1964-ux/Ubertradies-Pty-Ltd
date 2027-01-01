@@ -4,16 +4,7 @@ import Link from "next/link";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { useI18n } from "@/components/I18nProvider";
 import { authApiErrorMessage, readAuthApiResponse } from "@/lib/auth-response";
-
-const TOKEN_KEY = "ut_reset_token";
-
-function forgetStoredToken() {
-  try {
-    window.sessionStorage.removeItem(TOKEN_KEY);
-  } catch {
-    // Storage is switched off, so nothing was kept.
-  }
-}
+import { forgetStoredToken, RESET_TOKEN_KEY } from "@/lib/reset-token";
 
 export default function ResetPasswordPage() {
   const { t } = useI18n();
@@ -28,8 +19,8 @@ export default function ResetPasswordPage() {
     function takeToken() {
       const fromLink = new URLSearchParams(window.location.hash.slice(1)).get("token");
       try {
-        token.current = fromLink || token.current || window.sessionStorage.getItem(TOKEN_KEY) || "";
-        if (token.current) window.sessionStorage.setItem(TOKEN_KEY, token.current);
+        token.current = fromLink || token.current || window.sessionStorage.getItem(RESET_TOKEN_KEY) || "";
+        if (token.current) window.sessionStorage.setItem(RESET_TOKEN_KEY, token.current);
       } catch {
         token.current = fromLink || token.current;
       }

@@ -1,7 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
+import { forgetStoredToken } from "@/lib/reset-token";
 
 const PRIVATE_PATH = "/reset-password";
 
@@ -12,5 +13,10 @@ const PRIVATE_PATH = "/reset-password";
 export function AnalyticsGate({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [startedPrivate] = useState(pathname === PRIVATE_PATH);
+  // A full page load out of the reset page skips that page's own cleanup, so every other page drops a leftover token.
+  // A layout effect runs before the effects that load the analytics scripts.
+  useLayoutEffect(() => {
+    if (pathname !== PRIVATE_PATH) forgetStoredToken();
+  }, [pathname]);
   return startedPrivate || pathname === PRIVATE_PATH ? null : children;
 }
