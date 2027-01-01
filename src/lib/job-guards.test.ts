@@ -51,6 +51,11 @@ describe("Double submit guards", () => {
     assert.equal((await findJustPostedJob(query, post))?.id, "j1");
   });
 
+  it("recognises a retry after the first copy was booked", async () => {
+    await db.exec(`update jobs set status = 'Booked'`);
+    assert.equal((await findJustPostedJob(query, post))?.id, "j1");
+  });
+
   it("lets a repost through when any chosen setting changed", async () => {
     const changes: Partial<typeof post>[] = [
       { budgetMax: 400 },

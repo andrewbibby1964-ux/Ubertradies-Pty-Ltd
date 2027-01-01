@@ -49,6 +49,7 @@ type JobDraft = {
   allowMoreQuotes?: boolean;
   maxQuotes?: string;
   deliveryChannel?: string;
+  deliveryPhone?: string;
 };
 
 function NewJobForm() {
@@ -104,10 +105,26 @@ function NewJobForm() {
   });
 
   useEffect(() => {
+    // The link a visitor arrives on fills in the trade and region, signed in or not.
+    const applyLink = () => {
+      const resolved = resolveTradeSelection({ trade: requestedTrade, specialty: requestedSpecialty });
+      if (resolved.trade) setTrade(resolved.trade);
+      else if (isTradeSlug(requestedTrade)) setTrade(requestedTrade);
+      if (resolved.specialty) {
+        setSpecialtySlug(resolved.specialty.slug);
+        setJobTitle((current) => current || resolved.specialty?.name || "");
+      }
+      if (isActiveRegion(requestedRegion)) {
+        setAccountRegion(requestedRegion);
+        setRegion(requestedRegion);
+        setCountry(countryForRegion(requestedRegion) || "Australia");
+      }
+    };
     fetch("/api/auth/me")
       .then((res) => res.json())
       .then((data) => {
         if (!data.user) {
+          applyLink();
           setReady(true);
         }
         else if (data.user.role !== "customer") setError(t("switchToCustomer"));
@@ -117,18 +134,7 @@ function NewJobForm() {
             setRegion(data.user.region);
             setCountry(countryForRegion(data.user.region) || "Australia");
           }
-          const resolved = resolveTradeSelection({ trade: requestedTrade, specialty: requestedSpecialty });
-          if (resolved.trade) setTrade(resolved.trade);
-          else if (isTradeSlug(requestedTrade)) setTrade(requestedTrade);
-          if (resolved.specialty) {
-            setSpecialtySlug(resolved.specialty.slug);
-            setJobTitle((current) => current || resolved.specialty?.name || "");
-          }
-          if (isActiveRegion(requestedRegion)) {
-            setAccountRegion(requestedRegion);
-            setRegion(requestedRegion);
-            setCountry(countryForRegion(requestedRegion) || "Australia");
-          }
+          applyLink();
           setDemo(Boolean(data.user.isDemo));
           setDeliveryPhone(data.user.phone || "");
           setDeliveryEmail(data.user.email || "");
@@ -156,22 +162,27 @@ function NewJobForm() {
     try {
       const parsed = JSON.parse(raw) as JobDraft;
       setDraft(parsed);
-      if (parsed.region && !isActiveRegion(requestedRegion)) {
+      // What the customer typed wins over the link they arrived on. A secretary draft does not.
+      const typed = parsed.typedByCustomer === true;
+      if (parsed.region && (typed || !isActiveRegion(requestedRegion))) {
         setRegion(parsed.region);
         setCountry(parsed.country || countryForRegion(parsed.region) || "Australia");
       } else if (parsed.country) {
         setCountry(parsed.country);
       }
       if (parsed.title) setJobTitle(parsed.title);
-      if (parsed.trade && !isTradeSlug(requestedTrade) && !requestedSpecialty) setTrade(parsed.trade);
-      if (parsed.typedByCustomer) {
+      if (parsed.trade && (typed || (!isTradeSlug(requestedTrade) && !requestedSpecialty))) setTrade(parsed.trade);
+      if (typed) {
         setBudgetMax(parsed.budgetMax || "");
         setPropertyKind(parsed.propertyKind === "commercial" ? "commercial" : "residential");
         setPaymentSchedule(parsed.paymentSchedule === "stages" ? "stages" : "full");
         setAllowMoreQuotes(parsed.allowMoreQuotes === true);
         if (LISTING_KINDS.includes(parsed.listingKind as ListingKind)) setListingKind(parsed.listingKind as ListingKind);
-        if (parsed.specialty && !requestedSpecialty) setSpecialtySlug(parsed.specialty);
-        if (parsed.deliveryChannel === "sms" || parsed.deliveryChannel === "both") setDeliveryChannel(parsed.deliveryChannel);
+        setSpecialtySlug(parsed.specialty || "");
+        if (parsed.deliveryChannel === "email" || parsed.deliveryChannel === "sms" || parsed.deliveryChannel === "both") {
+          setDeliveryChannel(parsed.deliveryChannel);
+        }
+        if (parsed.deliveryPhone) setDeliveryPhone(parsed.deliveryPhone);
       }
       if (Array.isArray(parsed.quoteInclude) && parsed.quoteInclude.length) {
         setQuoteInclude(QUOTE_INCLUDE_KEYS.filter((key) => parsed.quoteInclude?.includes(key)));
@@ -239,6 +250,7 @@ function NewJobForm() {
             allowMoreQuotes: form.get("allowMoreQuotes") === "on",
             maxQuotes: form.get("maxQuotes"),
             deliveryChannel,
+            deliveryPhone,
           }),
         );
       } catch {
@@ -387,7 +399,7 @@ function NewJobForm() {
               className="input"
               name="trade"
               required
-              value={draft && !isTradeSlug(requestedTrade) && !requestedSpecialty ? draft.trade || trade : trade}
+              value={trade}
               onChange={(event) => {
                 setTrade(event.target.value);
                 setSpecialtySlug("");

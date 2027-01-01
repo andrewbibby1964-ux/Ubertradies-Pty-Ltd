@@ -48,8 +48,9 @@ export function MonthlyPlans({ stripeReady }: { stripeReady: boolean }) {
       body: JSON.stringify({ sessionId }),
     })
       .then(async (res) => {
-        if (!res.ok) throw new Error("not confirmed");
-        await load();
+        const payload = await res.json();
+        if (!res.ok) setError(payload.error || PAYMENT_NOT_CONFIRMED);
+        else await load();
       })
       .catch(() => setError(PAYMENT_NOT_CONFIRMED));
   }, [load]);

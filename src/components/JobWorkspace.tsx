@@ -148,7 +148,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
     try {
       await action();
     } catch {
-      setError("Could not reach the site. Check your connection and try again.");
+      setError("The connection dropped, so this may or may not have gone through. Refresh the page and check before you try again.");
     } finally {
       sending.current = false;
       setBusy(false);

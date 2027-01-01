@@ -35,6 +35,7 @@ export type JobPost = {
 /**
  * Finds the same job posted moments ago, so a double click or a retry does not publish it twice.
  * Every setting the customer chose must match, so a repost with a new budget is never dropped.
+ * The status is not compared, because the first copy may already be quoted or booked when a lost reply is retried.
  * Locks the customer first, so two requests at the same time are handled one after the other.
  */
 export async function findJustPostedJob(query: QueryFn, input: JobPost): Promise<Job | null> {
@@ -46,7 +47,7 @@ export async function findJustPostedJob(query: QueryFn, input: JobPost): Promise
        and budget_min is not distinct from $11::numeric(10,2) and budget_max is not distinct from $12::numeric(10,2)
        and urgency = $13 and max_quotes = $14 and customer_delivery_channel is not distinct from $15
        and quote_include is not distinct from $16::jsonb
-       and status in ('Open', 'Quoted') and created_at > now() - interval '2 minutes'
+       and created_at > now() - interval '2 minutes'
      order by created_at desc limit 1`,
     [
       input.customerId,
