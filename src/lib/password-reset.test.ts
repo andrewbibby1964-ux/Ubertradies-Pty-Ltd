@@ -4,7 +4,7 @@ import { PGlite } from "@electric-sql/pglite";
 import type { sql } from "./db.ts";
 import { newPasswordProblem } from "./password.ts";
 import { createPasswordReset, passwordResetEmail, resetPassword, retireOlderResets } from "./password-reset.ts";
-import { insertSession } from "./session-store.ts";
+import { bindUserIdentity, insertSession } from "./session-store.ts";
 
 describe("Password reset", () => {
   let db: PGlite;
@@ -14,7 +14,7 @@ describe("Password reset", () => {
   before(async () => {
     db = new PGlite();
     await db.exec(`
-      create table users (id text primary key, email text, role text, is_demo boolean default false, password_hash text default 'old');
+      create table users (id text primary key, identity_sub text, email text, role text, is_demo boolean default false, password_hash text default 'old');
       create table sessions (id text primary key, user_id text, expires_at timestamptz, identity_sub text);
       create table password_reset_tokens (token_hash text primary key, user_id text, expires_at timestamptz, created_at timestamptz default now());
     `);
@@ -76,6 +76,9 @@ describe("Password reset", () => {
     assert.equal(await insertSession(query, { ...session, id: "late", checkedPasswordHash: "old" }), false);
     assert.deepEqual(await query(`select id from sessions`), [{ id: "s2" }]);
     assert.equal(await insertSession(query, { ...session, id: "signup" }), true);
+    assert.equal(await bindUserIdentity(query, "u1", "viewer-old", "old"), false);
+    assert.equal(await bindUserIdentity(query, "u1", "viewer-new", "new"), true);
+    assert.equal(await bindUserIdentity(query, "u1", "viewer-other", "new"), false);
   });
 
   it("refuses new passwords that are too short or longer than the hash can hold", () => {

@@ -177,17 +177,6 @@ export async function findUserByEmail(email: string): Promise<(User & { password
   );
 }
 
-export async function bindUserIdentity(userId: string, identitySub: string): Promise<boolean> {
-  const row = await sqlOne<{ id: string }>(
-    `update users
-     set identity_sub = $2
-     where id = $1 and (identity_sub is null or identity_sub = $2)
-     returning id`,
-    [userId, identitySub],
-  );
-  return Boolean(row);
-}
-
 export async function findDemoUser(role: Role): Promise<User | null> {
   return sqlOne<User>(
     `select ${USER_FIELDS} from users where is_demo = true and role = $1 order by created_at asc limit 1`,
