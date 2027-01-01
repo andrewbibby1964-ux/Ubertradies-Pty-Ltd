@@ -36,17 +36,8 @@ const LIVE_USER = `
   and u.email not ilike '%@ubertradies.example'
 `;
 
-const STREET_PATTERN =
-  /\b\d+[a-z]?\s+[A-Za-z][A-Za-z\s]{1,40}\s(?:st|street|rd|road|ave|avenue|dr|drive|ct|court|cres|crescent|pde|parade|blvd|boulevard|hwy|highway|ln|lane|way|pl|place|tce|terrace)\b/i;
-
-export function suburbLevelLocation(suburb?: string | null, region?: string | null): string {
-  const safeRegion = cleanText(region, 80);
-  const safeSuburb = cleanText(suburb, 80);
-  if (!safeSuburb || STREET_PATTERN.test(safeSuburb) || redactPublicContactDetails(safeSuburb) !== safeSuburb) {
-    return safeRegion;
-  }
-  if (!safeRegion || safeSuburb.toLowerCase() === safeRegion.toLowerCase()) return safeSuburb;
-  return `${safeSuburb}, ${safeRegion}`;
+export function suburbLevelLocation(_suburb?: string | null, region?: string | null): string {
+  return cleanText(region, 80);
 }
 
 export function liveActivityHasItems(feed: LiveActivityFeed): boolean {
@@ -82,8 +73,8 @@ export async function loadLiveActivityFeed(limit = 5): Promise<LiveActivityFeed>
        limit $1`,
       [cap],
     ),
-    sql<{ id: string; title: string; trade_slug: string; suburb: string | null; region: string }>(
-      `select j.id, j.title, j.trade_slug, j.suburb, j.region
+    sql<{ id: string; title: string; trade_slug: string; region: string }>(
+      `select j.id, j.title, j.trade_slug, j.region
        from jobs j
        join users u on u.id = j.customer_id
        where j.is_sample = false
@@ -93,8 +84,8 @@ export async function loadLiveActivityFeed(limit = 5): Promise<LiveActivityFeed>
        limit $1`,
       [cap],
     ),
-    sql<{ id: string; title: string; trade_slug: string; suburb: string | null; region: string }>(
-      `select j.id, j.title, j.trade_slug, j.suburb, j.region
+    sql<{ id: string; title: string; trade_slug: string; region: string }>(
+      `select j.id, j.title, j.trade_slug, j.region
        from jobs j
        join users u on u.id = j.customer_id
        where j.is_sample = false
@@ -150,13 +141,13 @@ export async function loadLiveActivityFeed(limit = 5): Promise<LiveActivityFeed>
       id: row.id,
       title: publicJobTitle(row.title),
       tradeName: tradeName(row.trade_slug),
-      location: suburbLevelLocation(row.suburb, row.region),
+      location: suburbLevelLocation(null, row.region),
     })),
     completedJobs: completedJobs.map((row) => ({
       id: row.id,
       title: publicJobTitle(row.title),
       tradeName: tradeName(row.trade_slug),
-      location: suburbLevelLocation(row.suburb, row.region),
+      location: suburbLevelLocation(null, row.region),
     })),
     reviews: reviews
       .map((row) => ({

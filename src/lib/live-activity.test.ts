@@ -10,11 +10,12 @@ const activity = readFileSync(new URL("../components/HomeLiveActivity.tsx", impo
 const source = readFileSync(new URL("./live-activity.ts", import.meta.url), "utf8");
 
 describe("Homepage live activity and first screen", () => {
-  it("keeps job locations at suburb or region level and hides street-like values", () => {
-    assert.equal(suburbLevelLocation("Terrigal", "Central Coast"), "Terrigal, Central Coast");
+  it("keeps public job locations at region level and off customer suburbs", () => {
+    assert.equal(suburbLevelLocation("Terrigal", "Central Coast"), "Central Coast");
     assert.equal(suburbLevelLocation("12 Smith Street", "Sydney"), "Sydney");
     assert.equal(suburbLevelLocation("Call 0412 345 678", "Sydney"), "Sydney");
     assert.equal(suburbLevelLocation("", "Sydney"), "Sydney");
+    assert.doesNotMatch(source, /j\.suburb/);
   });
 
   it("hides the activity section when every list is empty", () => {
