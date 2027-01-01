@@ -41,7 +41,8 @@ describe("Verification, documents, profiles, and short tradie registration", () 
     assert.match(documents, /insurance/);
     assert.match(documents, /qualification/);
     assert.match(documents, /identity/);
-    assert.match(documentFile, /You do not have access/);
+    assert.match(documentFile, /Sign in required/);
+    assert.match(documentFile, /Document not found/);
     assert.match(documentFile, /private, no-store/);
     assert.match(documentFile, /isOperator/);
     assert.match(contentDisposition("保险.pdf"), /filename\*=UTF-8''/);
