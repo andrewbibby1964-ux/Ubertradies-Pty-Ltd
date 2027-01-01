@@ -26,23 +26,22 @@ describe("Homepage quick search", () => {
   });
 
   it("places the quick search and tradie callout on the homepage without changing the approved H1", () => {
-    assert.match(home, /HomeQuickSearch/);
-    assert.match(search, /homeFindProfessional/);
-    assert.match(search, /foundingCampaignCta/);
-    assert.match(search, /\/founding-tradies/);
+    assert.match(home, /HomeHeroCopy/);
+    assert.match(search, /homeFindATradie/);
+    assert.match(search, /homeRegisterBusiness/);
     assert.doesNotMatch(search, /home-tradie-callout/);
     assert.match(search, /homeQuickSearchTarget/);
     assert.doesNotMatch(search, /free quotes/i);
     assert.doesNotMatch(home, /free quotes/i);
     assert.match(hero, /easyHeroTitle/);
-    assert.doesNotMatch(hero, /find-a-tradie/);
+    assert.match(hero, /HomeQuickSearch/);
     assert.equal(
       en.easyHeroTitle,
-      "Find a Tradie. Get the Job Done. Find More Work.",
+      "Find a Tradie. Get the Job Done.",
     );
     assert.equal(en.quickSearchSubmit, "Find a professional");
-    assert.match(search, /homeFindProfessional/);
-    assert.match(hero, /homeMarketplaceTagline/);
+    assert.match(search, /homeFindATradie/);
+    assert.match(hero, /homeDirectSubline/);
     assert.equal(en.registerAsATradie, "Register as a Tradie");
     assert.equal(en.areYouATradieBody, "Join Uber Tradies and connect with customers looking for your skills.");
     assert.match(tradies, /suburb/);
