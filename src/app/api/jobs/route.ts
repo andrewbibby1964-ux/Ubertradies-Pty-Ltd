@@ -115,20 +115,30 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   return withRole(["customer"], async (user) => {
     const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-    if (!(await rateLimit(`job-post:${user.id}`, 8, 10 * 60 * 1000))) {
-      return jsonError("Too many job posts. Try again later.", 429);
-    }
-    if (!(await rateLimit(`job-post-ip:${ip}`, 12, 10 * 60 * 1000))) {
-      return jsonError("Too many job posts. Try again later.", 429);
-    }
-    if (!(await rateLimit(`job-post-day:${user.id}`, 8, 24 * 60 * 60 * 1000))) {
-      return jsonError("Too many job posts. Try again later.", 429);
-    }
-    if (!(await rateLimit(`job-post-ip-day:${ip}`, 16, 24 * 60 * 60 * 1000))) {
+    if (!(await rateLimit(`job-post-try:${user.id}`, 30, 10 * 60 * 1000))) {
       return jsonError("Too many job posts. Try again later.", 429);
     }
     const body = await readJson(request);
     if (!body) return jsonError("Invalid request");
+    const submissionId =
+      typeof body.submissionId === "string" && /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(body.submissionId)
+        ? body.submissionId
+        : null;
+    // Trying again for a job that was already saved does not count as another post.
+    if (!(await findSubmittedJob(sql, { customerId: user.id, submissionId }))) {
+      if (!(await rateLimit(`job-post:${user.id}`, 8, 10 * 60 * 1000))) {
+        return jsonError("Too many job posts. Try again later.", 429);
+      }
+      if (!(await rateLimit(`job-post-ip:${ip}`, 12, 10 * 60 * 1000))) {
+        return jsonError("Too many job posts. Try again later.", 429);
+      }
+      if (!(await rateLimit(`job-post-day:${user.id}`, 8, 24 * 60 * 60 * 1000))) {
+        return jsonError("Too many job posts. Try again later.", 429);
+      }
+      if (!(await rateLimit(`job-post-ip-day:${ip}`, 16, 24 * 60 * 60 * 1000))) {
+        return jsonError("Too many job posts. Try again later.", 429);
+      }
+    }
     const consent = requirePrivacyConsent(body);
     if (!consent.ok) return jsonError(consent.error, 400, { code: consent.code });
     const title = cleanText(body.title, 120);
@@ -170,10 +180,6 @@ export async function POST(request: Request) {
       );
     }
 
-    const submissionId =
-      typeof body.submissionId === "string" && /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(body.submissionId)
-        ? body.submissionId
-        : null;
     const sampleJob = Boolean(user.is_demo);
     const deliveryPhone = cleanText(body.leadDeliveryPhone, 30) || user.phone;
     if (!deliveryPhone) {

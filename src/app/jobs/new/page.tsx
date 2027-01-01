@@ -60,7 +60,7 @@ function NewJobForm() {
   const intent = customerIntentFromSearch(params.get("intent"));
   const [error, setError] = useState("");
   const submitting = useRef(false);
-  const submission = useRef<{ contents: string; id?: string } | null>(null);
+  const submission = useRef<{ contents: string; photos: File[]; id?: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [needsCredits, setNeedsCredits] = useState(false);
   const [ready, setReady] = useState(false);
@@ -293,16 +293,20 @@ function NewJobForm() {
       quoteInclude,
     };
     // The same job keeps its id, so trying again after a lost reply does not post it twice. Any change makes a new one.
-    const contents = JSON.stringify([job, jobPhotos.map((file) => [file.name, file.size, file.lastModified])]);
-    if (submission.current?.contents !== contents) {
-      submission.current = { contents, id: crypto.randomUUID?.() };
-    }
+    const contents = JSON.stringify(job);
+    const last = submission.current;
+    const unchanged =
+      last?.contents === contents &&
+      last.photos.length === jobPhotos.length &&
+      last.photos.every((file, index) => file === jobPhotos[index]);
+    const current = unchanged ? last : { contents, photos: jobPhotos, id: crypto.randomUUID?.() };
+    submission.current = current;
     const res = await fetch("/api/jobs", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
         ...job,
-        submissionId: submission.current.id,
+        submissionId: current.id,
         leadDeliveryChannel: deliveryChannel,
         leadDeliveryPhone: deliveryPhone,
       }),
