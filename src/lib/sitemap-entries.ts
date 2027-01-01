@@ -1,5 +1,5 @@
 import { AUSTRALIAN_STATES, LIVE_COUNTRIES, LIVE_REGIONS, TRADES, countryForRegion, regionsForState } from "./constants";
-import { listTradies } from "./queries";
+import { listDirectoryCoverage, listTradies } from "./queries";
 import { tradiePublicPath } from "./tradie-urls";
 import {
   PUBLIC_SITEMAP_PATHS,
@@ -70,15 +70,15 @@ export async function buildSitemapEntries(): Promise<SitemapXmlEntry[]> {
     });
   }
   let liveTradies: Awaited<ReturnType<typeof listTradies>> = [];
+  let coverage = { trades: new Set<string>(), regions: new Set<string>(), countries: new Set<string>() };
   try {
-    liveTradies = await listTradies({});
+    [liveTradies, coverage] = await Promise.all([listTradies({}), listDirectoryCoverage()]);
   } catch {
     liveTradies = [];
   }
   // Directory filters with no live providers are empty pages, so search engines should not be sent to them.
-  const liveTrades = new Set(liveTradies.flatMap((tradie) => tradie.trades));
-  const liveRegions = new Set(liveTradies.flatMap((tradie) => tradie.regions));
-  const liveCountries = new Set([...liveRegions].map((region) => countryForRegion(region)));
+  const { trades: liveTrades, regions: liveRegions } = coverage;
+  const liveCountries = new Set([...coverage.countries, ...[...liveRegions].map((region) => countryForRegion(region))]);
   const tradeEntries: SitemapXmlEntry[] = TRADES.filter((trade) => liveTrades.has(trade.slug)).map((trade) => ({
     url: `${SITE_URL}${tradiesDirectoryPath({ trade: trade.slug })}`,
     lastModified,

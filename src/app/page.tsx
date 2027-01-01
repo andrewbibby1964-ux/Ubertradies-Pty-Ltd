@@ -89,7 +89,9 @@ export default async function HomePage() {
       loadShowcase(undefined, 8).catch(() => ({ reviews: [], reviewCount: 0, ratingAvg: 0 })),
     ]);
   const canWriteReview = user?.role === "customer" ? await customerCanWriteReview(user.id).catch(() => false) : false;
-  const coveredRegions = new Set([...nswTradies, ...interstate].flatMap((tradie) => tradie.regions));
+  const coveredRegions = new Set(
+    [...nswTradies, ...interstate, ...trainers, ...ndisProviders, ...widerProviders].flatMap((tradie) => tradie.regions),
+  );
   // Only call a state live once a real provider is listed there.
   const liveStates = new Set<string>(
     AUSTRALIAN_STATES.filter((state) => regionsForState(state.code).some((region) => coveredRegions.has(region))).map(

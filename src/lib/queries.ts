@@ -145,6 +145,16 @@ const PUBLIC_LIVE_TRADIE = `
   )
 `;
 
+const PUBLIC_NAMED_TRADIE = `(
+  p.business_name not ilike '%browser plumbing%'
+  and p.business_name not ilike '%durable plumbing%'
+  and p.business_name not ilike '%flow plumbing%'
+  and p.business_name not ilike '%launch check%'
+  and p.business_name not ilike '%public check%'
+  and p.business_name not ilike '%status check%'
+  and p.business_name not ilike '%worldwide check%'
+)`;
+
 const PUBLIC_LIVE_JOB = `
   j.is_sample = false
   and u.is_demo = false
@@ -237,6 +247,34 @@ function mapTradie(row: TradieCard, clampToPlan = true): TradieCard {
   };
 }
 
+/** Every trade, region and country with at least one public provider. Not capped, unlike listTradies. */
+export async function listDirectoryCoverage(): Promise<{
+  trades: Set<string>;
+  regions: Set<string>;
+  countries: Set<string>;
+}> {
+  const live = `p.listing_status = 'active' and ${PUBLIC_LIVE_TRADIE} and ${PUBLIC_NAMED_TRADIE}`;
+  const coveredRegion = coveredRegionSql("p.id", "p.user_id", "aa.region");
+  const rows = await sql<{ kind: string; value: string | null }>(
+    `select 'trade' as kind, tt.trade_slug as value
+     from tradie_profiles p join tradie_trades tt on tt.tradie_id = p.id
+     where ${live} and ${coveredTradeSql("p.id", "p.user_id", "tt.trade_slug")}
+     union
+     select 'region', aa.region
+     from tradie_profiles p join tradie_service_areas aa on aa.tradie_id = p.id
+     where ${live} and ${coveredRegion}
+     union
+     select 'country', aa.country
+     from tradie_profiles p join tradie_service_areas aa on aa.tradie_id = p.id
+     where ${live} and ${coveredRegion}
+     union
+     select 'country', p.country from tradie_profiles p where ${live}`,
+  );
+  const values = (kind: string) =>
+    new Set(rows.flatMap((row) => (row.kind === kind && row.value ? [row.value] : [])));
+  return { trades: values("trade"), regions: values("region"), countries: values("country") };
+}
+
 export async function listTradies(filters: {
   trade?: string;
   trades?: string[];
@@ -256,15 +294,7 @@ export async function listTradies(filters: {
   if (!filters.includeHidden) {
     clauses.push("p.listing_status = 'active'");
     clauses.push(PUBLIC_LIVE_TRADIE);
-    clauses.push(`(
-      p.business_name not ilike '%browser plumbing%'
-      and p.business_name not ilike '%durable plumbing%'
-      and p.business_name not ilike '%flow plumbing%'
-      and p.business_name not ilike '%launch check%'
-      and p.business_name not ilike '%public check%'
-      and p.business_name not ilike '%status check%'
-      and p.business_name not ilike '%worldwide check%'
-    )`);
+    clauses.push(PUBLIC_NAMED_TRADIE);
   }
   if (filters.trade) {
     params.push(filters.trade);
