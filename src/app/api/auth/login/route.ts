@@ -38,7 +38,7 @@ export async function POST(request: Request) {
         return jsonError("This marketplace account is linked to a different signed-in viewer.", 403);
       }
     }
-    await createSession(user.id, request);
+    await createSession(user.id, request, user.password_hash);
     return jsonOk({ user: publicUser(user) });
   } catch (error) {
     return handleApiError(error);

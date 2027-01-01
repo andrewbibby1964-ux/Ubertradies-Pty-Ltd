@@ -1,0 +1,76 @@
+"use client";
+
+import Link from "next/link";
+import { FormEvent, useState } from "react";
+import { useI18n } from "@/components/I18nProvider";
+import { authApiErrorMessage, readAuthApiResponse } from "@/lib/auth-response";
+
+export default function ResetPasswordPage() {
+  const { t } = useI18n();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [done, setDone] = useState(false);
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy) return;
+    const form = new FormData(event.currentTarget);
+    setError("");
+    if (form.get("password") !== form.get("confirm")) {
+      setError("The two passwords do not match.");
+      return;
+    }
+    setBusy(true);
+    // The token stays in the address until it is used, so refreshing the page does not lose it.
+    const token = new URLSearchParams(window.location.hash.slice(1)).get("token") ?? "";
+    try {
+      const res = await fetch("/api/auth/reset-password", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ token, password: form.get("password") }),
+      });
+      const data = await readAuthApiResponse(res);
+      if (res.ok) {
+        window.history.replaceState(null, "", window.location.pathname);
+        setDone(true);
+      } else setError(authApiErrorMessage(res, data, "Could not save the new password. Try again."));
+    } catch {
+      setError("Could not reach the site. Check your connection and try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="shell py-5 sm:py-10 max-w-lg">
+      <h1 className="text-3xl sm:text-4xl">Choose a new password</h1>
+      {done ? (
+        <div className="notice mt-4" role="status">
+          <p>Your password is changed, and every device was signed out. Sign in with the new password.</p>
+          <Link href="/login" className="btn btn-primary mt-3">
+            {t("formSignIn")}
+          </Link>
+        </div>
+      ) : (
+        <form method="post" onSubmit={onSubmit} className="auth-form card p-4 sm:p-6 mt-4 grid gap-3 sm:gap-4">
+          <label className="field">
+            <span>New password (at least 8 characters)</span>
+            <input className="input" name="password" type="password" autoComplete="new-password" minLength={8} required />
+          </label>
+          <label className="field">
+            <span>Repeat the new password</span>
+            <input className="input" name="confirm" type="password" autoComplete="new-password" minLength={8} required />
+          </label>
+          {error ? (
+            <p className="text-sm text-red-700" role="alert">
+              {error} <Link href="/forgot-password">Get a new link</Link>
+            </p>
+          ) : null}
+          <button className="btn btn-primary" disabled={busy} type="submit">
+            {busy ? "…" : "Save new password"}
+          </button>
+        </form>
+      )}
+    </div>
+  );
+}
