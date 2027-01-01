@@ -109,8 +109,16 @@ function redactEmails(value: string): string {
       }
       end += 1;
     }
+    while (end > at + 1 && value[end - 1] === ".") end -= 1;
+    const domain = value.slice(at + 1, end);
+    const lastDot = domain.lastIndexOf(".");
+    const tldLabel = lastDot === -1 ? "" : domain.slice(lastDot + 1);
+    let tldLetters = tldLabel.length >= 2 && tldLabel.length <= 24;
+    for (let n = 0; n < tldLabel.length; n += 1) {
+      if (!isAsciiLetter(tldLabel[n] ?? "")) tldLetters = false;
+    }
     const localLen = at - start;
-    if (localLen >= 1 && sawDot && tld >= 2 && tld <= 24) {
+    if (localLen >= 1 && lastDot > 0 && tldLetters) {
       out += value.slice(i, start);
       out += "[contact hidden]";
       i = end;
