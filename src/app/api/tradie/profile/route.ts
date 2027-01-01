@@ -147,7 +147,7 @@ export async function PUT(request: Request) {
     const ownFormRaw = typeof body.ownQuoteFormUrl === "string" ? body.ownQuoteFormUrl.trim() : "";
     const ownQuoteFormUrl = ownFormRaw ? cleanWebsite(ownFormRaw) : null;
     if (quoteFormMode === "own" && !ownQuoteFormUrl) {
-      return jsonError("Add the web address of your own quote form, or use the standard Uber Tradies quote form.");
+      return jsonError("Add the web address of your own quote form, or use the standard Ubertradies quote form.");
     }
     const submitDocuments = body.submitDocuments === true;
     const licenceNumberToSave = licenceNumber;

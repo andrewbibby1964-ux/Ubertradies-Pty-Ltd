@@ -54,7 +54,7 @@ export default async function CategoryDetailPage({
           "@context": "https://schema.org",
           "@type": "CollectionPage",
           name: page.slug,
-          description: "Registered business profiles for this service on Uber Tradies.",
+          description: "Registered business profiles for this service on Ubertradies.",
         }}
       />
       <p className="text-sm">

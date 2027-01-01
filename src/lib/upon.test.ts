@@ -17,6 +17,7 @@ const paymentsSource = readFileSync(new URL("../app/payments/page.tsx", import.m
 const howSource = readFileSync(new URL("../app/how-it-works/page.tsx", import.meta.url), "utf8");
 const readinessSource = readFileSync(new URL("../app/readiness/page.tsx", import.meta.url), "utf8");
 const highlightSource = readFileSync(new URL("../components/UponHighlight.tsx", import.meta.url), "utf8");
+const pledgeNoticeSource = readFileSync(new URL("../components/UponPledgeNotice.tsx", import.meta.url), "utf8");
 const seoSource = readFileSync(new URL("./seo.ts", import.meta.url), "utf8");
 const llms = readFileSync(new URL("../../public/llms.txt", import.meta.url), "utf8");
 const packDir = new URL("./i18n/upon-packs/", import.meta.url);
@@ -34,6 +35,11 @@ describe("UPON 10% proceeds pledge", () => {
     assert.match(uponPage, /uponPageTitle/);
     assert.match(uponPage, /uponPledgeBody/);
     assert.match(uponPage, /uponIndependenceBody/);
+    assert.match(uponPage, /uponFounderStatement/);
+    assert.equal(
+      uponEn.uponFounderStatement,
+      "UPON (United People of Nations) is an independent initiative of Ubertradies founder Andrew Bibby. It has no connection with the United Nations.",
+    );
     assert.match(uponPage, /uponStatusBody/);
     assert.match(uponPage, /uponLocalBody/);
     assert.match(uponPage, /uponMissionBody/);
@@ -41,7 +47,7 @@ describe("UPON 10% proceeds pledge", () => {
     assert.match(uponPage, /pageMetadata/);
     assert.match(uponOg, /uponOgCard/);
     assert.match(uponTwitter, /uponOgCard/);
-    assert.match(uponEn.uponPledgeBody, /10% of all proceeds from Uber Tradies go to UPON/);
+    assert.match(uponEn.uponPledgeBody, /10% of all proceeds from Ubertradies go to UPON/);
     assert.match(uponEn.uponIndependenceBody, /NOT affiliated with, endorsed by, or connected to the United Nations/);
     assert.match(uponEn.uponStatusBody, /in formation \/ being established/);
     assert.match(uponEn.uponStatusBody, /not yet a registered charity/);
@@ -63,6 +69,9 @@ describe("UPON 10% proceeds pledge", () => {
     assert.match(footerSource, /href="\/upon"/);
     assert.match(footerSource, /uponFooterLink/);
     assert.match(footerSource, /uponFooterPledge/);
+    assert.match(footerSource, /uponFounderStatement/);
+    assert.match(highlightSource, /uponFounderStatement/);
+    assert.match(pledgeNoticeSource, /uponFounderStatement/);
     assert.match(paymentsSource, /UponPledgeNotice/);
     assert.match(paymentsSource, /uponCreditsNote/);
     assert.match(howSource, /uponHowNote/);
@@ -73,7 +82,11 @@ describe("UPON 10% proceeds pledge", () => {
     assert.equal(PUBLIC_SITEMAP_PATHS.includes("/upon"), true);
     assert.match(seoSource, /"\/upon"/);
     assert.match(llms, /https:\/\/ubertradies\.site\/upon/);
-    assert.match(llms, /10% of all proceeds from Uber Tradies go to UPON/);
+    assert.match(llms, /10% of all proceeds from Ubertradies go to UPON/);
+    assert.match(
+      llms,
+      /UPON \(United People of Nations\) is an independent initiative of Ubertradies founder Andrew Bibby\. It has no connection with the United Nations\./,
+    );
     assert.match(llms, /not affiliated with the United Nations/);
     assert.match(llms, /completely unaffiliated with the United Nations in any way, shape, or form/);
     assert.match(llms, /UBERTRADIES PTY LTD/);
@@ -82,7 +95,7 @@ describe("UPON 10% proceeds pledge", () => {
 
   it("translates every UPON string in all 24 languages without missing pack keys", () => {
     const keys = Object.keys(uponEn) as Array<keyof typeof uponEn>;
-    assert.equal(keys.length, 26);
+    assert.equal(keys.length, 27);
     const packs = readdirSync(packDir).filter((name) => name.endsWith(".json"));
     assert.equal(packs.length, 23);
     for (const file of packs) {

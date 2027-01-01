@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: HOME_TITLE,
-    template: "%s | Uber Tradies",
+    template: "%s | Ubertradies",
   },
   description: HOME_DESCRIPTION,
   openGraph: {

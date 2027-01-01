@@ -1,4 +1,4 @@
-# Uber Tradies native apps
+# Ubertradies native apps
 
 Isolated Expo (React Native + TypeScript) package for the iOS and Android apps operated by **UBERTRADIES PTY LTD** (ABN 72 702 459 256, ACN 702 459 256).
 

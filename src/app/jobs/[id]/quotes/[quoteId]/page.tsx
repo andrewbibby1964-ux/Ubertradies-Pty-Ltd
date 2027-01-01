@@ -17,7 +17,7 @@ export async function generateMetadata({
   const { id, quoteId } = await params;
   return pageMetadata({
     title: "Quote form",
-    description: "Private Uber Tradies quote form for a listed job.",
+    description: "Private Ubertradies quote form for a listed job.",
     path: `/jobs/${id}/quotes/${quoteId}`,
     index: false,
   });

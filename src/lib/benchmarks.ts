@@ -668,7 +668,7 @@ export const UBER_TRADIES_PUBLISHED_PRICING = {
   staleLeadDrop: "open jobs with no quotes after 7 days drop by 1 credit/day until free",
   stripeCurrencies: "accepts any currency supported by Stripe",
   uponPledge:
-    "10% of all proceeds go to UPON (United People of Nations, unaffiliated with the United Nations)",
+    "10% of all proceeds go to UPON (United People of Nations, unaffiliated with the United Nations). UPON (United People of Nations) is an independent initiative of Ubertradies founder Andrew Bibby. It has no connection with the United Nations.",
 } as const;
 
 export function leadCostBand(id: LeadCostBandId): LeadCostBand {

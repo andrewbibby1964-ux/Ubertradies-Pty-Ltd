@@ -1,5 +1,6 @@
 export const moreEn = {
   about: "About",
+  whatIsUbertradiesNav: "What is Ubertradies?",
   serviceAreas: "Service areas",
   rates: "Rates",
   rating: "Rating",
@@ -76,7 +77,25 @@ export const moreEn = {
   switchCustomerForDraft: "Switch to a customer account to post this draft.",
   couldNotAnswer: "Could not answer",
   secretaryLead:
-    "{name} is the Uber Tradies AI secretary. {pronoun} answers from the trading rules and can draft a job from what you type. {name} is not a person and not legal advice. Administration phone {phone}. {name} does not post jobs, contact tradies, or take payments.",
+    "{name} is the Ubertradies AI assistant. {pronoun} can answer site questions and draft a job or provider listing from what you type. {name} is not a person and not legal advice. Administration phone {phone}. {name} does not post jobs, register accounts, contact providers, or take payments.",
+  secretaryChatLabel: "Chat with {name}",
+  secretaryYou: "You",
+  secretaryListen: "Listen",
+  secretaryPause: "Pause",
+  secretaryStop: "Stop",
+  secretaryDictate: "Dictate",
+  secretaryListening: "Listening…",
+  secretaryNewChat: "New chat",
+  secretaryOpenListingForm: "Open this draft on the registration form",
+  secretaryDraftJobTitle: "Job draft",
+  secretaryDraftListingTitle: "Listing draft",
+  promptDeck: "My deck is rotting and I need someone in Gosford to fix it before Easter",
+  promptListing: "I'm an electrician in Newcastle. Help me write my listing",
+  promptCredits: "How many credits does it cost to quote on a job?",
+  promptBadge: "Does the Compliance Checked badge mean they're licensed?",
+  promptDispute: "The tradie took my deposit and hasn't come back. What can I do?",
+  promptGas: "I can smell gas in my kitchen, can you post a job for me?",
+  promptCost: "How much should a new bathroom cost?",
   secretaryEmailLead:
     "Send a message for {name} using the form below. Official operator emails are listed on the Contact page. You can ask for her or him.",
   secretaryCallLead: "Call Administration on {phone}.",
@@ -89,7 +108,7 @@ export const moreEn = {
   promptVerified: "Is a tradie government verified?",
   promptElectrician: "Need an electrician in Melbourne this week",
   promptAuckland: "Can you take a job in Auckland?",
-  askDirectTitle: "Ask Uber Tradies to direct you",
+  askDirectTitle: "Ask Ubertradies to direct you",
   iAmThe: "I am the",
   client: "Client",
   contractor: "Contractor",
@@ -107,12 +126,12 @@ export const moreEn = {
   showingNzLicenceNote: " Confirm New Zealand licences with LBP, EWRB, PGDB, or WorkSafe New Zealand as the work requires.",
   showingStateListings: "Showing live listings for {state} ({code}).",
   marketsLead:
-    "Uber Tradies is operated by {entity}. Local and international live trading is open, including local work in every city and region across Australia, New Zealand, and every other country, plus Remote, Cross-Border, and International. Public listings show real registered providers only. Job settlements stay off-platform. Quotes use the job currency.",
+    "Ubertradies is operated by {entity}. Local and international live trading is open, including local work in every city and region across Australia, New Zealand, and every other country, plus Remote, Cross-Border, and International. Public listings show real registered providers only. Job settlements stay off-platform. Quotes use the job currency.",
   marketOpenLead: "Open for live job requests, quotes, and bookings. {currencyCopy}",
   marketHeldLead: "Held until this launch phase opens.",
   latestOpenedPhase: " This is the latest opened phase.",
   nzLicensingNotice:
-    "New Zealand licensing stays with the responsible authority. Check Licensed Building Practitioners, the Electrical Workers Registration Board, the Plumbers, Gasfitters and Drainlayers Board, and WorkSafe New Zealand yourself. Uber Tradies does not verify those registers automatically.",
+    "New Zealand licensing stays with the responsible authority. Check Licensed Building Practitioners, the Electrical Workers Registration Board, the Plumbers, Gasfitters and Drainlayers Board, and WorkSafe New Zealand yourself. Ubertradies does not verify those registers automatically.",
   listingWord: "listing",
   listingsWord: "listings",
   liveWord: "live",
@@ -125,28 +144,28 @@ export const moreEn = {
     "Browse listed providers by category, region, availability, and rating. Press View information to open the listing, or Visit website when a provider has registered one. Clients can also add a bio and website so contractors can open that information. Anyone offering lawful work can list a skill, trade, profession, or business. Public listings show real registered providers only. Availability depends on the area and the job.",
   howStep3Title: "Talk through the work",
   howStep3Body:
-    "Chat, quotes, contracts, invoices, and stage payments are all done on the Uber Tradies website. Job payments are settled directly between the parties, with no commission on the job. A large job can be paid in stages rather than one full payment at the front.",
+    "Chat, quotes, contracts, invoices, and stage payments are all done on the Ubertradies website. Job payments are settled directly between the parties, with no commission on the job. A large job can be paid in stages rather than one full payment at the front.",
   howStep4Title: "Complete the job",
   howStep4Body:
-    "An accepted connection can move through In Progress and Completed, then record a review. Residential building work over the local amount needs a written contract, and that contract can be issued on the job. Clients and contractors can also get insurance or finance through a broker, insurer, or finance company registered on the site, in any country where that business is legal. Uber Tradies does not collect the job payment or hold provider payouts.",
+    "An accepted connection can move through In Progress and Completed, then record a review. Residential building work over the local amount needs a written contract, and that contract can be issued on the job. Clients and contractors can also get insurance or finance through a broker, insurer, or finance company registered on the site, in any country where that business is legal. Ubertradies does not collect the job payment or hold provider payouts.",
   legalIdLead:
-    "Uber Tradies identifies the marketplace operator and the legal identity details that each listed provider must supply. Clients can cross-check those details on the official register for the job location.",
+    "Ubertradies identifies the marketplace operator and the legal identity details that each listed provider must supply. Clients can cross-check those details on the official register for the job location.",
   operatorOperates:
-    "{entity} operates Uber Tradies. ABN {abn}. ACN {acn}. The Australian Business Register lists this ABN as an active Australian private company.",
+    "{entity} operates Ubertradies. ABN {abn}. ACN {acn}. The Australian Business Register lists this ABN as an active Australian private company.",
   checkEntityOnAbr: "Check {entity} on ABN Lookup",
   operatorContact: "Operator contact",
   listedProviders: "Listed providers",
   listedProvidersLead:
     "Every live listing must include a legal name and an ABN or local business registration number, or mark a section N/A where it does not apply. Trade, building, health, legal, tax, finance, training, screening, and insurance details are collected so the listing can be identified and cross-checked.",
   listedProvidersSelfDeclared:
-    "Those details are self-declared. Uber Tradies does not automatically approve a licence, registration, or insurance policy. Open a listing to see the supplied identity details and the official register links for that category.",
+    "Those details are self-declared. Ubertradies does not automatically approve a licence, registration, or insurance policy. Open a listing to see the supplied identity details and the official register links for that category.",
   listedProvidersAbnCheck: "An Australian ABN on a listing can be checked on ABN Lookup.",
   listedProvidersContract: "Residential building work over the local amount needs a written contract. Building contracts lists the official regulator rules.",
   aiSecretary: "AI secretary",
-  secretaryIsAi: "{name} is the Uber Tradies AI secretary. You can ask for her or him.",
+  secretaryIsAi: "{name} is the Ubertradies AI secretary. You can ask for her or him.",
   openSecretary: "Open {name}",
   launchOperates:
-    "{entity}, ABN {abn}, ACN {acn}, operates Uber Tradies as a worldwide live marketplace for labour, skills, trades, training, and professional services.",
+    "{entity}, ABN {abn}, ACN {acn}, operates Ubertradies as a worldwide live marketplace for labour, skills, trades, training, and professional services.",
   recordsPersistent: "Marketplace records: stored in the persistent database.",
   recordsTemporary: "Marketplace records: temporary storage only. New accounts, jobs, and quotes may disappear after a restart.",
   checkoutConnected:
@@ -155,7 +174,7 @@ export const moreEn = {
   webhookConnectedLaunch: "Stripe webhooks: connected. Stripe confirms credit pack purchases after Checkout.",
   webhookNotConnectedLaunch:
     "Stripe webhooks: not connected yet. After Checkout, the signed-in buyer returns to the Credits page so the pack can be confirmed.",
-  noJobPayments: "Uber Tradies does not collect job payments or hold provider payouts. Work settlements stay off-platform.",
+  noJobPayments: "Ubertradies does not collect job payments or hold provider payouts. Work settlements stay off-platform.",
   currentLivePhase: "Current live phase: {phase}. Quotes use the job market currency. Platform credits are sold in any currency supported by Stripe, converted using daily exchange rates.",
   pathwaysLead:
     "Information index for work, workers, training, insurance, licensing, and finance. Australian starting points include the Fair Work Ombudsman, Australian Apprenticeships, training.gov.au and business.gov.au licences. Australian national sources sit beside NSW starting points from the original launch. New Zealand licensing sources include Licensed Building Practitioners, the Electrical Workers Registration Board, the Plumbers, Gasfitters and Drainlayers Board, and WorkSafe New Zealand. Outside Australia, check the equivalent local regulator for the job location. These links do not show that a job, course, insurer, licence outcome, or finance program is currently available.",
@@ -174,7 +193,7 @@ export const moreEn = {
     "A review does not guarantee licensing, registration, employment, insurance, work, immigration status, or international recognition. The regulator, issuing body, employer, or insurer makes the final decision. Confirm licences, insurance, and identity directly with the tradesperson before work starts, and check the relevant local register yourself. Do not send identity documents through ordinary email or social media.",
   documentReadiness: "Document readiness",
   documentReadinessLead:
-    "Tradies can submit business, licence, and insurance details for operator review. A local licence in one country is not treated as approval in another. Pending means the review is incomplete. Ready for review is not approval. Uber Tradies does not claim automatic government licence verification.",
+    "Tradies can submit business, licence, and insurance details for operator review. A local licence in one country is not treated as approval in another. Pending means the review is incomplete. Ready for review is not approval. Ubertradies does not claim automatic government licence verification.",
   safetyNeedLegalName: "Every independent provider needs a legal name so the listing can be identified.",
   safetyNeedAbn: "Every listed business needs an ABN or local business registration number.",
   safetyNeedLicence: "Trades and building work need a trade or building licence number.",
@@ -193,20 +212,20 @@ export const moreEn = {
   safetyNeedWhiteCard: "Construction trades and labourers need a white card number.",
   safetyNeedTrainer: "Trainers and training providers need an RTO or training provider number, a trainer and assessor credential and certificate number, and the training scope or units they deliver.",
   safetyNeedProfession: "Engineering, architecture, surveying, teaching, insurance, broking, and lending listings need the qualification, registration, practising number, or professional indemnity details that apply to that work.",
-  safetyNeedCrossCheck: "These numbers are listed so they can be cross-checked on the official register. Uber Tradies does not automatically verify them.",
+  safetyNeedCrossCheck: "These numbers are listed so they can be cross-checked on the official register. Ubertradies does not automatically verify them.",
   legalDetailsByTrade: "Legal details by trade and profession",
-  legalDetailsLead: "These are Australian starting points. The job location can have different rules. Providers must list the numbers that apply. Uber Tradies does not automatically verify them.",
+  legalDetailsLead: "These are Australian starting points. The job location can have different rules. Providers must list the numbers that apply. Ubertradies does not automatically verify them.",
   readinessLead:
-    "Prepare before you post or accept work on the live Uber Tradies marketplace. Clarify the exact task, scope, location or jurisdiction, and safety questions. {entity} is a marketplace, not a regulator, insurer, employer or licensing authority.",
+    "Prepare before you post or accept work on the live Ubertradies marketplace. Clarify the exact task, scope, location or jurisdiction, and safety questions. {entity} is a marketplace, not a regulator, insurer, employer or licensing authority.",
   entityAndBilling: "Entity and billing",
   entityAndBillingBody:
-    "{entity}, ABN {abn}, ACN {acn}, receives tiered connection-credit payments through Stripe Checkout. Uber Tradies accepts fees, commissions, and credit packs in any currency supported by Stripe, converted using daily exchange rates. Work, contracts, and invoices are settled directly off-platform.",
+    "{entity}, ABN {abn}, ACN {acn}, receives tiered connection-credit payments through Stripe Checkout. Ubertradies accepts fees, commissions, and credit packs in any currency supported by Stripe, converted using daily exchange rates. Work, contracts, and invoices are settled directly off-platform.",
   securityPosture: "Security posture",
   securityPostureBody:
     "The live site uses HTTPS, HSTS, a content security policy compatible with Next.js and Stripe Checkout, frame protections, and signed-in sessions. Persistent marketplace records are stored in Postgres.",
   credentialsCompliance: "Credentials and compliance",
   credentialsComplianceBody:
-    "Providers self-declare licences, registrations, insurance, and qualifications. Clients and government buyers must independently verify those credentials and local regulatory compliance before engaging. Uber Tradies does not claim automatic government, medical, legal, or credential verification.",
+    "Providers self-declare licences, registrations, insurance, and qualifications. Clients and government buyers must independently verify those credentials and local regulatory compliance before engaging. Ubertradies does not claim automatic government, medical, legal, or credential verification.",
   liveTradingReadinessBody:
     "Live trading is open for local work in every city and region, and for international and cross-border jobs worldwide. Public listings show real registered providers only. Providers remain responsible for licences in the job location.",
   startWithTask: "Start with the task, not a vague job title",
@@ -223,7 +242,7 @@ export const moreEn = {
     "Category names vary by country and industry. A category is a discovery aid, not proof of permission to perform regulated work. Browse the live worldwide marketplace from these occupation families.",
   eightStages: "Eight honest stages. No shame and no false claims.",
   eightStagesLead:
-    "A person can move forward from any stage. The stage describes a pathway. It is not a judgement, qualification, licence or permission to perform restricted work. Uber Tradies does not assess a person’s age, circumstances, eligibility, work readiness or safety.",
+    "A person can move forward from any stage. The stage describes a pathway. It is not a judgement, qualification, licence or permission to perform restricted work. Ubertradies does not assess a person’s age, circumstances, eligibility, work readiness or safety.",
   stageN: "Stage {n}",
   possibleNextStep: "Possible next step: {step}",
   prepareIndependent: "Prepare to work independently",
@@ -231,11 +250,11 @@ export const moreEn = {
     "Independence can be a worthwhile goal, but it must be chosen and properly prepared. An ABN, invoice or business label does not remove employment, safety, licence, tax or consumer obligations. Fair Work Ombudsman guidance explains that employment and independent contracting have different rights and obligations.",
   projectTeamTitle: "One project may need a whole ecosystem of accountable businesses and workers.",
   projectTeamLead:
-    "A developer or project team may need builders, architects, engineers, certifiers, surveyors, consultants, trades, plant operators, labourers, apprentices and technology providers. Each role keeps its own registration, licence, insurance, safety, supervision, contract and conflict rules. Uber Tradies does not assemble a team, verify a practitioner, allocate legal duties or authorise work.",
+    "A developer or project team may need builders, architects, engineers, certifiers, surveyors, consultants, trades, plant operators, labourers, apprentices and technology providers. Each role keeps its own registration, licence, insurance, safety, supervision, contract and conflict rules. Ubertradies does not assemble a team, verify a practitioner, allocate legal duties or authorise work.",
   twelveChecks: "Twelve checks before a convenient shortcut becomes a dangerous one",
   nzLicensingChecks: "New Zealand licensing checks",
   nzLicensingChecksLead:
-    "New Zealand regulated work stays with the responsible authority. Confirm the current licence or registration yourself before work starts. Uber Tradies does not run those government checks and is not a regulator, insurer, employer, or licensing authority.",
+    "New Zealand regulated work stays with the responsible authority. Confirm the current licence or registration yourself before work starts. Ubertradies does not run those government checks and is not a regulator, insurer, employer, or licensing authority.",
   lbpTitle: "Licensed Building Practitioners",
   lbpBody: "Restricted building work may need an LBP. Search the official register and confirm the licence class for the work.",
   ewrbTitle: "Electrical Workers Registration Board",
@@ -250,21 +269,21 @@ export const moreEn = {
   readinessChecklist: "Readiness Checklist",
   readinessSnapshotTitle: "Get your facts in order first",
   readinessSnapshotLead:
-    "This checklist is a private planning aid for customers and providers before posting or accepting work. It does not collect documents, send anything to Uber Tradies, or guarantee approval, licensing, recognition, employment, insurance or international acceptance.",
+    "This checklist is a private planning aid for customers and providers before posting or accepting work. It does not collect documents, send anything to Ubertradies, or guarantee approval, licensing, recognition, employment, insurance or international acceptance.",
   readinessPrivacyNote:
-    "Nothing leaves this page. Progress is saved only in this browser, using local storage and this session. Uber Tradies does not receive or store these ticks.",
+    "Nothing leaves this page. Progress is saved only in this browser, using local storage and this session. Ubertradies does not receive or store these ticks.",
   readinessSessionNote: "Reset clears the saved ticks from this browser.",
   readinessProgressLabel: "Readiness progress",
   readinessReset: "Reset checklist",
   checksComplete: "{complete}/{total} checks complete",
   openReadinessChecklist: "Start the 8-step checklist",
   readinessMarketplaceNote:
-    "Uber Tradies is a marketplace, not a regulator, insurer, employer, or licensing authority. This checklist is a private planning aid to use before you post a job, request a quote, or accept work.",
+    "Ubertradies is a marketplace, not a regulator, insurer, employer, or licensing authority. This checklist is a private planning aid to use before you post a job, request a quote, or accept work.",
   readinessNextTitle: "Ready to use the live marketplace?",
   readinessNextBody:
     "After these checks, post a live job or browse providers on ubertradies.site. A listing, quote, or completed checklist is not a licence, insurance policy, or guarantee of work.",
   buildingContractsLead:
-    "Uber Tradies uses the Fair Trading home building contract because it sets out a fair deal for the client and the contractor. Building Commission NSW now publishes that contract. After a quote is accepted, the provider can issue the contract on the job, including any stage payments. {entity} is not a party to that contract.",
+    "Ubertradies uses the Fair Trading home building contract because it sets out a fair deal for the client and the contractor. Building Commission NSW now publishes that contract. After a quote is accepted, the provider can issue the contract on the job, including any stage payments. {entity} is not a party to that contract.",
   fairTradingContract: "Fair Trading home building contract",
   fairTradingContractBody:
     "For NSW residential work, use the official Fair Trading contract. Work over $5,000 and up to $20,000 uses the small jobs contract. Work over $20,000 uses the large jobs contract. Both parties should read the Consumer Building Guide before signing. For work over $20,000, the owner should also complete the checklist.",
@@ -272,7 +291,7 @@ export const moreEn = {
   downloadLargeContract: "Download the Fair Trading contract for work over $20,000",
   consumerBuildingGuide: "Consumer Building Guide",
   ownerChecklist: "Owner checklist for contracts over $20,000",
-  contractOnTheJob: "Uber Tradies contract on the job",
+  contractOnTheJob: "Ubertradies contract on the job",
   contractOnTheJobBody:
     "The contract issued on a job follows the Fair Trading contract. It records the parties, licence, scope, price, stage payments, warranties, variations, cooling-off, insurance, and disputes. It is written for this website. For NSW residential work, also download and sign the official Fair Trading contract.",
   contractNotes:
@@ -300,7 +319,7 @@ export const moreEn = {
   connectBody: "Post a job, list lawful work, compare quotes and settle the work directly. A listing, quote or operator document check is not a licence, qualification, insurance policy or guarantee of work.",
   connectCta: "Request a quote or sign up for a service",
   startExploreTitle: "Explore options",
-  startExplorePrompt: "I want to see the kinds of work Uber Tradies lists.",
+  startExplorePrompt: "I want to see the kinds of work Ubertradies lists.",
   startExploreHeading: "I am exploring what I could do",
   startExploreBody: "See the full range of trade, profession, technology, labour and support work families, then browse live worldwide listings. A category is a discovery aid, not proof of permission to perform regulated work.",
   browseLiveProviders: "Browse live providers",
@@ -313,13 +332,13 @@ export const moreEn = {
   startLearnTitle: "Learn / train",
   startLearnPrompt: "I am looking for information about learning, supervision or qualifications.",
   startLearnHeading: "I am learning or training",
-  startLearnBody: "Find the information path for supervised learning, apprenticeships, skills recognition, qualifications and licences. Uber Tradies does not enrol, refer, place or supervise anyone.",
+  startLearnBody: "Find the information path for supervised learning, apprenticeships, skills recognition, qualifications and licences. Ubertradies does not enrol, refer, place or supervise anyone.",
   findPathway: "Find a pathway",
   browseEducators: "Browse educators and trainers",
   startIndependentTitle: "Prepare to work independently",
   startIndependentPrompt: "I work for myself or want to understand genuine independent work.",
   startIndependentHeading: "I work for myself or want to prepare",
-  startIndependentBody: "Genuine independent work requires a real choice, the right scope and proper preparation. Providers keep control of their business arrangements and pricing. Uber Tradies does not employ people.",
+  startIndependentBody: "Genuine independent work requires a real choice, the right scope and proper preparation. Providers keep control of their business arrangements and pricing. Ubertradies does not employ people.",
   understandWorkChoices: "Understand work choices",
   startOpportunityTitle: "Create safe opportunity",
   startOpportunityPrompt: "I hire, employ, supervise or create opportunities for other people.",
@@ -330,16 +349,16 @@ export const moreEn = {
   startProjectTitle: "Plan project team",
   startProjectPrompt: "I need to understand the roles and checks involved in a project team.",
   startProjectHeading: "I lead or assemble a project team",
-  startProjectBody: "See the separate roles, accountability boundaries and evidence checks a complete project team needs. Uber Tradies does not assemble a team, allocate legal duties or authorise work.",
+  startProjectBody: "See the separate roles, accountability boundaries and evidence checks a complete project team needs. Ubertradies does not assemble a team, allocate legal duties or authorise work.",
   exploreProjectTeams: "Explore project teams",
   roleIndependentTitle: "Independent providers",
   roleIndependentBody: "Tradespeople, labourers, professionals, trainers and other providers list lawful work, set their own scope and pricing, and remain responsible for licences, insurance, tax and safety in the job location.",
   roleClientsTitle: "Clients and homeowners",
-  roleClientsBody: "Homeowners and other clients can post a request, compare quotes and contract directly with a provider. Uber Tradies is not a party to that work contract.",
+  roleClientsBody: "Homeowners and other clients can post a request, compare quotes and contract directly with a provider. Ubertradies is not a party to that work contract.",
   roleEmployersTitle: "Employers",
   roleEmployersBody: "An employee vacancy, apprenticeship or traineeship is a different relationship from an independent quote. The identified employer remains accountable for pay, supervision, safety and lawful terms.",
   roleApplicantsTitle: "Applicants",
-  roleApplicantsBody: "People seeking work, training or supervised entry can browse listings and official pathways. Uber Tradies does not run a public résumé directory and does not guarantee work.",
+  roleApplicantsBody: "People seeking work, training or supervised entry can browse listings and official pathways. Ubertradies does not run a public résumé directory and does not guarantee work.",
   roleGovernmentTitle: "Government buyers",
   roleGovernmentBody: "Government and institutional buyers can discover providers and post tenders. Each agency still runs its own procurement, probity, insurance and credential checks.",
   roleEducatorsTitle: "Educators and trainers",
@@ -482,7 +501,7 @@ export const moreEn = {
   scam5: "The offer is rushed, unusually well paid for vague work, or bundled with a visa or residency guarantee.",
   scam6: "A listing, badge or familiar website is treated as proof that a job, licence or payment is genuine.",
   platformLimits:
-    "Uber Tradies does not automatically verify licences or credentials, does not employ people, and does not guarantee work. Providers self-declare credentials. Clients, employers, educators and government buyers must independently verify licences, registrations, insurance and local regulatory compliance before engaging.",
+    "Ubertradies does not automatically verify licences or credentials, does not employ people, and does not guarantee work. Providers self-declare credentials. Clients, employers, educators and government buyers must independently verify licences, registrations, insurance and local regulatory compliance before engaging.",
   jurisdictionCaveat:
     "Australian official starting points are listed for convenience. Users outside Australia should check the equivalent local regulator, register, training authority, workplace agency and consumer body for the job location. These links are not endorsements, applications, referrals or eligibility decisions.",
   independentNoFalse: "No false independence",
@@ -575,13 +594,13 @@ export const moreEn = {
   officialContactsNav: "Official contacts",
   privacyEffective: "Effective {date}",
   privacyLead:
-    "This Privacy Policy explains how {operator}, ABN {abn}, ACN {acn}, handles personal information on the Uber Tradies marketplace.",
+    "This Privacy Policy explains how {operator}, ABN {abn}, ACN {acn}, handles personal information on the Ubertradies marketplace.",
   privacyOperatorBody:
     "The operator is {operator}. Account details, job requests, quotes, messages, and compliance details entered in this app are used to run the marketplace, match jobs, process bookings, and complete operator document review. The marketplace is in worldwide live trading. The Readiness Snapshot checklist stays in the browser session and is not sent to {operator}.",
   privacyStripeBody:
-    "Card payments for platform fees and credit packs are processed by Stripe for {operator}. Uber Tradies stores credit purchase status and the credit ledger. Job and service payments are settled directly between the parties and are not collected by Uber Tradies.",
+    "Card payments for platform fees and credit packs are processed by Stripe for {operator}. Ubertradies stores credit purchase status and the credit ledger. Job and service payments are settled directly between the parties and are not collected by Ubertradies.",
   privacyNoSellBody:
-    "Uber Tradies does not sell personal information. Access is limited to people who need it to operate the platform, complete a booking, or review submitted compliance documents.",
+    "Ubertradies does not sell personal information. Access is limited to people who need it to operate the platform, complete a booking, or review submitted compliance documents.",
   privacyQuestionsBody:
     "Privacy questions can be sent to Administration on {phone} or {admin}, Enquiries at {enquiries}, or Administration & Operations at {operations}. Do not send identity documents by ordinary email or social media.",
   privacyVoiceTitle: "Voice Guide and microphone",
@@ -589,10 +608,10 @@ export const moreEn = {
     "The browser-native Voice Guide turns on the microphone only when you click Start listening. It uses your browser's speech recognition. {operator} does not record or store voice audio on its servers.",
   privacyAlertsTitle: "Job alerts and recommendations",
   privacyAlertsBody:
-    "If you subscribe to work-area job alerts, Uber Tradies stores your chosen alert channel, work radius, and the contact details already on your provider account so matching job notices can be sent. If you submit a recommendation, we store the name, role, optional location and trade, recommendation text, and optional rating you enter. You can unsubscribe from job alerts or ask for a recommendation to be removed at any time.",
+    "If you subscribe to work-area job alerts, Ubertradies stores your chosen alert channel, work radius, and the contact details already on your provider account so matching job notices can be sent. If you submit a recommendation, we store the name, role, optional location and trade, recommendation text, and optional rating you enter. You can unsubscribe from job alerts or ask for a recommendation to be removed at any time.",
   privacyCookiesTitle: "Cookies, local storage, and analytics",
   privacyCookiesBody:
-    "Uber Tradies uses essential cookies and browser storage for sign-in sessions, language preference, currency preference, this privacy notice acknowledgement, and the Readiness Snapshot in the browser session. Stripe may set cookies to process platform fee and credit payments. Vercel provides hosting and web analytics that help us understand site performance. Google Tag Manager may set cookies and collect usage information so we can understand how the site is used.",
+    "Ubertradies uses essential cookies and browser storage for sign-in sessions, language preference, currency preference, this privacy notice acknowledgement, and the Readiness Snapshot in the browser session. Stripe may set cookies to process platform fee and credit payments. Vercel provides hosting and web analytics that help us understand site performance. Google Tag Manager may set cookies and collect usage information so we can understand how the site is used.",
   privacyOverseasTitle: "Overseas and cross-border processing",
   privacyOverseasBody:
     "Platform hosting (Vercel), payment processing (Stripe), business email (Google Workspace), and Google Tag Manager may process personal information outside Australia.",
@@ -609,9 +628,9 @@ export const moreEn = {
   consentAgreeJoin: "and",
   consentAgreeAfter: ".",
   termsLead:
-    "This Platform Services Agreement applies to the Uber Tradies marketplace operated by {operator}, ABN {abn}, ACN {acn}.",
+    "This Platform Services Agreement applies to the Ubertradies marketplace operated by {operator}, ABN {abn}, ACN {acn}.",
   privacyConsentRequired: "Please agree to the Privacy Policy and Platform Services Agreement before submitting.",
-  privacyNoticeText: "Uber Tradies uses essential cookies, such as language and login, plus Stripe, Vercel, and Google Tag Manager services.",
+  privacyNoticeText: "Ubertradies uses essential cookies, such as language and login, plus Stripe, Vercel, and Google Tag Manager services.",
   privacyNoticeAccept: "Accept / Got it",
   liveActivityTitle: "Verified live activity",
   sampleDemoTitle: "Sample / Demo records",
@@ -636,7 +655,7 @@ export const moreEn = {
   pricingOpenFees: "See current fees and credit packs",
   yearlyPacksTitle: "Yearly lead credit packs",
   yearlyPacksLead:
-    "Uber Tradies yearly lead credit packs. Prices are in Australian dollars plus GST. Each pack includes the stated lead credits for 12 months and unlimited postcodes, so providers can work in any postcode.",
+    "Ubertradies yearly lead credit packs. Prices are in Australian dollars plus GST. Each pack includes the stated lead credits for 12 months and unlimited postcodes, so providers can work in any postcode.",
   yearlyPackLite: "Lite",
   yearlyPackStarter: "Starter",
   yearlyPackAdvanced: "Advanced",
@@ -706,10 +725,10 @@ export const moreEn = {
   couldNotLoadJobs: "Could not load open jobs.",
   loadingOpenJobs: "Loading open jobs…",
   browseOpenJobs: "Browse open jobs",
-  verifySectionTitle: "What Uber Tradies Can & Cannot Verify",
+  verifySectionTitle: "What Ubertradies Can & Cannot Verify",
   verifySectionLead:
-    "Uber Tradies can review operator documents and publicly searchable registers. Customers must still verify live cover, identity, and current suitability before hiring.",
-  verifyCanTitle: "What Uber Tradies can review (operator document & public-register checks)",
+    "Ubertradies can review operator documents and publicly searchable registers. Customers must still verify live cover, identity, and current suitability before hiring.",
+  verifyCanTitle: "What Ubertradies can review (operator document & public-register checks)",
   verifyCanBusinessTitle: "Business & company details",
   verifyCanBusinessBody:
     "Checking ABN and GST status on the Australian Business Register (ABR), ACN on ASIC, and publicly searchable business registers overseas where available.",
@@ -719,19 +738,19 @@ export const moreEn = {
   verifyCanDocumentsTitle: "Uploaded documents",
   verifyCanDocumentsBody:
     "Reviewing provider-supplied documents (such as insurance Certificates of Currency and licence copies) for matching business names, licence classes, cover limits, and stated expiry dates.",
-  verifyCannotTitle: "What Uber Tradies cannot verify — what customers must verify themselves before hiring",
+  verifyCannotTitle: "What Ubertradies cannot verify — what customers must verify themselves before hiring",
   verifyCannotInsuranceTitle: "Live insurance status",
   verifyCannotInsuranceBody:
-    "A Certificate of Currency only shows cover on the date issued. Uber Tradies cannot query an insurer's private database to confirm a policy has not since been cancelled or lapsed.",
+    "A Certificate of Currency only shows cover on the date issued. Ubertradies cannot query an insurer's private database to confirm a policy has not since been cancelled or lapsed.",
   verifyCannotIdentityTitle: "Identity, Police Checks & Working With Children Checks (WWCC)",
   verifyCannotIdentityBody:
-    "Uber Tradies does not perform automatic government biometric ID checks or real-time criminal/WWCC clearances — customers should request and verify these directly where relevant to the job.",
+    "Ubertradies does not perform automatic government biometric ID checks or real-time criminal/WWCC clearances — customers should request and verify these directly where relevant to the job.",
   verifyCannotSuitabilityTitle: "Current licensing, workmanship & suitability",
   verifyCannotSuitabilityBody:
     "Customers are responsible for independently confirming current licences, live insurance cover, references, written quotes, and suitability directly with the provider and the relevant authority before hiring.",
   verifySummary:
-    "Uber Tradies can review ABN, GST, ACN, public licence registers, and uploaded documents. It cannot confirm live insurance, identity, Police Checks, WWCC, or current workmanship. Customers must verify those themselves before hiring.",
-  verifyReadFull: "Read what Uber Tradies can and cannot verify",
+    "Ubertradies can review ABN, GST, ACN, public licence registers, and uploaded documents. It cannot confirm live insurance, identity, Police Checks, WWCC, or current workmanship. Customers must verify those themselves before hiring.",
+  verifyReadFull: "Read what Ubertradies can and cannot verify",
   foundingTradiesTitle: "Founding Tradies Now Open",
   foundingTradiesLead: "Be the first verified business in your trade and suburb",
   foundingTradiesCta: "Register your business",
@@ -781,7 +800,7 @@ export const moreEn = {
   quickSearchLocationPlaceholder: "Suburb, postcode or country",
   quickSearchSubmit: "Find a professional",
   areYouATradieTitle: "Are you a tradie?",
-  areYouATradieBody: "Join Uber Tradies and connect with customers looking for your skills.",
+  areYouATradieBody: "Join Ubertradies and connect with customers looking for your skills.",
   registerAsATradie: "Register as a Tradie",
 } as const;
 

@@ -16,7 +16,7 @@ export async function generateMetadata({
   const { id, documentId } = await params;
   return pageMetadata({
     title: "Job document",
-    description: "Private Uber Tradies job document for an accepted quote or building contract.",
+    description: "Private Ubertradies job document for an accepted quote or building contract.",
     path: `/jobs/${id}/documents/${documentId}`,
     index: false,
   });
@@ -131,7 +131,7 @@ export default async function JobDocumentPage({
         {document.notes ? <p className="leading-7">{document.notes}</p> : null}
         {document.kind === "contract" ? (
           <p className="muted text-sm leading-6">
-            Uber Tradies is not a party to this contract. The client and provider sign and settle the work directly.
+            Ubertradies is not a party to this contract. The client and provider sign and settle the work directly.
             {details.officialUrl ? (
               <>
                 {" "}
@@ -153,7 +153,7 @@ export default async function JobDocumentPage({
           </p>
         ) : (
           <p className="muted text-sm leading-6">
-            Uber Tradies does not collect this payment. The client and provider settle it directly.
+            Ubertradies does not collect this payment. The client and provider settle it directly.
           </p>
         )}
         <Link href={`/jobs/${job.id}`} className="btn btn-ghost w-fit">

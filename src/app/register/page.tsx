@@ -12,6 +12,7 @@ import { notifyAuthChanged } from "@/lib/auth-events";
 import { VerifyScopeSummary } from "@/components/VerifyScopeNotice";
 import { LeadDeliveryFields } from "@/components/LeadDeliveryFields";
 import type { LeadDeliveryChannel } from "@/lib/lead-delivery";
+import { isTradeSlug } from "@/lib/constants";
 import { resolveTradeSelection } from "@/lib/specialties";
 import { TRADES } from "@/lib/constants";
 import { trackMarketplaceEvent } from "@/lib/analytics";
@@ -34,7 +35,20 @@ function RegisterForm() {
   const [trade, setTrade] = useState(initialSelection.trade);
   const [deliveryChannel, setDeliveryChannel] = useState<LeadDeliveryChannel>("email");
   const [phone, setPhone] = useState("");
+  const [draftSuburb, setDraftSuburb] = useState("");
   const referralCode = params.get("ref") || "";
+
+  useEffect(() => {
+    const raw = sessionStorage.getItem("ut_provider_draft");
+    if (!raw) return;
+    try {
+      const draft = JSON.parse(raw) as { trade?: string; serviceAreas?: string };
+      if (draft.trade && isTradeSlug(draft.trade) && !params.get("trade")) setTrade(draft.trade);
+      if (draft.serviceAreas) setDraftSuburb(draft.serviceAreas.split(",")[0]?.trim() || "");
+    } catch {
+      sessionStorage.removeItem("ut_provider_draft");
+    }
+  }, [params]);
 
   useEffect(() => {
     if (!referralCode) return;
@@ -236,7 +250,7 @@ function RegisterForm() {
             ) : null}
             <label className="field">
               <span>{t("suburbArea")}</span>
-              <input className="input" name="suburb" autoComplete="address-level2" />
+              <input className="input" name="suburb" autoComplete="address-level2" defaultValue={draftSuburb} />
             </label>
             <p className="muted text-sm leading-6">{t("registerOptionalNote")}</p>
           </div>

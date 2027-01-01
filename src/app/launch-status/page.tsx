@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export const metadata = pageMetadata({
   title: "Launch status",
   description:
-    "Operational status for the Uber Tradies marketplace operated by UBERTRADIES PTY LTD, including live trading and Checkout connectivity.",
+    "Operational status for the Ubertradies marketplace operated by UBERTRADIES PTY LTD, including live trading and Checkout connectivity.",
   path: "/launch-status",
   index: false,
 });

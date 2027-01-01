@@ -86,7 +86,7 @@ export default function TradieJobsPage() {
           : listingModel === "directory"
             ? ` Responding to a live enquiry uses ${leadCredits} credit${leadCredits === 1 ? "" : "s"}, paid as a connection fee or from a credit pack.`
             : ` Accepting a live lead uses ${leadCredits} credit${leadCredits === 1 ? "" : "s"}, paid per lead or from a credit pack.`}{" "}
-        Uber Tradies does not take a commission on the job. Sample jobs are never charged.
+        Ubertradies does not take a commission on the job. Sample jobs are never charged.
       </p>
       <p className="mt-3 text-sm">
         <Link href="/payments">

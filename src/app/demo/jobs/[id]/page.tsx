@@ -11,7 +11,7 @@ import type { Job } from "@/lib/types";
 
 export const metadata = pageMetadata({
   title: "Demo job",
-  description: "Demo-only Uber Tradies job preview. Not a live customer request.",
+  description: "Demo-only Ubertradies job preview. Not a live customer request.",
   path: "/demo/jobs",
   index: false,
 });

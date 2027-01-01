@@ -16,7 +16,7 @@ import { canViewTradiePricing } from "@/lib/tradie-access";
 export const metadata = pageMetadata({
   title: "Fees and credits",
   description:
-    "Sign in to manage Uber Tradies platform credits. Tradie pricing and lead packs are available after you sign in as a tradie. Operated by UBERTRADIES PTY LTD.",
+    "Sign in to manage Ubertradies platform credits. Tradie pricing and lead packs are available after you sign in as a tradie. Operated by UBERTRADIES PTY LTD.",
   path: "/payments",
 });
 

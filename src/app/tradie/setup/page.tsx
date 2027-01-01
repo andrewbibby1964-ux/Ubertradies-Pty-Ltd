@@ -47,6 +47,25 @@ export default function TradieSetupPage() {
         if (profile?.business_name) setBusinessName(profile.business_name);
         if (profile?.abn) setAbn(profile.abn);
         if (profile?.id) setProfileReady(true);
+        const rawDraft = sessionStorage.getItem("ut_provider_draft");
+        if (rawDraft) {
+          try {
+            const draft = JSON.parse(rawDraft) as {
+              trade?: string;
+              serviceAreas?: string;
+              businessName?: string;
+            };
+            if (!profile?.trades?.[0] && draft.trade) setTrade(draft.trade);
+            if (!profile?.suburbs?.[0] && draft.serviceAreas) {
+              setSuburb(draft.serviceAreas.split(",")[0]?.trim() || "");
+            }
+            if (!profile?.business_name && draft.businessName && draft.businessName !== "Not provided") {
+              setBusinessName(draft.businessName);
+            }
+          } catch {
+            sessionStorage.removeItem("ut_provider_draft");
+          }
+        }
       })
       .catch(() => setError(t("setupLoadError")));
   }, [router, t]);

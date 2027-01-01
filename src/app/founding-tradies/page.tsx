@@ -12,7 +12,7 @@ export async function generateMetadata({
   return pageMetadata({
     title: "Founding Tradies — register free",
     description:
-      "Australian trade businesses can register free as Founding Tradies on Uber Tradies, starting with the Central Coast and NSW. No guaranteed work or customers.",
+      "Australian trade businesses can register free as Founding Tradies on Ubertradies, starting with the Central Coast and NSW. No guaranteed work or customers.",
     path: "/founding-tradies",
     locale: await localeFromPageSearch(searchParams),
   });
@@ -26,7 +26,7 @@ export default async function FoundingTradiesPage() {
           "@context": "https://schema.org",
           "@type": "WebPage",
           name: "Founding Tradies",
-          description: "Register a trade business free as a Founding Tradie on Uber Tradies.",
+          description: "Register a trade business free as a Founding Tradie on Ubertradies.",
         }}
       />
       <p className="badge badge-ok">

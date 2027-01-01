@@ -9,7 +9,7 @@ import { canViewTradiePricing } from "@/lib/tradie-access";
 export const metadata = pageMetadata({
   title: "Pricing",
   description:
-    "What is free on Uber Tradies, what uses credits, current credit pack and yearly pack prices, whether credits expire, and what happens when a customer receives a quote.",
+    "What is free on Ubertradies, what uses credits, current credit pack and yearly pack prices, whether credits expire, and what happens when a customer receives a quote.",
   path: "/pricing",
 });
 
@@ -27,7 +27,7 @@ export default async function PricingPage() {
       <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing" }]} />
       <h1 className="text-4xl">Pricing</h1>
       <p className="muted mt-3 leading-7">
-        These figures come from the live Uber Tradies price list operated by {OPERATOR.legalName}. Prices are in
+        These figures come from the live Ubertradies price list operated by {OPERATOR.legalName}. Prices are in
         Australian dollars. GST treatment follows the existing checkout.
       </p>
 
@@ -95,7 +95,7 @@ export default async function PricingPage() {
         <h2 className="text-2xl">When a customer receives a quote</h2>
         <p className="mt-3 leading-7">
           The customer can compare quotes on the job, message the provider, and accept one quote. Accepting a quote books
-          that provider. Uber Tradies does not take the job payment. The customer and provider settle the work between
+          that provider. Ubertradies does not take the job payment. The customer and provider settle the work between
           themselves.
         </p>
       </section>

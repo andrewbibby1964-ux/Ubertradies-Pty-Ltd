@@ -99,7 +99,7 @@ describe("marketplace improvements", () => {
 
   it("builds an optional tradie badge and privacy-safe analytics payloads", () => {
     assert.match(tradieBadgeHtml("abc", "Harbour Plumbing"), /tradies\/abc/);
-    assert.match(tradieBadgeSvg("Harbour Plumbing"), /Uber Tradies/);
+    assert.match(tradieBadgeSvg("Harbour Plumbing"), /Ubertradies/);
     assert.equal(isAnalyticsEventName("job_posted"), true);
     assert.deepEqual(analyticsPayload("job_posted"), { event: "job_posted" });
     assert.equal(isReportReason("spam"), true);

@@ -111,7 +111,7 @@ export async function dispatchCredentialExpiryReminders(): Promise<{ sent: numbe
     attempts += 1;
     const result = await sendEmail(
       row.email,
-      `Uber Tradies: ${row.document_kind} evidence expires on ${row.expiry_date}`,
+      `Ubertradies: ${row.document_kind} evidence expires on ${row.expiry_date}`,
       `Hello,\n\nThe ${row.document_kind} details or evidence on the ${row.business_name} listing expire on ${row.expiry_date}. Upload a current document from your dashboard before that date. An operator still needs to review any new evidence. This reminder is not a government verification.\n\nhttps://ubertradies.site/tradie/profile\n`,
     );
     await sql(

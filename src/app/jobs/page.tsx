@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Open job leads",
   description:
-    "Open Uber Tradies job leads are available after a tradie signs in. Customers post jobs from the front page. Customer contact details stay private.",
+    "Open Ubertradies job leads are available after a tradie signs in. Customers post jobs from the front page. Customer contact details stay private.",
   path: "/jobs",
 });
 

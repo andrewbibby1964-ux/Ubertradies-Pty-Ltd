@@ -78,7 +78,7 @@ export function SiteHeader() {
           <Link href="/" className="flex min-w-0 items-center gap-2 overflow-visible no-underline sm:gap-2.5">
             <BrandMark prominent={homePage} />
             <span className="min-w-0">
-              <span className={`display block leading-none ${homePage ? "text-xl sm:text-2xl" : "text-lg"}`}>Uber Tradies</span>
+              <span className={`display block leading-none ${homePage ? "text-xl sm:text-2xl" : "text-lg"}`}>Ubertradies</span>
               <span className="hidden text-xs muted sm:inline">UBERTRADIES PTY LTD</span>
             </span>
           </Link>

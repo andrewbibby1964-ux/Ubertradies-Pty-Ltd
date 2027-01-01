@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "10% of proceeds to UPON",
   description:
-    "Uber Tradies pledges 10% of all proceeds to UPON (United People of Nations), a separate organisation in formation / being established by the founder. UPON is not yet a registered charity and is completely unaffiliated with the United Nations in any way, shape, or form.",
+    "UPON (United People of Nations) is an independent initiative of Ubertradies founder Andrew Bibby. It has no connection with the United Nations. UPON is not yet a registered charity.",
   path: "/upon",
 });
 
@@ -32,6 +32,9 @@ export default function UponPage() {
       </h1>
       <p className="muted mt-3 leading-7">
         <T k="uponPageLead" />
+      </p>
+      <p className="notice mt-4 leading-7">
+        <T k="uponFounderStatement" />
       </p>
       <p className="notice mt-4 leading-7">
         <T k="uponIndependenceBody" />

@@ -307,7 +307,7 @@ export default function TradieProfilePage() {
               value="standard"
               defaultChecked={profile?.quote_form_mode !== "own"}
             />
-            Use the standard Uber Tradies quote form
+            Use the standard Ubertradies quote form
           </label>
           <label className="flex items-center gap-2 text-sm">
             <input type="radio" name="quoteFormMode" value="own" defaultChecked={profile?.quote_form_mode === "own"} />
@@ -567,7 +567,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       <div>
         <h2 className="text-2xl">Licences, insurance, qualifications, and identity details</h2>
         <p className="muted text-sm mt-2 leading-6">
-          These details are listed so a client or operator can cross-check the official register. Uber Tradies records
+          These details are listed so a client or operator can cross-check the official register. Ubertradies records
           what you supply. It does not automatically verify a licence, registration, ABN, qualification, or insurance
           policy. Provide every item in this section, or mark it N/A if it does not apply to this person, company, or
           business.

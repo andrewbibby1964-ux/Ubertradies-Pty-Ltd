@@ -1,10 +1,10 @@
 {
-  "installAppTitle": "I-install ang Uber Tradies",
+  "installAppTitle": "I-install ang Ubertradies",
   "installAppIosHint": "I-tap ang Share, pagkatapos ay Add to Home Screen.",
   "installAppAndroidHint": "I-install ang site na ito bilang app para mas mabilis itong buksan sa device na ito.",
   "installAppDismiss": "Hindi muna",
   "offlineTitle": "Offline ka",
-  "offlineLead": "Kailangan ng Uber Tradies ng internet para sa live na listing, pag-sign in, at mga bayad. Kumonekta ulit, pagkatapos ay subukan muli.",
+  "offlineLead": "Kailangan ng Ubertradies ng internet para sa live na listing, pag-sign in, at mga bayad. Kumonekta ulit, pagkatapos ay subukan muli.",
   "offlineRetry": "Subukan ulit",
   "offlineHome": "Bumalik sa home"
 }
