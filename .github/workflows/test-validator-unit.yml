@@ -5,11 +5,15 @@ on:
     branches: [main]
     paths:
       - "scripts/validate_deployment_secrets.py"
+      - "scripts/check_ubertradies_dns.py"
+      - "scripts/has_project_source.sh"
       - "tests/**"
       - ".github/workflows/test-validator-unit.yml"
   pull_request:
     paths:
       - "scripts/validate_deployment_secrets.py"
+      - "scripts/check_ubertradies_dns.py"
+      - "scripts/has_project_source.sh"
       - "tests/**"
       - ".github/workflows/test-validator-unit.yml"
   workflow_dispatch:

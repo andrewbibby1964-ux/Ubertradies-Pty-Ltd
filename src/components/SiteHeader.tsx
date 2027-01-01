@@ -65,6 +65,7 @@ export function SiteHeader() {
     { href: "/how-it-works", label: t("navHowItWorks") },
     { href: "/founding-tradies", label: t("foundingCampaignNav") },
     { href: "/safety", label: t("navSafety") },
+    { href: "/pricing", label: t("navPricing") },
     { href: "/faq", label: t("navFaq") },
     ...(tradieViewer ? [{ href: "/benchmarks", label: t("navBenchmarks") }] : []),
     ...(tradieViewer ? [{ href: "/payments", label: t("navCredits") }] : []),

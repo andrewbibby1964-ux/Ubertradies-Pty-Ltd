@@ -35,7 +35,7 @@ describe("Try Demo seeded listings", () => {
     assert.match(jobsPage, /TradieJobsPrompt/);
     assert.match(tradiesPage, /listTradies/);
     assert.doesNotMatch(tradiesPage, /listDemoTradies|DEMO_TRADIES/);
-    assert.match(tradieProfile, /getTradieById\(id\)/);
+    assert.match(tradieProfile, /getTradieById\(tradieIdFromParam\(id\)\)/);
     assert.doesNotMatch(tradieProfile, /getTradieById\(id, true\)/);
     assert.match(openJobsApi, /listOpenJobs/);
     assert.doesNotMatch(openJobsApi, /listDemoSampleJobs|DEMO_JOBS/);

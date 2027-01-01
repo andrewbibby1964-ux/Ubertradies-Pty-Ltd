@@ -13,6 +13,8 @@ import {
 } from "@/lib/constants";
 import { OPERATOR } from "@/lib/entity";
 import { tradieCountsByRegion } from "@/lib/queries";
+import { COUNTRY_GUIDES } from "@/lib/country-guides";
+import { LIVE_COUNTRIES } from "@/lib/constants";
 import { localeFromPageSearch } from "@/lib/page-locale";
 import { pageMetadata } from "@/lib/seo";
 
@@ -43,6 +45,42 @@ export default async function MarketsPage() {
       <h1 className="text-4xl mt-4">
         <T k="marketsTitle" />
       </h1>
+      <section className="card p-6 mt-6" aria-labelledby="country-select-heading">
+        <h2 id="country-select-heading" className="text-2xl">
+          Choose a country
+        </h2>
+        <p className="muted mt-2 leading-7">
+          Pick a country to see local currency, trade categories, licensing notes, and privacy or consumer information.
+          A country page does not mean Uber Tradies already has an established provider network there.
+        </p>
+        <div className="grid-cards mt-4">
+          {COUNTRY_GUIDES.map((guide) => {
+            const listed = counts.some((row) => {
+              const market = MARKETS.find((item) => item.region === row.region);
+              return market?.country === guide.name && row.n > 0;
+            });
+            return (
+              <Link
+                key={guide.slug}
+                href={`/tradies?country=${encodeURIComponent(guide.name)}`}
+                className="card p-5 no-underline"
+              >
+                <p className="text-sm font-semibold text-[var(--forest)]">
+                  {guide.name} · {guide.currency}
+                </p>
+                <h3 className="text-xl mt-1">{guide.name}</h3>
+                <p className="muted text-sm mt-2 leading-6">{guide.tradeCategories}</p>
+                <p className="muted text-sm mt-2 leading-6">{guide.licensing}</p>
+                <p className="muted text-sm mt-2 leading-6">{guide.privacy}</p>
+                <p className="mt-3 text-sm font-medium">
+                  {listed ? "Live listings are shown only when real providers are registered." : "No established provider network is listed for this country yet."}
+                </p>
+              </Link>
+            );
+          })}
+        </div>
+        <p className="sr-only">{LIVE_COUNTRIES.length} live countries</p>
+      </section>
       <p className="muted mt-3 max-w-3xl leading-7">
         <T k="marketsLead" vars={{ entity: OPERATOR.legalName }} /> {launchSequenceCopy()}{" "}
         <T k="licensingCaveat" />

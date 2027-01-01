@@ -275,6 +275,7 @@ export const improvementsEn = {
   homeCheckGovernmentBody:
     "Licences, registrations, and insurance still need to be confirmed with the relevant authority for the job location. Use the official registers linked from the Safety page before work starts.",
   homeCheckReadSafety: "Read the full Safety guide",
+  navPricing: "Pricing",
 } as const;
 
 export type ImprovementsMessageKey = keyof typeof improvementsEn;

@@ -7,13 +7,14 @@ import { DemoSwitcher } from "@/components/DemoSwitcher";
 import { DemoVideos } from "@/components/DemoVideos";
 import { OpenJobsBoard } from "@/components/OpenJobsBoard";
 import { useI18n } from "@/components/I18nProvider";
+import { FORGOT_PASSWORD_COPY } from "@/lib/i18n/forgot-password";
 import { notifyAuthChanged } from "@/lib/auth-events";
 import { authApiErrorMessage, readAuthApiResponse } from "@/lib/auth-response";
 
 function LoginForm() {
   const router = useRouter();
   const params = useSearchParams();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const next = params.get("next");
@@ -63,6 +64,9 @@ function LoginForm() {
         <button className="btn btn-primary" disabled={busy} type="submit">
           {busy ? "…" : t("formSignIn")}
         </button>
+        <p className="text-sm">
+          <Link href="/forgot-password">{FORGOT_PASSWORD_COPY[locale]}</Link>
+        </p>
       </form>
       <div className="card p-5 mt-4">
         <DemoSwitcher />
