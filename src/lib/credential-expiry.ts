@@ -80,7 +80,14 @@ export async function dispatchCredentialExpiryReminders(): Promise<{ sent: numbe
            and r.reminder_day = case when docs.expiry_date - current_date <= 7 then 7 else 30 end
            and (r.status = 'sent' or (r.status = 'reserved' and r.created_at >= now() - interval '1 hour'))
        )
-     order by docs.expiry_date, p.id`,
+     -- Reminders that failed before wait behind the rest, so dead addresses cannot use up every run.
+     order by exists (
+         select 1 from credential_expiry_reminders r
+         where r.tradie_id = p.id
+           and r.document_kind = docs.document_kind
+           and r.expiry_date = docs.expiry_date
+           and r.status = 'failed'
+       ), docs.expiry_date, p.id`,
   );
 
   let sent = 0;

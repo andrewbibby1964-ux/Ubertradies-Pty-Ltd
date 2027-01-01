@@ -15,7 +15,7 @@ export function looksLikeAbn(value: string | null | undefined): boolean {
 
 export function isValidAbn(value: string | null | undefined): boolean {
   // Another kind of number, such as "NZBN 72 702 459 256", is not an ABN even when its digits add up.
-  if (!/^\s*(ABN[\s:]*)?[\d\s.-]+$/i.test(value ?? "")) return false;
+  if (!/^(ABN[\s:]*)?\d[\d\s.-]*$/i.test((value ?? "").trim())) return false;
   const digits = abnDigits(value);
   if (digits.length !== 11) return false;
   const numbers = digits.split("").map((digit) => Number(digit));

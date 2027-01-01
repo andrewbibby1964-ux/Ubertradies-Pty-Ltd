@@ -68,7 +68,8 @@ describe("Verification, documents, profiles, and short tradie registration", () 
     assert.match(adminReview, /Uploaded evidence/);
     assert.doesNotMatch(adminReview, /useEffect/);
     assert.match(expiry, /status = 'failed'/);
-    assert.match(expiry, /order by docs\.expiry_date/);
+    // Soonest expiry first, after any reminder that has already failed.
+    assert.match(expiry, /order by exists \([^;]*r\.status = 'failed'\s+\), docs\.expiry_date, p\.id`/);
     assert.match(expiry, /date_trunc\('day', now\(\)\)/);
   });
 

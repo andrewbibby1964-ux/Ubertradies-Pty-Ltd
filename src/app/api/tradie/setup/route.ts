@@ -2,7 +2,7 @@ import { withRole, readJson } from "@/lib/api";
 import { isActiveRegion, isTradeSlug, serviceAreaCountry } from "@/lib/constants";
 import { clearStaleChecks, lockCheckedDetails } from "@/lib/credential-checks";
 import { sql, sqlOne, withTransaction } from "@/lib/db";
-import { normalizeCountry } from "@/lib/geo";
+import { isSpecialLocation, normalizeCountry } from "@/lib/geo";
 import { getTradieByUserId } from "@/lib/queries";
 import { listingExceedsPlanLimits } from "@/lib/subscription-plans";
 import { planLimitsForUser } from "@/lib/subscriptions";
@@ -15,7 +15,9 @@ export async function POST(request: Request) {
     const businessName = cleanBusinessName(body.businessName, 80);
     const trade = typeof body.trade === "string" && isTradeSlug(body.trade) ? body.trade : "";
     const region = typeof body.region === "string" && isActiveRegion(body.region.trim()) ? body.region.trim() : "";
-    const country = normalizeCountry(typeof body.country === "string" ? body.country : "");
+    const chosen = normalizeCountry(typeof body.country === "string" ? body.country : "");
+    // This step offers real countries only. Worldwide coverage is chosen on the full profile, and is kept if already set.
+    const country = isSpecialLocation(chosen) ? "" : chosen;
     const suburb = cleanText(body.suburb, 80) || null;
     const abn = cleanText(body.abn, 40) || null;
     const phone = cleanText(body.phone, 30) || null;
