@@ -1,7 +1,8 @@
 import { handleApiError, rateLimit, readJson } from "@/lib/api";
 import { hashPassword } from "@/lib/auth";
 import { withTransaction } from "@/lib/db";
-import { MIN_PASSWORD_LENGTH, resetPassword } from "@/lib/password-reset";
+import { newPasswordProblem } from "@/lib/password";
+import { resetPassword } from "@/lib/password-reset";
 import { jsonError, jsonOk } from "@/lib/validate";
 
 export async function POST(request: Request) {
@@ -11,9 +12,8 @@ export async function POST(request: Request) {
     const body = await readJson(request);
     const token = typeof body?.token === "string" ? body.token.trim() : "";
     const password = typeof body?.password === "string" ? body.password : "";
-    if (password.length < MIN_PASSWORD_LENGTH) {
-      return jsonError(`Use a password of at least ${MIN_PASSWORD_LENGTH} characters.`);
-    }
+    const problem = newPasswordProblem(password);
+    if (problem) return jsonError(problem);
     const passwordHash = await hashPassword(password);
     const done = await withTransaction((query) => resetPassword(query, token, passwordHash));
     if (!done) return jsonError("That reset link is invalid, already used, or has expired. Ask for a new one.");

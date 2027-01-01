@@ -4,13 +4,15 @@ import type { sql } from "./db";
 type QueryFn = typeof sql;
 
 export const RESET_LINK_MINUTES = 60;
-export const MIN_PASSWORD_LENGTH = 8;
 
 function hashToken(token: string): string {
   return createHash("sha256").update(token).digest("hex");
 }
 
-/** Creates a one-time token, or returns null when this email cannot reset a password here. Only the hash is stored. */
+/**
+ * Creates a one-time token, or returns null when this email cannot reset a password here. Only the hash is stored.
+ * Earlier links keep working until `retireOlderResets` runs, so a failed email does not leave the person with none.
+ */
 export async function createPasswordReset(query: QueryFn, email: string): Promise<string | null> {
   const user = (
     await query<{ id: string }>(
@@ -21,7 +23,7 @@ export async function createPasswordReset(query: QueryFn, email: string): Promis
   )[0];
   if (!user) return null;
   const token = randomBytes(32).toString("hex");
-  await query(`delete from password_reset_tokens where user_id = $1 or expires_at < now()`, [user.id]);
+  await query(`delete from password_reset_tokens where expires_at < now()`);
   await query(
     `insert into password_reset_tokens (token_hash, user_id, expires_at)
      values ($1, $2, now() + make_interval(mins => $3))`,
@@ -30,9 +32,24 @@ export async function createPasswordReset(query: QueryFn, email: string): Promis
   return token;
 }
 
+/** Call once the email for this token is accepted. Two requests at once still end with only the newest link. */
+export async function retireOlderResets(query: QueryFn, token: string): Promise<void> {
+  await query(
+    `delete from password_reset_tokens older using password_reset_tokens sent
+     where sent.token_hash = $1 and older.user_id = sent.user_id
+       and (older.created_at, older.token_hash) < (sent.created_at, sent.token_hash)`,
+    [hashToken(token)],
+  );
+}
+
 /** Uses the token once, saves the new password hash, and signs the account out everywhere. Run in a transaction. */
 export async function resetPassword(query: QueryFn, token: string, passwordHash: string): Promise<boolean> {
   if (!/^[a-f0-9]{64}$/.test(token)) return false;
+  // Lock the account first, so two links used at once, or a sign-in under way, are handled one after the other.
+  await query(
+    `select u.id from password_reset_tokens t join users u on u.id = t.user_id where t.token_hash = $1 for update of u`,
+    [hashToken(token)],
+  );
   const used = (
     await query<{ user_id: string }>(
       `delete from password_reset_tokens where token_hash = $1 and expires_at > now() returning user_id`,

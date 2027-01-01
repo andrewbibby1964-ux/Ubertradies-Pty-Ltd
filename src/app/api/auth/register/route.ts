@@ -9,6 +9,7 @@ import { persistLeadDeliveryPreference, validateLeadDeliveryChoice } from "@/lib
 import { attachReferralOnSignup } from "@/lib/invite-referrals";
 import { issueEmailVerification } from "@/lib/email-verify";
 import { maybeMarkFoundingTradie } from "@/lib/founding-tradies";
+import { newPasswordProblem } from "@/lib/password";
 import { isValidMobilePhone } from "@/lib/phone";
 import { cleanEmail, cleanText, jsonError, jsonOk } from "@/lib/validate";
 import type { User } from "@/lib/types";
@@ -49,6 +50,8 @@ export async function POST(request: Request) {
     if (!name || !email || !phone || password.length < 8 || !role) {
       return jsonError("Name, email, phone number, a password of at least 8 characters, and a role are required.");
     }
+    const passwordProblem = newPasswordProblem(password);
+    if (passwordProblem) return jsonError(passwordProblem);
     if (email.endsWith("@ubertradies.example")) {
       return jsonError("That email domain is reserved for sample accounts.");
     }

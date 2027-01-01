@@ -1,10 +1,10 @@
 import { createHash } from "node:crypto";
 import { after } from "next/server";
 import { handleApiError, rateLimit, readJson } from "@/lib/api";
-import { withTransaction } from "@/lib/db";
+import { sql } from "@/lib/db";
 import { OPERATOR } from "@/lib/entity";
 import { emailProviderConfigured, sendEmail } from "@/lib/notify";
-import { createPasswordReset, passwordResetEmail } from "@/lib/password-reset";
+import { createPasswordReset, passwordResetEmail, retireOlderResets } from "@/lib/password-reset";
 import { SITE_URL } from "@/lib/seo";
 import { cleanEmail, jsonError, jsonOk } from "@/lib/validate";
 
@@ -28,11 +28,12 @@ export async function POST(request: Request) {
     // The work runs after the reply, so neither the answer nor its timing shows whether an account exists.
     after(async () => {
       try {
-        const token = await withTransaction((query) => createPasswordReset(query, email));
+        const token = await createPasswordReset(sql, email);
         if (!token) return;
         const message = passwordResetEmail(SITE_URL, token);
         const result = await sendEmail(email, message.subject, message.text);
-        if (result.status !== "sent") console.error("Password reset email was not sent:", result.detail);
+        if (result.status === "sent") await retireOlderResets(sql, token);
+        else console.error("Password reset email was not sent:", result.detail);
       } catch (error) {
         console.error("Password reset request failed:", error);
       }

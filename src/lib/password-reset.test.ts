@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import { after, before, beforeEach, describe, it } from "node:test";
 import { PGlite } from "@electric-sql/pglite";
 import type { sql } from "./db.ts";
-import { createPasswordReset, passwordResetEmail, resetPassword } from "./password-reset.ts";
+import { newPasswordProblem } from "./password.ts";
+import { createPasswordReset, passwordResetEmail, resetPassword, retireOlderResets } from "./password-reset.ts";
+import { insertSession } from "./session-store.ts";
 
 describe("Password reset", () => {
   let db: PGlite;
@@ -13,7 +15,7 @@ describe("Password reset", () => {
     db = new PGlite();
     await db.exec(`
       create table users (id text primary key, email text, role text, is_demo boolean default false, password_hash text default 'old');
-      create table sessions (id text primary key, user_id text);
+      create table sessions (id text primary key, user_id text, expires_at timestamptz, identity_sub text);
       create table password_reset_tokens (token_hash text primary key, user_id text, expires_at timestamptz, created_at timestamptz default now());
     `);
   });
@@ -40,11 +42,47 @@ describe("Password reset", () => {
   it("refuses expired, replaced, and made-up links", async () => {
     const first = await createPasswordReset(query, "a@example.com");
     const second = await createPasswordReset(query, "a@example.com");
+    await retireOlderResets(query, second ?? "");
     assert.equal(await resetPassword(query, first ?? "", "new"), false);
     await db.exec(`update password_reset_tokens set expires_at = now() - interval '1 minute'`);
     assert.equal(await resetPassword(query, second ?? "", "new"), false);
     assert.equal(await resetPassword(query, "", "new"), false);
     assert.equal(await hash(), "old");
+  });
+
+  it("keeps the earlier link until the new email is sent", async () => {
+    const first = await createPasswordReset(query, "a@example.com");
+    await createPasswordReset(query, "a@example.com");
+    assert.equal(await resetPassword(query, first ?? "", "new"), true);
+    assert.deepEqual(await query(`select token_hash from password_reset_tokens`), []);
+  });
+
+  it("leaves one link when two requests finish in either order", async () => {
+    for (const newestFirst of [true, false]) {
+      await db.exec(`delete from password_reset_tokens`);
+      const older = (await createPasswordReset(query, "a@example.com")) ?? "";
+      const newer = (await createPasswordReset(query, "a@example.com")) ?? "";
+      for (const token of newestFirst ? [newer, older] : [older, newer]) await retireOlderResets(query, token);
+      assert.equal((await query(`select token_hash from password_reset_tokens`)).length, 1);
+      assert.equal(await resetPassword(query, older, "new"), false);
+      assert.equal(await resetPassword(query, newer, "new"), true);
+    }
+  });
+
+  it("refuses a sign-in whose password changed after it was checked", async () => {
+    const session = { userId: "u1", expiresAt: new Date(Date.now() + 60_000).toISOString(), identitySub: null };
+    assert.equal(await insertSession(query, { ...session, id: "before", checkedPasswordHash: "old" }), true);
+    await resetPassword(query, (await createPasswordReset(query, "a@example.com")) ?? "", "new");
+    assert.equal(await insertSession(query, { ...session, id: "late", checkedPasswordHash: "old" }), false);
+    assert.deepEqual(await query(`select id from sessions`), [{ id: "s2" }]);
+    assert.equal(await insertSession(query, { ...session, id: "signup" }), true);
+  });
+
+  it("refuses new passwords that are too short or longer than the hash can hold", () => {
+    assert.match(newPasswordProblem("short") ?? "", /at least 8/);
+    assert.equal(newPasswordProblem("a".repeat(72)), null);
+    assert.match(newPasswordProblem("a".repeat(73)) ?? "", /too long/);
+    assert.match(newPasswordProblem("é".repeat(37)) ?? "", /too long/);
   });
 
   it("gives no link to unknown, operator, or demo accounts", async () => {

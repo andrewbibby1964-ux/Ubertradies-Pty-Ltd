@@ -1,24 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, useState } from "react";
 import { useI18n } from "@/components/I18nProvider";
 import { authApiErrorMessage, readAuthApiResponse } from "@/lib/auth-response";
 
 export default function ResetPasswordPage() {
   const { t } = useI18n();
-  const token = useRef("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
-
-  useEffect(() => {
-    const fromLink = new URLSearchParams(window.location.hash.slice(1)).get("token");
-    if (!fromLink) return;
-    token.current = fromLink;
-    // Take the one-time token out of the address bar and browser history.
-    window.history.replaceState(null, "", window.location.pathname);
-  }, []);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -30,15 +21,19 @@ export default function ResetPasswordPage() {
       return;
     }
     setBusy(true);
+    // The token stays in the address until it is used, so refreshing the page does not lose it.
+    const token = new URLSearchParams(window.location.hash.slice(1)).get("token") ?? "";
     try {
       const res = await fetch("/api/auth/reset-password", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ token: token.current, password: form.get("password") }),
+        body: JSON.stringify({ token, password: form.get("password") }),
       });
       const data = await readAuthApiResponse(res);
-      if (res.ok) setDone(true);
-      else setError(authApiErrorMessage(res, data, "Could not save the new password. Try again."));
+      if (res.ok) {
+        window.history.replaceState(null, "", window.location.pathname);
+        setDone(true);
+      } else setError(authApiErrorMessage(res, data, "Could not save the new password. Try again."));
     } catch {
       setError("Could not reach the site. Check your connection and try again.");
     } finally {
