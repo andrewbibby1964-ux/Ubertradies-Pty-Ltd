@@ -1,6 +1,6 @@
 import { optionalUser } from "@/lib/api";
 import { hasBusinessAdvertising } from "@/lib/credit-ledger";
-import { MONTHLY_PLANS, UNLIMITED_PLAN_LIMITS } from "@/lib/subscription-plans";
+import { MONTHLY_PLANS, MONTHLY_PLANS_OPEN_FOR_NEW_PURCHASE, UNLIMITED_PLAN_LIMITS } from "@/lib/subscription-plans";
 import {
   getActiveSubscription,
   getLatestSubscription,
@@ -10,6 +10,8 @@ import {
 import { stripeConfigured, stripeWebhookConfigured } from "@/lib/stripe";
 import { jsonOk } from "@/lib/validate";
 
+const purchasableMonthlyPlans = MONTHLY_PLANS_OPEN_FOR_NEW_PURCHASE ? MONTHLY_PLANS : [];
+
 export async function GET() {
   const user = await optionalUser();
   const stripeReady = stripeConfigured();
@@ -18,7 +20,8 @@ export async function GET() {
     return jsonOk({
       signedIn: Boolean(user),
       demo: Boolean(user?.is_demo),
-      plans: MONTHLY_PLANS,
+      plans: purchasableMonthlyPlans,
+      monthlyPlansAvailable: MONTHLY_PLANS_OPEN_FOR_NEW_PURCHASE,
       subscription: null,
       active: false,
       limits: UNLIMITED_PLAN_LIMITS,
@@ -33,7 +36,8 @@ export async function GET() {
   return jsonOk({
     signedIn: true,
     demo: false,
-    plans: MONTHLY_PLANS,
+    plans: purchasableMonthlyPlans,
+    monthlyPlansAvailable: MONTHLY_PLANS_OPEN_FOR_NEW_PURCHASE,
     advertising,
     subscription: latest,
     active: Boolean(active),

@@ -14,7 +14,7 @@ export const SITE_LAST_MODIFIED = "2026-12-28";
 export const HOME_TITLE =
   "Uber Tradies — local and international marketplace for trades, labour, training and professional services";
 export const HOME_DESCRIPTION =
-  "Find a Tradie. Get the Job Done. Find More Work. Connect with tradespeople, contractors, businesses and skilled professionals throughout Australia and internationally.";
+  "Find a Tradie. Get the Job Done. The marketplace for trades, skills and professional services throughout Australia and internationally.";
 
 export const OG_LOCALE_BY_CODE: Record<(typeof LOCALES)[number]["code"], string> = {
   en: "en_AU",

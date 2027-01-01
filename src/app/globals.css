@@ -29,10 +29,13 @@
 
 html, body {
   min-height: 100%;
+  min-height: 100dvh;
   max-width: 100%;
   overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
 }
 
 body {
@@ -101,7 +104,8 @@ body {
 
 .site-nav-link,
 .contact-bar a,
-.footer-nav a {
+.footer-nav a,
+footer a.tap-target {
   display: inline-flex;
   align-items: center;
 }
@@ -915,6 +919,89 @@ body.has-privacy-notice main {
   margin-top: 1.25rem;
   padding: 1rem;
   color: var(--ink);
+  background: #111111;
+  border-radius: 1.15rem;
+}
+
+.home-hero-brand {
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.home-hero-direct .home-quick-search {
+  background: transparent;
+  color: #fffdf9;
+  padding: 0.25rem 0 0;
+}
+
+.home-hero-direct .home-quick-search-title {
+  color: #fffdf9;
+  font-size: 1.45rem;
+}
+
+.home-hero-direct .home-quick-search .input {
+  background: #1c1c1c;
+  color: #fffdf9;
+  border-color: #3a3a3a;
+}
+
+.home-hero-direct .home-quick-search .input::placeholder {
+  color: #c8c8c8;
+}
+
+.home-register-business {
+  width: 100%;
+  margin-top: 0.75rem;
+  min-height: 3rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.home-hero-direct .home-register-business {
+  background: #2a2a2a;
+  color: #fffdf9;
+  border-color: #3a3a3a;
+}
+
+.review-carousel {
+  display: flex;
+  gap: 0.85rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 0.5rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.review-card {
+  min-width: min(18rem, 80vw);
+  scroll-snap-align: start;
+}
+
+.listen-bar {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-start;
+  padding: 0.75rem 1rem 0;
+}
+
+.listen-bar .btn-ghost {
+  background: #fff;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-carousel {
+    scroll-behavior: auto;
+  }
+}
+
+.home-post-jobs-free {
+  margin-top: 0.75rem;
+  text-align: center;
+  color: #d7d7d7;
+  font-size: 0.95rem;
 }
 
 .home-quick-search-wrap {
@@ -986,8 +1073,12 @@ body.has-privacy-notice main {
   }
 
   .home-quick-search-fields {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     align-items: end;
+  }
+
+  .home-hero-direct .home-quick-search-submit {
+    grid-column: 1 / -1;
   }
 
   .home-quick-search-submit {

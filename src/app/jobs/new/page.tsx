@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { FormEvent, Suspense, useEffect, useState } from "react";
+import { FormEvent, Suspense, useEffect, useRef, useState } from "react";
 import { LocationFields } from "@/components/LocationFields";
 import { CategoryOptions } from "@/components/CategoryOptions";
 import { PrivacyConsentField, privacyAcceptedFromForm } from "@/components/PrivacyConsentField";
@@ -17,6 +17,7 @@ import { buildingContractForJob } from "@/lib/building-contracts";
 import { jobNeedsHbcf } from "@/lib/credentials";
 import { jobPrefersStagePayments } from "@/lib/quote-documents";
 import { JobPhotoAttach, uploadJobPhotos } from "@/components/JobPhotoAttach";
+import { VoiceDictateButton } from "@/components/VoiceDictateButton";
 import { clearJobPhotoDraft, loadJobPhotoDraft, saveJobPhotoDraft } from "@/lib/job-photo-draft";
 import { trackMarketplaceEvent } from "@/lib/analytics";
 import {
@@ -28,6 +29,8 @@ import {
 } from "@/lib/credits";
 import { DEFAULT_QUOTE_INCLUDE, QUOTE_INCLUDE_KEYS, type QuoteIncludeKey } from "@/lib/quote-include";
 
+const ACCOUNT_CHECK_TIMEOUT_MS = 5000;
+
 type JobDraft = {
   title?: string;
   trade?: string;
@@ -38,6 +41,18 @@ type JobDraft = {
   description?: string;
   urgency?: string;
   quoteInclude?: QuoteIncludeKey[];
+  /** Set when the customer typed the draft here. Drafts from the secretary do not have it. */
+  typedByCustomer?: boolean;
+  budgetMin?: string;
+  budgetMax?: string;
+  propertyKind?: string;
+  paymentSchedule?: string;
+  listingKind?: string;
+  specialty?: string;
+  allowMoreQuotes?: boolean;
+  maxQuotes?: string;
+  deliveryChannel?: string;
+  deliveryPhone?: string;
 };
 
 function NewJobForm() {
@@ -47,6 +62,9 @@ function NewJobForm() {
   const params = useSearchParams();
   const intent = customerIntentFromSearch(params.get("intent"));
   const [error, setError] = useState("");
+  const submitting = useRef(false);
+  const submission = useRef<{ contents: string; photos: File[]; id?: string } | null>(null);
+  const [busy, setBusy] = useState(false);
   const [needsCredits, setNeedsCredits] = useState(false);
   const [ready, setReady] = useState(false);
   const [draft, setDraft] = useState<JobDraft | null>(null);
@@ -57,6 +75,7 @@ function NewJobForm() {
   const [trade, setTrade] = useState<string>(TRADES[0].slug);
   const [specialtySlug, setSpecialtySlug] = useState("");
   const [jobTitle, setJobTitle] = useState("");
+  const [description, setDescription] = useState("");
   const [budgetMax, setBudgetMax] = useState("");
   const [propertyKind, setPropertyKind] = useState<"residential" | "commercial">("residential");
   const [paymentSchedule, setPaymentSchedule] = useState<"full" | "stages">("full");
@@ -92,10 +111,30 @@ function NewJobForm() {
   });
 
   useEffect(() => {
-    fetch("/api/auth/me")
+    // The link a visitor arrives on fills in the trade and region, signed in or not.
+    const applyLink = () => {
+      const resolved = resolveTradeSelection({ trade: requestedTrade, specialty: requestedSpecialty });
+      if (resolved.trade) setTrade(resolved.trade);
+      else if (isTradeSlug(requestedTrade)) setTrade(requestedTrade);
+      if (resolved.specialty) {
+        setSpecialtySlug(resolved.specialty.slug);
+        setJobTitle((current) => current || resolved.specialty?.name || "");
+      }
+      if (isActiveRegion(requestedRegion)) {
+        setAccountRegion(requestedRegion);
+        setRegion(requestedRegion);
+        const place = countryForRegion(requestedRegion) || "Australia";
+        setAccountCountry(place);
+        setCountry(place);
+      }
+    };
+    // Guests can fill in the form, so a slow or failed account check must never hide it.
+    fetch("/api/auth/me", { signal: AbortSignal.timeout(ACCOUNT_CHECK_TIMEOUT_MS) })
       .then((res) => res.json())
+      .catch(() => ({ user: null }))
       .then((data) => {
         if (!data.user) {
+          applyLink();
           setReady(true);
         }
         else if (data.user.role !== "customer") setError(t("switchToCustomer"));
@@ -107,20 +146,7 @@ function NewJobForm() {
             setAccountCountry(home);
             setCountry(home);
           }
-          const resolved = resolveTradeSelection({ trade: requestedTrade, specialty: requestedSpecialty });
-          if (resolved.trade) setTrade(resolved.trade);
-          else if (isTradeSlug(requestedTrade)) setTrade(requestedTrade);
-          if (resolved.specialty) {
-            setSpecialtySlug(resolved.specialty.slug);
-            setJobTitle((current) => current || resolved.specialty?.name || "");
-          }
-          if (isActiveRegion(requestedRegion)) {
-            setAccountRegion(requestedRegion);
-            setRegion(requestedRegion);
-            const place = countryForRegion(requestedRegion) || "Australia";
-            setAccountCountry(place);
-            setCountry(place);
-          }
+          applyLink();
           setDemo(Boolean(data.user.isDemo));
           setDeliveryPhone(data.user.phone || "");
           setDeliveryEmail(data.user.email || "");
@@ -148,14 +174,29 @@ function NewJobForm() {
     try {
       const parsed = JSON.parse(raw) as JobDraft;
       setDraft(parsed);
-      if (parsed.region && !isActiveRegion(requestedRegion)) {
+      if (parsed?.description) setDescription(parsed.description);
+      // What the customer typed wins over the link they arrived on. A secretary draft does not.
+      const typed = parsed.typedByCustomer === true;
+      if (parsed.region && (typed || !isActiveRegion(requestedRegion))) {
         setRegion(parsed.region);
         setCountry(parsed.country || countryForRegion(parsed.region) || "Australia");
       } else if (parsed.country) {
         setCountry(parsed.country);
       }
       if (parsed.title) setJobTitle(parsed.title);
-      if (parsed.trade && !isTradeSlug(requestedTrade) && !requestedSpecialty) setTrade(parsed.trade);
+      if (parsed.trade && (typed || (!isTradeSlug(requestedTrade) && !requestedSpecialty))) setTrade(parsed.trade);
+      if (typed) {
+        setBudgetMax(parsed.budgetMax || "");
+        setPropertyKind(parsed.propertyKind === "commercial" ? "commercial" : "residential");
+        setPaymentSchedule(parsed.paymentSchedule === "stages" ? "stages" : "full");
+        setAllowMoreQuotes(parsed.allowMoreQuotes === true);
+        if (LISTING_KINDS.includes(parsed.listingKind as ListingKind)) setListingKind(parsed.listingKind as ListingKind);
+        setSpecialtySlug(parsed.specialty || "");
+        if (parsed.deliveryChannel === "email" || parsed.deliveryChannel === "sms" || parsed.deliveryChannel === "both") {
+          setDeliveryChannel(parsed.deliveryChannel);
+        }
+        if (parsed.deliveryPhone) setDeliveryPhone(parsed.deliveryPhone);
+      }
       if (Array.isArray(parsed.quoteInclude) && parsed.quoteInclude.length) {
         setQuoteInclude(QUOTE_INCLUDE_KEYS.filter((key) => parsed.quoteInclude?.includes(key)));
       }
@@ -171,6 +212,8 @@ function NewJobForm() {
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    // A second click while the first is still sending must not post the job twice.
+    if (submitting.current) return;
     setError("");
     setNeedsCredits(false);
     const form = new FormData(event.currentTarget);
@@ -178,7 +221,24 @@ function NewJobForm() {
       setError(t("privacyConsentRequired"));
       return;
     }
-    const me = await fetch("/api/auth/me").then((response) => response.json()).catch(() => ({ user: null }));
+    submitting.current = true;
+    setBusy(true);
+    let leaving = false;
+    try {
+      leaving = await sendJob(form);
+    } catch {
+      setError("Could not reach the site. Check your connection and try again.");
+    } finally {
+      if (!leaving) {
+        submitting.current = false;
+        setBusy(false);
+      }
+    }
+  }
+
+  /** Returns true when the customer is being sent to another page. */
+  async function sendJob(form: FormData): Promise<boolean> {
+    const me = await fetch("/api/auth/me").then((response) => response.json());
     if (!me.user) {
       try {
         sessionStorage.setItem(
@@ -193,6 +253,17 @@ function NewJobForm() {
             description: form.get("description"),
             urgency: form.get("urgency"),
             quoteInclude,
+            typedByCustomer: true,
+            budgetMin: form.get("budgetMin"),
+            budgetMax: form.get("budgetMax"),
+            propertyKind: form.get("propertyKind"),
+            paymentSchedule: form.get("paymentSchedule"),
+            listingKind: resolvedKind,
+            specialty: specialtySlug,
+            allowMoreQuotes: form.get("allowMoreQuotes") === "on",
+            maxQuotes: form.get("maxQuotes"),
+            deliveryChannel,
+            deliveryPhone,
           }),
         );
       } catch {
@@ -203,47 +274,60 @@ function NewJobForm() {
           await saveJobPhotoDraft(jobPhotos);
         } catch {
           setError(t("jobPhotosHelp"));
-          return;
+          return false;
         }
       }
       const query = params.toString();
       const postPath = pathname === "/post-job" ? "/post-job" : "/jobs/new";
       const next = query ? `${postPath}?${query}` : postPath;
       router.push(`/register?next=${encodeURIComponent(next)}`);
-      return;
+      return true;
     }
+    const job = {
+      title: form.get("title"),
+      trade: form.get("trade"),
+      suburb: form.get("suburb"),
+      region: form.get("region"),
+      country: form.get("country"),
+      timezone: form.get("timezone"),
+      workMode: form.get("workMode"),
+      description: form.get("description"),
+      budgetMin: form.get("budgetMin"),
+      budgetMax: form.get("budgetMax"),
+      urgency: form.get("urgency"),
+      propertyKind: form.get("propertyKind"),
+      paymentSchedule: form.get("paymentSchedule"),
+      listingKind: resolvedKind,
+      intent,
+      allowMoreQuotes: form.get("allowMoreQuotes") === "on",
+      maxQuotes: form.get("maxQuotes"),
+      privacyAccepted: true,
+      quoteInclude,
+    };
+    // The same job keeps its id, so trying again after a lost reply does not post it twice. Any change makes a new one.
+    const contents = JSON.stringify(job);
+    const last = submission.current;
+    const unchanged =
+      last?.contents === contents &&
+      last.photos.length === jobPhotos.length &&
+      last.photos.every((file, index) => file === jobPhotos[index]);
+    const current = unchanged ? last : { contents, photos: jobPhotos, id: crypto.randomUUID?.() };
+    submission.current = current;
     const res = await fetch("/api/jobs", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
-        title: form.get("title"),
-        trade: form.get("trade"),
-        suburb: form.get("suburb"),
-        region: form.get("region"),
-        country: form.get("country"),
-        timezone: form.get("timezone"),
-        workMode: form.get("workMode"),
-        description: form.get("description"),
-        budgetMin: form.get("budgetMin"),
-        budgetMax: form.get("budgetMax"),
-        urgency: form.get("urgency"),
-        propertyKind: form.get("propertyKind"),
-        paymentSchedule: form.get("paymentSchedule"),
-        listingKind: resolvedKind,
-        intent,
-        allowMoreQuotes: form.get("allowMoreQuotes") === "on",
-        maxQuotes: form.get("maxQuotes"),
+        ...job,
+        submissionId: current.id,
         leadDeliveryChannel: deliveryChannel,
         leadDeliveryPhone: deliveryPhone,
-        privacyAccepted: true,
-        quoteInclude,
       }),
     });
     const data = await res.json();
     if (!res.ok) {
       setError(data.code === "privacy_consent_required" ? t("privacyConsentRequired") : data.error || "Could not post job");
       setNeedsCredits(Boolean(data.buyCreditsUrl));
-      return;
+      return false;
     }
     if (jobPhotos.length) {
       try {
@@ -273,6 +357,7 @@ function NewJobForm() {
       }
     }
     router.push(`/jobs/${data.job.id}`);
+    return true;
   }
 
   return (
@@ -320,7 +405,7 @@ function NewJobForm() {
       ) : null}
       {ready ? (
         <form key={`${draft ? "draft" : "blank"}-${accountRegion}-${accountCountry}`} onSubmit={onSubmit} className="card p-6 mt-6 grid gap-4">
-          {draft ? (
+          {draft && !draft.typedByCustomer ? (
             <p className="notice">{t("secretaryDraftNotice")}</p>
           ) : null}
           <label className="field">
@@ -340,7 +425,7 @@ function NewJobForm() {
               className="input"
               name="trade"
               required
-              value={draft && !isTradeSlug(requestedTrade) && !requestedSpecialty ? draft.trade || trade : trade}
+              value={trade}
               onChange={(event) => {
                 setTrade(event.target.value);
                 setSpecialtySlug("");
@@ -383,7 +468,12 @@ function NewJobForm() {
               name="description"
               required
               minLength={20}
-              defaultValue={draft?.description ?? ""}
+              value={description}
+              onChange={(event) => setDescription(event.target.value)}
+            />
+            <VoiceDictateButton
+              label="Dictate the job description"
+              onText={(text) => setDescription((current) => (current ? `${current} ${text}` : text))}
             />
           </label>
           <JobPhotoAttach files={jobPhotos} onChange={setJobPhotos} />
@@ -480,6 +570,7 @@ function NewJobForm() {
                 name="budgetMin"
                 type="number"
                 min={0}
+                defaultValue={draft?.budgetMin ?? ""}
                 onChange={(event) => {
                   if (jobPrefersStagePayments(budgetMax ? Number(budgetMax) : null, event.target.value ? Number(event.target.value) : null)) {
                     setPaymentSchedule("stages");
@@ -541,7 +632,7 @@ function NewJobForm() {
           {allowMoreQuotes ? (
             <label className="field">
               <span>{t("maximumQuotes")}</span>
-              <input className="input" name="maxQuotes" type="number" min={4} max={10} defaultValue={5} />
+              <input className="input" name="maxQuotes" type="number" min={4} max={10} defaultValue={draft?.allowMoreQuotes ? draft.maxQuotes || 5 : 5} />
             </label>
           ) : (
             <input type="hidden" name="maxQuotes" value="3" />
@@ -577,7 +668,7 @@ function NewJobForm() {
             </div>
           </details>
           <PrivacyConsentField id="jobPrivacyAccepted" />
-          <button className="btn btn-primary" type="submit" disabled={intent === "contact" && !demo && !paidPack}>
+          <button className="btn btn-primary" type="submit" disabled={busy || (intent === "contact" && !demo && !paidPack)}>
             {intent === "quote"
               ? t("sendQuoteRequest")
               : intent === "service"

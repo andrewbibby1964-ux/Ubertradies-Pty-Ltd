@@ -277,5 +277,13 @@ describe("Live-site guards", () => {
     const finance = answerSecretary("I need finance for a home improvement");
     assert.match(finance.answer, /finance company, broker, or lender/);
     assert.match(finance.answer, /anywhere in the world/);
+    const monthly = answerSecretary("Can I buy a Starter monthly plan?");
+    assert.match(monthly.answer, /no longer available for new purchases/);
+    assert.match(monthly.answer, /Existing monthly subscribers/);
+    assert.doesNotMatch(monthly.answer, /A\$49/);
+    const pay = answerSecretary("How do providers pay for leads?");
+    assert.match(pay.answer, /pay per lead/);
+    assert.match(pay.answer, /yearly credit pack/);
+    assert.match(pay.answer, /Monthly plans are closed to new purchases/);
   });
 });

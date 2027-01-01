@@ -15,6 +15,7 @@ import { mayBeSameCountry } from "./geo";
 import { customerIsVerified } from "./email-verify";
 import { sendEmail as sendSharedEmail, sendSms as sendSharedSms } from "./notify";
 import { isValidMobilePhone } from "./phone";
+import { redactPublicContactDetails } from "./public-jobs";
 import { coordsForPlace, distanceKm } from "./region-coords";
 import { clampAlertRadius, coveredRegions, coveredTrades, limitsForPlan } from "./subscription-plans";
 import type { Job } from "./types";
@@ -192,8 +193,8 @@ async function sendSms(to: string, text: string): Promise<{ status: "sent" | "qu
 }
 
 function smsAlertCopy(job: Job): string {
-  const place = [job.suburb, job.region].filter(Boolean).join(", ");
-  return [`A new job is listed in your work area.`, job.title, place, `Open the job: https://ubertradies.site/jobs/${job.id}`].join(
+  const place = redactPublicContactDetails([job.suburb, job.region].filter(Boolean).join(", "));
+  return [`A new job is listed in your work area.`, redactPublicContactDetails(job.title), place, `Open the job: https://ubertradies.site/jobs/${job.id}`].join(
     "\n",
   );
 }

@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const job = await getJob(id);
   if (job && isPublicOpenJob(job) && !(await jobCustomerIsDemo(job.id))) {
     return pageMetadata({
-      title: job.title,
+      title: toPublicJob(job).title,
       description: "Public Uber Tradies job listing. Customer contact details stay private.",
       path: `/jobs/${id}`,
       index: false,

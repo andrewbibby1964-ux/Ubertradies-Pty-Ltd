@@ -66,7 +66,8 @@ describe("Transparency and category pages", () => {
     assert.match(register, /\/how-it-works/);
     assert.match(job, /name="urgency"/);
     assert.equal(en.plainPayBody.includes("costs the customer nothing"), true);
-    assert.equal(en.growFeesBody.includes("after you sign in"), true);
+    assert.equal(en.growFeesBody.includes("Pricing page"), true);
+    assert.doesNotMatch(en.growFeesBody, /not listed on public pages/);
     assert.doesNotMatch(en.growFeesBody, /\$/);
   });
 

@@ -129,7 +129,7 @@
   "growReputationTitle": "建立信譽",
   "growReputationBody": "只有在工作完成後才能留下評價。Uber Tradies 不發布虛構評價。",
   "growFeesTitle": "技工支付什麼",
-  "growFeesBody": "回覆案件會使用點數。師傅可以按件付費，或選擇無綁約的月費方案。價格在登入後顯示，不會出現在公開頁面。",
+  "growFeesBody": "回覆案件會使用點數。師傅可以按件付費，或選擇無綁約的月費方案。目前價格在 Pricing 頁面。結帳仍需師傅登入。",
   "growFeesSignIn": "登入後查看點數詳情",
   "verificationPageTitle": "驗證徽章的含義",
   "verificationPageLead": "徽章說明 Uber Tradies 檢查了什麼。它們不保證工作品質。",

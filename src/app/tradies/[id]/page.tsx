@@ -20,6 +20,9 @@ import { listWorkPairsForTradie } from "@/lib/work-photo-store";
 import { formatResponseHours, loadProviderPublicStats, publicRatingVisible } from "@/lib/provider-stats";
 import { pageMetadata, truncateDescription } from "@/lib/seo";
 import { cleanBusinessName } from "@/lib/validate";
+import { ReviewShowcase } from "@/components/ReviewShowcase";
+import { customerCanWriteReview, loadShowcase, MIN_PROFILE_REVIEWS, showcaseVisible } from "@/lib/review-showcase";
+import { getCurrentUser } from "@/lib/auth";
 import { tradieIdFromParam, tradiePublicPath } from "@/lib/tradie-urls";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE_URL } from "@/lib/seo";
@@ -59,6 +62,10 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
     averageResponseHours: null,
     responseSampleCount: 0,
   }));
+  const showcase = await loadShowcase(tradie.id, 8).catch(() => ({ reviews: [], reviewCount: 0, ratingAvg: 0 }));
+  const viewer = await getCurrentUser();
+  const canWriteReview =
+    viewer?.role === "customer" ? await customerCanWriteReview(viewer.id, tradie.id).catch(() => false) : false;
   const website = publicWebsiteHref(tradie.website_url);
   const ratePlace = sharedCurrencyPlace(tradie);
   const requirements = credentialsForTrades(tradie.trades);
@@ -258,6 +265,17 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
           />
         </div>
         <ReportAccountForm tradieId={tradie.id} />
+        {showcaseVisible(showcase.reviewCount, MIN_PROFILE_REVIEWS) ? (
+          <div className="mt-8">
+            <ReviewShowcase
+              reviews={showcase.reviews}
+              reviewCount={showcase.reviewCount}
+              ratingAvg={showcase.ratingAvg}
+              canWrite={canWriteReview}
+              writeHref="/dashboard"
+            />
+          </div>
+        ) : null}
         <h2 className="text-2xl mt-8">
           <T k="reviews" />
         </h2>

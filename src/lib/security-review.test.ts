@@ -139,6 +139,7 @@ describe("Security review regressions", () => {
 
   it("keeps customer suburbs off public job listings and private suburb search", () => {
     const job = {
+      title: "Leaking tap",
       suburb: "Westlands",
       region: "Nairobi",
       description: "Tap leak",
