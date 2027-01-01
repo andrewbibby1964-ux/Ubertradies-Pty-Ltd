@@ -2,24 +2,45 @@
 
 import { useEffect, useState } from "react";
 import { VERIFICATION_STATUSES } from "@/lib/constants";
+import type { CheckedDetails, CheckedDocument } from "@/lib/credential-checks";
 import type { TradieCard } from "@/lib/types";
 import { SampleBadge, VerificationBadge } from "./Badges";
+
+type Review = { details: CheckedDetails; documents: CheckedDocument[]; version: string };
+
+function reviewLines(details: CheckedDetails): string[] {
+  const line = (label: string, ...values: (string | null)[]) =>
+    `${label}: ${values.filter(Boolean).join(" · ") || "not supplied"}`;
+  return [
+    line("Business and legal name", details.business_name, details.legal_name),
+    line("ABN", details.abn),
+    line("Licence", details.licence_type, details.licence_number, details.licence_expiry),
+    line(
+      "Insurance",
+      details.public_liability_insurer,
+      details.public_liability_policy,
+      details.public_liability_expiry,
+    ),
+  ];
+}
 
 export function AdminTradieReview({ tradies }: { tradies: TradieCard[] }) {
   const [rows, setRows] = useState(tradies);
   const [message, setMessage] = useState("");
-  const [documents, setDocuments] = useState<Record<string, { id: string; kind: string; file_name: string; expiry_date: string | null }[]>>({});
+  const [reviews, setReviews] = useState<Record<string, Review | null>>({});
+  // A refused change remounts the form, so it shows what is saved.
+  const [refusals, setRefusals] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
     Promise.all(
       tradies.map(async (tradie) => {
         const res = await fetch(`/api/admin/tradies/${tradie.id}/documents`);
-        const data = await res.json().catch(() => ({ documents: [] }));
-        return [tradie.id, Array.isArray(data.documents) ? data.documents : []] as const;
+        const data = await res.json().catch(() => null);
+        return [tradie.id, res.ok ? (data as Review | null) : null] as const;
       }),
     ).then((entries) => {
-      if (!cancelled) setDocuments(Object.fromEntries(entries));
+      if (!cancelled) setReviews(Object.fromEntries(entries));
     });
     return () => {
       cancelled = true;
@@ -30,11 +51,12 @@ export function AdminTradieReview({ tradies }: { tradies: TradieCard[] }) {
     const res = await fetch(`/api/admin/tradies/${id}`, {
       method: "PATCH",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify(patch),
+      body: JSON.stringify({ ...patch, reviewVersion: reviews[id]?.version }),
     });
     const data = await res.json();
     if (!res.ok) {
       setMessage(data.error || "Update failed");
+      setRefusals((count) => count + 1);
       return;
     }
     setRows((current) => current.map((row) => (row.id === id ? { ...row, ...data.profile } : row)));
@@ -45,7 +67,7 @@ export function AdminTradieReview({ tradies }: { tradies: TradieCard[] }) {
     <div className="grid gap-4 mt-6">
       {message ? <p className="text-sm text-[var(--forest)]">{message}</p> : null}
       {rows.map((tradie) => (
-        <article key={tradie.id} className="card p-5">
+        <article key={`${tradie.id}-${refusals}`} className="card p-5">
           <div className="flex flex-wrap gap-2">
             <SampleBadge show={tradie.is_sample} />
             <VerificationBadge status={tradie.verification_status} />
@@ -114,12 +136,20 @@ export function AdminTradieReview({ tradies }: { tradies: TradieCard[] }) {
               </select>
             </label>
             <div className="md:col-span-3">
+              <p className="text-sm font-semibold">Details to check</p>
+              <ul className="mt-1 mb-3 grid gap-1 text-sm">
+                {reviews[tradie.id] ? (
+                  reviewLines(reviews[tradie.id]!.details).map((line) => <li key={line}>{line}</li>)
+                ) : (
+                  <li className="muted">Details are not loaded.</li>
+                )}
+              </ul>
               <p className="text-sm font-semibold">Uploaded evidence</p>
-              {(documents[tradie.id] ?? []).length === 0 ? (
+              {(reviews[tradie.id]?.documents ?? []).length === 0 ? (
                 <p className="muted text-sm mt-1">No uploaded documents.</p>
               ) : (
                 <ul className="mt-2 grid gap-1">
-                  {(documents[tradie.id] ?? []).map((document) => (
+                  {(reviews[tradie.id]?.documents ?? []).map((document) => (
                     <li key={document.id}>
                       <a href={`/api/tradie/documents/${document.id}`} target="_blank" rel="noreferrer">
                         {document.kind}: {document.file_name || "document"}

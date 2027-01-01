@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
-import { staleChecks, type CheckedDetails } from "./credential-checks.ts";
+import { reviewVersion, staleChecks, type CheckedDetails } from "./credential-checks.ts";
 import { contentDisposition } from "./tradie-documents.ts";
 
 const details: CheckedDetails = {
@@ -36,6 +37,16 @@ describe("Checks end when the details behind them change", () => {
     const all = { abn: true, licence: true, insurance: true, identity: true };
     assert.deepEqual(staleChecks(details, { ...details, business_name: "Someone Else" }), all);
     assert.deepEqual(staleChecks(details, { ...details, legal_name: "Someone Else" }), all);
+  });
+
+  it("ties an operator check to the details and evidence that were shown", () => {
+    const version = reviewVersion(details, [{ id: "a" }, { id: "b" }]);
+    assert.equal(reviewVersion({ ...details }, [{ id: "b" }, { id: "a" }]), version);
+    assert.notEqual(reviewVersion({ ...details, licence_number: "other" }, [{ id: "a" }, { id: "b" }]), version);
+    assert.notEqual(reviewVersion(details, [{ id: "a" }]), version);
+    assert.notEqual(reviewVersion(details, [{ id: "a" }, { id: "c" }]), version);
+    const route = readFileSync(new URL("../app/api/admin/tradies/[id]/route.ts", import.meta.url), "utf8");
+    assert.match(route, /version !== body\.reviewVersion/);
   });
 
   it("downloads evidence instead of opening it on the site", () => {

@@ -1,6 +1,7 @@
 import { withOperator, readJson } from "@/lib/api";
 import { VERIFICATION_STATUSES } from "@/lib/constants";
-import { sqlOne } from "@/lib/db";
+import { loadReview, lockCheckedDetails } from "@/lib/credential-checks";
+import { withTransaction } from "@/lib/db";
 import { getTradieById } from "@/lib/queries";
 import { cleanMultiline, jsonError, jsonOk } from "@/lib/validate";
 
@@ -21,26 +22,39 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
     // Null leaves a check as it is now, so this cannot restore one that the provider's own edit just cleared.
     const check = (value: unknown) => (typeof value === "boolean" ? value : null);
 
-    await sqlOne(
-      `update tradie_profiles
-       set verification_status = coalesce($2, verification_status), listing_status = $3, compliance_notes = $4,
-           abn_checked = coalesce($5, abn_checked), licence_checked = coalesce($6, licence_checked),
-           insurance_checked = coalesce($7, insurance_checked), identity_checked = coalesce($8, identity_checked),
-           setup_pending = case when $3 = 'hidden' then false else setup_pending end,
-           updated_at = now()
-       where id = $1
-       returning id`,
-      [
-        id,
-        status,
-        listing,
-        notes,
-        check(body.abnChecked),
-        check(body.licenceChecked),
-        check(body.insuranceChecked),
-        check(body.identityChecked),
-      ],
-    );
+    const approves =
+      status === "Compliance Checked" ||
+      [body.abnChecked, body.licenceChecked, body.insuranceChecked, body.identityChecked].includes(true);
+
+    const saved = await withTransaction(async (query) => {
+      // The lock holds the details still while they are compared with the ones the operator was shown.
+      if (!(await lockCheckedDetails(query, id))) return false;
+      if (approves && (await loadReview(query, id))?.version !== body.reviewVersion) return false;
+      await query(
+        `update tradie_profiles
+         set verification_status = coalesce($2, verification_status), listing_status = $3, compliance_notes = $4,
+             abn_checked = coalesce($5, abn_checked), licence_checked = coalesce($6, licence_checked),
+             insurance_checked = coalesce($7, insurance_checked), identity_checked = coalesce($8, identity_checked),
+             setup_pending = case when $3 = 'hidden' then false else setup_pending end,
+             updated_at = now()
+         where id = $1
+         returning id`,
+        [
+          id,
+          status,
+          listing,
+          notes,
+          check(body.abnChecked),
+          check(body.licenceChecked),
+          check(body.insuranceChecked),
+          check(body.identityChecked),
+        ],
+      );
+      return true;
+    });
+    if (!saved) {
+      return jsonError("This provider's details or evidence changed. Reload the page and review them again.", 409);
+    }
     return jsonOk({ profile: await getTradieById(id, true, true) });
   });
 }

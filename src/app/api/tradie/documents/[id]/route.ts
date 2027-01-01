@@ -1,5 +1,6 @@
 import { handleApiError, withRole } from "@/lib/api";
 import { getCurrentUser } from "@/lib/auth";
+import { endCheckForDocument } from "@/lib/credential-checks";
 import { sqlOne, withTransaction } from "@/lib/db";
 import { isOperator } from "@/lib/operator";
 import { contentDisposition } from "@/lib/tradie-documents";
@@ -53,17 +54,7 @@ export async function DELETE(_request: Request, context: Context) {
         [id, profiles[0].id],
       );
       if (!rows[0]) return false;
-      // A check needs evidence behind it, so removing the last file of a kind ends that check.
-      await query(
-        `update tradie_profiles p
-         set licence_checked = licence_checked and $2 <> 'licence',
-             insurance_checked = insurance_checked and $2 <> 'insurance',
-             identity_checked = identity_checked and $2 <> 'identity',
-             updated_at = now()
-         where p.id = $1
-           and not exists (select 1 from tradie_documents d where d.tradie_id = p.id and d.kind = $2)`,
-        [profiles[0].id, rows[0].kind],
-      );
+      await endCheckForDocument(query, profiles[0].id, rows[0].kind);
       return true;
     });
     return removed ? jsonOk({ ok: true }) : jsonError("Document not found", 404);

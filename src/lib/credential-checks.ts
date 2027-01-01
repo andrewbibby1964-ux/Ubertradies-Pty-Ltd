@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { isNotApplicable } from "./credentials";
 import type { sql } from "./db";
 
@@ -13,6 +14,10 @@ export type CheckedDetails = {
   public_liability_policy: string | null;
   public_liability_expiry: string | null;
 };
+
+const CHECKED_COLUMNS = `business_name, legal_name, abn, licence_number, licence_type,
+  licence_expiry::text as licence_expiry, public_liability_insurer, public_liability_policy,
+  public_liability_expiry::text as public_liability_expiry`;
 
 export type StaleChecks = { abn: boolean; licence: boolean; insurance: boolean; identity: boolean };
 
@@ -42,12 +47,50 @@ export function staleChecks(before: CheckedDetails, after: CheckedDetails): Stal
 /** Lock the profile until the transaction ends, so an operator check cannot land on details that are changing. */
 export async function lockCheckedDetails(query: typeof sql, tradieId: string): Promise<CheckedDetails | null> {
   const rows = await query<CheckedDetails>(
-    `select business_name, legal_name, abn, licence_number, licence_type, licence_expiry::text as licence_expiry,
-            public_liability_insurer, public_liability_policy, public_liability_expiry::text as public_liability_expiry
-     from tradie_profiles where id = $1 for update`,
+    `select ${CHECKED_COLUMNS} from tradie_profiles where id = $1 for update`,
     [tradieId],
   );
   return rows[0] ?? null;
+}
+
+export type CheckedDocument = { id: string; kind: string; file_name: string; expiry_date: string | null };
+
+/** Changes whenever the details or the evidence change, so a check can name exactly what the operator looked at. */
+export function reviewVersion(details: CheckedDetails, documents: Pick<CheckedDocument, "id">[]): string {
+  const values = Object.entries(details).sort(([a], [b]) => (a < b ? -1 : 1));
+  const ids = documents.map((document) => document.id).sort();
+  return createHash("sha256").update(JSON.stringify([values, ids])).digest("hex");
+}
+
+/** What the operator reviews. Lock the profile first when the result decides whether a check is saved. */
+export async function loadReview(
+  query: typeof sql,
+  tradieId: string,
+): Promise<{ details: CheckedDetails; documents: CheckedDocument[]; version: string } | null> {
+  const rows = await query<CheckedDetails>(`select ${CHECKED_COLUMNS} from tradie_profiles where id = $1`, [tradieId]);
+  if (!rows[0]) return null;
+  const documents = await query<CheckedDocument>(
+    `select id, kind, file_name, expiry_date::text as expiry_date
+     from tradie_documents where tradie_id = $1 order by created_at desc`,
+    [tradieId],
+  );
+  return { details: rows[0], documents, version: reviewVersion(rows[0], documents) };
+}
+
+/** Removed evidence may be what the check was based on, even when other files of that kind remain. */
+export async function endCheckForDocument(query: typeof sql, tradieId: string, kind: string): Promise<void> {
+  await query(
+    `update tradie_profiles
+     set licence_checked = licence_checked and $2::text <> 'licence',
+         insurance_checked = insurance_checked and $2::text <> 'insurance',
+         identity_checked = identity_checked and $2::text <> 'identity',
+         verification_status = case
+           when verification_status = 'Compliance Checked' then 'Under Review' else verification_status
+         end,
+         updated_at = now()
+     where id = $1`,
+    [tradieId, kind],
+  );
 }
 
 /** Call after the new details are saved, in the transaction that locked the old ones. */
