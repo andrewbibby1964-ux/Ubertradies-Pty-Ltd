@@ -53,6 +53,7 @@ describe("Public open jobs", () => {
     assert.equal(isPublicOpenJob({ status: "Quoted", is_sample: false }), true);
     assert.equal(isPublicOpenJob({ status: "Booked", is_sample: false }), false);
     assert.equal(isPublicOpenJob({ status: "Completed", is_sample: false }), false);
+    assert.equal(isPublicOpenJob({ status: "Cancelled", is_sample: false }), false);
   });
 
   it("keeps sample and demo jobs off the public board", () => {

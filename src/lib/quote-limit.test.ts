@@ -23,6 +23,8 @@ describe("Quote limit outreach and more quotes", () => {
     assert.match(quoteLimit, /event: "quote_limit_reached"/);
     assert.match(migration, /quote_limit_notified_max/);
     assert.match(migration, /quote_limit_reached/);
+    assert.match(quoteLimit, /ensureQuoteLimitSchema/);
+    assert.match(quoteLimit, /add column if not exists quote_limit_notified_max/);
   });
 
   it("lets only the job owner raise the quote cap", () => {
@@ -36,11 +38,16 @@ describe("Quote limit outreach and more quotes", () => {
   it("shows Get more quotes on the job page and dashboard", () => {
     assert.match(workspace, /GetMoreQuotesButton/);
     assert.match(workspace, /canRequestMoreQuotes/);
+    assert.match(workspace, /setCustomerQuoteLimitCopy\(payload.customerQuoteLimitCopy\)/);
+    assert.match(workspace, /setCanRequestMoreQuotes\(false\)/);
     assert.match(moreQuotesButton, /Get more quotes/);
     assert.match(moreQuotesButton, /finally/);
     assert.match(moreQuotesButton, /connection dropped/);
     assert.match(dashboard, /GetMoreQuotesButton/);
+    assert.match(dashboard, /Close job/);
     assert.match(dashboard, /yourJobs/);
+    assert.match(workspace, /Close job/);
+    assert.match(workspace, /Edit job/);
   });
 
   it("keeps tradie limit copy accurate at the cap", () => {

@@ -109,6 +109,29 @@ describe("spec scenarios", () => {
     const reply = answerDennisCue({ question: "How much should a new bathroom cost?" });
     assert.match(reply.answer, /cannot estimate/i);
     assert.doesNotMatch(reply.answer, /\$\d/);
+    const kitchen = answerDennisCue({ question: "How much does a kitchen renovation cost?" });
+    assert.match(kitchen.answer, /cannot estimate/i);
+  });
+
+  it("answers platform-fee questions from live pricing", () => {
+    const post = answerDennisCue({ question: "How much does it cost to post a job?" });
+    assert.match(post.answer, /post a job for free/i);
+    assert.match(post.answer, /\/pricing/);
+    assert.doesNotMatch(post.answer, /cannot estimate/i);
+    assert.deepEqual(post.pagesUsed, ["pricing"]);
+
+    const free = answerDennisCue({ question: "Is it free to post a job?" });
+    assert.match(free.answer, /post a job for free/i);
+    assert.match(free.answer, /\/pricing/);
+    assert.equal(free.job, undefined);
+
+    const tradies = answerDennisCue({ question: "What do tradies pay?" });
+    assert.match(tradies.answer, /Providers pay credits|pay per lead|lead pack/i);
+    assert.match(tradies.answer, /\/pricing/);
+    assert.doesNotMatch(tradies.answer, /cannot estimate/i);
+    const quoteTier = FEE_TIERS.find((tier) => tier.id === "tradie");
+    assert.ok(quoteTier);
+    assert.match(tradies.answer, new RegExp(`${quoteTier?.credits} credits`));
   });
 
   it("says a Compliance Checked badge is not a government check", () => {

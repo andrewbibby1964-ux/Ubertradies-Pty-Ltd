@@ -40,6 +40,7 @@ type JobDraft = {
   workMode?: string;
   description?: string;
   urgency?: string;
+  budget?: string;
   quoteInclude?: QuoteIncludeKey[];
   /** Set when the customer typed the draft here. Drafts from the secretary do not have it. */
   typedByCustomer?: boolean;
@@ -194,6 +195,9 @@ function NewJobForm() {
       } else if (parsed.budgetMax) {
         // An assistant draft can still suggest a budget for the customer to check.
         setBudgetMax(String(parsed.budgetMax));
+      } else if (parsed.budget && parsed.budget !== "Not provided") {
+        const amount = parsed.budget.replace(/[^\d.]/g, "");
+        if (amount) setBudgetMax(amount);
       }
       if (Array.isArray(parsed.quoteInclude) && parsed.quoteInclude.length) {
         setQuoteInclude(QUOTE_INCLUDE_KEYS.filter((key) => parsed.quoteInclude?.includes(key)));

@@ -1,5 +1,5 @@
 import { withUser, readJson } from "@/lib/api";
-import { sqlOne } from "@/lib/db";
+import { sql, sqlOne } from "@/lib/db";
 import { isOperator } from "@/lib/operator";
 import { getCreditBalance, hasBusinessAdvertising, hasLeadCreditPack, hasLeadUnlock, hasPaidCreditPack } from "@/lib/credit-ledger";
 import {
@@ -23,6 +23,7 @@ import {
   requestJobCompletion,
 } from "@/lib/job-completion";
 import { customerFirstName } from "@/lib/customer-name";
+import { CLOSED_JOB_STATUS, jobCanBeClosed, jobCanBeEdited, parseJobOwnerEdit } from "@/lib/job-owner";
 import { jsonError, jsonOk } from "@/lib/validate";
 import type { JobStatus } from "@/lib/constants";
 
@@ -143,6 +144,44 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
 
     const body = await readJson(request);
     const action = typeof body?.action === "string" ? body.action : "";
+    if (action === "close" || (typeof body?.status === "string" && body.status === CLOSED_JOB_STATUS)) {
+      if (!isOwner) return jsonError("Only the customer who posted this job can close it.", 403);
+      if (!jobCanBeClosed(job.status)) return jsonError("This job can no longer be closed.");
+      const updated = await sqlOne<typeof job>(
+        `update jobs
+         set status = $1, updated_at = now()
+         where id = $2 and customer_id = $3 and status in ('Open', 'Quoted')
+         returning *`,
+        [CLOSED_JOB_STATUS, job.id, user.id],
+      );
+      if (!updated) return jsonError("This job can no longer be closed.");
+      return jsonOk({ job: updated });
+    }
+    if (action === "edit") {
+      if (!isOwner) return jsonError("Only the customer who posted this job can edit it.", 403);
+      const quotes = await sql<{ n: string }>(`select count(*)::text as n from quotes where job_id = $1`, [job.id]);
+      const quoteCount = Number(quotes[0]?.n ?? 0);
+      if (!jobCanBeEdited(job.status, quoteCount)) {
+        return jsonError("This job can only be edited before any quotes arrive.");
+      }
+      const parsed = parseJobOwnerEdit(body);
+      if ("error" in parsed) return jsonError(parsed.error);
+      const updated = await sqlOne<typeof job>(
+        `update jobs
+         set title = $1,
+             description = $2,
+             budget_min = $3,
+             budget_max = $4,
+             urgency = $5,
+             updated_at = now()
+         where id = $6 and customer_id = $7 and status = 'Open'
+           and not exists (select 1 from quotes where job_id = $6)
+         returning *`,
+        [parsed.title, parsed.description, parsed.budgetMin, parsed.budgetMax, parsed.urgency, job.id, user.id],
+      );
+      if (!updated) return jsonError("This job can only be edited before any quotes arrive.");
+      return jsonOk({ job: updated });
+    }
     if (action === "request_completion") {
       if (!isBookedTradie) return jsonError("Only the booked provider can ask the customer to confirm completion.", 403);
       if (await jobPartiesAreLinked(job)) {
