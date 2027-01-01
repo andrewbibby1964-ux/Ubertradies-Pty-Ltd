@@ -138,7 +138,7 @@ export const improvementsEn = {
   growReputationTitle: "Build a reputation",
   growReputationBody: "Reviews can be left only after a completed job. Uber Tradies does not publish invented reviews.",
   growFeesTitle: "What tradies pay",
-  growFeesBody: "Responding to leads uses lead credits. Tradies can pay per lead or choose a month-to-month plan with no lock-in. Prices are shown after you sign in. They are not listed on public pages.",
+  growFeesBody: "Responding to leads uses lead credits. Tradies can pay per lead or choose a month-to-month plan with no lock-in. Current prices are on the Pricing page. Checkout stays behind tradie sign-in.",
   growFeesSignIn: "Sign in to see lead credit details",
   verificationPageTitle: "What verification badges mean",
   verificationPageLead: "Badges describe what Uber Tradies has checked. They are not a guarantee of work quality.",

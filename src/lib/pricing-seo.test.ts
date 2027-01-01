@@ -25,6 +25,8 @@ describe("Public pricing, SEO, international, admin metrics, and smoke coverage"
   it("publishes real coded prices without changing pack amounts", () => {
     assert.match(pricing, /What is free/);
     assert.match(pricing, /Do credits expire/);
+    assert.match(pricing, /Trade businesses can register for free/);
+    assert.doesNotMatch(pricing, /owner decision|site copy|coded checkout|live code|does not change/i);
     assert.match(header, /\/pricing/);
     assert.match(home, /\/pricing/);
     assert.equal(YEARLY_LEAD_PACKS[0].amountExGst, 30);
