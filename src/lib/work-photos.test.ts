@@ -8,6 +8,7 @@ import { captionLooksLikeAddress, sanitizeWorkCaption } from "./work-photos.ts";
 const uploadApi = readFileSync(new URL("../app/api/tradie/photos/route.ts", import.meta.url), "utf8");
 const pairApi = readFileSync(new URL("../app/api/tradie/work-pairs/route.ts", import.meta.url), "utf8");
 const photoFile = readFileSync(new URL("../app/api/photos/[id]/route.ts", import.meta.url), "utf8");
+const ownerPhotoFile = readFileSync(new URL("../app/api/tradie/photos/[id]/route.ts", import.meta.url), "utf8");
 const queries = readFileSync(new URL("./queries.ts", import.meta.url), "utf8");
 const store = readFileSync(new URL("./work-photo-store.ts", import.meta.url), "utf8");
 const home = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
@@ -21,6 +22,8 @@ describe("Before and after job photos", () => {
     assert.equal(sanitizeWorkCaption(`  Kitchen <script>alert(1)</script>  `), "Kitchen alert(1)");
     assert.match(sanitizeWorkCaption("Call 0412 345 678 after the job"), /\[contact hidden\]/);
     assert.equal(sanitizeWorkCaption("Retile at 12 Smith Street"), "Retile at [address hidden]");
+    assert.equal(sanitizeWorkCaption("Retile at 12 Smith St"), "Retile at [address hidden]");
+    assert.equal(sanitizeWorkCaption("Fence along 8 King Rd"), "Fence along [address hidden]");
     assert.equal(captionLooksLikeAddress("Retile at 12 Smith Street"), true);
     assert.equal(captionLooksLikeAddress("Bathroom retile"), false);
     assert.equal(sanitizeWorkCaption("Installed 3 downlights in place"), "Installed 3 downlights in place");
@@ -56,6 +59,9 @@ describe("Before and after job photos", () => {
     assert.match(store, /u\.is_demo = false/);
     assert.match(store, /moderation_status = 'approved'/);
     assert.match(photoFile, /listing_status !== "active"/);
+    assert.match(ownerPhotoFile, /detectPhotoType\(bytes\)/);
+    assert.match(ownerPhotoFile, /"content-type": contentType/);
+    assert.doesNotMatch(ownerPhotoFile, /"content-type": photo\.content_type/);
     assert.match(migration, /create table if not exists tradie_work_pairs/);
   });
 

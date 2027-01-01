@@ -1,5 +1,6 @@
 import { withRole } from "@/lib/api";
 import { sql, sqlOne } from "@/lib/db";
+import { detectPhotoType } from "@/lib/photos";
 import { getTradieByUserId, listTradiePhotos } from "@/lib/queries";
 import { isUuid, jsonError, jsonOk } from "@/lib/validate";
 
@@ -15,9 +16,11 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
     );
     if (!photo) return new Response("Photo not found", { status: 404 });
     const bytes = photo.image_bytes instanceof Uint8Array ? photo.image_bytes : new Uint8Array(photo.image_bytes);
+    const contentType = detectPhotoType(bytes);
+    if (!contentType) return new Response("Photo not found", { status: 404 });
     return new Response(Buffer.from(bytes), {
       headers: {
-        "content-type": photo.content_type,
+        "content-type": contentType,
         "cache-control": "private, no-store",
         "x-content-type-options": "nosniff",
       },

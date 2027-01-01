@@ -51,7 +51,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
   }
 
   if (job?.status === "Completed") {
-    redirect(`/login?next=${encodeURIComponent(`/jobs/${id}`)}`);
+    redirect(`/login?next=${encodeURIComponent(`/jobs/${job.id}`)}`);
   }
 
   if (!job || !isPublicOpenJob(job) || (await jobCustomerIsDemo(job.id))) notFound();

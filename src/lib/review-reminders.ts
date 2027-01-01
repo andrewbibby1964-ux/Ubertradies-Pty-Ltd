@@ -77,8 +77,8 @@ export async function dispatchReviewReminders(now: Date = new Date()): Promise<{
        and j.is_sample = false
        and u.is_demo = false
        and u.email not ilike '%@ubertradies.example'
-       and coalesce(j.completed_at, j.updated_at) >= now() - interval '14 days'
-       and coalesce(j.completed_at, j.updated_at) <= now() - interval '3 days'
+       and coalesce(j.completed_at, j.updated_at) >= $1::timestamptz - interval '14 days'
+       and coalesce(j.completed_at, j.updated_at) <= $1::timestamptz - interval '3 days'
        and not exists (select 1 from reviews r where r.job_id = j.id)
        and not exists (
          select 1 from job_party_reviews pr where pr.job_id = j.id and pr.reviewer_role = 'customer'
@@ -96,11 +96,12 @@ export async function dispatchReviewReminders(now: Date = new Date()): Promise<{
        and tu.is_demo = false
        and cu.is_demo = false
        and tu.email not ilike '%@ubertradies.example'
-       and coalesce(j.completed_at, j.updated_at) >= now() - interval '14 days'
-       and coalesce(j.completed_at, j.updated_at) <= now() - interval '3 days'
+       and coalesce(j.completed_at, j.updated_at) >= $1::timestamptz - interval '14 days'
+       and coalesce(j.completed_at, j.updated_at) <= $1::timestamptz - interval '3 days'
        and not exists (
          select 1 from job_party_reviews pr where pr.job_id = j.id and pr.reviewer_role = 'tradie'
        )`,
+    [now.toISOString()],
   );
 
   let sent = 0;

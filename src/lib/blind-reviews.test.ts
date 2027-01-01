@@ -121,6 +121,8 @@ describe("Two-sided blind reviews", () => {
     assert.match(reminders, /status in \('sent', 'reserved'\)/);
     assert.match(reminders, /reserved/);
     assert.match(reminders, /interval '14 days'/);
+    assert.match(reminders, /\$1::timestamptz - interval '14 days'/);
+    assert.match(reminders, /now\.toISOString\(\)/);
     assert.match(reminders, /if \(await reminderCapReached\(row\.user_id\)\) \{\s*skipped \+= 1;\s*continue;/);
     assert.doesNotMatch(reminders, /Review reminder rate limit reached/);
     assert.match(reminders, /is_demo = false/);
