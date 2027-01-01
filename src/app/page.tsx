@@ -108,7 +108,7 @@ export default async function HomePage() {
             <T k="navHowItWorks" />
           </Link>
           {" · "}
-          <Link href="/pricing" className="font-semibold">
+          <Link href="/pricing" className="font-semibold tap-target">
             <T k="navPricing" />
           </Link>
         </p>

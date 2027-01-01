@@ -64,7 +64,7 @@ export default async function PricingPage() {
         <ul className="mt-3 grid gap-2">
           {paygPacks.map((pack) => (
             <li key={pack.id}>
-              {pack.name}: {pack.credits} credits for {aud(pack.amount)}
+              {pack.name}: {pack.credits} {pack.credits === 1 ? "credit" : "credits"} for {aud(pack.amount)}
             </li>
           ))}
         </ul>
