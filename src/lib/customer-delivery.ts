@@ -1,5 +1,11 @@
 import { sql, sqlOne } from "./db";
+import { customerIsVerified } from "./email-verify";
 import { OPERATOR } from "./entity";
+import {
+  JOB_ALERT_SMS_PER_CUSTOMER_DAY,
+  JOB_ALERT_SMS_PER_DAY,
+  JOB_ALERT_SMS_PER_IP_DAY,
+} from "./job-alerts";
 import {
   appBaseUrl,
   channelsForLeadDelivery,
@@ -63,6 +69,60 @@ function customerEventHeading(event: CustomerDeliveryEvent, status?: string): st
   }
 }
 
+async function customerSmsAllowed(userId: string, job: Job): Promise<{ ok: boolean; detail: string }> {
+  const customer = await sqlOne<{
+    email_verified_at: string | null;
+    phone_verified_at: string | null;
+  }>(
+    `select email_verified_at::text as email_verified_at, phone_verified_at::text as phone_verified_at
+     from users where id = $1`,
+    [userId],
+  );
+  if (!customer || !customerIsVerified(customer)) {
+    return { ok: false, detail: "SMS needs a verified email or phone. This update was sent by email." };
+  }
+  const counts = await sqlOne<{ customer_n: string; ip_n: string; day_n: string }>(
+    `select
+       (
+         (select count(*) from customer_deliveries where user_id = $1 and channel = 'sms' and status in ('sent', 'queued_provider_not_configured') and created_at >= now() - interval '1 day')
+         + (select count(*) from job_alert_deliveries d join jobs j on j.id = d.job_id where j.customer_id = $1 and d.channel = 'sms' and d.status in ('sent', 'queued') and d.created_at >= now() - interval '1 day')
+       )::text as customer_n,
+       (
+         (select count(*) from customer_deliveries d join jobs j on j.id = d.job_id where $2 <> '' and j.posted_ip = $2 and d.channel = 'sms' and d.status in ('sent', 'queued_provider_not_configured') and d.created_at >= now() - interval '1 day')
+         + (select count(*) from job_alert_deliveries d join jobs j on j.id = d.job_id where $2 <> '' and j.posted_ip = $2 and d.channel = 'sms' and d.status in ('sent', 'queued') and d.created_at >= now() - interval '1 day')
+       )::text as ip_n,
+       (
+         (select count(*) from customer_deliveries where channel = 'sms' and status in ('sent', 'queued_provider_not_configured') and created_at >= now() - interval '1 day')
+         + (select count(*) from job_alert_deliveries where channel = 'sms' and status in ('sent', 'queued') and created_at >= now() - interval '1 day')
+       )::text as day_n`,
+    [userId, job.posted_ip ?? ""],
+  );
+  if (Number(counts?.customer_n ?? 0) >= JOB_ALERT_SMS_PER_CUSTOMER_DAY) {
+    return { ok: false, detail: "Daily SMS limit reached for this customer. This update was sent by email." };
+  }
+  if (Number(counts?.ip_n ?? 0) >= JOB_ALERT_SMS_PER_IP_DAY) {
+    return { ok: false, detail: "Daily SMS limit reached for this network. This update was sent by email." };
+  }
+  if (Number(counts?.day_n ?? 0) >= JOB_ALERT_SMS_PER_DAY) {
+    return { ok: false, detail: "Daily SMS limit reached. This update was sent by email." };
+  }
+  return { ok: true, detail: "" };
+}
+
+function customerDeliveryChannels(
+  channel: LeadDeliveryChannel,
+  event: CustomerDeliveryEvent,
+  smsAllowed: boolean,
+): Array<"email" | "sms"> {
+  const requested = channelsForLeadDelivery(channel);
+  const wantsSms = requested.includes("sms");
+  const wantsEmail = requested.includes("email") || event === "job_posted" || (wantsSms && !smsAllowed);
+  const channels: Array<"email" | "sms"> = [];
+  if (wantsEmail) channels.push("email");
+  if (wantsSms && smsAllowed) channels.push("sms");
+  return channels.length > 0 ? channels : ["email"];
+}
+
 export async function notifyCustomer(input: {
   job: Job;
   userId: string;
@@ -76,8 +136,24 @@ export async function notifyCustomer(input: {
   const channel = normalizeLeadDeliveryChannel(input.channel ?? input.job.customer_delivery_channel);
   const copy = customerDeliveryCopy({ event: input.event, job: input.job, extra: input.extra });
   const deliveries: LeadDeliveryRecord[] = [];
+  const smsGate = input.skipSend ? { ok: false, detail: "Sample and demo jobs stay on this page and are not sent." } : await customerSmsAllowed(input.userId, input.job);
+  const deliveryChannels = customerDeliveryChannels(channel, input.event, smsGate.ok);
 
-  for (const deliveryChannel of channelsForLeadDelivery(channel)) {
+  if (!input.skipSend && channelsForLeadDelivery(channel).includes("sms") && !smsGate.ok) {
+    await sql(
+      `insert into customer_deliveries (job_id, user_id, event, channel, destination, status, detail)
+       values ($1,$2,$3,'sms',$4,'skipped',$5)`,
+      [input.job.id, input.userId, input.event, toE164(input.phone) || input.phone || "", smsGate.detail],
+    );
+    deliveries.push({
+      channel: "sms",
+      destination: toE164(input.phone) || input.phone || "",
+      status: "skipped",
+      detail: smsGate.detail,
+    });
+  }
+
+  for (const deliveryChannel of deliveryChannels) {
     const destination = deliveryChannel === "email" ? input.email : toE164(input.phone) || input.phone || "";
     let result: { status: LeadDeliveryStatus; detail: string };
     if (input.skipSend) {

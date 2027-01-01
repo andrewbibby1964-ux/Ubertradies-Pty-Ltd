@@ -2,6 +2,7 @@ import { sql, sqlOne, withTransaction } from "./db";
 import {
   isActiveSubscriptionStatus,
   isMonthlyPlanId,
+  clampAlertRadius,
   limitsForPlan,
   monthlyPlan,
   monthlyPlanAmountCents,
@@ -291,6 +292,62 @@ async function clampCreditsToPlan(query: QueryFn, row: TradieSubscription, planI
   );
 }
 
+async function clampListingToPlan(query: QueryFn, userId: string, planId: MonthlyPlanId): Promise<void> {
+  const advertising = (
+    await query<{ id: string }>(
+      `select id from credit_purchases
+       where user_id = $1 and pack_id = 'advertise' and status = 'paid'
+         and paid_at >= now() - interval '12 months'
+       limit 1`,
+      [userId],
+    )
+  )[0];
+  if (advertising) return;
+  const limits = limitsForPlan(planId);
+  const profile = (await query<{ id: string; job_alert_radius_km: number | null }>(
+    `select id, job_alert_radius_km from tradie_profiles where user_id = $1`,
+    [userId],
+  ))[0];
+  if (!profile) return;
+  if (limits.maxTrades != null) {
+    await query(
+      `delete from tradie_trades
+       where tradie_id = $1
+         and trade_slug not in (
+           select trade_slug from tradie_trades
+           where tradie_id = $1
+           order by trade_slug
+           limit $2
+         )`,
+      [profile.id, limits.maxTrades],
+    );
+  }
+  if (limits.maxRegions != null) {
+    await query(
+      `delete from tradie_service_areas
+       where tradie_id = $1
+         and region not in (
+           select region from (
+             select distinct region from tradie_service_areas
+             where tradie_id = $1
+             order by region
+             limit $2
+           ) covered
+         )`,
+      [profile.id, limits.maxRegions],
+    );
+  }
+  if (limits.maxAlertRadiusKm != null && profile.job_alert_radius_km != null) {
+    const radius = clampAlertRadius(Number(profile.job_alert_radius_km), limits);
+    if (radius !== Number(profile.job_alert_radius_km)) {
+      await query(`update tradie_profiles set job_alert_radius_km = $2, updated_at = now() where id = $1`, [
+        profile.id,
+        radius,
+      ]);
+    }
+  }
+}
+
 export async function consumeSubscriptionCredits(query: QueryFn, userId: string, credits: number): Promise<void> {
   if (credits <= 0) return;
   const row = await getOpenSubscription(userId, query);
@@ -385,9 +442,12 @@ export async function upsertSubscriptionFromStripe(input: {
           await clampCreditsToPlan(query, updated, input.planId);
         }
       }
+      if (updated && subscriptionIsCurrentlyActive(updated)) {
+        await clampListingToPlan(query, input.userId, input.planId);
+      }
       return (await query<TradieSubscription>(`select * from tradie_subscriptions where id = $1`, [open.id]))[0] ?? null;
     }
-    return (
+    const created =
       (
         await query<TradieSubscription>(
           `insert into tradie_subscriptions (
@@ -407,8 +467,11 @@ export async function upsertSubscriptionFromStripe(input: {
             periodEndIso(input.subscription),
           ],
         )
-      )[0] ?? null
-    );
+      )[0] ?? null;
+    if (created && subscriptionIsCurrentlyActive(created)) {
+      await clampListingToPlan(query, input.userId, input.planId);
+    }
+    return created;
   });
 }
 
@@ -422,7 +485,7 @@ export async function grantPaidSubscriptionInvoice(invoice: StripeInvoice): Prom
   if (!subscriptionId) return null;
   const stripeSub = stripeConfigured() ? await retrieveSubscription(subscriptionId) : null;
   if (!stripeSub) return null;
-  const planId = planIdFromStripeSubscription(stripeSub);
+  const planId = planIdFromStripePrice(stripeSub) ?? planIdFromStripeSubscription(stripeSub);
   const userId = stripeSub.metadata?.user_id ?? "";
   if (!planId || !userId) return null;
   const plan = monthlyPlan(planId);
@@ -593,7 +656,7 @@ export async function handleSubscriptionWebhookEvent(event: {
       [subscription.id],
     );
     const pricedPlan = planIdFromStripePrice(subscription);
-    const planId = pricedPlan ?? existing?.plan_id ?? planIdFromStripeSubscription(subscription);
+    const planId = pricedPlan ?? (subscription.items?.data?.[0]?.price ? null : existing?.plan_id ?? null);
     if (!userId || !planId) return;
     if (subscription.status === "canceled" || subscription.status === "unpaid" || subscription.status === "incomplete_expired") {
       await endSubscriptionFromStripe(subscription);

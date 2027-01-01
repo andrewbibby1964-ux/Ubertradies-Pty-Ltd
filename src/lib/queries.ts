@@ -117,12 +117,86 @@ const PUBLIC_LIVE_JOB = `
   and u.email not ilike '%@ubertradies.example'
 `;
 
-function mapTradie(row: TradieCard): TradieCard {
+function advertisingActiveSql(userIdExpr: string): string {
+  return `exists (
+    select 1 from credit_purchases cp
+    where cp.user_id = ${userIdExpr}
+      and cp.pack_id = 'advertise'
+      and cp.status = 'paid'
+      and cp.paid_at >= now() - interval '12 months'
+  )`;
+}
+
+function activePlanSql(userIdExpr: string): string {
+  return `(
+    select s.plan_id from tradie_subscriptions s
+    join users su on su.id = s.user_id
+    where s.user_id = ${userIdExpr}
+      and su.is_demo = false
+      and s.status in ('active', 'trialing', 'past_due')
+      and s.current_period_end > now()
+    order by s.updated_at desc
+    limit 1
+  )`;
+}
+
+function maxTradesSql(userIdExpr: string): string {
+  return `case
+    when ${advertisingActiveSql(userIdExpr)} then 999
+    when ${activePlanSql(userIdExpr)} = 'starter' then 1
+    when ${activePlanSql(userIdExpr)} = 'pro' then 2
+    when ${activePlanSql(userIdExpr)} = 'business' then 5
+    else 999
+  end`;
+}
+
+function maxRegionsSql(userIdExpr: string): string {
+  return `case
+    when ${advertisingActiveSql(userIdExpr)} then 999
+    when ${activePlanSql(userIdExpr)} = 'starter' then 1
+    when ${activePlanSql(userIdExpr)} = 'pro' then 3
+    when ${activePlanSql(userIdExpr)} = 'business' then 8
+    else 999
+  end`;
+}
+
+function coveredTradeSql(tradieIdExpr: string, userIdExpr: string, tradeSlugExpr: string): string {
+  return `${tradeSlugExpr} in (
+    select covered_trade.trade_slug
+    from tradie_trades covered_trade
+    where covered_trade.tradie_id = ${tradieIdExpr}
+    order by covered_trade.trade_slug
+    limit (${maxTradesSql(userIdExpr)})
+  )`;
+}
+
+function coveredRegionSql(tradieIdExpr: string, userIdExpr: string, regionExpr: string): string {
+  return `${regionExpr} in (
+    select covered_region.region
+    from (
+      select distinct aa_cov.region
+      from tradie_service_areas aa_cov
+      where aa_cov.tradie_id = ${tradieIdExpr}
+      order by aa_cov.region
+      limit (${maxRegionsSql(userIdExpr)})
+    ) covered_region
+  )`;
+}
+
+function listingLimitsForCard(row: TradieCard) {
+  if (row.placement_rank === 3) return limitsForPlan(null, true);
+  return limitsForPlan(row.subscription_plan ?? null, false);
+}
+
+function mapTradie(row: TradieCard, clampToPlan = true): TradieCard {
+  const limits = listingLimitsForCard(row);
+  const trades = asStringArray(row.trades).slice().sort();
+  const regions = asStringArray(row.regions).slice().sort();
   return {
     ...row,
     business_name: cleanBusinessName(row.business_name, 80) || "Provider",
-    trades: asStringArray(row.trades),
-    regions: asStringArray(row.regions),
+    trades: clampToPlan ? coveredTrades(trades, limits) : trades,
+    regions: clampToPlan ? coveredRegions(regions, limits) : regions,
     suburbs: asStringArray(row.suburbs),
     languages: asStringArray(row.languages),
     work_modes: asStringArray(row.work_modes),
@@ -160,20 +234,37 @@ export async function listTradies(filters: {
   }
   if (filters.trade) {
     params.push(filters.trade);
-    clauses.push(`exists (select 1 from tradie_trades tt where tt.tradie_id = p.id and tt.trade_slug = $${params.length})`);
+    clauses.push(
+      `exists (
+        select 1 from tradie_trades tt
+        where tt.tradie_id = p.id
+          and tt.trade_slug = $${params.length}
+          and ${coveredTradeSql("p.id", "p.user_id", "tt.trade_slug")}
+      )`,
+    );
   } else if (filters.trades && filters.trades.length > 0) {
     const placeholders = filters.trades.map((trade) => {
       params.push(trade);
       return `$${params.length}`;
     });
     clauses.push(
-      `exists (select 1 from tradie_trades tt where tt.tradie_id = p.id and tt.trade_slug in (${placeholders.join(", ")}))`,
+      `exists (
+        select 1 from tradie_trades tt
+        where tt.tradie_id = p.id
+          and tt.trade_slug in (${placeholders.join(", ")})
+          and ${coveredTradeSql("p.id", "p.user_id", "tt.trade_slug")}
+      )`,
     );
   }
   if (filters.region) {
     params.push(filters.region);
     clauses.push(
-      `exists (select 1 from tradie_service_areas aa where aa.tradie_id = p.id and (aa.region = $${params.length} or aa.country = $${params.length}))`,
+      `exists (
+        select 1 from tradie_service_areas aa
+        where aa.tradie_id = p.id
+          and (aa.region = $${params.length} or aa.country = $${params.length})
+          and ${coveredRegionSql("p.id", "p.user_id", "aa.region")}
+      )`,
     );
   } else if (filters.regions && filters.regions.length > 0) {
     const placeholders = filters.regions.map((region) => {
@@ -181,7 +272,12 @@ export async function listTradies(filters: {
       return `$${params.length}`;
     });
     clauses.push(
-      `exists (select 1 from tradie_service_areas aa where aa.tradie_id = p.id and aa.region in (${placeholders.join(", ")}))`,
+      `exists (
+        select 1 from tradie_service_areas aa
+        where aa.tradie_id = p.id
+          and aa.region in (${placeholders.join(", ")})
+          and ${coveredRegionSql("p.id", "p.user_id", "aa.region")}
+      )`,
     );
   }
   if (filters.country) {
@@ -192,11 +288,13 @@ export async function listTradies(filters: {
         select 1 from tradie_service_areas aa
         where aa.tradie_id = p.id
           and (aa.country = $${params.length} or aa.region = $${params.length})
+          and ${coveredRegionSql("p.id", "p.user_id", "aa.region")}
       )
       or exists (
         select 1 from tradie_service_areas aa
         where aa.tradie_id = p.id
           and aa.region in ('Remote', 'Cross-Border', 'International', 'Worldwide')
+          and ${coveredRegionSql("p.id", "p.user_id", "aa.region")}
       )
     )`);
   }
@@ -208,7 +306,12 @@ export async function listTradies(filters: {
     params.push(filters.workMode);
     clauses.push(`(
       $${params.length} = any(p.work_modes)
-      or exists (select 1 from tradie_service_areas aa where aa.tradie_id = p.id and aa.work_mode = $${params.length})
+      or exists (
+        select 1 from tradie_service_areas aa
+        where aa.tradie_id = p.id
+          and aa.work_mode = $${params.length}
+          and ${coveredRegionSql("p.id", "p.user_id", "aa.region")}
+      )
     )`);
   }
   if (filters.availability) {
@@ -235,6 +338,7 @@ export async function listTradies(filters: {
               or aa.region ilike $${suburbParam}
               or aa.region = $${params.length}
             )
+            and ${coveredRegionSql("p.id", "p.user_id", "aa.region")}
         )
       )`);
     } else {
@@ -243,6 +347,7 @@ export async function listTradies(filters: {
           select 1 from tradie_service_areas aa
           where aa.tradie_id = p.id
             and (aa.suburb ilike $${suburbParam} or aa.region ilike $${suburbParam})
+            and ${coveredRegionSql("p.id", "p.user_id", "aa.region")}
         )
       )`);
     }
@@ -256,11 +361,13 @@ export async function listTradies(filters: {
         select 1 from tradie_service_areas aa
         where aa.tradie_id = p.id
           and (aa.suburb ilike $${params.length} or aa.region ilike $${params.length})
+          and ${coveredRegionSql("p.id", "p.user_id", "aa.region")}
       )
       or exists (
         select 1 from tradie_trades tt
         where tt.tradie_id = p.id
           and tt.trade_slug ilike $${params.length}
+          and ${coveredTradeSql("p.id", "p.user_id", "tt.trade_slug")}
       )
     )`);
   }
@@ -276,7 +383,7 @@ export async function listTradies(filters: {
      limit 200`,
     params,
   );
-  return rows.map(mapTradie);
+  return rows.map((row) => mapTradie(row));
 }
 
 export async function getTradieById(
@@ -318,7 +425,13 @@ export async function getTradieById(
      group by p.id, u.name, u.email`,
     [id],
   );
-  return row ? ({ ...mapTradie(row), ...row } as TradieProfile) : null;
+  if (!row) return null;
+  const mapped = { ...mapTradie(row, false), ...row } as TradieProfile;
+  if (includePrivate) return mapped;
+  const limits = listingLimitsForCard(mapped);
+  mapped.trades = coveredTrades(asStringArray(mapped.trades).slice().sort(), limits);
+  mapped.regions = coveredRegions(asStringArray(mapped.regions).slice().sort(), limits);
+  return mapped;
 }
 
 export async function listTradiePhotos(tradieId: string): Promise<TradiePhoto[]> {
@@ -395,7 +508,7 @@ export async function listDemoTradies(): Promise<TradieCard[]> {
      group by p.id
      order by p.business_name asc`,
   );
-  return rows.map(mapTradie);
+  return rows.map((row) => mapTradie(row));
 }
 
 export async function listDemoSampleJobs(): Promise<Job[]> {
@@ -458,7 +571,15 @@ export async function listOpenJobs(filters: {
   if (filters.matchingTradieId) {
     params.push(filters.matchingTradieId);
     const tradieParam = params.length;
-    clauses.push(`exists (select 1 from tradie_trades tt where tt.tradie_id = $${tradieParam} and tt.trade_slug = j.trade_slug)`);
+    const tradieUserSql = `(select user_id from tradie_profiles where id = $${tradieParam})`;
+    clauses.push(
+      `exists (
+        select 1 from tradie_trades tt
+        where tt.tradie_id = $${tradieParam}
+          and tt.trade_slug = j.trade_slug
+          and ${coveredTradeSql(`$${tradieParam}`, tradieUserSql, "tt.trade_slug")}
+      )`,
+    );
     clauses.push(`(
       exists (
         select 1 from tradie_service_areas aa
@@ -469,12 +590,19 @@ export async function listOpenJobs(filters: {
             or aa.region in ('Remote', 'Cross-Border', 'International', 'Worldwide')
             or aa.country in ('Remote', 'Cross-Border', 'International', 'Worldwide')
           )
+          and ${coveredRegionSql(`$${tradieParam}`, tradieUserSql, "aa.region")}
       )
-      or exists (
-        select 1 from tradie_profiles mp
-        where mp.id = $${tradieParam}
-          and coalesce(j.country, '') <> ''
-          and mp.country = j.country
+      or (
+        (
+          ${advertisingActiveSql(tradieUserSql)}
+          or ${activePlanSql(tradieUserSql)} is null
+        )
+        and exists (
+          select 1 from tradie_profiles mp
+          where mp.id = $${tradieParam}
+            and coalesce(j.country, '') <> ''
+            and mp.country = j.country
+        )
       )
       or (
         (j.region in ('Remote', 'Cross-Border', 'International', 'Worldwide')
@@ -485,6 +613,7 @@ export async function listOpenJobs(filters: {
             and (aa.region in ('Remote', 'Cross-Border', 'International', 'Worldwide')
               or aa.country in ('Remote', 'Cross-Border', 'International', 'Worldwide')
               or aa.region = j.region)
+            and ${coveredRegionSql(`$${tradieParam}`, tradieUserSql, "aa.region")}
         )
       )
     )`);
@@ -813,9 +942,9 @@ export async function tradieMatchesJob(tradieProfileId: string, job: Job): Promi
   const owner = await sqlOne<{ user_id: string }>(`select user_id from tradie_profiles where id = $1`, [tradieProfileId]);
   const active = owner ? await getActiveSubscription(owner.user_id) : null;
   const limits = limitsForPlan(active?.plan_id ?? null);
-  const trades = coveredTrades(Array.isArray(row.trades) ? row.trades : [], limits);
+  const trades = coveredTrades((Array.isArray(row.trades) ? row.trades : []).slice().sort(), limits);
   if (!trades.includes(job.trade_slug)) return false;
-  const regions = coveredRegions(Array.isArray(row.regions) ? row.regions : [], limits);
+  const regions = coveredRegions((Array.isArray(row.regions) ? row.regions : []).slice().sort(), limits);
   const limitedMatch = planLimitedLocationMatch(limits, regions, { region: job.region, country: job.country });
   if (limitedMatch != null) return limitedMatch;
   return coversJobLocation(

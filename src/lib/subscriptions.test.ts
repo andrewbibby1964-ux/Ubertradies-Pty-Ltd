@@ -18,6 +18,7 @@ import { verifyStripeSignature } from "./stripe.ts";
 const webhook = readFileSync(new URL("../app/api/stripe/webhook/route.ts", import.meta.url), "utf8");
 const checkout = readFileSync(new URL("../app/api/subscriptions/checkout/route.ts", import.meta.url), "utf8");
 const subscriptionLib = readFileSync(new URL("./subscriptions.ts", import.meta.url), "utf8");
+const stripeLib = readFileSync(new URL("./stripe.ts", import.meta.url), "utf8");
 const payments = readFileSync(new URL("../app/payments/page.tsx", import.meta.url), "utf8");
 const dashboard = readFileSync(new URL("../app/dashboard/page.tsx", import.meta.url), "utf8");
 const grow = readFileSync(new URL("../app/grow/page.tsx", import.meta.url), "utf8");
@@ -128,6 +129,9 @@ describe("Monthly subscription plans", () => {
     assert.doesNotMatch(how, /\$49|\$99|\$199/);
     assert.match(queries, /placement_rank desc/);
     assert.match(queries, /subscription_plan/);
+    assert.match(queries, /coveredTradeSql/);
+    assert.match(subscriptionLib, /clampListingToPlan/);
+    assert.match(stripeLib, /expand\[\]=items.data.price/);
     assert.match(ledger, /hasActiveMonthlySubscription/);
     assert.match(ledger, /consumeSubscriptionCredits/);
   });

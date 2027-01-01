@@ -329,8 +329,8 @@ export async function notifyMatchingProviders(job: Job): Promise<number> {
   let delivered = 0;
   for (const recipient of recipients) {
     const limits = limitsForPlan(recipient.subscription_plan);
-    const trades = coveredTrades(recipient.trades, limits);
-    const regions = coveredRegions(recipient.regions, limits);
+    const trades = coveredTrades(recipient.trades.slice().sort(), limits);
+    const regions = coveredRegions(recipient.regions.slice().sort(), limits);
     if (!trades.includes(job.trade_slug)) continue;
     if (
       !providerMatchesJobAlert({

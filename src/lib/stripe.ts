@@ -273,7 +273,7 @@ export async function retrieveSubscription(subscriptionId: string): Promise<Stri
   if (!/^sub_[A-Za-z0-9]+$/.test(subscriptionId)) {
     throw new Error("Invalid subscription.");
   }
-  return stripeRequest<StripeSubscription>(`/subscriptions/${subscriptionId}`);
+  return stripeRequest<StripeSubscription>(`/subscriptions/${subscriptionId}?expand[]=items.data.price`);
 }
 
 export async function cancelStripeSubscription(subscriptionId: string): Promise<void> {

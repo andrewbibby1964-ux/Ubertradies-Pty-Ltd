@@ -11,7 +11,9 @@ import type { Job } from "./types.ts";
 const queries = readFileSync(new URL("./queries.ts", import.meta.url), "utf8");
 const ledger = readFileSync(new URL("./credit-ledger.ts", import.meta.url), "utf8");
 const alerts = readFileSync(new URL("./job-alerts.ts", import.meta.url), "utf8");
+const customerDelivery = readFileSync(new URL("./customer-delivery.ts", import.meta.url), "utf8");
 const jobsApi = readFileSync(new URL("../app/api/jobs/route.ts", import.meta.url), "utf8");
+const subscriptionLib = readFileSync(new URL("./subscriptions.ts", import.meta.url), "utf8");
 const reviewsApi = readFileSync(new URL("../app/api/jobs/[id]/reviews/route.ts", import.meta.url), "utf8");
 const acceptApi = readFileSync(new URL("../app/api/jobs/[id]/accept/route.ts", import.meta.url), "utf8");
 const jobStatusApi = readFileSync(new URL("../app/api/jobs/[id]/route.ts", import.meta.url), "utf8");
@@ -49,9 +51,22 @@ describe("Security review regressions", () => {
     assert.match(alerts, /email_verified_at/);
     assert.match(alerts, /JOB_ALERT_EMAIL_PER_JOB/);
     assert.match(alerts, /job\.is_sample/);
+    assert.match(customerDelivery, /customerIsVerified/);
+    assert.match(customerDelivery, /customerSmsAllowed/);
+    assert.match(customerDelivery, /event === "job_posted"/);
+    assert.match(customerDelivery, /JOB_ALERT_SMS_PER_CUSTOMER_DAY/);
+    assert.match(customerDelivery, /JOB_ALERT_SMS_PER_IP_DAY/);
     assert.match(jobsApi, /job-post-ip:/);
     assert.match(jobsApi, /job-post-day:/);
     assert.match(jobsApi, /job-post-ip-day:/);
+  });
+
+  it("applies lower plan trade and area limits after a portal downgrade", () => {
+    assert.match(queries, /coveredTradeSql/);
+    assert.match(queries, /coveredRegionSql/);
+    assert.match(subscriptionLib, /clampListingToPlan/);
+    assert.match(subscriptionLib, /planIdFromStripePrice\(subscription\)/);
+    assert.doesNotMatch(subscriptionLib, /pricedPlan \?\? existing\?\.plan_id \?\? planIdFromStripeSubscription/);
   });
 
   it("awards tradie referral credits only once after verification", () => {
