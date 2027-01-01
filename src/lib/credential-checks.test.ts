@@ -20,6 +20,7 @@ describe("Checks end when the details behind them change", () => {
   it("keeps checks when nothing relevant changed", () => {
     assert.deepEqual(staleChecks(details, { ...details }), none);
     assert.deepEqual(staleChecks({ ...details, legal_name: null }, { ...details, legal_name: "" }), none);
+    assert.deepEqual(staleChecks({ ...details, licence_type: "N/A" }, { ...details, licence_type: null }), none);
   });
 
   it("ends only the check whose details changed", () => {

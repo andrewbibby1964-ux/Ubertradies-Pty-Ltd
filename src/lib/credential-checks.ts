@@ -1,3 +1,4 @@
+import { isNotApplicable } from "./credentials";
 import type { sql } from "./db";
 
 /** The details an operator looks at before marking a check as done. */
@@ -15,8 +16,14 @@ export type CheckedDetails = {
 
 export type StaleChecks = { abn: boolean; licence: boolean; insurance: boolean; identity: boolean };
 
+/** "N/A" and an empty field both mean that the provider gave no detail. */
+function detail(value: string | null): string {
+  const text = (value ?? "").trim();
+  return isNotApplicable(text) ? "" : text;
+}
+
 function changed(before: CheckedDetails, after: CheckedDetails, keys: (keyof CheckedDetails)[]): boolean {
-  return keys.some((key) => (before[key] ?? "").trim() !== (after[key] ?? "").trim());
+  return keys.some((key) => detail(before[key]) !== detail(after[key]));
 }
 
 /** A check only covers the details it was made against, so changing them, or whose they are, ends it. */
