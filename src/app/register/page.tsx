@@ -80,7 +80,7 @@ function RegisterForm() {
         setError(
           data.code === "privacy_consent_required"
             ? t("privacyConsentRequired")
-            : authApiErrorMessage(res, data, t("couldNotCreateAccount")),
+            : authApiErrorMessage(res, data, t("couldNotCreateAccount"), t("siteTemporarilyUnavailable")),
         );
         return;
       }

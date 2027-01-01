@@ -22,10 +22,9 @@ export function authApiErrorMessage(
   response: Response,
   data: AuthApiPayload,
   fallback: string,
+  unavailable = fallback,
 ): string {
   if (typeof data.error === "string" && data.error.trim() !== "") return data.error;
-  if (response.status === 402 || response.status === 503) {
-    return "The site is temporarily unavailable. Please try again in a few minutes.";
-  }
+  if (response.status === 402 || response.status === 503) return unavailable;
   return fallback;
 }

@@ -33,7 +33,7 @@ function LoginForm() {
       const data = await readAuthApiResponse(res);
       setBusy(false);
       if (!res.ok || !data.user) {
-        setError(authApiErrorMessage(res, data, t("couldNotSignIn")));
+        setError(authApiErrorMessage(res, data, t("couldNotSignIn"), t("siteTemporarilyUnavailable")));
         return;
       }
       notifyAuthChanged();

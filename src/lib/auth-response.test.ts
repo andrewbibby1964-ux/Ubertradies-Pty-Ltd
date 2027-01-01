@@ -14,7 +14,10 @@ describe("Auth form API responses", () => {
     });
     const data = await readAuthApiResponse(response);
     assert.equal(data.error, "An account with that email already exists.");
-    assert.equal(authApiErrorMessage(response, data, "Could not create account"), "An account with that email already exists.");
+    assert.equal(
+      authApiErrorMessage(response, data, "Could not create account", "The site is temporarily unavailable. Please try again in a few minutes."),
+      "An account with that email already exists.",
+    );
   });
 
   it("does not treat an HTML payment or outage page as a successful signup", async () => {
@@ -25,8 +28,13 @@ describe("Auth form API responses", () => {
     const data = await readAuthApiResponse(response);
     assert.equal(data.user, undefined);
     assert.equal(
-      authApiErrorMessage(response, data, "Could not create account"),
-      "The site is temporarily unavailable. Please try again in a few minutes.",
+      authApiErrorMessage(
+        response,
+        data,
+        "Could not create account",
+        "El sitio no está disponible temporalmente. Inténtalo de nuevo en unos minutos.",
+      ),
+      "El sitio no está disponible temporalmente. Inténtalo de nuevo en unos minutos.",
     );
   });
 
@@ -48,5 +56,7 @@ describe("Auth form API responses", () => {
     }
     assert.match(registerPage, /couldNotCreateAccount/);
     assert.match(loginPage, /couldNotSignIn/);
+    assert.match(registerPage, /siteTemporarilyUnavailable/);
+    assert.match(loginPage, /siteTemporarilyUnavailable/);
   });
 });
