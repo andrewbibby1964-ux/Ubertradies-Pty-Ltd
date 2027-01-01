@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LeadCostComparisonNote } from "@/components/LeadCostComparisonNote";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { ADVERTISING_PLAN, CREDIT_PACKS, FEE_TIERS, YEARLY_LEAD_PACKS } from "@/lib/credits";
 import { OPERATOR } from "@/lib/entity";
@@ -64,6 +65,7 @@ export default async function PricingPage() {
             </li>
           ))}
         </ul>
+        <LeadCostComparisonNote className="mt-4" />
         <h3 className="text-xl mt-5">Yearly lead packs</h3>
         <ul className="mt-3 grid gap-2">
           {YEARLY_LEAD_PACKS.map((pack) => (
