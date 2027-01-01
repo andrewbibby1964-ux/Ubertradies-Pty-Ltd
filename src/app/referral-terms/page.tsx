@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Referral terms",
   description:
-    "Brief Uber Tradies referral terms. Tradie bonus credits have a cap and an activity trigger. Customer and partner invites have no cash or voucher reward.",
+    "Brief Ubertradies referral terms. Tradie bonus credits have a cap and an activity trigger. Customer and partner invites have no cash or voucher reward.",
   path: "/referral-terms",
 });
 

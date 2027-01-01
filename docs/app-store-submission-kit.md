@@ -1,6 +1,6 @@
 # App Store and Google Play submission kit
 
-Ready-to-paste listing copy and owner checklist for the native Uber Tradies apps.
+Ready-to-paste listing copy and owner checklist for the native Ubertradies apps.
 
 **Legal entity for every store field:** UBERTRADIES PTY LTD  
 **ABN:** 72 702 459 256  
@@ -75,7 +75,7 @@ npx eas-cli@latest submit --platform all --profile production
 ### App name (30 characters max)
 
 ```
-Uber Tradies
+Ubertradies
 ```
 
 ### Subtitle (30 characters max)
@@ -107,7 +107,7 @@ Lifestyle
 ### Full description
 
 ```
-Uber Tradies is the native iOS app for the local and international marketplace for trades, labour, training and professional services, operated by UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256).
+Ubertradies is the native iOS app for the local and international marketplace for trades, labour, training and professional services, operated by UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256).
 
 Post a lawful job, find listed providers, complete a private Readiness Checklist, and manage a customer or tradie account from native tabs. The app uses device features that a website alone cannot provide: push-notification permission, camera and photo-library capture for job and profile photos, the system share sheet, offline handling, and deep links back into ubertradies.site.
 
@@ -124,7 +124,7 @@ How payments work
 Job and service payments are agreed and settled directly between the customer and the provider. UBERTRADIES PTY LTD does not collect or hold job payments and is not a party to the work contract. Platform fees and credit packs are paid to UBERTRADIES PTY LTD through Stripe Checkout. Checkout opens in a secure browser, not as an Apple In-App Purchase, because the marketplace connects people for real-world services.
 
 Important
-Providers self-declare credentials. Customers and government buyers must independently verify licences, registrations, insurance, and local rules. Uber Tradies is a marketplace. It does not perform the work, employ providers, or issue licences.
+Providers self-declare credentials. Customers and government buyers must independently verify licences, registrations, insurance, and local rules. Ubertradies is a marketplace. It does not perform the work, employ providers, or issue licences.
 
 Support: https://ubertradies.site/faq
 Email: support@ubertradies.org
@@ -168,7 +168,7 @@ Recommended rating outcome: **17+** because of unrestricted web access and user-
 ### App Review notes (paste into App Store Connect)
 
 ```
-Uber Tradies is the native iOS client for https://ubertradies.site, operated by UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256).
+Ubertradies is the native iOS client for https://ubertradies.site, operated by UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256).
 
 This is a real-world services marketplace for trades, labour, training, and professional services. It is not a digital-content store, game, or streaming app.
 
@@ -230,13 +230,13 @@ These answers match https://ubertradies.site/privacy and the native app behaviou
 | User Content — Other User Content | Yes | App Functionality | Jobs, quotes, messages, bios, recommendations, compliance details the user enters |
 | Identifiers — User ID | Yes | App Functionality | Marketplace account ID and session |
 | Identifiers — Device ID | Yes | App Functionality | Push token (Expo / APNs) when the user grants notification permission |
-| Purchases — Purchase History | Yes | App Functionality | Platform credit-pack status and credit ledger. Card numbers are processed by Stripe, not stored by Uber Tradies |
+| Purchases — Purchase History | Yes | App Functionality | Platform credit-pack status and credit ledger. Card numbers are processed by Stripe, not stored by Ubertradies |
 | Location — Coarse Location | Yes | App Functionality | User-entered suburb, region, and country. The website Permissions-Policy disables browser geolocation |
 | Usage Data — Product Interaction | Yes | Analytics | Vercel analytics and Google Tag Manager on marketplace pages |
 | Diagnostics — Other Diagnostic Data | Yes | App Functionality / Analytics | Hosting and performance diagnostics from Vercel |
 | Contacts | No | — | The app does not read the address book |
 | Health | No | — | No HealthKit data |
-| Financial Info — Payment Info | No | — | Card entry happens on Stripe Checkout. Uber Tradies stores credit purchase status, not card numbers |
+| Financial Info — Payment Info | No | — | Card entry happens on Stripe Checkout. Ubertradies stores credit purchase status, not card numbers |
 | Sensitive Info | Yes, if the user uploads it | App Functionality | Providers may upload licence, insurance, or identity documents for operator review. Users are told not to send those documents by ordinary email |
 | Browsing History | No | — | — |
 | Search History | Yes | App Functionality | In-app provider search terms used to open marketplace results |
@@ -257,7 +257,7 @@ None.
 ### App name (30 characters max)
 
 ```
-Uber Tradies
+Ubertradies
 ```
 
 ### Short description (80 characters max)
@@ -318,7 +318,7 @@ Use files from `mobile/assets/`:
 | Personal info — Address | Yes | No | Optional / as entered | Suburb, region, country for job matching |
 | Personal info — User IDs | Yes | No | Required for signed-in use | Account management |
 | Financial info — Purchase history | Yes | Shared with Stripe as processor | Optional | Platform credit packs |
-| Financial info — User payment info | Processed by Stripe | Shared with Stripe | Optional | Stripe Checkout; card numbers are not stored by Uber Tradies |
+| Financial info — User payment info | Processed by Stripe | Shared with Stripe | Optional | Stripe Checkout; card numbers are not stored by Ubertradies |
 | Photos and videos | Yes | No | Optional | Job and profile photos |
 | Messages — Other in-app messages | Yes | No | Optional | Job messages and quotes |
 | App activity — App interactions | Yes | Shared with analytics processors | Optional | Marketplace analytics (Vercel, Google Tag Manager) |

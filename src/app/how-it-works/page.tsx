@@ -14,7 +14,7 @@ export async function generateMetadata({
   searchParams: Promise<{ lang?: string | string[] }>;
 }) {
   return pageMetadata({
-    title: "How Uber Tradies works",
+    title: "How Ubertradies works",
     description:
       "Customers can post a job for free. Direct contact requests need a paid credit pack. See hiring, payments, complaints, and licence checks.",
     path: "/how-it-works",

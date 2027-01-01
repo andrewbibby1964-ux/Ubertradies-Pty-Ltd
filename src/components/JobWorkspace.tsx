@@ -429,7 +429,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           </p>
         ) : (
           <p className="notice mt-4">
-            Uber Tradies does not collect the job payment. After you accept a quote, agree scope, invoicing, and payment
+            Ubertradies does not collect the job payment. After you accept a quote, agree scope, invoicing, and payment
             directly with the provider.
           </p>
         )}
@@ -473,7 +473,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
         {accepted ? (
           <p className="notice mt-4">
             Connection accepted. Work, invoicing, and payment are settled directly between the customer and the provider.
-            Uber Tradies is not a party to that contract.
+            Ubertradies is not a party to that contract.
           </p>
         ) : null}
         {payment ? (
@@ -654,7 +654,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                   <p className="text-sm muted">
                     {sampleBooking
                       ? "Sample and demo bookings are never charged."
-                      : "Accepting records the connection. Pay the provider directly. Uber Tradies does not collect the quote amount."}
+                      : "Accepting records the connection. Pay the provider directly. Ubertradies does not collect the quote amount."}
                   </p>
                 </div>
               ) : null}
@@ -699,7 +699,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                   ? "Advertise, pay the connection fee, or buy a credit pack"
                   : "Advertise, pay per lead, or buy a credit pack"}
               </Link>{" "}
-              if needed. Quote amounts are settled directly with the customer. Uber Tradies does not take a commission.
+              if needed. Quote amounts are settled directly with the customer. Ubertradies does not take a commission.
             </p>
           )}
           <fieldset className="grid gap-2">
@@ -937,7 +937,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
               <p className="muted text-sm leading-6">
                 The Fair Trading home building contract is the default. It records the parties, licence, scope, price,
                 and any stage payments, and it is meant to be fair for the client and the contractor. Large residential
-                jobs need that contract before work starts. Uber Tradies is not a party to the contract.
+                jobs need that contract before work starts. Ubertradies is not a party to the contract.
               </p>
               <textarea className="input min-h-20" name="notes" placeholder="Notes for the client" />
               <button className="btn btn-primary" type="submit" disabled={busy}>

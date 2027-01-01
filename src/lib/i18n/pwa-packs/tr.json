@@ -1,10 +1,10 @@
 {
-  "installAppTitle": "Uber Tradies’i yükle",
+  "installAppTitle": "Ubertradies’i yükle",
   "installAppIosHint": "Paylaş’a, ardından Ana Ekrana Ekle’ye dokunun.",
   "installAppAndroidHint": "Bu cihazda daha hızlı erişim için siteyi uygulama olarak yükleyin.",
   "installAppDismiss": "Şimdi değil",
   "offlineTitle": "Çevrimdışısınız",
-  "offlineLead": "Uber Tradies canlı ilanlar, oturum açma ve ödemeler için internet bağlantısı ister. Yeniden bağlanıp tekrar deneyin.",
+  "offlineLead": "Ubertradies canlı ilanlar, oturum açma ve ödemeler için internet bağlantısı ister. Yeniden bağlanıp tekrar deneyin.",
   "offlineRetry": "Yeniden dene",
   "offlineHome": "Ana sayfaya dön"
 }

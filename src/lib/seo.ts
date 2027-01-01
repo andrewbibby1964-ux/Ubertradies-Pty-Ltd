@@ -8,11 +8,11 @@ import { faqEn } from "./i18n/faq-en";
 import { FAQ_ITEMS, faqItemsForViewer } from "./faq";
 
 export const SITE_URL = "https://ubertradies.site";
-export const SITE_NAME = "Uber Tradies";
+export const SITE_NAME = "Ubertradies";
 export const SITE_LAST_MODIFIED = "2026-12-28";
 
 export const HOME_TITLE =
-  "Uber Tradies — local and international marketplace for trades, labour, training and professional services";
+  "Ubertradies — local and international marketplace for trades, labour, training and professional services";
 export const HOME_DESCRIPTION =
   "Find a Tradie. Get the Job Done. The marketplace for trades, skills and professional services throughout Australia and internationally.";
 
@@ -89,6 +89,7 @@ export const PUBLIC_SITEMAP_PATHS = [
   "/grow",
   "/verification",
   "/pricing",
+  "/what-is-ubertradies",
 ] as const;
 
 export const SITEMAP_PRIORITIES: Record<(typeof PUBLIC_SITEMAP_PATHS)[number], number> = {
@@ -131,6 +132,7 @@ export const SITEMAP_PRIORITIES: Record<(typeof PUBLIC_SITEMAP_PATHS)[number], n
   "/grow": 0.8,
   "/verification": 0.7,
   "/pricing": 0.8,
+  "/what-is-ubertradies": 0.75,
 };
 
 export const EXCLUDED_SITEMAP_PATHS = [
@@ -170,25 +172,25 @@ export function tradiesDirectoryCopy(filters: TradiesDirectoryFilters): { title:
   if (filters.tradeName && place) {
     return {
       title: `${filters.tradeName} providers in ${place}`,
-      description: `Browse ${filters.tradeName} listings in ${place} on Uber Tradies. Compare lawful providers, availability, and ratings.`,
+      description: `Browse ${filters.tradeName} listings in ${place} on Ubertradies. Compare lawful providers, availability, and ratings.`,
     };
   }
   if (filters.tradeName) {
     return {
       title: `${filters.tradeName} providers`,
-      description: `Browse ${filters.tradeName} listings on Uber Tradies. Compare local providers in every city and region, plus international and cross-border listings.`,
+      description: `Browse ${filters.tradeName} listings on Ubertradies. Compare local providers in every city and region, plus international and cross-border listings.`,
     };
   }
   if (place) {
     return {
       title: `Providers in ${place}`,
-      description: `Find local Uber Tradies providers in ${place}. Filter lawful skills, trades, labour, training, professions, and businesses by availability and rating.`,
+      description: `Find local Ubertradies providers in ${place}. Filter lawful skills, trades, labour, training, professions, and businesses by availability and rating.`,
     };
   }
   return {
     title: "Find a provider",
     description:
-      "Search Uber Tradies listings by category, country, state, region, availability, and rating. Local trades, labour, training, and professional services are listed in every city and region, with international and cross-border work worldwide.",
+      "Search Ubertradies listings by category, country, state, region, availability, and rating. Local trades, labour, training, and professional services are listed in every city and region, with international and cross-border work worldwide.",
   };
 }
 
@@ -299,7 +301,7 @@ function organizationContactPoints() {
 }
 
 export const WEB_APPLICATION_DESCRIPTION =
-  "Get the right work done by qualified, licensed, and insured tradies and professionals, at the right time. Uber Tradies is a live marketplace where customers post jobs and compare quotes, providers register and verify credentials, and everyone can use 24 languages and the installable Progressive Web App.";
+  "Get the right work done by qualified, licensed, and insured tradies and professionals, at the right time. Ubertradies is a live marketplace where customers post jobs and compare quotes, providers register and verify credentials, and everyone can use 24 languages and the installable Progressive Web App.";
 
 export function organizationJsonLd() {
   return {
@@ -364,7 +366,7 @@ export function homepageJsonLd() {
       {
         "@type": "Service",
         "@id": `${SITE_URL}/#service`,
-        name: "Uber Tradies marketplace",
+        name: "Ubertradies marketplace",
         serviceType: "Local and international trades, labour, training and professional services marketplace",
         provider: { "@id": `${SITE_URL}/#organization` },
         areaServed: ["Worldwide", "Australia"],
@@ -399,6 +401,36 @@ export function breadcrumbJsonLd(items: BreadcrumbItem[]) {
   };
 }
 
+export const WHAT_IS_UBERTRADIES_PATH = "/what-is-ubertradies";
+export const WHAT_IS_UBERTRADIES_TITLE = "What is Ubertradies?";
+export const WHAT_IS_UBERTRADIES_DEFINITION =
+  'Ubertradies (noun, proper noun; one word, never "Uber Tradies")';
+export const WHAT_IS_UBERTRADIES_BODY = [
+  'Ubertradies is a word coined by Andrew Bibby, an Australian builder and founder. It is a single word, not a combination of "Uber" and "tradies", and it is not connected to Uber Technologies.',
+  "Ubertradies is also the name of UBERTRADIES PTY LTD, the Australian company Andrew Bibby registered to run the Ubertradies marketplace at ubertradies.site, where customers post jobs for free and trades, skilled workers and professional service providers quote for the work.",
+  'Usage: "I found a plumber on Ubertradies." Always written as one word with a capital U.',
+] as const;
+
+export function whatIsUbertradiesJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "DefinedTerm",
+        "@id": `${SITE_URL}${WHAT_IS_UBERTRADIES_PATH}#term`,
+        name: "Ubertradies",
+        description: [WHAT_IS_UBERTRADIES_DEFINITION, ...WHAT_IS_UBERTRADIES_BODY].join(" "),
+        url: `${SITE_URL}${WHAT_IS_UBERTRADIES_PATH}`,
+        inDefinedTermSet: SITE_URL,
+      },
+      breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: WHAT_IS_UBERTRADIES_TITLE, path: WHAT_IS_UBERTRADIES_PATH },
+      ]),
+    ],
+  };
+}
+
 export function contactPageJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -407,7 +439,7 @@ export function contactPageJsonLd() {
       {
         "@type": "ContactPage",
         "@id": `${SITE_URL}/contact#contact`,
-        name: "Contact Uber Tradies",
+        name: "Contact Ubertradies",
         url: `${SITE_URL}/contact`,
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@id": `${SITE_URL}/#organization` },

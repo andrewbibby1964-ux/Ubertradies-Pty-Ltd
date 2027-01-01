@@ -34,7 +34,7 @@ export default function RootLayout() {
           contentStyle: { backgroundColor: COLORS.cream, flex: 1 },
         }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="browse" options={{ title: "Uber Tradies" }} />
+        <Stack.Screen name="browse" options={{ title: "Ubertradies" }} />
       </Stack>
     </>
   );

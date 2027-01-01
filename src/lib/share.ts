@@ -2,8 +2,8 @@ import { SITE_NAME, SITE_URL } from "./seo";
 
 export const SHARE_URL = SITE_URL;
 export const SHARE_TEXT =
-  "Uber Tradies is the local and international marketplace for trades, labour, training and professional services. Post a job or register for work at https://ubertradies.site.";
-export const SHARE_EMAIL_SUBJECT = "Uber Tradies — local and international marketplace";
+  "Ubertradies is the local and international marketplace for trades, labour, training and professional services. Post a job or register for work at https://ubertradies.site.";
+export const SHARE_EMAIL_SUBJECT = "Ubertradies — local and international marketplace";
 
 export type ShareLinks = {
   whatsapp: string;

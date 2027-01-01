@@ -1,10 +1,10 @@
 {
-  "installAppTitle": "安裝 Uber Tradies",
+  "installAppTitle": "安裝 Ubertradies",
   "installAppIosHint": "點一下「分享」，然後選擇「加入主畫面」。",
   "installAppAndroidHint": "將本站安裝為應用程式，以便在此裝置上更快開啟。",
   "installAppDismiss": "暫時不要",
   "offlineTitle": "目前處於離線狀態",
-  "offlineLead": "Uber Tradies 需要網路才能查看即時列表、登入和付款。請重新連線後再試。",
+  "offlineLead": "Ubertradies 需要網路才能查看即時列表、登入和付款。請重新連線後再試。",
   "offlineRetry": "再試一次",
   "offlineHome": "返回首頁"
 }

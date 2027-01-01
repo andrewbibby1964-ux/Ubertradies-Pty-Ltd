@@ -1,4 +1,4 @@
-/* Uber Tradies service worker.
+/* Ubertradies service worker.
  * Safety: API, auth, Stripe, and authenticated HTML stay network-only.
  * Only the offline fallback and public static assets may be cached.
  */
@@ -66,7 +66,7 @@ function offlineFallback() {
   return caches.match(OFFLINE_URL).then((cached) => {
     if (cached) return cached;
     return new Response(
-      "<!doctype html><html lang=\"en-AU\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Offline | Uber Tradies</title></head><body style=\"font-family:sans-serif;background:#f4efe6;color:#12211c;padding:2rem\"><h1>You are offline</h1><p>Reconnect to continue using Uber Tradies, operated by UBERTRADIES PTY LTD.</p><p><a href=\"/\">Back to home</a></p></body></html>",
+      "<!doctype html><html lang=\"en-AU\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Offline | Ubertradies</title></head><body style=\"font-family:sans-serif;background:#f4efe6;color:#12211c;padding:2rem\"><h1>You are offline</h1><p>Reconnect to continue using Ubertradies, operated by UBERTRADIES PTY LTD.</p><p><a href=\"/\">Back to home</a></p></body></html>",
       { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } },
     );
   });

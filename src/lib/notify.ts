@@ -6,7 +6,7 @@ export type NotifyResult = {
   detail: string;
 };
 
-const APPROVED_SENDER = "Uber Tradies <notifications@ubertradies.site>";
+const APPROVED_SENDER = "Ubertradies <notifications@ubertradies.site>";
 const APPROVED_SENDER_DOMAINS = ["ubertradies.site", "ubertradies.org"] as const;
 const REPLY_TO = OPERATOR.emails.operations;
 
@@ -19,13 +19,22 @@ function isApprovedSenderAddress(address: string): boolean {
   return APPROVED_SENDER_DOMAINS.some((approved) => domain === approved);
 }
 
+function brandedSender(from: string, address: string): string {
+  if (!from.includes("<")) return `Ubertradies <${address}>`;
+  const display = from.slice(0, from.indexOf("<")).trim().replace(/^"|"$/g, "");
+  if (/^uber[\s\-_]*tradies$/i.test(display)) {
+    return `Ubertradies <${address}>`;
+  }
+  return from;
+}
+
 export function approvedFromEmail(value: string | undefined): string {
   const from = value?.trim() || APPROVED_SENDER;
   const address = senderAddress(from);
   if (!isApprovedSenderAddress(address) || /gmail\.com/i.test(from)) {
     return APPROVED_SENDER;
   }
-  return from.includes("<") ? from : `Uber Tradies <${address}>`;
+  return brandedSender(from, address);
 }
 
 export function emailProviderConfigured(): boolean {

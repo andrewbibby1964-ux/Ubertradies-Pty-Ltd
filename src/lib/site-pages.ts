@@ -67,7 +67,7 @@ const PAGE_PATHS: Record<SitePageId, string> = {
 const PAGE_TITLES: Record<SitePageId, string> = {
   pricing: "Pricing",
   faq: "Frequently asked questions",
-  "how-it-works": "How Uber Tradies works",
+  "how-it-works": "How Ubertradies works",
   safety: "Safety and compliance",
   verification: "What verification badges mean",
   complaints: "Complaints and disputes",
@@ -124,7 +124,7 @@ function audienceText(path: "/post-a-job" | "/register-your-business"): string {
 function pricingText(): string {
   const payg = CREDIT_PACKS.filter((pack) => pack.group !== "yearly");
   return [
-    "These figures come from the live Uber Tradies price list. Prices are in Australian dollars.",
+    "These figures come from the live Ubertradies price list. Prices are in Australian dollars.",
     "What is free: Customers can post a job for free. Browsing public provider listings is free. Receiving a quote does not charge the customer a marketplace fee. Job payment stays between the customer and the provider. Trade businesses can register for free.",
     "What needs credits:",
     ...FEE_TIERS.map(
@@ -152,7 +152,7 @@ function pricingText(): string {
       : []),
     "Do credits expire? Pay-as-you-go credit balances stay on the account and do not expire. Yearly lead pack benefits last 12 months from payment. Existing monthly subscriptions keep their current credits until the plan renews or is cancelled. Unused monthly plan credits expire when that plan renews. An open job with no quotes can drop by 1 credit per day after 7 days until it becomes a free lead.",
     "Providers pay credits to unlock or quote on leads, or they can use a yearly lead pack or Annual Unlimited. Monthly plans are closed to new purchases.",
-    "When a customer receives a quote, they can compare quotes, message the provider, and accept one quote. Uber Tradies does not take the job payment.",
+    "When a customer receives a quote, they can compare quotes, message the provider, and accept one quote. Ubertradies does not take the job payment.",
   ].join("\n");
 }
 

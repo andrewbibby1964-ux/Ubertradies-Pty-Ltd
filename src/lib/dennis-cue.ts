@@ -28,7 +28,7 @@ export type DennisCueReply = SecretaryReply & {
   pagesUsed?: string[];
 };
 
-const CLARIFY = "Do you need work done, do you offer a service, or do you have a question about Uber Tradies?";
+const CLARIFY = "Do you need work done, do you offer a service, or do you have a question about Ubertradies?";
 
 function contactsLine(): string {
   const contacts = siteContactDetails();
@@ -231,7 +231,7 @@ function secretReply(): DennisCueReply {
 function costReply(): DennisCueReply {
   return {
     answer:
-      "I cannot estimate what a job should cost. Post the work at /jobs/new and compare quotes from providers. Uber Tradies does not set job prices.",
+      "I cannot estimate what a job should cost. Post the work at /jobs/new and compare quotes from providers. Ubertradies does not set job prices.",
     links: [
       { href: "/jobs/new", label: "Post a job" },
       { href: "/tradies", label: "Find providers" },
@@ -402,7 +402,7 @@ function listingReply(text: string): DennisCueReply {
   return {
     answer: missing.length
       ? `I can draft a listing, but I still need ${missing.slice(0, 2).join(" and ")}. ${details} I cannot register you. Check the draft, then use /register?role=provider.`
-      : "Here is a listing draft from what you said. Qualifications stay as your own claims, not as checked by Uber Tradies. Check Details to have ready in the draft, then continue at /register?role=provider. See /safety. I cannot register you or promise work. Do not paste licence, policy, or ID numbers in this chat.",
+      : "Here is a listing draft from what you said. Qualifications stay as your own claims, not as checked by Ubertradies. Check Details to have ready in the draft, then continue at /register?role=provider. See /safety. I cannot register you or promise work. Do not paste licence, policy, or ID numbers in this chat.",
     links: [
       { href: `/register?role=provider${trade ? `&trade=${encodeURIComponent(trade)}` : ""}`, label: "Register as a provider" },
       { href: "/safety", label: "Safety" },
@@ -416,7 +416,7 @@ function listingReply(text: string): DennisCueReply {
 
 function identityReply(): DennisCueReply {
   return {
-    answer: `I am ${SECRETARY.displayName}, the Uber Tradies AI assistant. I am not a person. I can answer site questions and draft a job or listing. I cannot post, register, take payments, or view accounts. ${contactsLine()}`,
+    answer: `I am ${SECRETARY.displayName}, the Ubertradies AI assistant. I am not a person. I can answer site questions and draft a job or listing. I cannot post, register, take payments, or view accounts. ${contactsLine()}`,
     links: [{ href: "/contact", label: "Contact" }],
   };
 }

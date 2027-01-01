@@ -212,7 +212,7 @@ export const STARTING_POINTS: readonly StartingPoint[] = [
     id: "explore",
     step: "01",
     title: "Explore options",
-    prompt: "I want to see the kinds of work Uber Tradies lists.",
+    prompt: "I want to see the kinds of work Ubertradies lists.",
     heading: "I am exploring what I could do",
     body: "See the full range of trade, profession, technology, labour and support work families, then browse live worldwide listings. A category is a discovery aid, not proof of permission to perform regulated work.",
     links: [
@@ -238,7 +238,7 @@ export const STARTING_POINTS: readonly StartingPoint[] = [
     title: "Learn / train",
     prompt: "I am looking for information about learning, supervision or qualifications.",
     heading: "I am learning or training",
-    body: "Find the information path for supervised learning, apprenticeships, skills recognition, qualifications and licences. Uber Tradies does not enrol, refer, place or supervise anyone.",
+    body: "Find the information path for supervised learning, apprenticeships, skills recognition, qualifications and licences. Ubertradies does not enrol, refer, place or supervise anyone.",
     links: [
       { href: "/pathways#training", label: "Find a pathway" },
       { href: "/tradies?trade=nurse-education", label: "Browse educators and trainers" },
@@ -250,7 +250,7 @@ export const STARTING_POINTS: readonly StartingPoint[] = [
     title: "Prepare to work independently",
     prompt: "I work for myself or want to understand genuine independent work.",
     heading: "I work for myself or want to prepare",
-    body: "Genuine independent work requires a real choice, the right scope and proper preparation. Providers keep control of their business arrangements and pricing. Uber Tradies does not employ people.",
+    body: "Genuine independent work requires a real choice, the right scope and proper preparation. Providers keep control of their business arrangements and pricing. Ubertradies does not employ people.",
     links: [
       { href: "/readiness#independent-work", label: "Understand work choices" },
       { href: "/register?role=provider", label: "List a skill or business" },
@@ -274,7 +274,7 @@ export const STARTING_POINTS: readonly StartingPoint[] = [
     title: "Plan project team",
     prompt: "I need to understand the roles and checks involved in a project team.",
     heading: "I lead or assemble a project team",
-    body: "See the separate roles, accountability boundaries and evidence checks a complete project team needs. Uber Tradies does not assemble a team, allocate legal duties or authorise work.",
+    body: "See the separate roles, accountability boundaries and evidence checks a complete project team needs. Ubertradies does not assemble a team, allocate legal duties or authorise work.",
     links: [
       { href: "/readiness#project-teams", label: "Explore project teams" },
       { href: "/jobs/new", label: "Post a project request" },
@@ -332,7 +332,7 @@ export const ROLE_DISTINCTIONS = [
   },
   {
     title: "Clients and homeowners",
-    body: "Homeowners and other clients can post a request, compare quotes and contract directly with a provider. Uber Tradies is not a party to that work contract.",
+    body: "Homeowners and other clients can post a request, compare quotes and contract directly with a provider. Ubertradies is not a party to that work contract.",
   },
   {
     title: "Employers",
@@ -340,7 +340,7 @@ export const ROLE_DISTINCTIONS = [
   },
   {
     title: "Applicants",
-    body: "People seeking work, training or supervised entry can browse listings and official pathways. Uber Tradies does not run a public résumé directory and does not guarantee work.",
+    body: "People seeking work, training or supervised entry can browse listings and official pathways. Ubertradies does not run a public résumé directory and does not guarantee work.",
   },
   {
     title: "Government buyers",
@@ -474,4 +474,4 @@ export const JURISDICTION_CAVEAT =
   "Australian official starting points are listed for convenience. Users outside Australia should check the equivalent local regulator, register, training authority, workplace agency and consumer body for the job location. These links are not endorsements, applications, referrals or eligibility decisions.";
 
 export const PLATFORM_LIMITS =
-  "Uber Tradies does not automatically verify licences or credentials, does not employ people, and does not guarantee work. Providers self-declare credentials. Clients, employers, educators and government buyers must independently verify licences, registrations, insurance and local regulatory compliance before engaging.";
+  "Ubertradies does not automatically verify licences or credentials, does not employ people, and does not guarantee work. Providers self-declare credentials. Clients, employers, educators and government buyers must independently verify licences, registrations, insurance and local regulatory compliance before engaging.";

@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!tradie) {
     return pageMetadata({
       title: "Provider not found",
-      description: "That Uber Tradies listing is not available.",
+      description: "That Ubertradies listing is not available.",
       path: `/tradies/${id}`,
       index: false,
     });
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return pageMetadata({
     title: safeName,
     description: truncateDescription(
-      `${safeName} offers ${trades || "lawful work"} in ${regions || "listed markets"} on Uber Tradies. ${tradie.bio}`,
+      `${safeName} offers ${trades || "lawful work"} in ${regions || "listed markets"} on Ubertradies. ${tradie.bio}`,
     ),
     path: tradiePublicPath(tradie.id, safeName),
   });
@@ -234,8 +234,8 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
           <ShareUberTradies
             compact
             url={`https://ubertradies.site/tradies/${tradie.id}`}
-            text={`${tradie.business_name} on Uber Tradies`}
-            subject={`${tradie.business_name} on Uber Tradies`}
+            text={`${tradie.business_name} on Ubertradies`}
+            subject={`${tradie.business_name} on Ubertradies`}
           />
         </div>
         <ReportAccountForm tradieId={tradie.id} />

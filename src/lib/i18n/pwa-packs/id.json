@@ -1,10 +1,10 @@
 {
-  "installAppTitle": "Pasang Uber Tradies",
+  "installAppTitle": "Pasang Ubertradies",
   "installAppIosHint": "Ketuk Bagikan, lalu Tambahkan ke Layar Utama.",
   "installAppAndroidHint": "Pasang situs ini sebagai aplikasi agar lebih cepat dibuka di perangkat ini.",
   "installAppDismiss": "Nanti saja",
   "offlineTitle": "Anda sedang luring",
-  "offlineLead": "Uber Tradies memerlukan internet untuk daftar langsung, masuk, dan pembayaran. Sambungkan lagi, lalu coba lagi.",
+  "offlineLead": "Ubertradies memerlukan internet untuk daftar langsung, masuk, dan pembayaran. Sambungkan lagi, lalu coba lagi.",
   "offlineRetry": "Coba lagi",
   "offlineHome": "Kembali ke beranda"
 }

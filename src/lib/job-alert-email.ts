@@ -88,7 +88,7 @@ export function jobAlertEmailCopy(input: JobAlertEmailInput): JobAlertEmailCopy 
 
   const subject = `New job: ${title}${place ? ` in ${place}` : ""}`;
   const text = [
-    "A matching job was posted on Uber Tradies.",
+    "A matching job was posted on Ubertradies.",
     `Customer: ${firstName}`,
     place ? `Where: ${place}` : "",
     `What they need: ${title}`,
@@ -108,7 +108,7 @@ export function jobAlertEmailCopy(input: JobAlertEmailInput): JobAlertEmailCopy 
   const html = `<!doctype html>
 <html>
   <body style="font-family:Arial,sans-serif;line-height:1.5;color:#1b1b1b;">
-    <p>A matching job was posted on Uber Tradies.</p>
+    <p>A matching job was posted on Ubertradies.</p>
     <p><strong>Customer:</strong> ${escapeHtml(firstName)}</p>
     ${place ? `<p><strong>Where:</strong> ${escapeHtml(place)}</p>` : ""}
     <p><strong>What they need:</strong> ${escapeHtml(title)}</p>

@@ -1,10 +1,10 @@
 {
-  "installAppTitle": "Installer Uber Tradies",
+  "installAppTitle": "Installer Ubertradies",
   "installAppIosHint": "Touchez Partager, puis Sur l’écran d’accueil.",
   "installAppAndroidHint": "Installez ce site comme application pour un accès plus rapide sur cet appareil.",
   "installAppDismiss": "Pas maintenant",
   "offlineTitle": "Vous êtes hors ligne",
-  "offlineLead": "Uber Tradies a besoin d’Internet pour les annonces en direct, la connexion et les paiements. Reconnectez-vous, puis réessayez.",
+  "offlineLead": "Ubertradies a besoin d’Internet pour les annonces en direct, la connexion et les paiements. Reconnectez-vous, puis réessayez.",
   "offlineRetry": "Réessayer",
   "offlineHome": "Retour à l’accueil"
 }

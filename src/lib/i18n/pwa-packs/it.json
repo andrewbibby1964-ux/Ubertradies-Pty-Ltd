@@ -1,10 +1,10 @@
 {
-  "installAppTitle": "Installa Uber Tradies",
+  "installAppTitle": "Installa Ubertradies",
   "installAppIosHint": "Tocca Condividi, poi Aggiungi alla schermata Home.",
   "installAppAndroidHint": "Installa questo sito come app per un accesso più rapido su questo dispositivo.",
   "installAppDismiss": "Non ora",
   "offlineTitle": "Sei offline",
-  "offlineLead": "Uber Tradies richiede una connessione Internet per gli annunci in tempo reale, l’accesso e i pagamenti. Riconnettiti e riprova.",
+  "offlineLead": "Ubertradies richiede una connessione Internet per gli annunci in tempo reale, l’accesso e i pagamenti. Riconnettiti e riprova.",
   "offlineRetry": "Riprova",
   "offlineHome": "Torna alla home"
 }

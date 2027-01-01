@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Legal identification",
   description:
-    "How Uber Tradies legally identifies the operator, listed businesses, and self-declared credentials on the marketplace.",
+    "How Ubertradies legally identifies the operator, listed businesses, and self-declared credentials on the marketplace.",
   path: "/legal-identification",
 });
 

@@ -12,26 +12,26 @@ import { pageMetadata } from "@/lib/seo";
 const notices = [
   {
     title: "Short public notice",
-    body: "Uber Tradies is the local and international marketplace for trades, labour, training and professional services, live at https://ubertradies.site. Local work is listed in every city and region, and international or cross-border jobs can be posted from any country. Anyone in any country can post a job or service request, and providers in any other country can view and quote. People offering lawful labour, skills, trades, training, or professional services can register and list their details. Operated by UBERTRADIES PTY LTD.",
+    body: "Ubertradies is the local and international marketplace for trades, labour, training and professional services, live at https://ubertradies.site. Local work is listed in every city and region, and international or cross-border jobs can be posted from any country. Anyone in any country can post a job or service request, and providers in any other country can view and quote. People offering lawful labour, skills, trades, training, or professional services can register and list their details. Operated by UBERTRADIES PTY LTD.",
   },
   {
     title: "For people looking for work",
-    body: "If you have a lawful skill, trade, profession, or business, list it on Uber Tradies: https://ubertradies.site/register?role=provider. Nurses, doctors, engineers, brokers, lenders, NDIS providers, trainers, teachers, tradespeople, and other providers can publish their details.",
+    body: "If you have a lawful skill, trade, profession, or business, list it on Ubertradies: https://ubertradies.site/register?role=provider. Nurses, doctors, engineers, brokers, lenders, NDIS providers, trainers, teachers, tradespeople, and other providers can publish their details.",
   },
   {
     title: "For customers and businesses",
-    body: "Need lawful work done? Post a job on Uber Tradies and compare provider quotes: https://ubertradies.site/jobs/new. Browse listings at https://ubertradies.site/tradies.",
+    body: "Need lawful work done? Post a job on Ubertradies and compare provider quotes: https://ubertradies.site/jobs/new. Browse listings at https://ubertradies.site/tradies.",
   },
   {
     title: "For free directories and community boards",
-    body: "Uber Tradies — local and international marketplace for trades, labour, training and professional services. Local work in every city and region, plus international and cross-border jobs worldwide. Public site: https://ubertradies.site. Categories: https://ubertradies.site/categories. Markets: https://ubertradies.site/markets.",
+    body: "Ubertradies — local and international marketplace for trades, labour, training and professional services. Local work in every city and region, plus international and cross-border jobs worldwide. Public site: https://ubertradies.site. Categories: https://ubertradies.site/categories. Markets: https://ubertradies.site/markets.",
   },
 ];
 
 export const metadata = pageMetadata({
-  title: "Advertise Uber Tradies",
+  title: "Advertise Ubertradies",
   description:
-    "Public notices for listing Uber Tradies on free directories, community boards, and business networks. Operated by UBERTRADIES PTY LTD.",
+    "Public notices for listing Ubertradies on free directories, community boards, and business networks. Operated by UBERTRADIES PTY LTD.",
   path: "/advertise",
 });
 
@@ -91,7 +91,7 @@ export default function AdvertisePage() {
           the lead scales down by 1 credit per day until it is free. Each job lead can be
           accepted by up to 3 businesses unless the client asks for more. Professional listings and other non-trade
           providers use a directory model, where clients find the listing and send an enquiry. {WORLDWIDE_LISTING_MODELS_NOTICE}{" "}
-          Uber Tradies does not take a commission on the job.
+          Ubertradies does not take a commission on the job.
         </p>
         <Link href="/payments" className="btn btn-primary mt-4">
           <T k="advertiseOrBuy" />

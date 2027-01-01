@@ -48,7 +48,7 @@ export function customerDeliveryCopy(input: {
   ]
     .filter(Boolean)
     .join("\n");
-  const sms = [`Uber Tradies: ${heading}`, input.job.title, place, link].filter(Boolean).join(" · ");
+  const sms = [`Ubertradies: ${heading}`, input.job.title, place, link].filter(Boolean).join(" · ");
   return { subject, text, sms };
 }
 
