@@ -3,6 +3,7 @@ import { cookies, headers } from "next/headers";
 import bcrypt from "bcryptjs";
 import { getIdentity, type IdentityRequest } from "../../cursor/identity";
 import { sql, sqlOne } from "./db";
+import { insertSession } from "./session-store";
 import type { Role } from "./constants";
 import type { User } from "./types";
 
@@ -80,16 +81,23 @@ function sessionCookieSecure(): boolean {
   return process.env.NODE_ENV === "production" || vercelHost();
 }
 
-export async function createSession(userId: string, source?: IdentityRequest): Promise<string> {
+/** Pass the password hash that was just checked, so a password reset in between refuses this sign-in. */
+export async function createSession(
+  userId: string,
+  source?: IdentityRequest,
+  checkedPasswordHash?: string,
+): Promise<string> {
   const viewer = await resolveSessionViewer(source);
   const id = randomBytes(32).toString("hex");
   const expires = new Date(Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000);
-  await sql("insert into sessions (id, user_id, expires_at, identity_sub) values ($1, $2, $3, $4)", [
+  const created = await insertSession(sql, {
     id,
     userId,
-    expires.toISOString(),
-    viewer?.sub ?? null,
-  ]);
+    expiresAt: expires.toISOString(),
+    identitySub: viewer?.sub ?? null,
+    checkedPasswordHash,
+  });
+  if (!created) throw new AuthError("Email or password is incorrect.", 401);
   const jar = await cookies();
   jar.set(COOKIE, id, {
     httpOnly: true,
