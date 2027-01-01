@@ -44,7 +44,10 @@ describe("Before and after job photos", () => {
     assert.equal(sanitizedLong.includes("alice@"), false);
     const started = Date.now();
     sanitizeWorkCaption(`${"1 ".repeat(1800)}end`);
+    sanitizeWorkCaption(`${"<".repeat(20000)}script`);
+    sanitizeWorkCaption(`${"a@".repeat(8000)}.com`);
     assert.equal(Date.now() - started < 250, true);
+    assert.equal(sanitizeWorkCaption(`${"Kitchen retile ".repeat(40)}12 Smith Street`).includes("Smith"), false);
   });
 
   it("re-encodes uploads so EXIF and GPS markers are stripped", async () => {
