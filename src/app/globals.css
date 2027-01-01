@@ -1335,6 +1335,49 @@ html[dir="rtl"] .home-photo-directional { transform: scaleX(-1); }
     linear-gradient(180deg, rgba(18, 33, 28, 0.03), transparent 28%),
     var(--sand);
 }
+.home-rolling-slideshow.is-top {
+  padding-block: 0.7rem 0.55rem;
+  background: var(--sand);
+}
+.home-rolling-find-title {
+  margin: 0;
+  color: var(--forest-deep);
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: clamp(1.55rem, 6vw, 2.35rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.home-rolling-slideshow.is-top .home-rolling-heading {
+  align-items: center;
+  margin-bottom: 0.55rem;
+  gap: 0.55rem;
+}
+.home-rolling-slideshow.is-top .home-rolling-card {
+  width: min(42vw, 168px);
+  border-radius: 0.85rem;
+}
+.home-rolling-slideshow.is-top .home-rolling-card-image {
+  position: relative;
+  aspect-ratio: auto;
+  height: 148px;
+}
+.home-rolling-slideshow.is-top .home-rolling-card-caption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 1.4rem 0.55rem 0.45rem;
+  background: linear-gradient(180deg, transparent, rgba(18, 33, 28, 0.82));
+  color: #fffdf9;
+  font-size: 0.82rem;
+  line-height: 1.2;
+}
+.home-rolling-slideshow.is-top .home-rolling-card {
+  position: relative;
+}
+.home-rolling-slideshow.is-top .home-rolling-track {
+  gap: 0.65rem;
+  padding-block: 0.1rem 0.2rem;
+}
 .home-rolling-heading {
   display: flex;
   flex-wrap: wrap;
@@ -1421,12 +1464,32 @@ html[dir="rtl"] .home-photo-directional { transform: scaleX(-1); }
 .home-rolling-card:hover .home-rolling-card-caption { text-decoration: underline; }
 .home-rolling-slideshow :focus-visible { outline-color: var(--forest-deep); }
 
+@media (max-width: 639px) {
+  .home-rolling-slideshow.is-top .home-rolling-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .home-rolling-slideshow.is-top .home-photo-control {
+    width: 2.35rem;
+    height: 2.35rem;
+  }
+}
+
 @media (min-width: 640px) {
   .home-rolling-card { width: 240px; }
+  .home-rolling-slideshow.is-top .home-rolling-card { width: 188px; }
+  .home-rolling-slideshow.is-top .home-rolling-card-image { height: 156px; }
 }
 
 @media (min-width: 1024px) {
   .home-rolling-card { width: 280px; }
+  .home-rolling-slideshow.is-top {
+    padding-block: 0.9rem 0.7rem;
+  }
+  .home-rolling-slideshow.is-top .home-rolling-card { width: 220px; }
+  .home-rolling-slideshow.is-top .home-rolling-card-image { height: 168px; }
+  .home-rolling-slideshow.is-top .home-rolling-card-caption { font-size: 0.92rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

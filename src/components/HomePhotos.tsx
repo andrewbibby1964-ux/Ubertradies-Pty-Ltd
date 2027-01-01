@@ -9,11 +9,12 @@ import { tradeName } from "@/lib/constants";
 import {
   HOME_SLIDE_GROUPS,
   HOME_SLIDES,
+  orderedHomeSlides,
   type HomeSlide,
   type HomeSlideFilter,
 } from "@/lib/home-slideshow";
 import { TRADE_BLURB_KEYS, TRADE_KEYS } from "@/lib/i18n/catalog";
-import { HOME_PHOTO_COPY, HOME_SLIDE_LABELS } from "@/lib/i18n/home-photos";
+import { HOME_FIND_HEADING, HOME_PHOTO_COPY, HOME_SLIDE_EXTRA_LABELS, HOME_SLIDE_LABELS } from "@/lib/i18n/home-photos";
 
 type Photo = {
   file: string;
@@ -258,6 +259,9 @@ function useSlideCopy() {
       const key = TRADE_KEYS[slide.trade];
       return key ? t(key) : tradeName(slide.trade);
     }
+    if (slide.labelKey === "gardener" || slide.labelKey === "lawnMowing") {
+      return HOME_SLIDE_EXTRA_LABELS[locale][slide.labelKey];
+    }
     if (slide.labelKey) return HOME_SLIDE_LABELS[locale][slide.labelKey];
     return slide.id;
   };
@@ -297,7 +301,7 @@ function filterLabel(filter: HomeSlideFilter, copy: (typeof HOME_PHOTO_COPY)["en
   }
 }
 
-export function HomeRollingSlideshow() {
+export function HomeRollingSlideshow({ placement = "section" }: { placement?: "top" | "section" }) {
   const { locale, dir, t } = useI18n();
   const copy = HOME_PHOTO_COPY[locale];
   const caption = useSlideCopy();
@@ -316,8 +320,10 @@ export function HomeRollingSlideshow() {
   const [visible, setVisible] = useState(true);
   const [pageVisible, setPageVisible] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const isTop = placement === "top";
+  const catalog = isTop ? orderedHomeSlides() : HOME_SLIDES;
 
-  const slides = filter === "all" ? HOME_SLIDES : HOME_SLIDES.filter((slide) => slide.group === filter);
+  const slides = filter === "all" ? catalog : catalog.filter((slide) => slide.group === filter);
   const loopSlides = !reducedMotion && slides.length > 1 ? [...slides, ...slides] : slides;
   const rolling = playing && !hovered && !focused && visible && pageVisible && !reducedMotion && slides.length > 1;
 
@@ -405,10 +411,13 @@ export function HomeRollingSlideshow() {
   return (
     <section
       ref={root}
-      className="home-rolling-slideshow"
+      className={`home-rolling-slideshow${isTop ? " is-top" : ""}`}
       aria-labelledby="home-rolling-slideshow-title"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
+      onPointerDown={() => setHovered(true)}
+      onPointerUp={() => setHovered(false)}
+      onPointerCancel={() => setHovered(false)}
       onFocus={(event) => {
         if (event.target.matches(":focus-visible")) setFocused(true);
       }}
@@ -425,11 +434,15 @@ export function HomeRollingSlideshow() {
     >
       <div className="shell home-rolling-heading">
         <div>
-          <h2 id="home-rolling-slideshow-title" className="text-3xl">
-            {copy.rolling}
+          <h2 id="home-rolling-slideshow-title" className={isTop ? "home-rolling-find-title" : "text-3xl"}>
+            {isTop ? HOME_FIND_HEADING[locale] : copy.rolling}
           </h2>
-          <p className="muted mt-1 text-sm">{copy.rollingLead}</p>
-          <p className="muted mt-1 text-sm">{copy.illustrative}</p>
+          {isTop ? null : (
+            <>
+              <p className="muted mt-1 text-sm">{copy.rollingLead}</p>
+              <p className="muted mt-1 text-sm">{copy.illustrative}</p>
+            </>
+          )}
         </div>
         <div className="home-rolling-controls">
           <button type="button" className="home-photo-control" aria-label={copy.previous} title={copy.previous} onClick={() => nudge(-1)}>
@@ -456,25 +469,29 @@ export function HomeRollingSlideshow() {
               <path d="M9 6l6 6-6 6" />
             </svg>
           </button>
-          <Link href="/categories" className="btn btn-ghost">
-            {t("fullDirectory")}
-          </Link>
+          {isTop ? null : (
+            <Link href="/categories" className="btn btn-ghost">
+              {t("fullDirectory")}
+            </Link>
+          )}
         </div>
       </div>
-      <div className="shell home-rolling-filters" role="tablist" aria-label={copy.rollingCarousel}>
-        {(["all", ...HOME_SLIDE_GROUPS] as const).map((item) => (
-          <button
-            key={item}
-            type="button"
-            role="tab"
-            className={`home-rolling-filter${filter === item ? " is-active" : ""}`}
-            aria-selected={filter === item}
-            onClick={() => setFilter(item)}
-          >
-            {filterLabel(item, copy)}
-          </button>
-        ))}
-      </div>
+      {isTop ? null : (
+        <div className="shell home-rolling-filters" role="tablist" aria-label={copy.rollingCarousel}>
+          {(["all", ...HOME_SLIDE_GROUPS] as const).map((item) => (
+            <button
+              key={item}
+              type="button"
+              role="tab"
+              className={`home-rolling-filter${filter === item ? " is-active" : ""}`}
+              aria-selected={filter === item}
+              onClick={() => setFilter(item)}
+            >
+              {filterLabel(item, copy)}
+            </button>
+          ))}
+        </div>
+      )}
       <div
         ref={viewport}
         className={`home-rolling-viewport${reducedMotion ? " is-static" : ""}`}
@@ -512,7 +529,7 @@ export function HomeRollingSlideshow() {
         <div ref={track} className="home-rolling-track">
           {loopSlides.map((slide, index) => {
             const duplicate = index >= slides.length;
-            const eager = index < 6;
+            const eager = index < (isTop ? 4 : 6);
             return (
               <Link
                 key={`${slide.id}-${duplicate ? "loop" : "main"}`}
@@ -527,8 +544,9 @@ export function HomeRollingSlideshow() {
                     alt={duplicate ? "" : alt(slide)}
                     width={1152}
                     height={864}
-                    sizes="(min-width: 1024px) 280px, (min-width: 640px) 240px, 78vw"
-                    loading={eager ? "eager" : "lazy"}
+                    sizes={isTop ? "(min-width: 1024px) 220px, (min-width: 640px) 188px, 42vw" : "(min-width: 1024px) 280px, (min-width: 640px) 240px, 78vw"}
+                    priority={isTop && index === 0}
+                    loading={isTop && index === 0 ? undefined : eager ? "eager" : "lazy"}
                     className="home-rolling-card-photo"
                   />
                 </span>
