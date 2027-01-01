@@ -4,11 +4,16 @@ import type { MessageKey } from "@/lib/i18n/dictionaries";
 
 export function UponPledgeNotice({ k }: { k: MessageKey }) {
   return (
-    <p className="notice mt-4 leading-7">
-      <T k={k} />{" "}
-      <Link href="/upon">
-        <T k="uponReadMore" />
-      </Link>
-    </p>
+    <div className="notice mt-4 leading-7">
+      <p>
+        <T k={k} />{" "}
+        <Link href="/upon">
+          <T k="uponReadMore" />
+        </Link>
+      </p>
+      <p className="mt-2 font-semibold">
+        <T k="uponFounderStatement" />
+      </p>
+    </div>
   );
 }

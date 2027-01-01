@@ -75,7 +75,7 @@ export const benchmarksEn = {
   benchmarksOperatorNote:
     "This benchmark hub is published by {entity}, ABN {abn}, ACN {acn}. Administration: +61 420 112 731. Rates stay in Australian dollars (AUD).",
   benchmarksUponNote:
-    "10% of all proceeds go to UPON (United People of Nations, unaffiliated with the United Nations).",
+    "10% of all proceeds go to UPON (United People of Nations, unaffiliated with the United Nations). UPON (United People of Nations) is an independent initiative of Ubertradies founder Andrew Bibby. It has no connection with the United Nations.",
   benchmarksTradeElectrician: "Electrician",
   benchmarksTradePlumber: "Plumber",
   benchmarksTradeCarpenter: "Carpenter",

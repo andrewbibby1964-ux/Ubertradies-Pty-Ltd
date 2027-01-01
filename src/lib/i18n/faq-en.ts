@@ -60,7 +60,7 @@ export const faqEn = {
     "ubertradies.site is operated by UBERTRADIES PTY LTD, ABN 72 702 459 256, ACN 702 459 256. Platform fees and credit packs are paid to UBERTRADIES PTY LTD. Ubertradies is a marketplace. It does not perform the work, employ providers, or become a party to the job contract.",
   faqUponQ: "What is UPON (United People of Nations)?",
   faqUponA:
-    "10% of all proceeds from Ubertradies go to UPON (United People of Nations). UPON is a separate charity in formation and is not yet registered. UPON is completely unaffiliated with the United Nations in any way, shape, or form. The aim is to help people become self-sustainable in the same region where funds are raised. Details are on /upon.",
+    "10% of all proceeds from Ubertradies go to UPON (United People of Nations). UPON is a separate charity in formation and is not yet registered. UPON (United People of Nations) is an independent initiative of Ubertradies founder Andrew Bibby. It has no connection with the United Nations. UPON is completely unaffiliated with the United Nations in any way, shape, or form. The aim is to help people become self-sustainable in the same region where funds are raised. Details are on /upon.",
   faqContactQ: "How do I contact Ubertradies?",
   faqContactA:
     "Call Administration on +61 420 112 731. Official email addresses are enquiries@ubertradies.org, help@ubertradies.org, support@ubertradies.org, admin@ubertradies.org, operations@ubertradies.org, and andybibby@ubertradies.org.",

@@ -39,6 +39,8 @@ export const uponEn = {
   uponTrustNote:
     "Trust includes a public proceeds pledge: 10% of all proceeds from Ubertradies go to UPON (United People of Nations). UPON is in formation / being established, is not yet a registered charity, and is completely unaffiliated with the United Nations in any way, shape, or form.",
   uponReadMore: "Read the UPON commitment",
+  uponFounderStatement:
+    "UPON (United People of Nations) is an independent initiative of Ubertradies founder Andrew Bibby. It has no connection with the United Nations.",
 } as const;
 
 export type UponMessageKey = keyof typeof uponEn;

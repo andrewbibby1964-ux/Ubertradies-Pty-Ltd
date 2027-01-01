@@ -53,6 +53,7 @@ export function SiteFooter() {
             {t("uponFooterPledge")}{" "}
             <Link href="/upon">{t("uponReadMore")}</Link>
           </p>
+          <p className="mt-2 text-sm leading-6 font-semibold">{t("uponFounderStatement")}</p>
         </div>
         <nav className="footer-nav text-sm grid gap-2" aria-label="Footer">
           <Link href="/tradies">{t("navFindProviders")}</Link>
