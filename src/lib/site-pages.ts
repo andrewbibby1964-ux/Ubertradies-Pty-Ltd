@@ -11,6 +11,11 @@ import {
   MONTHLY_PLANS,
   MONTHLY_PLANS_OPEN_FOR_NEW_PURCHASE,
 } from "./subscription-plans";
+import {
+  WHAT_IS_UBERTRADIES_BODY,
+  WHAT_IS_UBERTRADIES_DEFINITION,
+  WHAT_IS_UBERTRADIES_TITLE,
+} from "./seo";
 import { isTradiePricingFaqId } from "./tradie-access";
 
 export const SITE_PAGE_IDS = [
@@ -29,6 +34,7 @@ export const SITE_PAGE_IDS = [
   "terms",
   "contact",
   "upon",
+  "what-is-ubertradies",
 ] as const;
 
 export type SitePageId = (typeof SITE_PAGE_IDS)[number];
@@ -62,6 +68,7 @@ const PAGE_PATHS: Record<SitePageId, string> = {
   terms: "/terms",
   contact: "/contact",
   upon: "/upon",
+  "what-is-ubertradies": "/what-is-ubertradies",
 };
 
 const PAGE_TITLES: Record<SitePageId, string> = {
@@ -80,6 +87,7 @@ const PAGE_TITLES: Record<SitePageId, string> = {
   terms: "Platform Services Agreement",
   contact: "Contact",
   upon: "UPON",
+  "what-is-ubertradies": WHAT_IS_UBERTRADIES_TITLE,
 };
 
 function aud(amount: number): string {
@@ -266,11 +274,14 @@ function pageText(id: SitePageId): string {
       return [
         en.uponPageLead,
         en.uponPledgeBody,
+        en.uponFounderStatement,
         en.uponIndependenceBody,
         en.uponStatusBody,
         en.uponLocalBody,
         en.uponMissionBody,
       ].join("\n");
+    case "what-is-ubertradies":
+      return [WHAT_IS_UBERTRADIES_TITLE, WHAT_IS_UBERTRADIES_DEFINITION, ...WHAT_IS_UBERTRADIES_BODY].join("\n");
     default: {
       const exhaustive: never = id;
       return exhaustive;
