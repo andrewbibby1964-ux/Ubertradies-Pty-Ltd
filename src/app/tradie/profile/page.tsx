@@ -532,29 +532,29 @@ export default function TradieProfilePage() {
 function CredentialFields({ profile, trades }: { profile: TradieProfile | null; trades: string[] }) {
   const requirements = credentialsForTrades(trades);
   const needed = new Set(requirements.map((item) => item.field));
-  const showTradeLicence = true;
-  const showProfessionalRegistration = needed.has("professionalRegistration");
-  const showLicence = true;
-  const showPublicLiability = true;
-  const showHbcf = true;
-  const showQualification = true;
-  const showMedical = true;
-  const showMedicare = true;
-  const showNdis = true;
-  const showWwcc = true;
-  const showPolice = true;
-  const showIndemnity = true;
-  const showWhiteCard = true;
-  const showArc = true;
-  const showPractising = true;
-  const showTpb = true;
-  const showAfsl = true;
-  const showCredit = true;
-  const showRto = true;
-  const showTrainerCredential = true;
-  const showTrainingScope = true;
-  const showFood = true;
-  const showWorkersComp = true;
+  // Only the details the chosen trades need are shown. Hidden inputs keep anything saved earlier.
+  const showTradeLicence = needed.has("licence");
+  const showLicence = showTradeLicence || needed.has("professionalRegistration");
+  const showPublicLiability = needed.has("publicLiability");
+  const showHbcf = needed.has("hbcf");
+  const showQualification = needed.has("qualification");
+  const showMedical = needed.has("medicalRegistration");
+  const showMedicare = needed.has("medicareProvider");
+  const showNdis = needed.has("ndisScreening");
+  const showWwcc = needed.has("wwcc");
+  const showPolice = needed.has("policeCheck");
+  const showIndemnity = needed.has("professionalIndemnity");
+  const showWhiteCard = needed.has("whiteCard");
+  const showArc = needed.has("arcLicence");
+  const showPractising = needed.has("practisingCertificate");
+  const showTpb = needed.has("tpbRegistration");
+  const showAfsl = needed.has("afsl");
+  const showCredit = needed.has("creditLicence");
+  const showRto = needed.has("rtoNumber");
+  const showTrainerCredential = needed.has("trainerCredential");
+  const showTrainingScope = needed.has("trainingScope");
+  const showFood = needed.has("foodRegistration");
+  const showWorkersComp = needed.has("workersComp");
 
   return (
     <section className="grid gap-4">
@@ -563,8 +563,8 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
         <p className="muted text-sm mt-2 leading-6">
           These details are listed so a client or operator can cross-check the official register. Uber Tradies records
           what you supply. It does not automatically verify a licence, registration, ABN, qualification, or insurance
-          policy. Provide every item in this section, or mark it N/A if it does not apply to this person, company, or
-          business.
+          policy. Only the details your chosen trades need are asked for. Provide each one, or mark it N/A if it does not
+          apply to this person, company, or business.
         </p>
       </div>
       {requirements.length > 0 ? (
@@ -572,7 +572,7 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
           {requirements.map((item) => (
             <li key={`${item.field}-${item.label}`}>
               <strong>{item.label}</strong>
-              {" — provide or mark N/A"}
+              {item.required ? " — provide or mark N/A" : " — add it if you have one"}
               <span className="muted"> · {item.note}</span>
             </li>
           ))}
@@ -584,47 +584,41 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
       </label>
       <NaToggle names={["abn"]} active={isNotApplicable(profile?.abn)} />
       {showLicence ? (
+        <>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="field">
             <span>
-              {showProfessionalRegistration && !showTradeLicence
+              {!showTradeLicence
                 ? "Licence, registration, or practising type"
                 : "Trade or building licence type"}
             </span>
             <input
               className="input"
               name="licenceType"
-              defaultValue={
-                showProfessionalRegistration && !showTradeLicence
-                  ? profile?.registration_profession || ""
-                  : profile?.licence_type || ""
-              }
+              defaultValue={profile?.licence_type || ""}
             />
           </label>
           <label className="field">
             <span>
-              {showProfessionalRegistration && !showTradeLicence
+              {!showTradeLicence
                 ? "Licence, registration, or practising number"
                 : "Trade or building licence number"}
             </span>
             <input
               className="input"
               name="licenceNumber"
-              defaultValue={
-                showProfessionalRegistration && !showTradeLicence
-                  ? profile?.registration_number || ""
-                  : profile?.licence_number || ""
-              }
+              defaultValue={profile?.licence_number || ""}
             />
           </label>
         </div>
+        <NaToggle names={["licenceType", "licenceNumber"]} active={isNotApplicable(profile?.licence_number)} />
+        </>
       ) : (
         <>
           <input type="hidden" name="licenceType" value={profile?.licence_type || ""} />
           <input type="hidden" name="licenceNumber" value={profile?.licence_number || ""} />
         </>
       )}
-      <NaToggle names={["licenceType", "licenceNumber"]} active={isNotApplicable(profile?.licence_number)} />
       {showPublicLiability ? (
         <fieldset className="grid gap-3">
           <legend className="label mb-2">Public and products liability</legend>

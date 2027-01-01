@@ -123,49 +123,44 @@ describe("Credential categories", () => {
     );
   });
 
-  it("requires every profile section to be filled or marked N/A", () => {
-    const missing = missingProfileDetails({ legalName: "Sample Builder" });
-    assert.ok(missing.includes("ABN or business registration"));
-    assert.ok(missing.includes("Website"));
-    assert.ok(missing.includes("White card number"));
-    assert.equal(
-      missingProfileDetails({
-        legalName: "Sample Builder",
-        abn: "N/A",
-        websiteUrl: "N/A",
-        licenceNumber: "N/A",
-        publicLiabilityInsurer: "N/A",
-        publicLiabilityPolicy: "N/A",
-        hbcfProvider: "N/A",
-        hbcfPolicy: "N/A",
-        registrationBody: "N/A",
-        registrationProfession: "N/A",
-        registrationNumber: "N/A",
-        medicareProviderNumber: "N/A",
-        qualificationName: "N/A",
-        qualificationInstitution: "N/A",
-        qualificationNumber: "N/A",
-        ndisScreeningNumber: "N/A",
-        wwccNumber: "N/A",
-        policeCheckReference: "N/A",
-        professionalIndemnityInsurer: "N/A",
-        professionalIndemnityPolicy: "N/A",
-        whiteCardNumber: "N/A",
-        arcLicenceNumber: "N/A",
-        practisingCertificateNumber: "N/A",
-        tpbRegistrationNumber: "N/A",
-        afslNumber: "N/A",
-        creditLicenceNumber: "N/A",
-        rtoNumber: "N/A",
-        trainerCredentialName: "N/A",
-        trainerCredentialNumber: "N/A",
-        trainingScope: "N/A",
-        foodRegistrationNumber: "N/A",
-        workersCompInsurer: "N/A",
-        workersCompPolicy: "N/A",
-      }).length,
-      0,
-    );
+  it("asks a tradie only for the details the trade needs", () => {
+    const missing = missingProfileDetails(["plumbing"], {});
+    assert.deepEqual(missing, [
+      "Legal name",
+      "ABN or business registration",
+      "Trade or building licence number",
+      "Public and products liability",
+      "White card number",
+      "Workers compensation insurer and policy number",
+      "Website",
+    ]);
+    const plumber = {
+      legalName: "Sample Plumber",
+      abn: "72 702 459 256",
+      licenceNumber: "123456C",
+      publicLiabilityInsurer: "Sample Insurer",
+      publicLiabilityPolicy: "PL-1",
+      whiteCardNumber: "WC-1",
+      workersCompInsurer: "N/A",
+      workersCompPolicy: "N/A",
+      websiteUrl: "N/A",
+    };
+    assert.deepEqual(missingProfileDetails(["plumbing"], plumber), []);
+    assert.deepEqual(missingProfileDetails(["plumbing"], { ...plumber, licenceNumber: "", publicLiabilityPolicy: "" }), [
+      "Trade or building licence number",
+      "Public and products liability",
+    ]);
+  });
+
+  it("keeps home building cover and health registration required where they apply", () => {
+    const builder = missingProfileDetails(["building"], {});
+    assert.ok(builder.includes("HBCF provider"));
+    assert.ok(builder.includes("HBCF policy number"));
+    const doctor = missingProfileDetails(["medicine"], {});
+    assert.ok(doctor.includes("Medical registration body and registration number"));
+    assert.ok(doctor.includes("Medicare provider number"));
+    assert.ok(doctor.includes("Professional indemnity insurer and policy number"));
+    assert.equal(doctor.includes("White card number"), false);
   });
 
   it("accepts N/A when a credential does not apply to the provider", () => {

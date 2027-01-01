@@ -284,15 +284,19 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
               <T k="medicareProviderNumber" />: {tradie.medicare_provider_number || <T k="notSupplied" />}
             </li>
           ) : null}
-          <li>
-            <T k="publicLiability" />: {tradie.public_liability_insurer || tradie.insurance_provider || <T k="notSupplied" />}
-            {tradie.public_liability_policy || tradie.insurance_policy
-              ? ` · ${tradie.public_liability_policy || tradie.insurance_policy}`
-              : ""}
-            {tradie.public_liability_expiry || tradie.insurance_expiry
-              ? ` · ${tradie.public_liability_expiry || tradie.insurance_expiry}`
-              : ""}
-          </li>
+          {requirements.some((item) => item.field === "publicLiability") ||
+          tradie.public_liability_insurer ||
+          tradie.insurance_provider ? (
+            <li>
+              <T k="publicLiability" />: {tradie.public_liability_insurer || tradie.insurance_provider || <T k="notSupplied" />}
+              {tradie.public_liability_policy || tradie.insurance_policy
+                ? ` · ${tradie.public_liability_policy || tradie.insurance_policy}`
+                : ""}
+              {tradie.public_liability_expiry || tradie.insurance_expiry
+                ? ` · ${tradie.public_liability_expiry || tradie.insurance_expiry}`
+                : ""}
+            </li>
+          ) : null}
           {requirements.some((item) => item.field === "hbcf") || tradie.hbcf_policy ? (
             <li>
               <T k="hbcfResidential" />: {tradie.hbcf_provider || <T k="notSupplied" />}

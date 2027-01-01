@@ -513,36 +513,16 @@ export type CredentialValues = {
   workersCompPolicy?: string | null;
 };
 
-export function missingProfileDetails(values: CredentialValues & { websiteUrl?: string | null }): string[] {
-  const missing: string[] = [];
-  const need = (label: string, ...fields: Array<string | null | undefined>) => {
-    if (fields.some((field) => !credentialProvided(field))) missing.push(label);
-  };
-  need("Legal name", values.legalName);
-  need("ABN or business registration", values.abn);
-  need("Website", values.websiteUrl);
-  need("Trade or building licence number", values.licenceNumber);
-  need("Public and products liability", values.publicLiabilityInsurer, values.publicLiabilityPolicy);
-  need("HBCF provider", values.hbcfProvider);
-  need("HBCF policy number", values.hbcfPolicy);
-  need("Medical registration", values.registrationBody, values.registrationProfession, values.registrationNumber);
-  need("Medicare provider number", values.medicareProviderNumber);
-  need("Qualification", values.qualificationName, values.qualificationInstitution, values.qualificationNumber);
-  need("NDIS Worker Screening Check number", values.ndisScreeningNumber);
-  need("Working With Children Check number", values.wwccNumber);
-  need("National Police Check reference", values.policeCheckReference);
-  need("Professional indemnity", values.professionalIndemnityInsurer, values.professionalIndemnityPolicy);
-  need("White card number", values.whiteCardNumber);
-  need("ARC refrigerant handling licence number", values.arcLicenceNumber);
-  need("Practising certificate number", values.practisingCertificateNumber);
-  need("Tax Practitioners Board registration number", values.tpbRegistrationNumber);
-  need("AFSL, authorised representative, or local insurance licence number", values.afslNumber);
-  need("Credit licence, credit representative, or local finance licence number", values.creditLicenceNumber);
-  need("RTO or training provider number", values.rtoNumber);
-  need("Trainer and assessor credential", values.trainerCredentialName, values.trainerCredentialNumber);
-  need("Training scope or units delivered", values.trainingScope);
-  need("Food business registration or notification number", values.foodRegistrationNumber);
-  need("Workers compensation", values.workersCompInsurer, values.workersCompPolicy);
+/** Details still needed before a listing goes live: a website, plus whatever the chosen trades require. */
+export function missingProfileDetails(
+  trades: readonly string[],
+  values: CredentialValues & { websiteUrl?: string | null },
+): string[] {
+  const missing = missingCredentialLabels(trades, values);
+  if (!credentialProvided(values.websiteUrl)) missing.push("Website");
+  if (trades.some((trade) => HBCF_TRADES.has(trade)) && !credentialProvided(values.hbcfPolicy)) {
+    missing.push("HBCF policy number");
+  }
   return missing;
 }
 
