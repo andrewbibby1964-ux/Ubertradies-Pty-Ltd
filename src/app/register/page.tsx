@@ -14,6 +14,7 @@ import { LeadDeliveryFields } from "@/components/LeadDeliveryFields";
 import type { LeadDeliveryChannel } from "@/lib/lead-delivery";
 import { resolveTradeSelection } from "@/lib/specialties";
 import { trackMarketplaceEvent } from "@/lib/analytics";
+import { authApiErrorMessage, readAuthApiResponse } from "@/lib/auth-response";
 
 function RegisterForm() {
   const router = useRouter();
@@ -53,47 +54,56 @@ function RegisterForm() {
       setError(t("privacyConsentRequired"));
       return;
     }
-    const res = await fetch("/api/auth/register", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        name: form.get("name"),
-        email: form.get("email"),
-        password: form.get("password"),
-        role: form.get("role"),
-        phone: form.get("phone"),
-        leadDeliveryChannel: form.get("leadDeliveryChannel") || deliveryChannel,
-        suburb: form.get("suburb"),
-        region: form.get("region"),
-        country: form.get("country"),
-        timezone: form.get("timezone"),
-        clientType: form.get("clientType") || (form.get("role") === "tradie" ? "provider" : "homeowner"),
-        referralCode,
-        privacyAccepted: true,
-      }),
-    });
-    const data = await res.json();
-    setBusy(false);
-    if (!res.ok) {
-      setError(data.code === "privacy_consent_required" ? t("privacyConsentRequired") : data.error || t("couldNotCreateAccount"));
-      return;
-    }
-    if (trade || specialtySlug) {
-      try {
-        sessionStorage.setItem(
-          PENDING_SPECIALTY_KEY,
-          JSON.stringify({ trade, specialty: specialtySlug }),
+    try {
+      const res = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          name: form.get("name"),
+          email: form.get("email"),
+          password: form.get("password"),
+          role: form.get("role"),
+          phone: form.get("phone"),
+          leadDeliveryChannel: form.get("leadDeliveryChannel") || deliveryChannel,
+          suburb: form.get("suburb"),
+          region: form.get("region"),
+          country: form.get("country"),
+          timezone: form.get("timezone"),
+          clientType: form.get("clientType") || (form.get("role") === "tradie" ? "provider" : "homeowner"),
+          referralCode,
+          privacyAccepted: true,
+        }),
+      });
+      const data = await readAuthApiResponse(res);
+      setBusy(false);
+      if (!res.ok || !data.user) {
+        setError(
+          data.code === "privacy_consent_required"
+            ? t("privacyConsentRequired")
+            : authApiErrorMessage(res, data, t("couldNotCreateAccount")),
         );
-      } catch {
-        // Ignore private-mode storage failures.
+        return;
       }
+      if (trade || specialtySlug) {
+        try {
+          sessionStorage.setItem(
+            PENDING_SPECIALTY_KEY,
+            JSON.stringify({ trade, specialty: specialtySlug }),
+          );
+        } catch {
+          // Ignore private-mode storage failures.
+        }
+      }
+      trackMarketplaceEvent(data.user.role === "tradie" ? "tradie_registration" : "customer_registration");
+      notifyAuthChanged();
+      const next = params.get("next");
+      const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
+      router.push(safeNext || (data.user.role === "tradie" ? "/tradie/setup" : "/dashboard"));
+      router.refresh();
+    } catch {
+      setBusy(false);
+      setError(t("couldNotCreateAccount"));
     }
-    trackMarketplaceEvent(data.user.role === "tradie" ? "tradie_registration" : "customer_registration");
-    notifyAuthChanged();
-    const next = params.get("next");
-    const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
-    router.push(safeNext || (data.user.role === "tradie" ? "/tradie/setup" : "/dashboard"));
-    router.refresh();
   }
 
   return (
