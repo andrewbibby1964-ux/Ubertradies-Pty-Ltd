@@ -211,7 +211,13 @@ export async function saveCustomerDeliveryChoice(input: {
 }): Promise<void> {
   await persistLeadDeliveryPreference({ userId: input.userId, channel: input.channel });
   if (input.phone) {
-    await sql(`update users set phone = $2 where id = $1`, [input.userId, input.phone]);
+    await sql(
+      `update users
+       set phone = $2,
+           phone_verified_at = case when phone is distinct from $2 then null else phone_verified_at end
+       where id = $1`,
+      [input.userId, input.phone],
+    );
   }
   if (input.jobId) {
     await sql(`update jobs set customer_delivery_channel = $2, updated_at = now() where id = $1`, [

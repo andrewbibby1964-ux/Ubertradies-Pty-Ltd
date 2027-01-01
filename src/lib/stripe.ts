@@ -112,7 +112,17 @@ export type StripeSubscription = {
   current_period_start?: number;
   current_period_end?: number;
   metadata?: Record<string, string>;
-  items?: { data?: Array<{ price?: { id?: string; unit_amount?: number | null } | null }> };
+  items?: {
+    data?: Array<{
+      price?: {
+        id?: string;
+        unit_amount?: number | null;
+        currency?: string | null;
+        metadata?: Record<string, string>;
+        product?: string | { id?: string; metadata?: Record<string, string> } | null;
+      } | null;
+    }>;
+  };
   latest_invoice?: string | { id?: string } | null;
 };
 
@@ -273,7 +283,9 @@ export async function retrieveSubscription(subscriptionId: string): Promise<Stri
   if (!/^sub_[A-Za-z0-9]+$/.test(subscriptionId)) {
     throw new Error("Invalid subscription.");
   }
-  return stripeRequest<StripeSubscription>(`/subscriptions/${subscriptionId}?expand[]=items.data.price`);
+  return stripeRequest<StripeSubscription>(
+    `/subscriptions/${subscriptionId}?expand[]=items.data.price&expand[]=items.data.price.product`,
+  );
 }
 
 export async function cancelStripeSubscription(subscriptionId: string): Promise<void> {
@@ -347,6 +359,7 @@ export async function createSubscriptionCheckoutSession(input: {
       "line_items[0][price_data][product_data][name]",
       `Uber Tradies ${input.planName} monthly plan`.slice(0, 120),
     );
+    body.set("line_items[0][price_data][product_data][metadata][plan_id]", input.planId);
   }
   body.set("integration_identifier", `ubertradies_subs_${randomLetters(8)}`);
   return stripeRequest<StripeSession>("/checkout/sessions", body, `subs-${input.userId}-${input.planId}-${Date.now()}`);

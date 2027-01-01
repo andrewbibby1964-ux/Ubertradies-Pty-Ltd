@@ -75,6 +75,7 @@ export async function dispatchReviewReminders(now: Date = new Date()): Promise<{
      from jobs j
      join users u on u.id = j.customer_id
      where j.status = 'Completed'
+       and (j.completion_confirmed_at is not null or j.completion_auto_at is not null)
        and j.booked_quote_id is not null
        and j.is_sample = false
        and u.is_demo = false
@@ -94,6 +95,7 @@ export async function dispatchReviewReminders(now: Date = new Date()): Promise<{
      join users tu on tu.id = p.user_id
      join users cu on cu.id = j.customer_id
      where j.status = 'Completed'
+       and (j.completion_confirmed_at is not null or j.completion_auto_at is not null)
        and j.is_sample = false
        and tu.is_demo = false
        and cu.is_demo = false

@@ -85,6 +85,14 @@ describe("Security review regressions", () => {
     assert.match(jobStatusApi, /The customer must confirm that this job is complete/);
     assert.match(jobStatusApi, /confirm this job is complete/);
     assert.match(
+      readFileSync(new URL("./review-store.ts", import.meta.url), "utf8"),
+      /completion_confirmed_at is not null or j.completion_auto_at is not null/,
+    );
+    assert.match(
+      readFileSync(new URL("../components/TrustBadges.tsx", import.meta.url), "utf8"),
+      /state.abnFormatChecked && state.operatorReviewed \? t\("badgeAbnChecked"\)/,
+    );
+    assert.match(
       readFileSync(new URL("./job-completion.ts", import.meta.url), "utf8"),
       /completion_requested_by = coalesce\(completion_requested_by, \$2\),\s+updated_at = now\(\)/,
     );

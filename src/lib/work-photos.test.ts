@@ -83,6 +83,8 @@ describe("Before and after job photos", () => {
     assert.match(queries, /u\.is_demo = false/);
     assert.match(store, /u\.is_demo = false/);
     assert.match(store, /moderation_status = 'approved'/);
+    assert.match(store, /sanitizeWorkCaption/);
+    assert.match(queries, /sanitizeWorkCaption/);
     assert.match(photoFile, /listing_status !== "active"/);
     assert.match(ownerPhotoFile, /detectPhotoType\(bytes\)/);
     assert.match(ownerPhotoFile, /"content-type": contentType/);
