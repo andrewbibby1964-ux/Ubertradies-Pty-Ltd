@@ -12,6 +12,7 @@ import {
   summarizeLeadDelivery,
   validateLeadDeliveryChoice,
 } from "@/lib/lead-delivery";
+import { assertJobAcceptsQuote, JobConflictError, quoteLimitMessage } from "@/lib/job-guards";
 import { getJob, getTradieByUserId, tradieMatchesJob } from "@/lib/queries";
 import { cleanStagePayments, isQuoteFormMode, quoteNeedsStagePayments, stagePaymentTotal } from "@/lib/quote-documents";
 import { maybeAwardTradieReferral } from "@/lib/invite-referrals";
@@ -52,12 +53,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     const quoteCount = job.quote_count ?? 0;
     const maxQuotes = job.max_quotes ?? DEFAULT_MAX_QUOTES;
     if (quoteCount >= maxQuotes) {
-      return jsonError(
-        maxQuotes === DEFAULT_MAX_QUOTES
-          ? "This job already has 3 quotes. The client can ask for more quotes if they want them."
-          : `This job already has the ${maxQuotes} quotes the client asked for.`,
-        409,
-      );
+      return jsonError(quoteLimitMessage(maxQuotes), 409);
     }
 
     const body = await readJson(request);
@@ -137,6 +133,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
 
     try {
       const quote = await withTransaction(async (query) => {
+        await assertJobAcceptsQuote(query, { jobId: job.id, tradieId: profile.id });
         if (!quoteIsSample) {
           const unlocked = await recordLeadUnlock(query, {
             jobId: job.id,
@@ -247,6 +244,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
         201,
       );
     } catch (error) {
+      if (error instanceof JobConflictError) return jsonError(error.message, 409);
       if (error instanceof InsufficientCreditsError) {
         return Response.json(
           {

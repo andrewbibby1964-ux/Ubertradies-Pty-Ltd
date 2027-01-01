@@ -33,10 +33,10 @@ export function redactPublicContactDetails(value: string): string {
 export function toPublicJob(job: Job): PublicJob {
   return {
     id: job.id,
-    title: job.title,
+    title: redactPublicContactDetails(job.title),
     trade_slug: job.trade_slug,
     suburb: "",
-    region: job.region,
+    region: redactPublicContactDetails(job.region),
     country: job.country ?? null,
     timezone: job.timezone ?? null,
     work_mode: job.work_mode ?? null,

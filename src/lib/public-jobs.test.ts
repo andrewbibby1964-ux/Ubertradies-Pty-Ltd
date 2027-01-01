@@ -38,6 +38,16 @@ describe("Public open jobs", () => {
     assert.match(publicJob.description, /\[contact hidden\]/);
   });
 
+  it("hides contact details typed into the title or the location", () => {
+    const publicJob = toPublicJob({
+      ...sampleJob,
+      title: "Leaking tap, call 0412 345 678",
+      region: "Nairobi owner@example.com",
+    });
+    assert.equal(publicJob.title, "Leaking tap, call [contact hidden]");
+    assert.equal(publicJob.region, "Nairobi [contact hidden]");
+  });
+
   it("treats only open and quoted jobs as public listings", () => {
     assert.equal(isPublicOpenJob({ status: "Open", is_sample: false }), true);
     assert.equal(isPublicOpenJob({ status: "Quoted", is_sample: false }), true);

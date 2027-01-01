@@ -1,5 +1,5 @@
-import { AUSTRALIAN_STATES, LIVE_COUNTRIES, LIVE_REGIONS, TRADES } from "./constants";
-import { listTradies } from "./queries";
+import { AUSTRALIAN_STATES, LIVE_COUNTRIES, LIVE_REGIONS, TRADES, countryForRegion, regionsForState } from "./constants";
+import { listDirectoryCoverage, listTradies } from "./queries";
 import { tradiePublicPath } from "./tradie-urls";
 import {
   PUBLIC_SITEMAP_PATHS,
@@ -69,43 +69,49 @@ export async function buildSitemapEntries(): Promise<SitemapXmlEntry[]> {
       priority: 0.72,
     });
   }
-  const tradeEntries: SitemapXmlEntry[] = TRADES.map((trade) => ({
+  let liveTradies: Awaited<ReturnType<typeof listTradies>> = [];
+  let coverage = { trades: new Set<string>(), regions: new Set<string>(), countries: new Set<string>() };
+  try {
+    [liveTradies, coverage] = await Promise.all([listTradies({}), listDirectoryCoverage()]);
+  } catch {
+    liveTradies = [];
+  }
+  // Directory filters with no live providers are empty pages, so search engines should not be sent to them.
+  const { trades: liveTrades, regions: liveRegions } = coverage;
+  const liveCountries = new Set([...coverage.countries, ...[...liveRegions].map((region) => countryForRegion(region))]);
+  const tradeEntries: SitemapXmlEntry[] = TRADES.filter((trade) => liveTrades.has(trade.slug)).map((trade) => ({
     url: `${SITE_URL}${tradiesDirectoryPath({ trade: trade.slug })}`,
     lastModified,
     changeFrequency: "weekly",
     priority: 0.6,
   }));
-  const countryEntries: SitemapXmlEntry[] = LIVE_COUNTRIES.map((country) => ({
+  const countryEntries: SitemapXmlEntry[] = LIVE_COUNTRIES.filter((country) => liveCountries.has(country)).map((country) => ({
     url: `${SITE_URL}${tradiesDirectoryPath({ country })}`,
     lastModified,
     changeFrequency: "weekly",
     priority: 0.55,
   }));
-  const stateEntries: SitemapXmlEntry[] = AUSTRALIAN_STATES.map((state) => ({
+  const stateEntries: SitemapXmlEntry[] = AUSTRALIAN_STATES.filter((state) =>
+    regionsForState(state.code).some((region) => liveRegions.has(region)),
+  ).map((state) => ({
     url: `${SITE_URL}${tradiesDirectoryPath({ country: "Australia", state: state.code })}`,
     lastModified,
     changeFrequency: "weekly",
     priority: 0.55,
   }));
-  const regionEntries: SitemapXmlEntry[] = LIVE_REGIONS.map((region) => ({
+  const regionEntries: SitemapXmlEntry[] = LIVE_REGIONS.filter((region) => liveRegions.has(region)).map((region) => ({
     url: `${SITE_URL}${tradiesDirectoryPath({ region })}`,
     lastModified,
     changeFrequency: "weekly",
     priority: 0.55,
   }));
 
-  let profileEntries: SitemapXmlEntry[] = [];
-  try {
-    const tradies = await listTradies({});
-    profileEntries = tradies.map((tradie) => ({
-      url: `${SITE_URL}${tradiePublicPath(tradie.id, tradie.business_name)}`,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 0.5,
-    }));
-  } catch {
-    profileEntries = [];
-  }
+  const profileEntries: SitemapXmlEntry[] = liveTradies.map((tradie) => ({
+    url: `${SITE_URL}${tradiePublicPath(tradie.id, tradie.business_name)}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.5,
+  }));
 
   return [
     ...staticEntries,

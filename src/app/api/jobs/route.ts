@@ -22,6 +22,7 @@ import { hasBusinessAdvertising, hasLeadCreditPack, hasPaidCreditPack } from "@/
 import { sql, withTransaction } from "@/lib/db";
 import { listDemoJobsForAreas, listDemoJobsForCustomer } from "@/lib/demo-jobs";
 import { listDemoSampleJobs, listJobsForCustomer, listJobsForTradie, listOpenJobs } from "@/lib/queries";
+import { findSubmittedJob } from "@/lib/job-guards";
 import { mergeDemoJobs } from "@/lib/demo-jobs";
 import { getTradieByUserId } from "@/lib/queries";
 import { notifyCustomer, saveCustomerDeliveryChoice, validateLeadDeliveryChoice } from "@/lib/customer-delivery";
@@ -114,20 +115,30 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   return withRole(["customer"], async (user) => {
     const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-    if (!(await rateLimit(`job-post:${user.id}`, 8, 10 * 60 * 1000))) {
-      return jsonError("Too many job posts. Try again later.", 429);
-    }
-    if (!(await rateLimit(`job-post-ip:${ip}`, 12, 10 * 60 * 1000))) {
-      return jsonError("Too many job posts. Try again later.", 429);
-    }
-    if (!(await rateLimit(`job-post-day:${user.id}`, 8, 24 * 60 * 60 * 1000))) {
-      return jsonError("Too many job posts. Try again later.", 429);
-    }
-    if (!(await rateLimit(`job-post-ip-day:${ip}`, 16, 24 * 60 * 60 * 1000))) {
+    if (!(await rateLimit(`job-post-try:${user.id}`, 30, 10 * 60 * 1000))) {
       return jsonError("Too many job posts. Try again later.", 429);
     }
     const body = await readJson(request);
     if (!body) return jsonError("Invalid request");
+    const submissionId =
+      typeof body.submissionId === "string" && /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(body.submissionId)
+        ? body.submissionId
+        : null;
+    // Trying again for a job that was already saved does not count as another post.
+    if (!(await findSubmittedJob(sql, { customerId: user.id, submissionId }))) {
+      if (!(await rateLimit(`job-post:${user.id}`, 8, 10 * 60 * 1000))) {
+        return jsonError("Too many job posts. Try again later.", 429);
+      }
+      if (!(await rateLimit(`job-post-ip:${ip}`, 12, 10 * 60 * 1000))) {
+        return jsonError("Too many job posts. Try again later.", 429);
+      }
+      if (!(await rateLimit(`job-post-day:${user.id}`, 8, 24 * 60 * 60 * 1000))) {
+        return jsonError("Too many job posts. Try again later.", 429);
+      }
+      if (!(await rateLimit(`job-post-ip-day:${ip}`, 16, 24 * 60 * 60 * 1000))) {
+        return jsonError("Too many job posts. Try again later.", 429);
+      }
+    }
     const consent = requirePrivacyConsent(body);
     if (!consent.ok) return jsonError(consent.error, 400, { code: consent.code });
     const title = cleanText(body.title, 120);
@@ -192,10 +203,12 @@ export async function POST(request: Request) {
     const creditsRequired = sampleJob ? 0 : jobPostCredits();
 
     try {
-      const job = await withTransaction(async (query) => {
+      const { job, duplicate } = await withTransaction(async (query) => {
+        const submitted = await findSubmittedJob(query, { customerId: user.id, submissionId });
+        if (submitted) return { job: submitted, duplicate: true };
         const inserted = await query<Job>(
-          `insert into jobs (customer_id, title, trade_slug, suburb, region, country, timezone, work_mode, currency, property_kind, payment_schedule, description, budget_min, budget_max, urgency, is_sample, max_quotes, allow_more_quotes, privacy_accepted_at, customer_delivery_channel, quote_include, posted_ip)
-           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21::jsonb,$22)
+          `insert into jobs (customer_id, title, trade_slug, suburb, region, country, timezone, work_mode, currency, property_kind, payment_schedule, description, budget_min, budget_max, urgency, is_sample, max_quotes, allow_more_quotes, privacy_accepted_at, customer_delivery_channel, quote_include, posted_ip, id)
+           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21::jsonb,$22,coalesce($23::uuid, gen_random_uuid()))
            returning *`,
           [
             user.id,
@@ -220,6 +233,7 @@ export async function POST(request: Request) {
             delivery.channel,
             JSON.stringify(quoteInclude),
             ip,
+            submissionId,
           ],
         );
         const created = inserted[0];
@@ -244,14 +258,24 @@ export async function POST(request: Request) {
             referenceId: created.id,
           });
         }
-        return created;
+        return { job: created, duplicate: false };
       });
+      // Saved for a retry too, because the customer may have corrected their phone number before trying again.
       await saveCustomerDeliveryChoice({
         userId: user.id,
         jobId: job.id,
         channel: delivery.channel,
         phone: deliveryPhone !== user.phone ? deliveryPhone : null,
       }).catch(() => undefined);
+      if (duplicate) {
+        return jsonOk({
+          job,
+          creditsSpent: 0,
+          privacyAcceptedAt: consent.privacyAcceptedAt,
+          customerDelivery: null,
+          duplicate: true,
+        });
+      }
       await notifyMatchingProviders(job).catch(() => 0);
       let customerDelivery = null;
       try {
