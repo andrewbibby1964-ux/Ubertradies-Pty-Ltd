@@ -50,8 +50,21 @@ export function canSeeCounterpartReview(input: {
   return input.published && input.viewerIsParty;
 }
 
-export function canEditOwnReview(input: { submitted: boolean; published: boolean }): boolean {
-  return input.submitted && !input.published;
+export function reviewWindowClosed(completedAt: string | Date | null | undefined, now: Date = new Date()): boolean {
+  const age = reviewAgeDays(completedAt, now);
+  return age != null && age >= REVIEW_PUBLISH_DAYS;
+}
+
+export function canEditOwnReview(input: { submitted: boolean; published: boolean; windowClosed?: boolean }): boolean {
+  return input.submitted && !input.published && !input.windowClosed;
+}
+
+export function canSubmitReview(input: {
+  completed: boolean;
+  alreadySubmitted: boolean;
+  windowClosed: boolean;
+}): boolean {
+  return input.completed && !input.alreadySubmitted && !input.windowClosed;
 }
 
 export function reminderDayDue(input: {

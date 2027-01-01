@@ -123,6 +123,7 @@ const TRADIE_SELECT = `
   (
     select ph.id::text from tradie_photos ph
     where ph.tradie_id = p.id
+      and coalesce(ph.photo_role, 'gallery') = 'gallery'
     order by ph.created_at asc
     limit 1
   ) as cover_photo_id

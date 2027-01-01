@@ -24,7 +24,7 @@ export function FloatingSupportCall() {
   return (
     <a
       href={contact.telHref}
-      className="support-call-fab md:hidden"
+      className="support-call-fab"
       aria-label={t("callUberTradies")}
     >
       {t("callUberTradies")}

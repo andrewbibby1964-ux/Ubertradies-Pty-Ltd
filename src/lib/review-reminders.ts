@@ -24,8 +24,8 @@ type PendingParty = {
 async function reminderCapReached(userId: string): Promise<boolean> {
   const counts = await sqlOne<{ user_n: string; day_n: string }>(
     `select
-       (select count(*)::text from review_reminder_deliveries where user_id = $1 and status = 'sent' and created_at >= now() - interval '1 day') as user_n,
-       (select count(*)::text from review_reminder_deliveries where status = 'sent' and created_at >= now() - interval '1 day') as day_n`,
+       (select count(*)::text from review_reminder_deliveries where user_id = $1 and status in ('sent', 'reserved') and created_at >= now() - interval '1 day') as user_n,
+       (select count(*)::text from review_reminder_deliveries where status in ('sent', 'reserved') and created_at >= now() - interval '1 day') as day_n`,
     [userId],
   );
   return (
@@ -34,7 +34,23 @@ async function reminderCapReached(userId: string): Promise<boolean> {
   );
 }
 
-async function recordReminder(input: {
+async function reserveReminder(jobId: string, userId: string, day: number): Promise<boolean> {
+  const row = await sqlOne<{ id: string }>(
+    `insert into review_reminder_deliveries (job_id, user_id, reminder_day, status, detail)
+     values ($1, $2, $3, 'reserved', 'reserved for send')
+     on conflict (job_id, user_id, reminder_day) do update set
+       status = 'reserved',
+       detail = 'reserved for send',
+       created_at = now()
+     where review_reminder_deliveries.status in ('failed', 'queued', 'skipped')
+        or (review_reminder_deliveries.status = 'reserved' and review_reminder_deliveries.created_at < now() - interval '10 minutes')
+     returning id`,
+    [jobId, userId, day],
+  );
+  return Boolean(row);
+}
+
+async function finishReminder(input: {
   jobId: string;
   userId: string;
   day: number;
@@ -42,13 +58,9 @@ async function recordReminder(input: {
   detail: string;
 }): Promise<void> {
   await sql(
-    `insert into review_reminder_deliveries (job_id, user_id, reminder_day, status, detail)
-     values ($1, $2, $3, $4, $5)
-     on conflict (job_id, user_id, reminder_day) do update set
-       status = excluded.status,
-       detail = excluded.detail,
-       created_at = now()
-     where review_reminder_deliveries.status <> 'sent'`,
+    `update review_reminder_deliveries
+     set status = $4, detail = $5, created_at = now()
+     where job_id = $1 and user_id = $2 and reminder_day = $3 and status = 'reserved'`,
     [input.jobId, input.userId, input.day, input.status, input.detail],
   );
 }
@@ -65,6 +77,8 @@ export async function dispatchReviewReminders(now: Date = new Date()): Promise<{
        and j.is_sample = false
        and u.is_demo = false
        and u.email not ilike '%@ubertradies.example'
+       and coalesce(j.completed_at, j.updated_at) >= now() - interval '14 days'
+       and coalesce(j.completed_at, j.updated_at) <= now() - interval '3 days'
        and not exists (select 1 from reviews r where r.job_id = j.id)
        and not exists (
          select 1 from job_party_reviews pr where pr.job_id = j.id and pr.reviewer_role = 'customer'
@@ -82,6 +96,8 @@ export async function dispatchReviewReminders(now: Date = new Date()): Promise<{
        and tu.is_demo = false
        and cu.is_demo = false
        and tu.email not ilike '%@ubertradies.example'
+       and coalesce(j.completed_at, j.updated_at) >= now() - interval '14 days'
+       and coalesce(j.completed_at, j.updated_at) <= now() - interval '3 days'
        and not exists (
          select 1 from job_party_reviews pr where pr.job_id = j.id and pr.reviewer_role = 'tradie'
        )`,
@@ -105,6 +121,10 @@ export async function dispatchReviewReminders(now: Date = new Date()): Promise<{
       skipped += 1;
       continue;
     }
+    if (!(await reserveReminder(row.job_id, row.user_id, day))) {
+      skipped += 1;
+      continue;
+    }
     const copy = reviewReminderCopy({
       recipientName: row.name,
       role: row.role,
@@ -113,7 +133,7 @@ export async function dispatchReviewReminders(now: Date = new Date()): Promise<{
       reminderDay: day,
     });
     const result = await sendEmail(row.email, copy.subject, copy.text, { html: copy.html });
-    await recordReminder({
+    await finishReminder({
       jobId: row.job_id,
       userId: row.user_id,
       day,

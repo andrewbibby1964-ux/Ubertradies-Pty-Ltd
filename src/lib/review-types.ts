@@ -27,4 +27,5 @@ export type JobReviewState = {
   canEdit: boolean;
   windowEndsAt: string | null;
   customerRating: { rating_avg: string; review_count: number } | null;
+  partyReviews: PartyReview[];
 };

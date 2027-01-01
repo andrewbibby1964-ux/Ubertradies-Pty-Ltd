@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { JobWorkspace } from "@/components/JobWorkspace";
 import { PublicJobPreview } from "@/components/PublicJobPreview";
 import { getCurrentUser } from "@/lib/auth";
@@ -48,6 +48,10 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
   if (operator) {
     if (!job) notFound();
     return <JobWorkspace jobId={id} />;
+  }
+
+  if (job?.status === "Completed") {
+    redirect(`/login?next=${encodeURIComponent(`/jobs/${id}`)}`);
   }
 
   if (!job || !isPublicOpenJob(job) || (await jobCustomerIsDemo(job.id))) notFound();

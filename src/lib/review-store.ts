@@ -1,8 +1,10 @@
 import {
   canEditOwnReview,
   canSeeCounterpartReview,
+  canSubmitReview,
   reviewIsPublished,
   reviewPublishDeadline,
+  reviewWindowClosed,
   reviewsShouldPublish,
   type ReviewerRole,
 } from "./blind-reviews";
@@ -41,9 +43,10 @@ export async function listPartyReviewsForJob(jobId: string): Promise<PartyReview
 export async function publishDueReviewsForJob(job: Pick<Job, "id" | "status" | "completed_at" | "updated_at">): Promise<boolean> {
   if (job.status !== "Completed") return false;
   const rows = await listPartyReviewsForJob(job.id);
+  const legacy = await getLegacyReviewForJob(job.id);
   if (rows.length === 0) return false;
   if (rows.every((row) => reviewIsPublished(row.published_at))) return false;
-  const customerSubmitted = rows.some((row) => row.reviewer_role === "customer");
+  const customerSubmitted = Boolean(legacy) || rows.some((row) => row.reviewer_role === "customer");
   const tradieSubmitted = rows.some((row) => row.reviewer_role === "tradie");
   const completedAt = job.completed_at || job.updated_at;
   if (!reviewsShouldPublish({ customerSubmitted, tradieSubmitted, completedAt })) return false;
@@ -172,6 +175,14 @@ export async function savePartyReview(input: {
   comment: string;
 }): Promise<PartyReview> {
   const saved = await withTransaction(async (query) => {
+    const locked = await query<{ id: string; status: string; completed_at: string | null; updated_at: string }>(
+      `select id, status, completed_at::text as completed_at, updated_at::text as updated_at
+       from jobs where id = $1 for update`,
+      [input.job.id],
+    );
+    const jobRow = locked[0];
+    if (!jobRow || jobRow.status !== "Completed") throw new Error("NOT_READY");
+    if (reviewWindowClosed(jobRow.completed_at || jobRow.updated_at)) throw new Error("WINDOW_CLOSED");
     const existing = await query<PartyReview>(
       `select * from job_party_reviews where job_id = $1 and reviewer_role = $2`,
       [input.job.id, input.reviewerRole],
@@ -240,24 +251,41 @@ export async function buildJobReviewState(input: {
     : null;
 
   const bookedComplete = input.job.status === "Completed" && Boolean(input.job.booked_quote_id);
+  const windowClosed = reviewWindowClosed(input.job.completed_at || input.job.updated_at);
   const isCustomer = input.viewerUserId === input.job.customer_id;
   const isBookedTradie = Boolean(input.tradieProfileId);
   let canSubmit = false;
   if (bookedComplete && !input.job.is_sample) {
-    if (isCustomer && !legacyReview && !myReview) canSubmit = true;
-    if (isBookedTradie && input.viewerRole === "tradie" && !myReview) canSubmit = true;
+    if (isCustomer) {
+      canSubmit = canSubmitReview({
+        completed: true,
+        alreadySubmitted: Boolean(legacyReview || myReview),
+        windowClosed,
+      });
+    }
+    if (isBookedTradie && input.viewerRole === "tradie") {
+      canSubmit = canSubmitReview({ completed: true, alreadySubmitted: Boolean(myReview), windowClosed });
+    }
   }
-  const canEdit = Boolean(myReview && canEditOwnReview({ submitted: true, published: reviewIsPublished(myReview.published_at) }));
+  const canEdit = Boolean(
+    myReview &&
+      canEditOwnReview({
+        submitted: true,
+        published: reviewIsPublished(myReview.published_at),
+        windowClosed,
+      }),
+  );
   const showCustomerRating = input.viewerRole === "tradie" || input.operator;
   return {
     legacyReview,
     myReview,
-    counterpartReview,
+    counterpartReview: input.operator ? null : counterpartReview,
     published: published || Boolean(legacyReview && party.filter((row) => row.reviewer_role === "tradie").every((row) => reviewIsPublished(row.published_at) || party.length === 0)),
     canSubmit,
     canEdit,
     windowEndsAt: reviewPublishDeadline(input.job.completed_at || input.job.updated_at)?.toISOString() ?? null,
     customerRating: showCustomerRating ? await getCustomerRatingForTradies(input.job.customer_id) : null,
+    partyReviews: input.operator ? party : [],
   };
 }
 

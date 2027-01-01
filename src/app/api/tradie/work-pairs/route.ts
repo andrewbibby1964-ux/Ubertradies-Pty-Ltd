@@ -1,17 +1,19 @@
 import { rateLimit, withRole } from "@/lib/api";
 import { withTransaction } from "@/lib/db";
-import { MAX_UPLOAD_PHOTO_BYTES, processUploadedPhoto } from "@/lib/image-process";
+import { processUploadedPhoto } from "@/lib/image-process";
 import { MAX_TRADIE_PHOTOS } from "@/lib/photos";
-import { countAllTradiePhotos, getTradieByUserId } from "@/lib/queries";
+import { getTradieByUserId } from "@/lib/queries";
 import { jsonError, jsonOk } from "@/lib/validate";
-import { countWorkPairs, listWorkPairsForTradie } from "@/lib/work-photo-store";
+import { listWorkPairsForTradie } from "@/lib/work-photo-store";
 import { MAX_WORK_PAIRS, sanitizeWorkCaption } from "@/lib/work-photos";
+
+const MAX_PAIR_UPLOAD_BYTES = 2 * 1024 * 1024;
 
 async function readPhoto(form: FormData, key: string) {
   const file = form.get(key);
   if (!(file instanceof File)) return { error: "Choose a before photo and an after photo." };
-  if (file.size <= 0 || file.size > MAX_UPLOAD_PHOTO_BYTES) {
-    return { error: "Each job photo must be a JPEG, PNG, or WebP image under 12 MB." };
+  if (file.size <= 0 || file.size > MAX_PAIR_UPLOAD_BYTES) {
+    return { error: "Each before or after photo must be a JPEG, PNG, or WebP image under 2 MB." };
   }
   const processed = await processUploadedPhoto(new Uint8Array(await file.arrayBuffer()));
   if ("error" in processed) return processed;
@@ -41,19 +43,30 @@ export async function POST(request: Request) {
     if (profile.is_sample) return jsonError("Sample listings cannot publish before and after photos.", 403);
     const form = await request.formData().catch(() => null);
     if (!form) return jsonError("Choose a before photo and an after photo.");
-    if ((await countWorkPairs(profile.id)) >= MAX_WORK_PAIRS) {
-      return jsonError(`You can show up to ${MAX_WORK_PAIRS} before and after pairs on the listing.`);
-    }
-    if ((await countAllTradiePhotos(profile.id)) + 2 > MAX_TRADIE_PHOTOS + MAX_WORK_PAIRS * 2) {
-      return jsonError(`You can show up to ${MAX_TRADIE_PHOTOS} gallery photos and ${MAX_WORK_PAIRS} before and after pairs.`);
-    }
     const before = await readPhoto(form, "before");
     if ("error" in before) return jsonError(before.error);
     const after = await readPhoto(form, "after");
     if ("error" in after) return jsonError(after.error);
     const caption = sanitizeWorkCaption(form.get("caption"), 160);
 
-    const pair = await withTransaction(async (query) => {
+    let pair: { id: string } | null = null;
+    try {
+      pair = await withTransaction(async (query) => {
+      await query(`select id from tradie_profiles where id = $1 for update`, [profile.id]);
+      const pairCount = await query<{ n: string }>(
+        `select count(*)::text as n from tradie_work_pairs where tradie_id = $1`,
+        [profile.id],
+      );
+      const photoCount = await query<{ n: string }>(
+        `select count(*)::text as n from tradie_photos where tradie_id = $1`,
+        [profile.id],
+      );
+      if (Number(pairCount[0]?.n ?? 0) >= MAX_WORK_PAIRS) {
+        throw new Error("PAIR_LIMIT");
+      }
+      if (Number(photoCount[0]?.n ?? 0) + 2 > MAX_TRADIE_PHOTOS + MAX_WORK_PAIRS * 2) {
+        throw new Error("PHOTO_LIMIT");
+      }
       const beforeRow = await query<{ id: string }>(
         `insert into tradie_photos (tradie_id, caption, content_type, image_bytes, photo_role)
          values ($1, $2, $3, $4, 'before')
@@ -80,8 +93,19 @@ export async function POST(request: Request) {
         afterRow[0].id,
       ]);
       return pairRow[0];
-    });
+      });
+    } catch (error) {
+      if (error instanceof Error && error.message === "PAIR_LIMIT") {
+        return jsonError(`You can show up to ${MAX_WORK_PAIRS} before and after pairs on the listing.`);
+      }
+      if (error instanceof Error && error.message === "PHOTO_LIMIT") {
+        return jsonError(`You can show up to ${MAX_TRADIE_PHOTOS} gallery photos and ${MAX_WORK_PAIRS} before and after pairs.`);
+      }
+      throw error;
+    }
     if (!pair) return jsonError("Could not save that before and after pair.", 500);
     return jsonOk({ pairs: await listWorkPairsForTradie(profile.id, true), id: pair.id }, 201);
   });
 }
+
+

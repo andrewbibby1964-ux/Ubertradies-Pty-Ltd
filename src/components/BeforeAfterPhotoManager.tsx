@@ -25,16 +25,21 @@ export function BeforeAfterPhotoManager() {
     const formEl = event.currentTarget;
     const form = new FormData(formEl);
     setBusy(true);
-    const res = await fetch("/api/tradie/work-pairs", { method: "POST", body: form });
-    const data = await res.json();
-    setBusy(false);
-    if (!res.ok) {
-      setError(data.error || "Could not upload that photo pair.");
-      return;
+    try {
+      const res = await fetch("/api/tradie/work-pairs", { method: "POST", body: form });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(data.error || "Could not upload that photo pair.");
+        return;
+      }
+      setPairs(data.pairs || []);
+      setNotice("Before and after photos added to the public listing.");
+      formEl.reset();
+    } catch {
+      setError("Could not upload that photo pair.");
+    } finally {
+      setBusy(false);
     }
-    setPairs(data.pairs || []);
-    setNotice("Before and after photos added to the public listing.");
-    formEl.reset();
   }
 
   async function onDelete(id: string) {
@@ -56,7 +61,8 @@ export function BeforeAfterPhotoManager() {
         <h2 className="text-2xl">Before and after photos</h2>
         <p className="muted mt-2 leading-6">
           Upload a before photo and an after photo of the same job, with a short caption. Location data is removed.
-          Do not include customer names, phone numbers, or street addresses. You can add up to {MAX_WORK_PAIRS} pairs.
+          Do not include customer names, phone numbers, or street addresses. Use JPEG, PNG, or WebP images under 2 MB.
+          You can add up to {MAX_WORK_PAIRS} pairs.
         </p>
       </div>
       {pairs.length === 0 ? <p className="muted">No before and after pairs yet.</p> : null}
@@ -65,9 +71,9 @@ export function BeforeAfterPhotoManager() {
           <figure key={pair.id} className="border border-[var(--line)] rounded-xl overflow-hidden">
             <div className="grid sm:grid-cols-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/api/photos/${pair.before_photo_id}`} alt={pair.caption || "Before photo"} className="w-full h-40 object-cover" />
+              <img src={`/api/tradie/photos/${pair.before_photo_id}`} alt={pair.caption || "Before photo"} className="w-full h-40 object-cover" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/api/photos/${pair.after_photo_id}`} alt={pair.caption || "After photo"} className="w-full h-40 object-cover" />
+              <img src={`/api/tradie/photos/${pair.after_photo_id}`} alt={pair.caption || "After photo"} className="w-full h-40 object-cover" />
             </div>
             <figcaption className="p-3 text-sm grid gap-2">
               <span>{pair.caption || "Before and after"}</span>

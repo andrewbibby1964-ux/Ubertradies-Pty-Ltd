@@ -44,5 +44,6 @@ describe("Tap-to-call support", () => {
     assert.match(entity, /phoneTel/);
     assert.match(css, /\.support-call-fab \{[^}]*bottom:\s*calc\(max\(1rem, env\(safe-area-inset-bottom\)\) \+ 3\.6rem \+ 1rem\)/s);
     assert.match(css, /body\.has-privacy-notice \.support-call-fab/);
+    assert.match(css, /@media \(min-width: 768px\) \{\s*\.support-call-fab \{\s*display: none;/);
   });
 });

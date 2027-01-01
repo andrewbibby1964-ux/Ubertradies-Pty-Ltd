@@ -57,6 +57,7 @@ describe("Two-sided blind reviews", () => {
     assert.equal(canSeeCounterpartReview({ published: false, viewerIsParty: false, viewerIsOperator: true }), true);
     assert.equal(canEditOwnReview({ submitted: true, published: false }), true);
     assert.equal(canEditOwnReview({ submitted: true, published: true }), false);
+    assert.equal(canEditOwnReview({ submitted: true, published: false, windowClosed: true }), false);
   });
 
   it("schedules reminder emails around day 3 and day 10 while a review is pending", () => {
@@ -117,7 +118,9 @@ describe("Two-sided blind reviews", () => {
     assert.match(reminders, /sendEmail/);
     assert.match(reminders, /REVIEW_REMINDER_EMAIL_PER_DAY/);
     assert.match(reminders, /REVIEW_REMINDER_EMAIL_PER_USER_DAY/);
-    assert.match(reminders, /status = 'sent'/);
+    assert.match(reminders, /status in \('sent', 'reserved'\)/);
+    assert.match(reminders, /reserved/);
+    assert.match(reminders, /interval '14 days'/);
     assert.match(reminders, /if \(await reminderCapReached\(row\.user_id\)\) \{\s*skipped \+= 1;\s*continue;/);
     assert.doesNotMatch(reminders, /Review reminder rate limit reached/);
     assert.match(reminders, /is_demo = false/);

@@ -5,7 +5,7 @@ export const MAX_WORK_PAIRS = 6;
 export const WORK_CAPTION_MAX = 160;
 
 const STREET_ADDRESS =
-  /\b\d{1,5}[A-Za-z]?\s+[A-Za-z][A-Za-z.'-]{1,40}(?:\s+[A-Za-z][A-Za-z.'-]{1,40}){0,3}\s+(?:street|st|road|rd|avenue|ave|drive|dr|court|ct|place|pl|parade|pde|crescent|cres|lane|ln|way|boulevard|blvd|terrace|tce|close|cl|circuit|cct|highway|hwy)\b/gi;
+  /\b\d{1,5}[A-Za-z]?\s+[A-Za-z][A-Za-z.'-]{1,40}(?:\s+[A-Za-z][A-Za-z.'-]{1,40}){0,3}\s+(?:street|road|avenue|drive|court|parade|crescent|lane|boulevard|terrace|circuit|highway)\b/gi;
 
 export function sanitizeWorkCaption(value: unknown, max = WORK_CAPTION_MAX): string {
   const cleaned = cleanText(value, max)

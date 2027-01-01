@@ -65,6 +65,9 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
       if (error instanceof Error && error.message === "PUBLISHED") {
         return jsonError("Published reviews cannot be edited.", 409);
       }
+      if (error instanceof Error && error.message === "WINDOW_CLOSED") {
+        return jsonError("The review window for this job has closed.", 409);
+      }
       throw error;
     }
   });

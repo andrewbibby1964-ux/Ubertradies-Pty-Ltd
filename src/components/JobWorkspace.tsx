@@ -988,12 +988,23 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           </p>
         </div>
       ) : null}
-      {review && !reviewState?.myReview ? (
+      {review ? (
         <div className="card p-6">
           <h2 className="text-2xl">Review</h2>
           <p className="mt-2">
             {review.rating} ★ · {review.comment}
           </p>
+        </div>
+      ) : null}
+      {operator && reviewState?.partyReviews?.length ? (
+        <div className="card p-6 grid gap-3">
+          <h2 className="text-2xl">Party reviews</h2>
+          {reviewState.partyReviews.map((item) => (
+            <p key={item.id}>
+              {item.reviewer_role}: {item.rating} ★ · {item.comment}
+              {item.published_at ? " · published" : " · hidden"}
+            </p>
+          ))}
         </div>
       ) : null}
       {isTradie && reviewState?.customerRating && reviewState.customerRating.review_count > 0 ? (
