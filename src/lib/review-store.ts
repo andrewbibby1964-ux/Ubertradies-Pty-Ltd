@@ -9,6 +9,7 @@ import {
   type ReviewerRole,
 } from "./blind-reviews";
 import { sql, sqlOne, withTransaction } from "./db";
+import { completionIsAwardable } from "./job-completion";
 import type { JobReviewState, PartyReview } from "./review-types";
 import type { Job, Review } from "./types";
 
@@ -192,13 +193,31 @@ export async function savePartyReview(input: {
   comment: string;
 }): Promise<PartyReview> {
   const saved = await withTransaction(async (query) => {
-    const locked = await query<{ id: string; status: string; completed_at: string | null; updated_at: string }>(
-      `select id, status, completed_at::text as completed_at, updated_at::text as updated_at
+    const locked = await query<{
+      id: string;
+      status: string;
+      completed_at: string | null;
+      updated_at: string;
+      completion_confirmed_at: string | null;
+      completion_auto_at: string | null;
+      is_sample: boolean;
+    }>(
+      `select id, status, completed_at::text as completed_at, updated_at::text as updated_at,
+              completion_confirmed_at::text as completion_confirmed_at,
+              completion_auto_at::text as completion_auto_at,
+              is_sample
        from jobs where id = $1 for update`,
       [input.job.id],
     );
     const jobRow = locked[0];
-    if (!jobRow || jobRow.status !== "Completed") throw new Error("NOT_READY");
+    if (
+      !jobRow ||
+      jobRow.status !== "Completed" ||
+      jobRow.is_sample ||
+      !(jobRow.completion_confirmed_at || jobRow.completion_auto_at)
+    ) {
+      throw new Error("NOT_READY");
+    }
     if (reviewWindowClosed(jobRow.completed_at || jobRow.updated_at)) throw new Error("WINDOW_CLOSED");
     const existing = await query<PartyReview>(
       `select * from job_party_reviews where job_id = $1 and reviewer_role = $2`,
@@ -268,7 +287,7 @@ export async function buildJobReviewState(input: {
     ? counterpart
     : null;
 
-  const bookedComplete = input.job.status === "Completed" && Boolean(input.job.booked_quote_id);
+  const bookedComplete = completionIsAwardable(input.job) && Boolean(input.job.booked_quote_id);
   const windowClosed = reviewWindowClosed(input.job.completed_at || input.job.updated_at);
   const isCustomer = input.viewerUserId === input.job.customer_id;
   const isBookedTradie = Boolean(input.tradieProfileId);

@@ -167,6 +167,20 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
     }
   }
 
+  async function updateCompletion(action: "request_completion" | "confirm_completion" | "dispute_completion") {
+    const res = await fetch(`/api/jobs/${jobId}`, {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ action }),
+    });
+    const data = await res.json();
+    if (!res.ok) setError(data.error || "Could not update completion");
+    else {
+      if (action === "confirm_completion") trackMarketplaceEvent("job_completed");
+      await load();
+    }
+  }
+
   async function sendMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const formEl = event.currentTarget;
@@ -418,10 +432,25 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
               Mark in progress
             </button>
           ) : null}
-          {job.status === "In Progress" ? (
-            <button className="btn btn-forest" type="button" onClick={() => updateStatus("Completed")}>
-              Mark completed
+          {job.status === "In Progress" && isTradie && !job.completion_requested_at ? (
+            <button className="btn btn-forest" type="button" onClick={() => updateCompletion("request_completion")}>
+              Ask customer to confirm completion
             </button>
+          ) : null}
+          {job.status === "In Progress" && isCustomer ? (
+            <>
+              <button className="btn btn-forest" type="button" onClick={() => updateCompletion("confirm_completion")}>
+                Confirm completed
+              </button>
+              {job.completion_requested_at ? (
+                <button className="btn btn-ghost" type="button" onClick={() => updateCompletion("dispute_completion")}>
+                  Dispute completion
+                </button>
+              ) : null}
+            </>
+          ) : null}
+          {job.status === "In Progress" && job.completion_requested_at && !job.completion_disputed_at ? (
+            <p className="muted text-sm">Waiting for the customer to confirm completion. If there is no dispute, the job can complete after 7 days.</p>
           ) : null}
         </div>
         {accepted ? (

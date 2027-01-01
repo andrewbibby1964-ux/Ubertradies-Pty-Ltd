@@ -11,7 +11,9 @@ import type { Job } from "./types.ts";
 const queries = readFileSync(new URL("./queries.ts", import.meta.url), "utf8");
 const ledger = readFileSync(new URL("./credit-ledger.ts", import.meta.url), "utf8");
 const alerts = readFileSync(new URL("./job-alerts.ts", import.meta.url), "utf8");
+const customerDelivery = readFileSync(new URL("./customer-delivery.ts", import.meta.url), "utf8");
 const jobsApi = readFileSync(new URL("../app/api/jobs/route.ts", import.meta.url), "utf8");
+const subscriptionLib = readFileSync(new URL("./subscriptions.ts", import.meta.url), "utf8");
 const reviewsApi = readFileSync(new URL("../app/api/jobs/[id]/reviews/route.ts", import.meta.url), "utf8");
 const acceptApi = readFileSync(new URL("../app/api/jobs/[id]/accept/route.ts", import.meta.url), "utf8");
 const jobStatusApi = readFileSync(new URL("../app/api/jobs/[id]/route.ts", import.meta.url), "utf8");
@@ -43,21 +45,51 @@ describe("Security review regressions", () => {
   it("caps paid job-alert SMS and requires a verified customer phone", () => {
     assert.match(alerts, /JOB_ALERT_SMS_PER_JOB/);
     assert.match(alerts, /JOB_ALERT_SMS_PER_DAY/);
+    assert.match(alerts, /JOB_ALERT_SMS_PER_CUSTOMER_DAY/);
+    assert.match(alerts, /JOB_ALERT_SMS_PER_IP_DAY/);
     assert.match(alerts, /Compliance Checked/);
     assert.match(alerts, /customerMayTriggerSms/);
+    assert.match(alerts, /customerIsVerified/);
+    assert.match(alerts, /email_verified_at/);
+    assert.match(alerts, /customer_deliveries where user_id = \$3/);
+    assert.match(alerts, /customer_deliveries where channel = 'sms'/);
     assert.match(alerts, /JOB_ALERT_EMAIL_PER_JOB/);
     assert.match(alerts, /job\.is_sample/);
+    assert.match(customerDelivery, /customerIsVerified/);
+    assert.match(customerDelivery, /customerSmsAllowed/);
+    assert.match(customerDelivery, /event === "job_posted"/);
+    assert.match(customerDelivery, /JOB_ALERT_SMS_PER_CUSTOMER_DAY/);
+    assert.match(customerDelivery, /JOB_ALERT_SMS_PER_IP_DAY/);
     assert.match(jobsApi, /job-post-ip:/);
+    assert.match(jobsApi, /job-post-day:/);
+    assert.match(jobsApi, /job-post-ip-day:/);
+  });
+
+  it("applies lower plan trade and area limits after a portal downgrade", () => {
+    assert.match(queries, /coveredTradeSql/);
+    assert.match(queries, /coveredRegionSql/);
+    assert.match(subscriptionLib, /clampListingToPlan/);
+    assert.match(subscriptionLib, /nextGranted = Math.max\(0, granted - excess\)/);
+    assert.match(subscriptionLib, /planIdFromStripePrice\(subscription\)/);
+    assert.doesNotMatch(subscriptionLib, /pricedPlan \?\? existing\?\.plan_id \?\? planIdFromStripeSubscription/);
   });
 
   it("awards tradie referral credits only once after verification", () => {
     assert.match(referrals, /isValidAbn/);
     assert.match(referrals, /signup_ip/);
     assert.match(referrals, /signup_device/);
+    assert.match(referrals, /completion_confirmed_at/);
     assert.match(referrals, /on conflict \(referred_user_id\) do nothing/);
     assert.match(migration, /unique \(referred_user_id\)/);
-    assert.match(jobStatusApi, /maybeAwardTradieReferral/);
-    assert.match(jobStatusApi, /next === "Completed"/);
+    assert.match(jobStatusApi, /confirmJobCompletion/);
+    assert.match(jobStatusApi, /The customer must confirm that this job is complete/);
+    assert.match(jobStatusApi, /confirm this job is complete/);
+    assert.match(
+      readFileSync(new URL("./job-completion.ts", import.meta.url), "utf8"),
+      /completion_requested_by = coalesce\(completion_requested_by, \$2\),\s+updated_at = now\(\)/,
+    );
+    assert.match(acceptApi, /Linked accounts cannot book this job/);
+    assert.match(reviewsApi, /customer confirms the job is completed/);
   });
 
   it("keeps demo customer jobs inside demo accounts", () => {

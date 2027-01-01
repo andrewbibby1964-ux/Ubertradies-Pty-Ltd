@@ -112,7 +112,7 @@ export type StripeSubscription = {
   current_period_start?: number;
   current_period_end?: number;
   metadata?: Record<string, string>;
-  items?: { data?: Array<{ price?: { id?: string } | null }> };
+  items?: { data?: Array<{ price?: { id?: string; unit_amount?: number | null } | null }> };
   latest_invoice?: string | { id?: string } | null;
 };
 
@@ -273,7 +273,7 @@ export async function retrieveSubscription(subscriptionId: string): Promise<Stri
   if (!/^sub_[A-Za-z0-9]+$/.test(subscriptionId)) {
     throw new Error("Invalid subscription.");
   }
-  return stripeRequest<StripeSubscription>(`/subscriptions/${subscriptionId}`);
+  return stripeRequest<StripeSubscription>(`/subscriptions/${subscriptionId}?expand[]=items.data.price`);
 }
 
 export async function cancelStripeSubscription(subscriptionId: string): Promise<void> {

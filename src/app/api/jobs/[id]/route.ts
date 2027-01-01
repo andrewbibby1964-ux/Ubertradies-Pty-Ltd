@@ -9,7 +9,13 @@ import { stripeConfigured } from "@/lib/stripe";
 import { canAccessJob, getJob, getReviewForJob, getTradieByUserId, listDocumentsForJob, listQuotesForJob } from "@/lib/queries";
 import { buildJobReviewState } from "@/lib/review-store";
 import { loadCustomerContact, notifyCustomer } from "@/lib/customer-delivery";
-import { maybeAwardTradieReferral } from "@/lib/invite-referrals";
+import {
+  confirmJobCompletion,
+  disputeJobCompletion,
+  finalizeTimedOutCompletion,
+  jobPartiesAreLinked,
+  requestJobCompletion,
+} from "@/lib/job-completion";
 import { customerFirstName } from "@/lib/customer-name";
 import { jsonError, jsonOk } from "@/lib/validate";
 import type { JobStatus } from "@/lib/constants";
@@ -20,7 +26,7 @@ function isOwnerPayment(userId: string, customerId: string): boolean {
 
 const NEXT_STATUS: Record<string, JobStatus[]> = {
   Booked: ["In Progress"],
-  "In Progress": ["Completed"],
+  "In Progress": [],
 };
 
 export async function GET(request: Request, context: { params: Promise<{ id: string }> }) {
@@ -41,8 +47,9 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
   }
   return withUser(async (user) => {
     const { id } = await context.params;
-    const job = await getJob(id);
-    if (!job) return jsonError("Job not found", 404);
+    const loaded = await getJob(id);
+    if (!loaded) return jsonError("Job not found", 404);
+    const job = await finalizeTimedOutCompletion(loaded);
     const profile = user.role === "tradie" ? await getTradieByUserId(user.id) : null;
     if (!(await canAccessJob(job, user.id, user.role, profile?.id))) {
       return jsonError("You do not have access to this job", 403);
@@ -111,8 +118,9 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
 export async function PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
   return withUser(async (user) => {
     const { id } = await context.params;
-    const job = await getJob(id);
-    if (!job) return jsonError("Job not found", 404);
+    const loaded = await getJob(id);
+    if (!loaded) return jsonError("Job not found", 404);
+    const job = await finalizeTimedOutCompletion(loaded);
     const profile = user.role === "tradie" ? await getTradieByUserId(user.id) : null;
     const isOwner = job.customer_id === user.id;
     const isBookedTradie =
@@ -124,6 +132,49 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
     }
 
     const body = await readJson(request);
+    const action = typeof body?.action === "string" ? body.action : "";
+    if (action === "request_completion") {
+      if (!isBookedTradie) return jsonError("Only the booked provider can ask the customer to confirm completion.", 403);
+      if (await jobPartiesAreLinked(job)) {
+        return jsonError("Linked accounts cannot complete this job.", 403);
+      }
+      const updated = await requestJobCompletion(job, user.id);
+      if (!updated) return jsonError("That status change is not allowed.");
+      try {
+        const customer = await loadCustomerContact(job.customer_id);
+        if (customer) {
+          await notifyCustomer({
+            job: { ...job, ...updated },
+            userId: job.customer_id,
+            email: customer.email,
+            phone: customer.phone,
+            channel: updated.customer_delivery_channel ?? job.customer_delivery_channel ?? customer.lead_delivery_channel,
+            event: "status_updated",
+            extra: "The provider asked you to confirm this job is complete. Open the job to confirm or dispute within 7 days.",
+            skipSend: Boolean(job.is_sample || customer.is_demo),
+          });
+        }
+      } catch {
+        // The completion request stays recorded even if email or SMS is unavailable.
+      }
+      return jsonOk({ job: updated });
+    }
+    if (action === "confirm_completion" || (typeof body?.status === "string" && body.status === "Completed")) {
+      if (!isOwner) return jsonError("The customer must confirm that this job is complete.", 403);
+      if (await jobPartiesAreLinked(job)) {
+        return jsonError("Linked accounts cannot complete this job.", 403);
+      }
+      const updated = await confirmJobCompletion(job);
+      if (!updated) return jsonError("That status change is not allowed.");
+      return jsonOk({ job: updated });
+    }
+    if (action === "dispute_completion") {
+      if (!isOwner) return jsonError("Only the customer can dispute completion.", 403);
+      const updated = await disputeJobCompletion(job);
+      if (!updated) return jsonError("That status change is not allowed.");
+      return jsonOk({ job: updated });
+    }
+
     const next = typeof body?.status === "string" ? body.status : "";
     const allowed = NEXT_STATUS[job.status] ?? [];
     if (!allowed.includes(next as JobStatus)) {
@@ -154,13 +205,6 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
       }
     } catch {
       // Status stays updated even if email or SMS is unavailable.
-    }
-    if (next === "Completed" && job.booked_quote_id && !job.is_sample) {
-      const booked = await sqlOne<{ user_id: string }>(
-        `select p.user_id from quotes q join tradie_profiles p on p.id = q.tradie_id where q.id = $1`,
-        [job.booked_quote_id],
-      );
-      if (booked?.user_id) await maybeAwardTradieReferral(booked.user_id).catch(() => false);
     }
     return jsonOk({ job: updated });
   });

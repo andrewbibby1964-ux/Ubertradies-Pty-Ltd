@@ -1,5 +1,6 @@
 import { rateLimit, readJson, withUser } from "@/lib/api";
 import { sqlOne } from "@/lib/db";
+import { completionIsAwardable, finalizeTimedOutCompletion, jobPartiesAreLinked } from "@/lib/job-completion";
 import { getJob, getTradieByUserId } from "@/lib/queries";
 import { getLegacyReviewForJob, savePartyReview } from "@/lib/review-store";
 import { cleanMultiline, jsonError, jsonOk } from "@/lib/validate";
@@ -15,13 +16,17 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     }
 
     const { id } = await context.params;
-    const job = await getJob(id);
-    if (!job) return jsonError("Job not found", 404);
+    const loaded = await getJob(id);
+    if (!loaded) return jsonError("Job not found", 404);
+    const job = await finalizeTimedOutCompletion(loaded);
     if (user.is_demo || job.is_sample) {
       return jsonError("Demo and sample jobs cannot leave public reviews.", 403);
     }
-    if (job.status !== "Completed" || !job.booked_quote_id) {
-      return jsonError("Reviews are available after the job is completed.");
+    if (!completionIsAwardable(job) || !job.booked_quote_id) {
+      return jsonError("Reviews are available after the customer confirms the job is completed.");
+    }
+    if (await jobPartiesAreLinked(job)) {
+      return jsonError("Linked accounts cannot leave a public review.", 403);
     }
 
     const quote = await sqlOne<{ tradie_id: string; tradie_user_id: string }>(

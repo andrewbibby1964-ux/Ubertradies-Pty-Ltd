@@ -25,9 +25,13 @@ describe("Transparency and category pages", () => {
   it("keeps badge claims limited to checks the site actually performs", () => {
     assert.deepEqual(verificationBadgeState({ abn: OPERATOR.abn, licenceNumber: "123", verificationStatus: "Unverified" }), {
       abnFormatChecked: true,
-      licenceDetailsSupplied: true,
+      licenceDetailsSupplied: false,
       operatorReviewed: false,
     });
+    assert.equal(
+      verificationBadgeState({ abn: OPERATOR.abn, licenceNumber: "123", verificationStatus: "Compliance Checked" }).licenceDetailsSupplied,
+      true,
+    );
     assert.equal(verificationBadgeState({ abn: "123", verificationStatus: "Unverified" }).abnFormatChecked, false);
     assert.equal(verificationBadgeState({ licenceNumber: "N/A" }).licenceDetailsSupplied, false);
     assert.equal(verificationBadgeState({ licenceNumber: "not applicable" }).licenceDetailsSupplied, false);

@@ -120,6 +120,12 @@ export async function POST(request: Request) {
     if (!(await rateLimit(`job-post-ip:${ip}`, 12, 10 * 60 * 1000))) {
       return jsonError("Too many job posts. Try again later.", 429);
     }
+    if (!(await rateLimit(`job-post-day:${user.id}`, 8, 24 * 60 * 60 * 1000))) {
+      return jsonError("Too many job posts. Try again later.", 429);
+    }
+    if (!(await rateLimit(`job-post-ip-day:${ip}`, 16, 24 * 60 * 60 * 1000))) {
+      return jsonError("Too many job posts. Try again later.", 429);
+    }
     const body = await readJson(request);
     if (!body) return jsonError("Invalid request");
     const consent = requirePrivacyConsent(body);
@@ -188,8 +194,8 @@ export async function POST(request: Request) {
     try {
       const job = await withTransaction(async (query) => {
         const inserted = await query<Job>(
-          `insert into jobs (customer_id, title, trade_slug, suburb, region, country, timezone, work_mode, currency, property_kind, payment_schedule, description, budget_min, budget_max, urgency, is_sample, max_quotes, allow_more_quotes, privacy_accepted_at, customer_delivery_channel, quote_include)
-           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21::jsonb)
+          `insert into jobs (customer_id, title, trade_slug, suburb, region, country, timezone, work_mode, currency, property_kind, payment_schedule, description, budget_min, budget_max, urgency, is_sample, max_quotes, allow_more_quotes, privacy_accepted_at, customer_delivery_channel, quote_include, posted_ip)
+           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21::jsonb,$22)
            returning *`,
           [
             user.id,
@@ -213,6 +219,7 @@ export async function POST(request: Request) {
             consent.privacyAcceptedAt,
             delivery.channel,
             JSON.stringify(quoteInclude),
+            ip,
           ],
         );
         const created = inserted[0];

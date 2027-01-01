@@ -15,7 +15,10 @@ export function verificationBadgeState(input: {
   return {
     abnFormatChecked: isValidAbn(input.abn),
     licenceDetailsSupplied: Boolean(
-      input.licenceNumber && input.licenceNumber.trim() && !isNotApplicable(input.licenceNumber),
+      input.licenceNumber &&
+        input.licenceNumber.trim() &&
+        !isNotApplicable(input.licenceNumber) &&
+        input.verificationStatus === "Compliance Checked",
     ),
     operatorReviewed: input.verificationStatus === "Compliance Checked",
   };
