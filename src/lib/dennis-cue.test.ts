@@ -182,6 +182,21 @@ describe("spec scenarios", () => {
     assert.match(expiry.answer, /expire/i);
   });
 
+  it("updates a job draft when a later budget follows an earlier badge question", () => {
+    const reply = answerDennisCue({
+      question: "My budget is $800",
+      history: [
+        { role: "user", content: "Does the Compliance Checked badge mean they're licensed?" },
+        { role: "assistant", content: "A Compliance Checked badge is not a government check." },
+        { role: "user", content: "My deck is rotting and I need someone in Gosford to fix it" },
+      ],
+    });
+    assert.ok(reply.job);
+    assert.match(reply.jobDraftText ?? "", /Gosford/);
+    assert.match(reply.jobDraftText ?? "", /\$800|800/);
+    assert.doesNotMatch(reply.answer, /not a government check/i);
+  });
+
   it("keeps the earlier job details when the customer adds timing", () => {
     const reply = answerDennisCue({
       question: "I need it this week",

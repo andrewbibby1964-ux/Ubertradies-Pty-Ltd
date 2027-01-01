@@ -425,7 +425,8 @@ export function answerDennisCue(input: { question: string; history?: ChatTurn[] 
   const question = input.question.trim();
   const history = input.history ?? [];
   const followUp = history.length > 0 && isFollowUp(question, history);
-  const text = followUp ? combinedUserText(question, history) : question;
+  const text = question;
+  const draftText = followUp ? combinedUserText(question, history) : question;
   const lower = text.toLowerCase();
 
   if (question.length < 3) {
@@ -503,8 +504,10 @@ export function answerDennisCue(input: { question: string; history?: ChatTurn[] 
     };
   }
 
-  if (isProviderIntent(text)) return listingReply(text);
-  if (isCustomerIntent(text) && !isHowQuestion(question)) return jobReply(text);
+  if (isProviderIntent(draftText) && (followUp || isProviderIntent(question))) return listingReply(draftText);
+  if (isCustomerIntent(draftText) && !isHowQuestion(question) && (followUp || isCustomerIntent(question))) {
+    return jobReply(draftText);
+  }
 
   if (looksUnclear(question) && history.length === 0) {
     return {
