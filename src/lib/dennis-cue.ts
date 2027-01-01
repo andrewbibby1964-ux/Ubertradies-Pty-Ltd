@@ -63,6 +63,7 @@ function isNewTopic(text: string): boolean {
   return (
     isEmergency(text) ||
     isDispute(text) ||
+    isPlatformFeeQuestion(text) ||
     isCostEstimate(text) ||
     isPriceQuestion(text) ||
     isBadgeQuestion(text) ||
@@ -92,7 +93,21 @@ function isDispute(text: string): boolean {
   );
 }
 
+function isPlatformFeeQuestion(text: string): boolean {
+  if (
+    /\b(what do (tradies|providers|tradespeople) pay|how much do (tradies|providers|tradespeople) pay|(tradie|provider)s? (fees?|pricing|plans?))\b/i.test(
+      text,
+    )
+  ) {
+    return true;
+  }
+  const posting = /\b(post(ing)? (a |the )?job|job post(ing)?|to post)\b/i.test(text);
+  const fee = /\b(cost|costs|free|fee|fees|price|pricing|charge|pay)\b/i.test(text);
+  return posting && fee;
+}
+
 function isCostEstimate(text: string): boolean {
+  if (isPlatformFeeQuestion(text)) return false;
   return /\b(how much (should|would|does|do)|what('s| is) the cost|cost of|price of a|estimate)\b/i.test(text) &&
     /\b(bathroom|kitchen|deck|renovat|job|repair|install|build|paint|roof)\b/i.test(text);
 }
@@ -272,6 +287,35 @@ function uponReply(): DennisCueReply {
   };
 }
 
+function platformFeeReply(question: string): DennisCueReply {
+  const pricing = pageOrFail("pricing");
+  if (!pricing) {
+    return {
+      answer: `I could not read the pricing page, so I will not quote a price from memory. ${contactsLine()}`,
+      links: [{ href: "/pricing", label: "Pricing" }],
+    };
+  }
+  const lines = pricing.text.split("\n").map((line) => line.trim()).filter(Boolean);
+  const freeLine =
+    lines.find((line) => /Customers can post a job for free/i.test(line)) ??
+    "Customers can post a job for free.";
+  const tradieLine =
+    lines.find((line) => /Providers pay credits to unlock/i.test(line)) ??
+    lines.find((line) => /Providers spend credits to unlock/i.test(line)) ??
+    "Providers pay credits to unlock or quote on leads, or they can use a yearly lead pack or Annual Unlimited.";
+  const leadTiers = lines.filter((line) => /credits/.test(line) && /quote|unlock|lead|directory/i.test(line)).slice(0, 4);
+  const yearly = lines.filter((line) => /yearly lead pack|Annual Unlimited|lead pack/i.test(line)).slice(0, 3);
+  const tradieAsked = /\b(tradie|tradies|provider|providers|tradespeople)\b/i.test(question);
+  const detail = tradieAsked
+    ? [tradieLine, ...leadTiers, ...yearly].filter(Boolean).join(" ")
+    : [freeLine, tradieLine, ...leadTiers.slice(0, 2)].filter(Boolean).join(" ");
+  return {
+    answer: `From the pricing page: ${detail} See /pricing. I do not quote prices from memory.`,
+    links: [{ href: "/pricing", label: "Pricing" }],
+    pagesUsed: ["pricing"],
+  };
+}
+
 function priceReply(question: string): DennisCueReply {
   const pricing = pageOrFail("pricing");
   if (!pricing) {
@@ -440,6 +484,7 @@ export function answerDennisCue(input: { question: string; history?: ChatTurn[] 
   }
   if (isUponQuestion(text)) return uponReply();
   if (isDispute(text)) return disputeReply();
+  if (isPlatformFeeQuestion(text)) return platformFeeReply(text);
   if (isCostEstimate(text)) return costReply();
   if (isBadgeQuestion(text)) return badgeReply();
   if (isPriceQuestion(text) && !isCustomerIntent(text)) return priceReply(text);
