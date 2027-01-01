@@ -5,11 +5,13 @@ on:
     branches: [main]
     paths:
       - "scripts/validate_deployment_secrets.py"
+      - "scripts/monitor_domain.py"
       - "tests/**"
       - ".github/workflows/test-validator-unit.yml"
   pull_request:
     paths:
       - "scripts/validate_deployment_secrets.py"
+      - "scripts/monitor_domain.py"
       - "tests/**"
       - ".github/workflows/test-validator-unit.yml"
   workflow_dispatch:

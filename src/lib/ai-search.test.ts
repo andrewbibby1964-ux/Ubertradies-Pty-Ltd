@@ -58,11 +58,11 @@ describe("AI search and crawler signals", () => {
     assert.match(llms, /Register an account/);
     assert.match(llms, /Post real jobs/);
     assert.match(llms, /Receive and compare quotes/);
-    assert.match(llms, /qualified, licensed, and insured tradies/);
+    assert.doesNotMatch(llms, /licensed,? and insured/i);
     assert.match(llms, /medical\/NDIS-equivalent providers/);
     assert.match(llms, /8-step Readiness Checklist/);
     assert.match(llms, /24-language Voice Guide/);
-    assert.match(llms, /Verify credentials/);
+    assert.match(llms, /Submit credentials for an operator document check/);
     assert.match(llms, /Email\/SMS notifications/);
     assert.match(llms, /Stripe multi-currency checkout/);
     assert.match(llms, /any currency Stripe supports/);
@@ -190,9 +190,9 @@ describe("AI search and crawler signals", () => {
     assert.equal(app.url, "https://ubertradies.site");
     assert.equal(app.applicationCategory, "BusinessApplication");
     assert.equal(app.operatingSystem, "Web, iOS, Android");
-    assert.match(app.description, /Get the right work done by qualified, licensed, and insured tradies and professionals, at the right time/);
+    assert.doesNotMatch(app.description, /licensed,? and insured/i);
     assert.match(app.description, /post jobs and compare quotes/);
-    assert.match(app.description, /providers register and verify credentials/);
+    assert.match(app.description, /providers register and list their credentials/);
     assert.match(app.description, /24 languages/);
     assert.match(app.description, /installable Progressive Web App/);
 

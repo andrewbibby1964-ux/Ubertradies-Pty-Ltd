@@ -299,7 +299,7 @@ function organizationContactPoints() {
 }
 
 export const WEB_APPLICATION_DESCRIPTION =
-  "Get the right work done by qualified, licensed, and insured tradies and professionals, at the right time. Uber Tradies is a live marketplace where customers post jobs and compare quotes, providers register and verify credentials, and everyone can use 24 languages and the installable Progressive Web App.";
+  "Find tradies and professionals for the work you need done. Uber Tradies is a live marketplace where customers post jobs and compare quotes, providers register and list their credentials, and everyone can use 24 languages and the installable Progressive Web App.";
 
 export function organizationJsonLd() {
   return {

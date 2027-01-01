@@ -611,8 +611,8 @@ export const moreEn = {
   termsLead:
     "This Platform Services Agreement applies to the Uber Tradies marketplace operated by {operator}, ABN {abn}, ACN {acn}.",
   privacyConsentRequired: "Please agree to the Privacy Policy and Platform Services Agreement before submitting.",
-  privacyNoticeText: "Uber Tradies uses essential cookies, such as language and login, plus Stripe, Vercel, and Google Tag Manager services.",
-  privacyNoticeAccept: "Accept / Got it",
+  privacyNoticeText: "We use essential cookies plus Stripe, Vercel, and Google Tag Manager services.",
+  privacyNoticeAccept: "Got it",
   liveActivityTitle: "Verified live activity",
   sampleDemoTitle: "Sample / Demo records",
   sampleDemoNote:

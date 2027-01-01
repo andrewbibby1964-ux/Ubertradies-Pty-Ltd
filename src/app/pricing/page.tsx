@@ -10,7 +10,7 @@ import { canViewTradiePricing } from "@/lib/tradie-access";
 export const metadata = pageMetadata({
   title: "Pricing",
   description:
-    "What is free on Uber Tradies, what uses credits, current credit pack and plan prices from the live code, whether credits expire, and what happens when a customer receives a quote.",
+    "What is free on Uber Tradies, what uses credits, current credit pack and plan prices, whether credits expire, and what happens when a customer receives a quote.",
   path: "/pricing",
 });
 
@@ -28,8 +28,8 @@ export default async function PricingPage() {
       <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing" }]} />
       <h1 className="text-4xl">Pricing</h1>
       <p className="muted mt-3 leading-7">
-        These figures come from the live Uber Tradies price list operated by {OPERATOR.legalName}. Prices are in
-        Australian dollars. GST treatment follows the existing checkout. This page does not change any price.
+        Posting a job is free. Providers pay with credits, a lead pack, or a monthly plan. Prices are in Australian
+        dollars and are charged by {OPERATOR.legalName}.
       </p>
 
       <section className="card p-6 mt-6">
@@ -38,10 +38,7 @@ export default async function PricingPage() {
           <li>Customers can post a job for free.</li>
           <li>Browsing public provider listings is free.</li>
           <li>Receiving a quote does not charge the customer a marketplace fee. Job payment stays between the customer and the provider.</li>
-          <li>
-            The current site copy says trade businesses can register for free. Whether that stays free is an owner
-            decision. This page does not change registration pricing.
-          </li>
+          <li>Trade businesses can register for free.</li>
         </ul>
       </section>
 
@@ -60,7 +57,7 @@ export default async function PricingPage() {
 
       <section className="card p-6 mt-6">
         <h2 className="text-2xl">Credit packs</h2>
-        <p className="muted mt-2 leading-7">Pay-as-you-go packs. Amounts are the current coded checkout amounts.</p>
+        <p className="muted mt-2 leading-7">Pay-as-you-go packs.</p>
         <ul className="mt-3 grid gap-2">
           {paygPacks.map((pack) => (
             <li key={pack.id}>
@@ -99,7 +96,7 @@ export default async function PricingPage() {
       <section className="card p-6 mt-6">
         <h2 className="text-2xl">Do credits expire?</h2>
         <ul className="mt-3 grid gap-2 leading-7">
-          <li>Pay-as-you-go credit balances stay on the account. The code does not expire those balances.</li>
+          <li>Pay-as-you-go credit balances stay on the account. They do not expire.</li>
           <li>Yearly lead pack benefits last 12 months from payment.</li>
           <li>Legacy monthly lead packs last 31 days.</li>
           <li>Unused monthly plan credits expire when the plan renews.</li>
@@ -121,8 +118,7 @@ export default async function PricingPage() {
         <h2 className="text-2xl">Do providers pay for leads or registration?</h2>
         <p className="mt-3 leading-7">
           Providers pay credits to unlock or quote on leads, or they can use a yearly lead pack, Annual Unlimited, or a
-          monthly plan. Registration is currently described on the site as free for trade businesses. This page does not
-          change that.
+          monthly plan. Registration is free for trade businesses.
         </p>
       </section>
 

@@ -170,5 +170,7 @@
   "plainReviewsTitle": "レビューの仕組み",
   "plainReviewsBody": "完了した仕事の顧客だけがレビューを残せます。Uber Tradies は偽のレビューや推薦文を追加しません。",
   "plainPrivacyTitle": "プライバシーの保護",
-  "plainPrivacyBody": "その仕事の連絡ルールが満たされるまで、顧客の連絡先は非公開です。公開の仕事ページは郊外と連絡先を隠します。"
+  "plainPrivacyBody": "その仕事の連絡ルールが満たされるまで、顧客の連絡先は非公開です。公開の仕事ページは郊外と連絡先を隠します。",
+  "homeLaunchTitle": "Sydney、Newcastle、Central Coast から始めます",
+  "homeMoreTitle": "Uber Tradies のその他の使い方"
 }

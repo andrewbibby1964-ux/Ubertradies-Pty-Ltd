@@ -1462,3 +1462,40 @@ body.has-privacy-notice .support-call-fab {
     width: 1.65rem;
   }
 }
+
+.home-more > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.home-more > summary::-webkit-details-marker { display: none; }
+.home-more > summary::after { content: "+"; margin-inline-start: 0.6rem; }
+.home-more[open] > summary::after { content: "\2212"; }
+.home-more .shell { width: 100%; }
+
+/* On phones the first-visit notice stays short, and the microphone sits in the space it reserves. */
+@media (max-width: 639px) {
+  .privacy-notice {
+    gap: 0.35rem;
+    padding-block-start: 0.5rem;
+    padding-block-end: calc(0.5rem + env(safe-area-inset-bottom));
+  }
+
+  .privacy-notice-copy {
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+
+  .voice-guide-fab {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  body.has-privacy-notice .voice-guide {
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  body.has-privacy-notice .support-call-fab {
+    bottom: calc(var(--privacy-notice-height, 6.5rem) + 0.75rem);
+  }
+}

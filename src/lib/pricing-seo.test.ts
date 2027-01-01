@@ -78,3 +78,20 @@ describe("Public pricing, SEO, international, admin metrics, and smoke coverage"
     assert.match(smoke, /jobs\\\/\[0-9a-f-\]\{36\}/);
   });
 });
+
+describe("Visitor-facing copy", () => {
+  it("keeps internal notes off the pricing page", () => {
+    assert.doesNotMatch(pricing, /owner\s+decision|live code|coded checkout|current site copy|This page does not/i);
+  });
+
+  it("shows other regions on the homepage only when they have listings", () => {
+    assert.equal(home.match(/<HomeEmptyListings \/>/g)?.length, 1);
+    assert.match(home, /<HomeLaunchAreas>/);
+  });
+
+  it("does not park hidden fields off screen, which lets right-to-left pages scroll into blank space", () => {
+    const board = readFileSync(new URL("../components/RecommendationsBoard.tsx", import.meta.url), "utf8");
+    assert.match(board, /name="companyWebsite"/);
+    assert.doesNotMatch(board, /-\d{4,}px/);
+  });
+});

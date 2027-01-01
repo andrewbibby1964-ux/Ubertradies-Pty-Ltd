@@ -12,7 +12,8 @@ Optional environment variables:
   EXPECTED_WWW_CNAME=the-exact-target-from-Manus
   EXPECTED_ROOT_A=1.2.3.4,5.6.7.8
   MAIL_DOMAIN=ubertradies.org
-  EXPECTED_MX=smtp.google.com
+  EXPECTED_MX=ubertradies-org.mail.protection.outlook.com
+  EXPECTED_SPF_INCLUDES=secureserver.net,spf.protection.outlook.com
   CERT_WARN_DAYS=30
   DNS_RESOLVER=https://dns.google/resolve
 """
@@ -37,7 +38,11 @@ WEB_HOSTS = [x.strip().lower().rstrip(".") for x in os.getenv(
 EXPECTED_WWW_CNAME = os.getenv("EXPECTED_WWW_CNAME", "").strip().lower().rstrip(".")
 EXPECTED_ROOT_A = {x.strip() for x in os.getenv("EXPECTED_ROOT_A", "").split(",") if x.strip()}
 EXPECTED_MX = {x.strip().lower().rstrip(".") for x in os.getenv(
-    "EXPECTED_MX", "smtp.google.com"
+    "EXPECTED_MX", "ubertradies-org.mail.protection.outlook.com"
+).split(",") if x.strip()}
+# Microsoft 365 mail bought through GoDaddy uses include:secureserver.net.
+EXPECTED_SPF_INCLUDES = {x.strip().lower().rstrip(".") for x in os.getenv(
+    "EXPECTED_SPF_INCLUDES", "secureserver.net,spf.protection.outlook.com"
 ).split(",") if x.strip()}
 CERT_WARN_DAYS = int(os.getenv("CERT_WARN_DAYS", "30"))
 DNS_RESOLVER = os.getenv("DNS_RESOLVER", "https://dns.google/resolve")
@@ -57,24 +62,13 @@ def dns(name: str, record_type: str) -> list[str]:
     return [str(item["data"]).rstrip(".").lower() for item in payload.get("Answer", []) if "data" in item]
 
 
-def spf_includes_google(record: str, domain: str) -> bool:
-    if "include:_spf.google.com" in record:
-        return True
-    for token in record.split():
-        if not token.startswith("include:"):
-            continue
-        included = token.split(":", 1)[1].strip().lower().rstrip(".")
-        if not included:
-            continue
-        try:
-            nested = [item for item in dns(included, "TXT") if item.startswith("v=spf1")]
-        except Exception:
-            continue
-        if any("include:_spf.google.com" in item for item in nested):
-            return True
-        if included.endswith(f"._spfm.{domain}") and nested:
-            return True
-    return False
+def spf_authorizes_mail_host(record: str) -> bool:
+    includes = {
+        token.split(":", 1)[1].strip().lower().rstrip(".")
+        for token in record.split()
+        if token.lower().startswith(("include:", "+include:"))
+    }
+    return bool(includes & EXPECTED_SPF_INCLUDES)
 
 
 def check_dns_records() -> None:
@@ -121,10 +115,10 @@ def check_dns_records() -> None:
     spf = [record for record in txt if record.startswith("v=spf1")]
     if len(spf) > 1:
         add("SPF", "ERROR", f"multiple SPF records: {spf}")
-    elif len(spf) == 1 and spf_includes_google(spf[0], MAIL_DOMAIN):
+    elif len(spf) == 1 and spf_authorizes_mail_host(spf[0]):
         add("SPF", "OK", spf[0])
     else:
-        add("SPF", "ERROR", f"Google Workspace SPF not found: {spf or 'none'}")
+        add("SPF", "ERROR", f"expected mail host not in SPF: {spf or 'none'} expected_one_of={sorted(EXPECTED_SPF_INCLUDES)}")
 
     dmarc_records = [record for record in dmarc if record.lower().startswith("v=dmarc1")]
     if len(dmarc_records) == 1:

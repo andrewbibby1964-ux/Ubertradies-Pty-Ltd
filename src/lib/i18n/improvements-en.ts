@@ -257,6 +257,10 @@ export const improvementsEn = {
   homeRecruitFounding: "Founding Tradies",
   homeRecruitFoundingLead:
     "Australian trade businesses that register while founding places remain can be recorded as Founding Tradies. Founding status is not a credit, discount, or verification badge.",
+  homeLaunchTitle: "Starting in Sydney, Newcastle and the Central Coast",
+  homeLaunchLead:
+    "We are signing up local trade businesses here first. You can still post a job or register from anywhere.",
+  homeMoreTitle: "More ways to use Uber Tradies",
   homeEmptyListings: "No listed providers in this area yet.",
   homeLiveActivityTitle: "Recent marketplace activity",
   homeLiveActivityLead:
