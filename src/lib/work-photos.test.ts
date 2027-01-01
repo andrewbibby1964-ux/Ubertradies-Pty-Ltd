@@ -21,6 +21,9 @@ describe("Before and after job photos", () => {
   it("escapes captions, strips contact details, and hides street addresses", () => {
     assert.equal(sanitizeWorkCaption(`  Kitchen <script>alert(1)</script>  `), "Kitchen alert(1)");
     assert.match(sanitizeWorkCaption("Call 0412 345 678 after the job"), /\[contact hidden\]/);
+    assert.equal(sanitizeWorkCaption("Phone +61 412 345 678"), "Phone [contact hidden]");
+    assert.equal(sanitizeWorkCaption("Call (02) 9876 5432 today"), "Call [contact hidden] today");
+    assert.equal(sanitizeWorkCaption("Phone +61 412 345 678").includes("678"), false);
     assert.equal(sanitizeWorkCaption("Retile at 12 Smith Street"), "Retile at [address hidden]");
     assert.equal(sanitizeWorkCaption("Retile at 12 Smith St"), "Retile at [address hidden]");
     assert.equal(sanitizeWorkCaption("Fence along 8 King Rd"), "Fence along [address hidden]");

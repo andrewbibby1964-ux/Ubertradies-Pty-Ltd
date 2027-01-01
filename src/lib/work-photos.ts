@@ -128,7 +128,9 @@ function redactPhones(value: string): string {
   while (i < value.length) {
     const ch = value[i] ?? "";
     const next = value[i + 1] ?? "";
-    const startsPhone = isDigit(ch) || (ch === "+" && isDigit(next));
+    const startsPhone =
+      isDigit(ch) ||
+      ((ch === "+" || ch === "(") && (isDigit(next) || next === " " || next === "("));
     if (!startsPhone) {
       out += ch;
       i += 1;
@@ -136,22 +138,26 @@ function redactPhones(value: string): string {
     }
     let end = i;
     let digits = 0;
-    while (end < value.length && end - i < 24) {
+    while (end < value.length && end - i < 24 && digits < 15) {
       const current = value[end] ?? "";
       if (isDigit(current)) {
         digits += 1;
         end += 1;
-        if (digits >= 15) break;
         continue;
       }
-      if (current === "(" || current === ")" || current === "." || current === "-") {
+      if (current === "+" || current === "(" || current === ")" || current === "." || current === "-") {
         end += 1;
         continue;
       }
       if (current === " ") {
         let look = end + 1;
-        while (look < value.length && value[look] === " ") look += 1;
-        if (digits >= 8 && isDigit(value[look] ?? "")) break;
+        while (
+          look < value.length &&
+          (value[look] === " " || value[look] === "(" || value[look] === ")" || value[look] === "." || value[look] === "-")
+        ) {
+          look += 1;
+        }
+        if (!isDigit(value[look] ?? "")) break;
         end += 1;
         continue;
       }
