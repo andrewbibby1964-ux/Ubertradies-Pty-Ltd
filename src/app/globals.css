@@ -1466,8 +1466,6 @@ body.has-privacy-notice .support-call-fab {
   display: grid;
   gap: 0.85rem;
   padding: 1rem;
-  max-height: min(62vh, 36rem);
-  overflow: auto;
 }
 
 .secretary-bubble {
@@ -1488,13 +1486,21 @@ body.has-privacy-notice .support-call-fab {
 }
 
 .secretary-draft {
-  white-space: pre-wrap;
+  display: grid;
+  gap: 0.45rem;
   font: inherit;
 }
 
+.secretary-draft dt {
+  font-weight: 700;
+}
+
+.secretary-draft dd {
+  margin: 0;
+}
+
 .secretary-composer {
-  position: sticky;
-  bottom: calc(0.5rem + env(safe-area-inset-bottom));
+  margin-bottom: calc(4.5rem + env(safe-area-inset-bottom));
 }
 
 .site-header-home {

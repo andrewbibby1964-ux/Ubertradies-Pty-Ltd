@@ -48,6 +48,24 @@ type ChatMessage = {
   reply?: Reply;
 };
 
+function DraftFields({ text }: { text: string }) {
+  const rows = text.split("\n").map((line) => {
+    const splitAt = line.indexOf(":");
+    if (splitAt < 0) return { label: "", value: line };
+    return { label: line.slice(0, splitAt), value: line.slice(splitAt + 1).trim() };
+  });
+  return (
+    <dl className="notice mt-3 secretary-draft">
+      {rows.map((row) => (
+        <div key={`${row.label}-${row.value}`}>
+          <dt>{row.label}</dt>
+          <dd>{row.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 const PROMPTS = [
   "promptDeck",
   "promptListing",
@@ -85,7 +103,7 @@ export default function SecretaryPage() {
 
   useEffect(() => {
     sessionStorage.setItem("ut_secretary_chat", JSON.stringify(messages));
-    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    if (messages.length) endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages]);
 
   useEffect(() => {
@@ -227,12 +245,8 @@ export default function SecretaryPage() {
             <article key={`${message.role}-${index}`} className={`secretary-bubble ${message.role === "user" ? "is-user" : "is-assistant"}`}>
               <p className="secretary-bubble-label">{message.role === "user" ? t("secretaryYou") : SECRETARY.displayName}</p>
               <p className="leading-7 whitespace-pre-wrap">{message.content}</p>
-              {message.reply?.jobDraftText ? (
-                <pre className="notice mt-3 secretary-draft">{message.reply.jobDraftText}</pre>
-              ) : null}
-              {message.reply?.listingDraftText ? (
-                <pre className="notice mt-3 secretary-draft">{message.reply.listingDraftText}</pre>
-              ) : null}
+              {message.reply?.jobDraftText ? <DraftFields text={message.reply.jobDraftText} /> : null}
+              {message.reply?.listingDraftText ? <DraftFields text={message.reply.listingDraftText} /> : null}
               {message.reply ? (
                 <div className="mt-3 flex flex-wrap gap-2">
                   {message.reply.job && !message.reply.job.deferred ? (

@@ -135,6 +135,13 @@ function formatJobDraft(job: JobDraft, extras: { budget: string; timing: string;
   ].join("\n");
 }
 
+function listingAbout(text: string): string {
+  if (/\b(help me write|write my listing|my listing)\b/i.test(text) && text.length < 120) {
+    return "Not provided";
+  }
+  return text.slice(0, 400) || "Not provided";
+}
+
 function formatListingDraft(listing: ProviderListingDraft): string {
   return [
     `Business name: ${listing.businessName}`,
@@ -341,8 +348,12 @@ function listingReply(text: string): DennisCueReply {
     businessName: "Not provided",
     category: trade ? tradeName(trade) : "Not provided",
     trade,
-    serviceAreas: place ? `${place.suburb}, ${place.region}` : "Not provided",
-    about: redacted.slice(0, 400) || "Not provided",
+    serviceAreas: place
+      ? place.suburb === place.region
+        ? place.suburb
+        : `${place.suburb}, ${place.region}`
+      : "Not provided",
+    about: listingAbout(redacted),
     services: trade ? `${tradeName(trade)} services as described by the provider` : "Not provided",
     availability: extractTiming(text) || "Not provided",
     detailsToHaveReady: details,
@@ -355,7 +366,7 @@ function listingReply(text: string): DennisCueReply {
   return {
     answer: missing.length
       ? `I can draft a listing, but I still need ${missing.slice(0, 2).join(" and ")}. ${details} I cannot register you. Check the draft, then use /register?role=provider.`
-      : `Here is a listing draft from what you said. Qualifications stay as your own claims, not as checked by Uber Tradies. ${details} I cannot register you or promise work. Check the draft, then continue at /register?role=provider. Do not paste licence, policy, or ID numbers in this chat.`,
+      : "Here is a listing draft from what you said. Qualifications stay as your own claims, not as checked by Uber Tradies. Check Details to have ready in the draft, then continue at /register?role=provider. See /safety. I cannot register you or promise work. Do not paste licence, policy, or ID numbers in this chat.",
     links: [
       { href: `/register?role=provider${trade ? `&trade=${encodeURIComponent(trade)}` : ""}`, label: "Register as a provider" },
       { href: "/safety", label: "Safety" },
