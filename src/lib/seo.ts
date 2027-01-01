@@ -88,6 +88,7 @@ export const PUBLIC_SITEMAP_PATHS = [
   "/founding-tradies",
   "/grow",
   "/verification",
+  "/pricing",
 ] as const;
 
 export const SITEMAP_PRIORITIES: Record<(typeof PUBLIC_SITEMAP_PATHS)[number], number> = {
@@ -129,6 +130,7 @@ export const SITEMAP_PRIORITIES: Record<(typeof PUBLIC_SITEMAP_PATHS)[number], n
   "/founding-tradies": 0.86,
   "/grow": 0.8,
   "/verification": 0.7,
+  "/pricing": 0.8,
 };
 
 export const EXCLUDED_SITEMAP_PATHS = [
@@ -141,7 +143,6 @@ export const EXCLUDED_SITEMAP_PATHS = [
   "/payments",
   "/benchmarks",
   "/advertise",
-  "/pricing",
   "/credits",
 ] as const;
 

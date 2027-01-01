@@ -36,7 +36,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
         job.id,
         quote.id,
       ]);
-      await query(`update quotes set status = 'accepted' where id = $1`, [quote.id]);
+      await query(`update quotes set status = 'accepted', accepted_at = now() where id = $1`, [quote.id]);
       await query(
         `update jobs set status = 'Booked', booked_quote_id = $1, updated_at = now() where id = $2`,
         [quote.id, job.id],

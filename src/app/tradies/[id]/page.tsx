@@ -19,10 +19,13 @@ import { getTradieById, listReviewsForTradie, listTradiePhotos } from "@/lib/que
 import { listWorkPairsForTradie } from "@/lib/work-photo-store";
 import { pageMetadata, truncateDescription } from "@/lib/seo";
 import { cleanBusinessName } from "@/lib/validate";
+import { tradieIdFromParam, tradiePublicPath } from "@/lib/tradie-urls";
+import { JsonLd } from "@/components/JsonLd";
+import { SITE_URL } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
-  const tradie = await getTradieById(id);
+  const tradie = await getTradieById(tradieIdFromParam(id));
   if (!tradie) {
     return pageMetadata({
       title: "Provider not found",
@@ -39,13 +42,13 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     description: truncateDescription(
       `${safeName} offers ${trades || "lawful work"} in ${regions || "listed markets"} on Uber Tradies. ${tradie.bio}`,
     ),
-    path: `/tradies/${tradie.id}`,
+    path: tradiePublicPath(tradie.id, safeName),
   });
 }
 
 export default async function TradieProfilePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const tradie = await getTradieById(id);
+  const tradie = await getTradieById(tradieIdFromParam(id));
   if (!tradie) notFound();
   const reviews = await listReviewsForTradie(tradie.id);
   const photos = await listTradiePhotos(tradie.id);
@@ -58,11 +61,21 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
 
   return (
     <div className="shell py-10 grid gap-6 lg:grid-cols-[1.3fr_0.7fr]">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          name: tradie.business_name,
+          description: tradie.bio,
+          url: `${SITE_URL}${tradiePublicPath(tradie.id, tradie.business_name)}`,
+          areaServed: tradie.regions,
+        }}
+      />
       <PublicJsonLd
         items={[
           { name: "Home", path: "/" },
           { name: "Find providers", path: "/tradies" },
-          { name: tradie.business_name, path: `/tradies/${tradie.id}` },
+          { name: tradie.business_name, path: tradiePublicPath(tradie.id, tradie.business_name) },
         ]}
       />
       <article className="card p-6">

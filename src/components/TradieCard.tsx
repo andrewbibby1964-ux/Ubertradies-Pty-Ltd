@@ -5,6 +5,7 @@ import { sharedCurrencyRegion } from "@/lib/constants";
 import { rateRange, stars } from "@/lib/format";
 import { TRADE_KEYS } from "@/lib/i18n/catalog";
 import { photoPublicUrl, publicWebsiteHref } from "@/lib/photos";
+import { tradiePublicPath } from "@/lib/tradie-urls";
 import type { TradieCard as TradieCardType } from "@/lib/types";
 import { AvailabilityBadge, VerificationBadge } from "./Badges";
 import { TrustBadges } from "./TrustBadges";
@@ -38,10 +39,10 @@ export function TradieCard({ tradie }: { tradie: TradieCardType }) {
         {tradie.subscription_plan === "business" ? <span className="badge badge-ok">{t("planBadgeBusiness")}</span> : null}
       </div>
       <h3 className="text-xl leading-tight">
-        <Link href={`/tradies/${tradie.id}`}>{tradie.business_name}</Link>
+        <Link href={tradiePublicPath(tradie.id, tradie.business_name)}>{tradie.business_name}</Link>
       </h3>
       <div className="mt-3 flex flex-wrap gap-2">
-        <Link href={`/tradies/${tradie.id}`} className="btn btn-primary">
+        <Link href={tradiePublicPath(tradie.id, tradie.business_name)} className="btn btn-primary">
           {t("viewInformation")}
         </Link>
         {website ? (

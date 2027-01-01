@@ -24,7 +24,6 @@ const NETWORK_ONLY_PREFIXES = [
   "/secretary",
   "/payments",
   "/credits",
-  "/pricing",
 ] as const;
 
 const NETWORK_ONLY_MARKERS = ["stripe", "checkout", "webhook", "session", "auth"] as const;

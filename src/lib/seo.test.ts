@@ -86,7 +86,7 @@ describe("SEO metadata helpers", () => {
     assert.match(robotsSource, /Applebot-Extended/);
     assert.match(robotsSource, /"\/llms.txt"/);
     assert.match(robotsSource, /"\/_next\/"/);
-    for (const path of ["/api/", "/dashboard", "/admin", "/pricing", "/credits", "/payments", "/benchmarks", "/advertise"]) {
+    for (const path of ["/api/", "/dashboard", "/admin", "/credits", "/payments", "/benchmarks", "/advertise"]) {
       assert.match(robotsSource, new RegExp(`"${path}"`));
     }
     assert.match(robotsSource, /sitemap: "https:\/\/ubertradies.site\/sitemap.xml"/);

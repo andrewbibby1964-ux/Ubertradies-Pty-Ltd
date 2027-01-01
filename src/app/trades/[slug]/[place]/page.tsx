@@ -3,21 +3,25 @@ import { notFound } from "next/navigation";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { ShareUberTradies } from "@/components/ShareUberTradies";
 import { T } from "@/components/T";
-import { LOCAL_LANDINGS, localLanding, localLandingMetadata, localLandingPath } from "@/lib/local-landings";
+import { LOCAL_LANDINGS, localLanding, localLandingMetadata, localLandingPathFor } from "@/lib/local-landings";
 import { listTradies } from "@/lib/queries";
 import { TradieCard } from "@/components/TradieCard";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return LOCAL_LANDINGS.map((landing) => ({ slug: landing.trade, place: landing.place }));
+  return LOCAL_LANDINGS.map((landing) => {
+    const path = localLandingPathFor(landing).split("/");
+    return { slug: path[2], place: path[3] };
+  });
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string; place: string }> }) {
   const { slug, place } = await params;
   const landing = localLanding(slug, place);
   if (!landing) return {};
-  return localLandingMetadata(landing);
+  const tradies = await listTradies({ trade: landing.catalogSlug, region: landing.region });
+  return localLandingMetadata(landing, tradies.length > 0);
 }
 
 export default async function LocalTradePlacePage({
@@ -36,7 +40,7 @@ export default async function LocalTradePlacePage({
         items={[
           { name: "Home", path: "/" },
           { name: "Trades", path: "/trades" },
-          { name: landing.title, path: localLandingPath(landing.trade, landing.place) },
+          { name: landing.title, path: localLandingPathFor(landing) },
         ]}
       />
       <p className="text-sm">
