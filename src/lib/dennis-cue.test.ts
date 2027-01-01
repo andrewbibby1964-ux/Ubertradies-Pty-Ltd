@@ -144,4 +144,49 @@ describe("spec scenarios", () => {
     assert.match(listing.answer, /cannot register/i);
     assert.match(listing.answer, /\/safety/);
   });
+
+  it("routes the latest message instead of an earlier topic", () => {
+    const afterBadge = answerDennisCue({
+      question: "My deck is rotting and I need someone in Gosford to fix it before Easter",
+      history: [{ role: "user", content: "Does the Compliance Checked badge mean they're licensed?" }],
+    });
+    assert.ok(afterBadge.job);
+    assert.match(afterBadge.jobDraftText ?? "", /Gosford/);
+
+    const afterJob = answerDennisCue({
+      question: "How many credits does it cost to quote on a job?",
+      history: [{ role: "user", content: "My deck is rotting and I need someone in Gosford to fix it before Easter" }],
+    });
+    assert.equal(afterJob.job, undefined);
+    assert.match(afterJob.answer, /2 credits/);
+    assert.deepEqual(afterJob.pagesUsed, ["pricing"]);
+  });
+
+  it("does not copy a rejected secret into a later draft", () => {
+    const reply = answerDennisCue({
+      question: "I need a carpenter in Gosford to fix a rotting deck",
+      history: [{ role: "user", content: "My password is hunter2 and my card number is 4111111111111111" }],
+    });
+    const draft = `${reply.jobDraftText ?? ""}\n${reply.job?.description ?? ""}`;
+    assert.doesNotMatch(draft, /hunter2|4111111111111111|password|card number/i);
+  });
+
+  it("answers pack, plan, and expiry questions from the pricing page", () => {
+    const packs = answerDennisCue({ question: "How much do credit packs cost?" });
+    assert.match(packs.answer, /A\$/);
+    assert.match(packs.answer, /\/pricing/);
+    const plans = answerDennisCue({ question: "What do the monthly plans cost?" });
+    assert.match(plans.answer, /per month|A\$/);
+    const expiry = answerDennisCue({ question: "Do credits expire?" });
+    assert.match(expiry.answer, /expire/i);
+  });
+
+  it("still drafts a listing when the provider says they are licensed", () => {
+    const reply = answerDennisCue({
+      question: "I'm a licensed electrician in Newcastle. Help me write my listing",
+    });
+    assert.ok(reply.listing);
+    assert.equal(reply.pagesUsed?.[0], "safety");
+    assert.doesNotMatch(reply.answer, /not a government check/i);
+  });
 });

@@ -49,9 +49,31 @@ function excerpt(text: string, max = 420): string {
   return cleaned.length > max ? `${cleaned.slice(0, max).trim()}…` : cleaned;
 }
 
+function safeUserTurns(history: ChatTurn[]): string[] {
+  return history
+    .filter((turn) => turn.role === "user" && !containsSecretRequestOrShare(turn.content))
+    .map((turn) => turn.content);
+}
+
 function combinedUserText(question: string, history: ChatTurn[]): string {
-  const prior = history.filter((turn) => turn.role === "user").map((turn) => turn.content);
-  return [...prior, question].join("\n");
+  return [...safeUserTurns(history), question].join("\n");
+}
+
+function isNewTopic(text: string): boolean {
+  return (
+    isEmergency(text) ||
+    isDispute(text) ||
+    isCostEstimate(text) ||
+    isPriceQuestion(text) ||
+    isBadgeQuestion(text) ||
+    isUponQuestion(text) ||
+    isHowQuestion(text) ||
+    /\b(privacy|personal information|your name|who are you)\b/i.test(text)
+  );
+}
+
+function isFollowUp(question: string): boolean {
+  return !isNewTopic(question) && !isProviderIntent(question) && !isCustomerIntent(question);
 }
 
 function isEmergency(text: string): boolean {
@@ -76,7 +98,7 @@ function isPriceQuestion(text: string): boolean {
 }
 
 function isBadgeQuestion(text: string): boolean {
-  return /\b(compliance checked|badge|badges|licensed|verified|verification|government check)\b/i.test(text);
+  return /\b(compliance checked|badge|badges|verification|government check)\b/i.test(text);
 }
 
 function isUponQuestion(text: string): boolean {
@@ -252,16 +274,16 @@ function priceReply(question: string): DennisCueReply {
       links: [{ href: "/pricing", label: "Pricing" }],
     };
   }
-  const quoteLine = pricing.text
-    .split("\n")
-    .find((line) => /quote submission|lead unlock/i.test(line));
-  const lead = /quote/i.test(question)
-    ? quoteLine
-      ? `From the pricing page: ${quoteLine}`
-      : "The pricing page lists the current credit costs."
-    : "Here is what the pricing page currently says.";
+  const lines = pricing.text.split("\n").map((line) => line.trim()).filter(Boolean);
+  const quoteLine = lines.find((line) => /quote submission|lead unlock/i.test(line));
+  const expiryLine = lines.find((line) => /expire/i.test(line));
+  const packLines = lines.filter((line) => /credits for|per month|lead pack|credit pack/i.test(line)).slice(0, 6);
+  let detail = excerpt(pricing.text, 700);
+  if (/quote/i.test(question) && quoteLine) detail = quoteLine;
+  else if (/expire/i.test(question) && expiryLine) detail = expiryLine;
+  else if (/\b(pack|packs|plan|plans)\b/i.test(question) && packLines.length) detail = packLines.join(" ");
   return {
-    answer: `${lead} See /pricing. I do not quote prices from memory.`,
+    answer: `From the pricing page: ${detail} See /pricing. I do not quote prices from memory.`,
     links: [{ href: "/pricing", label: "Pricing" }],
     pagesUsed: ["pricing"],
   };
@@ -388,7 +410,8 @@ function identityReply(): DennisCueReply {
 export function answerDennisCue(input: { question: string; history?: ChatTurn[] }): DennisCueReply {
   const question = input.question.trim();
   const history = input.history ?? [];
-  const text = combinedUserText(question, history);
+  const followUp = history.length > 0 && isFollowUp(question);
+  const text = followUp ? combinedUserText(question, history) : question;
   const lower = text.toLowerCase();
 
   if (question.length < 3) {
