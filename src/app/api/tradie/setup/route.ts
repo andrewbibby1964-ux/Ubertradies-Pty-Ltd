@@ -1,6 +1,7 @@
 import { withRole, readJson } from "@/lib/api";
 import { isActiveRegion, isTradeSlug } from "@/lib/constants";
-import { sql, sqlOne } from "@/lib/db";
+import { clearStaleChecks, lockCheckedDetails } from "@/lib/credential-checks";
+import { sql, sqlOne, withTransaction } from "@/lib/db";
 import { getTradieByUserId } from "@/lib/queries";
 import { listingExceedsPlanLimits } from "@/lib/subscription-plans";
 import { planLimitsForUser } from "@/lib/subscriptions";
@@ -35,11 +36,15 @@ export async function POST(request: Request) {
         )?.id;
     if (!profileId) return jsonError("Could not save setup.", 500);
     if (existing) {
-      await sql(`update tradie_profiles set business_name = $2, abn = coalesce($3, abn) where id = $1`, [
-        profileId,
-        businessName,
-        abn,
-      ]);
+      await withTransaction(async (query) => {
+        const before = await lockCheckedDetails(query, profileId);
+        await query(`update tradie_profiles set business_name = $2, abn = coalesce($3, abn) where id = $1`, [
+          profileId,
+          businessName,
+          abn,
+        ]);
+        if (before) await clearStaleChecks(query, profileId, before);
+      });
     }
     await sql(`delete from tradie_trades where tradie_id = $1`, [profileId]);
     await sql(`insert into tradie_trades (tradie_id, trade_slug) values ($1, $2)`, [profileId, trade]);

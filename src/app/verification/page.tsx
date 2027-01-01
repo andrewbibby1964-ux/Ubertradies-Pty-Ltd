@@ -12,7 +12,9 @@ export const metadata = pageMetadata({
 
 const ITEMS = [
   ["badgeAbnChecked", "badgeAbnExplain"],
-  ["badgeLicenceSupplied", "badgeLicenceExplain"],
+  ["badgeLicenceChecked", "badgeLicenceExplain"],
+  ["badgeInsuranceChecked", "badgeInsuranceExplain"],
+  ["badgeIdentityChecked", "badgeIdentityExplain"],
   ["badgeOperatorReviewed", "badgeOperatorExplain"],
 ] as const;
 

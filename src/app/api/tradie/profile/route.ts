@@ -3,6 +3,7 @@ import { countryForRegion, currencyForRegion, isActiveRegion, isTradeSlug } from
 import { isNotApplicable, missingProfileDetails, NOT_APPLICABLE } from "@/lib/credentials";
 import { isValidAbn, looksLikeAbn } from "@/lib/legal-identity";
 import { isSupportedCountry, isWorkMode, normalizeCountry } from "@/lib/geo";
+import { clearStaleChecks, lockCheckedDetails } from "@/lib/credential-checks";
 import { withTransaction } from "@/lib/db";
 import { getTradieByUserId } from "@/lib/queries";
 import { normalizeJobAlertRadius, resolveJobAlertPreference } from "@/lib/job-alerts";
@@ -222,12 +223,14 @@ export async function PUT(request: Request) {
     }
 
     const profile = await withTransaction(async (query) => {
+      const before = existing ? await lockCheckedDetails(query, existing.id) : null;
       const rows = existing
         ? await query<{ id: string }>(
             `update tradie_profiles set
                business_name = $2, bio = $3, hourly_rate_min = $4, hourly_rate_max = $5, callout_fee = $6,
                abn = $7, licence_number = $8, licence_type = $9, insurance_provider = $10, insurance_policy = $11,
-               insurance_expiry = $12, availability = $13, verification_status = $14, country = $15,
+               insurance_expiry = $12, availability = $13,
+               verification_status = case when verification_status = 'Unverified' then $14 else verification_status end, country = $15,
                languages = $16, work_modes = $17, rate_currency = $18,
                public_liability_insurer = $19, public_liability_policy = $20, public_liability_expiry = $21,
                hbcf_provider = $22, hbcf_policy = $23, qualification_name = $24, qualification_number = $25,
@@ -396,6 +399,12 @@ export async function PUT(request: Request) {
           jobAlertEmail,
         ],
       );
+      await query(`update tradie_profiles set licence_expiry = $2, qualification_expiry = $3 where id = $1`, [
+        tradieId,
+        dateOrNull(body.licenceExpiry),
+        dateOrNull(body.qualificationExpiry),
+      ]);
+      if (before) await clearStaleChecks(query, tradieId, before);
       await query("delete from tradie_trades where tradie_id = $1", [tradieId]);
       for (const trade of trades) {
         await query("insert into tradie_trades (tradie_id, trade_slug) values ($1, $2)", [tradieId, trade]);

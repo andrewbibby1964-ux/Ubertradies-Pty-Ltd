@@ -1,0 +1,44 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { staleChecks, type CheckedDetails } from "./credential-checks.ts";
+import { contentDisposition } from "./tradie-documents.ts";
+
+const details: CheckedDetails = {
+  business_name: "Coast Plumbing",
+  legal_name: "Coast Plumbing Pty Ltd",
+  abn: "72 702 459 256",
+  licence_number: "123456C",
+  licence_type: "Plumber",
+  licence_expiry: "2028-01-01",
+  public_liability_insurer: "Insurer",
+  public_liability_policy: "PL-1",
+  public_liability_expiry: "2027-06-01",
+};
+const none = { abn: false, licence: false, insurance: false, identity: false };
+
+describe("Checks end when the details behind them change", () => {
+  it("keeps checks when nothing relevant changed", () => {
+    assert.deepEqual(staleChecks(details, { ...details }), none);
+    assert.deepEqual(staleChecks({ ...details, legal_name: null }, { ...details, legal_name: "" }), none);
+  });
+
+  it("ends only the check whose details changed", () => {
+    assert.deepEqual(staleChecks(details, { ...details, abn: "other" }), { ...none, abn: true });
+    assert.deepEqual(staleChecks(details, { ...details, licence_expiry: "2030-01-01" }), { ...none, licence: true });
+    assert.deepEqual(staleChecks(details, { ...details, public_liability_expiry: "2030-01-01" }), {
+      ...none,
+      insurance: true,
+    });
+  });
+
+  it("ends every check when the listing takes another name", () => {
+    const all = { abn: true, licence: true, insurance: true, identity: true };
+    assert.deepEqual(staleChecks(details, { ...details, business_name: "Someone Else" }), all);
+    assert.deepEqual(staleChecks(details, { ...details, legal_name: "Someone Else" }), all);
+  });
+
+  it("downloads evidence instead of opening it on the site", () => {
+    assert.match(contentDisposition("a.pdf"), /^attachment;/);
+    assert.equal(contentDisposition(`a'(1)\\".pdf`), `attachment; filename="a'(1).pdf"; filename*=UTF-8''a%27%281%29.pdf`);
+  });
+});

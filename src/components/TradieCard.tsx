@@ -33,7 +33,15 @@ export function TradieCard({ tradie }: { tradie: TradieCardType }) {
       <div className="flex flex-wrap gap-2 mb-3">
         <VerificationBadge status={tradie.verification_status} />
         <AvailabilityBadge value={tradie.availability} />
-        <TrustBadges abn={tradie.abn} licenceNumber={tradie.licence_number} verificationStatus={tradie.verification_status} />
+        <TrustBadges
+          abn={tradie.abn}
+          licenceNumber={tradie.licence_number}
+          verificationStatus={tradie.verification_status}
+          abnChecked={tradie.abn_checked}
+          licenceChecked={tradie.licence_checked}
+          insuranceChecked={tradie.insurance_checked}
+          identityChecked={tradie.identity_checked}
+        />
         {tradie.advertised ? <span className="badge badge-ok">{t("advertised")}</span> : null}
         {tradie.subscription_plan === "pro" ? <span className="badge badge-ok">{t("planBadgePro")}</span> : null}
         {tradie.subscription_plan === "business" ? <span className="badge badge-ok">{t("planBadgeBusiness")}</span> : null}

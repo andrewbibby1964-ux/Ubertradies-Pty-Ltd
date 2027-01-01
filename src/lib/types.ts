@@ -49,6 +49,10 @@ export type TradieCard = {
   listing_status: "active" | "hidden";
   abn?: string | null;
   licence_number?: string | null;
+  abn_checked?: boolean;
+  licence_checked?: boolean;
+  insurance_checked?: boolean;
+  identity_checked?: boolean;
   trades: string[];
   regions: string[];
   suburbs: string[];
@@ -89,6 +93,8 @@ export type TradieProfile = TradieCard & {
   qualification_name?: string | null;
   qualification_number?: string | null;
   qualification_institution?: string | null;
+  licence_expiry?: string | null;
+  qualification_expiry?: string | null;
   professional_indemnity_insurer?: string | null;
   professional_indemnity_policy?: string | null;
   legal_name?: string | null;
