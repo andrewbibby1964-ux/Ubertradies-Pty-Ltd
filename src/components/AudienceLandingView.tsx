@@ -10,7 +10,7 @@ export function AudienceLandingView({ landing, jsonLd }: { landing: AudienceLand
     <div className="shell py-10 pb-24">
       <JsonLd data={jsonLd} />
       <p className="text-sm">
-        <Link href="/">Uber Tradies</Link>
+        <Link href="/">Ubertradies</Link>
       </p>
       <h1 className="text-4xl mt-3">
         <T k={landing.titleKey} />

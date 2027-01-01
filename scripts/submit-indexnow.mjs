@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Submit public Uber Tradies sitemap URLs to IndexNow after deploy.
+ * Submit public Ubertradies sitemap URLs to IndexNow after deploy.
  * Do not run this from the unit-test suite.
  */
 const INDEXNOW_KEY = "ubertradies-site-indexnow-key";

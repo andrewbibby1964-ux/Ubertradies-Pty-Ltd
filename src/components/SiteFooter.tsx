@@ -41,7 +41,7 @@ export function SiteFooter() {
     <footer className="mt-16 border-t border-[var(--line)] bg-[var(--sand)]">
       <div className="shell py-10 grid gap-8 md:grid-cols-3">
         <div>
-          <p className="display text-xl">Uber Tradies</p>
+          <p className="display text-xl">Ubertradies</p>
           <p className="mt-2 text-sm font-semibold">{OPERATOR.legalName}</p>
           <p className="muted mt-1 text-sm leading-6">
             <a href={OPERATOR.abrUrl} rel="noreferrer" target="_blank">{`ABN ${OPERATOR.abn}`}</a>
@@ -53,6 +53,7 @@ export function SiteFooter() {
             {t("uponFooterPledge")}{" "}
             <Link href="/upon">{t("uponReadMore")}</Link>
           </p>
+          <p className="mt-2 text-sm leading-6 font-semibold">{t("uponFounderStatement")}</p>
         </div>
         <nav className="footer-nav text-sm grid gap-2" aria-label="Footer">
           <Link href="/tradies">{t("navFindProviders")}</Link>
@@ -75,6 +76,7 @@ export function SiteFooter() {
           <Link href="/trades">{t("seoTradeGuides")}</Link>
           <Link href="/regions">{t("seoRegionGuides")}</Link>
           <Link href="/how-it-works">{t("navHowItWorks")}</Link>
+          <Link href="/what-is-ubertradies">{t("whatIsUbertradiesNav")}</Link>
           <Link href="/pricing">{t("navPricing")}</Link>
           <Link href="/faq">{t("navFaq")}</Link>
           {tradieViewer ? <Link href="/benchmarks">{t("navBenchmarks")}</Link> : null}

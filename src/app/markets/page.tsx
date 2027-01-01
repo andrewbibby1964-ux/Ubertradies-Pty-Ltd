@@ -26,7 +26,7 @@ export async function generateMetadata({
   return pageMetadata({
     title: "Live markets worldwide",
     description:
-      "See live Uber Tradies markets for local work in every city and region, plus international and cross-border jobs worldwide.",
+      "See live Ubertradies markets for local work in every city and region, plus international and cross-border jobs worldwide.",
     path: "/markets",
     locale: await localeFromPageSearch(searchParams),
   });
@@ -51,7 +51,7 @@ export default async function MarketsPage() {
         </h2>
         <p className="muted mt-2 leading-7">
           Pick a country to see local currency, trade categories, licensing notes, and privacy or consumer information.
-          A country page does not mean Uber Tradies already has an established provider network there.
+          A country page does not mean Ubertradies already has an established provider network there.
         </p>
         <div className="grid-cards mt-4">
           {COUNTRY_GUIDES.map((guide) => {

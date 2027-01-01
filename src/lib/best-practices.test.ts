@@ -44,6 +44,7 @@ describe("Worldwide best-practice surfaces", () => {
       "/how-it-works",
       "/faq",
       "/upon",
+      "/what-is-ubertradies",
     ]) {
       assert.equal(PUBLIC_SITEMAP_PATHS.includes(path as (typeof PUBLIC_SITEMAP_PATHS)[number]), true, path);
     }
@@ -118,8 +119,8 @@ describe("Worldwide best-practice surfaces", () => {
     assert.match(layoutSource, /appleWebApp: \{ capable: true, title: SITE_NAME, statusBarStyle: "default" \}/);
     assert.match(manifestSource, /start_url: "\/"/);
     assert.match(manifestSource, /display: "standalone"/);
-    assert.match(manifestSource, /name: "Uber Tradies"/);
-    assert.match(manifestSource, /short_name: "Uber Tradies"/);
+    assert.match(manifestSource, /name: "Ubertradies"/);
+    assert.match(manifestSource, /short_name: "Ubertradies"/);
   });
 
   it("publishes RFC 9116 security.txt and llms.txt with official contacts only", () => {

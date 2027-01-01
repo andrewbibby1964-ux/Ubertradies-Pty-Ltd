@@ -150,9 +150,9 @@ const PLACE_WORK: Record<LocalPlaceSlug, Record<LocalTradeSlug, string>> = {
 
 const TRADE_LICENSING: Record<LocalTradeSlug, string> = {
   plumber:
-    "In NSW, plumbing, draining, and gasfitting need a current licence or certificate for the category of work. Ask for the licence number and check it on the NSW register before work starts. Uber Tradies does not verify that register automatically.",
+    "In NSW, plumbing, draining, and gasfitting need a current licence or certificate for the category of work. Ask for the licence number and check it on the NSW register before work starts. Ubertradies does not verify that register automatically.",
   electrician:
-    "Electrical work in NSW is licensed specialist work. The licence class must cover the job. Check the NSW electrical licence register and ask for public liability details. Uber Tradies does not claim automatic government verification.",
+    "Electrical work in NSW is licensed specialist work. The licence class must cover the job. Check the NSW electrical licence register and ask for public liability details. Ubertradies does not claim automatic government verification.",
   carpenter:
     "Carpentry can need a contractor licence when the work is residential building work. NSW Home Building Compensation cover applies to most residential jobs over $20,000. Check the licence and any HBCF certificate yourself.",
   builder:
@@ -194,19 +194,19 @@ const PLACE_AUTHORITY: Record<LocalPlaceSlug, { licenceNote: string; officialLab
 function placeLicensing(trade: LocalTradeSlug, place: LocalPlaceSlug): string {
   if (place === "brisbane") {
     if (trade === "builder") {
-      return "Residential building work in Queensland is regulated by the Queensland Building and Construction Commission (QBCC). Ask for the QBCC licence number and check it on the official register before work or payment. Uber Tradies does not verify that register automatically.";
+      return "Residential building work in Queensland is regulated by the Queensland Building and Construction Commission (QBCC). Ask for the QBCC licence number and check it on the official register before work or payment. Ubertradies does not verify that register automatically.";
     }
     if (trade === "electrician") {
-      return "Electrical work in Queensland needs the correct electrical licence. Check the official register and ask for insurance details. Uber Tradies does not claim automatic government verification.";
+      return "Electrical work in Queensland needs the correct electrical licence. Check the official register and ask for insurance details. Ubertradies does not claim automatic government verification.";
     }
     if (trade === "plumber") {
       return "Plumbing and drainage work in Queensland needs the correct licence. Ask for the licence number and check it independently before work starts.";
     }
-    return "Ask for the ABN, insurance, and any Queensland licence that applies to the work, then confirm those details on the official register. Uber Tradies does not verify registers automatically.";
+    return "Ask for the ABN, insurance, and any Queensland licence that applies to the work, then confirm those details on the official register. Ubertradies does not verify registers automatically.";
   }
   if (place === "melbourne") {
     if (trade === "builder") {
-      return "Domestic building work in Victoria is regulated by the Building and Plumbing Commission, which took over the public role of the Victorian Building Authority on 1 July 2025. Ask for the registration details and check them before work or payment. Uber Tradies does not verify that register automatically.";
+      return "Domestic building work in Victoria is regulated by the Building and Plumbing Commission, which took over the public role of the Victorian Building Authority on 1 July 2025. Ask for the registration details and check them before work or payment. Ubertradies does not verify that register automatically.";
     }
     if (trade === "electrician") {
       return "Electrical work in Victoria needs the correct electrical licence. Check Energy Safe Victoria or the relevant official register and ask for insurance details.";
@@ -214,7 +214,7 @@ function placeLicensing(trade: LocalTradeSlug, place: LocalPlaceSlug): string {
     if (trade === "plumber") {
       return "Plumbing work in Victoria needs the correct plumbing licence or registration. Ask for the licence number and check it independently before work starts.";
     }
-    return "Ask for the ABN, insurance, and any Victorian registration that applies to the work, then confirm those details independently. Uber Tradies does not verify registers automatically.";
+    return "Ask for the ABN, insurance, and any Victorian registration that applies to the work, then confirm those details independently. Ubertradies does not verify registers automatically.";
   }
   return TRADE_LICENSING[trade];
 }
@@ -225,7 +225,7 @@ function buildLanding(trade: LocalTradeSlug, place: LocalPlaceSlug): LocalLandin
   const authority = PLACE_AUTHORITY[place];
   const title = `${tradeMeta.tradeName}s in ${placeMeta.placeName}`;
   const description = truncateDescription(
-    `Find ${tradeMeta.tradeName.toLowerCase()}s in ${placeMeta.placeName} or post a job. ${authority.licenceNote} Uber Tradies is open worldwide.`,
+    `Find ${tradeMeta.tradeName.toLowerCase()}s in ${placeMeta.placeName} or post a job. ${authority.licenceNote} Ubertradies is open worldwide.`,
     170,
   );
   return {
@@ -240,7 +240,7 @@ function buildLanding(trade: LocalTradeSlug, place: LocalPlaceSlug): LocalLandin
     intro: `Use this page to look for listed ${tradeMeta.tradeName.toLowerCase()}s covering ${placeMeta.placeName}, or to post a lawful job for that work. Public listings show real registered providers only.`,
     licensing: placeLicensing(trade, place),
     commonWork: PLACE_WORK[place][trade],
-    postJob: `Post a job with the suburb, timing, and a short description of the work. Providers can then quote. Job payments stay between you and the provider. Uber Tradies is not a party to the work contract.`,
+    postJob: `Post a job with the suburb, timing, and a short description of the work. Providers can then quote. Job payments stay between you and the provider. Ubertradies is not a party to the work contract.`,
     officialLabel: authority.officialLabel || tradeMeta.officialLabel,
     officialHref: authority.officialHref || tradeMeta.officialHref,
   };
@@ -262,11 +262,11 @@ const EXTRA_LANDINGS: readonly LocalLanding[] = [
     intro:
       "Use this page to look for listed pool and landscaping providers covering New South Wales, starting with Sydney listings, or to post a lawful job for that work. Public listings show real registered providers only.",
     licensing:
-      "Pool building in NSW can need the correct contractor licence and, for residential work over the HBCF threshold, home building compensation cover. Check the official NSW register before work starts. Uber Tradies does not verify that register automatically.",
+      "Pool building in NSW can need the correct contractor licence and, for residential work over the HBCF threshold, home building compensation cover. Check the official NSW register before work starts. Ubertradies does not verify that register automatically.",
     commonWork:
       "NSW pool jobs commonly include new pool builds, renovations, equipment replacement, fencing coordination, and leak finding after wet weather.",
     postJob:
-      "Post a job with the suburb, timing, and a short description of the work. Providers can then quote. Job payments stay between you and the provider. Uber Tradies is not a party to the work contract.",
+      "Post a job with the suburb, timing, and a short description of the work. Providers can then quote. Job payments stay between you and the provider. Ubertradies is not a party to the work contract.",
     officialLabel: "Verify NSW contractor licences",
     officialHref: "https://www.nsw.gov.au/departments-and-agencies/building-commission",
   },
@@ -283,11 +283,11 @@ const EXTRA_LANDINGS: readonly LocalLanding[] = [
     intro:
       "Use this page to look for listed building and commercial contractors covering Melbourne, or to post a lawful commercial job. Public listings show real registered providers only.",
     licensing:
-      "Commercial building work in Victoria still needs the right registration or licence for the work. Ask for those details and check the official register. Uber Tradies does not verify that register automatically.",
+      "Commercial building work in Victoria still needs the right registration or licence for the work. Ask for those details and check the official register. Ubertradies does not verify that register automatically.",
     commonWork:
       "Melbourne commercial jobs commonly include office fit-outs, shopfront repairs, make-good works, and maintenance for strata or business premises.",
     postJob:
-      "Post a job with the suburb, timing, and a short description of the work. Providers can then quote. Job payments stay between you and the provider. Uber Tradies is not a party to the work contract.",
+      "Post a job with the suburb, timing, and a short description of the work. Providers can then quote. Job payments stay between you and the provider. Ubertradies is not a party to the work contract.",
     officialLabel: "Building and Plumbing Commission",
     officialHref: "https://www.bpc.vic.gov.au/",
   },

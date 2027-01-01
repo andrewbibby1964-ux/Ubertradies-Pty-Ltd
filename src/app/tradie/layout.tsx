@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Provider workspace",
-  description: "Provider workspace for Uber Tradies jobs, quotes, and profile details.",
+  description: "Provider workspace for Ubertradies jobs, quotes, and profile details.",
   path: "/tradie",
   index: false,
 });

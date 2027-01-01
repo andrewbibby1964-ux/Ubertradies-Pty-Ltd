@@ -92,8 +92,8 @@ async function loadServiceWorker(fetchImpl: (request: FakeRequest) => Promise<{ 
 
 describe("Installable PWA", () => {
   it("publishes a branded standalone manifest and correctly sized PNG icons", () => {
-    assert.match(manifestSource, /name: "Uber Tradies"/);
-    assert.match(manifestSource, /short_name: "Uber Tradies"/);
+    assert.match(manifestSource, /name: "Ubertradies"/);
+    assert.match(manifestSource, /short_name: "Ubertradies"/);
     assert.match(manifestSource, /start_url: "\/"/);
     assert.match(manifestSource, /display: "standalone"/);
     assert.match(manifestSource, /theme_color: "#1b5e45"/);

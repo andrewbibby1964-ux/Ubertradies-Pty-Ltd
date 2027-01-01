@@ -31,14 +31,14 @@ export function reviewReminderCopy(input: {
     "Reviews stay hidden until both sides submit, or until 14 days after completion. Then both reviews publish together.",
     `Open the job: ${link}`,
     "",
-    "Uber Tradies",
+    "Ubertradies",
   ].join("\n");
   const html = [
     `<p>Hi ${escapeHtml(firstName)},</p>`,
     `<p>The job "${escapeHtml(title)}" is complete. Please leave a review of ${escapeHtml(counterpart)}.</p>`,
     "<p>Reviews stay hidden until both sides submit, or until 14 days after completion. Then both reviews publish together.</p>",
     `<p><a href="${escapeHtml(link)}">Open the job</a></p>`,
-    "<p>Uber Tradies</p>",
+    "<p>Ubertradies</p>",
   ].join("");
   return { subject, text, html };
 }

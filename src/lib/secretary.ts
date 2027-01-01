@@ -210,7 +210,7 @@ export function answerSecretary(question: string): SecretaryReply {
 
   if (/(your name|who are you|who is cue|who is q|who is dennis|dennis cue)\b/.test(text) || /^(cue|q|dennis|dennis cue)\??$/.test(text)) {
     return {
-      answer: `I am ${SECRETARY.displayName}, the Uber Tradies AI secretary. You can ask for her or him. Administration phone: ${SECRETARY.phone}.`,
+      answer: `I am ${SECRETARY.displayName}, the Ubertradies AI secretary. You can ask for her or him. Administration phone: ${SECRETARY.phone}.`,
       links: [LINKS.secretary],
     };
   }
@@ -242,7 +242,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(building contract|written contract|home building contract|need a contract|building commission|qbcc)/.test(text)) {
     return {
       answer:
-        "Uber Tradies uses the Fair Trading home building contract because it is fair for the client and the contractor. In NSW, residential work over $5,000 needs that written contract, and work over $20,000 uses the large jobs contract. Other states, territories, and New Zealand have their own amounts. After a quote is accepted, the provider can issue the contract on the job. Uber Tradies is not a party to that contract. See the building contracts page.",
+        "Ubertradies uses the Fair Trading home building contract because it is fair for the client and the contractor. In NSW, residential work over $5,000 needs that written contract, and work over $20,000 uses the large jobs contract. Other states, territories, and New Zealand have their own amounts. After a quote is accepted, the provider can issue the contract on the job. Ubertradies is not a party to that contract. See the building contracts page.",
       links: [LINKS.contracts, LINKS.safety, LINKS.how],
     };
   }
@@ -271,7 +271,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(public liability|hbcf|need insurance|get insurance|insurance broker|insurer)/.test(text)) {
     return {
       answer:
-        "Clients and contractors can get public liability insurance, HBCF cover, and other insurance through an independent broker or insurer registered on Uber Tradies. The insurer or broker can be in any country and can cover lawful work anywhere in the world, as long as they are legal where they work. Uber Tradies does not issue the policy. It may receive a commission from the insurance company. Open the Insurance page.",
+        "Clients and contractors can get public liability insurance, HBCF cover, and other insurance through an independent broker or insurer registered on Ubertradies. The insurer or broker can be in any country and can cover lawful work anywhere in the world, as long as they are legal where they work. Ubertradies does not issue the policy. It may receive a commission from the insurance company. Open the Insurance page.",
       links: [LINKS.insurance, LINKS.safety],
     };
   }
@@ -279,7 +279,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(finance|loan|lend|funding|home improvement finance)/.test(text)) {
     return {
       answer:
-        "Clients and contractors can ask a finance company, broker, or lender registered on Uber Tradies about finance for home improvements or any other lawful purpose. The finance company can be anywhere in the world and can finance lawful work anywhere in the world, as long as it is legal where it works. Uber Tradies does not lend the money. It may receive a commission from the finance company. Open the Finance page.",
+        "Clients and contractors can ask a finance company, broker, or lender registered on Ubertradies about finance for home improvements or any other lawful purpose. The finance company can be anywhere in the world and can finance lawful work anywhere in the world, as long as it is legal where it works. Ubertradies does not lend the money. It may receive a commission from the finance company. Open the Finance page.",
       links: [LINKS.finance, LINKS.how],
     };
   }
@@ -301,7 +301,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(readiness|pathway|apprentice|training|grant|workers compensation|vevo)/.test(text)) {
     return {
       answer:
-        "Readiness & Pathways helps you clarify the task, location, scope, and evidence before you commit. The official source index covers work, workers, training, insurance, licensing, and finance for Australia and New Zealand. It is not legal, licensing, insurance, or financial advice, and the external links are not endorsements. Uber Tradies is not a regulator, insurer, employer, or licensing authority.",
+        "Readiness & Pathways helps you clarify the task, location, scope, and evidence before you commit. The official source index covers work, workers, training, insurance, licensing, and finance for Australia and New Zealand. It is not legal, licensing, insurance, or financial advice, and the external links are not endorsements. Ubertradies is not a regulator, insurer, employer, or licensing authority.",
       links: [LINKS.readiness, LINKS.pathways],
     };
   }
@@ -321,7 +321,7 @@ export function answerSecretary(question: string): SecretaryReply {
   if (/(international|overseas|auckland|wellington|christchurch|hamilton|tauranga|queenstown|dunedin|new zealand|london|manchester|toronto|vancouver|new york|los angeles|singapore|dubai|hong kong|canada|united states|global|cross-border|markets)/.test(text)) {
     return {
       answer:
-        "Uber Tradies is in worldwide live trading, including Australia. Anyone in any country can post a job, and providers in any other country can quote. Tradies, tradesmen, and builders use job leads. Professional listings and other providers use a directory. Public listings show real registered providers only. Quotes use the job currency. Job settlements stay off-platform.",
+        "Ubertradies is in worldwide live trading, including Australia. Anyone in any country can post a job, and providers in any other country can quote. Tradies, tradesmen, and builders use job leads. Professional listings and other providers use a directory. Public listings show real registered providers only. Quotes use the job currency. Job settlements stay off-platform.",
       links: [{ href: "/markets", label: "Browse markets" }, LINKS.tradies],
     };
   }
@@ -336,7 +336,7 @@ export function answerSecretary(question: string): SecretaryReply {
 
   return {
     answer:
-      `I am ${SECRETARY.displayName}, the automated Uber Tradies secretary. You can ask for her or him. Administration phone: ${SECRETARY.phone}. I can explain the live marketplace, draft a job from what you type, and point you to listings, verification, legal identification, and Readiness & Pathways. I cannot approve work, verify a licence, or take a payment.`,
+      `I am ${SECRETARY.displayName}, the automated Ubertradies secretary. You can ask for her or him. Administration phone: ${SECRETARY.phone}. I can explain the live marketplace, draft a job from what you type, and point you to listings, verification, legal identification, and Readiness & Pathways. I cannot approve work, verify a licence, or take a payment.`,
     links: [LINKS.how, LINKS.safety, LINKS.readiness],
   };
 }

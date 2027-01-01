@@ -54,7 +54,7 @@ export default function HomeScreen() {
         label="Open customer dashboard"
         onPress={() => router.push({ pathname: "/browse", params: { path: MARKETPLACE_PATHS.dashboard } })}
       />
-      <PrimaryButton tone="orange" label="Share Uber Tradies" onPress={() => void shareReferral()} />
+      <PrimaryButton tone="orange" label="Share Ubertradies" onPress={() => void shareReferral()} />
 
       <View style={styles.card}>
         <Text style={styles.cardTitle}>Job photos</Text>

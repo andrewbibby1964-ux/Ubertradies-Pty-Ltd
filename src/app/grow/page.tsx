@@ -5,9 +5,9 @@ import { OPERATOR } from "@/lib/entity";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Grow Your Business with Uber Tradies",
+  title: "Grow Your Business with Ubertradies",
   description:
-    "How trade and service businesses register, build a profile, receive enquiries, quote, and build a reputation on Uber Tradies.",
+    "How trade and service businesses register, build a profile, receive enquiries, quote, and build a reputation on Ubertradies.",
   path: "/grow",
 });
 
@@ -27,7 +27,7 @@ export default function GrowPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "WebPage",
-          name: "Grow Your Business with Uber Tradies",
+          name: "Grow Your Business with Ubertradies",
         }}
       />
       <h1 className="text-4xl">

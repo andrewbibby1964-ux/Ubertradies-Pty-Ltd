@@ -33,16 +33,16 @@ export const audienceEn = {
   audienceRegisterCta: "Register",
   audienceLocationTitle: "Where work can be posted",
   audienceLocationBody:
-    "Uber Tradies is open worldwide. Local work can be posted in every city and region. Public listings show real registered providers only.",
+    "Ubertradies is open worldwide. Local work can be posted in every city and region. Public listings show real registered providers only.",
   audienceVerifyNote:
     "Providers self-declare credentials. Clients must verify licences, insurance, and registrations independently before engaging.",
   tradeLocationNote:
-    "Local work can be posted in every city and region. International and cross-border jobs can also be posted. Uber Tradies is open worldwide.",
+    "Local work can be posted in every city and region. International and cross-border jobs can also be posted. Ubertradies is open worldwide.",
   findTradieTitle: "Find a Tradie",
   findTradieLead:
     "Homeowners can find tradies for repairs, maintenance, and renovations. Check licences and insurance before you hire.",
   findTradieOverview:
-    "Use Uber Tradies to browse real registered tradies, post the household job you need done, and compare quotes. Registration is free. Posting a job is free. Providers self-declare credentials, and you should verify licences independently.",
+    "Use Ubertradies to browse real registered tradies, post the household job you need done, and compare quotes. Registration is free. Posting a job is free. Providers self-declare credentials, and you should verify licences independently.",
   findTradiePoint1: "Browse listed plumbers, electricians, carpenters, painters, and other household trades.",
   findTradiePoint2: "Post a job for free with the location, timing, and work details.",
   findTradiePoint3: "Register for free if you want to keep job updates in your account.",
@@ -53,7 +53,7 @@ export const audienceEn = {
   findContractorLead:
     "Businesses and commercial project teams can find contractors for fit-outs, maintenance, and site work.",
   findContractorOverview:
-    "Uber Tradies helps businesses find listed contractors and specialist providers for commercial work. Post a job for free, compare quotes, and keep job payments between the parties. Public listings show real registered providers only.",
+    "Ubertradies helps businesses find listed contractors and specialist providers for commercial work. Post a job for free, compare quotes, and keep job payments between the parties. Public listings show real registered providers only.",
   findContractorPoint1: "Search listed contractors and specialist trades for commercial and project work.",
   findContractorPoint2: "Post a commercial job for free and invite registered providers to quote.",
   findContractorPoint3: "Register for free to manage project requests from your account.",
@@ -73,7 +73,7 @@ export const audienceEn = {
   postAJobTitle: "Post a Job",
   postAJobLead: "Customers can post a job for free and receive quotes from registered providers.",
   postAJobOverview:
-    "Describe the work, location, and timing. Posting a job is free. Registered providers can then quote. Uber Tradies does not employ the provider, and job payments stay between the parties.",
+    "Describe the work, location, and timing. Posting a job is free. Registered providers can then quote. Ubertradies does not employ the provider, and job payments stay between the parties.",
   postAJobPoint1: "Post household, commercial, training, or professional service jobs for free.",
   postAJobPoint2: "Add photos and details so providers can quote the real work.",
   postAJobPoint3: "Compare quotes and keep the work contract between you and the provider.",
@@ -93,7 +93,7 @@ export const audienceEn = {
   registerBusinessRegisterHint: "Use the provider registration flow to list your business.",
   professionalTitle: "Professional Services",
   professionalLead:
-    "Uber Tradies is expanding beyond trades to architects, engineers, certifiers, designers, and legal or finance partners.",
+    "Ubertradies is expanding beyond trades to architects, engineers, certifiers, designers, and legal or finance partners.",
   professionalOverview:
     "Customers can find listed professional services, and professionals can register a lawful practice. Credentials are self-declared. Clients must verify registrations with the responsible authority before engaging.",
   professionalPoint1: "Browse listed architects, engineers, designers, certifiers, and related professionals.",
@@ -104,9 +104,9 @@ export const audienceEn = {
   professionalRegisterHint: "Register for free as a professional provider.",
   trainingTitle: "Training and Skills",
   trainingLead:
-    "Learners, apprentices, people upskilling, and training providers can use Uber Tradies to find skills pathways and training work.",
+    "Learners, apprentices, people upskilling, and training providers can use Ubertradies to find skills pathways and training work.",
   trainingOverview:
-    "Browse listed trainers and educators, post a training request for free, or register as a training provider. Uber Tradies is a marketplace and a guide. It does not issue trade licences or training qualifications.",
+    "Browse listed trainers and educators, post a training request for free, or register as a training provider. Ubertradies is a marketplace and a guide. It does not issue trade licences or training qualifications.",
   trainingPoint1: "Find listed trainers, RTOs, and skills providers.",
   trainingPoint2: "Post a training or upskilling request for free.",
   trainingPoint3: "Register for free as a trainer, educator, or apprentice seeking experience.",
@@ -115,7 +115,7 @@ export const audienceEn = {
   trainingRegisterHint: "Register for free to list training services or seek skills pathways.",
   internationalTitle: "International Marketplace",
   internationalLead:
-    "Uber Tradies offers worldwide services in 24 languages. Anyone in any country can post a job or list lawful work.",
+    "Ubertradies offers worldwide services in 24 languages. Anyone in any country can post a job or list lawful work.",
   internationalOverview:
     "Anyone can use the site in 24 languages. Customers can post lawful jobs from any country, and providers can view and quote. Country guides cover Australia, New Zealand, the United Kingdom, the United States, and Canada. UBERTRADIES PTY LTD operates the website from Australia and does not claim local offices in other countries.",
   internationalPoint1: "Use the marketplace in 24 languages, including right-to-left Arabic, Hebrew, and Urdu.",
@@ -129,7 +129,7 @@ export const audienceEn = {
     "The live marketplace is open worldwide. Public listings show real registered providers only.",
   internationalProposedTitle: "Country guides",
   internationalProposedBody:
-    "Use the country guides for local licensing checks and how to post a job. These pages do not claim a local Uber Tradies office.",
+    "Use the country guides for local licensing checks and how to post a job. These pages do not claim a local Ubertradies office.",
   internationalProposedNz: "New Zealand country guide",
   internationalProposedUk: "United Kingdom country guide",
   internationalProposedUs: "United States country guide",

@@ -28,8 +28,8 @@ export async function issueEmailVerification(userId: string, email: string): Pro
   const link = `${SITE_URL}/verify-email?token=${token}`;
   await sendEmail(
     email,
-    "Confirm your Uber Tradies email",
-    `Confirm this email address to finish verifying your Uber Tradies account:\n\n${link}\n\nThis link expires in 48 hours. If you did not create an account, you can ignore this email.`,
+    "Confirm your Ubertradies email",
+    `Confirm this email address to finish verifying your Ubertradies account:\n\n${link}\n\nThis link expires in 48 hours. If you did not create an account, you can ignore this email.`,
   ).catch(() => undefined);
 }
 

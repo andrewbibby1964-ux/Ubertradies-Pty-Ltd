@@ -1,6 +1,6 @@
 export const promoEn = {
-  shareUberTradies: "Share Uber Tradies",
-  shareLead: "Share the public Uber Tradies site with a community group, noticeboard, or colleague.",
+  shareUberTradies: "Share Ubertradies",
+  shareLead: "Share the public Ubertradies site with a community group, noticeboard, or colleague.",
   shareNative: "Share",
   shareCopyLink: "Copy link",
   shareCopied: "Copied!",
@@ -10,17 +10,17 @@ export const promoEn = {
   shareLinkedIn: "LinkedIn",
   shareEmail: "Email",
   shareText:
-    "Uber Tradies is the local and international marketplace for trades, labour, training and professional services. Post a job or register for work at https://ubertradies.site.",
-  shareEmailSubject: "Uber Tradies — local and international marketplace",
+    "Ubertradies is the local and international marketplace for trades, labour, training and professional services. Post a job or register for work at https://ubertradies.site.",
+  shareEmailSubject: "Ubertradies — local and international marketplace",
   seoTradesIndexTitle: "Trade and profession guides",
   seoTradesIndexLead:
-    "Open a public guide for a core trade, labour role, profession, or training category. Each page explains how Uber Tradies works and links to post a job, register for work, or browse listings.",
+    "Open a public guide for a core trade, labour role, profession, or training category. Each page explains how Ubertradies works and links to post a job, register for work, or browse listings.",
   seoRegionsIndexTitle: "Region guides",
   seoRegionsIndexLead:
     "Open a public guide for Sydney, the Central Coast, Newcastle, Australia, New Zealand, the United Kingdom, the United States, Canada, Singapore, or worldwide work.",
-  seoHowTitle: "How Uber Tradies works",
+  seoHowTitle: "How Ubertradies works",
   seoHowBody:
-    "Customers post lawful jobs or service requests. Providers can view and quote. Trade leads and directory fees are paid. If an open live job has no quotes for more than 7 days, the lead price drops by 1 credit per full day after day 7 until it is a Free lead. Platform fees and credit packs are collected with Stripe Checkout in any currency that Stripe takes. The site is available in 24 languages, including right-to-left Arabic, Hebrew, and Urdu. Job and service payments stay directly between the parties. Uber Tradies does not take a commission on the job.",
+    "Customers post lawful jobs or service requests. Providers can view and quote. Trade leads and directory fees are paid. If an open live job has no quotes for more than 7 days, the lead price drops by 1 credit per full day after day 7 until it is a Free lead. Platform fees and credit packs are collected with Stripe Checkout in any currency that Stripe takes. The site is available in 24 languages, including right-to-left Arabic, Hebrew, and Urdu. Job and service payments stay directly between the parties. Ubertradies does not take a commission on the job.",
   seoRegisterWork: "Register for work",
   seoBrowseTrade: "Browse {trade} listings",
   seoBrowseRegion: "Browse listings in {region}",
@@ -42,26 +42,26 @@ export const promoEn = {
   promoCopied: "Copied!",
   promoRadioTitle: "Community radio (30-second live read)",
   promoRadioBody:
-    "Community notice: Uber Tradies is the local and international marketplace for trades, labour, training and professional services. Need lawful work done? Post a job at https://ubertradies.site. Have a lawful skill, trade, or profession? Register for work. Uber Tradies is operated by UBERTRADIES PTY LTD, ABN 72 702 459 256, ACN 702 459 256. Administration: +61 420 112 731. Enquiries: enquiries@ubertradies.org.",
+    "Community notice: Ubertradies is the local and international marketplace for trades, labour, training and professional services. Need lawful work done? Post a job at https://ubertradies.site. Have a lawful skill, trade, or profession? Register for work. Ubertradies is operated by UBERTRADIES PTY LTD, ABN 72 702 459 256, ACN 702 459 256. Administration: +61 420 112 731. Enquiries: enquiries@ubertradies.org.",
   promoNewsTitle: "Local newspaper or community newsletter",
   promoNewsBody:
-    "Uber Tradies is now live worldwide at https://ubertradies.site. People can post a lawful job or service request, and providers can list a trade, labour role, training service, profession, or business. Trade leads and directory fees are paid. Job payments stay between the parties. Operated by UBERTRADIES PTY LTD, ABN 72 702 459 256, ACN 702 459 256. Administration: +61 420 112 731, enquiries@ubertradies.org.",
+    "Ubertradies is now live worldwide at https://ubertradies.site. People can post a lawful job or service request, and providers can list a trade, labour role, training service, profession, or business. Trade leads and directory fees are paid. Job payments stay between the parties. Operated by UBERTRADIES PTY LTD, ABN 72 702 459 256, ACN 702 459 256. Administration: +61 420 112 731, enquiries@ubertradies.org.",
   promoSocialTitle: "Facebook, Nextdoor, or WhatsApp community groups",
   promoSocialBody:
-    "Uber Tradies is a public marketplace for lawful local and international work: https://ubertradies.site. Post a job or register a skill, trade, profession, or business. Operated by UBERTRADIES PTY LTD (ABN 72 702 459 256). Administration: +61 420 112 731. Enquiries: enquiries@ubertradies.org.",
+    "Ubertradies is a public marketplace for lawful local and international work: https://ubertradies.site. Post a job or register a skill, trade, profession, or business. Operated by UBERTRADIES PTY LTD (ABN 72 702 459 256). Administration: +61 420 112 731. Enquiries: enquiries@ubertradies.org.",
   promoBoardTitle: "Real estate, strata, and trade noticeboards",
   promoBoardBody:
-    "Need a tradie, labourer, trainer, or professional? Post the job on Uber Tradies: https://ubertradies.site/jobs/new. Providers can register at https://ubertradies.site/register?role=provider. Operated by UBERTRADIES PTY LTD, ABN 72 702 459 256, ACN 702 459 256. Administration: +61 420 112 731, enquiries@ubertradies.org.",
+    "Need a tradie, labourer, trainer, or professional? Post the job on Ubertradies: https://ubertradies.site/jobs/new. Providers can register at https://ubertradies.site/register?role=provider. Operated by UBERTRADIES PTY LTD, ABN 72 702 459 256, ACN 702 459 256. Administration: +61 420 112 731, enquiries@ubertradies.org.",
   promoLinkedInTitle: "LinkedIn and professional networks",
   promoLinkedInBody:
-    "Uber Tradies is the local and international marketplace for trades, labour, training and professional services, operated by UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256). Customers post lawful work. Providers list credentials they self-declare. Platform fees use Stripe Checkout. Job settlements stay off-platform. https://ubertradies.site — Administration +61 420 112 731, enquiries@ubertradies.org.",
+    "Ubertradies is the local and international marketplace for trades, labour, training and professional services, operated by UBERTRADIES PTY LTD (ABN 72 702 459 256, ACN 702 459 256). Customers post lawful work. Providers list credentials they self-declare. Platform fees use Stripe Checkout. Job settlements stay off-platform. https://ubertradies.site — Administration +61 420 112 731, enquiries@ubertradies.org.",
   promoFlyerTitle: "Printable QR code flyer",
   promoFlyerLead:
     "This flyer encodes https://ubertradies.site as a local SVG QR code. Print it on A4 or Letter paper for hardware stores, community boards, TAFE and trade schools, and real estate offices.",
   promoPrintFlyer: "Print flyer",
   promoQrAlt: "QR code linking to https://ubertradies.site",
   promoFlyerHeadline: "Find lawful work or list a lawful skill",
-  promoFlyerScan: "Scan to open Uber Tradies",
+  promoFlyerScan: "Scan to open Ubertradies",
   promoOpenKit: "Open the free promotion kit",
   seoPlumber: "Plumber",
   seoElectrician: "Electrician",
@@ -118,7 +118,7 @@ export const promoEn = {
   specialtySectorLabel: "Sector",
   disabilitySchemesTitle: "Worldwide Disability & Support Schemes (NDIS & Global Equivalents)",
   disabilitySchemesLead:
-    "Uber Tradies lists lawful providers who self-declare disability, aged-care, and community-support work. These starting points name public schemes. They are not eligibility decisions, referrals, or Uber Tradies services.",
+    "Ubertradies lists lawful providers who self-declare disability, aged-care, and community-support work. These starting points name public schemes. They are not eligibility decisions, referrals, or Ubertradies services.",
   disabilitySchemesAustralia:
     "Australia: NDIS, My Aged Care and Home Care Packages, DVA veterans care, and WorkCover or injury rehabilitation.",
   disabilitySchemesUk: "United Kingdom: NHS and CQC social care, plus Direct Payments support.",
@@ -127,17 +127,17 @@ export const promoEn = {
   disabilitySchemesNz: "New Zealand: Whaikaha / Enabling Good Lives (EGL) and ACC support.",
   disabilitySchemesInternational: "International: disability and independent-living support in other countries.",
   disabilitySchemesDisclaimer:
-    "Uber Tradies is a neutral marketplace and pathway. It does not provide medical care or NDIS or other government scheme supports, does not verify government registrations automatically, and providers self-declare credentials that clients and funders must verify independently.",
+    "Ubertradies is a neutral marketplace and pathway. It does not provide medical care or NDIS or other government scheme supports, does not verify government registrations automatically, and providers self-declare credentials that clients and funders must verify independently.",
   medicalMarketplaceDisclaimer:
-    "Uber Tradies does not provide medical, nursing, or allied-health care. Providers self-declare registration. Clients must verify Ahpra or the local health regulator independently.",
+    "Ubertradies does not provide medical, nursing, or allied-health care. Providers self-declare registration. Clients must verify Ahpra or the local health regulator independently.",
   disabilityMarketplaceDisclaimer:
-    "Uber Tradies does not provide NDIS or other government scheme supports and does not verify NDIS, CQC, Medicaid, VA, ACC, or similar registrations automatically. Clients and funders must verify credentials independently.",
+    "Ubertradies does not provide NDIS or other government scheme supports and does not verify NDIS, CQC, Medicaid, VA, ACC, or similar registrations automatically. Clients and funders must verify credentials independently.",
   specialtyBrowseAll: "Browse the A–Z directory",
   registerSpecialtyLead:
     "Search a specialty to preselect its parent category on your provider profile. Other Skills stays available for any lawful work that is not listed.",
   campaignBuilderTitle: "UTM campaign link and QR builder",
   campaignBuilderLead:
-    "Choose a destination, channel, and campaign name. Uber Tradies builds a live trackable URL with utm_source, utm_medium, and utm_campaign, plus a local SVG QR code.",
+    "Choose a destination, channel, and campaign name. Ubertradies builds a live trackable URL with utm_source, utm_medium, and utm_campaign, plus a local SVG QR code.",
   campaignDestination: "Destination",
   campaignChannel: "Channel",
   campaignName: "Campaign name",
@@ -148,7 +148,7 @@ export const promoEn = {
   campaignCopyLink: "Copy Link",
   campaignDownloadSvg: "Download SVG",
   campaignPrintCard: "Print Card",
-  campaignQrAlt: "QR code for the trackable Uber Tradies campaign URL",
+  campaignQrAlt: "QR code for the trackable Ubertradies campaign URL",
   campaignPrintHeadline: "Scan this campaign QR code",
   campaignDestHome: "Home /",
   campaignDestJob: "Post a job /jobs/new",
@@ -197,55 +197,55 @@ export const promoEn = {
   adPackPrintPocket: "Print pocket card",
   promoCountryTitle: "Ready-to-post country notes",
   promoCountryLead:
-    "Copy a social post or a short outreach note. These are for people to send themselves. Uber Tradies does not run paid campaigns, automated posting, or link schemes.",
+    "Copy a social post or a short outreach note. These are for people to send themselves. Ubertradies does not run paid campaigns, automated posting, or link schemes.",
   promoNzSocialTitle: "New Zealand social post",
   promoNzSocialBody:
-    "Need lawful work done in New Zealand? Post a job on Uber Tradies: https://ubertradies.site/regions/new-zealand. Check LBP, electrical, plumbing, and gasfitting registers yourself. Operated by UBERTRADIES PTY LTD.",
+    "Need lawful work done in New Zealand? Post a job on Ubertradies: https://ubertradies.site/regions/new-zealand. Check LBP, electrical, plumbing, and gasfitting registers yourself. Operated by UBERTRADIES PTY LTD.",
   promoNzOutreachTitle: "New Zealand outreach note",
   promoNzOutreachBody:
-    "Hello, Uber Tradies is open for lawful jobs in New Zealand. Customers can post work and providers can quote. Please check local licences independently. https://ubertradies.site/regions/new-zealand",
+    "Hello, Ubertradies is open for lawful jobs in New Zealand. Customers can post work and providers can quote. Please check local licences independently. https://ubertradies.site/regions/new-zealand",
   promoUkSocialTitle: "United Kingdom social post",
   promoUkSocialBody:
-    "Need a tradie in the UK? Post a job on Uber Tradies: https://ubertradies.site/regions/united-kingdom. Check Gas Safe, electrical competent-person, and building rules for the job location. Operated by UBERTRADIES PTY LTD in Australia.",
+    "Need a tradie in the UK? Post a job on Ubertradies: https://ubertradies.site/regions/united-kingdom. Check Gas Safe, electrical competent-person, and building rules for the job location. Operated by UBERTRADIES PTY LTD in Australia.",
   promoUkOutreachTitle: "United Kingdom outreach note",
   promoUkOutreachBody:
-    "Hello, Uber Tradies is open for lawful jobs in the United Kingdom. Customers post work and providers quote. Please verify local registrations independently. https://ubertradies.site/regions/united-kingdom",
+    "Hello, Ubertradies is open for lawful jobs in the United Kingdom. Customers post work and providers quote. Please verify local registrations independently. https://ubertradies.site/regions/united-kingdom",
   promoUsSocialTitle: "United States social post",
   promoUsSocialBody:
-    "Need trade work in the United States? Post a job on Uber Tradies: https://ubertradies.site/regions/united-states. Licensing is state and local, so check the official register for the job location. Operated by UBERTRADIES PTY LTD.",
+    "Need trade work in the United States? Post a job on Ubertradies: https://ubertradies.site/regions/united-states. Licensing is state and local, so check the official register for the job location. Operated by UBERTRADIES PTY LTD.",
   promoUsOutreachTitle: "United States outreach note",
   promoUsOutreachBody:
-    "Hello, Uber Tradies is open for lawful jobs in the United States. Customers post work and providers quote. Please confirm state or city licence rules independently. https://ubertradies.site/regions/united-states",
+    "Hello, Ubertradies is open for lawful jobs in the United States. Customers post work and providers quote. Please confirm state or city licence rules independently. https://ubertradies.site/regions/united-states",
   promoCaSocialTitle: "Canada social post",
   promoCaSocialBody:
-    "Need trade work in Canada? Post a job on Uber Tradies: https://ubertradies.site/regions/canada. Check the provincial or territorial rules for the job location. Operated by UBERTRADIES PTY LTD.",
+    "Need trade work in Canada? Post a job on Ubertradies: https://ubertradies.site/regions/canada. Check the provincial or territorial rules for the job location. Operated by UBERTRADIES PTY LTD.",
   promoCaOutreachTitle: "Canada outreach note",
   promoCaOutreachBody:
-    "Hello, Uber Tradies is open for lawful jobs in Canada. Customers post work and providers quote. Please verify provincial or territorial credentials independently. https://ubertradies.site/regions/canada",
+    "Hello, Ubertradies is open for lawful jobs in Canada. Customers post work and providers quote. Please verify provincial or territorial credentials independently. https://ubertradies.site/regions/canada",
   promoBuilderTitle: "Builders outreach note",
   promoBuilderBody:
-    "Hello, if you coordinate building work, customers can post lawful jobs on Uber Tradies and registered providers can quote. Uber Tradies is not a party to the work contract. https://ubertradies.site/find-a-contractor",
+    "Hello, if you coordinate building work, customers can post lawful jobs on Ubertradies and registered providers can quote. Ubertradies is not a party to the work contract. https://ubertradies.site/find-a-contractor",
   promoFoundingTitle: "Australian Founding Tradies kit",
   promoFoundingLead:
-    "Copy these posts and scripts yourself. Uber Tradies does not post, email, or run paid campaigns automatically. Do not promise guaranteed work or customers.",
+    "Copy these posts and scripts yourself. Ubertradies does not post, email, or run paid campaigns automatically. Do not promise guaranteed work or customers.",
   promoFoundingFacebookTitle: "Facebook recruitment post",
   promoFoundingFacebookBody:
-    "Australian trade businesses: the first 1,000 can register free as Founding Tradies on Uber Tradies, starting with the Central Coast and NSW. Free registration, a professional listing, and access to job opportunities. No guaranteed work. https://ubertradies.site/founding-tradies",
+    "Australian trade businesses: the first 1,000 can register free as Founding Tradies on Ubertradies, starting with the Central Coast and NSW. Free registration, a professional listing, and access to job opportunities. No guaranteed work. https://ubertradies.site/founding-tradies",
   promoFoundingCustomerTitle: "Facebook customer post",
   promoFoundingCustomerBody:
-    "Need a tradie? Find someone or post a job on Uber Tradies. Customers can post a job for free. A direct contact request needs the customer to buy a credit pack first. https://ubertradies.site",
+    "Need a tradie? Find someone or post a job on Ubertradies. Customers can post a job for free. A direct contact request needs the customer to buy a credit pack first. https://ubertradies.site",
   promoFoundingVideoTitle: "Short TikTok or Instagram script",
   promoFoundingVideoBody:
-    "Need a tradie, or more work? Uber Tradies lets customers post a job and lets trade businesses register free. Start at ubertradies.site. Check licences yourself. No guaranteed jobs.",
+    "Need a tradie, or more work? Ubertradies lets customers post a job and lets trade businesses register free. Start at ubertradies.site. Check licences yourself. No guaranteed jobs.",
   promoFoundingLinkedInTitle: "LinkedIn note for builders, commercial companies, and suppliers",
   promoFoundingLinkedInBody:
-    "Uber Tradies is inviting Australian trade businesses to register free as Founding Tradies. Builders, commercial companies, and suppliers can list lawful services and view job opportunities. Operated by UBERTRADIES PTY LTD. https://ubertradies.site/founding-tradies",
+    "Ubertradies is inviting Australian trade businesses to register free as Founding Tradies. Builders, commercial companies, and suppliers can list lawful services and view job opportunities. Operated by UBERTRADIES PTY LTD. https://ubertradies.site/founding-tradies",
   promoFoundingOutreachTitle: "Outreach template",
   promoFoundingOutreachBody:
-    "Hello, Uber Tradies is inviting the first 1,000 Australian trade businesses to register free, with an initial focus on the Central Coast and NSW. Registration is free. There is no guaranteed work or customer volume. https://ubertradies.site/founding-tradies",
+    "Hello, Ubertradies is inviting the first 1,000 Australian trade businesses to register free, with an initial focus on the Central Coast and NSW. Registration is free. There is no guaranteed work or customer volume. https://ubertradies.site/founding-tradies",
   promoPropertyTitle: "Property managers outreach note",
   promoPropertyBody:
-    "Hello, property managers can post maintenance or repair jobs on Uber Tradies and compare quotes from registered providers. Please verify licences and insurance independently. https://ubertradies.site/jobs/new",
+    "Hello, property managers can post maintenance or repair jobs on Ubertradies and compare quotes from registered providers. Please verify licences and insurance independently. https://ubertradies.site/jobs/new",
 } as const;
 
 export type PromoMessageKey = keyof typeof promoEn;

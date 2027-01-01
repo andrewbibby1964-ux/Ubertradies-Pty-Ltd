@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Create an account",
   description:
-    "Register on Uber Tradies as a customer who needs work done, or as a provider listing a lawful skill, trade, profession, training service, or business.",
+    "Register on Ubertradies as a customer who needs work done, or as a provider listing a lawful skill, trade, profession, training service, or business.",
   path: "/register",
 });
 

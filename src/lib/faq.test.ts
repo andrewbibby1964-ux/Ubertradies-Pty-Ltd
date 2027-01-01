@@ -109,6 +109,10 @@ describe("FAQ page", () => {
     assert.match(faqEn.faqUponA, /UPON \(United People of Nations\)/);
     assert.match(faqEn.faqUponA, /not yet registered/);
     assert.match(faqEn.faqUponA, /completely unaffiliated with the United Nations in any way, shape, or form/);
+    assert.match(
+      faqEn.faqUponA,
+      /UPON \(United People of Nations\) is an independent initiative of Ubertradies founder Andrew Bibby\. It has no connection with the United Nations\./,
+    );
     assert.equal("faqLegalReviewQ" in faqEn, false);
     assert.equal("faqLegalReviewA" in faqEn, false);
     assert.doesNotMatch(faqEn.faqSectionAbout, /legal review/i);

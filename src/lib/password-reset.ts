@@ -66,7 +66,7 @@ export async function resetPassword(query: QueryFn, token: string, passwordHash:
 /** The token sits after "#", so browsers do not send it to servers, logs, or analytics referrers. */
 export function passwordResetEmail(siteUrl: string, token: string): { subject: string; text: string } {
   return {
-    subject: "Reset your Uber Tradies password",
-    text: `Choose a new password for your Uber Tradies account:\n\n${siteUrl}/reset-password#token=${token}\n\nThis link works once and expires in ${RESET_LINK_MINUTES} minutes. If you did not ask for it, ignore this email and your password stays the same.`,
+    subject: "Reset your Ubertradies password",
+    text: `Choose a new password for your Ubertradies account:\n\n${siteUrl}/reset-password#token=${token}\n\nThis link works once and expires in ${RESET_LINK_MINUTES} minutes. If you did not ask for it, ignore this email and your password stays the same.`,
   };
 }
