@@ -26,6 +26,7 @@ describe("Before and after job photos", () => {
     assert.equal(sanitizeWorkCaption("Fence along 8 King Rd"), "Fence along [address hidden]");
     assert.equal(sanitizeWorkCaption("Retile at 12 Smith St."), "Retile at [address hidden].");
     assert.equal(sanitizeWorkCaption("Fence along 42 Jones Rd."), "Fence along [address hidden].");
+    assert.equal(sanitizeWorkCaption("Call 0412 345 678 at 12 Smith Street"), "Call [contact hidden] at [address hidden]");
     assert.equal(captionLooksLikeAddress("Retile at 12 Smith Street"), true);
     assert.equal(captionLooksLikeAddress("Bathroom retile"), false);
     assert.equal(sanitizeWorkCaption("Installed 3 downlights in place"), "Installed 3 downlights in place");
@@ -35,6 +36,12 @@ describe("Before and after job photos", () => {
     assert.equal(sanitizeWorkCaption(emailCaption).includes("alice@"), false);
     assert.equal(sanitizeWorkCaption(addressCaption).includes("Smith"), false);
     assert.equal(sanitizeWorkCaption(emailCaption).length <= 160, true);
+    const shrunkPrefix = Array.from({ length: 80 }, () => "0412 345 678").join(" ");
+    const longCaption = `${shrunkPrefix} 12 Smith Street and alice@example.com`;
+    const sanitizedLong = sanitizeWorkCaption(longCaption);
+    assert.equal(sanitizedLong.includes("0412"), false);
+    assert.equal(sanitizedLong.includes("Smith"), false);
+    assert.equal(sanitizedLong.includes("alice@"), false);
   });
 
   it("re-encodes uploads so EXIF and GPS markers are stripped", async () => {
