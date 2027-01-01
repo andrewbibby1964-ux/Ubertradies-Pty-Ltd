@@ -571,6 +571,7 @@ export const extraEn = {
   contactPhoneSaved: "Contact phone number saved.",
   contactPhoneSaveError: "Could not save your contact phone number.",
   cancelContactPhoneEdit: "Cancel",
+  siteTemporarilyUnavailable: "The site is temporarily unavailable. Please try again in a few minutes.",
 } as const;
 
 export type ExtraMessageKey = keyof typeof extraEn;

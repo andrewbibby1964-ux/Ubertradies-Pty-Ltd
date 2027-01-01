@@ -8,6 +8,7 @@ import { DemoVideos } from "@/components/DemoVideos";
 import { OpenJobsBoard } from "@/components/OpenJobsBoard";
 import { useI18n } from "@/components/I18nProvider";
 import { notifyAuthChanged } from "@/lib/auth-events";
+import { authApiErrorMessage, readAuthApiResponse } from "@/lib/auth-response";
 
 function LoginForm() {
   const router = useRouter();
@@ -23,21 +24,26 @@ function LoginForm() {
     setBusy(true);
     setError("");
     const form = new FormData(event.currentTarget);
-    const res = await fetch("/api/auth/login", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ email: form.get("email"), password: form.get("password") }),
-    });
-    const data = await res.json();
-    setBusy(false);
-    if (!res.ok) {
-      setError(data.error || t("couldNotSignIn"));
-      return;
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email: form.get("email"), password: form.get("password") }),
+      });
+      const data = await readAuthApiResponse(res);
+      setBusy(false);
+      if (!res.ok || !data.user) {
+        setError(authApiErrorMessage(res, data, t("couldNotSignIn"), t("siteTemporarilyUnavailable")));
+        return;
+      }
+      notifyAuthChanged();
+      const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : tradieSignIn ? "/tradie/jobs" : "/dashboard";
+      router.push(safeNext);
+      router.refresh();
+    } catch {
+      setBusy(false);
+      setError(t("couldNotSignIn"));
     }
-    notifyAuthChanged();
-    const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : tradieSignIn ? "/tradie/jobs" : "/dashboard";
-    router.push(safeNext);
-    router.refresh();
   }
 
   return (
