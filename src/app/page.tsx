@@ -7,6 +7,8 @@ import { HomeEmptyListings } from "@/components/HomeEmptyListings";
 import { HomeFreeListings } from "@/components/HomeFreeListings";
 import { HomeHeroCopy } from "@/components/HomeHeroCopy";
 import { HomeLiveActivity } from "@/components/HomeLiveActivity";
+import { HomeTradeTiles } from "@/components/HomeTradeTiles";
+import { ReviewShowcase } from "@/components/ReviewShowcase";
 import { HomeRollingSlideshow } from "@/components/HomePhotos";
 import { RecentWorkStrip } from "@/components/RecentWorkStrip";
 import { JsonLd } from "@/components/JsonLd";
@@ -43,6 +45,7 @@ import { READINESS_PILLARS } from "@/lib/readiness";
 import { listTradies } from "@/lib/queries";
 import { listRecentApprovedWorkPairs } from "@/lib/work-photo-store";
 import { loadLiveActivityFeed } from "@/lib/live-activity";
+import { customerCanWriteReview, loadShowcase, MIN_HOMEPAGE_REVIEWS, showcaseVisible } from "@/lib/review-showcase";
 import { localeFromPageSearch } from "@/lib/page-locale";
 import { HOME_DESCRIPTION, HOME_TITLE, homepageJsonLd, pageMetadata } from "@/lib/seo";
 import { getCurrentUser } from "@/lib/auth";
@@ -72,7 +75,7 @@ export default async function HomePage() {
   ];
   const user = await getCurrentUser();
   const tradieViewer = canViewTradiePricing(user);
-  const [nswTradies, trainers, ndisProviders, widerProviders, interstate, newZealand, worldwide, recentWork, liveActivity] =
+  const [nswTradies, trainers, ndisProviders, widerProviders, interstate, newZealand, worldwide, recentWork, liveActivity, showcase] =
     await Promise.all([
       listTradies({ regions: [...AU_LAUNCH_REGIONS], trades: [...TRADE_SLUGS] }),
       listTradies({ regions: [...LIVE_REGIONS], trades: [...TRAINING_SLUGS] }),
@@ -83,7 +86,9 @@ export default async function HomePage() {
       listTradies({ regions: worldwideRegions }),
       listRecentApprovedWorkPairs(8).catch(() => []),
       loadLiveActivityFeed(5).catch(() => ({ businesses: [], openJobs: [], completedJobs: [], reviews: [] })),
+      loadShowcase(undefined, 8).catch(() => ({ reviews: [], reviewCount: 0, ratingAvg: 0 })),
     ]);
+  const canWriteReview = user?.role === "customer" ? await customerCanWriteReview(user.id).catch(() => false) : false;
   const featuredNsw = nswTradies.slice(0, 6);
   const featuredInterstate = representativeInterstate(interstate);
   const featuredNewZealand = representativeNewZealand(newZealand);
@@ -117,6 +122,16 @@ export default async function HomePage() {
       </section>
       <RecentWorkStrip pairs={recentWork} />
       <HomeLiveActivity feed={liveActivity} />
+      <HomeTradeTiles />
+      {showcaseVisible(showcase.reviewCount, MIN_HOMEPAGE_REVIEWS) ? (
+        <ReviewShowcase
+          reviews={showcase.reviews}
+          reviewCount={showcase.reviewCount}
+          ratingAvg={showcase.ratingAvg}
+          canWrite={canWriteReview}
+          writeHref="/dashboard"
+        />
+      ) : null}
       <HomeCheckProvider />
       <PrelaunchBanner showTradieCopy={tradieViewer} />
       <HomeFreeListings role={user?.role} />

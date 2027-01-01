@@ -17,6 +17,7 @@ import { buildingContractForJob } from "@/lib/building-contracts";
 import { jobNeedsHbcf } from "@/lib/credentials";
 import { jobPrefersStagePayments } from "@/lib/quote-documents";
 import { JobPhotoAttach, uploadJobPhotos } from "@/components/JobPhotoAttach";
+import { VoiceDictateButton } from "@/components/VoiceDictateButton";
 import { clearJobPhotoDraft, loadJobPhotoDraft, saveJobPhotoDraft } from "@/lib/job-photo-draft";
 import { trackMarketplaceEvent } from "@/lib/analytics";
 import {
@@ -56,6 +57,7 @@ function NewJobForm() {
   const [trade, setTrade] = useState<string>(TRADES[0].slug);
   const [specialtySlug, setSpecialtySlug] = useState("");
   const [jobTitle, setJobTitle] = useState("");
+  const [description, setDescription] = useState("");
   const [budgetMax, setBudgetMax] = useState("");
   const [propertyKind, setPropertyKind] = useState<"residential" | "commercial">("residential");
   const [paymentSchedule, setPaymentSchedule] = useState<"full" | "stages">("full");
@@ -143,6 +145,7 @@ function NewJobForm() {
     try {
       const parsed = JSON.parse(raw) as JobDraft;
       setDraft(parsed);
+      if (parsed?.description) setDescription(parsed.description);
       if (parsed.region && !isActiveRegion(requestedRegion)) {
         setRegion(parsed.region);
         setCountry(parsed.country || countryForRegion(parsed.region) || "Australia");
@@ -378,7 +381,12 @@ function NewJobForm() {
               name="description"
               required
               minLength={20}
-              defaultValue={draft?.description ?? ""}
+              value={description}
+              onChange={(event) => setDescription(event.target.value)}
+            />
+            <VoiceDictateButton
+              label="Dictate the job description"
+              onText={(text) => setDescription((current) => (current ? `${current} ${text}` : text))}
             />
           </label>
           <JobPhotoAttach files={jobPhotos} onChange={setJobPhotos} />

@@ -964,6 +964,39 @@ body.has-privacy-notice main {
   border-color: #3a3a3a;
 }
 
+.review-carousel {
+  display: flex;
+  gap: 0.85rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 0.5rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.review-card {
+  min-width: min(18rem, 80vw);
+  scroll-snap-align: start;
+}
+
+.listen-bar {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-start;
+  padding: 0.75rem 1rem 0;
+}
+
+.listen-bar .btn-ghost {
+  background: #fff;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-carousel {
+    scroll-behavior: auto;
+  }
+}
+
 .home-post-jobs-free {
   margin-top: 0.75rem;
   text-align: center;
