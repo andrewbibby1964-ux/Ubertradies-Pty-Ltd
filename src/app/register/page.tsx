@@ -13,6 +13,7 @@ import { VerifyScopeSummary } from "@/components/VerifyScopeNotice";
 import { LeadDeliveryFields } from "@/components/LeadDeliveryFields";
 import type { LeadDeliveryChannel } from "@/lib/lead-delivery";
 import { resolveTradeSelection } from "@/lib/specialties";
+import { TRADES } from "@/lib/constants";
 import { trackMarketplaceEvent } from "@/lib/analytics";
 import { authApiErrorMessage, readAuthApiResponse } from "@/lib/auth-response";
 
@@ -64,6 +65,10 @@ function RegisterForm() {
           password: form.get("password"),
           role: form.get("role"),
           phone: form.get("phone"),
+          businessName: form.get("businessName"),
+          abn: form.get("abn"),
+          trade: form.get("trade") || trade,
+          bio: form.get("bio"),
           leadDeliveryChannel: form.get("leadDeliveryChannel") || deliveryChannel,
           suburb: form.get("suburb"),
           region: form.get("region"),
@@ -98,7 +103,7 @@ function RegisterForm() {
       notifyAuthChanged();
       const next = params.get("next");
       const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
-      router.push(safeNext || (data.user.role === "tradie" ? "/tradie/setup" : "/dashboard"));
+      router.push(safeNext || (data.user.role === "tradie" ? "/tradie/profile" : "/dashboard"));
       router.refresh();
     } catch {
       setBusy(false);
@@ -150,6 +155,38 @@ function RegisterForm() {
           <span>{t("formPassword")}</span>
           <input className="input" name="password" type="password" autoComplete="new-password" minLength={8} required />
         </label>
+        {role === "tradie" ? (
+          <div className="grid gap-2.5 sm:gap-4">
+            <p className="muted text-sm leading-6">{t("tradieStartLead")}</p>
+            <label className="field">
+              <span>{t("setupBusinessName")}</span>
+              <input className="input tap-target" name="businessName" required />
+            </label>
+            <label className="field">
+              <span>{t("setupAbn")}</span>
+              <input className="input tap-target" name="abn" required />
+            </label>
+            <label className="field">
+              <span>{t("setupTrade")}</span>
+              <select
+                className="input tap-target"
+                name="trade"
+                value={trade || "plumbing"}
+                onChange={(event) => setTrade(event.target.value as typeof trade)}
+              >
+                {TRADES.map((item) => (
+                  <option key={item.slug} value={item.slug}>
+                    {item.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="field">
+              <span>{t("tradieStartBio")}</span>
+              <textarea className="input tap-target" name="bio" minLength={20} required rows={3} />
+            </label>
+          </div>
+        ) : null}
         <label className="field">
           <span>{t("phone")}</span>
           <input

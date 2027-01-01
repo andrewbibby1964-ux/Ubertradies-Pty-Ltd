@@ -9,7 +9,7 @@ export function AdminTradieReview({ tradies }: { tradies: TradieCard[] }) {
   const [rows, setRows] = useState(tradies);
   const [message, setMessage] = useState("");
 
-  async function update(id: string, patch: Record<string, string>) {
+  async function update(id: string, patch: Record<string, string | boolean>) {
     const res = await fetch(`/api/admin/tradies/${id}`, {
       method: "PATCH",
       headers: { "content-type": "application/json" },
@@ -50,6 +50,50 @@ export function AdminTradieReview({ tradies }: { tradies: TradieCard[] }) {
                     {status}
                   </option>
                 ))}
+              </select>
+            </label>
+            <label className="field">
+              <span>ABN checked</span>
+              <select
+                className="input"
+                defaultValue={tradie.abn_checked ? "yes" : "no"}
+                onChange={(event) => update(tradie.id, { abnChecked: event.target.value === "yes" })}
+              >
+                <option value="no">Not checked</option>
+                <option value="yes">Checked</option>
+              </select>
+            </label>
+            <label className="field">
+              <span>Licence checked</span>
+              <select
+                className="input"
+                defaultValue={tradie.licence_checked ? "yes" : "no"}
+                onChange={(event) => update(tradie.id, { licenceChecked: event.target.value === "yes" })}
+              >
+                <option value="no">Not checked</option>
+                <option value="yes">Checked</option>
+              </select>
+            </label>
+            <label className="field">
+              <span>Insurance evidence checked</span>
+              <select
+                className="input"
+                defaultValue={tradie.insurance_checked ? "yes" : "no"}
+                onChange={(event) => update(tradie.id, { insuranceChecked: event.target.value === "yes" })}
+              >
+                <option value="no">Not checked</option>
+                <option value="yes">Checked</option>
+              </select>
+            </label>
+            <label className="field">
+              <span>Identity checked</span>
+              <select
+                className="input"
+                defaultValue={tradie.identity_checked ? "yes" : "no"}
+                onChange={(event) => update(tradie.id, { identityChecked: event.target.value === "yes" })}
+              >
+                <option value="no">Not checked</option>
+                <option value="yes">Checked</option>
               </select>
             </label>
             <label className="field">

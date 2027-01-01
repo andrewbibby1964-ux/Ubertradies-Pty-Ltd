@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { createSession, findUserByEmail, hashPassword, publicUser, resolveSessionViewer } from "@/lib/auth";
-import { sqlOne } from "@/lib/db";
-import { countryForRegion, isValidJobLocation, timezoneForRegion } from "@/lib/constants";
+import { sql, sqlOne } from "@/lib/db";
+import { countryForRegion, isActiveRegion, isTradeSlug, isValidJobLocation, timezoneForRegion } from "@/lib/constants";
 import { normalizeCountry } from "@/lib/geo";
 import { handleApiError, rateLimit, readJson } from "@/lib/api";
 import { requirePrivacyConsent } from "@/lib/privacy-consent";
@@ -10,7 +10,7 @@ import { attachReferralOnSignup } from "@/lib/invite-referrals";
 import { issueEmailVerification } from "@/lib/email-verify";
 import { maybeMarkFoundingTradie } from "@/lib/founding-tradies";
 import { isValidMobilePhone } from "@/lib/phone";
-import { cleanEmail, cleanText, jsonError, jsonOk } from "@/lib/validate";
+import { cleanBusinessName, cleanEmail, cleanMultiline, cleanText, jsonError, jsonOk } from "@/lib/validate";
 import type { User } from "@/lib/types";
 
 export async function POST(request: Request) {
@@ -88,6 +88,36 @@ export async function POST(request: Request) {
       ],
     );
     if (!user) return jsonError("Could not create account", 500);
+    if (role === "tradie") {
+      const businessName = cleanBusinessName(body.businessName, 80);
+      const trade = typeof body.trade === "string" && isTradeSlug(body.trade) ? body.trade : "";
+      const bio = cleanMultiline(body.bio, 600);
+      const abn = cleanText(body.abn, 40) || null;
+      if (!businessName || !trade || !region || bio.length < 20) {
+        await sql(`delete from users where id = $1`, [user.id]);
+        return jsonError("Business name, ABN or registration, trade, location, and a short description are required to start.");
+      }
+      if (!abn) {
+        await sql(`delete from users where id = $1`, [user.id]);
+        return jsonError("Enter an ABN or business registration number.");
+      }
+      const profile = await sqlOne<{ id: string }>(
+        `insert into tradie_profiles (user_id, business_name, bio, abn, listing_status, setup_pending)
+         values ($1, $2, $3, $4, 'hidden', true)
+         returning id`,
+        [user.id, businessName, bio, abn],
+      );
+      if (profile) {
+        await sql(`insert into tradie_trades (tradie_id, trade_slug) values ($1, $2)`, [profile.id, trade]);
+        if (region && isActiveRegion(region)) {
+          await sql(`insert into tradie_service_areas (tradie_id, region, suburb) values ($1, $2, $3)`, [
+            profile.id,
+            region,
+            suburb,
+          ]);
+        }
+      }
+    }
     await issueEmailVerification(user.id, user.email);
     await persistLeadDeliveryPreference({ userId: user.id, channel: delivery.channel });
     await maybeMarkFoundingTradie(user.id).catch(() => false);

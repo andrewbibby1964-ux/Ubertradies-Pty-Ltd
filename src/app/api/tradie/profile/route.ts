@@ -3,7 +3,7 @@ import { countryForRegion, currencyForRegion, isActiveRegion, isTradeSlug } from
 import { isNotApplicable, missingProfileDetails, NOT_APPLICABLE } from "@/lib/credentials";
 import { isValidAbn, looksLikeAbn } from "@/lib/legal-identity";
 import { isSupportedCountry, isWorkMode, normalizeCountry } from "@/lib/geo";
-import { withTransaction } from "@/lib/db";
+import { sql, withTransaction } from "@/lib/db";
 import { getTradieByUserId } from "@/lib/queries";
 import { normalizeJobAlertRadius, resolveJobAlertPreference } from "@/lib/job-alerts";
 import { persistLeadDeliveryPreference, validateLeadDeliveryChoice } from "@/lib/lead-delivery";
@@ -221,6 +221,20 @@ export async function PUT(request: Request) {
       if (nextStatus === "Unverified") nextStatus = "Documents Submitted";
     }
 
+    if (existing) {
+      await sql(
+        `update tradie_profiles
+         set abn_checked = case when abn is distinct from $2 then false else abn_checked end,
+             licence_checked = case when licence_number is distinct from $3 then false else licence_checked end,
+             insurance_checked = case
+               when public_liability_policy is distinct from $4 or public_liability_expiry is distinct from $5 then false
+               else insurance_checked
+             end
+         where id = $1`,
+        [existing.id, abn, licenceNumberToSave, publicLiabilityPolicy, publicLiabilityExpiry],
+      );
+    }
+
     const profile = await withTransaction(async (query) => {
       const rows = existing
         ? await query<{ id: string }>(
@@ -413,6 +427,12 @@ export async function PUT(request: Request) {
     });
 
     await persistLeadDeliveryPreference({ userId: user.id, tradieId: profile, channel: delivery.channel });
+    await sql(
+      `update tradie_profiles
+       set licence_expiry = $2, qualification_expiry = $3, updated_at = now()
+       where id = $1`,
+      [profile, dateOrNull(body.licenceExpiry), dateOrNull(body.qualificationExpiry)],
+    );
     return jsonOk({ profile: await getTradieByUserId(user.id), id: profile });
   });
 }

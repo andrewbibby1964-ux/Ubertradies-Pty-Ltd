@@ -76,7 +76,7 @@ const LIVE_REVIEW_COUNT = `coalesce((
 const TRADIE_SELECT = `
   p.id, p.user_id, p.business_name, p.bio, p.hourly_rate_min, p.hourly_rate_max, p.callout_fee,
   p.verification_status, p.availability, ${LIVE_RATING_AVG} as rating_avg, ${LIVE_REVIEW_COUNT} as review_count, p.is_sample, p.listing_status,
-  p.abn, p.licence_number,
+  p.abn, p.licence_number, p.abn_checked, p.licence_checked, p.insurance_checked, p.identity_checked,
   p.country, p.languages, p.work_modes, p.rate_currency, p.website_url,
   p.job_alert_channel, p.job_alert_radius_km, p.job_alert_email,
   exists (select 1 from users founder where founder.id = p.user_id and founder.founding_tradie = true) as founding_tradie,
@@ -432,6 +432,7 @@ export async function getTradieById(
             p.insurance_expiry::text as insurance_expiry, p.public_liability_insurer, p.public_liability_policy,
             p.public_liability_expiry::text as public_liability_expiry, p.hbcf_provider, p.hbcf_policy,
             p.qualification_name, p.qualification_number, p.qualification_institution,
+            p.licence_expiry::text as licence_expiry, p.qualification_expiry::text as qualification_expiry,
             p.professional_indemnity_insurer, p.professional_indemnity_policy, p.legal_name,
             p.registration_body, p.registration_number, p.registration_profession,
             p.registration_expiry::text as registration_expiry, p.medicare_provider_number,
