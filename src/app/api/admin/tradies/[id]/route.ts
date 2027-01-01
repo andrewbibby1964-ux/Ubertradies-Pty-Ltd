@@ -1,10 +1,14 @@
 import { withOperator, readJson } from "@/lib/api";
 import { VERIFICATION_STATUSES } from "@/lib/constants";
-import { loadReview, lockCheckedDetails, markEvidence } from "@/lib/credential-checks";
+import { CURRENT_STATUS, loadReview, lockCheckedDetails, markEvidence } from "@/lib/credential-checks";
 import { isNotApplicable } from "@/lib/credentials";
 import { withTransaction } from "@/lib/db";
+import { isValidAbn } from "@/lib/legal-identity";
 import { getTradieById } from "@/lib/queries";
 import { cleanMultiline, jsonError, jsonOk } from "@/lib/validate";
+
+/** Thrown after the checks are saved, so that the transaction undoes them. */
+class NothingStanding extends Error {}
 
 export async function PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
   return withOperator(request, async () => {
@@ -33,6 +37,8 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
       if (approves) {
         const review = await loadReview(query, id);
         if (review?.version !== body.reviewVersion) return "changed";
+        // The same rule as the public badge, so a check never counts while its badge stays off.
+        if (body.abnChecked === true && !isValidAbn(review?.details.abn)) return "abn";
         const uploaded = (kind: string) => review?.documents.some((document) => document.kind === kind);
         const licenceNumber = review?.details.licence_number?.trim();
         if (body.licenceChecked === true && (!licenceNumber || isNotApplicable(licenceNumber)) && !uploaded("licence")) {
@@ -47,21 +53,6 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
         }
         const coverEnds = review?.documents.some((document) => document.kind === "insurance" && document.expiry_date);
         if (body.insuranceChecked === true && !coverEnds && !review?.details.public_liability_expiry) return "insurance date";
-      }
-      if (status === "Compliance Checked") {
-        const checks = await query<{ standing: boolean }>(
-          `select coalesce($2, abn_checked) or coalesce($3, licence_checked) or coalesce($4, insurance_checked)
-                  or coalesce($5, identity_checked) as standing
-           from tradie_profiles where id = $1`,
-          [
-            id,
-            check(body.abnChecked),
-            check(body.licenceChecked),
-            check(body.insuranceChecked),
-            check(body.identityChecked),
-          ],
-        );
-        if (!checks[0]?.standing) return "nothing checked";
       }
       await query(
         `update tradie_profiles
@@ -91,8 +82,22 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
       ] as const) {
         if (value !== null) await markEvidence(query, id, kind, value ? "checked" : "submitted");
       }
+      if (status === "Compliance Checked") {
+        // Asked after saving, so expiry dates and the files just approved count as they do on the site.
+        const [saved] = await query<{ status: string }>(
+          `select ${CURRENT_STATUS} as status from tradie_profiles p where p.id = $1`,
+          [id],
+        );
+        if (saved?.status !== status) throw new NothingStanding();
+      }
       return null;
+    }).catch((error: unknown) => {
+      if (error instanceof NothingStanding) return "nothing standing" as const;
+      throw error;
     });
+    if (problem === "abn") {
+      return jsonError("The ABN is missing or not valid, so this check cannot be marked as done.");
+    }
     if (problem === "insurance" || problem === "identity") {
       return jsonError(`No ${problem} document has been uploaded, so this check cannot be marked as done.`);
     }
@@ -102,8 +107,8 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
     if (problem === "licence") {
       return jsonError("No licence number or document has been supplied, so this check cannot be marked as done.");
     }
-    if (problem === "nothing checked") {
-      return jsonError("Mark at least one of the checks as done before choosing Compliance Checked.");
+    if (problem === "nothing standing") {
+      return jsonError("Compliance Checked needs at least one check that is marked as done and has not expired.");
     }
     if (problem) {
       return jsonError("This provider's details or evidence changed. Reload the page and review them again.", 409);
