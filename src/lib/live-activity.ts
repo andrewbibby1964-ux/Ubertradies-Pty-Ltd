@@ -36,8 +36,13 @@ const LIVE_USER = `
   and u.email not ilike '%@ubertradies.example'
 `;
 
+/* Redact before shortening: a cut through an email or phone number stops it being recognised. */
+function publicText(value: unknown, max: number): string {
+  return cleanText(redactPublicContactDetails(cleanText(value, Infinity)), max);
+}
+
 export function suburbLevelLocation(_suburb?: string | null, region?: string | null): string {
-  return cleanText(region, 80);
+  return publicText(region, 80);
 }
 
 export function liveActivityHasItems(feed: LiveActivityFeed): boolean {
@@ -49,12 +54,12 @@ export function liveActivityHasItems(feed: LiveActivityFeed): boolean {
   );
 }
 
-function publicJobTitle(title: string): string {
-  return redactPublicContactDetails(cleanText(title, 120)) || "Job request";
+export function publicJobTitle(title: string): string {
+  return publicText(title, 120) || "Job request";
 }
 
-function publicReviewComment(comment: string): string {
-  return redactPublicContactDetails(cleanText(comment, 180));
+export function publicReviewComment(comment: string): string {
+  return publicText(comment, 180);
 }
 
 export async function loadLiveActivityFeed(limit = 5): Promise<LiveActivityFeed> {
@@ -135,7 +140,7 @@ export async function loadLiveActivityFeed(limit = 5): Promise<LiveActivityFeed>
     businesses: businesses.map((row) => ({
       id: row.id,
       businessName: cleanBusinessName(row.business_name, 80) || "Provider",
-      region: cleanText(row.region, 80),
+      region: publicText(row.region, 80),
     })),
     openJobs: openJobs.map((row) => ({
       id: row.id,

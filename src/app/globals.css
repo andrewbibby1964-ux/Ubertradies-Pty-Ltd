@@ -34,11 +34,11 @@ html, body {
   overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
-  padding-left: env(safe-area-inset-left);
-  padding-right: env(safe-area-inset-right);
 }
 
 body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
   font-family: var(--font-outfit), "Segoe UI", "Noto Sans", "Noto Sans Arabic", "Noto Sans Hebrew",
     "Noto Sans Devanagari", "Noto Sans SC", "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", "Noto Sans Thai",
     sans-serif;
@@ -674,6 +674,11 @@ input[type="checkbox"] {
 
 body.has-privacy-notice .voice-guide {
   bottom: calc(var(--privacy-notice-height, 6.5rem) + 0.75rem);
+}
+
+/* Leaves room for the notice, the microphone button and the gaps, so the close button stays on screen. */
+body.has-privacy-notice .voice-guide-panel {
+  max-height: min(38.5rem, calc(100dvh - var(--privacy-notice-height, 6.5rem) - 6rem));
 }
 
 body.has-privacy-notice main {
@@ -1491,7 +1496,8 @@ body.has-privacy-notice .support-call-fab {
     height: 3rem;
   }
 
-  body.has-privacy-notice .voice-guide {
+  /* Only while closed: the open panel stays above the notice. */
+  body.has-privacy-notice .voice-guide:not(:has(.voice-guide-panel)) {
     bottom: max(0.75rem, env(safe-area-inset-bottom));
   }
 
