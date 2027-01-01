@@ -779,7 +779,7 @@ export const VERIFICATION_STATUSES = [
   "Compliance Checked",
 ] as const;
 
-export const JOB_STATUSES = ["Open", "Quoted", "Booked", "In Progress", "Completed"] as const;
+export const JOB_STATUSES = ["Open", "Quoted", "Booked", "In Progress", "Completed", "Cancelled"] as const;
 
 export const AVAILABILITY = [
   { value: "available", label: "Available" },
