@@ -872,7 +872,8 @@ export async function weeklyMarketplaceMetrics(): Promise<WeeklyMarketplaceMetri
        join jobs j on j.id = q.job_id
        join users u on u.id = j.customer_id
        where q.status = 'accepted' and q.is_sample = false and j.is_sample = false
-         and q.created_at >= now() - interval '7 days' and ${liveUser}`,
+         and j.booked_quote_id = q.id
+         and j.updated_at >= now() - interval '7 days' and ${liveUser}`,
     ),
   ]);
   return {

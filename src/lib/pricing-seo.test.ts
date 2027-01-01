@@ -16,6 +16,7 @@ const landing = readFileSync(new URL("../app/trades/[slug]/[place]/page.tsx", im
 const sitemap = readFileSync(new URL("./sitemap-entries.ts", import.meta.url), "utf8");
 const smoke = readFileSync(new URL("../../scripts/smoke-mobile.mjs", import.meta.url), "utf8");
 const markets = readFileSync(new URL("../app/markets/page.tsx", import.meta.url), "utf8");
+const queries = readFileSync(new URL("./queries.ts", import.meta.url), "utf8");
 
 describe("Public pricing, SEO, international, admin metrics, and smoke coverage", () => {
   it("publishes real coded prices without changing pack amounts", () => {
@@ -63,5 +64,9 @@ describe("Public pricing, SEO, international, admin metrics, and smoke coverage"
     assert.match(smoke, /jobs\/new/);
     assert.match(smoke, /quotes/);
     assert.match(smoke, /payments\/confirm/);
+    assert.match(smoke, /waitForURL/);
+    assert.match(smoke, /\/api\/auth\/me/);
+    assert.match(queries, /j.booked_quote_id = q.id/);
+    assert.match(queries, /j.updated_at >= now\(\) - interval '7 days'/);
   });
 });

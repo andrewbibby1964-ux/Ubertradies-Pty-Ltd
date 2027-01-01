@@ -1,4 +1,3 @@
-import { spawn } from "node:child_process";
 import { setTimeout as delay } from "node:timers/promises";
 
 const base = process.env.SMOKE_BASE_URL || "http://127.0.0.1:3000";
@@ -30,24 +29,35 @@ async function main() {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const stamp = Date.now();
+  const email = `smoke-customer-${stamp}@example.com`;
 
   await page.goto(`${base}/register?role=customer`, { waitUntil: "networkidle" });
   await page.fill('input[name="name"]', "Smoke Customer");
-  await page.fill('input[name="email"]', `smoke-customer-${stamp}@example.com`);
+  await page.fill('input[name="email"]', email);
   await page.fill('input[name="password"]', "SmokeTest123");
   await page.fill('input[name="phone"]', "0412345678");
-  const privacy = page.locator('input[name="privacyAccepted"], input[type="checkbox"]').first();
-  if (await privacy.count()) await privacy.check();
+  await page.check('input[name="privacyAccepted"]');
   await page.click('button[type="submit"]');
-  await page.waitForTimeout(1500);
+  await page.waitForURL(/\/dashboard/, { timeout: 15000 });
+
+  const me = await page.request.get(`${base}/api/auth/me`);
+  const meBody = await me.json();
+  if (!me.ok() || meBody.user?.email !== email) {
+    throw new Error("Customer registration did not create a signed-in session.");
+  }
 
   await page.goto(`${base}/jobs/new`, { waitUntil: "networkidle" });
-  const title = page.locator('input[name="title"]');
-  if (await title.count()) await title.fill("Leaking kitchen tap");
-  const description = page.locator('textarea[name="description"]');
-  if (await description.count()) await description.fill("The kitchen tap is leaking and needs a plumber this week.");
-  const suburb = page.locator('input[name="suburb"]');
-  if (await suburb.count()) await suburb.fill("Terrigal");
+  await page.fill('input[name="title"]', "Leaking kitchen tap");
+  await page.selectOption('select[name="trade"]', "plumbing");
+  await page.fill('input[name="suburb"]', "Terrigal");
+  await page.fill('textarea[name="description"]', "The kitchen tap is leaking and needs a plumber this week.");
+  const privacy = page.locator('input[name="privacyAccepted"]');
+  if (await privacy.count()) await privacy.check();
+  await page.click('button[type="submit"]');
+  await page.waitForURL(/\/jobs\/|\/dashboard/, { timeout: 15000 });
+  if (page.url().includes("/jobs/new") || page.url().includes("/register")) {
+    throw new Error("Job posting did not leave the new-job form.");
+  }
 
   const quote = await fetch(`${base}/api/jobs/00000000-0000-4000-8000-000000000001/quotes`, {
     method: "POST",
@@ -78,5 +88,3 @@ main().catch((error) => {
   console.error(error);
   process.exit(1);
 });
-
-void spawn;
