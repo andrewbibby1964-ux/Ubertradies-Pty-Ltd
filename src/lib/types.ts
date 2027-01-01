@@ -55,6 +55,7 @@ export type TradieCard = {
   identity_checked?: boolean;
   trades: string[];
   regions: string[];
+  region_countries?: Record<string, string | null>;
   suburbs: string[];
   country?: string | null;
   languages?: string[];

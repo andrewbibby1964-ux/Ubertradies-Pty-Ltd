@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { tradeName, VERIFICATION_STATUSES } from "@/lib/constants";
+import { isNotApplicable } from "@/lib/credentials";
 import type { CheckedDetails, Review } from "@/lib/credential-checks";
 import type { TradieCard } from "@/lib/types";
 import { SampleBadge, VerificationBadge } from "./Badges";
@@ -21,6 +22,9 @@ function reviewLines(details: CheckedDetails): string[] {
       details.public_liability_policy,
       details.public_liability_expiry,
     ),
+    ...Object.entries(details.other)
+      .filter(([, value]) => value && !isNotApplicable(value))
+      .map(([name, value]) => line(name.replaceAll("_", " "), value)),
   ];
 }
 

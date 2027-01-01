@@ -928,17 +928,41 @@ export function timezoneForRegion(region: string | null | undefined, country?: s
   return timezoneForCountry(countryForRegion(region, country) || country);
 }
 
-export function currenciesForRegions(regions: readonly string[], country?: string | null): CurrencyCode[] {
-  return [...new Set(regions.map((region) => currencyForRegion(region, country)))];
+/** The country of each service area, by region, where it is known. */
+export type RegionCountries = Record<string, string | null>;
+
+/**
+ * A listed city is in its own country unless the provider typed it with another one. An area that was already saved
+ * keeps its country, because city names repeat across countries.
+ */
+export function serviceAreaCountry(
+  region: string,
+  saved?: string | null,
+  typed?: { city: string; country: string },
+): string | null {
+  if (typed?.city === region && typed.country) return typed.country;
+  return saved || countryForRegion(region) || typed?.country || null;
 }
 
-export function hasSingleCurrency(regions: readonly string[], country?: string | null): boolean {
-  return currenciesForRegions(regions, country).length <= 1;
+export function currenciesForRegions(
+  regions: readonly string[],
+  country?: string | null,
+  countries?: RegionCountries,
+): CurrencyCode[] {
+  return [...new Set(regions.map((region) => currencyForRegion(region, countries?.[region] ?? country)))];
 }
 
-export function sharedCurrencyRegion(regions: readonly string[], country?: string | null): string | undefined {
-  if (regions.length === 0 || !hasSingleCurrency(regions, country)) return undefined;
-  return regions[0];
+/** The place whose currency fits every region, or undefined when they use more than one. */
+export function sharedCurrencyPlace(provider: {
+  regions: readonly string[];
+  country?: string | null;
+  region_countries?: RegionCountries;
+}): { region: string; country: string | null } | undefined {
+  const region = provider.regions[0];
+  if (!region || currenciesForRegions(provider.regions, provider.country, provider.region_countries).length > 1) {
+    return undefined;
+  }
+  return { region, country: provider.region_countries?.[region] ?? provider.country ?? null };
 }
 
 export function stripeCurrencyForRegion(region: string | null | undefined): string {

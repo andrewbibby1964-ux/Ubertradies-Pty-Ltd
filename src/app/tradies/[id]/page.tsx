@@ -10,7 +10,7 @@ import { BeforeAfterGallery } from "@/components/BeforeAfterGallery";
 import { JobPhotoGallery } from "@/components/JobPhotoGallery";
 import { ReportAccountForm } from "@/components/ReportAccountForm";
 import { ShareUberTradies } from "@/components/ShareUberTradies";
-import { sharedCurrencyRegion, tradeName } from "@/lib/constants";
+import { sharedCurrencyPlace, tradeName } from "@/lib/constants";
 import { credentialsForTrades, needsMedicalRegistration } from "@/lib/credentials";
 import { abrLookupUrl, officialRegisterLinks } from "@/lib/legal-identity";
 import { formatDate, moneyForRegion, rateRange, stars } from "@/lib/format";
@@ -60,7 +60,7 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
     responseSampleCount: 0,
   }));
   const website = publicWebsiteHref(tradie.website_url);
-  const rateRegion = sharedCurrencyRegion(tradie.regions, tradie.country);
+  const ratePlace = sharedCurrencyPlace(tradie);
   const requirements = credentialsForTrades(tradie.trades);
   const abnLookup = abrLookupUrl(tradie.abn);
   const registerLinks = officialRegisterLinks(tradie.trades);
@@ -160,10 +160,10 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
               <T k="rates" />
             </dt>
             <dd>
-              {rateRegion
-                ? `${rateRange(tradie.hourly_rate_min, tradie.hourly_rate_max, rateRegion, tradie.country)}${
+              {ratePlace
+                ? `${rateRange(tradie.hourly_rate_min, tradie.hourly_rate_max, ratePlace.region, ratePlace.country)}${
                     Number(tradie.callout_fee) > 0
-                      ? ` · call-out or session ${moneyForRegion(tradie.callout_fee, rateRegion, tradie.country)}`
+                      ? ` · call-out or session ${moneyForRegion(tradie.callout_fee, ratePlace.region, ratePlace.country)}`
                       : ""
                   }`
                 : <T k="confirmRatesMultiCurrency" />}

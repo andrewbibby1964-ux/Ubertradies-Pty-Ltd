@@ -26,18 +26,22 @@ export function moneyForRegion(
   return money(value, currencyForRegion(region, country), locale || localeForRegion(region, country));
 }
 
-export function moneyRange(
-  min: string | number | null,
-  max: string | number | null,
-  region?: string | null,
-  country?: string | null,
-): string {
+type JobPlace = { region?: string | null; country?: string | null; currency?: string | null };
+
+/** Amounts on a job stay in the currency it was posted in, even if its location would now give another. */
+export function jobCurrency(job: JobPlace): string {
+  return job.currency || currencyForRegion(job.region, job.country);
+}
+
+export function jobMoney(value: string | number | null | undefined, job: JobPlace): string {
+  return money(value, jobCurrency(job), localeForRegion(job.region, job.country));
+}
+
+export function jobBudget(job: JobPlace & { budget_min: string | number | null; budget_max: string | number | null }): string {
+  const { budget_min: min, budget_max: max } = job;
   if (min == null && max == null) return "Budget on request";
-  if (min != null && max != null) {
-    return `${moneyForRegion(min, region, country)} – ${moneyForRegion(max, region, country)}`;
-  }
-  if (min != null) return `From ${moneyForRegion(min, region, country)}`;
-  return `Up to ${moneyForRegion(max, region, country)}`;
+  if (min != null && max != null) return `${jobMoney(min, job)} – ${jobMoney(max, job)}`;
+  return min != null ? `From ${jobMoney(min, job)}` : `Up to ${jobMoney(max, job)}`;
 }
 
 export function rateRange(

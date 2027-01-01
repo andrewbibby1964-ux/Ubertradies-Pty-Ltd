@@ -1,5 +1,5 @@
 import { withRole, readJson } from "@/lib/api";
-import { isActiveRegion, isTradeSlug } from "@/lib/constants";
+import { isActiveRegion, isTradeSlug, serviceAreaCountry } from "@/lib/constants";
 import { clearStaleChecks, lockCheckedDetails } from "@/lib/credential-checks";
 import { sql, sqlOne, withTransaction } from "@/lib/db";
 import { getTradieByUserId } from "@/lib/queries";
@@ -44,11 +44,16 @@ export async function POST(request: Request) {
       ]);
       await query(`delete from tradie_trades where tradie_id = $1`, [profileId]);
       await query(`insert into tradie_trades (tradie_id, trade_slug) values ($1, $2)`, [profileId, trade]);
+      const areas = await query<{ country: string | null }>(
+        `delete from tradie_service_areas where tradie_id = $1 and region = $2 returning country`,
+        [profileId, region],
+      );
       await query(`delete from tradie_service_areas where tradie_id = $1`, [profileId]);
-      await query(`insert into tradie_service_areas (tradie_id, region, suburb) values ($1, $2, $3)`, [
+      await query(`insert into tradie_service_areas (tradie_id, region, suburb, country) values ($1, $2, $3, $4)`, [
         profileId,
         region,
         suburb,
+        serviceAreaCountry(region, areas[0]?.country),
       ]);
       if (before) await clearStaleChecks(query, profileId, before);
     });

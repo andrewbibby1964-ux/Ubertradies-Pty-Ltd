@@ -15,16 +15,28 @@ const details: CheckedDetails = {
   public_liability_insurer: "Insurer",
   public_liability_policy: "PL-1",
   public_liability_expiry: "2027-06-01",
+  other: { qualification_number: "Q-1", wwcc_expiry: null },
   trades: ["plumbing"],
   places: ["NSW, Australia"],
 };
-const none = { abn: false, licence: false, insurance: false, identity: false };
+const none = { abn: false, licence: false, insurance: false, identity: false, other: false };
 
 describe("Checks end when the details behind them change", () => {
   it("keeps checks when nothing relevant changed", () => {
     assert.deepEqual(staleChecks(details, { ...details }), none);
     assert.deepEqual(staleChecks({ ...details, legal_name: null }, { ...details, legal_name: "" }), none);
     assert.deepEqual(staleChecks({ ...details, licence_type: "N/A" }, { ...details, licence_type: null }), none);
+  });
+
+  it("reviews the status again when a credential without its own check changes", () => {
+    const after = { ...details, other: { ...details.other, qualification_number: "Q-2" } };
+    assert.deepEqual(staleChecks(details, after), { ...none, other: true });
+    assert.deepEqual(staleChecks(details, { ...details, other: { qualification_number: "Q-1", wwcc_expiry: "N/A" } }), none);
+    assert.notEqual(reviewVersion(details, []), reviewVersion(after, []));
+  });
+
+  it("counts insurance as current only with an end date that has not passed", () => {
+    assert.match(STANDING_CHECKS.insurance, /coalesce\(d\.expiry_date, p\.public_liability_expiry\) >= current_date/);
   });
 
   it("ends only the check whose details changed", () => {
@@ -37,7 +49,7 @@ describe("Checks end when the details behind them change", () => {
   });
 
   it("ends every check when the listing takes another name", () => {
-    const all = { abn: true, licence: true, insurance: true, identity: true };
+    const all = { abn: true, licence: true, insurance: true, identity: true, other: false };
     assert.deepEqual(staleChecks(details, { ...details, business_name: "Someone Else" }), all);
     assert.deepEqual(staleChecks(details, { ...details, legal_name: "Someone Else" }), all);
   });

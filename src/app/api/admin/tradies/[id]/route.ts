@@ -45,6 +45,8 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
         ] as const) {
           if (value === true && !uploaded(kind)) return kind;
         }
+        const coverEnds = review?.documents.some((document) => document.kind === "insurance" && document.expiry_date);
+        if (body.insuranceChecked === true && !coverEnds && !review?.details.public_liability_expiry) return "insurance date";
       }
       if (status === "Compliance Checked") {
         const checks = await query<{ standing: boolean }>(
@@ -93,6 +95,9 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
     });
     if (problem === "insurance" || problem === "identity") {
       return jsonError(`No ${problem} document has been uploaded, so this check cannot be marked as done.`);
+    }
+    if (problem === "insurance date") {
+      return jsonError("The insurance has no end date. Ask the provider to add it to their profile or upload, then review it.");
     }
     if (problem === "licence") {
       return jsonError("No licence number or document has been supplied, so this check cannot be marked as done.");

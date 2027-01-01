@@ -15,31 +15,77 @@ export type CheckedDetails = {
   public_liability_insurer: string | null;
   public_liability_policy: string | null;
   public_liability_expiry: string | null;
+  /** Credentials without a check of their own. "Compliance Checked" covers them too. */
+  other: Record<string, string | null>;
   trades: string[];
   places: string[];
 };
 
 type DetailRow = Omit<CheckedDetails, "trades" | "places"> & { id: string };
-type DetailField = Exclude<keyof CheckedDetails, "trades" | "places">;
+type DetailField = Exclude<keyof CheckedDetails, "other" | "trades" | "places">;
+
+const OTHER_CREDENTIALS = [
+  "hbcf_provider",
+  "hbcf_policy",
+  "qualification_name",
+  "qualification_number",
+  "qualification_institution",
+  "qualification_expiry",
+  "registration_body",
+  "registration_number",
+  "registration_profession",
+  "registration_expiry",
+  "professional_indemnity_insurer",
+  "professional_indemnity_policy",
+  "medicare_provider_number",
+  "ndis_screening_number",
+  "ndis_screening_expiry",
+  "wwcc_number",
+  "wwcc_expiry",
+  "police_check_reference",
+  "white_card_number",
+  "arc_licence_number",
+  "practising_certificate_number",
+  "tpb_registration_number",
+  "afsl_number",
+  "credit_licence_number",
+  "rto_number",
+  "food_registration_number",
+  "workers_comp_insurer",
+  "workers_comp_policy",
+  "trainer_credential_name",
+  "trainer_credential_number",
+  "training_scope",
+  "insurance_provider",
+  "insurance_policy",
+  "insurance_expiry",
+];
 
 const CHECKED_COLUMNS = `business_name, legal_name, abn, licence_number, licence_type,
   licence_expiry::text as licence_expiry, public_liability_insurer, public_liability_policy,
-  public_liability_expiry::text as public_liability_expiry`;
+  public_liability_expiry::text as public_liability_expiry,
+  jsonb_build_object(${OTHER_CREDENTIALS.map((name) => `'${name}', ${name}`).join(", ")}) as other`;
 
 // A check lapses once every file the operator reviewed for it has expired. Newer files count after their own review.
 // A licence can be checked in a public register without a file. Insurance and identity always need one.
-const evidenceCurrent = (kind: "licence" | "insurance" | "identity") => `coalesce((
-  select bool_or(d.expiry_date is null or d.expiry_date >= current_date)
+const evidenceCurrent = (
+  kind: "licence" | "insurance" | "identity",
+  fileCurrent = "d.expiry_date is null or d.expiry_date >= current_date",
+) => `coalesce((
+  select bool_or(${fileCurrent})
   from tradie_documents d
   where d.tradie_id = p.id and d.kind = '${kind}' and d.review_status = 'checked'
 ), ${kind === "licence"})`;
 
-/** Whether each check still stands today, for a query that names tradie_profiles "p". */
+/**
+ * Whether each check still stands today, for a query that names tradie_profiles "p".
+ * Cover runs out, so insurance needs an end date on the file or the profile.
+ */
 export const STANDING_CHECKS = {
   licence: `(p.licence_checked and (p.licence_expiry is null or p.licence_expiry >= current_date)
     and ${evidenceCurrent("licence")})`,
   insurance: `(p.insurance_checked and (p.public_liability_expiry is null or p.public_liability_expiry >= current_date)
-    and ${evidenceCurrent("insurance")})`,
+    and ${evidenceCurrent("insurance", "coalesce(d.expiry_date, p.public_liability_expiry) >= current_date")})`,
   identity: `(p.identity_checked and ${evidenceCurrent("identity")})`,
 };
 
@@ -53,7 +99,7 @@ export const CURRENT_STATUS = `case
   else p.verification_status
 end`;
 
-export type StaleChecks = { abn: boolean; licence: boolean; insurance: boolean; identity: boolean };
+export type StaleChecks = { abn: boolean; licence: boolean; insurance: boolean; identity: boolean; other: boolean };
 
 /** "N/A" and an empty field both mean that the provider gave no detail. */
 function detail(value: string | null): string {
@@ -93,6 +139,9 @@ export function staleChecks(before: CheckedDetails, after: CheckedDetails): Stal
       holder ||
       changed(before, after, ["public_liability_insurer", "public_liability_policy", "public_liability_expiry"]),
     identity: holder,
+    other: [...new Set([...Object.keys(before.other), ...Object.keys(after.other)])].some(
+      (name) => detail(before.other[name] ?? null) !== detail(after.other[name] ?? null),
+    ),
   };
 }
 
@@ -134,7 +183,8 @@ export type CheckedDocument = { id: string; kind: string; file_name: string; exp
 
 /** Changes whenever the details or the evidence change, so a check can name exactly what the operator looked at. */
 export function reviewVersion(details: CheckedDetails, documents: Pick<CheckedDocument, "id">[]): string {
-  const values = Object.entries(details).sort(([a], [b]) => (a < b ? -1 : 1));
+  const byName = ([a]: [string, unknown], [b]: [string, unknown]) => (a < b ? -1 : 1);
+  const values = Object.entries({ ...details, other: Object.entries(details.other).sort(byName) }).sort(byName);
   const ids = documents.map((document) => document.id).sort();
   return createHash("sha256").update(JSON.stringify([values, ids])).digest("hex");
 }
@@ -201,7 +251,7 @@ export async function clearStaleChecks(query: typeof sql, tradieId: string, befo
   const after = await lockCheckedDetails(query, tradieId);
   if (!after) return;
   const stale = staleChecks(before, after);
-  if (!stale.abn && !stale.licence && !stale.insurance && !stale.identity) return;
+  if (!Object.values(stale).includes(true)) return;
   await query(
     `update tradie_profiles
      set abn_checked = abn_checked and not $2::boolean,

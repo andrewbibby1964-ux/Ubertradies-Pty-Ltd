@@ -5,7 +5,7 @@ import { StatusBadge } from "@/components/Badges";
 import { TradeLabel } from "@/components/CatalogLabel";
 import { useI18n } from "@/components/I18nProvider";
 import { tradeName } from "@/lib/constants";
-import { moneyRange } from "@/lib/format";
+import { jobBudget } from "@/lib/format";
 import type { PublicJob } from "@/lib/public-jobs";
 
 export function PublicJobPreview({
@@ -29,7 +29,7 @@ export function PublicJobPreview({
         <TradeLabel slug={job.trade_slug} fallback={tradeName(job.trade_slug)} /> · {job.region}
         {job.country ? `, ${job.country}` : ""}
       </p>
-      <p className="mt-2">{moneyRange(job.budget_min, job.budget_max, job.region, job.country)}</p>
+      <p className="mt-2">{jobBudget(job)}</p>
       <p className="mt-4 leading-7">{job.description}</p>
       <div className="mt-6 flex flex-wrap gap-3">
         {signedInRole === "tradie" ? (

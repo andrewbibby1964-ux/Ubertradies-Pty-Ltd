@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { jobCurrency } from "./format.ts";
 import { describe, it } from "node:test";
 import {
   AUSTRALIAN_REGIONS,
@@ -14,6 +15,8 @@ import {
   isHeldRegion,
   launchSequenceCopy,
   regionsForCountry,
+  serviceAreaCountry,
+  sharedCurrencyPlace,
   stripeCurrencyForRegion,
 } from "./constants.ts";
 import {
@@ -126,6 +129,19 @@ describe("Worldwide launch", () => {
     assert.equal(currencyForRegion("Toronto"), "CAD");
     assert.equal(currencyForRegion("New York"), "USD");
     assert.equal(currencyForRegion("Singapore"), "SGD");
+    assert.equal(serviceAreaCountry("London", null, { city: "", country: "Australia" }), "United Kingdom");
+    assert.equal(serviceAreaCountry("Belfast", null, { city: "Belfast", country: "United States" }), "United States");
+    assert.equal(serviceAreaCountry("Belfast", "United States", { city: "", country: "Australia" }), "United States");
+    assert.equal(serviceAreaCountry("Nairobi", null, { city: "", country: "Kenya" }), "Kenya");
+    const regions = ["Sydney", "London"];
+    const region_countries = { Sydney: "Australia", London: "United Kingdom" };
+    assert.equal(sharedCurrencyPlace({ regions, country: "Australia", region_countries }), undefined);
+    assert.deepEqual(sharedCurrencyPlace({ regions: ["Sydney"], country: "Australia" }), {
+      region: "Sydney",
+      country: "Australia",
+    });
+    assert.equal(jobCurrency({ region: "Sydney", country: "Canada", currency: "AUD" }), "AUD");
+    assert.equal(jobCurrency({ region: "Sydney", country: "Canada", currency: null }), "CAD");
     assert.equal(stripeCurrencyForRegion("Darwin"), "aud");
     assert.equal(stripeCurrencyForRegion("Dunedin"), "nzd");
     assert.equal(stripeCurrencyForRegion("London"), "gbp");

@@ -9,7 +9,7 @@ import { TradeLabel } from "@/components/CatalogLabel";
 import { FoundingJobsEmptyClient } from "@/components/FoundingJobsEmptyClient";
 import { useI18n } from "@/components/I18nProvider";
 import { LIVE_COUNTRIES, tradeName } from "@/lib/constants";
-import { moneyRange } from "@/lib/format";
+import { jobBudget } from "@/lib/format";
 import type { PublicJob } from "@/lib/public-jobs";
 
 export function OpenJobsBoard({ embedded = false }: { embedded?: boolean }) {
@@ -112,7 +112,7 @@ export function OpenJobsBoard({ embedded = false }: { embedded?: boolean }) {
             <p className="font-semibold">{job.title}</p>
             <p className="muted text-sm">
               <TradeLabel slug={job.trade_slug} fallback={tradeName(job.trade_slug)} /> · {job.region}
-              {job.country ? `, ${job.country}` : ""} · {moneyRange(job.budget_min, job.budget_max, job.region, job.country)}
+              {job.country ? `, ${job.country}` : ""} · {jobBudget(job)}
             </p>
             <p className="mt-2 text-sm leading-6">{job.description}</p>
             <div className="mt-3">

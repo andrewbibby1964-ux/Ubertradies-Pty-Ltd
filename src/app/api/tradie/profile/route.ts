@@ -1,5 +1,5 @@
 import { withRole, readJson } from "@/lib/api";
-import { countryForRegion, currencyForRegion, isActiveRegion, isTradeSlug } from "@/lib/constants";
+import { countryForRegion, currencyForRegion, isActiveRegion, isTradeSlug, serviceAreaCountry } from "@/lib/constants";
 import { isNotApplicable, missingProfileDetails, NOT_APPLICABLE } from "@/lib/credentials";
 import { isMistypedAbn } from "@/lib/legal-identity";
 import { isSupportedCountry, isWorkMode, normalizeCountry } from "@/lib/geo";
@@ -55,6 +55,7 @@ export async function PUT(request: Request) {
     const extraCity = typeof body.city === "string" ? body.city.trim().slice(0, 80) : "";
     if (extraCountry && extraCity && !regions.includes(extraCity)) regions.push(extraCity);
     if (extraCountry && regions.length === 0) regions.push(extraCountry);
+    const typedCity = { city: extraCity, country: extraCountry };
     const languages = Array.isArray(body.languages)
       ? [...new Set(body.languages.filter((item): item is string => typeof item === "string" && item.trim().length > 0))].slice(
           0,
@@ -65,10 +66,6 @@ export async function PUT(request: Request) {
       ? [...new Set(body.workModes.filter((item): item is string => typeof item === "string" && isWorkMode(item)))]
       : [];
     const profileCountry = extraCountry || countryForRegion(regions[0]) || null;
-    const rateCurrency =
-      typeof body.rateCurrency === "string" && body.rateCurrency.trim()
-        ? body.rateCurrency.trim().toUpperCase().slice(0, 8)
-        : currencyForRegion(regions[0], profileCountry);
     const availability =
       body.availability === "limited" || body.availability === "booked" ? body.availability : "available";
     const hourlyMin = optionalNumber(body.hourlyRateMin);
@@ -173,6 +170,12 @@ export async function PUT(request: Request) {
       return jsonError("Choose a supported country, or Remote, Cross-Border, or International.");
     }
     const existingProfile = await getTradieByUserId(user.id);
+    const areaCountry = (region: string) =>
+      serviceAreaCountry(region, existingProfile?.region_countries?.[region], typedCity);
+    const rateCurrency =
+      typeof body.rateCurrency === "string" && body.rateCurrency.trim()
+        ? body.rateCurrency.trim().toUpperCase().slice(0, 8)
+        : currencyForRegion(regions[0], areaCountry(regions[0] ?? "") ?? profileCountry);
     if (isMistypedAbn(abn, profileCountry) && !existingProfile?.is_sample) {
       return jsonError("Enter a valid ABN, or the local business registration number, or mark ABN N/A.");
     }
@@ -424,7 +427,7 @@ export async function PUT(request: Request) {
         await query("insert into tradie_service_areas (tradie_id, region, country, work_mode) values ($1, $2, $3, $4)", [
           tradieId,
           region,
-          countryForRegion(region, extraCountry) || extraCountry || null,
+          areaCountry(region),
           workModes[0] ?? null,
         ]);
       }

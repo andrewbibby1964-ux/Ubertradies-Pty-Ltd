@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { sharedCurrencyRegion } from "@/lib/constants";
+import { sharedCurrencyPlace } from "@/lib/constants";
 import { rateRange, stars } from "@/lib/format";
 import { TRADE_KEYS } from "@/lib/i18n/catalog";
 import { photoPublicUrl, publicWebsiteHref } from "@/lib/photos";
@@ -14,7 +14,7 @@ import { useI18n } from "./I18nProvider";
 export function TradieCard({ tradie }: { tradie: TradieCardType }) {
   const { t } = useI18n();
   const website = publicWebsiteHref(tradie.website_url);
-  const rateRegion = sharedCurrencyRegion(tradie.regions, tradie.country);
+  const ratePlace = sharedCurrencyPlace(tradie);
   return (
     <article className="card p-5">
       {tradie.cover_photo_id ? (
@@ -69,8 +69,8 @@ export function TradieCard({ tradie }: { tradie: TradieCardType }) {
       </p>
       <div className="mt-4 flex items-center justify-between text-sm">
         <span>
-          {rateRegion
-            ? rateRange(tradie.hourly_rate_min, tradie.hourly_rate_max, rateRegion, tradie.country)
+          {ratePlace
+            ? rateRange(tradie.hourly_rate_min, tradie.hourly_rate_max, ratePlace.region, ratePlace.country)
             : t("ratesOnRequest")}
         </span>
         <span className="font-semibold">{stars(tradie.rating_avg)}</span>

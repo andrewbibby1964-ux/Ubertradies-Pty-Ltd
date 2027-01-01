@@ -124,6 +124,7 @@ const TRADIE_SELECT = `
   end as placement_rank,
   coalesce(array_agg(distinct t.trade_slug) filter (where t.trade_slug is not null), '{}') as trades,
   coalesce(array_agg(distinct a.region) filter (where a.region is not null), '{}') as regions,
+  coalesce(jsonb_object_agg(a.region, coalesce(a.country, p.country)) filter (where a.region is not null), '{}') as region_countries,
   coalesce(array_agg(distinct a.suburb) filter (where a.suburb is not null), '{}') as suburbs,
   (
     select ph.id::text from tradie_photos ph
