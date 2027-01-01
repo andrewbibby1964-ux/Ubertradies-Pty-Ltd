@@ -15,17 +15,24 @@ export function GetMoreQuotesButton({
   async function requestMoreQuotes() {
     setBusy(true);
     setError("");
-    const res = await fetch(`/api/jobs/${jobId}/more-quotes`, { method: "POST" });
-    const data = await res.json();
-    setBusy(false);
-    if (!res.ok) {
-      setError(data.error || "Could not ask for more quotes");
-      return;
+    try {
+      const res = await fetch(`/api/jobs/${jobId}/more-quotes`, { method: "POST" });
+      const data = (await res.json().catch(() => null)) as
+        | { error?: string; quotePlacesRemaining?: number; customerQuoteLimitCopy?: string }
+        | null;
+      if (!res.ok) {
+        setError(data?.error || "Could not ask for more quotes");
+        return;
+      }
+      onUpdated?.({
+        quotePlacesRemaining: typeof data?.quotePlacesRemaining === "number" ? data.quotePlacesRemaining : undefined,
+        customerQuoteLimitCopy: typeof data?.customerQuoteLimitCopy === "string" ? data.customerQuoteLimitCopy : undefined,
+      });
+    } catch {
+      setError("The connection dropped, so this may or may not have gone through. Refresh the page and check before you try again.");
+    } finally {
+      setBusy(false);
     }
-    onUpdated?.({
-      quotePlacesRemaining: typeof data.quotePlacesRemaining === "number" ? data.quotePlacesRemaining : undefined,
-      customerQuoteLimitCopy: typeof data.customerQuoteLimitCopy === "string" ? data.customerQuoteLimitCopy : undefined,
-    });
   }
 
   return (

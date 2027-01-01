@@ -308,7 +308,8 @@ function JobList({
                         .then((res) => res.json())
                         .then((data) => {
                           if (data.job) onMoreQuotes?.(data.job as Job);
-                        });
+                        })
+                        .catch(() => undefined);
                     }}
                   />
                 ) : null}

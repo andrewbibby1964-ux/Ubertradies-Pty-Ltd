@@ -37,6 +37,8 @@ describe("Quote limit outreach and more quotes", () => {
     assert.match(workspace, /GetMoreQuotesButton/);
     assert.match(workspace, /canRequestMoreQuotes/);
     assert.match(moreQuotesButton, /Get more quotes/);
+    assert.match(moreQuotesButton, /finally/);
+    assert.match(moreQuotesButton, /connection dropped/);
     assert.match(dashboard, /GetMoreQuotesButton/);
     assert.match(dashboard, /yourJobs/);
   });
