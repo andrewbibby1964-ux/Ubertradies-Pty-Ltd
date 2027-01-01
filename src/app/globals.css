@@ -979,18 +979,16 @@ body.has-privacy-notice main {
 }
 
 .listen-bar {
-  position: sticky;
-  bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 4.5rem);
-  z-index: 25;
   display: flex;
   gap: 0.5rem;
   justify-content: flex-start;
-  padding: 0.5rem 1rem;
-  pointer-events: none;
+  padding: 0.75rem 1rem 0;
 }
 
-.listen-bar .btn {
-  pointer-events: auto;
+.listen-bar .btn-ghost {
+  background: #fff;
+  color: var(--ink);
+  border-color: var(--ink);
 }
 
 @media (prefers-reduced-motion: reduce) {

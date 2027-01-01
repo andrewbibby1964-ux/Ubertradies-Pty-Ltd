@@ -100,8 +100,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             <SiteHeader />
             <InstallAppBar />
             <ServiceWorkerRegister />
-            <main id="main-content" className="pb-24">{children}</main>
             <ListenButton />
+            <main id="main-content" className="pb-24">{children}</main>
             <SiteFooter />
             <FloatingSupportCall />
             <VoiceGuide />
