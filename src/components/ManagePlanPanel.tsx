@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { monthlyPlan } from "@/lib/subscription-plans";
 import { useI18n } from "./I18nProvider";
@@ -59,7 +58,12 @@ export function ManagePlanPanel({ demo = false }: { demo?: boolean }) {
   }
 
   const plan = data?.subscription?.plan_id ? monthlyPlan(data.subscription.plan_id) : null;
-  const periodEnd = data?.subscription?.current_period_end
+  const hasExistingPlan = Boolean(data?.active || data?.subscription?.stripe_subscription_id);
+  if (!data || (!hasExistingPlan && !data.advertising)) {
+    return null;
+  }
+
+  const periodEnd = data.subscription?.current_period_end
     ? new Date(data.subscription.current_period_end).toLocaleDateString("en-AU")
     : "";
 
@@ -68,8 +72,8 @@ export function ManagePlanPanel({ demo = false }: { demo?: boolean }) {
       <h2 className="text-2xl">{t("managePlanTitle")}</h2>
       <p className="muted mt-2 leading-7">{t("managePlanLead")}</p>
       {error ? <p className="notice mt-3">{error}</p> : null}
-      {data?.advertising ? <p className="mt-3 font-medium">{t("advertisingActive")}</p> : null}
-      {data?.active && plan ? (
+      {data.advertising ? <p className="mt-3 font-medium">{t("advertisingActive")}</p> : null}
+      {data.active && plan ? (
         <div className="mt-3 grid gap-1">
           <p className="font-medium">
             {plan.name} · {t("monthlyPlanCurrent")}
@@ -79,19 +83,16 @@ export function ManagePlanPanel({ demo = false }: { demo?: boolean }) {
           {data.subscription?.cancel_at_period_end ? <p>{t("managePlanCancels")}</p> : null}
           {data.subscription?.status === "past_due" ? <p className="notice">{t("managePlanPastDue")}</p> : null}
         </div>
-      ) : (
+      ) : hasExistingPlan ? (
         <p className="mt-3">{t("managePlanNone")}</p>
-      )}
-      <div className="mt-4 flex flex-wrap gap-3">
-        <Link href="/payments#monthly-plans" className="btn btn-primary">
-          {t("managePlanViewPlans")}
-        </Link>
-        {data?.subscription?.stripe_subscription_id || data?.active ? (
+      ) : null}
+      {data.subscription?.stripe_subscription_id || data.active ? (
+        <div className="mt-4 flex flex-wrap gap-3">
           <button className="btn btn-ghost" type="button" disabled={busy} onClick={() => openPortal()}>
             {t("managePlanPortal")}
           </button>
-        ) : null}
-      </div>
+        </div>
+      ) : null}
     </section>
   );
 }

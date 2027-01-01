@@ -248,6 +248,34 @@ function mapTradie(row: TradieCard, clampToPlan = true): TradieCard {
   };
 }
 
+/** Every trade, region and country with at least one public provider. Not capped, unlike listTradies. */
+export async function listDirectoryCoverage(): Promise<{
+  trades: Set<string>;
+  regions: Set<string>;
+  countries: Set<string>;
+}> {
+  const live = `p.listing_status = 'active' and ${PUBLIC_LIVE_TRADIE} and ${NOT_A_TEST_PROFILE}`;
+  const coveredRegion = coveredRegionSql("p.id", "p.user_id", "aa.region");
+  const rows = await sql<{ kind: string; value: string | null }>(
+    `select 'trade' as kind, tt.trade_slug as value
+     from tradie_profiles p join tradie_trades tt on tt.tradie_id = p.id
+     where ${live} and ${coveredTradeSql("p.id", "p.user_id", "tt.trade_slug")}
+     union
+     select 'region', aa.region
+     from tradie_profiles p join tradie_service_areas aa on aa.tradie_id = p.id
+     where ${live} and ${coveredRegion}
+     union
+     select 'country', aa.country
+     from tradie_profiles p join tradie_service_areas aa on aa.tradie_id = p.id
+     where ${live} and ${coveredRegion}
+     union
+     select 'country', p.country from tradie_profiles p where ${live}`,
+  );
+  const values = (kind: string) =>
+    new Set(rows.flatMap((row) => (row.kind === kind && row.value ? [row.value] : [])));
+  return { trades: values("trade"), regions: values("region"), countries: values("country") };
+}
+
 export async function listTradies(filters: {
   trade?: string;
   trades?: string[];

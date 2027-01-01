@@ -1,9 +1,5 @@
-import { T } from "@/components/T";
+import { EmptyStateArt } from "@/components/EmptyStateArt";
 
 export function HomeEmptyListings() {
-  return (
-    <p className="notice leading-7">
-      <T k="homeEmptyListings" />
-    </p>
-  );
+  return <EmptyStateArt title="No listed providers yet" body="No listed providers in this area yet." />;
 }

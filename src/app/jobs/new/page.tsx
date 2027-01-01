@@ -17,6 +17,7 @@ import { buildingContractForJob } from "@/lib/building-contracts";
 import { jobNeedsHbcf } from "@/lib/credentials";
 import { jobPrefersStagePayments } from "@/lib/quote-documents";
 import { JobPhotoAttach, uploadJobPhotos } from "@/components/JobPhotoAttach";
+import { VoiceDictateButton } from "@/components/VoiceDictateButton";
 import { clearJobPhotoDraft, loadJobPhotoDraft, saveJobPhotoDraft } from "@/lib/job-photo-draft";
 import { trackMarketplaceEvent } from "@/lib/analytics";
 import {
@@ -27,6 +28,8 @@ import {
   type ListingKind,
 } from "@/lib/credits";
 import { DEFAULT_QUOTE_INCLUDE, QUOTE_INCLUDE_KEYS, type QuoteIncludeKey } from "@/lib/quote-include";
+
+const ACCOUNT_CHECK_TIMEOUT_MS = 5000;
 
 type JobDraft = {
   title?: string;
@@ -56,6 +59,7 @@ function NewJobForm() {
   const [trade, setTrade] = useState<string>(TRADES[0].slug);
   const [specialtySlug, setSpecialtySlug] = useState("");
   const [jobTitle, setJobTitle] = useState("");
+  const [description, setDescription] = useState("");
   const [budgetMax, setBudgetMax] = useState("");
   const [propertyKind, setPropertyKind] = useState<"residential" | "commercial">("residential");
   const [paymentSchedule, setPaymentSchedule] = useState<"full" | "stages">("full");
@@ -91,10 +95,24 @@ function NewJobForm() {
   });
 
   useEffect(() => {
-    fetch("/api/auth/me")
+    // Guests can fill in the form, so a slow or failed account check must never hide it.
+    fetch("/api/auth/me", { signal: AbortSignal.timeout(ACCOUNT_CHECK_TIMEOUT_MS) })
       .then((res) => res.json())
+      .catch(() => ({ user: null }))
       .then((data) => {
         if (!data.user) {
+          const resolved = resolveTradeSelection({ trade: requestedTrade, specialty: requestedSpecialty });
+          if (resolved.trade) setTrade(resolved.trade);
+          else if (isTradeSlug(requestedTrade)) setTrade(requestedTrade);
+          if (resolved.specialty) {
+            setSpecialtySlug(resolved.specialty.slug);
+            setJobTitle((current) => current || resolved.specialty?.name || "");
+          }
+          if (isActiveRegion(requestedRegion)) {
+            setAccountRegion(requestedRegion);
+            setRegion(requestedRegion);
+            setCountry(countryForRegion(requestedRegion) || "Australia");
+          }
           setReady(true);
         }
         else if (data.user.role !== "customer") setError(t("switchToCustomer"));
@@ -143,6 +161,7 @@ function NewJobForm() {
     try {
       const parsed = JSON.parse(raw) as JobDraft;
       setDraft(parsed);
+      if (parsed?.description) setDescription(parsed.description);
       if (parsed.region && !isActiveRegion(requestedRegion)) {
         setRegion(parsed.region);
         setCountry(parsed.country || countryForRegion(parsed.region) || "Australia");
@@ -378,7 +397,12 @@ function NewJobForm() {
               name="description"
               required
               minLength={20}
-              defaultValue={draft?.description ?? ""}
+              value={description}
+              onChange={(event) => setDescription(event.target.value)}
+            />
+            <VoiceDictateButton
+              label="Dictate the job description"
+              onText={(text) => setDescription((current) => (current ? `${current} ${text}` : text))}
             />
           </label>
           <JobPhotoAttach files={jobPhotos} onChange={setJobPhotos} />

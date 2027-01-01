@@ -11,6 +11,9 @@ describe("Password reset", () => {
   const query = (async (text: string, params: unknown[] = []) => (await db.query(text, params)).rows) as typeof sql;
   const hash = async () => (await db.query<{ password_hash: string }>(`select password_hash from users where id = 'u1'`)).rows[0]?.password_hash;
 
+  // The test database only counts whole milliseconds, so two links made back to back can share a time.
+  const makeEarlier = () => db.exec(`update password_reset_tokens set created_at = created_at - interval '1 second'`);
+
   before(async () => {
     db = new PGlite();
     await db.exec(`
@@ -41,6 +44,7 @@ describe("Password reset", () => {
 
   it("refuses expired, replaced, and made-up links", async () => {
     const first = await createPasswordReset(query, "a@example.com");
+    await makeEarlier();
     const second = await createPasswordReset(query, "a@example.com");
     await retireOlderResets(query, second ?? "");
     assert.equal(await resetPassword(query, first ?? "", "new"), false);
@@ -61,12 +65,23 @@ describe("Password reset", () => {
     for (const newestFirst of [true, false]) {
       await db.exec(`delete from password_reset_tokens`);
       const older = (await createPasswordReset(query, "a@example.com")) ?? "";
+      await makeEarlier();
       const newer = (await createPasswordReset(query, "a@example.com")) ?? "";
       for (const token of newestFirst ? [newer, older] : [older, newer]) await retireOlderResets(query, token);
       assert.equal((await query(`select token_hash from password_reset_tokens`)).length, 1);
       assert.equal(await resetPassword(query, older, "new"), false);
       assert.equal(await resetPassword(query, newer, "new"), true);
     }
+  });
+
+  it("leaves one working link when two were made at the same moment", async () => {
+    const tokens = [await createPasswordReset(query, "a@example.com"), await createPasswordReset(query, "a@example.com")];
+    await db.exec(`update password_reset_tokens set created_at = now()`);
+    for (const token of tokens) await retireOlderResets(query, token ?? "");
+    assert.equal((await query(`select token_hash from password_reset_tokens`)).length, 1);
+    const worked = [];
+    for (const token of tokens) worked.push(await resetPassword(query, token ?? "", "new"));
+    assert.equal(worked.filter(Boolean).length, 1);
   });
 
   it("refuses a sign-in whose password changed after it was checked", async () => {

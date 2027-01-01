@@ -5,7 +5,7 @@ import { useI18n } from "./I18nProvider";
 
 const CARDS = [
   { href: "/jobs/new", title: "cardCustomersTitle", body: "cardCustomersBody", cta: "cardCustomersCta" },
-  { href: "/tradies?trade=electrical", title: "cardTradiesTitle", body: "cardTradiesBody", cta: "cardTradiesCta" },
+  { href: "/register?role=provider", title: "cardTradiesTitle", body: "cardTradiesBody", cta: "registerBusinessPrimaryCta" },
   { href: "/categories#professional", title: "cardProfessionalsTitle", body: "cardProfessionalsBody", cta: "cardProfessionalsCta" },
   { href: "/insurance", title: "cardInsuranceTitle", body: "cardInsuranceBody", cta: "cardInsuranceCta" },
   { href: "/finance", title: "cardFinanceTitle", body: "cardFinanceBody", cta: "cardFinanceCta" },

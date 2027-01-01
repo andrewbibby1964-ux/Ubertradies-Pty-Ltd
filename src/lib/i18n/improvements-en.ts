@@ -138,7 +138,7 @@ export const improvementsEn = {
   growReputationTitle: "Build a reputation",
   growReputationBody: "Reviews can be left only after a completed job. Uber Tradies does not publish invented reviews.",
   growFeesTitle: "What tradies pay",
-  growFeesBody: "Responding to leads uses lead credits. Tradies can pay per lead or choose a month-to-month plan with no lock-in. Prices are shown after you sign in. They are not listed on public pages.",
+  growFeesBody: "Responding to leads uses lead credits. Tradies can pay per lead or choose a month-to-month plan with no lock-in. Current prices are on the Pricing page. Checkout stays behind tradie sign-in.",
   growFeesSignIn: "Sign in to see lead credit details",
   verificationPageTitle: "What verification badges mean",
   verificationPageLead: "Badges describe what Uber Tradies has checked. They are not a guarantee of work quality.",
@@ -226,8 +226,8 @@ export const improvementsEn = {
   monthlyPlanSubscribe: "Subscribe with Stripe",
   monthlyPlanCurrent: "Current plan",
   managePlanTitle: "Manage plan",
-  managePlanLead: "See your monthly plan, remaining monthly credits, and open Stripe to upgrade, downgrade, or cancel. Access stays until the paid period ends.",
-  managePlanNone: "You are on pay-as-you-go. Monthly plans are optional.",
+  managePlanLead: "See your current monthly plan, remaining monthly credits, and open Stripe to cancel. Access stays until the paid period ends. Monthly plans are closed to new purchases.",
+  managePlanNone: "You are on pay-as-you-go. Monthly plans are no longer available for new purchases.",
   managePlanCreditsLeft: "{credits} monthly credits left this period",
   managePlanRenews: "Current period ends {date}",
   managePlanCancels: "This plan is cancelled and stays active until the period ends.",
@@ -242,7 +242,6 @@ export const improvementsEn = {
   afterPhoto: "After",
   recentWorkTitle: "Recent work",
   recentWorkLead: "Approved before and after photos from live provider listings.",
-  navPricing: "Pricing",
   homeBrandName: "UBER TRADIES",
   homeDirectSubline: "The marketplace for trades, skills and professional services.",
   homeWhatDoYouNeed: "What do you need?",
@@ -280,6 +279,7 @@ export const improvementsEn = {
   homeCheckGovernmentBody:
     "Licences, registrations, and insurance still need to be confirmed with the relevant authority for the job location. Use the official registers linked from the Safety page before work starts.",
   homeCheckReadSafety: "Read the full Safety guide",
+  navPricing: "Pricing",
 } as const;
 
 export type ImprovementsMessageKey = keyof typeof improvementsEn;

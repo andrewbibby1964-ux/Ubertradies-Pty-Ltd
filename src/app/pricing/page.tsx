@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { PublicJsonLd } from "@/components/PublicJsonLd";
 import { ADVERTISING_PLAN, CREDIT_PACKS, FEE_TIERS, YEARLY_LEAD_PACKS } from "@/lib/credits";
-import { MONTHLY_PLANS } from "@/lib/subscription-plans";
 import { OPERATOR } from "@/lib/entity";
 import { pageMetadata } from "@/lib/seo";
 import { getCurrentUser } from "@/lib/auth";
@@ -10,7 +9,7 @@ import { canViewTradiePricing } from "@/lib/tradie-access";
 export const metadata = pageMetadata({
   title: "Pricing",
   description:
-    "What is free on Uber Tradies, what uses credits, current credit pack and plan prices, whether credits expire, and what happens when a customer receives a quote.",
+    "What is free on Uber Tradies, what uses credits, current credit pack and yearly pack prices, whether credits expire, and what happens when a customer receives a quote.",
   path: "/pricing",
 });
 
@@ -28,8 +27,8 @@ export default async function PricingPage() {
       <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing" }]} />
       <h1 className="text-4xl">Pricing</h1>
       <p className="muted mt-3 leading-7">
-        Posting a job is free. Providers pay with credits, a lead pack, or a monthly plan. Prices are in Australian
-        dollars and are charged by {OPERATOR.legalName}.
+        These figures come from the live Uber Tradies price list operated by {OPERATOR.legalName}. Prices are in
+        Australian dollars. GST treatment follows the existing checkout.
       </p>
 
       <section className="card p-6 mt-6">
@@ -51,7 +50,7 @@ export default async function PricingPage() {
             </li>
           ))}
           <li>A customer who wants a direct contact request pays for a credit pack first.</li>
-          <li>Providers spend credits to unlock or quote on a live lead, unless an active lead pack or plan covers that lead.</li>
+          <li>Providers spend credits to unlock or quote on a live lead, unless an active lead pack covers that lead.</li>
         </ul>
       </section>
 
@@ -81,25 +80,12 @@ export default async function PricingPage() {
       </section>
 
       <section className="card p-6 mt-6">
-        <h2 className="text-2xl">Monthly plans</h2>
-        <ul className="mt-3 grid gap-2">
-          {MONTHLY_PLANS.map((plan) => (
-            <li key={plan.id}>
-              {plan.name}: {aud(plan.amountExGst)} + GST ({aud(plan.amount)}) per month, {plan.credits} credits, up to{" "}
-              {plan.maxTrades} {plan.maxTrades === 1 ? "trade" : "trades"} and {plan.maxRegions}{" "}
-              {plan.maxRegions === 1 ? "region" : "regions"}.
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="card p-6 mt-6">
         <h2 className="text-2xl">Do credits expire?</h2>
         <ul className="mt-3 grid gap-2 leading-7">
-          <li>Pay-as-you-go credit balances stay on the account. They do not expire.</li>
+          <li>Pay-as-you-go credit balances stay on the account and do not expire.</li>
           <li>Yearly lead pack benefits last 12 months from payment.</li>
           <li>Legacy monthly lead packs last 31 days.</li>
-          <li>Unused monthly plan credits expire when the plan renews.</li>
+          <li>Existing monthly subscriptions keep their current credits until the plan renews or is cancelled. Unused monthly plan credits expire when that plan renews.</li>
           <li>Annual Unlimited Lead Pack benefits last 12 months.</li>
           <li>An open job with no quotes can drop by 1 credit per day after 7 days until it becomes a free lead.</li>
         </ul>
@@ -117,8 +103,9 @@ export default async function PricingPage() {
       <section className="card p-6 mt-6">
         <h2 className="text-2xl">Do providers pay for leads or registration?</h2>
         <p className="mt-3 leading-7">
-          Providers pay credits to unlock or quote on leads, or they can use a yearly lead pack, Annual Unlimited, or a
-          monthly plan. Registration is free for trade businesses.
+          Providers pay credits to unlock or quote on leads, or they can use a yearly lead pack or Annual Unlimited.
+          Monthly plans are closed to new purchases. Existing monthly subscribers keep their current plan until they
+          cancel. Trade businesses can register for free.
         </p>
       </section>
 
@@ -129,7 +116,7 @@ export default async function PricingPage() {
           </Link>
         ) : (
           <Link href="/login?role=tradie&next=/payments" className="font-semibold tap-target">
-            Sign in as a tradie to buy credits or a plan
+            Sign in as a tradie to buy credits
           </Link>
         )}
       </p>

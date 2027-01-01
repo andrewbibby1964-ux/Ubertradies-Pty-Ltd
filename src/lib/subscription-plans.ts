@@ -3,6 +3,11 @@ export const SUBSCRIPTION_GST_RATE = 0.1;
 export const MONTHLY_PLAN_IDS = ["starter", "pro", "business"] as const;
 export type MonthlyPlanId = (typeof MONTHLY_PLAN_IDS)[number];
 
+/** New monthly-plan checkouts are closed. Existing subscribers keep their current plan until they cancel. */
+export const MONTHLY_PLANS_OPEN_FOR_NEW_PURCHASE: boolean = false;
+export const MONTHLY_PLAN_CHECKOUT_CLOSED_MESSAGE =
+  "Monthly plans are no longer available for new purchases. Existing monthly subscribers can keep their current plan until they cancel. Pay per lead and yearly packs stay available.";
+
 export type MonthlyPlan = {
   id: MonthlyPlanId;
   name: string;

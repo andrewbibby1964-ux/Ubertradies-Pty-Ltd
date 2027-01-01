@@ -5,6 +5,7 @@ import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { homeQuickSearchTarget } from "@/lib/home-quick-search";
 import { useI18n } from "./I18nProvider";
+import { VoiceDictateButton } from "./VoiceDictateButton";
 
 export function HomeQuickSearch({ showTradieEntry = false }: { showTradieEntry?: boolean }) {
   const { t } = useI18n();
@@ -34,6 +35,7 @@ export function HomeQuickSearch({ showTradieEntry = false }: { showTradieEntry?:
             autoComplete="off"
             enterKeyHint="search"
           />
+          <VoiceDictateButton label="Dictate the trade or service" onText={setTrade} />
         </label>
         <label className="field">
           <span className="sr-only">{t("homeSearchLocation")}</span>
@@ -51,6 +53,9 @@ export function HomeQuickSearch({ showTradieEntry = false }: { showTradieEntry?:
           {t("homeFindATradie")}
         </button>
       </div>
+      <Link href="/jobs/new" className="btn btn-ghost home-register-business tap-target">
+        {t("postAJobPrimaryCta")}
+      </Link>
       <Link
         href={showTradieEntry ? "/tradie/jobs" : "/register?role=provider"}
         className="btn btn-ghost home-register-business tap-target"

@@ -74,3 +74,37 @@ describe("Homepage quick search", () => {
     }
   });
 });
+
+const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
+const jobPage = read("../app/jobs/new/page.tsx");
+const homePage = read("../app/page.tsx");
+const categoryCards = read("../components/HomeCategoryCards.tsx");
+const quickSearchSource = read("../components/HomeQuickSearch.tsx");
+const sitemapSource = read("./sitemap-entries.ts");
+const directory = read("../app/tradies/page.tsx");
+
+describe("customer journey", () => {
+  it("shows the job form to guests even when the account check fails or stalls", () => {
+    assert.match(jobPage, /AbortSignal\.timeout\(ACCOUNT_CHECK_TIMEOUT_MS\)/);
+    assert.match(jobPage, /\.catch\(\(\) => \(\{ user: null \}\)\)\s*\.then\(\(data\)/);
+  });
+
+  it("sends tradies to registration and offers a free job post in the hero", () => {
+    assert.match(categoryCards, /href: "\/register\?role=provider", title: "cardTradiesTitle"/);
+    assert.match(quickSearchSource, /href="\/jobs\/new"/);
+  });
+
+  it("never calls an empty market live and hides empty sections", () => {
+    assert.doesNotMatch(homePage, /liveAustralianMarket/);
+    for (const name of ["Interstate", "NewZealand", "Worldwide", "Trainers", "Ndis", "Wider"]) {
+      assert.match(homePage, new RegExp(`featured${name}\\.length > 0 \\?`));
+    }
+  });
+
+  it("keeps empty directory pages out of search engines", () => {
+    assert.match(sitemapSource, /liveTrades\.has\(trade\.slug\)/);
+    assert.match(sitemapSource, /liveCountries\.has\(country\)/);
+    assert.match(sitemapSource, /liveRegions\.has\(region\)/);
+    assert.match(directory, /index: filters\.q === "" && hasResults/);
+  });
+});
