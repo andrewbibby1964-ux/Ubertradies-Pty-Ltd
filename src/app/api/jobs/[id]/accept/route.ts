@@ -3,6 +3,7 @@ import { loadCustomerContact, notifyCustomer } from "@/lib/customer-delivery";
 import { withTransaction } from "@/lib/db";
 import { getJob } from "@/lib/queries";
 import { sqlOne } from "@/lib/db";
+import { assertQuoteCanBeAccepted, JobConflictError } from "@/lib/job-guards";
 import { usersAreLinked } from "@/lib/account-links";
 import { jsonError, jsonOk } from "@/lib/validate";
 
@@ -31,17 +32,23 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
       return jsonError("Linked accounts cannot book this job.", 403);
     }
 
-    await withTransaction(async (query) => {
-      await query(`update quotes set status = 'declined' where job_id = $1 and id <> $2 and status = 'submitted'`, [
-        job.id,
-        quote.id,
-      ]);
-      await query(`update quotes set status = 'accepted', accepted_at = now() where id = $1`, [quote.id]);
-      await query(
-        `update jobs set status = 'Booked', booked_quote_id = $1, updated_at = now() where id = $2`,
-        [quote.id, job.id],
-      );
-    });
+    try {
+      await withTransaction(async (query) => {
+        await assertQuoteCanBeAccepted(query, { jobId: job.id, quoteId: quote.id });
+        await query(`update quotes set status = 'declined' where job_id = $1 and id <> $2 and status = 'submitted'`, [
+          job.id,
+          quote.id,
+        ]);
+        await query(`update quotes set status = 'accepted', accepted_at = now() where id = $1`, [quote.id]);
+        await query(
+          `update jobs set status = 'Booked', booked_quote_id = $1, updated_at = now() where id = $2`,
+          [quote.id, job.id],
+        );
+      });
+    } catch (error) {
+      if (error instanceof JobConflictError) return jsonError(error.message, 409);
+      throw error;
+    }
 
     try {
       const customer = await loadCustomerContact(user.id);

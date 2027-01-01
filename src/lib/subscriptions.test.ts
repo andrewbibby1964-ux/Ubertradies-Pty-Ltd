@@ -15,7 +15,7 @@ import {
   planLimitedLocationMatch,
 } from "./subscription-plans.ts";
 import { planIdFromStripePrice, planIdFromStripeSubscription, subscriptionIsCurrentlyActive } from "./subscriptions.ts";
-import { verifyStripeSignature } from "./stripe.ts";
+import { subscriptionIdFromInvoice, subscriptionPeriod, verifyStripeSignature } from "./stripe.ts";
 
 const webhook = readFileSync(new URL("../app/api/stripe/webhook/route.ts", import.meta.url), "utf8");
 const checkout = readFileSync(new URL("../app/api/subscriptions/checkout/route.ts", import.meta.url), "utf8");
@@ -49,6 +49,21 @@ describe("Monthly subscription plans", () => {
     assert.equal(monthlyPlan("pro")?.badge, "pro");
     assert.equal(monthlyPlan("pro")?.placementBoost, 1);
     assert.equal(UNUSED_MONTHLY_CREDITS_POLICY, "expire_at_renewal");
+  });
+
+  it("reads the plan period and invoice link from older and newer Stripe API versions", () => {
+    const base = { id: "sub_1", status: "active", customer: "cus_1" };
+    const period = { current_period_start: 100, current_period_end: 200 };
+    assert.deepEqual(subscriptionPeriod({ ...base, ...period }), { start: 100, end: 200 });
+    assert.deepEqual(subscriptionPeriod({ ...base, items: { data: [period] } }), { start: 100, end: 200 });
+    assert.deepEqual(subscriptionPeriod(base), { start: null, end: null });
+    const invoice = { id: "in_1", status: "paid" };
+    assert.equal(subscriptionIdFromInvoice({ ...invoice, subscription: "sub_1" }), "sub_1");
+    assert.equal(
+      subscriptionIdFromInvoice({ ...invoice, parent: { subscription_details: { subscription: "sub_1" } } }),
+      "sub_1",
+    );
+    assert.equal(subscriptionIdFromInvoice(invoice), null);
   });
 
   it("enforces trade and area limits only while a monthly plan is active", () => {
