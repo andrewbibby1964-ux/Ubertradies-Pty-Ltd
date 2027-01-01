@@ -1468,6 +1468,51 @@ body:has(.voice-guide-panel) .support-call-fab {
   display: none;
 }
 
+.secretary-chat {
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+}
+
+.secretary-thread {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem;
+}
+
+.secretary-bubble {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 0.85rem 1rem;
+  background: #fff;
+}
+
+.secretary-bubble.is-user {
+  background: var(--sand);
+}
+
+.secretary-bubble-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.secretary-draft {
+  display: grid;
+  gap: 0.45rem;
+  font: inherit;
+}
+
+.secretary-draft dt {
+  font-weight: 700;
+}
+
+.secretary-draft dd {
+  margin: 0;
+}
+
+.secretary-composer {
+  margin-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+}
+
 .site-header-home {
   overflow: visible;
 }

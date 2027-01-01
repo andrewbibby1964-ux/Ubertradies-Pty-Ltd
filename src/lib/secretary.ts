@@ -9,6 +9,10 @@ export type JobDraft = {
   description: string;
   urgency: "flexible" | "this_week" | "urgent";
   deferred: boolean;
+  budgetMin?: string;
+  budgetMax?: string;
+  timing?: string;
+  photos?: string;
 };
 
 export type SecretaryReply = {
@@ -405,7 +409,7 @@ function jobDescription(cleaned: string): string {
   return `${sentence} Confirm the suburb, timing, and access notes.`.slice(0, 4000);
 }
 
-function detectTrade(text: string): TradeSlug | "" {
+export function detectTrade(text: string): TradeSlug | "" {
   for (const hint of TRADE_HINTS) {
     if (hint.pattern.test(text)) return hint.trade;
   }
@@ -418,7 +422,7 @@ function mentionsPlace(text: string, place: string): boolean {
   return new RegExp(`\\b${escaped}\\b`, "i").test(text);
 }
 
-function detectPlace(text: string): { suburb: string; region: string } | null {
+export function detectPlace(text: string): { suburb: string; region: string } | null {
   const namedRegions = MARKETS.map((market) => market.region)
     .filter((region) => mentionsPlace(text, region))
     .sort((a, b) => b.length - a.length);
@@ -459,7 +463,7 @@ function detectPlace(text: string): { suburb: string; region: string } | null {
   return suburbMatches[0] ?? null;
 }
 
-function detectUrgency(text: string): JobDraft["urgency"] {
+export function detectUrgency(text: string): JobDraft["urgency"] {
   if (/\b(urgent|asap|emergency|today|tonight)\b/i.test(text)) return "urgent";
   if (/\b(this week|soon|tomorrow)\b/i.test(text)) return "this_week";
   return "flexible";
