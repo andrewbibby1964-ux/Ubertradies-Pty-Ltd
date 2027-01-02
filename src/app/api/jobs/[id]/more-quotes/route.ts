@@ -1,5 +1,6 @@
 import { withUser } from "@/lib/api";
 import { customerQuoteLimitCopy, DEFAULT_MAX_QUOTES, quotePlacesRemaining } from "@/lib/contact";
+import { toMemberJob } from "@/lib/public-jobs";
 import { getJob } from "@/lib/queries";
 import { raiseJobQuoteLimit } from "@/lib/quote-limit";
 import { jsonError, jsonOk } from "@/lib/validate";
@@ -16,7 +17,7 @@ export async function POST(_request: Request, context: { params: Promise<{ id: s
     if ("error" in result) return jsonError(result.error, result.status);
     const maxQuotes = result.job.max_quotes ?? DEFAULT_MAX_QUOTES;
     return jsonOk({
-      job: result.job,
+      job: toMemberJob(result.job),
       quotePlacesRemaining: quotePlacesRemaining(maxQuotes, result.job.quote_count),
       customerQuoteLimitCopy: customerQuoteLimitCopy(maxQuotes, result.job.quote_count),
     });

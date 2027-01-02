@@ -29,7 +29,10 @@ export async function PUT(request: Request) {
     });
     if (!delivery.ok) return jsonError(delivery.error);
     await sqlOne(
-      `update users set bio = $2, website_url = $3, phone = coalesce($4, phone) where id = $1 returning id`,
+      `update users
+       set bio = $2, website_url = $3, phone = coalesce($4, phone),
+           phone_verified_at = case when phone is distinct from coalesce($4, phone) then null else phone_verified_at end
+       where id = $1 returning id`,
       [user.id, bio, websiteUrl, phone],
     );
     await persistLeadDeliveryPreference({ userId: user.id, channel: delivery.channel });

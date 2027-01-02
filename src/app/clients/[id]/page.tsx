@@ -6,7 +6,7 @@ import { T } from "@/components/T";
 import { getCurrentUser } from "@/lib/auth";
 import { pageMetadata } from "@/lib/seo";
 import { publicWebsiteHref } from "@/lib/photos";
-import { canViewClient, getClientProfile, getTradieByUserId } from "@/lib/queries";
+import { getClientProfileFor, getTradieByUserId } from "@/lib/queries";
 import { getCustomerRatingForTradies, listPublishedCustomerReviews } from "@/lib/review-store";
 import { isUuid } from "@/lib/validate";
 
@@ -26,8 +26,7 @@ export default async function ClientInformationPage({ params }: { params: Promis
   const user = await getCurrentUser();
   if (!user) redirect(`/login?next=/clients/${id}`);
   const profile = user.role === "tradie" ? await getTradieByUserId(user.id) : null;
-  if (!(await canViewClient(id, user.id, user.role, profile?.id))) notFound();
-  const client = await getClientProfile(id);
+  const client = await getClientProfileFor(id, { id: user.id, role: user.role, tradieProfileId: profile?.id });
   if (!client) notFound();
   const website = publicWebsiteHref(client.website_url);
   const showCustomerRating = user.role === "tradie" || user.role === "admin";
@@ -93,6 +92,8 @@ export default async function ClientInformationPage({ params }: { params: Promis
                 <a href={website} rel="noreferrer" target="_blank">
                   {website}
                 </a>
+              ) : client.contact_locked ? (
+                "Shown after you unlock a lead from this client"
               ) : (
                 <T k="notSupplied" />
               )}
@@ -103,6 +104,10 @@ export default async function ClientInformationPage({ params }: { params: Promis
           <a href={website} className="btn btn-primary mt-6" rel="noreferrer" target="_blank">
             <T k="visitWebsite" />
           </a>
+        ) : client.contact_locked ? (
+          <p className="muted mt-6">
+            This client’s full name and website appear after you unlock one of their leads or buy a credit pack.
+          </p>
         ) : (
           <p className="muted mt-6">This page is the client information. No website has been registered.</p>
         )}

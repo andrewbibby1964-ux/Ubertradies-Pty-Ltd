@@ -31,6 +31,8 @@ export type ClientProfile = {
   bio: string;
   website_url: string | null;
   is_demo: boolean;
+  /** Set when a provider has not unlocked one of this client's jobs yet. */
+  contact_locked?: boolean;
 };
 
 export type TradieCard = {
