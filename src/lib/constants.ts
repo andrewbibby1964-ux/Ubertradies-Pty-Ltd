@@ -539,15 +539,6 @@ export const MARKETS: readonly Market[] = [
     blurb: "Live Midlands market for job requests, quotes, and bookings.",
   },
   {
-    region: "Glasgow",
-    country: "United Kingdom",
-    currency: "GBP",
-    locale: "en-GB",
-    timezone: "Europe/London",
-    phase: "united_kingdom",
-    blurb: "Live Scotland market covering Glasgow and nearby towns.",
-  },
-  {
     region: "Edinburgh",
     country: "United Kingdom",
     currency: "GBP",
@@ -555,6 +546,15 @@ export const MARKETS: readonly Market[] = [
     timezone: "Europe/London",
     phase: "united_kingdom",
     blurb: "Live Scotland market covering Edinburgh, Leith, and nearby towns.",
+  },
+  {
+    region: "Glasgow",
+    country: "United Kingdom",
+    currency: "GBP",
+    locale: "en-GB",
+    timezone: "Europe/London",
+    phase: "united_kingdom",
+    blurb: "Live Scotland market covering Glasgow and nearby towns.",
   },
   {
     region: "Cardiff",
@@ -581,7 +581,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-GB",
     timezone: "Europe/London",
     phase: "united_kingdom",
-    blurb: "United Kingdom coverage beyond London, Manchester, and Birmingham.",
+    blurb: "United Kingdom coverage beyond the listed cities, including regional towns.",
   },
   {
     region: "Toronto",
