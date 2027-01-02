@@ -77,8 +77,8 @@ describe("Dennis Cue assistant", () => {
   });
 
   it("rate-limits the chat endpoint", () => {
-    assert.match(secretaryApi, /rateLimit\(`secretary:\$\{ip\}`, 30\)/);
-    assert.match(secretaryApi, /Too many questions/);
+    assert.match(secretaryApi, /rateLimit\(`secretary:\$\{ip\}`, 20\)/);
+    assert.match(secretaryApi, /TOO_MANY_REQUESTS/);
     const setup = readFileSync(new URL("../app/tradie/setup/page.tsx", import.meta.url), "utf8");
     assert.match(setup, /parts\[1\] \|\| parts\[0\]/);
   });

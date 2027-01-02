@@ -53,6 +53,7 @@ describe("Security review regressions", () => {
     assert.match(alerts, /Compliance Checked/);
     assert.match(alerts, /customerMayTriggerSms/);
     assert.match(alerts, /customerIsVerified/);
+    assert.match(alerts, /if \(!customerIsVerified\(customer\)\) return \{ email: false, sms: false/);
     assert.match(alerts, /email_verified_at/);
     assert.match(alerts, /customer_deliveries where user_id = \$3/);
     assert.match(alerts, /customer_deliveries where channel = 'sms'/);
@@ -97,7 +98,7 @@ describe("Security review regressions", () => {
     );
     assert.match(
       readFileSync(new URL("./job-completion.ts", import.meta.url), "utf8"),
-      /completion_requested_by = coalesce\(completion_requested_by, \$2\),\s+updated_at = now\(\)/,
+      /completion_requested_by = \$2,\s+completion_disputed_at = null,\s+updated_at = now\(\)/,
     );
     assert.match(acceptApi, /Linked accounts cannot book this job/);
     assert.match(reviewsApi, /customer confirms the job is completed/);
@@ -119,7 +120,7 @@ describe("Security review regressions", () => {
   it("keeps job posting free and rate-limits repeat posts", () => {
     assert.match(jobsApi, /jobPostCredits/);
     assert.match(jobsApi, /rateLimit\(`job-post:\$\{user\.id\}`, 8/);
-    assert.match(jobsApi, /Too many job posts/);
+    assert.match(jobsApi, /TOO_MANY_REQUESTS/);
   });
 
   it("rejects attacker-controlled checkout hosts", () => {

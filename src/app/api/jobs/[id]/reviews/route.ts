@@ -1,4 +1,4 @@
-import { rateLimit, readJson, withUser } from "@/lib/api";
+import { clientIp, rateLimit, readJson, withUser } from "@/lib/api";
 import { sqlOne } from "@/lib/db";
 import { completionIsAwardable, finalizeTimedOutCompletion, jobPartiesAreLinked } from "@/lib/job-completion";
 import { getJob, getTradieByUserId } from "@/lib/queries";
@@ -7,7 +7,7 @@ import { cleanMultiline, jsonError, jsonOk } from "@/lib/validate";
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
   return withUser(async (user) => {
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+    const ip = clientIp(request);
     if (!(await rateLimit(`review-submit:${user.id}`, 8, 10 * 60 * 1000))) {
       return jsonError("Too many review submissions. Try again later.", 429);
     }
@@ -24,6 +24,9 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     }
     if (!completionIsAwardable(job) || !job.booked_quote_id) {
       return jsonError("Reviews are available after the customer confirms the job is completed.");
+    }
+    if (job.customer_id !== user.id && user.role !== "tradie") {
+      return jsonError("You cannot review this job", 403);
     }
     if (await jobPartiesAreLinked(job)) {
       return jsonError("Linked accounts cannot leave a public review.", 403);

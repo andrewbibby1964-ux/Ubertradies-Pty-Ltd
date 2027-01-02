@@ -1,4 +1,4 @@
-import { handleApiError, rateLimit, readJson } from "@/lib/api";
+import { clientIp, handleApiError, rateLimit, readJson } from "@/lib/api";
 import { hashPassword } from "@/lib/auth";
 import { withTransaction } from "@/lib/db";
 import { newPasswordProblem } from "@/lib/password";
@@ -7,7 +7,7 @@ import { jsonError, jsonOk } from "@/lib/validate";
 
 export async function POST(request: Request) {
   try {
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+    const ip = clientIp(request);
     if (!(await rateLimit(`reset-password:${ip}`, 10))) return jsonError("Too many attempts. Try again later.", 429);
     const body = await readJson(request);
     const token = typeof body?.token === "string" ? body.token.trim() : "";

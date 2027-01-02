@@ -1,5 +1,11 @@
+import { normalizeForMatch } from "./text-normalize";
+
 export const MAX_WORK_PAIRS = 6;
 export const WORK_CAPTION_MAX = 160;
+
+function normalizeCaptionText(value: string): string {
+  return normalizeForMatch(value);
+}
 
 const CAPTION_INPUT_MAX = 400;
 const STREET_SUFFIXES = new Set([
@@ -36,6 +42,10 @@ function isAsciiLetter(ch: string): boolean {
 
 function isDigit(ch: string): boolean {
   return ch >= "0" && ch <= "9";
+}
+
+function isCombiningMark(ch: string): boolean {
+  return /\p{M}/u.test(ch);
 }
 
 function isEmailLocalChar(ch: string): boolean {
@@ -153,6 +163,10 @@ function redactPhones(value: string): string {
         end += 1;
         continue;
       }
+      if (isCombiningMark(current)) {
+        end += 1;
+        continue;
+      }
       if (current === "+" || current === "(" || current === ")" || current === "." || current === "-") {
         end += 1;
         continue;
@@ -161,7 +175,12 @@ function redactPhones(value: string): string {
         let look = end + 1;
         while (
           look < value.length &&
-          (value[look] === " " || value[look] === "(" || value[look] === ")" || value[look] === "." || value[look] === "-")
+          (value[look] === " " ||
+            value[look] === "(" ||
+            value[look] === ")" ||
+            value[look] === "." ||
+            value[look] === "-" ||
+            isCombiningMark(value[look] ?? ""))
         ) {
           look += 1;
         }
@@ -259,7 +278,7 @@ export function sanitizeWorkCaption(value: unknown, max = WORK_CAPTION_MAX): str
   if (typeof value !== "string") return "";
   const truncated = value.length > CAPTION_INPUT_MAX;
   const bounded = truncated ? value.slice(0, CAPTION_INPUT_MAX) : value;
-  const cleaned = collapseWhitespace(stripTagsLinear(bounded));
+  const cleaned = collapseWhitespace(stripTagsLinear(normalizeCaptionText(bounded)));
   let redacted = collapseWhitespace(redactPhones(redactEmails(redactAddresses(cleaned))));
   if (truncated) {
     const lastSpace = redacted.lastIndexOf(" ");
@@ -271,7 +290,7 @@ export function sanitizeWorkCaption(value: unknown, max = WORK_CAPTION_MAX): str
 export function captionLooksLikeAddress(value: string): boolean {
   if (typeof value !== "string" || value.length === 0) return false;
   const bounded = value.length > CAPTION_INPUT_MAX ? value.slice(0, CAPTION_INPUT_MAX) : value;
-  return redactAddresses(collapseWhitespace(bounded)).includes("[address hidden]");
+  return redactAddresses(collapseWhitespace(normalizeCaptionText(bounded))).includes("[address hidden]");
 }
 
 export type WorkPair = {

@@ -1,5 +1,5 @@
-import { handleApiError, rateLimit, readJson } from "@/lib/api";
-import { sql } from "@/lib/db";
+import { clientIp, handleApiError, rateLimit, readJson, TOO_MANY_REQUESTS } from "@/lib/api";
+import { sql, sqlOne } from "@/lib/db";
 import { requirePrivacyConsent } from "@/lib/privacy-consent";
 import { parseRecommendationInput, type Recommendation } from "@/lib/recommendations";
 import { jsonError, jsonOk } from "@/lib/validate";
@@ -22,9 +22,9 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+    const ip = clientIp(request);
     if (!(await rateLimit(`recommendations:${ip}`, 5))) {
-      return jsonError("Too many recommendations from this network. Try again later.", 429);
+      return jsonError(TOO_MANY_REQUESTS, 429);
     }
     const body = await readJson(request);
     const consent = requirePrivacyConsent(body);
@@ -34,6 +34,13 @@ export async function POST(request: Request) {
     if (parsed.honeypot) {
       return jsonOk({ ok: true });
     }
+    const duplicate = await sqlOne<{ id: string }>(
+      `select id from recommendations
+       where author_name = $1 and body = $2 and created_at > now() - interval '10 minutes'
+       limit 1`,
+      [parsed.value.author_name, parsed.value.body],
+    );
+    if (duplicate) return jsonOk({ ok: true, recommendation: null, duplicate: true });
     const inserted = await sql<Recommendation>(
       `insert into recommendations (author_name, author_role, location, trade, body, rating, privacy_accepted_at)
        values ($1,$2,$3,$4,$5,$6,$7)

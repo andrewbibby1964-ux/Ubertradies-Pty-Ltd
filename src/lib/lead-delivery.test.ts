@@ -80,6 +80,25 @@ describe("Lead delivery preference", () => {
     assert.match(copy.text, /UBERTRADIES PTY LTD/);
     assert.match(copy.sms, /ubertradies.site\/jobs\/11111111-1111-4111-8111-111111111111/);
   });
+
+  it("hides contact details in accepted-lead copy until contact is included", () => {
+    const copy = leadDeliveryCopy({
+      job: {
+        id: "11111111-1111-4111-8111-111111111111",
+        title: "Call 0412 345 678 about the tap",
+        suburb: "Parramatta",
+        region: "Sydney",
+        description: "Email owner@example.com after 5pm.",
+        customer_name: "Alex",
+        customer_email: "alex@example.com",
+        customer_phone: "0400111222",
+      },
+      includeContact: false,
+    });
+    assert.doesNotMatch(copy.text, /0412 345 678/);
+    assert.doesNotMatch(copy.text, /owner@example.com/);
+    assert.match(copy.text, /\[contact hidden\]/);
+  });
 });
 
 describe("Customer job notifications", () => {

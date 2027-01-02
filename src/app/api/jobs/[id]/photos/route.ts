@@ -1,4 +1,4 @@
-import { rateLimit, withUser } from "@/lib/api";
+import { clientIp, rateLimit, rejectOversizedBody, withUser } from "@/lib/api";
 import { sqlOne } from "@/lib/db";
 import { processUploadedPhoto, MAX_UPLOAD_PHOTO_BYTES } from "@/lib/image-process";
 import { countJobPhotos, listJobPhotos, MAX_JOB_PHOTOS, viewerCanSeeJobPhotos } from "@/lib/job-photos";
@@ -19,7 +19,7 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
   return withUser(async (user) => {
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+    const ip = clientIp(request);
     if (!(await rateLimit(`job-photo:${user.id}`, 12, 10 * 60 * 1000))) {
       return jsonError("Too many photo uploads. Try again later.", 429);
     }
@@ -32,6 +32,8 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     if (job.customer_id !== user.id && user.role !== "admin") {
       return jsonError("Only the customer who posted this job can add photos.", 403);
     }
+    const oversized = rejectOversizedBody(request);
+    if (oversized) return oversized;
     const form = await request.formData().catch(() => null);
     if (!form) return jsonError("Choose a JPEG, PNG, or WebP photo.");
     const file = form.get("photo");

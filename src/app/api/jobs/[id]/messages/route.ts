@@ -1,4 +1,4 @@
-import { withUser, readJson } from "@/lib/api";
+import { clientIp, rateLimit, readJson, TOO_MANY_REQUESTS, withUser } from "@/lib/api";
 import { sqlOne } from "@/lib/db";
 import { canAccessJob, getJob, getTradieByUserId, listMessages } from "@/lib/queries";
 import { canMessageOnJob, contactVisibleForThread, redactMessageBody } from "@/lib/job-messages";
@@ -68,6 +68,13 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
   return withUser(async (user) => {
+    const ip = clientIp(request);
+    if (!(await rateLimit(`job-message:${user.id}`, 30, 10 * 60 * 1000))) {
+      return jsonError(TOO_MANY_REQUESTS, 429);
+    }
+    if (!(await rateLimit(`job-message-ip:${ip}`, 40, 10 * 60 * 1000))) {
+      return jsonError(TOO_MANY_REQUESTS, 429);
+    }
     const { id } = await context.params;
     const body = await readJson(request);
     const tradieUserIdParam = typeof body?.tradieUserId === "string" ? body.tradieUserId : null;
@@ -82,6 +89,15 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     });
     const text = redactMessageBody(cleanMultiline(body?.body, 2000), visible);
     if (text.length < 1) return jsonError("Message cannot be empty.");
+    const recent = await sqlOne<Message>(
+      `select * from messages
+       where job_id = $1 and sender_id = $2 and tradie_user_id = $3 and body = $4
+         and created_at > now() - interval '20 seconds'
+       order by created_at desc
+       limit 1`,
+      [id, user.id, resolved.tradieUserId, text],
+    );
+    if (recent) return jsonOk({ message: recent, duplicate: true });
     const message = await sqlOne<Message>(
       `insert into messages (job_id, sender_id, tradie_user_id, body)
        values ($1,$2,$3,$4) returning *`,

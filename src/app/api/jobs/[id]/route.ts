@@ -1,4 +1,4 @@
-import { withUser, readJson } from "@/lib/api";
+import { clientIp, rateLimit, readJson, TOO_MANY_REQUESTS, withUser } from "@/lib/api";
 import { sql, sqlOne } from "@/lib/db";
 import { isOperator } from "@/lib/operator";
 import { getCreditBalance, hasBusinessAdvertising, hasLeadCreditPack, hasLeadUnlock, hasPaidCreditPack } from "@/lib/credit-ledger";
@@ -22,8 +22,8 @@ import {
   jobPartiesAreLinked,
   requestJobCompletion,
 } from "@/lib/job-completion";
-import { toMemberJob, toProviderJob } from "@/lib/public-jobs";
 import { CLOSED_JOB_STATUS, jobCanBeClosed, jobCanBeEdited, parseJobOwnerEdit } from "@/lib/job-owner";
+import { redactPublicContactDetails, toMemberJob, toProviderJob } from "@/lib/public-jobs";
 import { jsonError, jsonOk } from "@/lib/validate";
 import type { JobStatus } from "@/lib/constants";
 
@@ -98,6 +98,9 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
       for (const quote of visibleQuotes) {
         quote.contact_email = null;
         quote.contact_phone = null;
+        quote.scope_notes = redactPublicContactDetails(quote.scope_notes || "");
+        if (quote.extra_fees_note) quote.extra_fees_note = redactPublicContactDetails(quote.extra_fees_note);
+        if (quote.licence_insurance_note) quote.licence_insurance_note = redactPublicContactDetails(quote.licence_insurance_note);
       }
     }
     const maxQuotes = job.max_quotes ?? DEFAULT_MAX_QUOTES;
@@ -127,6 +130,13 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
 
 export async function PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
   return withUser(async (user) => {
+    const ip = clientIp(request);
+    if (!(await rateLimit(`job-update:${user.id}`, 20, 10 * 60 * 1000))) {
+      return jsonError(TOO_MANY_REQUESTS, 429);
+    }
+    if (!(await rateLimit(`job-update-ip:${ip}`, 30, 10 * 60 * 1000))) {
+      return jsonError(TOO_MANY_REQUESTS, 429);
+    }
     const { id } = await context.params;
     const loaded = await getJob(id);
     if (!loaded) return jsonError("Job not found", 404);
@@ -186,31 +196,44 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
       if (await jobPartiesAreLinked(job)) {
         return jsonError("Linked accounts cannot complete this job.", 403);
       }
+      const alreadyRequested = Boolean(job.completion_requested_at && !job.completion_disputed_at);
       const updated = await requestJobCompletion(job, user.id);
       if (!updated) return jsonError("That status change is not allowed.");
-      try {
-        const customer = await loadCustomerContact(job.customer_id);
-        if (customer) {
-          await notifyCustomer({
-            job: { ...job, ...updated },
-            userId: job.customer_id,
-            email: customer.email,
-            phone: customer.phone,
-            channel: updated.customer_delivery_channel ?? job.customer_delivery_channel ?? customer.lead_delivery_channel,
-            event: "status_updated",
-            extra: "The provider asked you to confirm this job is complete. Open the job to confirm or dispute within 7 days.",
-            skipSend: Boolean(job.is_sample || customer.is_demo),
-          });
+      if (!alreadyRequested) {
+        try {
+          const customer = await loadCustomerContact(job.customer_id);
+          if (customer) {
+            await notifyCustomer({
+              job: { ...job, ...updated },
+              userId: job.customer_id,
+              email: customer.email,
+              phone: customer.phone,
+              channel: updated.customer_delivery_channel ?? job.customer_delivery_channel ?? customer.lead_delivery_channel,
+              event: "status_updated",
+              extra: "The provider asked you to confirm this job is complete. Open the job to confirm or dispute within 7 days.",
+              skipSend: Boolean(job.is_sample || customer.is_demo),
+            });
+          }
+        } catch {
+          // The completion request stays recorded even if email or SMS is unavailable.
         }
-      } catch {
-        // The completion request stays recorded even if email or SMS is unavailable.
       }
-      return jsonOk({ job: updated ? (isOwner ? toMemberJob(updated) : toProviderJob(updated, true)) : updated });
+      return jsonOk({
+        job: updated ? (isOwner ? toMemberJob(updated) : toProviderJob(updated, true)) : updated,
+        duplicate: alreadyRequested,
+      });
     }
     if (action === "confirm_completion" || (typeof body?.status === "string" && body.status === "Completed")) {
       if (!isOwner) return jsonError("The customer must confirm that this job is complete.", 403);
+      if (user.id !== job.customer_id) return jsonError("The customer must confirm that this job is complete.", 403);
       if (await jobPartiesAreLinked(job)) {
         return jsonError("Linked accounts cannot complete this job.", 403);
+      }
+      if (!job.completion_requested_at) {
+        return jsonError("The provider needs to ask you to confirm completion first.");
+      }
+      if (job.completion_disputed_at) {
+        return jsonError("This completion request was disputed. The provider can ask again after the work is finished.");
       }
       const updated = await confirmJobCompletion(job);
       if (!updated) return jsonError("That status change is not allowed.");

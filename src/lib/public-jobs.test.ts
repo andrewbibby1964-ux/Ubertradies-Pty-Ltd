@@ -66,5 +66,9 @@ describe("Public open jobs", () => {
       redactPublicContactDetails("Need a plumber in Newcastle. Ring +61 420 112 731."),
       "Need a plumber in Newcastle. Ring [contact hidden].",
     );
+    assert.equal(
+      redactPublicContactDetails("Need a plumber in Newcastle. Ring +61\u00A0420\u00A0112\u00A0731."),
+      "Need a plumber in Newcastle. Ring [contact hidden].",
+    );
   });
 });

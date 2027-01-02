@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { after } from "next/server";
-import { handleApiError, rateLimit, readJson } from "@/lib/api";
+import { clientIp, handleApiError, rateLimit, readJson } from "@/lib/api";
 import { sql } from "@/lib/db";
 import { OPERATOR } from "@/lib/entity";
 import { emailProviderConfigured, sendEmail } from "@/lib/notify";
@@ -12,7 +12,7 @@ const TOO_MANY = "Too many attempts. Try again later.";
 
 export async function POST(request: Request) {
   try {
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+    const ip = clientIp(request);
     if (!(await rateLimit(`forgot-password:${ip}`, 10))) return jsonError(TOO_MANY, 429);
     const body = await readJson(request);
     const email = cleanEmail(body?.email);

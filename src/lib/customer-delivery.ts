@@ -185,7 +185,13 @@ export async function notifyCustomer(input: {
         detail: deliveryChannel === "sms" ? "No mobile phone number is saved for SMS." : "No email address is saved.",
       };
     } else if (deliveryChannel === "email") {
-      result = await sendEmail(destination, copy.subject, copy.text);
+      const verified = await sqlOne<{ email_verified_at: string | null }>(
+        `select email_verified_at::text as email_verified_at from users where id = $1`,
+        [input.userId],
+      );
+      result = verified?.email_verified_at
+        ? await sendEmail(destination, copy.subject, copy.text)
+        : { status: "skipped", detail: "Email needs a verified address." };
     } else {
       result = await sendSms(destination, copy.sms);
     }

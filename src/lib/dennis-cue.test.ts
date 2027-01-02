@@ -84,8 +84,8 @@ describe("draft redaction", () => {
 
 describe("chat endpoint hardening", () => {
   it("rate-limits the secretary chat endpoint", () => {
-    assert.match(secretaryApi, /rateLimit\(`secretary:\$\{ip\}`, 30\)/);
-    assert.match(secretaryApi, /Too many questions/);
+    assert.match(secretaryApi, /rateLimit\(`secretary:\$\{ip\}`, 20\)/);
+    assert.match(secretaryApi, /TOO_MANY_REQUESTS/);
   });
 
   it("keeps Listen and dictation on the chat UI", () => {

@@ -1,4 +1,4 @@
-import { rateLimit, withRole } from "@/lib/api";
+import { clientIp, rateLimit, rejectOversizedBody, withRole } from "@/lib/api";
 import { sqlOne } from "@/lib/db";
 import { MAX_UPLOAD_PHOTO_BYTES, processUploadedPhoto } from "@/lib/image-process";
 import { MAX_TRADIE_PHOTOS } from "@/lib/photos";
@@ -16,7 +16,7 @@ export async function GET() {
 
 export async function POST(request: Request) {
   return withRole(["tradie"], async (user) => {
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+    const ip = clientIp(request);
     if (!(await rateLimit(`tradie-photo:${user.id}`, 12, 10 * 60 * 1000))) {
       return jsonError("Too many photo uploads. Try again later.", 429);
     }
@@ -25,6 +25,8 @@ export async function POST(request: Request) {
     }
     const profile = await getTradieByUserId(user.id);
     if (!profile) return jsonError("Save the provider profile before adding job photos.", 400);
+    const oversized = rejectOversizedBody(request);
+    if (oversized) return oversized;
     const form = await request.formData().catch(() => null);
     if (!form) return jsonError("Choose a photo of your work to upload.");
     const file = form.get("photo");

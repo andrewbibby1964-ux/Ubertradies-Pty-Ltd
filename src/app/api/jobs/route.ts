@@ -1,4 +1,4 @@
-import { withRole, withUser, readJson, rateLimit } from "@/lib/api";
+import { clientIp, requireVerifiedEmail, withRole, withUser, readJson, rateLimit, TOO_MANY_REQUESTS } from "@/lib/api";
 import {
   countryForRegion,
   currencyForRegion,
@@ -22,7 +22,7 @@ import { hasBusinessAdvertising, hasLeadCreditPack, hasPaidCreditPack } from "@/
 import { sql, withTransaction } from "@/lib/db";
 import { listDemoJobsForAreas, listDemoJobsForCustomer } from "@/lib/demo-jobs";
 import { listDemoSampleJobs, listJobsForCustomer, listJobsForTradie, listOpenJobs } from "@/lib/queries";
-import { findSubmittedJob } from "@/lib/job-guards";
+import { findRecentDuplicateJob, findSubmittedJob } from "@/lib/job-guards";
 import { mergeDemoJobs } from "@/lib/demo-jobs";
 import { getTradieByUserId } from "@/lib/queries";
 import { notifyCustomer, saveCustomerDeliveryChoice, validateLeadDeliveryChoice } from "@/lib/customer-delivery";
@@ -106,10 +106,12 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   return withRole(["customer"], async (user) => {
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+    const ip = clientIp(request);
     if (!(await rateLimit(`job-post-try:${user.id}`, 30, 10 * 60 * 1000))) {
-      return jsonError("Too many job posts. Try again later.", 429);
+      return jsonError(TOO_MANY_REQUESTS, 429);
     }
+    const unverified = requireVerifiedEmail(user);
+    if (unverified && !user.is_demo) return unverified;
     const body = await readJson(request);
     if (!body) return jsonError("Invalid request");
     const submissionId =
@@ -117,18 +119,28 @@ export async function POST(request: Request) {
         ? body.submissionId
         : null;
     // Trying again for a job that was already saved does not count as another post.
-    if (!(await findSubmittedJob(sql, { customerId: user.id, submissionId }))) {
+    const existing =
+      (await findSubmittedJob(sql, { customerId: user.id, submissionId })) ??
+      (!submissionId
+        ? await findRecentDuplicateJob(sql, {
+            customerId: user.id,
+            title: cleanText(body.title, 120),
+            description: cleanMultiline(body.description, 4000),
+            trade: typeof body.trade === "string" ? body.trade : "",
+          })
+        : null);
+    if (!existing) {
       if (!(await rateLimit(`job-post:${user.id}`, 8, 10 * 60 * 1000))) {
-        return jsonError("Too many job posts. Try again later.", 429);
+        return jsonError(TOO_MANY_REQUESTS, 429);
       }
       if (!(await rateLimit(`job-post-ip:${ip}`, 12, 10 * 60 * 1000))) {
-        return jsonError("Too many job posts. Try again later.", 429);
+        return jsonError(TOO_MANY_REQUESTS, 429);
       }
       if (!(await rateLimit(`job-post-day:${user.id}`, 8, 24 * 60 * 60 * 1000))) {
-        return jsonError("Too many job posts. Try again later.", 429);
+        return jsonError(TOO_MANY_REQUESTS, 429);
       }
       if (!(await rateLimit(`job-post-ip-day:${ip}`, 16, 24 * 60 * 60 * 1000))) {
-        return jsonError("Too many job posts. Try again later.", 429);
+        return jsonError(TOO_MANY_REQUESTS, 429);
       }
     }
     const consent = requirePrivacyConsent(body);
@@ -196,7 +208,16 @@ export async function POST(request: Request) {
 
     try {
       const { job, duplicate } = await withTransaction(async (query) => {
-        const submitted = await findSubmittedJob(query, { customerId: user.id, submissionId });
+        const submitted =
+          (await findSubmittedJob(query, { customerId: user.id, submissionId })) ??
+          (!submissionId
+            ? await findRecentDuplicateJob(query, {
+                customerId: user.id,
+                title,
+                description,
+                trade,
+              })
+            : null);
         if (submitted) return { job: submitted, duplicate: true };
         const inserted = await query<Job>(
           `insert into jobs (customer_id, title, trade_slug, suburb, region, country, timezone, work_mode, currency, property_kind, payment_schedule, description, budget_min, budget_max, urgency, is_sample, max_quotes, allow_more_quotes, privacy_accepted_at, customer_delivery_channel, quote_include, posted_ip, id)

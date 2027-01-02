@@ -34,19 +34,22 @@ async function awardIfEligible(job: Job): Promise<void> {
 
 export async function requestJobCompletion(job: Job, tradieUserId: string): Promise<Job | null> {
   if (job.status !== "In Progress") return null;
+  if (job.completion_requested_at && !job.completion_disputed_at) return job;
   return sqlOne<Job>(
     `update jobs
-     set completion_requested_at = coalesce(completion_requested_at, now()),
-         completion_requested_by = coalesce(completion_requested_by, $2),
+     set completion_requested_at = now(),
+         completion_requested_by = $2,
+         completion_disputed_at = null,
          updated_at = now()
-     where id = $1 and status = 'In Progress'
+     where id = $1
+       and status = 'In Progress'
      returning *`,
     [job.id, tradieUserId],
   );
 }
 
 export async function confirmJobCompletion(job: Job): Promise<Job | null> {
-  if (job.status !== "In Progress") return null;
+  if (job.status !== "In Progress" || !job.completion_requested_at || job.completion_disputed_at) return null;
   if (await jobPartiesAreLinked(job)) return null;
   const updated = await sqlOne<Job>(
     `update jobs
@@ -55,7 +58,10 @@ export async function confirmJobCompletion(job: Job): Promise<Job | null> {
          completion_disputed_at = null,
          completed_at = coalesce(completed_at, now()),
          updated_at = now()
-     where id = $1 and status = 'In Progress'
+     where id = $1
+       and status = 'In Progress'
+       and completion_requested_at is not null
+       and completion_disputed_at is null
      returning *`,
     [job.id],
   );

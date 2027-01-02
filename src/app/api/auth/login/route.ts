@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import {
   createSession,
   findUserByEmail,
@@ -5,14 +6,14 @@ import {
   resolveSessionViewer,
   verifyPassword,
 } from "@/lib/auth";
-import { handleApiError, rateLimit, readJson } from "@/lib/api";
+import { clientIp, handleApiError, rateLimit, readJson } from "@/lib/api";
 import { sql } from "@/lib/db";
 import { bindUserIdentity } from "@/lib/session-store";
 import { cleanEmail, jsonError, jsonOk } from "@/lib/validate";
 
 export async function POST(request: Request) {
   try {
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+    const ip = clientIp(request);
     if (!(await rateLimit(`login:${ip}`, 20))) return jsonError("Too many attempts. Try again later.", 429);
 
     const body = await readJson(request);
@@ -20,6 +21,10 @@ export async function POST(request: Request) {
     const email = cleanEmail(body.email);
     const password = typeof body.password === "string" ? body.password : "";
     if (!email || !password) return jsonError("Email and password are required.");
+    const emailKey = createHash("sha256").update(email).digest("hex");
+    if (!(await rateLimit(`login-email:${emailKey}`, 10, 10 * 60 * 1000))) {
+      return jsonError("Too many attempts. Try again later.", 429);
+    }
 
     const viewer = await resolveSessionViewer(request);
     const user = await findUserByEmail(email);

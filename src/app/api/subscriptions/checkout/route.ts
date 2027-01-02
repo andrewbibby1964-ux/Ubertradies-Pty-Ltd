@@ -1,4 +1,4 @@
-import { withRole, readJson } from "@/lib/api";
+import { clientIp, rateLimit, readJson, TOO_MANY_REQUESTS, withRole } from "@/lib/api";
 import { convertAudAmount } from "@/lib/fx/convert";
 import { getDailyFxRates } from "@/lib/fx/rates";
 import {
@@ -32,6 +32,13 @@ import { jsonError, jsonOk } from "@/lib/validate";
 
 export async function POST(request: Request) {
   return withRole(["tradie"], async (user) => {
+    const ip = clientIp(request);
+    if (!(await rateLimit(`subscription-checkout:${user.id}`, 8, 10 * 60 * 1000))) {
+      return jsonError(TOO_MANY_REQUESTS, 429);
+    }
+    if (!(await rateLimit(`subscription-checkout-ip:${ip}`, 12, 10 * 60 * 1000))) {
+      return jsonError(TOO_MANY_REQUESTS, 429);
+    }
     if (user.is_demo) {
       return jsonError("Sample and demo accounts are never charged.", 400);
     }

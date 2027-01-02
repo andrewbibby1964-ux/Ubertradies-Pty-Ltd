@@ -1,4 +1,4 @@
-import { withUser, readJson } from "@/lib/api";
+import { clientIp, rateLimit, readJson, TOO_MANY_REQUESTS, withUser } from "@/lib/api";
 import {
   attachPurchaseSession,
   cancelPendingPurchase,
@@ -30,6 +30,13 @@ import { jsonError, jsonOk } from "@/lib/validate";
 
 export async function POST(request: Request) {
   return withUser(async (user) => {
+    const ip = clientIp(request);
+    if (!(await rateLimit(`credits-checkout:${user.id}`, 8, 10 * 60 * 1000))) {
+      return jsonError(TOO_MANY_REQUESTS, 429);
+    }
+    if (!(await rateLimit(`credits-checkout-ip:${ip}`, 12, 10 * 60 * 1000))) {
+      return jsonError(TOO_MANY_REQUESTS, 429);
+    }
     if (user.is_demo) {
       return jsonError("Sample and demo accounts are never charged.", 400);
     }

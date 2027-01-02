@@ -600,30 +600,31 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           ))}
         </ol>
         <div className="mt-4 flex flex-wrap gap-2">
-          {job.status === "Booked" ? (
+          {job.status === "Booked" && (isCustomer || (isTradie && profile && quotes.some((quote) => quote.id === job.booked_quote_id && quote.tradie_id === profile.id))) ? (
             <button className="btn btn-forest" type="button" disabled={busy} onClick={() => void runOnce(() => updateStatus("In Progress"))}>
               Mark in progress
             </button>
           ) : null}
-          {job.status === "In Progress" && isTradie && !job.completion_requested_at ? (
+          {job.status === "In Progress" && isTradie && profile && quotes.some((quote) => quote.id === job.booked_quote_id && quote.tradie_id === profile.id) && (!job.completion_requested_at || job.completion_disputed_at) ? (
             <button className="btn btn-forest" type="button" disabled={busy} onClick={() => void runOnce(() => updateCompletion("request_completion"))}>
               Ask customer to confirm completion
             </button>
           ) : null}
-          {job.status === "In Progress" && isCustomer ? (
+          {job.status === "In Progress" && isCustomer && job.completion_requested_at && !job.completion_disputed_at ? (
             <>
               <button className="btn btn-forest" type="button" disabled={busy} onClick={() => void runOnce(() => updateCompletion("confirm_completion"))}>
                 Confirm completed
               </button>
-              {job.completion_requested_at ? (
-                <button className="btn btn-ghost" type="button" disabled={busy} onClick={() => void runOnce(() => updateCompletion("dispute_completion"))}>
-                  Dispute completion
-                </button>
-              ) : null}
+              <button className="btn btn-ghost" type="button" disabled={busy} onClick={() => void runOnce(() => updateCompletion("dispute_completion"))}>
+                Dispute completion
+              </button>
             </>
           ) : null}
           {job.status === "In Progress" && job.completion_requested_at && !job.completion_disputed_at ? (
             <p className="muted text-sm">Waiting for the customer to confirm completion. If there is no dispute, the job can complete after 7 days.</p>
+          ) : null}
+          {job.status === "In Progress" && job.completion_disputed_at ? (
+            <p className="muted text-sm">The customer disputed completion. The provider can ask again after the work is finished.</p>
           ) : null}
         </div>
         {accepted ? (

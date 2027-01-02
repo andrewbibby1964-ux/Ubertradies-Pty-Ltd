@@ -1,6 +1,7 @@
 import { isRegion } from "./constants";
 import { customerFirstName } from "./customer-name";
 import { isSpecialLocation } from "./geo";
+import { contactMatchView, normalizeForMatch } from "./text-normalize";
 import type { ClientProfile, Job } from "./types";
 
 export type PublicJob = {
@@ -26,11 +27,44 @@ export type PublicJob = {
   max_quotes?: number;
 };
 
-const EMAIL_PATTERN = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi;
+const EMAIL_PATTERN = /\b[A-Z0-9._%+-]+\s*@\s*[A-Z0-9.-]+\.[A-Z]{2,}\b/gi;
 const PHONE_PATTERN = /(?:\+?\d[\d\s().-]{7,}\d)/g;
 
+function replaceContactMatches(display: string, pattern: RegExp): string {
+  const view = contactMatchView(display);
+  const matches = [...view.text.matchAll(pattern)];
+  if (matches.length === 0) return display;
+  let out = "";
+  let cursor = 0;
+  for (const match of matches) {
+    const start = match.index ?? 0;
+    const end = start + match[0].length;
+    if (end <= start) continue;
+    const displayStart = view.starts[start] ?? 0;
+    const displayEnd = view.ends[end - 1] ?? display.length;
+    if (displayStart < cursor) continue;
+    out += display.slice(cursor, displayStart);
+    out += "[contact hidden]";
+    cursor = displayEnd;
+  }
+  return out + display.slice(cursor);
+}
+
 export function redactPublicContactDetails(value: string): string {
-  return value.replace(EMAIL_PATTERN, "[contact hidden]").replace(PHONE_PATTERN, "[contact hidden]");
+  const normalized = normalizeForMatch(value);
+  return replaceContactMatches(replaceContactMatches(normalized, EMAIL_PATTERN), PHONE_PATTERN);
+}
+
+export function redactJobContactText<T extends Pick<Job, "title" | "description" | "region"> & { suburb?: string | null }>(
+  job: T,
+): T {
+  return {
+    ...job,
+    title: redactPublicContactDetails(job.title),
+    description: redactPublicContactDetails(job.description),
+    region: redactPublicContactDetails(job.region),
+    suburb: job.suburb ? redactPublicContactDetails(job.suburb) : job.suburb,
+  };
 }
 
 /**

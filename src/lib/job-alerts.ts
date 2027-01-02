@@ -197,9 +197,10 @@ async function customerMayTriggerAlerts(job: Job): Promise<{ email: boolean; sms
   );
   if (!customer || customer.is_demo) return { email: false, sms: false, name: null };
   if (!customer.email || !customer.email.includes("@")) return { email: false, sms: false, name: customer.name };
+  if (!customerIsVerified(customer)) return { email: false, sms: false, name: customer.name };
   return {
     email: true,
-    sms: customerIsVerified(customer) && isValidMobilePhone(customer.phone),
+    sms: isValidMobilePhone(customer.phone),
     name: customer.name,
   };
 }

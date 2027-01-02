@@ -2,6 +2,7 @@ import { sql } from "./db";
 import { OPERATOR } from "./entity";
 import { sendEmail, sendSms, type NotifyResult } from "./notify";
 import { isValidEmailAddress, isValidMobilePhone, toE164 } from "./phone";
+import { redactPublicContactDetails } from "./public-jobs";
 import type { Job } from "./types";
 
 export const LEAD_DELIVERY_CHANNELS = ["email", "sms", "both"] as const;
@@ -64,18 +65,22 @@ export function leadDeliveryCopy(input: {
         input.job.customer_email ? `Email: ${input.job.customer_email}` : "",
       ].filter(Boolean)
     : ["Customer contact details unlock on the job page after this lead is accepted."];
-  const subject = `Lead accepted: ${input.job.title}`;
+  const title = input.includeContact ? input.job.title : redactPublicContactDetails(input.job.title);
+  const description = input.includeContact
+    ? input.job.description.slice(0, 600)
+    : redactPublicContactDetails(input.job.description).slice(0, 600);
+  const subject = `Lead accepted: ${title}`;
   const text = [
     `${OPERATOR.legalName} (ABN ${OPERATOR.abn}, ACN ${OPERATOR.acn})`,
     `You accepted this Ubertradies lead.`,
-    input.job.title,
+    title,
     place,
-    input.job.description.slice(0, 600),
+    description,
     ...contactLines,
     `Open the lead: ${link}`,
   ].join("\n");
   const sms = [
-    `Ubertradies lead accepted: ${input.job.title}`,
+    `Ubertradies lead accepted: ${title}`,
     place,
     input.includeContact && input.job.customer_phone ? `Customer ${input.job.customer_phone}` : "",
     link,
