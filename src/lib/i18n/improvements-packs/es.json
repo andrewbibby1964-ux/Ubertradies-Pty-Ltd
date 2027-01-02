@@ -36,7 +36,7 @@
   "referralTermsTitle": "Condiciones de referidos",
   "referralTermsLead": "Estas condiciones breves cubren los enlaces de invitación.",
   "referralBonusNote": "Un profesional que invita a otro puede recibir 10 créditos extra por cada referido válido, hasta 10 referidos y 100 créditos.",
-  "referralActiveTrigger": "Los créditos extra se otorgan solo cuando el profesional referido tiene un anuncio activo y un cliente distinto ha aceptado su presupuesto. Crear una cuenta o presupuestar un trabajo propio no basta.",
+  "referralActiveTrigger": "Los créditos extra requieren correos verificados y empresas revisadas por el operador con ABN válido para ambos profesionales, un anuncio activo y una compra de créditos pagada y confirmada por el profesional referido. Completar un trabajo no basta. No se premian las autorreferencias. Cada empresa referida puede generar un solo premio; cada empresa que refiere tiene un límite de 10 premios entre todas sus cuentas.",
   "referralCapNote": "Las autorreferencias, cuentas duplicadas y cuentas de demostración no ganan créditos.",
   "referralNoReward": "Los enlaces de clientes y socios, incluidos constructores y administradores, solo se cuentan. No prometen dinero ni vales.",
   "referralAbuseNote": "El operador puede retener o revertir un premio si el referido parece abusivo o incompleto.",

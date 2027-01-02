@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { isReportReason, reportReasonLabel } from "./account-reports.ts";
 import { analyticsPayload, isAnalyticsEventName } from "./analytics.ts";
+import { improvementsEn } from "./i18n/improvements-en.ts";
 import { COUNTRY_GUIDES } from "./country-guides.ts";
 import { hreflangLanguages, isHreflangPath, languageUrl } from "./language-urls.ts";
 import { LOCAL_LANDINGS, localLandingPath } from "./local-landings.ts";
@@ -44,7 +45,7 @@ describe("marketplace improvements", () => {
   it("processes uploaded photos and redacts job messages", () => {
     assert.match(photosSource, /processUploadedPhoto/);
     assert.match(readFileSync(new URL("./job-photos.ts", import.meta.url), "utf8"), /hasLeadUnlock/);
-    assert.match(readFileSync(new URL("./invite-referrals.ts", import.meta.url), "utf8"), /q.status = 'accepted'/);
+    assert.match(readFileSync(new URL("./invite-referrals.ts", import.meta.url), "utf8"), /cp.status = 'paid'/);
     assert.match(readFileSync(new URL("../components/JobPhotoAttach.tsx", import.meta.url), "utf8"), /response.ok/);
     assert.match(readFileSync(new URL("../components/JobPhotoGalleryPrivate.tsx", import.meta.url), "utf8"), /refreshKey/);
     assert.match(readFileSync(new URL("../components/LocationFields.tsx", import.meta.url), "utf8"), /name="workMode"/);
@@ -67,7 +68,8 @@ describe("marketplace improvements", () => {
     assert.match(invitePath("ABCD1234", "tradie"), /role=provider/);
     assert.match(invitePath("ABCD1234", "partner"), /partner=1/);
     assert.match(REFERRAL_ACTIVE_TRIGGER, /valid ABN/);
-    assert.match(REFERRAL_ACTIVE_TRIGGER, /completed live job/);
+    assert.match(REFERRAL_ACTIVE_TRIGGER, /confirmed paid credit purchase/);
+    assert.equal(improvementsEn.referralActiveTrigger, REFERRAL_ACTIVE_TRIGGER);
   });
 
   it("publishes crawlable language URLs and hreflang for key pages", () => {

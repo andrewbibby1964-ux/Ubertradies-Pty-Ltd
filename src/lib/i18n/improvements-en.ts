@@ -43,7 +43,7 @@ export const improvementsEn = {
   referralBonusNote:
     "A tradie who invites another tradie can receive 10 bonus lead credits for each valid referral, up to 10 referrals and 100 credits.",
   referralActiveTrigger:
-    "Bonus credits are awarded only after the referred tradie has an active live listing and a different customer has accepted that tradie's quote. Creating an account or quoting on a self-posted job is not enough.",
+    "Bonus credits require verified emails and operator-reviewed businesses with a valid ABN for both tradies, an active live listing, and a confirmed paid credit purchase by the referred tradie. A completed live job alone does not qualify. Self-referrals that share a user, email, phone, ABN, signup IP, or device do not earn credits. Each referred business qualifies once, with a maximum of 10 rewards per referring business across accounts.",
   referralCapNote: "Self-referrals, duplicate accounts, and demo or sample accounts do not earn credits.",
   referralNoReward:
     "Customer and partner invite links, including builders and property managers, are tracked only. They do not promise cash, vouchers, or any other reward.",

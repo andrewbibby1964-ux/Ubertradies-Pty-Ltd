@@ -36,7 +36,7 @@
   "referralTermsTitle": "Điều khoản giới thiệu",
   "referralTermsLead": "Các điều khoản ngắn này áp dụng cho liên kết mời.",
   "referralBonusNote": "Thợ mời thợ khác có thể nhận 10 tín dụng thưởng cho mỗi giới thiệu hợp lệ, tối đa 10 giới thiệu và 100 tín dụng.",
-  "referralActiveTrigger": "Tín dụng thưởng chỉ được trao khi thợ được mời có tin đăng đang hoạt động và một khách hàng khác đã chấp nhận báo giá của họ. Tạo tài khoản hoặc báo giá cho việc tự đăng là chưa đủ.",
+  "referralActiveTrigger": "Tín dụng thưởng yêu cầu cả hai thợ có email đã xác minh và doanh nghiệp được nhà vận hành xét duyệt với ABN hợp lệ, tin đăng đang hoạt động và giao dịch mua tín dụng đã thanh toán được xác nhận của thợ được giới thiệu. Chỉ hoàn thành công việc là chưa đủ. Không thưởng cho tự giới thiệu. Mỗi doanh nghiệp được giới thiệu chỉ tính một lần; doanh nghiệp giới thiệu nhận tối đa 10 phần thưởng trên tất cả tài khoản.",
   "referralCapNote": "Tự giới thiệu, tài khoản trùng và tài khoản demo không nhận tín dụng.",
   "referralNoReward": "Liên kết mời của khách và đối tác, gồm nhà thầu và quản lý bất động sản, chỉ được theo dõi. Không hứa tiền mặt hay phiếu thưởng.",
   "referralAbuseNote": "Đơn vị vận hành có thể giữ hoặc thu hồi phần thưởng nếu giới thiệu có vẻ lạm dụng hoặc chưa đủ.",
