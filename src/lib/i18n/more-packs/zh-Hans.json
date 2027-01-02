@@ -659,7 +659,7 @@
   "tradieSignInTitle": "技工登录",
   "tradieSignInLead": "以技工身份登录以查看开放工作线索，并为所选工作报价。",
   "tradieJobsGateTitle": "开放工作线索",
-  "tradieJobsGateLead": "以技工身份登录或注册以查看开放工作线索。客户从首页发布工作。",
+  "tradieJobsGateLead": "以服务商身份登录或注册后可查看公开工作。客户可通过发布工作来发布需求。",
   "demoDashboardNotice": "仅演示。这些示例工作不是真实客户请求，也不会出现在公开市场上。",
   "demoCustomerTitle": "客户演示",
   "demoCustomerLead": "浏览您可以发布的示例工作和服务类型，了解发布流程，并从此演示打开信息页和常见问题。",

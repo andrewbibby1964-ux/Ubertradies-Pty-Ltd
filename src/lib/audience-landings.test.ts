@@ -130,10 +130,13 @@ describe("Audience landing pages", () => {
     assert.match(tradeDescription, /Post a job for free/);
     assert.ok(tradeDescription.length <= 160, tradeDescription);
     assert.doesNotMatch(tradeDescription, /free quotes/i);
+    assert.doesNotMatch(tradeDescription, /…/);
     const specialty = specialtyBySlug("plumber");
     assert.ok(specialty);
     const specialtyDescription = specialtyLandingDescription(specialty);
     assert.match(specialtyDescription, /every city and region/);
+    assert.ok(specialtyDescription.length <= 160, specialtyDescription);
+    assert.doesNotMatch(specialtyDescription, /…/);
     assert.doesNotMatch(specialtyDescription, /A\$\s*\d/);
   });
 });

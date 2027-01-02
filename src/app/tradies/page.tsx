@@ -290,6 +290,9 @@ export default async function TradiesPage({
       ) : null}
       {tradies.length === 0 ? (
         <div className="mt-4 grid gap-3">
+          <p className="notice leading-7">
+            <T k="categoryEmpty" />
+          </p>
           <FoundingTradiesEmpty />
           <p className="leading-7">
             <Link href="/founding-tradies" className="font-semibold">

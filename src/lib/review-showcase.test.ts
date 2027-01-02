@@ -30,8 +30,8 @@ describe("Review showcase, visuals, and listen controls", () => {
   it("adds listen, dictation, trade tiles, and video transcripts", () => {
     assert.match(listen, /speechSynthesis/);
     assert.match(listen, /en-AU/);
-    assert.match(listen, /Pause/);
-    assert.match(listen, /Stop/);
+    assert.match(listen, /pauseListen/);
+    assert.match(listen, /stopListen/);
     assert.match(search, /VoiceDictateButton/);
     assert.match(job, /VoiceDictateButton/);
     assert.match(tiles, /next\/image/);

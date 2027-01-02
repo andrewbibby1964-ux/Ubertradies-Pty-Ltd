@@ -5,7 +5,6 @@ import {
   breadcrumbJsonLd,
   organizationJsonLd,
   pageMetadata,
-  truncateDescription,
 } from "./seo";
 
 export type SeoTradeLanding = {
@@ -316,9 +315,9 @@ export function tradeLandingTitle(landing: SeoTradeLanding): string {
 }
 
 export function tradeLandingDescription(landing: SeoTradeLanding): string {
-  return truncateDescription(
-    `Post a job for free. ${landing.name} jobs and providers in every city and region. ${landing.summary}`,
-  );
+  const base = `Post a job for free. ${landing.name} jobs and providers in every city and region.`;
+  const withSummary = `${base} ${landing.summary}`;
+  return withSummary.length <= 160 ? withSummary : base;
 }
 
 export function regionLandingTitle(landing: SeoRegionLanding): string {
@@ -326,9 +325,9 @@ export function regionLandingTitle(landing: SeoRegionLanding): string {
 }
 
 export function regionLandingDescription(landing: SeoRegionLanding): string {
-  return truncateDescription(
-    `Post a job. ${landing.name} trades and services. ${landing.summary} Ubertradies is open worldwide.`,
-  );
+  const full = `Post a job. ${landing.name} trades and services. ${landing.summary} Ubertradies is open worldwide.`;
+  if (full.length <= 160) return full;
+  return `${landing.name} trades, labour, and professional services. Post a job or find a provider.`;
 }
 
 export function tradeLandingMetadata(landing: SeoTradeLanding) {

@@ -4,7 +4,7 @@ type BrandMarkProps = {
 
 export function BrandMark({ prominent = false }: BrandMarkProps) {
   return (
-    <span className={`brand-lockup${prominent ? " brand-lockup-home" : ""}`}>
+    <span className={`brand-lockup ${prominent ? "brand-lockup-home" : ""}`}>
       {prominent ? <GoldCrown /> : null}
       <span
         className={`brand-mark inline-flex shrink-0 items-center justify-center rounded-xl bg-[var(--ink)] font-bold text-[var(--copper)] ${

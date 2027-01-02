@@ -22,7 +22,7 @@ const SCAM_KEYS = ["scam1", "scam2", "scam3", "scam4", "scam5", "scam6"] as cons
 export const metadata = pageMetadata({
   title: "Safety and compliance",
   description:
-    "Check the business, job-specific authority, insurance and warning signs before work starts. Compliance Checked is an operator document check of documents submitted by the provider, not automatic government verification. Confirm licences with the relevant authority where required.",
+    "Check the business, authority, insurance, and warning signs before work starts. Compliance Checked is not government verification.",
   path: "/safety",
 });
 

@@ -1,12 +1,10 @@
 import { TRADES, isTradeSlug, tradeName, type TradeSlug } from "./constants";
-import { OPERATOR } from "./entity";
 import {
   SITE_URL,
   absoluteUrl,
   breadcrumbJsonLd,
   organizationJsonLd,
   pageMetadata,
-  truncateDescription,
 } from "./seo";
 import { SEO_TRADE_SLUGS, seoTradeLanding, seoTradePath } from "./seo-landings";
 
@@ -552,9 +550,9 @@ export function specialtyLandingTitle(item: Specialty): string {
 }
 
 export function specialtyLandingDescription(item: Specialty): string {
-  return truncateDescription(
-    `${item.description} ${tradeName(item.parentCategory)} in every city and region. Operated by ${OPERATOR.legalName}. Post a job for free.`,
-  );
+  const full = `${item.description} ${tradeName(item.parentCategory)} in every city and region. Post a job for free.`;
+  if (full.length <= 160) return full;
+  return `${item.name} jobs and providers in every city and region. Post a job for free.`;
 }
 
 export function specialtyLandingMetadata(item: Specialty) {

@@ -10,7 +10,7 @@ import { canViewTradiePricing } from "@/lib/tradie-access";
 export const metadata = pageMetadata({
   title: "Pricing",
   description:
-    "What is free on Ubertradies, what uses credits, current credit pack and yearly pack prices, whether credits expire, and what happens when a customer receives a quote.",
+    "What is free on Ubertradies, what uses credits, and current credit pack and yearly pack prices.",
   path: "/pricing",
 });
 

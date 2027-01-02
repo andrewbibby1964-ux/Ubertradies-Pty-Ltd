@@ -224,10 +224,14 @@ function buildLanding(trade: LocalTradeSlug, place: LocalPlaceSlug): LocalLandin
   const placeMeta = PLACE_META[place];
   const authority = PLACE_AUTHORITY[place];
   const title = `${tradeMeta.tradeName}s in ${placeMeta.placeName}`;
-  const description = truncateDescription(
-    `Find ${tradeMeta.tradeName.toLowerCase()}s in ${placeMeta.placeName} or post a job. ${authority.licenceNote} Ubertradies is open worldwide.`,
-    170,
-  );
+  const localDescription = `Find ${tradeMeta.tradeName.toLowerCase()}s in ${placeMeta.placeName} or post a job. ${authority.licenceNote}`;
+  const fullDescription = `${localDescription} Ubertradies is open worldwide.`;
+  const description =
+    fullDescription.length <= 160
+      ? fullDescription
+      : localDescription.length <= 160
+        ? localDescription
+        : truncateDescription(localDescription, 160);
   return {
     trade,
     place,

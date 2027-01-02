@@ -26,16 +26,18 @@ export function HomeQuickSearch({ showTradieEntry = false }: { showTradieEntry?:
       <div className="home-quick-search-fields">
         <label className="field">
           <span className="sr-only">{t("homeSearchTradeSkill")}</span>
-          <input
-            className="input tap-target"
-            name="q"
-            value={trade}
-            onChange={(event) => setTrade(event.target.value)}
-            placeholder={t("homeSearchTradePlaceholder")}
-            autoComplete="off"
-            enterKeyHint="search"
-          />
-          <VoiceDictateButton label="Dictate the trade or service" onText={setTrade} />
+          <span className="home-quick-search-trade">
+            <input
+              className="input tap-target"
+              name="q"
+              value={trade}
+              onChange={(event) => setTrade(event.target.value)}
+              placeholder={t("homeSearchTradePlaceholder")}
+              autoComplete="off"
+              enterKeyHint="search"
+            />
+            <VoiceDictateButton label={t("dictateTrade")} onText={setTrade} />
+          </span>
         </label>
         <label className="field">
           <span className="sr-only">{t("homeSearchLocation")}</span>

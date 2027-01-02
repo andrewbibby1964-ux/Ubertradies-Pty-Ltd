@@ -16,7 +16,7 @@ import { CATEGORY_PAGES, categoryPagePath } from "@/lib/category-pages";
 export const metadata = pageMetadata({
   title: "Skills, professions, and business directory",
   description:
-    "Browse every live Ubertradies occupation family and category, including trades, labour, medical and health, disability and support schemes, professions, training, engineering, technology, and hospitality.",
+    "Browse Ubertradies occupation families, including trades, labour, health, professions, training, and business services.",
   path: "/categories",
 });
 

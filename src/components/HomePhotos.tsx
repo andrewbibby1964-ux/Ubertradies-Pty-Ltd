@@ -164,7 +164,7 @@ export function HomeHeroPhotos() {
           rendered.includes(index) ? (
             <div
               key={item.file}
-              className={`home-photo-slide${index === active ? " is-active" : ""}`}
+              className={`home-photo-slide ${index === active ? "is-active" : ""}`}
               role="group"
               aria-roledescription="slide"
               aria-label={`${index + 1} / ${HERO_PHOTOS.length}`}
@@ -411,7 +411,7 @@ export function HomeRollingSlideshow({ placement = "section" }: { placement?: "t
   return (
     <section
       ref={root}
-      className={`home-rolling-slideshow${isTop ? " is-top" : ""}`}
+      className={`home-rolling-slideshow ${isTop ? "is-top" : ""}`}
       aria-labelledby="home-rolling-slideshow-title"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -483,7 +483,7 @@ export function HomeRollingSlideshow({ placement = "section" }: { placement?: "t
               key={item}
               type="button"
               role="tab"
-              className={`home-rolling-filter${filter === item ? " is-active" : ""}`}
+              className={`home-rolling-filter ${filter === item ? "is-active" : ""}`}
               aria-selected={filter === item}
               onClick={() => setFilter(item)}
             >
@@ -494,7 +494,7 @@ export function HomeRollingSlideshow({ placement = "section" }: { placement?: "t
       )}
       <div
         ref={viewport}
-        className={`home-rolling-viewport${reducedMotion ? " is-static" : ""}`}
+        className={`home-rolling-viewport ${reducedMotion ? "is-static" : ""}`}
         role="region"
         aria-roledescription="carousel"
         aria-label={copy.rollingCarousel}

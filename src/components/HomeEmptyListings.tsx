@@ -1,5 +1,9 @@
+"use client";
+
 import { EmptyStateArt } from "@/components/EmptyStateArt";
+import { useI18n } from "@/components/I18nProvider";
 
 export function HomeEmptyListings() {
-  return <EmptyStateArt title="No listed providers yet" body="No listed providers in this area yet." />;
+  const { t } = useI18n();
+  return <EmptyStateArt title={t("homeEmptyTitle")} body={t("homeEmptyListings")} />;
 }

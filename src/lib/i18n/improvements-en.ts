@@ -280,6 +280,16 @@ export const improvementsEn = {
     "Licences, registrations, and insurance still need to be confirmed with the relevant authority for the job location. Use the official registers linked from the Safety page before work starts.",
   homeCheckReadSafety: "Read the full Safety guide",
   navPricing: "Pricing",
+  homeEmptyTitle: "No listed providers yet",
+  postJobNeedsAccount: "Create a free client account to publish this job. Your draft stays saved on this device.",
+  registerToPublishJob: "Create a free client account to publish your job. Your draft is saved, and you will return to it after you join.",
+  jobDescriptionMin: "Use at least 20 characters so providers can understand the work.",
+  listenPage: "Listen",
+  pauseListen: "Pause",
+  resumeListen: "Resume",
+  stopListen: "Stop",
+  listenPageRegion: "Read this page aloud",
+  dictateTrade: "Dictate the trade or service",
 } as const;
 
 export type ImprovementsMessageKey = keyof typeof improvementsEn;

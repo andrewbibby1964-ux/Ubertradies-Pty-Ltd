@@ -36,6 +36,32 @@ html, body {
   color: var(--ink);
 }
 
+html {
+  scroll-padding-top: 9rem;
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 13.5rem;
+  }
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.field :is(input, select, textarea) {
+  scroll-margin-top: 9rem;
+}
+
+@media (min-width: 768px) {
+  .field :is(input, select, textarea) {
+    scroll-margin-top: 13.5rem;
+  }
+}
+
 body {
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
@@ -1040,6 +1066,11 @@ body.has-privacy-notice main {
   gap: 0.75rem;
 }
 
+.home-quick-search-trade {
+  display: grid;
+  gap: 0.5rem;
+}
+
 .home-quick-search .input,
 .home-quick-search-submit,
 .home-tradie-callout-cta {
@@ -1078,8 +1109,13 @@ body.has-privacy-notice main {
   }
 
   .home-quick-search-fields {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     align-items: end;
+  }
+
+  .home-quick-search-trade {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
   }
 
   .home-hero-direct .home-quick-search-submit {
@@ -1329,6 +1365,8 @@ html[dir="rtl"] .home-photo-directional { transform: scaleX(-1); }
 }
 
 .home-rolling-slideshow {
+  position: relative;
+  z-index: 0;
   padding-block: 2.25rem 2.5rem;
   scroll-margin-top: 12.5rem;
   background:

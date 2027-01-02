@@ -93,6 +93,7 @@ function NewJobForm() {
   );
   const [creditBalance, setCreditBalance] = useState<number | null>(null);
   const [demo, setDemo] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
   const [paidPack, setPaidPack] = useState(false);
   const [deliveryChannel, setDeliveryChannel] = useState<LeadDeliveryChannel>("email");
   const [deliveryPhone, setDeliveryPhone] = useState("");
@@ -133,6 +134,7 @@ function NewJobForm() {
       .then((data) => {
         if (!data.user) {
           applyLink();
+          setSignedIn(false);
           setReady(true);
         }
         else if (data.user.role !== "customer") setError(t("switchToCustomer"));
@@ -143,6 +145,7 @@ function NewJobForm() {
             setCountry(countryForRegion(data.user.region) || "Australia");
           }
           applyLink();
+          setSignedIn(true);
           setDemo(Boolean(data.user.isDemo));
           setDeliveryPhone(data.user.phone || "");
           setDeliveryEmail(data.user.email || "");
@@ -374,6 +377,7 @@ function NewJobForm() {
               : t("postJobTitle")}
       </h1>
       <p className="muted mt-2 leading-7">{t("postJobLead")}</p>
+      {ready && !signedIn ? <p className="notice mt-4">{t("postJobNeedsAccount")}</p> : null}
       {intent === "contact" && ready && !demo && !paidPack ? (
         <p className="notice mt-6">
           {t("contactClosed")}{" "}
@@ -477,6 +481,7 @@ function NewJobForm() {
               label="Dictate the job description"
               onText={(text) => setDescription((current) => (current ? `${current} ${text}` : text))}
             />
+            <span className="muted text-sm">{t("jobDescriptionMin")}</span>
           </label>
           <JobPhotoAttach files={jobPhotos} onChange={setJobPhotos} />
           <label className="field">
