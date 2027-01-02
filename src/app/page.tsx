@@ -100,6 +100,7 @@ export default async function HomePage() {
   return (
     <div>
       <JsonLd data={homepageJsonLd()} />
+      <HomeRollingSlideshow placement="top" />
       <section className="shell home-wide pt-4 pb-6 sm:pt-6">
         <HomeHeroCopy showTradieEntry={tradieViewer} />
       </section>
@@ -164,8 +165,6 @@ export default async function HomePage() {
           </div>
         </section>
       ) : null}
-
-      <HomeRollingSlideshow />
 
       <UponHighlight />
 

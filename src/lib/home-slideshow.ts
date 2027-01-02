@@ -32,6 +32,9 @@ export const HOME_SLIDE_LABEL_KEYS = [
   "designers",
 ] as const;
 
+export const HOME_SLIDE_EXTRA_LABEL_KEYS = ["gardener", "lawnMowing"] as const;
+export type HomeSlideExtraLabelKey = (typeof HOME_SLIDE_EXTRA_LABEL_KEYS)[number];
+
 export type HomeSlideLabelKey = (typeof HOME_SLIDE_LABEL_KEYS)[number];
 
 export type HomeSlide = {
@@ -41,7 +44,7 @@ export type HomeSlide = {
   alt: string;
   group: HomeSlideGroup;
   trade?: string;
-  labelKey?: HomeSlideLabelKey;
+  labelKey?: HomeSlideLabelKey | HomeSlideExtraLabelKey;
 };
 
 function tradeHref(slug: string) {
@@ -136,6 +139,22 @@ export const HOME_SLIDES: readonly HomeSlide[] = [
     alt: "Two landscapers planting shrubs in a residential garden",
     group: "trades",
     trade: "landscaping-pools",
+  },
+  {
+    id: "gardener",
+    file: "gardener",
+    href: "/trades/gardener",
+    alt: "A gardener pruning a shrub with secateurs in a sunny garden",
+    group: "trades",
+    labelKey: "gardener",
+  },
+  {
+    id: "lawn-mowing",
+    file: "lawn-mowing",
+    href: "/trades/gardener",
+    alt: "A person mowing a green residential lawn on a ride-on mower",
+    group: "trades",
+    labelKey: "lawnMowing",
   },
   {
     id: "fencing",
@@ -554,6 +573,30 @@ export const HOME_SLIDES: readonly HomeSlide[] = [
     trade: "ndis-allied-health",
   },
 ];
+
+export const HOME_FEATURED_SLIDE_IDS = [
+  "cleaning",
+  "electrical",
+  "plumbing",
+  "carpentry",
+  "building",
+  "gardener",
+  "lawn-mowing",
+  "landscaping-pools",
+  "nursing",
+  "ndis-support",
+  "care-support",
+  "legal-services",
+  "accounting",
+] as const;
+
+export function orderedHomeSlides(slides: readonly HomeSlide[] = HOME_SLIDES) {
+  const featured = HOME_FEATURED_SLIDE_IDS.map((id) => slides.find((slide) => slide.id === id)).filter(
+    (slide): slide is HomeSlide => Boolean(slide),
+  );
+  const featuredIds = new Set(featured.map((slide) => slide.id));
+  return [...featured, ...slides.filter((slide) => !featuredIds.has(slide.id))];
+}
 
 export function homeSlideCaptionFallback(slide: HomeSlide) {
   if (slide.trade) return tradeName(slide.trade);

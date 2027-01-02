@@ -3,12 +3,13 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { TRADES } from "./constants.ts";
 import {
+  HOME_SLIDE_EXTRA_LABEL_KEYS,
   HOME_SLIDE_GROUPS,
   HOME_SLIDE_LABEL_KEYS,
   HOME_SLIDES,
   missingCatalogTrades,
 } from "./home-slideshow.ts";
-import { HOME_PHOTO_COPY, HOME_SLIDE_LABELS } from "./i18n/home-photos.ts";
+import { HOME_FIND_HEADING, HOME_PHOTO_COPY, HOME_SLIDE_EXTRA_LABELS, HOME_SLIDE_LABELS } from "./i18n/home-photos.ts";
 import { LOCALES } from "./i18n/locales.ts";
 import { TRADE_LANDING_SLUGS } from "./specialties.ts";
 import { detectPhotoType, publicWebsiteHref } from "./photos.ts";
@@ -57,6 +58,8 @@ describe("homepage rolling slideshow", () => {
       "maintenance",
       "certifiers",
       "designers",
+      "gardener",
+      "lawn-mowing",
     ]) {
       assert.equal(ids.includes(extra), true, extra);
     }
@@ -116,6 +119,15 @@ describe("homepage rolling slideshow", () => {
         assert.equal(typeof labels[key], "string");
         assert.ok(labels[key].length > 0, `${locale.code} missing ${key}`);
       }
+      for (const key of HOME_SLIDE_EXTRA_LABEL_KEYS) {
+        assert.equal(typeof HOME_SLIDE_EXTRA_LABELS[locale.code][key], "string");
+        assert.ok(HOME_SLIDE_EXTRA_LABELS[locale.code][key].length > 0, `${locale.code} missing ${key}`);
+      }
+      assert.equal(typeof HOME_FIND_HEADING[locale.code], "string");
+      assert.ok(HOME_FIND_HEADING[locale.code].length > 0, `${locale.code} missing find heading`);
+      if (locale.code !== "en") {
+        assert.notEqual(HOME_FIND_HEADING[locale.code], HOME_FIND_HEADING.en, locale.code);
+      }
       if (locale.code !== "en") {
         assert.notEqual(copy.rolling, HOME_PHOTO_COPY.en.rolling, locale.code);
       }
@@ -127,7 +139,11 @@ describe("homepage rolling slideshow", () => {
     const photos = readFileSync(new URL("../components/HomePhotos.tsx", import.meta.url), "utf8");
     const hero = readFileSync(new URL("../components/HomeHeroCopy.tsx", import.meta.url), "utf8");
     assert.match(home, /HomeRollingSlideshow/);
+    assert.match(home, /<HomeRollingSlideshow placement="top" \/>[\s\S]*<HomeHeroCopy/);
+    assert.equal(home.includes("<HomeRollingSlideshow />"), false);
+    assert.match(photos, /Find a tradie or a professional|HOME_FIND_HEADING/);
     assert.match(photos, /prefers-reduced-motion/);
+    assert.match(photos, /onPointerDown/);
     assert.match(photos, /scrollBy/);
     assert.match(photos, /offset\.current \+= direction \* step/);
     assert.match(photos, /onTouchStart/);
