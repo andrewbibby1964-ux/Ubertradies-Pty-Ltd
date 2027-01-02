@@ -96,6 +96,8 @@ describe("Worldwide launch", () => {
     assert.equal(regionsForCountry("Australia").includes("Sydney"), true);
     assert.equal(regionsForCountry("United Kingdom").includes("London"), true);
     assert.equal(regionsForCountry("United Kingdom").includes("Edinburgh"), true);
+    assert.equal(regionsForCountry("United Kingdom").includes("Glasgow"), true);
+    assert.equal(regionsForCountry("United Kingdom").includes("Cardiff"), true);
     assert.equal(regionsForCountry("United Kingdom").includes("Belfast"), true);
   });
 

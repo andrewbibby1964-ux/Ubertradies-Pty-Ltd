@@ -545,7 +545,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-GB",
     timezone: "Europe/London",
     phase: "united_kingdom",
-    blurb: "Live Scottish capital market for job requests, quotes, and bookings.",
+    blurb: "Live Scotland market covering Edinburgh, Leith, and nearby towns.",
   },
   {
     region: "Glasgow",
@@ -554,7 +554,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-GB",
     timezone: "Europe/London",
     phase: "united_kingdom",
-    blurb: "Live Scottish market for job requests, quotes, and bookings.",
+    blurb: "Live Scotland market covering Glasgow and nearby towns.",
   },
   {
     region: "Cardiff",
@@ -563,7 +563,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-GB",
     timezone: "Europe/London",
     phase: "united_kingdom",
-    blurb: "Live Welsh capital market for job requests, quotes, and bookings.",
+    blurb: "Live Wales market covering Cardiff and nearby towns.",
   },
   {
     region: "Belfast",
@@ -572,7 +572,7 @@ export const MARKETS: readonly Market[] = [
     locale: "en-GB",
     timezone: "Europe/London",
     phase: "united_kingdom",
-    blurb: "Live Northern Ireland market for job requests, quotes, and bookings.",
+    blurb: "Live Northern Ireland market covering Belfast and nearby towns.",
   },
   {
     region: "Wider United Kingdom",
