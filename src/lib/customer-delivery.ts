@@ -1,6 +1,5 @@
 import { quoteLimitReachedNotice } from "./contact";
 import { sql, sqlOne } from "./db";
-import { customerIsVerified } from "./email-verify";
 import { OPERATOR } from "./entity";
 import {
   JOB_ALERT_SMS_PER_CUSTOMER_DAY,
@@ -85,17 +84,21 @@ function customerEventHeading(
   }
 }
 
-async function customerSmsAllowed(userId: string, job: Job): Promise<{ ok: boolean; detail: string }> {
+/**
+ * A confirmed email says nothing about who owns the phone number, so a text needs the number itself to be confirmed.
+ * Otherwise anyone could type a stranger's number and have us text them.
+ */
+async function customerSmsAllowed(userId: string, phone: string | null, job: Job): Promise<{ ok: boolean; detail: string }> {
   const customer = await sqlOne<{
-    email_verified_at: string | null;
+    phone: string | null;
     phone_verified_at: string | null;
   }>(
-    `select email_verified_at::text as email_verified_at, phone_verified_at::text as phone_verified_at
+    `select phone, phone_verified_at::text as phone_verified_at
      from users where id = $1`,
     [userId],
   );
-  if (!customer || !customerIsVerified(customer)) {
-    return { ok: false, detail: "SMS needs a verified email or phone. This update was sent by email." };
+  if (!customer?.phone_verified_at || !customer.phone || toE164(customer.phone) !== toE164(phone)) {
+    return { ok: false, detail: "SMS needs a confirmed mobile number. This update was sent by email." };
   }
   const counts = await sqlOne<{ customer_n: string; ip_n: string; day_n: string }>(
     `select
@@ -152,7 +155,7 @@ export async function notifyCustomer(input: {
   const channel = normalizeLeadDeliveryChannel(input.channel ?? input.job.customer_delivery_channel);
   const copy = customerDeliveryCopy({ event: input.event, job: input.job, extra: input.extra });
   const deliveries: LeadDeliveryRecord[] = [];
-  const smsGate = input.skipSend ? { ok: false, detail: "Sample and demo jobs stay on this page and are not sent." } : await customerSmsAllowed(input.userId, input.job);
+  const smsGate = input.skipSend ? { ok: false, detail: "Sample and demo jobs stay on this page and are not sent." } : await customerSmsAllowed(input.userId, input.phone, input.job);
   const deliveryChannels = customerDeliveryChannels(channel, input.event, smsGate.ok);
 
   if (!input.skipSend && channelsForLeadDelivery(channel).includes("sms") && !smsGate.ok) {

@@ -1,11 +1,14 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { describe, it } from "node:test";
+import { before, describe, it } from "node:test";
 import { allowedCheckoutHost, appOrigin } from "./stripe.ts";
 import { escapeXml, tradieBadgeSvg } from "./tradie-badge.ts";
 import { serializeJsonLd } from "./json-ld.ts";
 import { cleanBusinessName } from "./validate.ts";
-import { toPublicJob } from "./public-jobs.ts";
+import { sql } from "./db.ts";
+import { notifyCustomer } from "./customer-delivery.ts";
+import { toMemberJob, toProviderJob, toPublicJob } from "./public-jobs.ts";
+import { getClientProfileFor, getJob, listOpenJobs } from "./queries.ts";
 import type { Job } from "./types.ts";
 
 const queries = readFileSync(new URL("./queries.ts", import.meta.url), "utf8");
@@ -55,7 +58,7 @@ describe("Security review regressions", () => {
     assert.match(alerts, /customer_deliveries where channel = 'sms'/);
     assert.match(alerts, /JOB_ALERT_EMAIL_PER_JOB/);
     assert.match(alerts, /job\.is_sample/);
-    assert.match(customerDelivery, /customerIsVerified/);
+    assert.match(customerDelivery, /phone_verified_at/);
     assert.match(customerDelivery, /customerSmsAllowed/);
     assert.match(customerDelivery, /event === "job_posted"/);
     assert.match(customerDelivery, /JOB_ALERT_SMS_PER_CUSTOMER_DAY/);
@@ -146,5 +149,86 @@ describe("Security review regressions", () => {
     } as Job;
     assert.equal(toPublicJob(job).suburb, "");
     assert.doesNotMatch(queries, /suburb_user\.suburb ilike/);
+  });
+});
+
+describe("Security review regressions against the real schema", () => {
+  const customer = "00000000-0000-4000-8000-00000000c001";
+  const provider = "00000000-0000-4000-8000-00000000c002";
+  const job = "00000000-0000-4000-8000-00000000c003";
+  let profile = "";
+
+  before(async () => {
+    // An in-memory database with every migration applied, the way a fresh install builds it.
+    (process.env as Record<string, string>).NODE_ENV = "production";
+    await sql(
+      `insert into users (id, email, password_hash, name, role, phone, bio, website_url, email_verified_at)
+       values ($1, 'customer@example.com', 'x', 'Dana Example', 'customer', '0412345678', 'Call 0412 345 678', 'https://example.com', now()),
+              ($2, 'provider@example.com', 'x', 'Pat Provider', 'tradie', '0487654321', '', null, now())`,
+      [customer, provider],
+    );
+    const rows = await sql<{ id: string }>(
+      `insert into tradie_profiles (user_id, business_name) values ($1, 'Harbour Plumbing') returning id`,
+      [provider],
+    );
+    profile = rows[0]!.id;
+    await sql(`insert into tradie_trades (tradie_id, trade_slug) values ($1, 'plumbing')`, [profile]);
+    await sql(`insert into tradie_service_areas (tradie_id, region) values ($1, 'Sydney')`, [profile]);
+    await sql(
+      `insert into jobs (id, customer_id, title, trade_slug, suburb, region, country, description, posted_ip, created_at)
+       values ($1, $2, 'Leaking tap, call 0412 345 678', 'plumbing', 'Ryde', 'Sydney', 'Australia', 'Email customer@example.com', '203.0.113.9', now() - interval '1 day')`,
+      [job, customer],
+    );
+  });
+
+  it("keeps the customer's network address and typed contact details out of job discovery", async () => {
+    const [found] = await listOpenJobs({ matchingTradieId: profile, holdsLeadCreditPack: false });
+    assert.equal(found?.posted_ip, "203.0.113.9");
+    const shown = JSON.stringify(toProviderJob(found!, false));
+    assert.doesNotMatch(shown, /203\.0\.113\.9|posted_ip|0412 345 678|customer@example\.com|Dana Example/);
+    const full = (await getJob(job))!;
+    assert.doesNotMatch(JSON.stringify(toProviderJob(full, true)), /posted_ip/);
+    assert.equal(toProviderJob(full, true).customer_email, "customer@example.com");
+    assert.doesNotMatch(JSON.stringify(toMemberJob(full)), /posted_ip/);
+  });
+
+  it("never returns a raw job row from the job routes", () => {
+    const moreQuotes = readFileSync(new URL("../app/api/jobs/[id]/more-quotes/route.ts", import.meta.url), "utf8");
+    assert.doesNotMatch(jobStatusApi, /jsonOk\(\{ job: updated \}\)/);
+    assert.match(jobStatusApi, /tradieView \? toProviderJob\(job, contactUnlocked\) : toMemberJob\(job\)/);
+    assert.match(jobsApi, /\.\.\.toProviderJob\(job, false\)/);
+    assert.match(moreQuotes, /toMemberJob\(result\.job\)/);
+  });
+
+  it("leaves a street address typed as the city off the public board", () => {
+    const at = (region: string) => toPublicJob({ title: "", description: "", region, country: "Kenya" } as Job).region;
+    assert.equal(at("12 Example Street"), "");
+    assert.equal(at("Kisumu"), "Kisumu");
+    assert.equal(at("Nairobi"), "Nairobi");
+  });
+
+  it("shows a client's full name and website only after a lead is unlocked", async () => {
+    const viewer = { id: provider, role: "tradie", tradieProfileId: profile };
+    const locked = await getClientProfileFor(customer, viewer);
+    assert.equal(locked?.name, "Dana");
+    assert.equal(locked?.website_url, null);
+    assert.equal(locked?.contact_locked, true);
+    assert.doesNotMatch(locked?.bio ?? "", /0412/);
+    assert.equal((await getClientProfileFor(customer, { id: customer, role: "customer" }))?.name, "Dana Example");
+    await sql(`insert into lead_unlocks (job_id, user_id) values ($1, $2)`, [job, provider]);
+    const open = await getClientProfileFor(customer, viewer);
+    assert.equal(open?.name, "Dana Example");
+    assert.equal(open?.website_url, "https://example.com");
+  });
+
+  it("does not text a number that only an email-verified customer typed in", async () => {
+    const row = (await getJob(job))!;
+    const notify = (phone: string) =>
+      notifyCustomer({ job: row, userId: customer, email: "customer@example.com", phone, channel: "sms", event: "status_updated" });
+    const unconfirmed = await notify("0412345678");
+    assert.deepEqual(unconfirmed.deliveries.map((d) => [d.channel, d.status === "skipped"]), [["sms", true], ["email", false]]);
+    await sql(`update users set phone_verified_at = now() where id = $1`, [customer]);
+    assert.deepEqual((await notify("0412 345 678")).deliveries.map((d) => d.channel), ["sms"]);
+    assert.equal((await notify("0499 999 999")).deliveries[0]?.status, "skipped");
   });
 });

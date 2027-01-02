@@ -111,8 +111,8 @@ export function OpenJobsBoard({ embedded = false }: { embedded?: boolean }) {
             </div>
             <p className="font-semibold">{job.title}</p>
             <p className="muted text-sm">
-              <TradeLabel slug={job.trade_slug} fallback={tradeName(job.trade_slug)} /> · {job.region}
-              {job.country ? `, ${job.country}` : ""} · {moneyRange(job.budget_min, job.budget_max, job.region, job.country)}
+              <TradeLabel slug={job.trade_slug} fallback={tradeName(job.trade_slug)} /> · {" "}
+              {[job.region, job.country].filter(Boolean).join(", ")} · {moneyRange(job.budget_min, job.budget_max, job.region, job.country)}
             </p>
             <p className="mt-2 text-sm leading-6">{job.description}</p>
             <div className="mt-3">

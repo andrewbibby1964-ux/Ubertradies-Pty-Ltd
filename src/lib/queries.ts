@@ -1,6 +1,7 @@
 import { canReceivePriorityLead } from "./credits";
-import { hasLeadCreditPack } from "./credit-ledger";
+import { hasLeadCreditPack, hasPaidCreditPack } from "./credit-ledger";
 import { sql, sqlOne } from "./db";
+import { toLockedClientProfile } from "./public-jobs";
 import { coversJobLocation } from "./geo";
 import { resolveQuickSearchLocation } from "./home-quick-search";
 import { coveredRegions, coveredTrades, limitsForPlan, planLimitedLocationMatch } from "./subscription-plans";
@@ -1117,6 +1118,36 @@ export async function canViewClient(
     if (await canAccessJob(job, viewerId, role, tradieProfileId)) return true;
   }
   return false;
+}
+
+/** The same rule as the job page: a paid pack, an unlocked lead, or a booking with this client. */
+export async function clientContactUnlocked(clientId: string, viewerId: string, tradieProfileId: string): Promise<boolean> {
+  if (await hasPaidCreditPack(viewerId)) return true;
+  const row = await sqlOne<{ id: string }>(
+    `select j.id from jobs j
+     where j.customer_id = $1
+       and (
+         exists (select 1 from lead_unlocks l where l.job_id = j.id and l.user_id = $2)
+         or exists (select 1 from quotes q where q.id = j.booked_quote_id and q.tradie_id = $3)
+       )
+     limit 1`,
+    [clientId, viewerId, tradieProfileId],
+  );
+  return Boolean(row);
+}
+
+/** The client profile this viewer may read, or null when they may not read it at all. */
+export async function getClientProfileFor(
+  clientId: string,
+  viewer: { id: string; role: string; tradieProfileId?: string | null },
+): Promise<ClientProfile | null> {
+  if (!(await canViewClient(clientId, viewer.id, viewer.role, viewer.tradieProfileId))) return null;
+  const client = await getClientProfile(clientId);
+  if (!client || viewer.id === clientId || viewer.role === "admin") return client;
+  const unlocked = viewer.tradieProfileId
+    ? await clientContactUnlocked(clientId, viewer.id, viewer.tradieProfileId)
+    : false;
+  return unlocked ? client : toLockedClientProfile(client);
 }
 
 export async function canAccessJob(job: Job, userId: string, role: string, tradieProfileId?: string | null): Promise<boolean> {
