@@ -23,12 +23,11 @@ import { sql, withTransaction } from "@/lib/db";
 import { listDemoJobsForAreas, listDemoJobsForCustomer } from "@/lib/demo-jobs";
 import { listDemoSampleJobs, listJobsForCustomer, listJobsForTradie, listOpenJobs } from "@/lib/queries";
 import { findRecentDuplicateJob, findSubmittedJob } from "@/lib/job-guards";
-import { redactJobContactText } from "@/lib/public-jobs";
 import { mergeDemoJobs } from "@/lib/demo-jobs";
 import { getTradieByUserId } from "@/lib/queries";
 import { notifyCustomer, saveCustomerDeliveryChoice, validateLeadDeliveryChoice } from "@/lib/customer-delivery";
 import { notifyMatchingProviders } from "@/lib/job-alerts";
-import { customerFirstName } from "@/lib/customer-name";
+import { toMemberJob, toProviderJob } from "@/lib/public-jobs";
 import { normalizeQuoteInclude } from "@/lib/quote-include";
 import { jobPrefersStagePayments } from "@/lib/quote-documents";
 import { requirePrivacyConsent } from "@/lib/privacy-consent";
@@ -48,7 +47,7 @@ export async function GET(request: Request) {
         }
         return jsonOk({ jobs: mergeDemoJobs(seeded, listDemoJobsForCustomer()), demo: true });
       }
-      return jsonOk({ jobs: await listJobsForCustomer(user.id) });
+      return jsonOk({ jobs: (await listJobsForCustomer(user.id)).map(toMemberJob) });
     }
     if (user.role === "tradie") {
       const profile = await getTradieByUserId(user.id);
@@ -82,21 +81,13 @@ export async function GET(request: Request) {
         advertising || user.is_demo ? 0 : discountedLeadUnlockCredits(leadUnlockCredits(profile.trades), holdsLeadCreditPack);
       return jsonOk({
         jobs: jobs.map((job) => ({
-          ...redactJobContactText(job),
-          customer_name: customerFirstName(job.customer_name),
-          customer_email: null,
-          customer_phone: null,
+          ...toProviderJob(job, false),
           lead_credits:
             advertising || user.is_demo
               ? 0
               : leadUnlockCreditsForJob(profile.trades, job, undefined, holdsLeadCreditPack),
         })),
-        quotedJobs: (await listJobsForTradie(profile.id)).map((job) => ({
-          ...redactJobContactText(job),
-          customer_name: customerFirstName(job.customer_name),
-          customer_email: null,
-          customer_phone: null,
-        })),
+        quotedJobs: (await listJobsForTradie(profile.id)).map((job) => toProviderJob(job, false)),
         profile,
         advertising,
         leadCredits,
@@ -291,7 +282,7 @@ export async function POST(request: Request) {
       }).catch(() => undefined);
       if (duplicate) {
         return jsonOk({
-          job,
+          job: toMemberJob(job),
           creditsSpent: 0,
           privacyAcceptedAt: consent.privacyAcceptedAt,
           customerDelivery: null,
@@ -314,7 +305,7 @@ export async function POST(request: Request) {
         customerDelivery = null;
       }
       return jsonOk(
-        { job, creditsSpent: creditsRequired, privacyAcceptedAt: consent.privacyAcceptedAt, customerDelivery },
+        { job: toMemberJob(job), creditsSpent: creditsRequired, privacyAcceptedAt: consent.privacyAcceptedAt, customerDelivery },
         201,
       );
     } catch (error) {

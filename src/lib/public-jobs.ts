@@ -1,5 +1,8 @@
+import { isRegion } from "./constants";
+import { customerFirstName } from "./customer-name";
+import { isSpecialLocation } from "./geo";
 import { contactMatchView, normalizeForMatch } from "./text-normalize";
-import type { Job } from "./types";
+import type { ClientProfile, Job } from "./types";
 
 export type PublicJob = {
   id: string;
@@ -64,13 +67,23 @@ export function redactJobContactText<T extends Pick<Job, "title" | "description"
   };
 }
 
+/**
+ * The city is free text for places that are not on our own list, so a customer can type a street address there.
+ * Anything off the list that holds a number is left out. The country is still shown.
+ */
+function publicRegion(region: string): string {
+  if (isRegion(region) || isSpecialLocation(region)) return region;
+  const safe = redactPublicContactDetails(region);
+  return /\d/.test(safe) ? "" : safe;
+}
+
 export function toPublicJob(job: Job): PublicJob {
   return {
     id: job.id,
     title: redactPublicContactDetails(job.title),
     trade_slug: job.trade_slug,
     suburb: "",
-    region: redactPublicContactDetails(job.region),
+    region: publicRegion(job.region),
     country: job.country ?? null,
     timezone: job.timezone ?? null,
     work_mode: job.work_mode ?? null,
@@ -86,6 +99,44 @@ export function toPublicJob(job: Job): PublicJob {
     created_at: job.created_at,
     quote_count: job.quote_count,
     max_quotes: job.max_quotes,
+  };
+}
+
+/** A job row as the people on the job may see it. The poster's network address is only kept to limit abuse. */
+export function toMemberJob<T extends Partial<Job>>(job: T): T {
+  const copy: T & Record<string, unknown> = { ...job };
+  delete copy.posted_ip;
+  return copy;
+}
+
+/** A job row for a provider. Contact details, including any typed into the job text, wait for the lead to be unlocked. */
+export function toProviderJob<T extends Job>(job: T, contactUnlocked: boolean): T {
+  const copy: T & Record<string, unknown> = { ...toMemberJob(job) };
+  delete copy.privacy_accepted_at;
+  delete copy.customer_delivery_channel;
+  delete copy.quote_limit_notified_max;
+  if (contactUnlocked) return copy;
+  return {
+    ...copy,
+    title: redactPublicContactDetails(job.title),
+    description: redactPublicContactDetails(job.description),
+    suburb: redactPublicContactDetails(job.suburb),
+    region: redactPublicContactDetails(job.region),
+    customer_name: customerFirstName(job.customer_name),
+    customer_email: null,
+    customer_phone: null,
+  };
+}
+
+/** What a provider may read about a client before unlocking one of their jobs. */
+export function toLockedClientProfile(client: ClientProfile): ClientProfile {
+  return {
+    ...client,
+    name: customerFirstName(client.name),
+    suburb: client.suburb ? redactPublicContactDetails(client.suburb) : client.suburb,
+    bio: redactPublicContactDetails(client.bio ?? ""),
+    website_url: null,
+    contact_locked: true,
   };
 }
 

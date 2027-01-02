@@ -57,7 +57,7 @@ describe("Completion and reviews", () => {
     assert.match(jobApi, /The customer must confirm that this job is complete/);
     assert.match(jobApi, /The provider needs to ask you to confirm completion first/);
     assert.match(jobApi, /alreadyRequested/);
-    assert.match(jobApi, /redactJobContactText/);
+    assert.match(jobApi, /toProviderJob\(job, contactUnlocked\)/);
     assert.match(completion, /completion_requested_at is not null/);
     assert.match(completion, /completion_disputed_at is null/);
     assert.match(completion, /completion_disputed_at = null/);

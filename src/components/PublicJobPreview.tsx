@@ -26,7 +26,7 @@ export function PublicJobPreview({
       <h1 className="text-4xl">{job.title}</h1>
       <p className="muted mt-3 leading-7">{t("publicJobLead")}</p>
       <p className="mt-4 text-sm">
-        <TradeLabel slug={job.trade_slug} fallback={tradeName(job.trade_slug)} /> · {job.region}
+        <TradeLabel slug={job.trade_slug} fallback={tradeName(job.trade_slug)} /> · {job.region || job.country}
         {job.country ? `, ${job.country}` : ""}
       </p>
       <p className="mt-2">{moneyRange(job.budget_min, job.budget_max, job.region, job.country)}</p>

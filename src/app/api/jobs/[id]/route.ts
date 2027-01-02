@@ -22,9 +22,8 @@ import {
   jobPartiesAreLinked,
   requestJobCompletion,
 } from "@/lib/job-completion";
-import { customerFirstName } from "@/lib/customer-name";
 import { CLOSED_JOB_STATUS, jobCanBeClosed, jobCanBeEdited, parseJobOwnerEdit } from "@/lib/job-owner";
-import { redactJobContactText, redactPublicContactDetails } from "@/lib/public-jobs";
+import { redactPublicContactDetails, toMemberJob, toProviderJob } from "@/lib/public-jobs";
 import { jsonError, jsonOk } from "@/lib/validate";
 import type { JobStatus } from "@/lib/constants";
 
@@ -96,14 +95,6 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
     if (!contactUnlocked) {
       job.customer_email = null;
       job.customer_phone = null;
-      if (tradieView) {
-        job.customer_name = customerFirstName(job.customer_name);
-        const redacted = redactJobContactText(job);
-        job.title = redacted.title;
-        job.description = redacted.description;
-        job.region = redacted.region;
-        job.suburb = redacted.suburb;
-      }
       for (const quote of visibleQuotes) {
         quote.contact_email = null;
         quote.contact_phone = null;
@@ -115,7 +106,7 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
     const maxQuotes = job.max_quotes ?? DEFAULT_MAX_QUOTES;
     const isOwner = job.customer_id === user.id;
     return jsonOk({
-      job,
+      job: tradieView ? toProviderJob(job, contactUnlocked) : toMemberJob(job),
       quotes: visibleQuotes,
       documents: await listDocumentsForJob(job.id),
       review,
@@ -173,7 +164,7 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
         [CLOSED_JOB_STATUS, job.id, user.id],
       );
       if (!updated) return jsonError("This job can no longer be closed.");
-      return jsonOk({ job: updated });
+      return jsonOk({ job: updated ? (isOwner ? toMemberJob(updated) : toProviderJob(updated, true)) : updated });
     }
     if (action === "edit") {
       if (!isOwner) return jsonError("Only the customer who posted this job can edit it.", 403);
@@ -198,7 +189,7 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
         [parsed.title, parsed.description, parsed.budgetMin, parsed.budgetMax, parsed.urgency, job.id, user.id],
       );
       if (!updated) return jsonError("This job can only be edited before any quotes arrive.");
-      return jsonOk({ job: updated });
+      return jsonOk({ job: updated ? (isOwner ? toMemberJob(updated) : toProviderJob(updated, true)) : updated });
     }
     if (action === "request_completion") {
       if (!isBookedTradie) return jsonError("Only the booked provider can ask the customer to confirm completion.", 403);
@@ -227,7 +218,10 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
           // The completion request stays recorded even if email or SMS is unavailable.
         }
       }
-      return jsonOk({ job: updated, duplicate: alreadyRequested });
+      return jsonOk({
+        job: updated ? (isOwner ? toMemberJob(updated) : toProviderJob(updated, true)) : updated,
+        duplicate: alreadyRequested,
+      });
     }
     if (action === "confirm_completion" || (typeof body?.status === "string" && body.status === "Completed")) {
       if (!isOwner) return jsonError("The customer must confirm that this job is complete.", 403);
@@ -243,13 +237,13 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
       }
       const updated = await confirmJobCompletion(job);
       if (!updated) return jsonError("That status change is not allowed.");
-      return jsonOk({ job: updated });
+      return jsonOk({ job: updated ? (isOwner ? toMemberJob(updated) : toProviderJob(updated, true)) : updated });
     }
     if (action === "dispute_completion") {
       if (!isOwner) return jsonError("Only the customer can dispute completion.", 403);
       const updated = await disputeJobCompletion(job);
       if (!updated) return jsonError("That status change is not allowed.");
-      return jsonOk({ job: updated });
+      return jsonOk({ job: updated ? (isOwner ? toMemberJob(updated) : toProviderJob(updated, true)) : updated });
     }
 
     const next = typeof body?.status === "string" ? body.status : "";
@@ -283,6 +277,6 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
     } catch {
       // Status stays updated even if email or SMS is unavailable.
     }
-    return jsonOk({ job: updated });
+    return jsonOk({ job: updated ? (isOwner ? toMemberJob(updated) : toProviderJob(updated, true)) : updated });
   });
 }
