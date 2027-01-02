@@ -16,9 +16,13 @@ function foldUnicodeDigits(value: string): string {
   });
 }
 
-/** NFKC, strip zero-width/format marks, fold Unicode digits, and map every Unicode space to a plain space. */
+const COMBINING_MARKS = /\p{M}/gu;
+
+/** NFKC, strip zero-width/format marks and combining marks, fold Unicode digits, and map every Unicode space to a plain space. */
 export function normalizeForMatch(value: string): string {
-  return foldUnicodeDigits(value.normalize("NFKC").replace(ZERO_WIDTH, "").replace(UNICODE_SPACES, " ")).replace(/\s+/g, " ");
+  return foldUnicodeDigits(
+    value.normalize("NFKC").replace(ZERO_WIDTH, "").replace(COMBINING_MARKS, "").replace(UNICODE_SPACES, " "),
+  ).replace(/\s+/g, " ");
 }
 
 export function normalizeMultilineForMatch(value: string): string {
@@ -26,6 +30,7 @@ export function normalizeMultilineForMatch(value: string): string {
     value
       .normalize("NFKC")
       .replace(ZERO_WIDTH, "")
+      .replace(COMBINING_MARKS, "")
       .replace(UNICODE_SPACES, " ")
       .replace(/\r\n/g, "\n"),
   );

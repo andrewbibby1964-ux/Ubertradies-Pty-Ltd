@@ -24,7 +24,7 @@ import {
 } from "@/lib/job-completion";
 import { customerFirstName } from "@/lib/customer-name";
 import { CLOSED_JOB_STATUS, jobCanBeClosed, jobCanBeEdited, parseJobOwnerEdit } from "@/lib/job-owner";
-import { redactPublicContactDetails } from "@/lib/public-jobs";
+import { redactJobContactText, redactPublicContactDetails } from "@/lib/public-jobs";
 import { jsonError, jsonOk } from "@/lib/validate";
 import type { JobStatus } from "@/lib/constants";
 
@@ -96,7 +96,14 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
     if (!contactUnlocked) {
       job.customer_email = null;
       job.customer_phone = null;
-      if (tradieView) job.customer_name = customerFirstName(job.customer_name);
+      if (tradieView) {
+        job.customer_name = customerFirstName(job.customer_name);
+        const redacted = redactJobContactText(job);
+        job.title = redacted.title;
+        job.description = redacted.description;
+        job.region = redacted.region;
+        job.suburb = redacted.suburb;
+      }
       for (const quote of visibleQuotes) {
         quote.contact_email = null;
         quote.contact_phone = null;

@@ -6,6 +6,7 @@ import type { User } from "./types";
 import { jsonError } from "./validate";
 
 export const MAX_JSON_BYTES = 64 * 1024;
+export const MAX_FORM_BYTES = 13 * 1024 * 1024;
 export const TOO_MANY_REQUESTS = "Too many requests. Please wait a few minutes and try again.";
 
 export class BodyTooLargeError extends Error {
@@ -121,6 +122,14 @@ export async function rateLimit(key: string, limit = 20, windowMs = 10 * 60 * 10
     [key, resetAt],
   );
   return (row?.count ?? limit + 1) <= limit;
+}
+
+export function rejectOversizedBody(request: Request, maxBytes = MAX_FORM_BYTES): Response | null {
+  const declared = Number(request.headers.get("content-length") ?? "");
+  if (Number.isFinite(declared) && declared > maxBytes) {
+    return jsonError("That request is too large.", 413);
+  }
+  return null;
 }
 
 export async function rateLimitRequest(

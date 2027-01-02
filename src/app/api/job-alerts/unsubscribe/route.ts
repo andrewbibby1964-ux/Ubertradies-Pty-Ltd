@@ -1,4 +1,4 @@
-import { rateLimit } from "@/lib/api";
+import { handleApiError, rateLimit, readJson, rejectOversizedBody } from "@/lib/api";
 import { unsubscribeJobAlertEmails } from "@/lib/job-alerts";
 import { isJobAlertUnsubscribeToken } from "@/lib/job-alert-email";
 import { jsonError, jsonOk } from "@/lib/validate";
@@ -23,19 +23,25 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  if (!(await limited(request))) return jsonError("Too many unsubscribe attempts. Try again later.", 429);
-  const contentType = request.headers.get("content-type") ?? "";
-  let token = tokenFromRequest(request);
-  if (!token && contentType.includes("application/json")) {
-    const body = (await request.json().catch(() => null)) as { token?: unknown } | null;
-    token = typeof body?.token === "string" ? body.token.trim() : "";
-  } else if (!token && (contentType.includes("application/x-www-form-urlencoded") || contentType.includes("multipart/form-data"))) {
-    const form = await request.formData().catch(() => null);
-    const posted = form?.get("token");
-    token = typeof posted === "string" ? posted.trim() : tokenFromRequest(request);
+  try {
+    if (!(await limited(request))) return jsonError("Too many unsubscribe attempts. Try again later.", 429);
+    const oversized = rejectOversizedBody(request, 64 * 1024);
+    if (oversized) return oversized;
+    const contentType = request.headers.get("content-type") ?? "";
+    let token = tokenFromRequest(request);
+    if (!token && contentType.includes("application/json")) {
+      const body = await readJson(request);
+      token = typeof body?.token === "string" ? body.token.trim() : "";
+    } else if (!token && (contentType.includes("application/x-www-form-urlencoded") || contentType.includes("multipart/form-data"))) {
+      const form = await request.formData().catch(() => null);
+      const posted = form?.get("token");
+      token = typeof posted === "string" ? posted.trim() : tokenFromRequest(request);
+    }
+    if (!isJobAlertUnsubscribeToken(token)) return jsonError("This unsubscribe link is not valid.", 400);
+    const updated = await unsubscribeJobAlertEmails(token);
+    if (!updated) return jsonError("This unsubscribe link is not valid.", 400);
+    return jsonOk({ unsubscribed: true });
+  } catch (error) {
+    return handleApiError(error);
   }
-  if (!isJobAlertUnsubscribeToken(token)) return jsonError("This unsubscribe link is not valid.", 400);
-  const updated = await unsubscribeJobAlertEmails(token);
-  if (!updated) return jsonError("This unsubscribe link is not valid.", 400);
-  return jsonOk({ unsubscribed: true });
 }

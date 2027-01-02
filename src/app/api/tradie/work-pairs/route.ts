@@ -1,4 +1,4 @@
-import { rateLimit, withRole } from "@/lib/api";
+import { rateLimit, rejectOversizedBody, withRole } from "@/lib/api";
 import { withTransaction } from "@/lib/db";
 import { processUploadedPhoto } from "@/lib/image-process";
 import { MAX_TRADIE_PHOTOS } from "@/lib/photos";
@@ -41,6 +41,8 @@ export async function POST(request: Request) {
     const profile = await getTradieByUserId(user.id);
     if (!profile) return jsonError("Save the provider profile before adding job photos.", 400);
     if (profile.is_sample) return jsonError("Sample listings cannot publish before and after photos.", 403);
+    const oversized = rejectOversizedBody(request);
+    if (oversized) return oversized;
     const form = await request.formData().catch(() => null);
     if (!form) return jsonError("Choose a before photo and an after photo.");
     const before = await readPhoto(form, "before");

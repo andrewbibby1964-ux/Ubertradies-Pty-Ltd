@@ -32,6 +32,18 @@ export function redactPublicContactDetails(value: string): string {
   return normalized.replace(EMAIL_PATTERN, "[contact hidden]").replace(PHONE_PATTERN, "[contact hidden]");
 }
 
+export function redactJobContactText<T extends Pick<Job, "title" | "description" | "region"> & { suburb?: string | null }>(
+  job: T,
+): T {
+  return {
+    ...job,
+    title: redactPublicContactDetails(job.title),
+    description: redactPublicContactDetails(job.description),
+    region: redactPublicContactDetails(job.region),
+    suburb: job.suburb ? redactPublicContactDetails(job.suburb) : job.suburb,
+  };
+}
+
 export function toPublicJob(job: Job): PublicJob {
   return {
     id: job.id,

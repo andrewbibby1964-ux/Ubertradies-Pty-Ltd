@@ -1,4 +1,4 @@
-import { rateLimit, withUser } from "@/lib/api";
+import { rateLimit, rejectOversizedBody, withUser } from "@/lib/api";
 import { sqlOne } from "@/lib/db";
 import { processUploadedPhoto, MAX_UPLOAD_PHOTO_BYTES } from "@/lib/image-process";
 import { countJobPhotos, listJobPhotos, MAX_JOB_PHOTOS, viewerCanSeeJobPhotos } from "@/lib/job-photos";
@@ -32,6 +32,8 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     if (job.customer_id !== user.id && user.role !== "admin") {
       return jsonError("Only the customer who posted this job can add photos.", 403);
     }
+    const oversized = rejectOversizedBody(request);
+    if (oversized) return oversized;
     const form = await request.formData().catch(() => null);
     if (!form) return jsonError("Choose a JPEG, PNG, or WebP photo.");
     const file = form.get("photo");

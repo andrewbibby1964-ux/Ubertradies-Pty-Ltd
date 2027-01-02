@@ -23,6 +23,7 @@ import { sql, withTransaction } from "@/lib/db";
 import { listDemoJobsForAreas, listDemoJobsForCustomer } from "@/lib/demo-jobs";
 import { listDemoSampleJobs, listJobsForCustomer, listJobsForTradie, listOpenJobs } from "@/lib/queries";
 import { findRecentDuplicateJob, findSubmittedJob } from "@/lib/job-guards";
+import { redactJobContactText } from "@/lib/public-jobs";
 import { mergeDemoJobs } from "@/lib/demo-jobs";
 import { getTradieByUserId } from "@/lib/queries";
 import { notifyCustomer, saveCustomerDeliveryChoice, validateLeadDeliveryChoice } from "@/lib/customer-delivery";
@@ -81,7 +82,7 @@ export async function GET(request: Request) {
         advertising || user.is_demo ? 0 : discountedLeadUnlockCredits(leadUnlockCredits(profile.trades), holdsLeadCreditPack);
       return jsonOk({
         jobs: jobs.map((job) => ({
-          ...job,
+          ...redactJobContactText(job),
           customer_name: customerFirstName(job.customer_name),
           customer_email: null,
           customer_phone: null,
@@ -91,7 +92,7 @@ export async function GET(request: Request) {
               : leadUnlockCreditsForJob(profile.trades, job, undefined, holdsLeadCreditPack),
         })),
         quotedJobs: (await listJobsForTradie(profile.id)).map((job) => ({
-          ...job,
+          ...redactJobContactText(job),
           customer_name: customerFirstName(job.customer_name),
           customer_email: null,
           customer_phone: null,

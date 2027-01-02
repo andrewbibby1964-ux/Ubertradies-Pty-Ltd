@@ -1,10 +1,17 @@
-import { withRole } from "@/lib/api";
+import { clientIp, rateLimit, TOO_MANY_REQUESTS, withRole } from "@/lib/api";
 import { appOrigin, createBillingPortalSession, stripeConfigured, stripeUnavailableMessage } from "@/lib/stripe";
 import { stripeCustomerIdForUser } from "@/lib/subscriptions";
 import { jsonError, jsonOk } from "@/lib/validate";
 
 export async function POST(request: Request) {
   return withRole(["tradie"], async (user) => {
+    const ip = clientIp(request);
+    if (!(await rateLimit(`subscription-portal:${user.id}`, 8, 10 * 60 * 1000))) {
+      return jsonError(TOO_MANY_REQUESTS, 429);
+    }
+    if (!(await rateLimit(`subscription-portal-ip:${ip}`, 12, 10 * 60 * 1000))) {
+      return jsonError(TOO_MANY_REQUESTS, 429);
+    }
     if (user.is_demo) return jsonError("Sample and demo accounts are never charged.", 400);
     if (!stripeConfigured()) return jsonError(stripeUnavailableMessage(), 503);
     const customerId = await stripeCustomerIdForUser(user.id);
