@@ -148,9 +148,12 @@ export default async function TradiesPage({
         <p className="notice mt-4">
           <T k="showingCountryListings" vars={{ country }} />
           {country === "New Zealand" ? <T k="showingNzLicenceNote" /> : null}
+          {country === "United Kingdom"
+            ? " Confirm United Kingdom requirements with Gas Safe Register, a competent person scheme, HSE, or CSCS as the work requires."
+            : null}
         </p>
       ) : null}
-      {!regionFilter && country !== "New Zealand" && state ? (
+      {!regionFilter && (!country || country === "Australia") && state ? (
         <p className="notice mt-4">
           <T k="showingStateListings" vars={{ state: stateName(state), code: state }} />
         </p>

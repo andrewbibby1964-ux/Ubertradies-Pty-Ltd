@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Pathways",
   description:
-    "Official Australian starting points including Fair Work, Australian Apprenticeships, training.gov.au and business.gov.au, plus New Zealand sources and guidance to check the local regulator in any other job location.",
+    "Official Australian starting points including Fair Work, Australian Apprenticeships, training.gov.au and business.gov.au, plus New Zealand and United Kingdom sources and guidance to check the local regulator in any other job location.",
   path: "/pathways",
 });
 
