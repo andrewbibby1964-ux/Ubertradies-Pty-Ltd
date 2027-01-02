@@ -44,6 +44,10 @@ function isDigit(ch: string): boolean {
   return ch >= "0" && ch <= "9";
 }
 
+function isCombiningMark(ch: string): boolean {
+  return /\p{M}/u.test(ch);
+}
+
 function isEmailLocalChar(ch: string): boolean {
   return isAsciiLetter(ch) || isDigit(ch) || ch === "." || ch === "_" || ch === "%" || ch === "+" || ch === "-";
 }
@@ -159,6 +163,10 @@ function redactPhones(value: string): string {
         end += 1;
         continue;
       }
+      if (isCombiningMark(current)) {
+        end += 1;
+        continue;
+      }
       if (current === "+" || current === "(" || current === ")" || current === "." || current === "-") {
         end += 1;
         continue;
@@ -167,7 +175,12 @@ function redactPhones(value: string): string {
         let look = end + 1;
         while (
           look < value.length &&
-          (value[look] === " " || value[look] === "(" || value[look] === ")" || value[look] === "." || value[look] === "-")
+          (value[look] === " " ||
+            value[look] === "(" ||
+            value[look] === ")" ||
+            value[look] === "." ||
+            value[look] === "-" ||
+            isCombiningMark(value[look] ?? ""))
         ) {
           look += 1;
         }

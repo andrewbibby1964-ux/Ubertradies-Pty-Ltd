@@ -38,8 +38,13 @@ describe("Unicode contact redaction", () => {
     assert.match(redactPublicContactDetails("Call ٠٤١٢٣٤٥٦٧٨ today"), /\[contact hidden\]/);
     assert.doesNotMatch(redactPublicContactDetails("Call ٠٤١٢٣٤٥٦٧٨ today"), /٠٤١٢/);
     assert.match(sanitizeWorkCaption("Call 0412\u00A0345 678 after the job"), /\[contact hidden\]/);
+    assert.match(sanitizeWorkCaption("Call 0412\u0300345 678 after the job"), /\[contact hidden\]/);
+    assert.equal(sanitizeWorkCaption("नमस्ते กรุงเทพ"), "नमस्ते กรุงเทพ");
     assert.match(redactDraftContactDetails("Call +61\u202F412\u202F345\u202F678"), /\[contact hidden\]/);
     assert.match(redactDraftText("Email jane\u00A0@example.com about the deck"), /\[contact hidden\]/);
+    assert.equal(redactPublicContactDetails("नमस्ते กรุงเทพ"), "नमस्ते กรุงเทพ");
+    assert.match(redactPublicContactDetails("Call 0412\u0300345\u0300678 today"), /\[contact hidden\]/);
+    assert.doesNotMatch(redactPublicContactDetails("Call 0412\u0300345\u0300678 today"), /0412/);
   });
 });
 

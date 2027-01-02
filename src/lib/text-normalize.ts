@@ -16,13 +16,9 @@ function foldUnicodeDigits(value: string): string {
   });
 }
 
-const COMBINING_MARKS = /\p{M}/gu;
-
-/** NFKC, strip zero-width/format marks and combining marks, fold Unicode digits, and map every Unicode space to a plain space. */
+/** NFKC, strip zero-width/format marks, fold Unicode digits, and map every Unicode space to a plain space. Combining marks stay in place so Hindi and Thai text is unchanged. */
 export function normalizeForMatch(value: string): string {
-  return foldUnicodeDigits(
-    value.normalize("NFKC").replace(ZERO_WIDTH, "").replace(COMBINING_MARKS, "").replace(UNICODE_SPACES, " "),
-  ).replace(/\s+/g, " ");
+  return foldUnicodeDigits(value.normalize("NFKC").replace(ZERO_WIDTH, "").replace(UNICODE_SPACES, " ")).replace(/\s+/g, " ");
 }
 
 export function normalizeMultilineForMatch(value: string): string {
@@ -30,8 +26,27 @@ export function normalizeMultilineForMatch(value: string): string {
     value
       .normalize("NFKC")
       .replace(ZERO_WIDTH, "")
-      .replace(COMBINING_MARKS, "")
       .replace(UNICODE_SPACES, " ")
       .replace(/\r\n/g, "\n"),
   );
+}
+
+/** Match-only view that drops combining marks so they cannot split a phone number or email. */
+export function contactMatchView(display: string): { text: string; starts: number[]; ends: number[] } {
+  let text = "";
+  const starts: number[] = [];
+  const ends: number[] = [];
+  for (let i = 0; i < display.length; ) {
+    const code = display.codePointAt(i);
+    if (code == null) break;
+    const ch = String.fromCodePoint(code);
+    const next = i + ch.length;
+    if (!/\p{M}/u.test(ch)) {
+      text += ch;
+      starts.push(i);
+      ends.push(next);
+    }
+    i = next;
+  }
+  return { text, starts, ends };
 }

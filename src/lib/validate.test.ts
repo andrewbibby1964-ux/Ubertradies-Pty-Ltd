@@ -16,5 +16,7 @@ describe("Unicode normalisation", () => {
   it("maps compatibility characters and unusual spaces before later checks", () => {
     assert.equal(normalizeForMatch("ＡＢＣ\u00A0def"), "ABC def");
     assert.equal(normalizeForMatch("٠٤١٢"), "0412");
+    assert.equal(normalizeForMatch("नमस्ते"), "नमस्ते");
+    assert.equal(normalizeForMatch("กรุงเทพ"), "กรุงเทพ");
   });
 });
