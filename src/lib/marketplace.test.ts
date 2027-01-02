@@ -53,8 +53,8 @@ describe("Worldwide launch", () => {
     assert.equal(isActiveRegion("Queenstown"), true);
     assert.equal(isActiveRegion("Dunedin"), true);
     assert.equal(isActiveRegion("London"), true);
-    assert.equal(isActiveRegion("Glasgow"), true);
     assert.equal(isActiveRegion("Edinburgh"), true);
+    assert.equal(isActiveRegion("Glasgow"), true);
     assert.equal(isActiveRegion("Cardiff"), true);
     assert.equal(isActiveRegion("Belfast"), true);
     assert.equal(isActiveRegion("Toronto"), true);
@@ -98,8 +98,8 @@ describe("Worldwide launch", () => {
     assert.equal(regionsForCountry("New Zealand").includes("Auckland"), true);
     assert.equal(regionsForCountry("Australia").includes("Sydney"), true);
     assert.equal(regionsForCountry("United Kingdom").includes("London"), true);
-    assert.equal(regionsForCountry("United Kingdom").includes("Glasgow"), true);
     assert.equal(regionsForCountry("United Kingdom").includes("Edinburgh"), true);
+    assert.equal(regionsForCountry("United Kingdom").includes("Glasgow"), true);
     assert.equal(regionsForCountry("United Kingdom").includes("Cardiff"), true);
     assert.equal(regionsForCountry("United Kingdom").includes("Belfast"), true);
   });
