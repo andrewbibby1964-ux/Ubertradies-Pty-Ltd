@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Region guides",
   description:
-    "Public Ubertradies guides for Sydney, Central Coast, Newcastle, Australia, New Zealand, the United Kingdom, the United States, Canada, Singapore, and worldwide work.",
+    "Public Ubertradies guides for Sydney, Newcastle, the Central Coast, and other live markets.",
   path: "/regions",
 });
 

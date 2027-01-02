@@ -125,7 +125,7 @@ const CLARITY_KEYS = [
 export const metadata = pageMetadata({
   title: "Readiness Checklist",
   description:
-    "Use the private 8-step Readiness Checklist before posting or accepting work on ubertradies.site. Ubertradies is a marketplace, not a regulator, insurer, employer, or licensing authority.",
+    "Use the private 8-step Readiness Checklist before posting or accepting work on Ubertradies.",
   path: "/readiness",
 });
 

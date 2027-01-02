@@ -7,7 +7,7 @@ import { contactPageJsonLd, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Contact",
   description:
-    "Official Ubertradies contacts: Administration +61 420 112 731 and admin@ubertradies.org, Enquiries enquiries@ubertradies.org, Help, Support, Administration & Operations, and Direct / Owner.",
+    "Official Ubertradies contacts for Administration, Enquiries, Help, Support, and Operations.",
   path: "/contact",
 });
 

@@ -190,7 +190,7 @@ export function tradiesDirectoryCopy(filters: TradiesDirectoryFilters): { title:
   return {
     title: "Find a provider",
     description:
-      "Search Ubertradies listings by category, country, state, region, availability, and rating. Local trades, labour, training, and professional services are listed in every city and region, with international and cross-border work worldwide.",
+      "Search Ubertradies listings by category, country, region, availability, and rating.",
   };
 }
 
@@ -373,13 +373,7 @@ export function homepageJsonLd() {
         url: SITE_URL,
         description: HOME_DESCRIPTION,
       },
-      breadcrumbJsonLd([
-        { name: "Home", path: "/" },
-        { name: "Find providers", path: "/tradies" },
-        { name: "Occupation families", path: "/categories" },
-        { name: "How it works", path: "/how-it-works" },
-        { name: "Readiness", path: "/readiness" },
-      ]),
+      breadcrumbJsonLd([{ name: "Home", path: "/" }]),
     ],
   };
 }
@@ -575,5 +569,7 @@ export function publicPageJsonLd(items: BreadcrumbItem[]) {
 export function truncateDescription(value: string, max = 160): string {
   const compact = value.replace(/\s+/g, " ").trim();
   if (compact.length <= max) return compact;
-  return `${compact.slice(0, max - 1).trimEnd()}…`;
+  const slice = compact.slice(0, max - 1);
+  const clipped = slice.replace(/\s+\S*$/, "").trimEnd();
+  return `${clipped || slice.trimEnd()}…`;
 }

@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Request a quote or sign up for a service",
   description:
-    "Post any job for free, request a quote, or sign up for a service. Direct contact requests require a credit pack. Live requests are open worldwide. Sample jobs are never charged.",
+    "Post a job for free, request a quote, or sign up for a service. Direct contact requests need a credit pack.",
   path: "/jobs/new",
 });
 

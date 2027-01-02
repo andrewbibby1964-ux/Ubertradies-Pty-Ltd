@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "10% of proceeds to UPON",
   description:
-    "UPON (United People of Nations) is an independent initiative of Ubertradies founder Andrew Bibby. It has no connection with the United Nations. UPON is not yet a registered charity.",
+    "UPON is an independent initiative of founder Andrew Bibby and has no connection with the United Nations.",
   path: "/upon",
 });
 
