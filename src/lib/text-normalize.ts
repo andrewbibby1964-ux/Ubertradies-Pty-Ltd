@@ -43,8 +43,11 @@ export function contactMatchView(display: string): { text: string; starts: numbe
     const next = i + ch.length;
     if (!/\p{M}/u.test(ch)) {
       text += ch;
-      starts.push(i);
-      ends.push(next);
+      // Map every UTF-16 code unit so emoji and other supplementary characters do not shift later match offsets.
+      for (let unit = 0; unit < ch.length; unit += 1) {
+        starts.push(i);
+        ends.push(next);
+      }
     }
     i = next;
   }

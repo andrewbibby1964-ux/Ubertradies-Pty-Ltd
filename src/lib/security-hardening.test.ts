@@ -45,6 +45,9 @@ describe("Unicode contact redaction", () => {
     assert.equal(redactPublicContactDetails("नमस्ते กรุงเทพ"), "नमस्ते กรุงเทพ");
     assert.match(redactPublicContactDetails("Call 0412\u0300345\u0300678 today"), /\[contact hidden\]/);
     assert.doesNotMatch(redactPublicContactDetails("Call 0412\u0300345\u0300678 today"), /0412/);
+    assert.equal(redactPublicContactDetails("🔧 Call 0412 345 678 today"), "🔧 Call [contact hidden] today");
+    assert.equal(redactPublicContactDetails("😀 email jane@example.com please"), "😀 email [contact hidden] please");
+    assert.doesNotMatch(redactPublicContactDetails("👍👍 Ring +61 412 345 678"), /412/);
   });
 });
 
