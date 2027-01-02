@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { isValidAbn } from "./legal-identity";
+import { abnDigits, isValidAbn } from "./legal-identity";
 import { sql, sqlOne, withTransaction } from "./db";
 import { SITE_URL } from "./seo";
 
@@ -7,7 +7,7 @@ export const TRADIE_REFERRAL_BONUS_CREDITS = 10;
 export const TRADIE_REFERRAL_AWARD_CAP = 10;
 export const TRADIE_REFERRAL_CREDIT_CAP = 100;
 export const REFERRAL_ACTIVE_TRIGGER =
-  "Bonus credits are awarded only after the referred tradie has a valid ABN, an active live listing, and either a paid credit purchase or a completed live job with a different customer. Self-referrals that share a user, email, phone, ABN, signup IP, or device do not earn credits.";
+  "Bonus credits require verified emails and operator-reviewed businesses with a valid ABN for both tradies, an active live listing, and a confirmed paid credit purchase by the referred tradie. A completed live job alone does not qualify. Self-referrals that share a user, email, phone, ABN, signup IP, or device do not earn credits. Each referred business qualifies once, with a maximum of 10 rewards per referring business across accounts.";
 
 const PUBLIC_EMAIL_DOMAINS = new Set([
   "gmail.com",
@@ -150,8 +150,8 @@ export async function attachReferralOnSignup(input: {
   );
 }
 
-export async function referredTradieIsActive(referredUserId: string): Promise<boolean> {
-  const row = await sqlOne<{ ok: boolean }>(
+export async function referredTradieIsActive(referredUserId: string, query: typeof sql = sql): Promise<boolean> {
+  const [row] = await query<{ ok: boolean }>(
     `select exists (
        select 1
        from users u
@@ -165,36 +165,12 @@ export async function referredTradieIsActive(referredUserId: string): Promise<bo
          and exists (select 1 from tradie_trades t where t.tradie_id = p.id)
          and exists (select 1 from tradie_service_areas a where a.tradie_id = p.id)
          and p.abn is not null
-         and (
-           exists (
-             select 1 from credit_purchases cp
-             where cp.user_id = u.id and cp.status = 'paid'
-           )
-           or exists (
-             select 1
-             from quotes q
-             join jobs j on j.id = q.job_id
-             join users customer on customer.id = j.customer_id
-             join users referrer on referrer.id = u.referred_by_user_id
-             where q.tradie_id = p.id
-               and q.is_sample = false
-               and q.status = 'accepted'
-               and j.is_sample = false
-               and j.booked_quote_id = q.id
-               and j.status = 'Completed'
-               and customer.role = 'customer'
-               and customer.is_demo = false
-               and customer.email not ilike '%@ubertradies.example'
-               and customer.id <> u.id
-               and customer.id <> referrer.id
-               and lower(customer.email) <> lower(u.email)
-               and lower(customer.email) <> lower(referrer.email)
-               and (customer.phone is null or u.phone is null or customer.phone <> u.phone)
-               and (customer.phone is null or referrer.phone is null or customer.phone <> referrer.phone)
-               and (customer.signup_ip is null or u.signup_ip is null or customer.signup_ip <> u.signup_ip)
-               and (customer.signup_device is null or u.signup_device is null or customer.signup_device <> u.signup_device)
-               and (j.completion_confirmed_at is not null or j.completion_auto_at is not null)
-           )
+         and u.email_verified_at is not null
+         and exists (
+           select 1 from credit_purchases cp
+           where cp.user_id = u.id and cp.status = 'paid'
+             and cp.paid_at is not null and cp.amount_cents > 0 and cp.credits > 0
+             and cp.stripe_session_id is not null and cp.stripe_payment_intent is not null
          )
      ) as ok`,
     [referredUserId],
@@ -202,75 +178,78 @@ export async function referredTradieIsActive(referredUserId: string): Promise<bo
   return Boolean(row?.ok);
 }
 
+type ReferralBusiness = {
+  id: string;
+  email: string;
+  email_verified_at: string | null;
+  phone: string | null;
+  role: string;
+  referred_by_user_id: string | null;
+  is_demo: boolean;
+  signup_ip: string | null;
+  signup_device: string | null;
+  abn: string | null;
+  referral_verified_abn: string | null;
+  verification_status: string;
+};
+
+function reviewedBusiness(user: ReferralBusiness): boolean {
+  return user.role === "tradie" && !user.is_demo && Boolean(user.email_verified_at) &&
+    user.verification_status === "Compliance Checked" && isValidAbn(user.abn) &&
+    user.referral_verified_abn === abnDigits(user.abn);
+}
+
 export async function maybeAwardTradieReferral(referredUserId: string): Promise<boolean> {
-  const referred = await sqlOne<{
-    id: string;
-    email: string;
-    phone: string | null;
-    role: string;
-    referred_by_user_id: string | null;
-    is_demo: boolean;
-    signup_ip: string | null;
-    signup_device: string | null;
-    abn: string | null;
-  }>(
-    `select u.id, u.email, u.phone, u.role, u.referred_by_user_id, u.is_demo, u.signup_ip, u.signup_device, p.abn
-     from users u
-     left join tradie_profiles p on p.user_id = u.id
-     where u.id = $1`,
-    [referredUserId],
-  );
-  if (!referred || referred.role !== "tradie" || referred.is_demo || !referred.referred_by_user_id) return false;
-  if (!isValidAbn(referred.abn)) return false;
-  if (!(await referredTradieIsActive(referredUserId))) return false;
-
-  const referrer = await sqlOne<{
-    id: string;
-    email: string;
-    phone: string | null;
-    role: string;
-    is_demo: boolean;
-    signup_ip: string | null;
-    signup_device: string | null;
-    abn: string | null;
-  }>(
-    `select u.id, u.email, u.phone, u.role, u.is_demo, u.signup_ip, u.signup_device, p.abn
-     from users u
-     left join tradie_profiles p on p.user_id = u.id
-     where u.id = $1`,
-    [referred.referred_by_user_id],
-  );
-  if (!referrer || referrer.role !== "tradie" || referrer.is_demo) return false;
-  if (referrer.id === referred.id) return false;
-  if (referrer.email.toLowerCase() === referred.email.toLowerCase()) return false;
-  if (sharesPrivateEmailDomain(referrer.email, referred.email)) return false;
-  if (referrer.phone && referred.phone && referrer.phone === referred.phone) return false;
-  if (referrer.abn && referred.abn && referrer.abn.replace(/\D/g, "") === referred.abn.replace(/\D/g, "")) return false;
-  if (referrer.signup_ip && referred.signup_ip && referrer.signup_ip === referred.signup_ip) return false;
-  if (referrer.signup_device && referred.signup_device && referrer.signup_device === referred.signup_device) return false;
-
   return withTransaction(async (query) => {
-    await query(`select id from users where id = $1 for update`, [referrer.id]);
-    const existing = (
-      await query<{ id: string }>(`select id from referral_awards where referred_user_id = $1`, [referred.id])
-    )[0];
+    const [link] = await query<{ referred_by_user_id: string | null }>(
+      `select referred_by_user_id from users where id = $1`, [referredUserId],
+    );
+    if (!link?.referred_by_user_id || link.referred_by_user_id === referredUserId) return false;
+
+    // Lock both account and profile rows so identity edits cannot race eligibility.
+    const businesses = await query<ReferralBusiness>(
+      `select u.id, u.email, u.email_verified_at, u.phone, u.role, u.referred_by_user_id,
+              u.is_demo, u.signup_ip, u.signup_device, p.abn, p.referral_verified_abn, p.verification_status
+       from users u join tradie_profiles p on p.user_id = u.id
+       where u.id = any($1::uuid[]) order by u.id for update of u, p`,
+      [[referredUserId, link.referred_by_user_id]],
+    );
+    const referred = businesses.find((user) => user.id === referredUserId);
+    const referrer = businesses.find((user) => user.id === link.referred_by_user_id);
+    if (!referred || !referrer || referred.referred_by_user_id !== referrer.id) return false;
+    if (!reviewedBusiness(referred) || !reviewedBusiness(referrer)) return false;
+    if (referrer.email.toLowerCase() === referred.email.toLowerCase()) return false;
+    if (sharesPrivateEmailDomain(referrer.email, referred.email)) return false;
+    if (referrer.phone && referred.phone && referrer.phone === referred.phone) return false;
+    const referrerAbn = abnDigits(referrer.abn);
+    const referredAbn = abnDigits(referred.abn);
+    if (referrerAbn === referredAbn) return false;
+    if (referrer.signup_ip && referred.signup_ip && referrer.signup_ip === referred.signup_ip) return false;
+    if (referrer.signup_device && referred.signup_device && referrer.signup_device === referred.signup_device) return false;
+    if (!(await referredTradieIsActive(referredUserId, query))) return false;
+
+    // Different accounts with the same reviewed ABN share the same lock and limits.
+    for (const abn of [referrerAbn, referredAbn].sort()) {
+      await query(`select pg_advisory_xact_lock(hashtextextended($1, 0))`, [`referral-business:${abn}`]);
+    }
+    const [existing] = await query<{ id: string }>(
+      `select id from referral_awards where referred_user_id = $1 or referred_business_abn = $2`,
+      [referred.id, referredAbn],
+    );
     if (existing) return false;
-    const awarded = (
-      await query<{ n: string }>(`select count(*)::text as n from referral_awards where referrer_user_id = $1`, [
-        referrer.id,
-      ])
-    )[0];
+    const [awarded] = await query<{ n: string }>(
+      `select count(*)::text as n from referral_awards
+       where referrer_user_id = $1 or referrer_business_abn = $2`, [referrer.id, referrerAbn],
+    );
     if (Number(awarded?.n ?? 0) >= TRADIE_REFERRAL_AWARD_CAP) return false;
 
-    const inserted = (
-      await query<{ id: string }>(
-        `insert into referral_awards (referrer_user_id, referred_user_id, referral_code, credits_awarded, trigger_reason)
-         values ($1, $2, coalesce((select referral_code from users where id = $1), ''), $3, $4)
-         on conflict (referred_user_id) do nothing
-         returning id`,
-        [referrer.id, referred.id, TRADIE_REFERRAL_BONUS_CREDITS, "active_listing_and_accepted_quote"],
-      )
-    )[0];
+    const [inserted] = await query<{ id: string }>(
+      `insert into referral_awards (referrer_user_id, referred_user_id, referral_code, credits_awarded,
+                                   trigger_reason, referrer_business_abn, referred_business_abn)
+       values ($1, $2, coalesce((select referral_code from users where id = $1), ''), $3, $4, $5, $6)
+       on conflict (referred_user_id) do nothing returning id`,
+      [referrer.id, referred.id, TRADIE_REFERRAL_BONUS_CREDITS, "reviewed_business_and_paid_purchase", referrerAbn, referredAbn],
+    );
     if (!inserted) return false;
     await query(
       `insert into credit_ledger (user_id, delta_credits, reason, reference_type, reference_id)

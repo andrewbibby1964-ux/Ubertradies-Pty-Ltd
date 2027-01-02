@@ -36,7 +36,7 @@
   "referralTermsTitle": "Termos de indicação",
   "referralTermsLead": "Estes termos breves cobrem os links de convite.",
   "referralBonusNote": "Um prestador que convida outro pode receber 10 créditos extra por cada indicação válida, até 10 indicações e 100 créditos.",
-  "referralActiveTrigger": "Os créditos extra só são atribuídos quando o prestador indicado tem um anúncio ativo e um cliente diferente aceitou o seu orçamento. Criar uma conta ou orçamentar um trabalho próprio não chega.",
+  "referralActiveTrigger": "Os créditos extra exigem emails verificados e empresas analisadas pelo operador com ABN válido para ambos os prestadores, um anúncio ativo e uma compra de créditos paga e confirmada pelo prestador indicado. Concluir um trabalho não basta. Autorreferências não recebem prémios. Cada empresa indicada conta uma vez; cada empresa que indica tem um limite de 10 prémios entre todas as contas.",
   "referralCapNote": "Autoindicações, contas duplicadas e contas de demonstração não ganham créditos.",
   "referralNoReward": "Links de clientes e parceiros, incluindo construtores e gestores de imóveis, são apenas contabilizados. Não prometem dinheiro nem vales.",
   "referralAbuseNote": "O operador pode reter ou reverter um prémio se a indicação parecer abusiva ou incompleta.",
