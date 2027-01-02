@@ -95,6 +95,15 @@ describe("Customer job notifications", () => {
     assert.match(customerDeliveryCopy({ event: "quote_received", job }).text, /quote/);
     assert.match(customerDeliveryCopy({ event: "booking_accepted", job }).sms, /Fence repair/);
     assert.match(customerDeliveryCopy({ event: "status_updated", job: { ...job, status: "Booked" } }).subject, /Booked/);
+    const limitCopy = customerDeliveryCopy({
+      event: "quote_limit_reached",
+      job: { ...job, quote_count: 3, max_quotes: 3 },
+      extra: "You've received 3 quotes. You can get more quotes if you want them. Open the job to review the quotes or get more quotes.",
+    });
+    assert.match(limitCopy.subject, /You've received 3 quotes/);
+    assert.match(limitCopy.text, /get more quotes/);
+    assert.match(limitCopy.text, /https:\/\/ubertradies.site\/jobs\/22222222-2222-4222-8222-222222222222/);
+    assert.match(limitCopy.sms, /ubertradies.site\/jobs\/22222222-2222-4222-8222-222222222222/);
   });
 
   it("validates customer email and SMS choices the same way", () => {

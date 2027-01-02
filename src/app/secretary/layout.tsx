@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Dennis Cue",
   description:
-    "Ask Dennis Cue, the Ubertradies AI secretary, marketplace questions or draft a job from a short description. Call Administration on +61 420 112 731. You can ask for her or him.",
+    "Ask Dennis Cue, the Ubertradies AI assistant, marketplace questions, draft a job, or draft a provider listing. Dennis Cue is an AI and cannot post, register, pay, or refund. Administration: +61 420 112 731.",
   path: "/secretary",
 });
 

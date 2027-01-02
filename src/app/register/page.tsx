@@ -10,6 +10,7 @@ import { useI18n } from "@/components/I18nProvider";
 import { ComplianceCheckNotice } from "@/components/ComplianceCheckNotice";
 import { notifyAuthChanged } from "@/lib/auth-events";
 import { VerifyScopeSummary } from "@/components/VerifyScopeNotice";
+import { LeadCostComparisonNote } from "@/components/LeadCostComparisonNote";
 import { LeadDeliveryFields } from "@/components/LeadDeliveryFields";
 import type { LeadDeliveryChannel } from "@/lib/lead-delivery";
 import { isTradeSlug } from "@/lib/constants";
@@ -130,6 +131,7 @@ function RegisterForm() {
       <h1 className="text-3xl sm:text-4xl">{t("joinTitle")}</h1>
       <p className="muted mt-1 hidden sm:mt-2 sm:block text-sm sm:text-base">{t("joinLead")}</p>
       <p className="muted mt-2 text-sm leading-6">{t("registerEssentialsLead")}</p>
+      {role !== "customer" ? <LeadCostComparisonNote className="mt-3" /> : null}
       <p className="muted mt-2 hidden text-sm leading-6 sm:block">{t("joinComplianceNote")}</p>
       <div className="mt-4 hidden gap-3 sm:grid">
         <ComplianceCheckNotice />

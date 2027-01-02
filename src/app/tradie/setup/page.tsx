@@ -47,24 +47,25 @@ export default function TradieSetupPage() {
         if (profile?.business_name) setBusinessName(profile.business_name);
         if (profile?.abn) setAbn(profile.abn);
         if (profile?.id) setProfileReady(true);
-        const rawDraft = sessionStorage.getItem("ut_provider_draft");
-        if (rawDraft) {
-          try {
-            const draft = JSON.parse(rawDraft) as {
-              trade?: string;
-              serviceAreas?: string;
-              businessName?: string;
-            };
+        try {
+          const raw = sessionStorage.getItem("ut_listing_draft") || sessionStorage.getItem("ut_provider_draft");
+          if (raw) {
+            const draft = JSON.parse(raw) as { trade?: string; serviceAreas?: string; businessName?: string };
             if (!profile?.trades?.[0] && draft.trade) setTrade(draft.trade);
-            if (!profile?.suburbs?.[0] && draft.serviceAreas) {
-              setSuburb(draft.serviceAreas.split(",")[0]?.trim() || "");
+            if (draft.serviceAreas && draft.serviceAreas !== "Not provided") {
+              const parts = draft.serviceAreas.split(",").map((part) => part.trim()).filter(Boolean);
+              const draftSuburb = parts[0];
+              const draftRegion = parts[1] || parts[0];
+              if (!profile?.suburbs?.[0] && draftSuburb) setSuburb(draftSuburb);
+              if (!profile?.regions?.[0] && draftRegion) setRegion(draftRegion);
             }
             if (!profile?.business_name && draft.businessName && draft.businessName !== "Not provided") {
               setBusinessName(draft.businessName);
             }
-          } catch {
-            sessionStorage.removeItem("ut_provider_draft");
           }
+        } catch {
+          sessionStorage.removeItem("ut_listing_draft");
+          sessionStorage.removeItem("ut_provider_draft");
         }
       })
       .catch(() => setError(t("setupLoadError")));

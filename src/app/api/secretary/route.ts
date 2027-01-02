@@ -1,17 +1,17 @@
 import { handleApiError, rateLimit, readJson } from "@/lib/api";
-import { answerDennisCue, type ChatTurn } from "@/lib/dennis-cue";
+import { answerSecretary, type ChatTurn } from "@/lib/secretary";
 import { cleanMultiline, jsonError, jsonOk } from "@/lib/validate";
 
-function parseHistory(value: unknown): ChatTurn[] {
+function readHistory(value: unknown): ChatTurn[] {
   if (!Array.isArray(value)) return [];
   return value
     .slice(-12)
     .map((item) => {
       if (!item || typeof item !== "object") return null;
       const role = (item as { role?: unknown }).role;
-      const content = cleanMultiline((item as { content?: unknown }).content, 2000);
-      if ((role !== "user" && role !== "assistant") || content.length < 1) return null;
-      return { role, content };
+      const text = cleanMultiline((item as { text?: unknown }).text, 2000);
+      if ((role !== "user" && role !== "assistant") || text.length < 1) return null;
+      return { role, text };
     })
     .filter((item): item is ChatTurn => Boolean(item));
 }
@@ -25,7 +25,7 @@ export async function POST(request: Request) {
     const body = await readJson(request);
     const question = cleanMultiline(body?.question, 2000);
     if (question.length < 3) return jsonError("Ask a question of at least 3 characters.");
-    return jsonOk(answerDennisCue({ question, history: parseHistory(body?.history) }));
+    return jsonOk(answerSecretary(question, readHistory(body?.history)));
   } catch (error) {
     return handleApiError(error);
   }

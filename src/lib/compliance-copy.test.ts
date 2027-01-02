@@ -29,6 +29,11 @@ const verifyScope = readFileSync(new URL("../components/VerifyScopeNotice.tsx", 
 const stripeSource = readFileSync(new URL("./stripe.ts", import.meta.url), "utf8");
 const creditsHub = readFileSync(new URL("../components/CreditsHub.tsx", import.meta.url), "utf8");
 const pricingChoice = readFileSync(new URL("../components/PricingChoice.tsx", import.meta.url), "utf8");
+const pricingPage = readFileSync(new URL("../app/pricing/page.tsx", import.meta.url), "utf8");
+const registerBusiness = readFileSync(new URL("../app/register-your-business/page.tsx", import.meta.url), "utf8");
+const audienceLanding = readFileSync(new URL("../components/AudienceLandingView.tsx", import.meta.url), "utf8");
+const leadCostNote = readFileSync(new URL("../components/LeadCostComparisonNote.tsx", import.meta.url), "utf8");
+const leadCostCopy = readFileSync(new URL("./lead-cost-comparison.ts", import.meta.url), "utf8");
 
 describe("Compliance, pricing, and language coverage", () => {
   it("publishes the final yearly packs, annual unlimited pack, and 30-minute priority sequence", () => {
@@ -118,6 +123,20 @@ describe("Compliance, pricing, and language coverage", () => {
     assert.doesNotMatch(llms, /hipages/i);
     assert.doesNotMatch(guide, /hipages/i);
     assert.doesNotMatch(moreEn.payPerLeadGuideNote, /hipages/i);
+  });
+
+  it("tells tradies pay-per-lead is cheaper than the big lead sites without naming competitors", () => {
+    assert.match(pricingPage, /LeadCostComparisonNote/);
+    assert.match(register, /LeadCostComparisonNote/);
+    assert.match(register, /role !== "customer"/);
+    assert.match(audienceLanding, /register-your-business/);
+    assert.match(audienceLanding, /LeadCostComparisonNote/);
+    assert.match(leadCostNote, /PAY_PER_LEAD_VS_BIG_LEAD_SITES/);
+    assert.match(leadCostCopy, /big lead sites/);
+    assert.match(leadCostCopy, /TRADITIONAL_SHARED_LEAD_PLATFORMS/);
+    for (const source of [pricingPage, register, registerBusiness, audienceLanding, leadCostNote, leadCostCopy, llms]) {
+      assert.doesNotMatch(source, /hipages/i);
+    }
   });
 
   it("keeps verified live zero counters off the public homepage and clarifies operator document checks", () => {

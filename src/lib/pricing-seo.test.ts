@@ -4,6 +4,10 @@ import { describe, it } from "node:test";
 import { COUNTRY_GUIDES } from "./country-guides.ts";
 import { LOCAL_LANDINGS, localLanding, localLandingPathFor } from "./local-landings.ts";
 import { CREDIT_PACKS, YEARLY_LEAD_PACKS, ADVERTISING_PLAN } from "./credits.ts";
+import {
+  PAY_PER_LEAD_COMPARISON_BASIS,
+  PAY_PER_LEAD_VS_BIG_LEAD_SITES,
+} from "./lead-cost-comparison.ts";
 import { MONTHLY_PLANS } from "./subscription-plans.ts";
 import { tradieIdFromParam, tradiePublicPath } from "./tradie-urls.ts";
 
@@ -36,6 +40,18 @@ describe("Public pricing, SEO, international, admin metrics, and smoke coverage"
     assert.doesNotMatch(pricing, />Monthly plans</);
     assert.match(pricing, /closed to new purchases/);
     assert.equal(CREDIT_PACKS.find((pack) => pack.id === "lead")?.amount, 10);
+    assert.equal(CREDIT_PACKS.find((pack) => pack.id === "lead")?.credits, 2);
+    assert.match(pricing, /LeadCostComparisonNote/);
+    assert.equal(
+      PAY_PER_LEAD_VS_BIG_LEAD_SITES,
+      "A$10 per lead (2 credits), no monthly membership. Cheaper than the big lead sites, which typically charge A$30–A$80 per shared lead plus monthly fees.",
+    );
+    assert.match(PAY_PER_LEAD_COMPARISON_BASIS, /A\$139–A\$649\/month/);
+    assert.match(PAY_PER_LEAD_COMPARISON_BASIS, /A\$30–A\$80 per shared connection/);
+    assert.match(PAY_PER_LEAD_COMPARISON_BASIS, /shared with up to 3 businesses/);
+    assert.doesNotMatch(PAY_PER_LEAD_VS_BIG_LEAD_SITES, /hipages/i);
+    assert.doesNotMatch(PAY_PER_LEAD_COMPARISON_BASIS, /hipages/i);
+    assert.doesNotMatch(pricing, /hipages/i);
   });
 
   it("adds the requested local pages and keeps empty pages out of the index and sitemap", () => {

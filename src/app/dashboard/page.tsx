@@ -4,11 +4,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SampleBadge, StatusBadge } from "@/components/Badges";
+import { GetMoreQuotesButton } from "@/components/GetMoreQuotesButton";
 import { CustomerContactDetails } from "@/components/CustomerContactDetails";
 import { DemoCustomerHub } from "@/components/DemoCustomerHub";
 import { useI18n } from "@/components/I18nProvider";
+import { canOfferMoreQuotes } from "@/lib/contact";
 import { tradeName } from "@/lib/constants";
 import { jobBudget } from "@/lib/format";
+import { jobCanBeClosed } from "@/lib/job-owner";
 import type { Job, TradieProfile } from "@/lib/types";
 import { InvitePanel } from "@/components/InvitePanel";
 import { ManagePlanPanel } from "@/components/ManagePlanPanel";
@@ -234,7 +237,15 @@ export default function DashboardPage() {
       {me.isDemo ? (
         <DemoCustomerHub jobs={jobs} />
       ) : (
-        <JobList title={t("yourJobs")} jobs={jobs} empty={t("nothingHere")} quotesLabel={(count) => t("quotesCount", { count })} />
+        <JobList
+          title={t("yourJobs")}
+          jobs={jobs}
+          empty={t("nothingHere")}
+          quotesLabel={(count) => t("quotesCount", { count })}
+          ownerId={me.id}
+          onClosed={(jobId) => setJobs((current) => current.map((job) => (job.id === jobId ? { ...job, status: "Cancelled" } : job)))}
+          onMoreQuotes={(job) => setJobs((current) => current.map((item) => (item.id === job.id ? { ...item, ...job } : item)))}
+        />
       )}
       <InvitePanel />
     </div>
@@ -256,12 +267,18 @@ function JobList({
   empty,
   quotesLabel,
   demo = false,
+  ownerId,
+  onClosed,
+  onMoreQuotes,
 }: {
   title: string;
   jobs: Job[];
   empty: string;
   quotesLabel: (count: number) => string;
   demo?: boolean;
+  ownerId?: string;
+  onClosed?: (jobId: string) => void;
+  onMoreQuotes?: (job: Job) => void;
 }) {
   return (
     <section className="mt-8">
@@ -269,22 +286,112 @@ function JobList({
       <div className="grid gap-3 mt-4">
         {jobs.length === 0 ? <p className="muted">{empty}</p> : null}
         {jobs.map((job) => (
-          <Link key={job.id} href={demo ? `/demo/jobs/${job.id}` : `/jobs/${job.id}`} className="card p-4 no-underline flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div className="flex gap-2 mb-1">
-                <SampleBadge show={job.is_sample} />
-                <StatusBadge status={job.status} />
-              </div>
-              <p className="font-semibold">{job.title}</p>
-              <p className="muted text-sm">
-                {tradeName(job.trade_slug)} · {job.suburb}, {job.region} · {jobBudget(job)}
-                {job.payment_schedule === "stages" ? " · Stage payments" : ""}
-              </p>
-            </div>
-            {job.quote_count == null ? null : <span className="text-sm muted">{quotesLabel(job.quote_count)}</span>}
-          </Link>
+          <JobListItem
+            key={job.id}
+            job={job}
+            demo={demo}
+            quotesLabel={quotesLabel}
+            canClose={Boolean(ownerId && job.customer_id === ownerId && jobCanBeClosed(job.status))}
+            canRequestMoreQuotes={
+              Boolean(ownerId && job.customer_id === ownerId) &&
+              canOfferMoreQuotes({ status: job.status, maxQuotes: job.max_quotes, quoteCount: job.quote_count })
+            }
+            onClosed={onClosed}
+            onMoreQuotes={onMoreQuotes}
+          />
         ))}
       </div>
     </section>
+  );
+}
+
+function JobListItem({
+  job,
+  demo,
+  quotesLabel,
+  canClose,
+  canRequestMoreQuotes,
+  onClosed,
+  onMoreQuotes,
+}: {
+  job: Job;
+  demo: boolean;
+  quotesLabel: (count: number) => string;
+  canClose: boolean;
+  canRequestMoreQuotes: boolean;
+  onClosed?: (jobId: string) => void;
+  onMoreQuotes?: (job: Job) => void;
+}) {
+  const [confirmClose, setConfirmClose] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  async function closeJob() {
+    setBusy(true);
+    setError("");
+    const res = await fetch(`/api/jobs/${job.id}`, {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ action: "close" }),
+    });
+    const data = await res.json();
+    setBusy(false);
+    if (!res.ok) {
+      setError(data.error || "Could not close this job");
+      return;
+    }
+    setConfirmClose(false);
+    onClosed?.(job.id);
+  }
+
+  return (
+    <div className="card p-4 flex flex-wrap items-center justify-between gap-3">
+      <Link href={demo ? `/demo/jobs/${job.id}` : `/jobs/${job.id}`} className="no-underline flex-1">
+        <div className="flex gap-2 mb-1">
+          <SampleBadge show={job.is_sample} />
+          <StatusBadge status={job.status} />
+        </div>
+        <p className="font-semibold">{job.title}</p>
+        <p className="muted text-sm">
+          {tradeName(job.trade_slug)} · {job.suburb}, {job.region} · {jobBudget(job)}
+          {job.payment_schedule === "stages" ? " · Stage payments" : ""}
+        </p>
+      </Link>
+      <div className="flex flex-wrap items-center gap-2">
+        {job.quote_count == null ? null : <span className="text-sm muted">{quotesLabel(job.quote_count)}</span>}
+        {canRequestMoreQuotes ? (
+          <GetMoreQuotesButton
+            jobId={job.id}
+            onUpdated={() => {
+              void fetch(`/api/jobs/${job.id}`, { cache: "no-store" })
+                .then((res) => res.json())
+                .then((data) => {
+                  if (data.job) onMoreQuotes?.(data.job as Job);
+                })
+                .catch(() => undefined);
+            }}
+          />
+        ) : null}
+        {canClose && !confirmClose ? (
+          <button className="btn btn-ghost" type="button" disabled={busy} onClick={() => setConfirmClose(true)}>
+            Close job
+          </button>
+        ) : null}
+      </div>
+      {canClose && confirmClose ? (
+        <div className="notice w-full">
+          <p>Close this job? Providers will stop seeing it as an open lead.</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button className="btn btn-primary" type="button" disabled={busy} onClick={() => void closeJob()}>
+              Confirm close
+            </button>
+            <button className="btn btn-ghost" type="button" disabled={busy} onClick={() => setConfirmClose(false)}>
+              Keep job open
+            </button>
+          </div>
+          {error ? <p className="mt-2">{error}</p> : null}
+        </div>
+      ) : null}
+    </div>
   );
 }

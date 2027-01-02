@@ -1,3 +1,4 @@
+import { quoteLimitReachedNotice } from "./contact";
 import { sql, sqlOne } from "./db";
 import { customerIsVerified } from "./email-verify";
 import { OPERATOR } from "./entity";
@@ -20,7 +21,13 @@ import { sendEmail, sendSms } from "./notify";
 import { isValidMobilePhone, toE164 } from "./phone";
 import type { Job } from "./types";
 
-export const CUSTOMER_DELIVERY_EVENTS = ["job_posted", "quote_received", "booking_accepted", "status_updated"] as const;
+export const CUSTOMER_DELIVERY_EVENTS = [
+  "job_posted",
+  "quote_received",
+  "booking_accepted",
+  "status_updated",
+  "quote_limit_reached",
+] as const;
 export type CustomerDeliveryEvent = (typeof CUSTOMER_DELIVERY_EVENTS)[number];
 
 export type CustomerDeliveryReport = {
@@ -31,12 +38,12 @@ export type CustomerDeliveryReport = {
 
 export function customerDeliveryCopy(input: {
   event: CustomerDeliveryEvent;
-  job: Pick<Job, "id" | "title" | "suburb" | "region" | "status">;
+  job: Pick<Job, "id" | "title" | "suburb" | "region" | "status" | "quote_count" | "max_quotes">;
   extra?: string;
 }): { subject: string; text: string; sms: string } {
   const place = [input.job.suburb, input.job.region].filter(Boolean).join(", ");
   const link = `${appBaseUrl()}/jobs/${input.job.id}`;
-  const heading = customerEventHeading(input.event, input.job.status);
+  const heading = customerEventHeading(input.event, input.job.status, input.job);
   const subject = `${heading}: ${input.job.title}`;
   const text = [
     `${OPERATOR.legalName} (ABN ${OPERATOR.abn}, ACN ${OPERATOR.acn})`,
@@ -52,7 +59,11 @@ export function customerDeliveryCopy(input: {
   return { subject, text, sms };
 }
 
-function customerEventHeading(event: CustomerDeliveryEvent, status?: string): string {
+function customerEventHeading(
+  event: CustomerDeliveryEvent,
+  status?: string,
+  job?: Pick<Job, "quote_count" | "max_quotes">,
+): string {
   switch (event) {
     case "job_posted":
       return "Your job request is posted";
@@ -62,6 +73,11 @@ function customerEventHeading(event: CustomerDeliveryEvent, status?: string): st
       return "You accepted a quote and connected with the provider";
     case "status_updated":
       return `Job status updated to ${status || "the next step"}`;
+    case "quote_limit_reached": {
+      const quoteCount = job?.quote_count ?? job?.max_quotes ?? 3;
+      const maxQuotes = job?.max_quotes ?? quoteCount;
+      return quoteLimitReachedNotice(quoteCount, maxQuotes);
+    }
     default: {
       const exhaustive: never = event;
       return exhaustive;

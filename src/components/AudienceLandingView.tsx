@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import { LeadCostComparisonNote } from "@/components/LeadCostComparisonNote";
 import { ShareUberTradies } from "@/components/ShareUberTradies";
 import { T } from "@/components/T";
 import { AUDIENCE_LANDINGS, type AudienceLanding } from "@/lib/audience-landings";
@@ -32,6 +33,9 @@ export function AudienceLandingView({ landing, jsonLd }: { landing: AudienceLand
       <p className="muted mt-3 leading-7">
         <T k={landing.registerHintKey} />
       </p>
+      {landing.path === "/register-your-business" ? (
+        <LeadCostComparisonNote className="card p-6 mt-6" />
+      ) : null}
       <section className="card p-6 mt-8">
         <h2 className="text-2xl">
           <T k="audienceOverviewTitle" />

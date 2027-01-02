@@ -6,7 +6,8 @@ import { FreeLeadBadge, SampleBadge, StatusBadge, VerificationBadge } from "@/co
 import { useI18n } from "@/components/I18nProvider";
 import { LeadDeliveryFields } from "@/components/LeadDeliveryFields";
 import type { LeadDeliveryChannel } from "@/lib/lead-delivery";
-import { isActiveRegion, tradeName } from "@/lib/constants";
+import { URGENCY, isActiveRegion, tradeName } from "@/lib/constants";
+import { jobCanBeClosed, jobCanBeEdited } from "@/lib/job-owner";
 import { buildingContractForJob } from "@/lib/building-contracts";
 import { FINANCE_REFERRAL_NOTICE, INSURANCE_REFERRAL_NOTICE, REFERRAL_COMMISSION_NOTICE } from "@/lib/referrals";
 import { jobNeedsHbcf } from "@/lib/credentials";
@@ -16,6 +17,7 @@ import { customerFirstName } from "@/lib/customer-name";
 import { formatQuoteDate, QUOTE_INCLUDE_LABELS, quoteIncludeFromJob } from "@/lib/quote-include";
 import type { Job, JobDocument, Message, Quote, Review, TradieProfile } from "@/lib/types";
 import type { JobReviewState } from "@/lib/review-types";
+import { GetMoreQuotesButton } from "@/components/GetMoreQuotesButton";
 import { JobPhotoGalleryPrivate } from "@/components/JobPhotoGalleryPrivate";
 import { trackMarketplaceEvent } from "@/lib/analytics";
 
@@ -47,12 +49,16 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
   const [leadUnlocked, setLeadUnlocked] = useState(false);
   const [contactUnlocked, setContactUnlocked] = useState(false);
   const [quoteLimitCopy, setQuoteLimitCopy] = useState("");
+  const [customerQuoteLimitCopy, setCustomerQuoteLimitCopy] = useState("");
+  const [canRequestMoreQuotes, setCanRequestMoreQuotes] = useState(false);
   const [deliveryChannel, setDeliveryChannel] = useState<LeadDeliveryChannel>("email");
   const [deliveryPhone, setDeliveryPhone] = useState("");
   const [saveDeliveryDefault, setSaveDeliveryDefault] = useState(true);
+  const [confirmClose, setConfirmClose] = useState(false);
+  const [editing, setEditing] = useState(false);
 
   const load = useCallback(async () => {
-    const meRes = await fetch("/api/auth/me");
+    const meRes = await fetch("/api/auth/me", { cache: "no-store" });
     const meData = await meRes.json();
     if (!meData.user && !meData.operator) {
       setError(t("formSignIn"));
@@ -60,7 +66,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
     }
     setMe(meData.user);
     setOperator(Boolean(meData.operator));
-    const res = await fetch(`/api/jobs/${jobId}`);
+    const res = await fetch(`/api/jobs/${jobId}`, { cache: "no-store" });
     const data = await res.json();
     if (!res.ok) {
       setError(data.error || "Could not load job");
@@ -81,6 +87,8 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
     setLeadUnlocked(Boolean(data.leadUnlocked));
     setContactUnlocked(Boolean(data.contactUnlocked));
     setQuoteLimitCopy(typeof data.quoteLimitCopy === "string" ? data.quoteLimitCopy : "");
+    setCustomerQuoteLimitCopy(typeof data.customerQuoteLimitCopy === "string" ? data.customerQuoteLimitCopy : "");
+    setCanRequestMoreQuotes(Boolean(data.canRequestMoreQuotes));
     const savedChannel =
       data.profile?.lead_delivery_channel === "sms" || data.profile?.lead_delivery_channel === "both"
         ? data.profile.lead_delivery_channel
@@ -180,6 +188,54 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
     if (!res.ok) setError(data.error || "Could not update status");
     else {
       if (status === "Completed") trackMarketplaceEvent("job_completed");
+      await load();
+    }
+  }
+
+  async function closeJob() {
+    const res = await fetch(`/api/jobs/${jobId}`, {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ action: "close" }),
+    });
+    const data = await res.json();
+    if (!res.ok) setError(data.error || "Could not close this job");
+    else {
+      setConfirmClose(false);
+      setEditing(false);
+      setCanRequestMoreQuotes(false);
+      setJob((current) =>
+        current
+          ? { ...current, ...(data.job ?? {}), status: data.job?.status ?? "Cancelled" }
+          : current,
+      );
+      setNotice("This job is closed. Providers will no longer see it as an open lead.");
+      await load();
+      setJob((current) => (current ? { ...current, status: "Cancelled" } : current));
+      setCanRequestMoreQuotes(false);
+    }
+  }
+
+  async function saveEdit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const res = await fetch(`/api/jobs/${jobId}`, {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        action: "edit",
+        title: form.get("title"),
+        description: form.get("description"),
+        budgetMin: form.get("budgetMin"),
+        budgetMax: form.get("budgetMax"),
+        urgency: form.get("urgency"),
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) setError(data.error || "Could not save this job");
+    else {
+      setEditing(false);
+      setNotice("Job details updated.");
       await load();
     }
   }
@@ -324,6 +380,71 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           </p>
         ) : null}
         <h1 className="text-4xl mt-3">{job.title}</h1>
+        {isCustomer && (jobCanBeClosed(job.status) || jobCanBeEdited(job.status, quotes.length)) ? (
+          <div className="mt-4 flex flex-wrap gap-2">
+            {jobCanBeEdited(job.status, quotes.length) ? (
+              <button className="btn btn-ghost" type="button" disabled={busy} onClick={() => setEditing((current) => !current)}>
+                {editing ? "Cancel edit" : "Edit job"}
+              </button>
+            ) : null}
+            {jobCanBeClosed(job.status) && !confirmClose ? (
+              <button className="btn btn-ghost" type="button" disabled={busy} onClick={() => setConfirmClose(true)}>
+                Close job
+              </button>
+            ) : null}
+          </div>
+        ) : null}
+        {isCustomer && confirmClose && jobCanBeClosed(job.status) ? (
+          <div className="notice mt-4">
+            <p>Close this job? Providers will stop seeing it as an open lead.</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button className="btn btn-primary" type="button" disabled={busy} onClick={() => void runOnce(() => closeJob())}>
+                Confirm close
+              </button>
+              <button className="btn btn-ghost" type="button" disabled={busy} onClick={() => setConfirmClose(false)}>
+                Keep job open
+              </button>
+            </div>
+          </div>
+        ) : null}
+        {isCustomer && editing && jobCanBeEdited(job.status, quotes.length) ? (
+          <form className="mt-4 grid gap-3" onSubmit={(event) => void runOnce(() => saveEdit(event))}>
+            <label className="field">
+              <span>Title</span>
+              <input className="input" name="title" defaultValue={job.title} required maxLength={120} />
+            </label>
+            <label className="field">
+              <span>Description</span>
+              <textarea className="input" name="description" defaultValue={job.description} required minLength={20} rows={5} />
+            </label>
+            <label className="field">
+              <span>Timing</span>
+              <select className="input" name="urgency" defaultValue={job.urgency}>
+                {URGENCY.map((item) => (
+                  <option key={item.value} value={item.value}>
+                    {item.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className="field">
+                <span>Budget min ({currency})</span>
+                <input className="input" name="budgetMin" type="number" min={0} defaultValue={job.budget_min ?? ""} />
+              </label>
+              <label className="field">
+                <span>Budget max ({currency})</span>
+                <input className="input" name="budgetMax" type="number" min={0} defaultValue={job.budget_max ?? ""} />
+              </label>
+            </div>
+            <button className="btn btn-primary" type="submit" disabled={busy}>
+              Save changes
+            </button>
+          </form>
+        ) : null}
+        {job.status === "Cancelled" ? (
+          <p className="notice mt-4">This job is closed. It is no longer listed for providers.</p>
+        ) : null}
         <dl className="mt-4 grid gap-2 text-sm">
           <div>
             <dt className="font-semibold">{t("jobDetailNeed")}</dt>
@@ -390,7 +511,42 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           Chat, quotes, the Fair Trading home building contract, invoices, and stage payments are all done on this job
           page.
         </p>
-        {quoteLimitCopy ? <p className="notice mt-4">{quoteLimitCopy}</p> : null}
+        {isCustomer && customerQuoteLimitCopy ? <p className="notice mt-4">{customerQuoteLimitCopy}</p> : null}
+        {isCustomer && canRequestMoreQuotes ? (
+          <div className="mt-4">
+            <GetMoreQuotesButton
+              jobId={job.id}
+              onUpdated={(payload) => {
+                setNotice("This job can receive more quotes.");
+                if (payload.customerQuoteLimitCopy) setCustomerQuoteLimitCopy(payload.customerQuoteLimitCopy);
+                setJob((current) =>
+                  current && payload.job
+                    ? {
+                        ...current,
+                        max_quotes: payload.job.max_quotes ?? current.max_quotes,
+                        allow_more_quotes: payload.job.allow_more_quotes ?? current.allow_more_quotes,
+                      }
+                    : current,
+                );
+                setCanRequestMoreQuotes(false);
+                void load().then(() => {
+                  if (payload.customerQuoteLimitCopy) setCustomerQuoteLimitCopy(payload.customerQuoteLimitCopy);
+                  setJob((current) =>
+                    current && payload.job
+                      ? {
+                          ...current,
+                          max_quotes: payload.job.max_quotes ?? current.max_quotes,
+                          allow_more_quotes: payload.job.allow_more_quotes ?? current.allow_more_quotes,
+                        }
+                      : current,
+                  );
+                  setCanRequestMoreQuotes(false);
+                });
+              }}
+            />
+          </div>
+        ) : null}
+        {!isCustomer && quoteLimitCopy ? <p className="notice mt-4">{quoteLimitCopy}</p> : null}
         {isCustomer || isTradie ? (
           <div className="mt-4 text-sm leading-6">
             {isTradie ? (
