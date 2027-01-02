@@ -21,12 +21,35 @@ export function clientIp(request: Request): string {
   return forwarded || realIp || "local";
 }
 
+async function readBodyBytes(request: Request): Promise<Uint8Array> {
+  const declared = Number(request.headers.get("content-length") ?? "");
+  if (Number.isFinite(declared) && declared > MAX_JSON_BYTES) throw new BodyTooLargeError();
+  const reader = request.body?.getReader();
+  if (!reader) return new Uint8Array();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > MAX_JSON_BYTES) {
+      await reader.cancel();
+      throw new BodyTooLargeError();
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return bytes;
+}
+
 export async function readJson(request: Request): Promise<Record<string, unknown> | null> {
   try {
-    const declared = Number(request.headers.get("content-length") ?? "");
-    if (Number.isFinite(declared) && declared > MAX_JSON_BYTES) throw new BodyTooLargeError();
-    const raw = await request.text();
-    if (raw.length > MAX_JSON_BYTES) throw new BodyTooLargeError();
+    const raw = new TextDecoder().decode(await readBodyBytes(request));
     const body = JSON.parse(raw) as unknown;
     if (!body || typeof body !== "object" || Array.isArray(body)) return null;
     return body as Record<string, unknown>;

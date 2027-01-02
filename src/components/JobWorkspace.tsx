@@ -605,7 +605,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
               Mark in progress
             </button>
           ) : null}
-          {job.status === "In Progress" && isTradie && profile && quotes.some((quote) => quote.id === job.booked_quote_id && quote.tradie_id === profile.id) && !job.completion_requested_at && !job.completion_disputed_at ? (
+          {job.status === "In Progress" && isTradie && profile && quotes.some((quote) => quote.id === job.booked_quote_id && quote.tradie_id === profile.id) && (!job.completion_requested_at || job.completion_disputed_at) ? (
             <button className="btn btn-forest" type="button" disabled={busy} onClick={() => void runOnce(() => updateCompletion("request_completion"))}>
               Ask customer to confirm completion
             </button>
@@ -622,6 +622,9 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           ) : null}
           {job.status === "In Progress" && job.completion_requested_at && !job.completion_disputed_at ? (
             <p className="muted text-sm">Waiting for the customer to confirm completion. If there is no dispute, the job can complete after 7 days.</p>
+          ) : null}
+          {job.status === "In Progress" && job.completion_disputed_at ? (
+            <p className="muted text-sm">The customer disputed completion. The provider can ask again after the work is finished.</p>
           ) : null}
         </div>
         {accepted ? (

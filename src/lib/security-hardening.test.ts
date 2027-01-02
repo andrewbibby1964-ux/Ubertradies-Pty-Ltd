@@ -49,6 +49,8 @@ describe("Completion and reviews", () => {
     assert.match(jobApi, /alreadyRequested/);
     assert.match(completion, /completion_requested_at is not null/);
     assert.match(completion, /completion_disputed_at is null/);
+    assert.match(completion, /completion_disputed_at = null/);
+    assert.match(workspace, /provider can ask again/);
     assert.match(reviewsApi, /completionIsAwardable/);
     assert.match(workspace, /job.completion_requested_at && !job.completion_disputed_at/);
     assert.equal(
@@ -92,6 +94,8 @@ describe("Rate limits and request caps", () => {
     assert.match(apiSource, /MAX_JSON_BYTES = 64 \* 1024/);
     assert.match(apiSource, /BodyTooLargeError/);
     assert.match(apiSource, /content-length/);
+    assert.match(apiSource, /value.byteLength/);
+    assert.match(apiSource, /reader.cancel/);
     assert.match(secretaryApi, /secretary-user:/);
     assert.match(secretaryApi, /BLOCKED_CLIENT_FIELDS/);
     assert.match(secretaryApi, /MAX_HISTORY/);

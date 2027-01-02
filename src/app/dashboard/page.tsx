@@ -140,7 +140,7 @@ export default function DashboardPage() {
       <div className="shell py-10">
         <h1 className="text-4xl">{t("providerDashboard")}</h1>
         <p className="muted mt-2">{t("signedInAs", { name: me.name })}</p>
-        {!me.isDemo && !me.emailVerified && !me.phoneVerified ? (
+        {!me.isDemo && !me.emailVerified ? (
           <div className="notice mt-4">
             Confirm your email before quoting on a job.{" "}
             <button
@@ -219,7 +219,7 @@ export default function DashboardPage() {
     <div className="shell py-10">
       <h1 className="text-4xl">{t("customerDashboard")}</h1>
       <p className="muted mt-2">{t("signedInAs", { name: me.name })}</p>
-      {!me.isDemo && !me.emailVerified && !me.phoneVerified ? (
+      {!me.isDemo && !me.emailVerified ? (
         <div className="notice mt-4">
           Confirm your email before posting a job or sending SMS alerts.{" "}
           <button

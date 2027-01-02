@@ -14,7 +14,7 @@ export function customerIsVerified(user: {
   email_verified_at?: string | Date | null;
   phone_verified_at?: string | Date | null;
 }): boolean {
-  return Boolean(user.email_verified_at || user.phone_verified_at);
+  return Boolean(user.email_verified_at);
 }
 
 export function emailVerifyLink(token: string): string {

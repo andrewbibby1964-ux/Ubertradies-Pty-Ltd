@@ -194,10 +194,7 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
       if (await jobPartiesAreLinked(job)) {
         return jsonError("Linked accounts cannot complete this job.", 403);
       }
-      if (job.completion_disputed_at) {
-        return jsonError("The customer disputed completion. This job stays open until they confirm it.", 409);
-      }
-      const alreadyRequested = Boolean(job.completion_requested_at);
+      const alreadyRequested = Boolean(job.completion_requested_at && !job.completion_disputed_at);
       const updated = await requestJobCompletion(job, user.id);
       if (!updated) return jsonError("That status change is not allowed.");
       if (!alreadyRequested) {

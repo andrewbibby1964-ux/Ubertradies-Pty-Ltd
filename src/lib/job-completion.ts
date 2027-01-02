@@ -33,16 +33,16 @@ async function awardIfEligible(job: Job): Promise<void> {
 }
 
 export async function requestJobCompletion(job: Job, tradieUserId: string): Promise<Job | null> {
-  if (job.status !== "In Progress" || job.completion_disputed_at) return null;
-  if (job.completion_requested_at) return job;
+  if (job.status !== "In Progress") return null;
+  if (job.completion_requested_at && !job.completion_disputed_at) return job;
   return sqlOne<Job>(
     `update jobs
-     set completion_requested_at = coalesce(completion_requested_at, now()),
-         completion_requested_by = coalesce(completion_requested_by, $2),
+     set completion_requested_at = now(),
+         completion_requested_by = $2,
+         completion_disputed_at = null,
          updated_at = now()
      where id = $1
        and status = 'In Progress'
-       and completion_disputed_at is null
      returning *`,
     [job.id, tradieUserId],
   );

@@ -1,4 +1,4 @@
-import { withUser, readJson } from "@/lib/api";
+import { clientIp, rateLimit, readJson, TOO_MANY_REQUESTS, withUser } from "@/lib/api";
 import { FAIR_TRADING_CONTRACTS, buildingContractForJob, fairTradingContractForAmount } from "@/lib/building-contracts";
 import { sql } from "@/lib/db";
 import { cleanStagePayments, isJobDocumentKind, stagePaymentTotal } from "@/lib/quote-documents";
@@ -20,6 +20,13 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
   return withUser(async (user) => {
+    const ip = clientIp(request);
+    if (!(await rateLimit(`job-document:${user.id}`, 12, 10 * 60 * 1000))) {
+      return jsonError(TOO_MANY_REQUESTS, 429);
+    }
+    if (!(await rateLimit(`job-document-ip:${ip}`, 16, 10 * 60 * 1000))) {
+      return jsonError(TOO_MANY_REQUESTS, 429);
+    }
     if (user.role !== "tradie") return jsonError("Only the quoting provider can issue this form.", 403);
     const { id } = await context.params;
     const job = await getJob(id);
