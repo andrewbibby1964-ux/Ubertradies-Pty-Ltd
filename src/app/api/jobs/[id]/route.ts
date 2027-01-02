@@ -24,6 +24,7 @@ import {
 } from "@/lib/job-completion";
 import { customerFirstName } from "@/lib/customer-name";
 import { CLOSED_JOB_STATUS, jobCanBeClosed, jobCanBeEdited, parseJobOwnerEdit } from "@/lib/job-owner";
+import { redactPublicContactDetails } from "@/lib/public-jobs";
 import { jsonError, jsonOk } from "@/lib/validate";
 import type { JobStatus } from "@/lib/constants";
 
@@ -99,6 +100,9 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
       for (const quote of visibleQuotes) {
         quote.contact_email = null;
         quote.contact_phone = null;
+        quote.scope_notes = redactPublicContactDetails(quote.scope_notes || "");
+        if (quote.extra_fees_note) quote.extra_fees_note = redactPublicContactDetails(quote.extra_fees_note);
+        if (quote.licence_insurance_note) quote.licence_insurance_note = redactPublicContactDetails(quote.licence_insurance_note);
       }
     }
     const maxQuotes = job.max_quotes ?? DEFAULT_MAX_QUOTES;

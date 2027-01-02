@@ -34,6 +34,23 @@ export async function findSubmittedJob(
   return rows[0] ?? null;
 }
 
+/** Returns a matching job posted by this customer in the last 10 minutes when the client omitted a submission id. */
+export async function findRecentDuplicateJob(
+  query: QueryFn,
+  input: { customerId: string; title: string; description: string; trade: string },
+): Promise<Job | null> {
+  await query(`select id from users where id = $1 for update`, [input.customerId]);
+  const rows = await query<Job>(
+    `select * from jobs
+     where customer_id = $1 and title = $2 and description = $3 and trade_slug = $4
+       and created_at > now() - interval '10 minutes'
+     order by created_at desc
+     limit 1`,
+    [input.customerId, input.title, input.description, input.trade],
+  );
+  return rows[0] ?? null;
+}
+
 /** Locks the job, then checks that this tradie can still quote on it. Throws before any credit is spent. */
 export async function assertJobAcceptsQuote(query: QueryFn, input: { jobId: string; tradieId: string }): Promise<void> {
   const job = (

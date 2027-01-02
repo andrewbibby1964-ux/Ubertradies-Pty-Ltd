@@ -3,7 +3,7 @@ import { createSession, findUserByEmail, hashPassword, publicUser, resolveSessio
 import { sqlOne } from "@/lib/db";
 import { countryForRegion, isValidJobLocation, timezoneForRegion } from "@/lib/constants";
 import { normalizeCountry } from "@/lib/geo";
-import { handleApiError, rateLimit, readJson } from "@/lib/api";
+import { clientIp, handleApiError, rateLimit, readJson } from "@/lib/api";
 import { requirePrivacyConsent } from "@/lib/privacy-consent";
 import { persistLeadDeliveryPreference, validateLeadDeliveryChoice } from "@/lib/lead-delivery";
 import { attachReferralOnSignup } from "@/lib/invite-referrals";
@@ -16,7 +16,7 @@ import type { User } from "@/lib/types";
 
 export async function POST(request: Request) {
   try {
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+    const ip = clientIp(request);
     if (!(await rateLimit(`register:${ip}`, 12))) return jsonError("Too many attempts. Try again later.", 429);
 
     const body = await readJson(request);
@@ -26,6 +26,12 @@ export async function POST(request: Request) {
 
     const name = cleanText(body.name, 80);
     const email = cleanEmail(body.email);
+    if (email) {
+      const emailKey = createHash("sha256").update(email).digest("hex");
+      if (!(await rateLimit(`register-email:${emailKey}`, 3, 60 * 60 * 1000))) {
+        return jsonError("Too many attempts. Try again later.", 429);
+      }
+    }
     const password = typeof body.password === "string" ? body.password : "";
     const role = body.role === "tradie" ? "tradie" : body.role === "customer" ? "customer" : "";
     const phone = cleanText(body.phone, 30) || null;

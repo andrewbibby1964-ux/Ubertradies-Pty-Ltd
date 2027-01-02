@@ -35,6 +35,8 @@ describe("Unicode contact redaction", () => {
     assert.match(redactPublicContactDetails("Write to jane\u200B@example.com"), /\[contact hidden\]/);
     assert.doesNotMatch(redactPublicContactDetails("Write to jane\u200B@example.com"), /jane@example.com/);
     assert.match(redactPublicContactDetails("Ring 0412\u2007345\u2007678"), /\[contact hidden\]/);
+    assert.match(redactPublicContactDetails("Call ٠٤١٢٣٤٥٦٧٨ today"), /\[contact hidden\]/);
+    assert.doesNotMatch(redactPublicContactDetails("Call ٠٤١٢٣٤٥٦٧٨ today"), /٠٤١٢/);
     assert.match(sanitizeWorkCaption("Call 0412\u00A0345 678 after the job"), /\[contact hidden\]/);
     assert.match(redactDraftContactDetails("Call +61\u202F412\u202F345\u202F678"), /\[contact hidden\]/);
     assert.match(redactDraftText("Email jane\u00A0@example.com about the deck"), /\[contact hidden\]/);
@@ -84,6 +86,7 @@ describe("Email verification", () => {
     assert.match(verifyApi, /verify-email-user:/);
     assert.match(verifyPage, /location.hash/);
     assert.match(jobsApi, /requireVerifiedEmail/);
+    assert.match(jobsApi, /findRecentDuplicateJob/);
     assert.match(quotesApi, /requireVerifiedEmail/);
     assert.match(dashboard, /Confirm your email before posting a job/);
   });

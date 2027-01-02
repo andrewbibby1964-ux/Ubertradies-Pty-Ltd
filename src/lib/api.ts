@@ -16,9 +16,10 @@ export class BodyTooLargeError extends Error {
 }
 
 export function clientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  const vercel = request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim();
   const realIp = request.headers.get("x-real-ip")?.trim();
-  return forwarded || realIp || "local";
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  return vercel || realIp || forwarded || "local";
 }
 
 async function readBodyBytes(request: Request): Promise<Uint8Array> {

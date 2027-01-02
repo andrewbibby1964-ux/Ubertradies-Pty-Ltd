@@ -5,6 +5,8 @@ import { T } from "@/components/T";
 import { getCurrentUser } from "@/lib/auth";
 import { pageMetadata } from "@/lib/seo";
 import { moneyForRegion } from "@/lib/format";
+import { hasLeadUnlock, hasPaidCreditPack } from "@/lib/credit-ledger";
+import { redactPublicContactDetails } from "@/lib/public-jobs";
 import { canAccessJob, getJob, getTradieByUserId, listQuotesForJob } from "@/lib/queries";
 import { formatQuoteDate } from "@/lib/quote-include";
 import { isUuid } from "@/lib/validate";
@@ -39,6 +41,24 @@ export default async function QuoteFormPage({
   const quote = (await listQuotesForJob(job.id)).find((item) => item.id === quoteId);
   if (!quote) notFound();
   if (user.role === "tradie" && profile && quote.tradie_id !== profile.id && job.customer_id !== user.id) notFound();
+  const contactVisible = Boolean(
+    user.is_demo ||
+      (user.role === "tradie" && profile?.id === quote.tradie_id) ||
+      job.booked_quote_id === quote.id ||
+      (await hasPaidCreditPack(user.id)) ||
+      (await hasLeadUnlock(job.id, user.id)),
+  );
+  const scopeNotes = contactVisible ? quote.scope_notes : redactPublicContactDetails(quote.scope_notes || "");
+  const extraFeesNote = quote.extra_fees_note
+    ? contactVisible
+      ? quote.extra_fees_note
+      : redactPublicContactDetails(quote.extra_fees_note)
+    : "";
+  const licenceNote = quote.licence_insurance_note
+    ? contactVisible
+      ? quote.licence_insurance_note
+      : redactPublicContactDetails(quote.licence_insurance_note)
+    : "";
 
   return (
     <div className="shell py-10 max-w-3xl">
@@ -72,10 +92,10 @@ export default async function QuoteFormPage({
         {quote.extra_fees != null && quote.extra_fees !== "" ? (
           <p>
             Extra fees: {moneyForRegion(quote.extra_fees, job.region)}
-            {quote.extra_fees_note ? ` · ${quote.extra_fees_note}` : ""}
+            {extraFeesNote ? ` · ${extraFeesNote}` : ""}
           </p>
         ) : null}
-        {quote.licence_insurance_note ? <p>{quote.licence_insurance_note}</p> : null}
+        {licenceNote ? <p>{licenceNote}</p> : null}
         {quote.form_mode === "own" && quote.own_form_url ? (
           <p>
             <a href={quote.own_form_url} rel="noreferrer" target="_blank">
@@ -83,7 +103,7 @@ export default async function QuoteFormPage({
             </a>
           </p>
         ) : null}
-        <p className="leading-7">{quote.scope_notes}</p>
+        <p className="leading-7">{scopeNotes}</p>
         <ul className="grid gap-1">
           {(quote.line_items || []).map((item) => (
             <li key={item.label} className="flex justify-between gap-3">

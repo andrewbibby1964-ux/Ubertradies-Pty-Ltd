@@ -15,5 +15,6 @@ describe("Website addresses", () => {
 describe("Unicode normalisation", () => {
   it("maps compatibility characters and unusual spaces before later checks", () => {
     assert.equal(normalizeForMatch("ＡＢＣ\u00A0def"), "ABC def");
+    assert.equal(normalizeForMatch("٠٤١٢"), "0412");
   });
 });
