@@ -76,6 +76,12 @@ describe("Full-site dictionaries", () => {
       assert.notEqual(dictionary.homeValueRegister, en.homeValueRegister);
       assert.notEqual(dictionary.findTradieTitle, en.findTradieTitle);
       assert.notEqual(dictionary.internationalTitle, en.internationalTitle);
+      assert.notEqual(dictionary.navPricing, en.navPricing);
+      assert.notEqual(dictionary.homeCheckProviderTitle, en.homeCheckProviderTitle);
+      assert.notEqual(dictionary.homePostJobsFree, en.homePostJobsFree);
+      assert.notEqual(dictionary.homeEmptyListings, en.homeEmptyListings);
+      assert.notEqual(dictionary.listenPage, en.listenPage);
+      assert.notEqual(dictionary.postJobNeedsAccount, en.postJobNeedsAccount);
     }
   });
 
@@ -84,6 +90,16 @@ describe("Full-site dictionaries", () => {
       en.easyHeroTitle,
       "Find a Tradie. Get the Job Done.",
     );
+  });
+
+  it("keeps translated homepage taglines to the same two sentences", () => {
+    assert.equal(getDictionary("es").easyHeroTitle, "Encuentra un profesional. Termina el trabajo.");
+    assert.equal(getDictionary("ar").easyHeroTitle, "اعثر على حرفي. أنجز العمل.");
+    for (const locale of LOCALES) {
+      if (locale.code === "en") continue;
+      const title = getDictionary(locale.code).easyHeroTitle;
+      assert.doesNotMatch(title, /Find more work|más trabajo|plus de travail|mehr Arbeit|more work/i, locale.code);
+    }
   });
 
   it("translates leftover homepage and listing buttons in every language", () => {

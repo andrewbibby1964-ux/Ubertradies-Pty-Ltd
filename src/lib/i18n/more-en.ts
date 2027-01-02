@@ -777,7 +777,7 @@ export const moreEn = {
   tradieSignInTitle: "Tradie sign in",
   tradieSignInLead: "Sign in as a tradie to view open job leads and quote the work you choose.",
   tradieJobsGateTitle: "Open job leads",
-  tradieJobsGateLead: "Sign in or register as a tradie to view open job leads. Customers post jobs from the front page.",
+  tradieJobsGateLead: "Sign in or register as a tradie to view open job leads. Customers can post a job from Post a job.",
   demoDashboardNotice: "Demo only. These example jobs are not live customer requests and never appear on the public marketplace.",
   demoCustomerTitle: "Customer demo",
   demoCustomerLead:

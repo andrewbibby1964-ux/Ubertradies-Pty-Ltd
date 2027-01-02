@@ -37,6 +37,8 @@ function RegisterForm() {
   const [phone, setPhone] = useState("");
   const [draftSuburb, setDraftSuburb] = useState("");
   const referralCode = params.get("ref") || "";
+  const nextPath = params.get("next") || "";
+  const publishingJob = nextPath.startsWith("/jobs/new") || nextPath.startsWith("/post-job");
 
   useEffect(() => {
     const raw = sessionStorage.getItem("ut_provider_draft");
@@ -124,6 +126,7 @@ function RegisterForm() {
   return (
     <div className="shell py-3 sm:py-10 max-w-4xl">
       <h1 className="text-3xl sm:text-4xl">{t("joinTitle")}</h1>
+      {publishingJob ? <p className="notice mt-3">{t("registerToPublishJob")}</p> : null}
       <p className="muted mt-1 hidden sm:mt-2 sm:block text-sm sm:text-base">{t("joinLead")}</p>
       <p className="muted mt-2 text-sm leading-6">{t("registerEssentialsLead")}</p>
       {role !== "customer" ? <LeadCostComparisonNote className="mt-3" /> : null}

@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useI18n } from "@/components/I18nProvider";
 
 const KEY_PATHS = ["/", "/how-it-works", "/pricing", "/safety", "/secretary"];
 
@@ -17,6 +18,7 @@ function pickVoice(): SpeechSynthesisVoice | null {
 
 export function ListenButton() {
   const pathname = usePathname();
+  const { t, locale } = useI18n();
   const [supported, setSupported] = useState(false);
   const [speaking, setSpeaking] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -40,8 +42,12 @@ export function ListenButton() {
     if (!text) return;
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "en-AU";
-    const voice = pickVoice();
+    utterance.lang = locale === "en" ? "en-AU" : locale;
+    const voices = window.speechSynthesis.getVoices();
+    const voice =
+      locale === "en"
+        ? pickVoice()
+        : voices.find((item) => item.lang.toLowerCase().startsWith(locale.toLowerCase())) ?? null;
     if (voice) utterance.voice = voice;
     utterance.onend = () => {
       setSpeaking(false);
@@ -73,12 +79,12 @@ export function ListenButton() {
   }
 
   return (
-    <div className="listen-bar" role="region" aria-label="Read this page aloud">
+    <div className="listen-bar" role="region" aria-label={t("listenPageRegion")}>
       <button type="button" className="btn btn-primary tap-target" onClick={pauseOrResume} aria-pressed={speaking && !paused}>
-        {speaking && !paused ? "Pause" : paused ? "Resume" : "Listen"}
+        {speaking && !paused ? t("pauseListen") : paused ? t("resumeListen") : t("listenPage")}
       </button>
       <button type="button" className="btn btn-ghost tap-target" onClick={stop} disabled={!speaking && !paused}>
-        Stop
+        {t("stopListen")}
       </button>
     </div>
   );
