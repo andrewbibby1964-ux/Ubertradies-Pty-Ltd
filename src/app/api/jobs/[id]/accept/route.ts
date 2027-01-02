@@ -1,4 +1,4 @@
-import { withRole, readJson } from "@/lib/api";
+import { clientIp, rateLimit, readJson, TOO_MANY_REQUESTS, withRole } from "@/lib/api";
 import { loadCustomerContact, notifyCustomer } from "@/lib/customer-delivery";
 import { withTransaction } from "@/lib/db";
 import { getJob } from "@/lib/queries";
@@ -9,6 +9,13 @@ import { jsonError, jsonOk } from "@/lib/validate";
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
   return withRole(["customer"], async (user) => {
+    const ip = clientIp(request);
+    if (!(await rateLimit(`quote-accept:${user.id}`, 12, 10 * 60 * 1000))) {
+      return jsonError(TOO_MANY_REQUESTS, 429);
+    }
+    if (!(await rateLimit(`quote-accept-ip:${ip}`, 16, 10 * 60 * 1000))) {
+      return jsonError(TOO_MANY_REQUESTS, 429);
+    }
     const { id } = await context.params;
     const job = await getJob(id);
     if (!job) return jsonError("Job not found", 404);

@@ -1,4 +1,4 @@
-import { withRole, withUser, readJson, rateLimit } from "@/lib/api";
+import { clientIp, requireVerifiedEmail, withRole, withUser, readJson, rateLimit, TOO_MANY_REQUESTS } from "@/lib/api";
 import {
   countryForRegion,
   currencyForRegion,
@@ -114,10 +114,12 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   return withRole(["customer"], async (user) => {
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+    const ip = clientIp(request);
     if (!(await rateLimit(`job-post-try:${user.id}`, 30, 10 * 60 * 1000))) {
-      return jsonError("Too many job posts. Try again later.", 429);
+      return jsonError(TOO_MANY_REQUESTS, 429);
     }
+    const unverified = requireVerifiedEmail(user);
+    if (unverified && !user.is_demo) return unverified;
     const body = await readJson(request);
     if (!body) return jsonError("Invalid request");
     const submissionId =
@@ -127,16 +129,16 @@ export async function POST(request: Request) {
     // Trying again for a job that was already saved does not count as another post.
     if (!(await findSubmittedJob(sql, { customerId: user.id, submissionId }))) {
       if (!(await rateLimit(`job-post:${user.id}`, 8, 10 * 60 * 1000))) {
-        return jsonError("Too many job posts. Try again later.", 429);
+        return jsonError(TOO_MANY_REQUESTS, 429);
       }
       if (!(await rateLimit(`job-post-ip:${ip}`, 12, 10 * 60 * 1000))) {
-        return jsonError("Too many job posts. Try again later.", 429);
+        return jsonError(TOO_MANY_REQUESTS, 429);
       }
       if (!(await rateLimit(`job-post-day:${user.id}`, 8, 24 * 60 * 60 * 1000))) {
-        return jsonError("Too many job posts. Try again later.", 429);
+        return jsonError(TOO_MANY_REQUESTS, 429);
       }
       if (!(await rateLimit(`job-post-ip-day:${ip}`, 16, 24 * 60 * 60 * 1000))) {
-        return jsonError("Too many job posts. Try again later.", 429);
+        return jsonError(TOO_MANY_REQUESTS, 429);
       }
     }
     const consent = requirePrivacyConsent(body);

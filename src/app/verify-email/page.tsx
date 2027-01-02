@@ -4,14 +4,27 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 
+function readToken(searchToken: string): string {
+  if (typeof window !== "undefined") {
+    const hash = window.location.hash.startsWith("#") ? window.location.hash.slice(1) : window.location.hash;
+    const fromHash = new URLSearchParams(hash).get("token");
+    if (fromHash) return fromHash;
+  }
+  return searchToken;
+}
+
 function VerifyEmailInner() {
   const params = useSearchParams();
-  const token = params.get("token") ?? "";
-  const [message, setMessage] = useState(token ? "Confirming your email…" : "Open the confirmation link from your email.");
+  const searchToken = params.get("token") ?? "";
+  const [message, setMessage] = useState("Confirming your email…");
   const [ok, setOk] = useState(false);
 
   useEffect(() => {
-    if (!token) return;
+    const token = readToken(searchToken);
+    if (!token) {
+      setMessage("Open the confirmation link from your email.");
+      return;
+    }
     let cancelled = false;
     async function confirm() {
       const res = await fetch("/api/auth/verify-email", {
@@ -32,7 +45,7 @@ function VerifyEmailInner() {
     return () => {
       cancelled = true;
     };
-  }, [token]);
+  }, [searchToken]);
 
   return (
     <div className="shell py-10">

@@ -1,4 +1,4 @@
-import { withRole, readJson } from "@/lib/api";
+import { rateLimit, readJson, TOO_MANY_REQUESTS, withRole } from "@/lib/api";
 import { isActiveRegion, isTradeSlug } from "@/lib/constants";
 import { sql, sqlOne } from "@/lib/db";
 import { getTradieByUserId } from "@/lib/queries";
@@ -8,6 +8,9 @@ import { cleanBusinessName, cleanText, jsonError, jsonOk } from "@/lib/validate"
 
 export async function POST(request: Request) {
   return withRole(["tradie"], async (user) => {
+    if (!(await rateLimit(`tradie-setup:${user.id}`, 20, 10 * 60 * 1000))) {
+      return jsonError(TOO_MANY_REQUESTS, 429);
+    }
     const body = await readJson(request);
     if (!body) return jsonError("Invalid request");
     const businessName = cleanBusinessName(body.businessName, 80);

@@ -25,6 +25,9 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     if (!completionIsAwardable(job) || !job.booked_quote_id) {
       return jsonError("Reviews are available after the customer confirms the job is completed.");
     }
+    if (job.customer_id !== user.id && user.role !== "tradie") {
+      return jsonError("You cannot review this job", 403);
+    }
     if (await jobPartiesAreLinked(job)) {
       return jsonError("Linked accounts cannot leave a public review.", 403);
     }

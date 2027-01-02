@@ -1,4 +1,4 @@
-import { withRole, readJson } from "@/lib/api";
+import { rateLimit, readJson, TOO_MANY_REQUESTS, withRole } from "@/lib/api";
 import { sqlOne } from "@/lib/db";
 import { isNotApplicable, NOT_APPLICABLE } from "@/lib/credentials";
 import { getClientProfile } from "@/lib/queries";
@@ -13,6 +13,9 @@ export async function GET() {
 
 export async function PUT(request: Request) {
   return withRole(["customer"], async (user) => {
+    if (!(await rateLimit(`customer-profile:${user.id}`, 20, 10 * 60 * 1000))) {
+      return jsonError(TOO_MANY_REQUESTS, 429);
+    }
     const body = await readJson(request);
     if (!body) return jsonError("Invalid request");
     const bio = cleanMultiline(body.bio, 4000);

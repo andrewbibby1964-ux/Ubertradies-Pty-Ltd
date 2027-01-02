@@ -1,13 +1,13 @@
-import { handleApiError, rateLimit, readJson } from "@/lib/api";
-import { sql } from "@/lib/db";
+import { clientIp, handleApiError, rateLimit, readJson, TOO_MANY_REQUESTS } from "@/lib/api";
+import { sql, sqlOne } from "@/lib/db";
 import { isReferralKind, isReferralSide } from "@/lib/referrals";
 import { cleanEmail, cleanMultiline, cleanText, isUuid, jsonError, jsonOk } from "@/lib/validate";
 
 export async function POST(request: Request) {
   try {
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+    const ip = clientIp(request);
     if (!(await rateLimit(`referrals:${ip}`, 8))) {
-      return jsonError("Too many insurance or finance requests. Try again later.", 429);
+      return jsonError(TOO_MANY_REQUESTS, 429);
     }
     const body = await readJson(request);
     if (!body) return jsonError("Invalid request");
@@ -21,6 +21,23 @@ export async function POST(request: Request) {
     if (name.length < 2) return jsonError("Enter your name.");
     if (!email && phone.length < 6) return jsonError("Enter an email address or a phone number.");
     if (message.length < 3) return jsonError("Enter a short message about the insurance or finance you need.");
+    const duplicate = await sqlOne<{ id: string }>(
+      `select id from referral_requests
+       where kind = $1 and coalesce(email, '') = $2 and coalesce(phone, '') = $3 and message = $4
+         and created_at > now() - interval '10 minutes'
+       limit 1`,
+      [body.kind, email || "", phone || "", message],
+    );
+    if (duplicate) {
+      return jsonOk({
+        ok: true,
+        duplicate: true,
+        notice:
+          body.kind === "finance"
+            ? "Ubertradies recorded your finance request. You can also open a registered finance broker or lender on the site."
+            : "Ubertradies recorded your insurance request. You can also open a registered insurance broker or insurer on the site.",
+      });
+    }
     await sql(
       `insert into referral_requests (kind, side, name, email, phone, message, job_id)
        values ($1,$2,$3,$4,$5,$6,$7)`,

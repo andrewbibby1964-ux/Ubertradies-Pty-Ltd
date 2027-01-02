@@ -1,3 +1,4 @@
+import { normalizeForMatch } from "./text-normalize";
 import type { Job } from "./types";
 
 export type PublicJob = {
@@ -23,11 +24,12 @@ export type PublicJob = {
   max_quotes?: number;
 };
 
-const EMAIL_PATTERN = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi;
+const EMAIL_PATTERN = /\b[A-Z0-9._%+-]+\s*@\s*[A-Z0-9.-]+\.[A-Z]{2,}\b/gi;
 const PHONE_PATTERN = /(?:\+?\d[\d\s().-]{7,}\d)/g;
 
 export function redactPublicContactDetails(value: string): string {
-  return value.replace(EMAIL_PATTERN, "[contact hidden]").replace(PHONE_PATTERN, "[contact hidden]");
+  const normalized = normalizeForMatch(value);
+  return normalized.replace(EMAIL_PATTERN, "[contact hidden]").replace(PHONE_PATTERN, "[contact hidden]");
 }
 
 export function toPublicJob(job: Job): PublicJob {

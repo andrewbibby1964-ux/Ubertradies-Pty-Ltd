@@ -1,4 +1,4 @@
-import { withRole, readJson } from "@/lib/api";
+import { clientIp, rateLimit, readJson, requireVerifiedEmail, TOO_MANY_REQUESTS, withRole } from "@/lib/api";
 import { hasBusinessAdvertising, hasLeadCreditPack, InsufficientCreditsError, recordLeadUnlock, spendCredits } from "@/lib/credit-ledger";
 import { canReceivePriorityLead } from "@/lib/credits";
 import { DEFAULT_MAX_QUOTES } from "@/lib/contact";
@@ -22,6 +22,15 @@ import { cleanMultiline, cleanText, cleanWebsite, jsonError, jsonOk, optionalNum
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
   return withRole(["tradie"], async (user) => {
+    const ip = clientIp(request);
+    if (!(await rateLimit(`quote-submit:${user.id}`, 8, 10 * 60 * 1000))) {
+      return jsonError(TOO_MANY_REQUESTS, 429);
+    }
+    if (!(await rateLimit(`quote-submit-ip:${ip}`, 12, 10 * 60 * 1000))) {
+      return jsonError(TOO_MANY_REQUESTS, 429);
+    }
+    const unverified = requireVerifiedEmail(user);
+    if (unverified) return unverified;
     const { id } = await context.params;
     const job = await getJob(id);
     if (!job) return jsonError("Job not found", 404);

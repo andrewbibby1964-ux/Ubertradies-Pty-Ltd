@@ -5,12 +5,33 @@ import { isOperator } from "./operator";
 import type { User } from "./types";
 import { jsonError } from "./validate";
 
+export const MAX_JSON_BYTES = 64 * 1024;
+export const TOO_MANY_REQUESTS = "Too many requests. Please wait a few minutes and try again.";
+
+export class BodyTooLargeError extends Error {
+  status = 413;
+  constructor() {
+    super("That request is too large.");
+  }
+}
+
+export function clientIp(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  const realIp = request.headers.get("x-real-ip")?.trim();
+  return forwarded || realIp || "local";
+}
+
 export async function readJson(request: Request): Promise<Record<string, unknown> | null> {
   try {
-    const body = (await request.json()) as unknown;
+    const declared = Number(request.headers.get("content-length") ?? "");
+    if (Number.isFinite(declared) && declared > MAX_JSON_BYTES) throw new BodyTooLargeError();
+    const raw = await request.text();
+    if (raw.length > MAX_JSON_BYTES) throw new BodyTooLargeError();
+    const body = JSON.parse(raw) as unknown;
     if (!body || typeof body !== "object" || Array.isArray(body)) return null;
     return body as Record<string, unknown>;
-  } catch {
+  } catch (error) {
+    if (error instanceof BodyTooLargeError) throw error;
     return null;
   }
 }
@@ -57,6 +78,9 @@ export function handleApiError(error: unknown): Response {
   if (error instanceof AuthError) {
     return jsonError(error.message, error.status);
   }
+  if (error instanceof BodyTooLargeError) {
+    return jsonError(error.message, error.status);
+  }
   console.error(error);
   return jsonError("Something went wrong", 500);
 }
@@ -73,4 +97,21 @@ export async function rateLimit(key: string, limit = 20, windowMs = 10 * 60 * 10
     [key, resetAt],
   );
   return (row?.count ?? limit + 1) <= limit;
+}
+
+export async function rateLimitRequest(
+  request: Request,
+  keys: { key: string; limit: number; windowMs?: number }[],
+): Promise<Response | null> {
+  for (const entry of keys) {
+    if (!(await rateLimit(entry.key, entry.limit, entry.windowMs))) {
+      return jsonError(TOO_MANY_REQUESTS, 429);
+    }
+  }
+  return null;
+}
+
+export function requireVerifiedEmail(user: User): Response | null {
+  if (user.is_demo || user.email_verified_at) return null;
+  return jsonError("Confirm your email before using this action. Open the dashboard to resend the confirmation link.", 403);
 }

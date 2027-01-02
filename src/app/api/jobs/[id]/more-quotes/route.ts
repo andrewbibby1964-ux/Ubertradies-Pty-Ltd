@@ -1,4 +1,4 @@
-import { withUser } from "@/lib/api";
+import { clientIp, rateLimit, TOO_MANY_REQUESTS, withUser } from "@/lib/api";
 import { customerQuoteLimitCopy, DEFAULT_MAX_QUOTES, quotePlacesRemaining } from "@/lib/contact";
 import { getJob } from "@/lib/queries";
 import { raiseJobQuoteLimit } from "@/lib/quote-limit";
@@ -6,6 +6,13 @@ import { jsonError, jsonOk } from "@/lib/validate";
 
 export async function POST(_request: Request, context: { params: Promise<{ id: string }> }) {
   return withUser(async (user) => {
+    const ip = clientIp(_request);
+    if (!(await rateLimit(`more-quotes:${user.id}`, 8, 10 * 60 * 1000))) {
+      return jsonError(TOO_MANY_REQUESTS, 429);
+    }
+    if (!(await rateLimit(`more-quotes-ip:${ip}`, 12, 10 * 60 * 1000))) {
+      return jsonError(TOO_MANY_REQUESTS, 429);
+    }
     const { id } = await context.params;
     const job = await getJob(id);
     if (!job) return jsonError("Job not found", 404);

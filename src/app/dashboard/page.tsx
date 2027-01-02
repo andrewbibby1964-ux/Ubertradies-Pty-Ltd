@@ -38,6 +38,7 @@ export default function DashboardPage() {
   const [quotedJobs, setQuotedJobs] = useState<Job[]>([]);
   const [profile, setProfile] = useState<TradieProfile | null>(null);
   const [error, setError] = useState("");
+  const [verifyNotice, setVerifyNotice] = useState("");
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -139,6 +140,26 @@ export default function DashboardPage() {
       <div className="shell py-10">
         <h1 className="text-4xl">{t("providerDashboard")}</h1>
         <p className="muted mt-2">{t("signedInAs", { name: me.name })}</p>
+        {!me.isDemo && !me.emailVerified && !me.phoneVerified ? (
+          <div className="notice mt-4">
+            Confirm your email before quoting on a job.{" "}
+            <button
+              className="btn btn-ghost"
+              type="button"
+              onClick={() => {
+                void fetch("/api/auth/verify-email", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" })
+                  .then(async (res) => {
+                    const data = (await res.json()) as { error?: string; sent?: boolean };
+                    setVerifyNotice(res.ok ? "Confirmation email sent. Check your inbox." : data.error || "Could not send the confirmation email.");
+                  })
+                  .catch(() => setVerifyNotice("Could not send the confirmation email."));
+              }}
+            >
+              Resend confirmation email
+            </button>
+            {verifyNotice ? <p className="mt-2 text-sm">{verifyNotice}</p> : null}
+          </div>
+        ) : null}
         {!profile ? (
           <div className="notice mt-6">{t("createProviderProfile")}</div>
         ) : (
@@ -200,16 +221,22 @@ export default function DashboardPage() {
       <p className="muted mt-2">{t("signedInAs", { name: me.name })}</p>
       {!me.isDemo && !me.emailVerified && !me.phoneVerified ? (
         <div className="notice mt-4">
-          Confirm your email before job posts can send SMS alerts. Email alerts still go out.{" "}
+          Confirm your email before posting a job or sending SMS alerts.{" "}
           <button
             className="btn btn-ghost"
             type="button"
             onClick={() => {
-              void fetch("/api/auth/verify-email", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+              void fetch("/api/auth/verify-email", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" })
+                .then(async (res) => {
+                  const data = (await res.json()) as { error?: string; sent?: boolean };
+                  setVerifyNotice(res.ok ? "Confirmation email sent. Check your inbox." : data.error || "Could not send the confirmation email.");
+                })
+                .catch(() => setVerifyNotice("Could not send the confirmation email."));
             }}
           >
             Resend confirmation email
           </button>
+          {verifyNotice ? <p className="mt-2 text-sm">{verifyNotice}</p> : null}
         </div>
       ) : null}
       <CustomerContactDetails

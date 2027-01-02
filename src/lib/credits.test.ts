@@ -180,7 +180,12 @@ describe("Credit packs and fee tiers", () => {
     assert.equal(discountedLeadUnlockCredits(2, false), 2);
     assert.equal(discountedLeadUnlockCredits(0, true), 0);
     assert.equal(
-      leadUnlockCreditsForJob(["electrical"], { created_at: "2026-12-25T00:00:00.000Z", quote_count: 0 }, undefined, true),
+      leadUnlockCreditsForJob(
+        ["electrical"],
+        { created_at: "2026-12-25T00:00:00.000Z", quote_count: 0 },
+        new Date("2026-12-26T00:00:00.000Z"),
+        true,
+      ),
       1.8,
     );
     const leadPack = CREDIT_PACKS.find((pack) => pack.id === "lead")!;

@@ -116,7 +116,7 @@ describe("Security review regressions", () => {
   it("keeps job posting free and rate-limits repeat posts", () => {
     assert.match(jobsApi, /jobPostCredits/);
     assert.match(jobsApi, /rateLimit\(`job-post:\$\{user\.id\}`, 8/);
-    assert.match(jobsApi, /Too many job posts/);
+    assert.match(jobsApi, /TOO_MANY_REQUESTS/);
   });
 
   it("rejects attacker-controlled checkout hosts", () => {
