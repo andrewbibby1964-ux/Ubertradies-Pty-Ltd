@@ -45,7 +45,7 @@ export function StartingGate({ showTradiePaths = true }: { showTradiePaths?: boo
       <div className="mt-5" id="pathway-guide">
         <h3 className="text-2xl">{t("guideTitle")}</h3>
         <p className="muted mt-2 max-w-3xl leading-7">{t("guideLead")}</p>
-        <div className={`mt-4 grid gap-3${showTradiePaths ? " md:grid-cols-2" : ""}`}>
+        <div className={`mt-4 grid gap-3 ${showTradiePaths ? "md:grid-cols-2" : ""}`}>
           <article className="card p-5">
             <h4 className="text-xl">{t("guideNeedWorkersTitle")}</h4>
             <p className="muted text-sm mt-2 leading-6">{t("guideNeedWorkersBody")}</p>
@@ -114,7 +114,7 @@ export function StartingGate({ showTradiePaths = true }: { showTradiePaths?: boo
         </div>
       </div>
 
-      <div className={`mt-6 grid gap-4${showTradiePaths ? " md:grid-cols-2" : ""}`}>
+      <div className={`mt-6 grid gap-4 ${showTradiePaths ? "md:grid-cols-2" : ""}`}>
         <a href="#need-workers" className="card panel-forest p-6 no-underline">
           <h3 className="text-2xl">{t("needWorkersTitle")}</h3>
           <p className="mt-2 leading-7 opacity-90">{t("needWorkersBody")}</p>
@@ -129,7 +129,7 @@ export function StartingGate({ showTradiePaths = true }: { showTradiePaths?: boo
         ) : null}
       </div>
 
-      <div className={`mt-8 grid gap-6${showTradiePaths ? " lg:grid-cols-2" : ""}`}>
+      <div className={`mt-8 grid gap-6 ${showTradiePaths ? "lg:grid-cols-2" : ""}`}>
         <div id="need-workers">
           <h3 className="text-2xl">{t("needWorkersTitle")}</h3>
           <p className="muted mt-2 leading-7">{t("needWorkersBody")}</p>

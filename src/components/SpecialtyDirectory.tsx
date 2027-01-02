@@ -55,7 +55,7 @@ export function SpecialtyDirectory() {
             <button
               key={pill.id}
               type="button"
-              className={`sector-pill tap-target${selected ? " is-selected" : ""}`}
+              className={`sector-pill tap-target ${selected ? "is-selected" : ""}`}
               aria-pressed={selected}
               onClick={() => setSector(pill.id)}
             >
