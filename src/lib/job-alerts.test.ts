@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { MARKETS } from "./constants.ts";
 import {
   jobMatchesWorkArea,
   normalizeJobAlertChannel,
@@ -42,6 +43,36 @@ describe("Job area alerts", () => {
       }),
       false,
     );
+  });
+
+  it("knows where every named market is, so nearby markets match", () => {
+    const unplaced = MARKETS.map((market) => market.region).filter(
+      (region) => !/^(Wider |Remote$|Cross-Border$|International$|Worldwide$)/.test(region) && !coordsForPlace(region),
+    );
+    assert.deepEqual(unplaced, []);
+    const near = (radiusKm: number) =>
+      jobMatchesWorkArea({ jobRegion: "Edinburgh", serviceRegions: ["Glasgow"], radiusKm });
+    assert.equal(near(100), true);
+    assert.equal(near(25), false);
+  });
+
+  it("does not match a city of the same name in another country", () => {
+    const match = (jobCountry: string, serviceCountries: Record<string, string>, jobWorkMode = "onsite") =>
+      jobMatchesWorkArea({
+        jobRegion: "Belfast",
+        jobCountry,
+        jobWorkMode,
+        serviceRegions: Object.keys(serviceCountries),
+        serviceCountries,
+        radiusKm: 250,
+      });
+    assert.equal(match("United States", { Glasgow: "United Kingdom" }), false);
+    assert.equal(match("United States", { Belfast: "United Kingdom" }), false);
+    assert.equal(match("United States", { Belfast: "United States" }), true);
+    assert.equal(match("United Kingdom", { Glasgow: "United Kingdom" }), true);
+    assert.equal(match("United States", { Belfast: "United Kingdom" }, "remote"), false);
+    assert.equal(match("United States", { Belfast: "United States" }, "remote"), true);
+    assert.equal(match("United States", { Worldwide: "Worldwide" }, "remote"), true);
   });
 
   it("does not match a distant city outside the radius", () => {

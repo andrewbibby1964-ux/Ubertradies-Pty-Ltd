@@ -7,7 +7,7 @@ import { FreeLeadBadge, SampleBadge, StatusBadge } from "@/components/Badges";
 import { useI18n } from "@/components/I18nProvider";
 import { TradeLabel } from "@/components/CatalogLabel";
 import { tradeName } from "@/lib/constants";
-import { moneyRange } from "@/lib/format";
+import { jobBudget } from "@/lib/format";
 import type { Job, TradieProfile } from "@/lib/types";
 
 export default function TradieJobsPage() {
@@ -115,7 +115,7 @@ export default function TradieJobsPage() {
               <TradeLabel slug={job.trade_slug} fallback={tradeName(job.trade_slug)} /> · {job.suburb}, {job.region} ·{" "}
               {job.property_kind === "commercial" ? "Commercial" : "Residential"} ·{" "}
               {job.payment_schedule === "stages" ? "Stage payments" : "One payment"} ·{" "}
-              {moneyRange(job.budget_min, job.budget_max, job.region)}
+              {jobBudget(job)}
             </p>
             <p className="muted text-sm mt-1">
               Up to {job.max_quotes ?? 3} quotes

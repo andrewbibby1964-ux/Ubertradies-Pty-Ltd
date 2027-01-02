@@ -4,7 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { T } from "@/components/T";
 import { getCurrentUser } from "@/lib/auth";
 import { pageMetadata } from "@/lib/seo";
-import { moneyForRegion } from "@/lib/format";
+import { jobMoney } from "@/lib/format";
 import { canAccessJob, getJob, getTradieByUserId, listQuotesForJob } from "@/lib/queries";
 import { formatQuoteDate } from "@/lib/quote-include";
 import { isUuid } from "@/lib/validate";
@@ -66,12 +66,12 @@ export default async function QuoteFormPage({
         <p>
           Job: {job.title} · {job.suburb}, {job.region}
         </p>
-        <p className="text-2xl">{moneyForRegion(quote.price, job.region)}</p>
+        <p className="text-2xl">{jobMoney(quote.price, job)}</p>
         <p className="muted">{quote.timeframe}</p>
         {formatQuoteDate(quote.available_on) ? <p>Available from {formatQuoteDate(quote.available_on)}</p> : null}
         {quote.extra_fees != null && quote.extra_fees !== "" ? (
           <p>
-            Extra fees: {moneyForRegion(quote.extra_fees, job.region)}
+            Extra fees: {jobMoney(quote.extra_fees, job)}
             {quote.extra_fees_note ? ` · ${quote.extra_fees_note}` : ""}
           </p>
         ) : null}
@@ -88,7 +88,7 @@ export default async function QuoteFormPage({
           {(quote.line_items || []).map((item) => (
             <li key={item.label} className="flex justify-between gap-3">
               <span>{item.label}</span>
-              <span>{moneyForRegion(item.amount, job.region)}</span>
+              <span>{jobMoney(item.amount, job)}</span>
             </li>
           ))}
         </ul>
@@ -105,7 +105,7 @@ export default async function QuoteFormPage({
                     {stage.label}
                     {stage.due ? ` · ${stage.due}` : ""}
                   </span>
-                  <span>{moneyForRegion(stage.amount, job.region)}</span>
+                  <span>{jobMoney(stage.amount, job)}</span>
                 </li>
               ))}
             </ul>

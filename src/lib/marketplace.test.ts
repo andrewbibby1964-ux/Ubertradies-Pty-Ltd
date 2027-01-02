@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { jobCurrency } from "./format.ts";
 import { describe, it } from "node:test";
 import {
   AUSTRALIAN_REGIONS,
@@ -14,6 +15,8 @@ import {
   isHeldRegion,
   launchSequenceCopy,
   regionsForCountry,
+  serviceAreaCountry,
+  sharedCurrencyPlace,
   stripeCurrencyForRegion,
 } from "./constants.ts";
 import {
@@ -50,6 +53,10 @@ describe("Worldwide launch", () => {
     assert.equal(isActiveRegion("Queenstown"), true);
     assert.equal(isActiveRegion("Dunedin"), true);
     assert.equal(isActiveRegion("London"), true);
+    assert.equal(isActiveRegion("Edinburgh"), true);
+    assert.equal(isActiveRegion("Glasgow"), true);
+    assert.equal(isActiveRegion("Cardiff"), true);
+    assert.equal(isActiveRegion("Belfast"), true);
     assert.equal(isActiveRegion("Toronto"), true);
     assert.equal(isActiveRegion("New York"), true);
     assert.equal(isActiveRegion("Singapore"), true);
@@ -91,6 +98,10 @@ describe("Worldwide launch", () => {
     assert.equal(regionsForCountry("New Zealand").includes("Auckland"), true);
     assert.equal(regionsForCountry("Australia").includes("Sydney"), true);
     assert.equal(regionsForCountry("United Kingdom").includes("London"), true);
+    assert.equal(regionsForCountry("United Kingdom").includes("Edinburgh"), true);
+    assert.equal(regionsForCountry("United Kingdom").includes("Glasgow"), true);
+    assert.equal(regionsForCountry("United Kingdom").includes("Cardiff"), true);
+    assert.equal(regionsForCountry("United Kingdom").includes("Belfast"), true);
   });
 
   it("publishes the worldwide roadmap", () => {
@@ -107,9 +118,30 @@ describe("Worldwide launch", () => {
     assert.equal(currencyForRegion("Auckland"), "NZD");
     assert.equal(currencyForRegion("Queenstown"), "NZD");
     assert.equal(currencyForRegion("London"), "GBP");
+    assert.equal(currencyForRegion("Glasgow"), "GBP");
+    assert.equal(currencyForRegion("Edinburgh"), "GBP");
+    assert.equal(currencyForRegion("Cardiff"), "GBP");
+    assert.equal(currencyForRegion("Belfast"), "GBP");
+    assert.equal(currencyForRegion("Glasgow", "United Kingdom"), "GBP");
+    assert.equal(currencyForRegion("Belfast", "United States"), "USD");
+    assert.equal(currencyForRegion("Sydney", "Canada"), "CAD");
+    assert.equal(currencyForRegion("Sydney", "Remote"), "AUD");
     assert.equal(currencyForRegion("Toronto"), "CAD");
     assert.equal(currencyForRegion("New York"), "USD");
     assert.equal(currencyForRegion("Singapore"), "SGD");
+    assert.equal(serviceAreaCountry("London", null, { city: "", country: "Australia" }), "United Kingdom");
+    assert.equal(serviceAreaCountry("Belfast", null, { city: "Belfast", country: "United States" }), "United States");
+    assert.equal(serviceAreaCountry("Belfast", "United States", { city: "", country: "Australia" }), "United States");
+    assert.equal(serviceAreaCountry("Nairobi", null, { city: "", country: "Kenya" }), "Kenya");
+    const regions = ["Sydney", "London"];
+    const region_countries = { Sydney: "Australia", London: "United Kingdom" };
+    assert.equal(sharedCurrencyPlace({ regions, country: "Australia", region_countries }), undefined);
+    assert.deepEqual(sharedCurrencyPlace({ regions: ["Sydney"], country: "Australia" }), {
+      region: "Sydney",
+      country: "Australia",
+    });
+    assert.equal(jobCurrency({ region: "Sydney", country: "Canada", currency: "AUD" }), "AUD");
+    assert.equal(jobCurrency({ region: "Sydney", country: "Canada", currency: null }), "CAD");
     assert.equal(stripeCurrencyForRegion("Darwin"), "aud");
     assert.equal(stripeCurrencyForRegion("Dunedin"), "nzd");
     assert.equal(stripeCurrencyForRegion("London"), "gbp");

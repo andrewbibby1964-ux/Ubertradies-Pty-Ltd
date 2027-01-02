@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { BeforeAfterPhotoManager } from "@/components/BeforeAfterPhotoManager";
 import { JobPhotoManager } from "@/components/JobPhotoManager";
+import { TradieDocumentUpload } from "@/components/TradieDocumentUpload";
 import { TradieBadgePanel } from "@/components/TradieBadgePanel";
 import { ACTIVE_REGIONS, AVAILABILITY, CATEGORY_GROUPS, TRADES } from "@/lib/constants";
 import { credentialsForTrades, isNotApplicable, NOT_APPLICABLE } from "@/lib/credentials";
@@ -154,6 +155,8 @@ export default function TradieProfilePage() {
         abn: form.get("abn"),
         licenceNumber: form.get("licenceNumber"),
         licenceType: form.get("licenceType"),
+        licenceExpiry: form.get("licenceExpiry"),
+        qualificationExpiry: form.get("qualificationExpiry"),
         publicLiabilityInsurer: form.get("publicLiabilityInsurer"),
         publicLiabilityPolicy: form.get("publicLiabilityPolicy"),
         publicLiabilityExpiry: form.get("publicLiabilityExpiry"),
@@ -227,6 +230,9 @@ export default function TradieProfilePage() {
           Current status: <strong>{profile.verification_status}</strong>
         </p>
       ) : null}
+      <div className="mt-6">
+        <TradieDocumentUpload />
+      </div>
       <form onSubmit={onSubmit} className="card p-6 mt-6 grid gap-4">
         <label className="field">
           <span>Contact email</span>
@@ -429,7 +435,7 @@ export default function TradieProfilePage() {
         <fieldset>
           <legend className="label mb-2">Featured service regions</legend>
           <div className="grid gap-2 sm:grid-cols-3">
-            {ACTIVE_REGIONS.map((region) => (
+            {[...new Set([...ACTIVE_REGIONS, ...(profile?.regions ?? [])])].map((region) => (
               <label key={region} className="flex items-center gap-2 text-sm">
                 <input type="checkbox" name="regions" value={region} defaultChecked={profile?.regions.includes(region)} />
                 {region}
@@ -630,6 +636,10 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
               }
             />
           </label>
+          <label className="field">
+            <span>Licence expiry</span>
+            <input className="input" type="date" name="licenceExpiry" defaultValue={profile?.licence_expiry || ""} />
+          </label>
         </div>
       ) : (
         <>
@@ -814,6 +824,15 @@ function CredentialFields({ profile, trades }: { profile: TradieProfile | null; 
                 className="input"
                 name="qualificationNumber"
                 defaultValue={profile?.qualification_number || ""}
+              />
+            </label>
+            <label className="field">
+              <span>Qualification expiry</span>
+              <input
+                className="input"
+                type="date"
+                name="qualificationExpiry"
+                defaultValue={profile?.qualification_expiry || ""}
               />
             </label>
           </div>

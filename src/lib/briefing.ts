@@ -1,3 +1,4 @@
+import { CURRENT_STATUS } from "./credential-checks";
 import { sql, sqlOne } from "./db";
 import { marketplaceCounts } from "./queries";
 
@@ -10,8 +11,8 @@ export async function buildOperatorBriefing(): Promise<OperatorBriefing> {
   const counts = await marketplaceCounts();
   const pending = await sqlOne<{ n: string }>(
     `select count(*)::text as n
-     from tradie_profiles
-     where verification_status in ('Documents Submitted', 'Under Review')`,
+     from tradie_profiles p
+     where ${CURRENT_STATUS} in ('Documents Submitted', 'Under Review')`,
   );
   const openJobs = await sql<{ title: string; region: string; urgency: string }>(
     `select title, region, urgency

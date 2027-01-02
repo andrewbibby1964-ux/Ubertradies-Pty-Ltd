@@ -1,3 +1,4 @@
+import { CURRENT_STATUS, STANDING_CHECKS } from "./credential-checks";
 import { canReceivePriorityLead } from "./credits";
 import { hasLeadCreditPack } from "./credit-ledger";
 import { sql, sqlOne } from "./db";
@@ -75,8 +76,11 @@ const LIVE_REVIEW_COUNT = `coalesce((
 
 const TRADIE_SELECT = `
   p.id, p.user_id, p.business_name, p.bio, p.hourly_rate_min, p.hourly_rate_max, p.callout_fee,
-  p.verification_status, p.availability, ${LIVE_RATING_AVG} as rating_avg, ${LIVE_REVIEW_COUNT} as review_count, p.is_sample, p.listing_status,
-  p.abn, p.licence_number,
+  ${CURRENT_STATUS} as verification_status, p.availability, ${LIVE_RATING_AVG} as rating_avg, ${LIVE_REVIEW_COUNT} as review_count, p.is_sample, p.listing_status,
+  p.abn, p.licence_number, p.abn_checked,
+  ${STANDING_CHECKS.identity} as identity_checked,
+  ${STANDING_CHECKS.licence} as licence_checked,
+  ${STANDING_CHECKS.insurance} as insurance_checked,
   p.country, p.languages, p.work_modes, p.rate_currency, p.website_url,
   p.job_alert_channel, p.job_alert_radius_km, p.job_alert_email,
   exists (select 1 from users founder where founder.id = p.user_id and founder.founding_tradie = true) as founding_tradie,
@@ -120,6 +124,7 @@ const TRADIE_SELECT = `
   end as placement_rank,
   coalesce(array_agg(distinct t.trade_slug) filter (where t.trade_slug is not null), '{}') as trades,
   coalesce(array_agg(distinct a.region) filter (where a.region is not null), '{}') as regions,
+  coalesce(jsonb_object_agg(a.region, coalesce(a.country, p.country)) filter (where a.region is not null), '{}') as region_countries,
   coalesce(array_agg(distinct a.suburb) filter (where a.suburb is not null), '{}') as suburbs,
   (
     select ph.id::text from tradie_photos ph
@@ -248,6 +253,8 @@ function mapTradie(row: TradieCard, clampToPlan = true): TradieCard {
   };
 }
 
+export const TRADIES_PER_PAGE = 200;
+
 /** Every trade, region and country with at least one public provider. Not capped, unlike listTradies. */
 export async function listDirectoryCoverage(): Promise<{
   trades: Set<string>;
@@ -289,6 +296,7 @@ export async function listTradies(filters: {
   q?: string;
   suburb?: string;
   includeHidden?: boolean;
+  page?: number;
 }): Promise<TradieCard[]> {
   const clauses = ["1=1"];
   const params: unknown[] = [];
@@ -437,6 +445,7 @@ export async function listTradies(filters: {
     )`);
   }
 
+  params.push(((filters.page ?? 1) - 1) * TRADIES_PER_PAGE);
   const rows = await sql<TradieCard>(
     `select ${TRADIE_SELECT}
      from tradie_profiles p
@@ -444,8 +453,8 @@ export async function listTradies(filters: {
      left join tradie_service_areas a on a.tradie_id = p.id
      where ${clauses.join(" and ")}
      group by p.id
-     order by placement_rank desc, advertised desc, rating_avg desc, review_count desc, p.business_name asc
-     limit 200`,
+     order by placement_rank desc, advertised desc, rating_avg desc, review_count desc, p.business_name asc, p.id
+     limit ${TRADIES_PER_PAGE} offset $${params.length}`,
     params,
   );
   return rows.map((row) => mapTradie(row));
@@ -463,6 +472,7 @@ export async function getTradieById(
             p.insurance_expiry::text as insurance_expiry, p.public_liability_insurer, p.public_liability_policy,
             p.public_liability_expiry::text as public_liability_expiry, p.hbcf_provider, p.hbcf_policy,
             p.qualification_name, p.qualification_number, p.qualification_institution,
+            p.licence_expiry::text as licence_expiry, p.qualification_expiry::text as qualification_expiry,
             p.professional_indemnity_insurer, p.professional_indemnity_policy, p.legal_name,
             p.registration_body, p.registration_number, p.registration_profession,
             p.registration_expiry::text as registration_expiry, p.medicare_provider_number,
@@ -725,7 +735,7 @@ export async function listJobsForTradie(tradieProfileId: string): Promise<Job[]>
 
 export async function listQuotesForJob(jobId: string): Promise<Quote[]> {
   const rows = await sql<Quote>(
-    `select q.*, q.available_on::text as available_on, p.business_name, p.verification_status, ${LIVE_RATING_AVG} as rating_avg, p.user_id as tradie_user_id,
+    `select q.*, q.available_on::text as available_on, p.business_name, ${CURRENT_STATUS} as verification_status, ${LIVE_RATING_AVG} as rating_avg, p.user_id as tradie_user_id,
             p.abn, p.licence_type, p.licence_number, p.public_liability_insurer, p.public_liability_policy,
             p.hbcf_provider, p.hbcf_policy, p.qualification_name, p.qualification_number, p.qualification_institution,
             p.professional_indemnity_insurer, p.professional_indemnity_policy, p.legal_name,

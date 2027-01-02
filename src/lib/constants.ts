@@ -539,13 +539,49 @@ export const MARKETS: readonly Market[] = [
     blurb: "Live Midlands market for job requests, quotes, and bookings.",
   },
   {
+    region: "Edinburgh",
+    country: "United Kingdom",
+    currency: "GBP",
+    locale: "en-GB",
+    timezone: "Europe/London",
+    phase: "united_kingdom",
+    blurb: "Live Scotland market covering Edinburgh, Leith, and nearby towns.",
+  },
+  {
+    region: "Glasgow",
+    country: "United Kingdom",
+    currency: "GBP",
+    locale: "en-GB",
+    timezone: "Europe/London",
+    phase: "united_kingdom",
+    blurb: "Live Scotland market covering Glasgow and nearby towns.",
+  },
+  {
+    region: "Cardiff",
+    country: "United Kingdom",
+    currency: "GBP",
+    locale: "en-GB",
+    timezone: "Europe/London",
+    phase: "united_kingdom",
+    blurb: "Live Wales market covering Cardiff and nearby towns.",
+  },
+  {
+    region: "Belfast",
+    country: "United Kingdom",
+    currency: "GBP",
+    locale: "en-GB",
+    timezone: "Europe/London",
+    phase: "united_kingdom",
+    blurb: "Live Northern Ireland market covering Belfast and nearby towns.",
+  },
+  {
     region: "Wider United Kingdom",
     country: "United Kingdom",
     currency: "GBP",
     locale: "en-GB",
     timezone: "Europe/London",
     phase: "united_kingdom",
-    blurb: "United Kingdom coverage beyond London, Manchester, and Birmingham.",
+    blurb: "United Kingdom coverage beyond the listed cities, including regional towns.",
   },
   {
     region: "Toronto",
@@ -871,8 +907,15 @@ export function countryForRegion(region: string | null | undefined, country?: st
   return "";
 }
 
-export function currencyForRegion(region: string | null | undefined, country?: string | null): CurrencyCode {
+/** City names repeat across countries, so a market only counts when it is in the country that was given. */
+function marketInCountry(region: string | null | undefined, country?: string | null): Market | undefined {
   const market = marketForRegion(region ?? "");
+  const nation = normalizeCountry(country);
+  return market && isSupportedCountry(nation) && !isSpecialLocation(nation) && nation !== market.country ? undefined : market;
+}
+
+export function currencyForRegion(region: string | null | undefined, country?: string | null): CurrencyCode {
+  const market = marketInCountry(region, country);
   if (market) return market.currency;
   const nation = countryForRegion(region, country);
   if (nation) return currencyForCountry(nation);
@@ -880,22 +923,46 @@ export function currencyForRegion(region: string | null | undefined, country?: s
 }
 
 export function timezoneForRegion(region: string | null | undefined, country?: string | null): string {
-  const market = marketForRegion(region ?? "");
+  const market = marketInCountry(region, country);
   if (market) return market.timezone;
   return timezoneForCountry(countryForRegion(region, country) || country);
 }
 
-export function currenciesForRegions(regions: readonly string[]): CurrencyCode[] {
-  return [...new Set(regions.map((region) => currencyForRegion(region)))];
+/** The country of each service area, by region, where it is known. */
+export type RegionCountries = Record<string, string | null>;
+
+/**
+ * A listed city is in its own country unless the provider typed it with another one. An area that was already saved
+ * keeps its country, because city names repeat across countries.
+ */
+export function serviceAreaCountry(
+  region: string,
+  saved?: string | null,
+  typed?: { city: string; country: string },
+): string | null {
+  if (typed?.city === region && typed.country) return typed.country;
+  return saved || countryForRegion(region) || typed?.country || null;
 }
 
-export function hasSingleCurrency(regions: readonly string[]): boolean {
-  return currenciesForRegions(regions).length <= 1;
+export function currenciesForRegions(
+  regions: readonly string[],
+  country?: string | null,
+  countries?: RegionCountries,
+): CurrencyCode[] {
+  return [...new Set(regions.map((region) => currencyForRegion(region, countries?.[region] ?? country)))];
 }
 
-export function sharedCurrencyRegion(regions: readonly string[]): string | undefined {
-  if (regions.length === 0 || !hasSingleCurrency(regions)) return undefined;
-  return regions[0];
+/** The place whose currency fits every region, or undefined when they use more than one. */
+export function sharedCurrencyPlace(provider: {
+  regions: readonly string[];
+  country?: string | null;
+  region_countries?: RegionCountries;
+}): { region: string; country: string | null } | undefined {
+  const region = provider.regions[0];
+  if (!region || currenciesForRegions(provider.regions, provider.country, provider.region_countries).length > 1) {
+    return undefined;
+  }
+  return { region, country: provider.region_countries?.[region] ?? provider.country ?? null };
 }
 
 export function stripeCurrencyForRegion(region: string | null | undefined): string {
@@ -903,7 +970,7 @@ export function stripeCurrencyForRegion(region: string | null | undefined): stri
 }
 
 export function localeForRegion(region: string | null | undefined, country?: string | null): string {
-  const market = marketForRegion(region ?? "");
+  const market = marketInCountry(region, country);
   if (market) return market.locale;
   return localeForCountry(countryForRegion(region, country) || country);
 }

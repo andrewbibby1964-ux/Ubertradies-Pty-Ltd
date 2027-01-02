@@ -10,7 +10,7 @@ import { DemoCustomerHub } from "@/components/DemoCustomerHub";
 import { useI18n } from "@/components/I18nProvider";
 import { canOfferMoreQuotes } from "@/lib/contact";
 import { tradeName } from "@/lib/constants";
-import { moneyRange } from "@/lib/format";
+import { jobBudget } from "@/lib/format";
 import { jobCanBeClosed } from "@/lib/job-owner";
 import type { Job, TradieProfile } from "@/lib/types";
 import { InvitePanel } from "@/components/InvitePanel";
@@ -353,7 +353,7 @@ function JobListItem({
         </div>
         <p className="font-semibold">{job.title}</p>
         <p className="muted text-sm">
-          {tradeName(job.trade_slug)} · {job.suburb}, {job.region} · {moneyRange(job.budget_min, job.budget_max, job.region)}
+          {tradeName(job.trade_slug)} · {job.suburb}, {job.region} · {jobBudget(job)}
           {job.payment_schedule === "stages" ? " · Stage payments" : ""}
         </p>
       </Link>

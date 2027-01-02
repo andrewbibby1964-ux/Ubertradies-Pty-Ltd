@@ -72,6 +72,7 @@ function NewJobForm() {
   const [region, setRegion] = useState("Sydney");
   const [country, setCountry] = useState("Australia");
   const [accountRegion, setAccountRegion] = useState("Sydney");
+  const [accountCountry, setAccountCountry] = useState("Australia");
   const [trade, setTrade] = useState<string>(TRADES[0].slug);
   const [specialtySlug, setSpecialtySlug] = useState("");
   const [jobTitle, setJobTitle] = useState("");
@@ -99,7 +100,7 @@ function NewJobForm() {
   const [deliveryEmail, setDeliveryEmail] = useState("");
   const [jobPhotos, setJobPhotos] = useState<File[]>([]);
   const [quoteInclude, setQuoteInclude] = useState<QuoteIncludeKey[]>([...DEFAULT_QUOTE_INCLUDE]);
-  const currency = currencyForRegion(region);
+  const currency = currencyForRegion(region, country);
   const resolvedKind = listingKindForTrade(trade, listingKind);
   const creditsRequired = demo ? 0 : jobPostCredits();
   const contractRule = buildingContractForJob({
@@ -123,7 +124,9 @@ function NewJobForm() {
       if (isActiveRegion(requestedRegion)) {
         setAccountRegion(requestedRegion);
         setRegion(requestedRegion);
-        setCountry(countryForRegion(requestedRegion) || "Australia");
+        const place = countryForRegion(requestedRegion) || "Australia";
+        setAccountCountry(place);
+        setCountry(place);
       }
     };
     // Guests can fill in the form, so a slow or failed account check must never hide it.
@@ -140,7 +143,9 @@ function NewJobForm() {
           if (typeof data.user.region === "string" && isActiveRegion(data.user.region)) {
             setAccountRegion(data.user.region);
             setRegion(data.user.region);
-            setCountry(countryForRegion(data.user.region) || "Australia");
+            const home = countryForRegion(data.user.region, data.user.country) || "Australia";
+            setAccountCountry(home);
+            setCountry(home);
           }
           applyLink();
           setDemo(Boolean(data.user.isDemo));
@@ -406,7 +411,7 @@ function NewJobForm() {
         </p>
       ) : null}
       {ready ? (
-        <form key={`${draft ? "draft" : "blank"}-${accountRegion}`} onSubmit={onSubmit} className="card p-6 mt-6 grid gap-4">
+        <form key={`${draft ? "draft" : "blank"}-${accountRegion}-${accountCountry}`} onSubmit={onSubmit} className="card p-6 mt-6 grid gap-4">
           {draft && !draft.typedByCustomer ? (
             <p className="notice">{t("secretaryDraftNotice")}</p>
           ) : null}
@@ -455,7 +460,7 @@ function NewJobForm() {
           </label>
           <LocationFields
             compact
-            defaultCountry={draft?.country || countryForRegion(draft?.region || accountRegion) || "Australia"}
+            defaultCountry={draft?.country || (draft?.region ? countryForRegion(draft.region) || "Australia" : accountCountry)}
             defaultRegion={draft?.region || accountRegion}
             defaultWorkMode={draft?.workMode || "onsite"}
             onRegionChange={(nextRegion, nextCountry) => {

@@ -302,6 +302,12 @@ export function normalizeCountry(value: string | null | undefined): string {
   return COUNTRY_BY_NAME.get(raw.toLowerCase())?.name ?? COUNTRY_BY_CODE.get(raw.toLowerCase())?.name ?? "";
 }
 
+/** False only when both are known countries and they differ. City names repeat, so a name alone is not enough. */
+export function mayBeSameCountry(a: string | null | undefined, b: string | null | undefined): boolean {
+  const [first, second] = [normalizeCountry(a), normalizeCountry(b)];
+  return !first || !second || isSpecialLocation(first) || isSpecialLocation(second) || first === second;
+}
+
 export function countryRecord(value: string | null | undefined): CountryRecord | undefined {
   const name = normalizeCountry(value);
   if (!name || (SPECIAL_LOCATIONS as readonly string[]).includes(name)) return undefined;

@@ -90,7 +90,7 @@ describe("Security review regressions", () => {
     );
     assert.match(
       readFileSync(new URL("../components/TrustBadges.tsx", import.meta.url), "utf8"),
-      /state.abnFormatChecked && state.operatorReviewed \? t\("badgeAbnChecked"\)/,
+      /state.abnChecked \? t\("badgeAbnChecked"\)/,
     );
     assert.match(
       readFileSync(new URL("./job-completion.ts", import.meta.url), "utf8"),

@@ -6,13 +6,13 @@ import { FreeLeadBadge, SampleBadge, StatusBadge, VerificationBadge } from "@/co
 import { useI18n } from "@/components/I18nProvider";
 import { LeadDeliveryFields } from "@/components/LeadDeliveryFields";
 import type { LeadDeliveryChannel } from "@/lib/lead-delivery";
-import { URGENCY, currencyForRegion, isActiveRegion, tradeName } from "@/lib/constants";
+import { URGENCY, isActiveRegion, tradeName } from "@/lib/constants";
 import { jobCanBeClosed, jobCanBeEdited } from "@/lib/job-owner";
 import { buildingContractForJob } from "@/lib/building-contracts";
 import { FINANCE_REFERRAL_NOTICE, INSURANCE_REFERRAL_NOTICE, REFERRAL_COMMISSION_NOTICE } from "@/lib/referrals";
 import { jobNeedsHbcf } from "@/lib/credentials";
 import { quoteNeedsStagePayments } from "@/lib/quote-documents";
-import { formatDateTime, moneyForRegion, moneyRange, stars } from "@/lib/format";
+import { formatDateTime, jobBudget, jobCurrency, jobMoney, stars } from "@/lib/format";
 import { customerFirstName } from "@/lib/customer-name";
 import { formatQuoteDate, QUOTE_INCLUDE_LABELS, quoteIncludeFromJob } from "@/lib/quote-include";
 import type { Job, JobDocument, Message, Quote, Review, TradieProfile } from "@/lib/types";
@@ -359,7 +359,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
 
   const isCustomer = me?.role === "customer" && job.customer_id === me.id;
   const isTradie = me?.role === "tradie";
-  const currency = currencyForRegion(job.region);
+  const currency = jobCurrency(job);
   const heldMarket = !isActiveRegion(job.region);
   const sampleBooking = job.is_sample || Boolean(me?.isDemo) || heldMarket;
   const accepted = job.status === "Booked" || job.status === "In Progress" || job.status === "Completed";
@@ -477,7 +477,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
           ) : null}
         </dl>
         <p className="mt-4 leading-7">{job.description}</p>
-        <p className="mt-3 font-medium">{moneyRange(job.budget_min, job.budget_max, job.region)}</p>
+        <p className="mt-3 font-medium">{jobBudget(job)}</p>
         <div className="notice mt-4 text-sm leading-6">
           <p className="font-semibold">{t("quoteIncludeLegend")}</p>
           <ul className="mt-2 grid gap-1">
@@ -687,7 +687,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
               ) : (
                 <p className="muted text-sm mt-2">Phone and email unlock after payment.</p>
               )}
-              <p className="text-2xl mt-2">{moneyForRegion(quote.price, job.region)}</p>
+              <p className="text-2xl mt-2">{jobMoney(quote.price, job)}</p>
               <p className="muted text-sm">{quote.timeframe} · {stars(quote.rating_avg || 0)}</p>
               <ul className="mt-2 text-sm grid gap-1">
                 {quote.available_on ? (
@@ -697,7 +697,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                 ) : null}
                 {quote.extra_fees != null && quote.extra_fees !== "" ? (
                   <li>
-                    {t("quoteCompareFees")}: {moneyForRegion(quote.extra_fees, job.region)}
+                    {t("quoteCompareFees")}: {jobMoney(quote.extra_fees, job)}
                     {quote.extra_fees_note ? ` · ${quote.extra_fees_note}` : ""}
                   </li>
                 ) : null}
@@ -784,7 +784,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                         {stage.label}
                         {stage.due ? ` · ${stage.due}` : ""}
                       </span>
-                      <span>{moneyForRegion(stage.amount, job.region)}</span>
+                      <span>{jobMoney(stage.amount, job)}</span>
                     </li>
                   ))}
                 </ul>
@@ -798,7 +798,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                 {(quote.line_items || []).map((item) => (
                   <li key={item.label} className="flex justify-between gap-3">
                     <span>{item.label}</span>
-                    <span>{moneyForRegion(item.amount, job.region)}</span>
+                    <span>{jobMoney(item.amount, job)}</span>
                   </li>
                 ))}
               </ul>
@@ -1030,7 +1030,7 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
                 {document.kind === "invoice" ? "Invoice" : document.kind === "contract" ? "Contract" : "Stage payment"} ·{" "}
                 {document.document_number}
               </p>
-              <p className="muted text-sm">{moneyForRegion(document.amount, job.region)}</p>
+              <p className="muted text-sm">{jobMoney(document.amount, job)}</p>
               <Link href={`/jobs/${job.id}/documents/${document.id}`} className="btn btn-ghost mt-3">
                 Open form
               </Link>

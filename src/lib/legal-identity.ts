@@ -14,12 +14,19 @@ export function looksLikeAbn(value: string | null | undefined): boolean {
 }
 
 export function isValidAbn(value: string | null | undefined): boolean {
+  // Another kind of number, such as "NZBN 72 702 459 256", is not an ABN even when its digits add up.
+  if (!/^(ABN[\s:]*)?\d[\d\s.-]*$/i.test((value ?? "").trim())) return false;
   const digits = abnDigits(value);
   if (digits.length !== 11) return false;
   const numbers = digits.split("").map((digit) => Number(digit));
   numbers[0] -= 1;
   const sum = numbers.reduce((total, digit, index) => total + digit * ABN_WEIGHTS[index], 0);
   return sum % 89 === 0;
+}
+
+/** Other countries also use 11-digit identifiers, so the ABN checksum applies only to a business in Australia. */
+export function isMistypedAbn(value: string | null | undefined, country: string | null | undefined): boolean {
+  return (!country || country === "Australia") && looksLikeAbn(value) && !isValidAbn(value);
 }
 
 export function abrLookupUrl(value: string | null | undefined): string | null {

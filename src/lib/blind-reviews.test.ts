@@ -13,6 +13,7 @@ const reviewsApi = readFileSync(new URL("../app/api/jobs/[id]/reviews/route.ts",
 const queries = readFileSync(new URL("./queries.ts", import.meta.url), "utf8");
 const reminders = readFileSync(new URL("./review-reminders.ts", import.meta.url), "utf8");
 const cron = readFileSync(new URL("../app/api/cron/reviews/route.ts", import.meta.url), "utf8");
+const cronAuth = readFileSync(new URL("./cron-auth.ts", import.meta.url), "utf8");
 const migration = readFileSync(new URL("../../migrations/054_blind_reviews_and_work_pairs.sql", import.meta.url), "utf8");
 const reviewStore = readFileSync(new URL("./review-store.ts", import.meta.url), "utf8");
 const jobApi = readFileSync(new URL("../app/api/jobs/[id]/route.ts", import.meta.url), "utf8");
@@ -131,7 +132,8 @@ describe("Two-sided blind reviews", () => {
     assert.match(reminders, /if \(capped\) return false;/);
     assert.doesNotMatch(reminders, /Review reminder rate limit reached/);
     assert.match(reminders, /is_demo = false/);
-    assert.match(cron, /CRON_SECRET/);
-    assert.match(cron, /Bearer \$\{secret\}/);
+    assert.match(cron, /if \(!cronAuthorized\(request\)\)/);
+    assert.match(cronAuth, /CRON_SECRET/);
+    assert.match(cronAuth, /Bearer \$\{secret\}/);
   });
 });

@@ -1,3 +1,6 @@
+import { countryForRegion } from "./constants";
+import { mayBeSameCountry } from "./geo";
+
 export type Coord = { lat: number; lng: number };
 
 export const REGION_COORDS: Record<string, Coord> = {
@@ -22,6 +25,10 @@ export const REGION_COORDS: Record<string, Coord> = {
   London: { lat: 51.5074, lng: -0.1278 },
   Manchester: { lat: 53.4808, lng: -2.2426 },
   Birmingham: { lat: 52.4862, lng: -1.8904 },
+  Edinburgh: { lat: 55.9533, lng: -3.1883 },
+  Glasgow: { lat: 55.8642, lng: -4.2518 },
+  Cardiff: { lat: 51.4816, lng: -3.1791 },
+  Belfast: { lat: 54.5973, lng: -5.9301 },
   Toronto: { lat: 43.6532, lng: -79.3832 },
   Vancouver: { lat: 49.2827, lng: -123.1207 },
   "New York": { lat: 40.7128, lng: -74.006 },
@@ -38,9 +45,11 @@ export const REGION_COORDS: Record<string, Coord> = {
   "São Paulo": { lat: -23.5558, lng: -46.6396 },
 };
 
-export function coordsForPlace(place: string | null | undefined): Coord | null {
+/** Without a country, the name means the listed city. With one, a namesake in another country has no coordinates. */
+export function coordsForPlace(place: string | null | undefined, country?: string | null): Coord | null {
   const key = (place ?? "").trim();
-  return REGION_COORDS[key] ?? null;
+  const coord = REGION_COORDS[key];
+  return coord && mayBeSameCountry(countryForRegion(key), country) ? coord : null;
 }
 
 export function distanceKm(a: Coord, b: Coord): number {

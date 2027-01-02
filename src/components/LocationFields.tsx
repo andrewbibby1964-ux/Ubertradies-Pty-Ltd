@@ -23,9 +23,10 @@ export function LocationFields({
   compact?: boolean;
 }) {
   const { t } = useI18n();
-  const initialCountry = marketForRegion(defaultRegion)?.country || defaultCountry;
-  const presetForDefault = LIVE_REGIONS.includes(defaultRegion);
-  const [country, setCountry] = useState(initialCountry);
+  // City names repeat across countries, so Belfast in the United States is a typed city, not the listed one.
+  const presetForDefault =
+    LIVE_REGIONS.includes(defaultRegion) && marketForRegion(defaultRegion)?.country === defaultCountry;
+  const [country, setCountry] = useState(defaultCountry);
   const [preset, setPreset] = useState(presetForDefault ? defaultRegion : "__custom__");
   const [customCity, setCustomCity] = useState(presetForDefault ? "" : defaultRegion);
   const timezone = useMemo(() => timezoneForCountry(country), [country]);

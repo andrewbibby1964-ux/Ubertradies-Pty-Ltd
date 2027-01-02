@@ -4,7 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { pageMetadata } from "@/lib/seo";
 import { FAIR_TRADING_STYLE_CLAUSES } from "@/lib/building-contracts";
-import { moneyForRegion } from "@/lib/format";
+import { jobMoney } from "@/lib/format";
 import { canAccessJob, getJob, getTradieByUserId, listDocumentsForJob } from "@/lib/queries";
 import { isUuid } from "@/lib/validate";
 
@@ -68,7 +68,7 @@ export default async function JobDocumentPage({
             <p>
               Job: {job.title} · {job.suburb}, {job.region}
             </p>
-            <p className="text-2xl">{moneyForRegion(document.amount, job.region)}</p>
+            <p className="text-2xl">{jobMoney(document.amount, job)}</p>
             {details.timeframe ? <p className="muted">{details.timeframe}</p> : null}
             {details.workDescription ? <p className="leading-7">{details.workDescription}</p> : null}
             {details.ruleSummary ? <p className="leading-7">{details.ruleSummary}</p> : null}
@@ -112,7 +112,7 @@ export default async function JobDocumentPage({
             <p>
               Job: {job.title} · {job.suburb}, {job.region}
             </p>
-            <p className="text-2xl">{moneyForRegion(document.amount, job.region)}</p>
+            <p className="text-2xl">{jobMoney(document.amount, job)}</p>
           </>
         )}
         {document.stages.length > 0 ? (
@@ -123,7 +123,7 @@ export default async function JobDocumentPage({
                   {stage.label}
                   {stage.due ? ` · ${stage.due}` : ""}
                 </span>
-                <span>{moneyForRegion(stage.amount, job.region)}</span>
+                <span>{jobMoney(stage.amount, job)}</span>
               </li>
             ))}
           </ul>

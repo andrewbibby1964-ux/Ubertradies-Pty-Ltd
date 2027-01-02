@@ -23,15 +23,30 @@ describe("Transparency and category pages", () => {
   });
 
   it("keeps badge claims limited to checks the site actually performs", () => {
-    assert.deepEqual(verificationBadgeState({ abn: OPERATOR.abn, licenceNumber: "123", verificationStatus: "Unverified" }), {
-      abnFormatChecked: true,
-      licenceDetailsSupplied: false,
-      operatorReviewed: false,
-    });
+    const unverified = verificationBadgeState({ abn: OPERATOR.abn, licenceNumber: "123", verificationStatus: "Unverified" });
+    assert.equal(unverified.abnFormatChecked, true);
+    assert.equal(unverified.abnChecked, false);
+    assert.equal(unverified.licenceDetailsSupplied, true);
+    assert.equal(unverified.licenceChecked, false);
+    assert.equal(unverified.operatorReviewed, false);
     assert.equal(
-      verificationBadgeState({ abn: OPERATOR.abn, licenceNumber: "123", verificationStatus: "Compliance Checked" }).licenceDetailsSupplied,
+      verificationBadgeState({
+        abn: OPERATOR.abn,
+        licenceNumber: "123",
+        verificationStatus: "Compliance Checked",
+        licenceChecked: true,
+      }).licenceChecked,
       true,
     );
+    assert.equal(
+      verificationBadgeState({
+        abn: OPERATOR.abn,
+        verificationStatus: "Compliance Checked",
+        abnChecked: true,
+      }).insuranceChecked,
+      false,
+    );
+    assert.equal(verificationBadgeState({ licenceNumber: "N/A", licenceChecked: true }).licenceChecked, true);
     assert.equal(verificationBadgeState({ abn: "123", verificationStatus: "Unverified" }).abnFormatChecked, false);
     assert.equal(verificationBadgeState({ licenceNumber: "N/A" }).licenceDetailsSupplied, false);
     assert.equal(verificationBadgeState({ licenceNumber: "not applicable" }).licenceDetailsSupplied, false);

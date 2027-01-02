@@ -6,13 +6,15 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "What verification badges mean",
   description:
-    "Plain-English explanation of Ubertradies verification badges, including what an ABN format check and a licence review do and do not mean.",
+    "Plain-English explanation of Ubertradies verification badges, including what an ABN check and a licence check do and do not mean.",
   path: "/verification",
 });
 
 const ITEMS = [
   ["badgeAbnChecked", "badgeAbnExplain"],
-  ["badgeLicenceSupplied", "badgeLicenceExplain"],
+  ["badgeLicenceChecked", "badgeLicenceExplain"],
+  ["badgeInsuranceChecked", "badgeInsuranceExplain"],
+  ["badgeIdentityChecked", "badgeIdentityExplain"],
   ["badgeOperatorReviewed", "badgeOperatorExplain"],
 ] as const;
 

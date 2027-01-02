@@ -1,6 +1,8 @@
 import { withRole, readJson } from "@/lib/api";
-import { isActiveRegion, isTradeSlug } from "@/lib/constants";
-import { sql, sqlOne } from "@/lib/db";
+import { isActiveRegion, isTradeSlug, serviceAreaCountry } from "@/lib/constants";
+import { clearStaleChecks, lockCheckedDetails } from "@/lib/credential-checks";
+import { sql, sqlOne, withTransaction } from "@/lib/db";
+import { normalizeCountry } from "@/lib/geo";
 import { getTradieByUserId } from "@/lib/queries";
 import { listingExceedsPlanLimits } from "@/lib/subscription-plans";
 import { planLimitsForUser } from "@/lib/subscriptions";
@@ -13,6 +15,7 @@ export async function POST(request: Request) {
     const businessName = cleanBusinessName(body.businessName, 80);
     const trade = typeof body.trade === "string" && isTradeSlug(body.trade) ? body.trade : "";
     const region = typeof body.region === "string" && isActiveRegion(body.region.trim()) ? body.region.trim() : "";
+    const country = normalizeCountry(typeof body.country === "string" ? body.country : "");
     const suburb = cleanText(body.suburb, 80) || null;
     const abn = cleanText(body.abn, 40) || null;
     const phone = cleanText(body.phone, 30) || null;
@@ -34,21 +37,31 @@ export async function POST(request: Request) {
           )
         )?.id;
     if (!profileId) return jsonError("Could not save setup.", 500);
-    if (existing) {
-      await sql(`update tradie_profiles set business_name = $2, abn = coalesce($3, abn) where id = $1`, [
+    await withTransaction(async (query) => {
+      const before = await lockCheckedDetails(query, profileId);
+      await query(`update tradie_profiles set business_name = $2, abn = coalesce($3, abn), country = coalesce($4, country) where id = $1`, [
         profileId,
         businessName,
         abn,
+        country || null,
       ]);
-    }
-    await sql(`delete from tradie_trades where tradie_id = $1`, [profileId]);
-    await sql(`insert into tradie_trades (tradie_id, trade_slug) values ($1, $2)`, [profileId, trade]);
-    await sql(`delete from tradie_service_areas where tradie_id = $1`, [profileId]);
-    await sql(`insert into tradie_service_areas (tradie_id, region, suburb) values ($1, $2, $3)`, [
-      profileId,
-      region,
-      suburb,
-    ]);
+      await query(`delete from tradie_trades where tradie_id = $1`, [profileId]);
+      await query(`insert into tradie_trades (tradie_id, trade_slug) values ($1, $2)`, [profileId, trade]);
+      const areas = await query<{ country: string | null }>(
+        `delete from tradie_service_areas a using tradie_profiles p
+         where a.tradie_id = $1 and a.region = $2 and p.id = a.tradie_id
+         returning coalesce(a.country, p.country) as country`,
+        [profileId, region],
+      );
+      await query(`delete from tradie_service_areas where tradie_id = $1`, [profileId]);
+      await query(`insert into tradie_service_areas (tradie_id, region, suburb, country) values ($1, $2, $3, $4)`, [
+        profileId,
+        region,
+        suburb,
+        serviceAreaCountry(region, areas[0]?.country, { city: region, country }),
+      ]);
+      if (before) await clearStaleChecks(query, profileId, before);
+    });
     if (phone) {
       await sql(
         `update users

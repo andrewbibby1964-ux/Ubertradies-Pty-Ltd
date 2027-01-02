@@ -10,13 +10,14 @@ import { BeforeAfterGallery } from "@/components/BeforeAfterGallery";
 import { JobPhotoGallery } from "@/components/JobPhotoGallery";
 import { ReportAccountForm } from "@/components/ReportAccountForm";
 import { ShareUberTradies } from "@/components/ShareUberTradies";
-import { sharedCurrencyRegion, tradeName } from "@/lib/constants";
+import { sharedCurrencyPlace, tradeName } from "@/lib/constants";
 import { credentialsForTrades, needsMedicalRegistration } from "@/lib/credentials";
 import { abrLookupUrl, officialRegisterLinks } from "@/lib/legal-identity";
 import { formatDate, moneyForRegion, rateRange, stars } from "@/lib/format";
 import { publicWebsiteHref } from "@/lib/photos";
 import { getTradieById, listReviewsForTradie, listTradiePhotos } from "@/lib/queries";
 import { listWorkPairsForTradie } from "@/lib/work-photo-store";
+import { formatResponseHours, loadProviderPublicStats, publicRatingVisible } from "@/lib/provider-stats";
 import { pageMetadata, truncateDescription } from "@/lib/seo";
 import { cleanBusinessName } from "@/lib/validate";
 import { ReviewShowcase } from "@/components/ReviewShowcase";
@@ -56,12 +57,17 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
   const reviews = await listReviewsForTradie(tradie.id);
   const photos = await listTradiePhotos(tradie.id);
   const workPairs = await listWorkPairsForTradie(tradie.id);
+  const stats = await loadProviderPublicStats(tradie.id).catch(() => ({
+    completedJobs: 0,
+    averageResponseHours: null,
+    responseSampleCount: 0,
+  }));
   const showcase = await loadShowcase(tradie.id, 8).catch(() => ({ reviews: [], reviewCount: 0, ratingAvg: 0 }));
   const viewer = await getCurrentUser();
   const canWriteReview =
     viewer?.role === "customer" ? await customerCanWriteReview(viewer.id, tradie.id).catch(() => false) : false;
   const website = publicWebsiteHref(tradie.website_url);
-  const rateRegion = sharedCurrencyRegion(tradie.regions);
+  const ratePlace = sharedCurrencyPlace(tradie);
   const requirements = credentialsForTrades(tradie.trades);
   const abnLookup = abrLookupUrl(tradie.abn);
   const registerLinks = officialRegisterLinks(tradie.trades);
@@ -93,6 +99,10 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
             abn={tradie.abn}
             licenceNumber={tradie.licence_number}
             verificationStatus={tradie.verification_status}
+            abnChecked={tradie.abn_checked}
+            licenceChecked={tradie.licence_checked}
+            insuranceChecked={tradie.insurance_checked}
+            identityChecked={tradie.identity_checked}
           />
           {tradie.advertised ? (
             <span className="badge badge-ok">
@@ -157,21 +167,37 @@ export default async function TradieProfilePage({ params }: { params: Promise<{ 
               <T k="rates" />
             </dt>
             <dd>
-              {rateRegion
-                ? `${rateRange(tradie.hourly_rate_min, tradie.hourly_rate_max, rateRegion)}${
-                    tradie.callout_fee ? ` · call-out or session ${moneyForRegion(tradie.callout_fee, rateRegion)}` : ""
+              {ratePlace
+                ? `${rateRange(tradie.hourly_rate_min, tradie.hourly_rate_max, ratePlace.region, ratePlace.country)}${
+                    Number(tradie.callout_fee) > 0
+                      ? ` · call-out or session ${moneyForRegion(tradie.callout_fee, ratePlace.region, ratePlace.country)}`
+                      : ""
                   }`
                 : <T k="confirmRatesMultiCurrency" />}
             </dd>
           </div>
-          <div>
-            <dt className="muted">
-              <T k="rating" />
-            </dt>
-            <dd>
-              {stars(tradie.rating_avg)} · <T k="reviewsCount" vars={{ count: tradie.review_count }} />
-            </dd>
-          </div>
+          {publicRatingVisible(tradie.review_count) ? (
+            <div>
+              <dt className="muted">
+                <T k="rating" />
+              </dt>
+              <dd>
+                {stars(tradie.rating_avg)} · <T k="reviewsCount" vars={{ count: tradie.review_count }} />
+              </dd>
+            </div>
+          ) : null}
+          {stats.completedJobs > 0 ? (
+            <div>
+              <dt className="muted">Completed jobs</dt>
+              <dd>{stats.completedJobs}</dd>
+            </div>
+          ) : null}
+          {stats.averageResponseHours != null ? (
+            <div>
+              <dt className="muted">Average response time</dt>
+              <dd>{formatResponseHours(stats.averageResponseHours)}</dd>
+            </div>
+          ) : null}
           <div>
             <dt className="muted">
               <T k="formName" />

@@ -1,8 +1,9 @@
 import { withRole, readJson } from "@/lib/api";
-import { countryForRegion, currencyForRegion, isActiveRegion, isTradeSlug } from "@/lib/constants";
+import { countryForRegion, currencyForRegion, isActiveRegion, isTradeSlug, serviceAreaCountry } from "@/lib/constants";
 import { isNotApplicable, missingProfileDetails, NOT_APPLICABLE } from "@/lib/credentials";
-import { isValidAbn, looksLikeAbn } from "@/lib/legal-identity";
+import { isMistypedAbn } from "@/lib/legal-identity";
 import { isSupportedCountry, isWorkMode, normalizeCountry } from "@/lib/geo";
+import { clearStaleChecks, lockCheckedDetails } from "@/lib/credential-checks";
 import { withTransaction } from "@/lib/db";
 import { getTradieByUserId } from "@/lib/queries";
 import { normalizeJobAlertRadius, resolveJobAlertPreference } from "@/lib/job-alerts";
@@ -11,7 +12,18 @@ import { requirePrivacyConsent } from "@/lib/privacy-consent";
 import { hasBusinessAdvertising } from "@/lib/credit-ledger";
 import { clampAlertRadius, listingExceedsPlanLimits } from "@/lib/subscription-plans";
 import { planLimitsForUser } from "@/lib/subscriptions";
+import { parseExpiryDate } from "@/lib/tradie-documents";
 import { cleanBusinessName, cleanMultiline, cleanText, cleanWebsite, jsonError, jsonOk, optionalNumber } from "@/lib/validate";
+
+const EXPIRY_FIELDS = [
+  "publicLiabilityExpiry",
+  "insuranceExpiry",
+  "licenceExpiry",
+  "qualificationExpiry",
+  "registrationExpiry",
+  "ndisScreeningExpiry",
+  "wwccExpiry",
+] as const;
 
 export async function GET() {
   return withRole(["tradie"], async (user) => {
@@ -25,6 +37,12 @@ export async function PUT(request: Request) {
     const body = await readJson(request);
     if (!body) return jsonError("Invalid request");
 
+    const badDate = EXPIRY_FIELDS.find((field) => {
+      const value = body[field];
+      return typeof value === "string" && value.trim() !== "" && !parseExpiryDate(value);
+    });
+    if (badDate) return jsonError("Enter a real calendar date for each expiry date, or leave it blank.");
+
     const businessName = cleanBusinessName(body.businessName, 80);
     const bio = cleanMultiline(body.bio, 4000);
     const trades = Array.isArray(body.trades)
@@ -36,7 +54,8 @@ export async function PUT(request: Request) {
     const extraCountry = normalizeCountry(typeof body.country === "string" ? body.country : "");
     const extraCity = typeof body.city === "string" ? body.city.trim().slice(0, 80) : "";
     if (extraCountry && extraCity && !regions.includes(extraCity)) regions.push(extraCity);
-    if (extraCountry && !extraCity && !regions.includes(extraCountry)) regions.push(extraCountry);
+    if (extraCountry && regions.length === 0) regions.push(extraCountry);
+    const typedCity = { city: extraCity, country: extraCountry };
     const languages = Array.isArray(body.languages)
       ? [...new Set(body.languages.filter((item): item is string => typeof item === "string" && item.trim().length > 0))].slice(
           0,
@@ -47,10 +66,6 @@ export async function PUT(request: Request) {
       ? [...new Set(body.workModes.filter((item): item is string => typeof item === "string" && isWorkMode(item)))]
       : [];
     const profileCountry = extraCountry || countryForRegion(regions[0]) || null;
-    const rateCurrency =
-      typeof body.rateCurrency === "string" && body.rateCurrency.trim()
-        ? body.rateCurrency.trim().toUpperCase().slice(0, 8)
-        : currencyForRegion(regions[0], profileCountry);
     const availability =
       body.availability === "limited" || body.availability === "booked" ? body.availability : "available";
     const hourlyMin = optionalNumber(body.hourlyRateMin);
@@ -64,11 +79,7 @@ export async function PUT(request: Request) {
     const publicLiabilityPolicy =
       cleanText(body.publicLiabilityPolicy, 80) || cleanText(body.insurancePolicy, 80) || null;
     const publicLiabilityExpiry =
-      typeof body.publicLiabilityExpiry === "string" && /^\d{4}-\d{2}-\d{2}$/.test(body.publicLiabilityExpiry)
-        ? body.publicLiabilityExpiry
-        : typeof body.insuranceExpiry === "string" && /^\d{4}-\d{2}-\d{2}$/.test(body.insuranceExpiry)
-          ? body.insuranceExpiry
-          : null;
+      parseExpiryDate(body.publicLiabilityExpiry) ?? parseExpiryDate(body.insuranceExpiry);
     const insuranceProvider = publicLiabilityInsurer;
     const insurancePolicy = publicLiabilityPolicy;
     const insuranceExpiry = publicLiabilityExpiry;
@@ -89,12 +100,12 @@ export async function PUT(request: Request) {
       cleanText(body.creditLicenceNumber, 80) ||
       null;
     const registrationProfession = cleanText(body.registrationProfession, 80) || null;
-    const registrationExpiry = dateOrNull(body.registrationExpiry);
+    const registrationExpiry = parseExpiryDate(body.registrationExpiry);
     const medicareProviderNumber = cleanText(body.medicareProviderNumber, 40) || null;
     const ndisScreeningNumber = cleanText(body.ndisScreeningNumber, 80) || null;
-    const ndisScreeningExpiry = dateOrNull(body.ndisScreeningExpiry);
+    const ndisScreeningExpiry = parseExpiryDate(body.ndisScreeningExpiry);
     const wwccNumber = cleanText(body.wwccNumber, 80) || null;
-    const wwccExpiry = dateOrNull(body.wwccExpiry);
+    const wwccExpiry = parseExpiryDate(body.wwccExpiry);
     const policeCheckReference = cleanText(body.policeCheckReference, 80) || null;
     const whiteCardNumber = cleanText(body.whiteCardNumber, 80) || null;
     const arcLicenceNumber = cleanText(body.arcLicenceNumber, 80) || null;
@@ -159,7 +170,13 @@ export async function PUT(request: Request) {
       return jsonError("Choose a supported country, or Remote, Cross-Border, or International.");
     }
     const existingProfile = await getTradieByUserId(user.id);
-    if (abn && looksLikeAbn(abn) && !isValidAbn(abn) && !existingProfile?.is_sample) {
+    const areaCountry = (region: string) =>
+      serviceAreaCountry(region, existingProfile?.region_countries?.[region], typedCity);
+    const rateCurrency =
+      typeof body.rateCurrency === "string" && body.rateCurrency.trim()
+        ? body.rateCurrency.trim().toUpperCase().slice(0, 8)
+        : currencyForRegion(regions[0], areaCountry(regions[0] ?? "") ?? profileCountry);
+    if (isMistypedAbn(abn, profileCountry) && !existingProfile?.is_sample) {
       return jsonError("Enter a valid ABN, or the local business registration number, or mark ABN N/A.");
     }
     const missing = missingProfileDetails({
@@ -205,8 +222,7 @@ export async function PUT(request: Request) {
     }
 
     const existing = existingProfile;
-    let nextStatus = existing?.verification_status ?? "Unverified";
-    if (
+    const nextStatus =
       submitDocuments &&
       (abn ||
         licenceNumber ||
@@ -217,17 +233,18 @@ export async function PUT(request: Request) {
         registrationNumber ||
         ndisScreeningNumber ||
         wwccNumber)
-    ) {
-      if (nextStatus === "Unverified") nextStatus = "Documents Submitted";
-    }
+        ? "Documents Submitted"
+        : "Unverified";
 
     const profile = await withTransaction(async (query) => {
+      const before = existing ? await lockCheckedDetails(query, existing.id) : null;
       const rows = existing
         ? await query<{ id: string }>(
             `update tradie_profiles set
                business_name = $2, bio = $3, hourly_rate_min = $4, hourly_rate_max = $5, callout_fee = $6,
                abn = $7, licence_number = $8, licence_type = $9, insurance_provider = $10, insurance_policy = $11,
-               insurance_expiry = $12, availability = $13, verification_status = $14, country = $15,
+               insurance_expiry = $12, availability = $13,
+               verification_status = case when verification_status = 'Unverified' then $14 else verification_status end, country = $15,
                languages = $16, work_modes = $17, rate_currency = $18,
                public_liability_insurer = $19, public_liability_policy = $20, public_liability_expiry = $21,
                hbcf_provider = $22, hbcf_policy = $23, qualification_name = $24, qualification_number = $25,
@@ -396,6 +413,11 @@ export async function PUT(request: Request) {
           jobAlertEmail,
         ],
       );
+      await query(`update tradie_profiles set licence_expiry = $2, qualification_expiry = $3 where id = $1`, [
+        tradieId,
+        parseExpiryDate(body.licenceExpiry),
+        parseExpiryDate(body.qualificationExpiry),
+      ]);
       await query("delete from tradie_trades where tradie_id = $1", [tradieId]);
       for (const trade of trades) {
         await query("insert into tradie_trades (tradie_id, trade_slug) values ($1, $2)", [tradieId, trade]);
@@ -405,18 +427,16 @@ export async function PUT(request: Request) {
         await query("insert into tradie_service_areas (tradie_id, region, country, work_mode) values ($1, $2, $3, $4)", [
           tradieId,
           region,
-          countryForRegion(region, extraCountry) || extraCountry || null,
+          areaCountry(region),
           workModes[0] ?? null,
         ]);
       }
+      // After the trades and areas, because a licence check covers only the ones it was made for.
+      if (before) await clearStaleChecks(query, tradieId, before);
       return tradieId;
     });
 
     await persistLeadDeliveryPreference({ userId: user.id, tradieId: profile, channel: delivery.channel });
     return jsonOk({ profile: await getTradieByUserId(user.id), id: profile });
   });
-}
-
-function dateOrNull(value: unknown): string | null {
-  return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : null;
 }

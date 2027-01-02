@@ -1,19 +1,43 @@
 "use client";
 
 import { useState } from "react";
-import { VERIFICATION_STATUSES } from "@/lib/constants";
+import { tradeName, VERIFICATION_STATUSES } from "@/lib/constants";
+import { isNotApplicable } from "@/lib/credentials";
+import type { CheckedDetails, Review } from "@/lib/credential-checks";
 import type { TradieCard } from "@/lib/types";
 import { SampleBadge, VerificationBadge } from "./Badges";
 
-export function AdminTradieReview({ tradies }: { tradies: TradieCard[] }) {
+function reviewLines(details: CheckedDetails): string[] {
+  const line = (label: string, ...values: (string | null)[]) =>
+    `${label}: ${values.filter(Boolean).join(" · ") || "not supplied"}`;
+  return [
+    line("Business and legal name", details.business_name, details.legal_name),
+    line("ABN", details.abn),
+    line("Licence", details.licence_type, details.licence_number, details.licence_expiry),
+    line("Trades", ...details.trades.map(tradeName)),
+    line("Works in", ...details.places),
+    line("Main country", details.country),
+    line(
+      "Insurance",
+      details.public_liability_insurer,
+      details.public_liability_policy,
+      details.public_liability_expiry,
+    ),
+    ...Object.entries(details.other)
+      .filter(([, value]) => value && !isNotApplicable(value))
+      .map(([name, value]) => line(name.replaceAll("_", " "), value)),
+  ];
+}
+
+export function AdminTradieReview({ tradies, reviews }: { tradies: TradieCard[]; reviews: Record<string, Review> }) {
   const [rows, setRows] = useState(tradies);
   const [message, setMessage] = useState("");
 
-  async function update(id: string, patch: Record<string, string>) {
+  async function update(id: string, patch: Record<string, string | boolean>) {
     const res = await fetch(`/api/admin/tradies/${id}`, {
       method: "PATCH",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify(patch),
+      body: JSON.stringify({ ...patch, reviewVersion: reviews[id]?.version }),
     });
     const data = await res.json();
     if (!res.ok) {
@@ -37,12 +61,13 @@ export function AdminTradieReview({ tradies }: { tradies: TradieCard[] }) {
           </div>
           <h2 className="text-xl mt-2">{tradie.business_name}</h2>
           <p className="muted text-sm mt-1">{tradie.regions.join(" · ")}</p>
+          {/* Each choice shows what is saved, so a refused or knock-on change is visible straight away. */}
           <div className="mt-4 grid gap-3 md:grid-cols-3">
             <label className="field">
               <span>Verification status</span>
               <select
                 className="input"
-                defaultValue={tradie.verification_status}
+                value={tradie.verification_status}
                 onChange={(event) => update(tradie.id, { verificationStatus: event.target.value })}
               >
                 {VERIFICATION_STATUSES.map((status) => (
@@ -53,10 +78,79 @@ export function AdminTradieReview({ tradies }: { tradies: TradieCard[] }) {
               </select>
             </label>
             <label className="field">
+              <span>ABN checked</span>
+              <select
+                className="input"
+                value={tradie.abn_checked ? "yes" : "no"}
+                onChange={(event) => update(tradie.id, { abnChecked: event.target.value === "yes" })}
+              >
+                <option value="no">Not checked</option>
+                <option value="yes">Checked</option>
+              </select>
+            </label>
+            <label className="field">
+              <span>Licence checked</span>
+              <select
+                className="input"
+                value={tradie.licence_checked ? "yes" : "no"}
+                onChange={(event) => update(tradie.id, { licenceChecked: event.target.value === "yes" })}
+              >
+                <option value="no">Not checked</option>
+                <option value="yes">Checked</option>
+              </select>
+            </label>
+            <label className="field">
+              <span>Insurance evidence checked</span>
+              <select
+                className="input"
+                value={tradie.insurance_checked ? "yes" : "no"}
+                onChange={(event) => update(tradie.id, { insuranceChecked: event.target.value === "yes" })}
+              >
+                <option value="no">Not checked</option>
+                <option value="yes">Checked</option>
+              </select>
+            </label>
+            <label className="field">
+              <span>Identity checked</span>
+              <select
+                className="input"
+                value={tradie.identity_checked ? "yes" : "no"}
+                onChange={(event) => update(tradie.id, { identityChecked: event.target.value === "yes" })}
+              >
+                <option value="no">Not checked</option>
+                <option value="yes">Checked</option>
+              </select>
+            </label>
+            <div className="md:col-span-3">
+              <p className="text-sm font-semibold">Details to check</p>
+              <ul className="mt-1 mb-3 grid gap-1 text-sm">
+                {reviews[tradie.id] ? (
+                  reviewLines(reviews[tradie.id]!.details).map((line) => <li key={line}>{line}</li>)
+                ) : (
+                  <li className="muted">Details are not loaded.</li>
+                )}
+              </ul>
+              <p className="text-sm font-semibold">Uploaded evidence</p>
+              {(reviews[tradie.id]?.documents ?? []).length === 0 ? (
+                <p className="muted text-sm mt-1">No uploaded documents.</p>
+              ) : (
+                <ul className="mt-2 grid gap-1">
+                  {(reviews[tradie.id]?.documents ?? []).map((document) => (
+                    <li key={document.id}>
+                      <a href={`/api/tradie/documents/${document.id}`} target="_blank" rel="noreferrer">
+                        {document.kind}: {document.file_name || "document"}
+                        {document.expiry_date ? ` · expires ${document.expiry_date}` : ""}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <label className="field">
               <span>Listing</span>
               <select
                 className="input"
-                defaultValue={tradie.listing_status}
+                value={tradie.listing_status}
                 onChange={(event) => update(tradie.id, { listingStatus: event.target.value })}
               >
                 <option value="active">Active</option>
