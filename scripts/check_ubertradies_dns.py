@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Check ubertradies.site's apex A records against Vercel's expected IP.
+"""Check ubertradies.site's apex A records against Vercel's DNS targets.
 
 One-shot check:
     python3 check_ubertradies_dns.py
 
-Poll until an exact match (every 60 seconds, for up to 30 minutes):
+Poll until the records match (every 60 seconds, for up to 30 minutes):
     python3 check_ubertradies_dns.py --watch
 
 Only the root A-record set is checked. This does not verify a Vercel project
@@ -23,8 +23,26 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 DOMAIN = "ubertradies.site"
-EXPECTED_A = {"76.76.21.21"}
+# Current Vercel apex targets for this project, plus the legacy shared A record.
+EXPECTED_A_SETS = (
+    {"216.150.1.1", "216.150.16.1"},
+    {"76.76.21.21"},
+)
 DNS_GOOGLE_URL = "https://dns.google/resolve"
+
+
+def is_vercel_anycast(address: str) -> bool:
+    return address == "76.76.21.21" or address.startswith("216.150.")
+
+
+def records_match(actual: set[str], expected_override: set[str] | None = None) -> bool:
+    if not actual:
+        return False
+    if expected_override:
+        return actual == expected_override
+    if actual in EXPECTED_A_SETS:
+        return True
+    return all(is_vercel_anycast(address) for address in actual)
 
 
 def query_a_records(timeout: float) -> tuple[set[str], int]:
@@ -61,14 +79,14 @@ def check_once(timeout: float) -> bool:
         return False
 
     actual_text = ", ".join(sorted(actual)) if actual else "(no A records)"
-    expected_text = ", ".join(sorted(EXPECTED_A))
-    if actual == EXPECTED_A:
-        print(f"[{timestamp()}] PASS: {DOMAIN} A records exactly match {expected_text}.")
+    expected_text = " or ".join(", ".join(sorted(item)) for item in EXPECTED_A_SETS)
+    if records_match(actual):
+        print(f"[{timestamp()}] PASS: {DOMAIN} A records point at Vercel: {actual_text}.")
         return True
 
     print(
         f"[{timestamp()}] MISMATCH: {DOMAIN} A records are {actual_text}; "
-        f"expected exactly {expected_text} (DNS status {dns_status}).",
+        f"expected Vercel targets {expected_text} (DNS status {dns_status}).",
         file=sys.stderr,
     )
     return False
@@ -115,7 +133,7 @@ def main() -> int:
         if remaining <= 0:
             print(
                 f"[{timestamp()}] Timed out after {args.timeout:g}s waiting for "
-                f"{DOMAIN} A records to equal {', '.join(sorted(EXPECTED_A))}.",
+                f"{DOMAIN} A records to point at Vercel.",
                 file=sys.stderr,
             )
             return 1

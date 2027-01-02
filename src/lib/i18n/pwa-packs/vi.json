@@ -1,0 +1,10 @@
+{
+  "installAppTitle": "Cài đặt Ubertradies",
+  "installAppIosHint": "Chạm Chia sẻ, rồi chọn Thêm vào Màn hình chính.",
+  "installAppAndroidHint": "Cài trang này thành ứng dụng để mở nhanh hơn trên thiết bị này.",
+  "installAppDismiss": "Để sau",
+  "offlineTitle": "Bạn đang ngoại tuyến",
+  "offlineLead": "Ubertradies cần internet để xem tin đăng trực tiếp, đăng nhập và thanh toán. Hãy kết nối lại rồi thử lại.",
+  "offlineRetry": "Thử lại",
+  "offlineHome": "Về trang chủ"
+}

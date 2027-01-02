@@ -1,0 +1,613 @@
+import { TRADES, tradeName } from "./constants";
+
+export const HOME_SLIDE_GROUPS = [
+  "trades",
+  "civil",
+  "government",
+  "commercial",
+  "professional",
+  "training",
+  "health",
+] as const;
+
+export type HomeSlideGroup = (typeof HOME_SLIDE_GROUPS)[number];
+export type HomeSlideFilter = HomeSlideGroup | "all";
+
+export const HOME_SLIDE_LABEL_KEYS = [
+  "bricklaying",
+  "tiling",
+  "fencing",
+  "concreting",
+  "roadworks",
+  "drainage",
+  "bridges",
+  "utilities",
+  "council",
+  "civic",
+  "schools",
+  "hospitals",
+  "commercial",
+  "maintenance",
+  "certifiers",
+  "designers",
+] as const;
+
+export const HOME_SLIDE_EXTRA_LABEL_KEYS = ["gardener", "lawnMowing"] as const;
+export type HomeSlideExtraLabelKey = (typeof HOME_SLIDE_EXTRA_LABEL_KEYS)[number];
+
+export type HomeSlideLabelKey = (typeof HOME_SLIDE_LABEL_KEYS)[number];
+
+export type HomeSlide = {
+  id: string;
+  file: string;
+  href: string;
+  alt: string;
+  group: HomeSlideGroup;
+  trade?: string;
+  labelKey?: HomeSlideLabelKey | HomeSlideExtraLabelKey;
+};
+
+function tradeHref(slug: string) {
+  return `/tradies?trade=${encodeURIComponent(slug)}`;
+}
+
+export const HOME_SLIDES: readonly HomeSlide[] = [
+  {
+    id: "electrical",
+    file: "electrical",
+    href: tradeHref("electrical"),
+    alt: "An electrician installing a wall switch",
+    group: "trades",
+    trade: "electrical",
+  },
+  {
+    id: "plumbing",
+    file: "plumbing",
+    href: tradeHref("plumbing"),
+    alt: "A plumber repairing a pipe under a kitchen sink",
+    group: "trades",
+    trade: "plumbing",
+  },
+  {
+    id: "carpentry",
+    file: "carpentry",
+    href: tradeHref("carpentry"),
+    alt: "A carpenter wearing safety glasses building a timber deck",
+    group: "trades",
+    trade: "carpentry",
+  },
+  {
+    id: "building",
+    file: "building",
+    href: tradeHref("building"),
+    alt: "A construction worker guiding a concrete hose on a building site",
+    group: "trades",
+    trade: "building",
+  },
+  {
+    id: "bricklaying",
+    file: "bricklaying",
+    href: "/trades/bricklaying-blocklaying",
+    alt: "Bricklayers laying bricks on an outdoor construction site",
+    group: "trades",
+    labelKey: "bricklaying",
+  },
+  {
+    id: "roofing",
+    file: "roofing",
+    href: tradeHref("roofing"),
+    alt: "Roofers working on a tiled house roof",
+    group: "trades",
+    trade: "roofing",
+  },
+  {
+    id: "painting",
+    file: "painting",
+    href: tradeHref("painting"),
+    alt: "A painter rolling green paint onto a living room wall",
+    group: "trades",
+    trade: "painting",
+  },
+  {
+    id: "tiling",
+    file: "tiling",
+    href: "/trades/tiler",
+    alt: "A tiler laying floor tiles during a renovation",
+    group: "trades",
+    labelKey: "tiling",
+  },
+  {
+    id: "concreting",
+    file: "concreting",
+    href: "/trades/concreter",
+    alt: "Workers finishing a concrete pour on a construction site",
+    group: "trades",
+    labelKey: "concreting",
+  },
+  {
+    id: "hvac",
+    file: "hvac",
+    href: tradeHref("hvac"),
+    alt: "An HVAC technician servicing an outdoor air-conditioning unit",
+    group: "trades",
+    trade: "hvac",
+  },
+  {
+    id: "landscaping-pools",
+    file: "landscaping",
+    href: tradeHref("landscaping-pools"),
+    alt: "Two landscapers planting shrubs in a residential garden",
+    group: "trades",
+    trade: "landscaping-pools",
+  },
+  {
+    id: "gardener",
+    file: "gardener",
+    href: "/trades/gardener",
+    alt: "A gardener pruning a shrub with secateurs in a sunny garden",
+    group: "trades",
+    labelKey: "gardener",
+  },
+  {
+    id: "lawn-mowing",
+    file: "lawn-mowing",
+    href: "/trades/gardener",
+    alt: "A person mowing a green residential lawn on a ride-on mower",
+    group: "trades",
+    labelKey: "lawnMowing",
+  },
+  {
+    id: "fencing",
+    file: "fencing",
+    href: "/trades/fencer",
+    alt: "A person painting a timber fence outdoors",
+    group: "trades",
+    labelKey: "fencing",
+  },
+  {
+    id: "welding",
+    file: "welding",
+    href: tradeHref("welding"),
+    alt: "A welder working with bright sparks in a workshop",
+    group: "trades",
+    trade: "welding",
+  },
+  {
+    id: "cleaning",
+    file: "cleaning",
+    href: tradeHref("cleaning"),
+    alt: "Two cleaners wiping a table and vacuuming a bright living room",
+    group: "trades",
+    trade: "cleaning",
+  },
+  {
+    id: "solar",
+    file: "solar",
+    href: tradeHref("solar"),
+    alt: "Two installers fitting a solar panel on a house roof",
+    group: "trades",
+    trade: "solar",
+  },
+  {
+    id: "civil",
+    file: "civil",
+    href: tradeHref("civil"),
+    alt: "An excavator working on a civil earthworks site",
+    group: "civil",
+    trade: "civil",
+  },
+  {
+    id: "roadworks",
+    file: "roadworks",
+    href: tradeHref("civil"),
+    alt: "A road crew operating paving equipment on a worksite",
+    group: "civil",
+    labelKey: "roadworks",
+  },
+  {
+    id: "drainage",
+    file: "drainage",
+    href: tradeHref("civil"),
+    alt: "A drainage trench with a pipe being installed",
+    group: "civil",
+    labelKey: "drainage",
+  },
+  {
+    id: "bridges",
+    file: "bridges",
+    href: "/categories#trade",
+    alt: "A bridge under construction with cranes overhead",
+    group: "civil",
+    labelKey: "bridges",
+  },
+  {
+    id: "utilities",
+    file: "utilities",
+    href: "/categories#trade",
+    alt: "High-voltage transmission towers and power lines at sunset",
+    group: "civil",
+    labelKey: "utilities",
+  },
+  {
+    id: "council",
+    file: "council",
+    href: "/categories#trade",
+    alt: "Council workers sweeping a tree-lined public footpath",
+    group: "government",
+    labelKey: "council",
+  },
+  {
+    id: "civic",
+    file: "civic",
+    href: "/categories",
+    alt: "Shelves of books inside a public library",
+    group: "government",
+    labelKey: "civic",
+  },
+  {
+    id: "schools",
+    file: "schools",
+    href: "/categories#training",
+    alt: "Exterior of a school building and courtyard",
+    group: "government",
+    labelKey: "schools",
+  },
+  {
+    id: "hospitals",
+    file: "hospitals",
+    href: "/categories#health",
+    alt: "Exterior of a hospital building with a green cross sign",
+    group: "government",
+    labelKey: "hospitals",
+  },
+  {
+    id: "commercial",
+    file: "commercial",
+    href: "/categories#business",
+    alt: "A commercial warehouse aisle with stocked industrial shelving",
+    group: "commercial",
+    labelKey: "commercial",
+  },
+  {
+    id: "mechanics",
+    file: "mechanics",
+    href: tradeHref("mechanics"),
+    alt: "A mechanic working on a car engine",
+    group: "commercial",
+    trade: "mechanics",
+  },
+  {
+    id: "maintenance",
+    file: "maintenance",
+    href: "/trades/handyman",
+    alt: "A maintenance worker drilling into a wall during a repair",
+    group: "commercial",
+    labelKey: "maintenance",
+  },
+  {
+    id: "transport-logistics",
+    file: "transport",
+    href: tradeHref("transport-logistics"),
+    alt: "Two removalists carrying a sofa into a home",
+    group: "commercial",
+    trade: "transport-logistics",
+  },
+  {
+    id: "hospitality",
+    file: "hospitality",
+    href: tradeHref("hospitality"),
+    alt: "Hospitality staff serving customers in a cafe",
+    group: "commercial",
+    trade: "hospitality",
+  },
+  {
+    id: "general-labour",
+    file: "labour",
+    href: tradeHref("general-labour"),
+    alt: "Construction labourers working with tools and materials on a site",
+    group: "commercial",
+    trade: "general-labour",
+  },
+  {
+    id: "other-skill",
+    file: "other-skill",
+    href: tradeHref("other-skill"),
+    alt: "A skilled worker measuring and marking a timber board",
+    group: "commercial",
+    trade: "other-skill",
+  },
+  {
+    id: "other-business",
+    file: "other-business",
+    href: tradeHref("other-business"),
+    alt: "A local business stall with goods on display",
+    group: "commercial",
+    trade: "other-business",
+  },
+  {
+    id: "architecture-design",
+    file: "architecture",
+    href: tradeHref("architecture-design"),
+    alt: "An architect drawing plans at a studio desk",
+    group: "professional",
+    trade: "architecture-design",
+  },
+  {
+    id: "designers",
+    file: "designers",
+    href: tradeHref("architecture-design"),
+    alt: "A designed open-plan living room and kitchen interior",
+    group: "professional",
+    labelKey: "designers",
+  },
+  {
+    id: "engineering",
+    file: "engineering",
+    href: tradeHref("engineering"),
+    alt: "An engineer reviewing work on a construction site",
+    group: "professional",
+    trade: "engineering",
+  },
+  {
+    id: "surveying",
+    file: "surveying",
+    href: tradeHref("surveying"),
+    alt: "A surveyor using a theodolite in a grassy field",
+    group: "professional",
+    trade: "surveying",
+  },
+  {
+    id: "certifiers",
+    file: "certifiers",
+    href: "/categories#engineering",
+    alt: "A building certifier inspecting a residential exterior",
+    group: "professional",
+    labelKey: "certifiers",
+  },
+  {
+    id: "legal-services",
+    file: "legal",
+    href: tradeHref("legal-services"),
+    alt: "A solicitor explaining documents to a client in an office",
+    group: "professional",
+    trade: "legal-services",
+  },
+  {
+    id: "accounting",
+    file: "accounting",
+    href: tradeHref("accounting"),
+    alt: "An accountant reviewing financial reports with a client",
+    group: "professional",
+    trade: "accounting",
+  },
+  {
+    id: "consulting",
+    file: "consulting",
+    href: tradeHref("consulting"),
+    alt: "Consultants meeting around a table in an office",
+    group: "professional",
+    trade: "consulting",
+  },
+  {
+    id: "it-technology",
+    file: "it",
+    href: tradeHref("it-technology"),
+    alt: "An IT technician setting up a computer and network equipment",
+    group: "professional",
+    trade: "it-technology",
+  },
+  {
+    id: "creative-media",
+    file: "creative",
+    href: tradeHref("creative-media"),
+    alt: "A photographer holding a camera in a studio",
+    group: "professional",
+    trade: "creative-media",
+  },
+  {
+    id: "insurance-broking",
+    file: "insurance",
+    href: tradeHref("insurance-broking"),
+    alt: "An insurance broker discussing documents with a client",
+    group: "professional",
+    trade: "insurance-broking",
+  },
+  {
+    id: "insurer",
+    file: "insurer",
+    href: tradeHref("insurer"),
+    alt: "An insurance professional reviewing paperwork with a client",
+    group: "professional",
+    trade: "insurer",
+  },
+  {
+    id: "money-broking",
+    file: "money-broking",
+    href: tradeHref("money-broking"),
+    alt: "A finance broker meeting a client across a desk",
+    group: "professional",
+    trade: "money-broking",
+  },
+  {
+    id: "lending",
+    file: "lending",
+    href: tradeHref("lending"),
+    alt: "A lender discussing finance documents with a client",
+    group: "professional",
+    trade: "lending",
+  },
+  {
+    id: "financial-services",
+    file: "finance",
+    href: tradeHref("financial-services"),
+    alt: "A financial adviser reviewing reports with a client",
+    group: "professional",
+    trade: "financial-services",
+  },
+  {
+    id: "trade-education",
+    file: "training",
+    href: tradeHref("trade-education"),
+    alt: "A trade trainer teaching two apprentices to measure timber",
+    group: "training",
+    trade: "trade-education",
+  },
+  {
+    id: "apprentices",
+    file: "apprentices",
+    href: tradeHref("apprentices"),
+    alt: "Apprentices learning practical skills in a workshop",
+    group: "training",
+    trade: "apprentices",
+  },
+  {
+    id: "nurse-education",
+    file: "nurse-education",
+    href: tradeHref("nurse-education"),
+    alt: "A nurse educator training colleagues in a clinical setting",
+    group: "training",
+    trade: "nurse-education",
+  },
+  {
+    id: "teaching",
+    file: "teaching",
+    href: tradeHref("teaching"),
+    alt: "A teacher leading a classroom lesson",
+    group: "training",
+    trade: "teaching",
+  },
+  {
+    id: "english-teaching",
+    file: "english-teaching",
+    href: tradeHref("english-teaching"),
+    alt: "An English teacher writing on a classroom whiteboard",
+    group: "training",
+    trade: "english-teaching",
+  },
+  {
+    id: "tutoring",
+    file: "tutoring",
+    href: tradeHref("tutoring"),
+    alt: "A tutor helping a student with study materials",
+    group: "training",
+    trade: "tutoring",
+  },
+  {
+    id: "workplace-training",
+    file: "workplace-training",
+    href: tradeHref("workplace-training"),
+    alt: "A workplace trainer briefing staff in safety gear",
+    group: "training",
+    trade: "workplace-training",
+  },
+  {
+    id: "other-training",
+    file: "other-training",
+    href: tradeHref("other-training"),
+    alt: "A trainer demonstrating first aid on a practice manikin",
+    group: "training",
+    trade: "other-training",
+  },
+  {
+    id: "nursing",
+    file: "nursing",
+    href: tradeHref("nursing"),
+    alt: "A nurse caring for a patient in a hospital bed",
+    group: "health",
+    trade: "nursing",
+  },
+  {
+    id: "medicine",
+    file: "medicine",
+    href: tradeHref("medicine"),
+    alt: "A doctor speaking with a patient during a consultation",
+    group: "health",
+    trade: "medicine",
+  },
+  {
+    id: "allied-health",
+    file: "allied-health",
+    href: tradeHref("allied-health"),
+    alt: "An allied health practitioner treating a client in a clinic",
+    group: "health",
+    trade: "allied-health",
+  },
+  {
+    id: "care-support",
+    file: "care-support",
+    href: tradeHref("care-support"),
+    alt: "A care worker supporting people during a community visit",
+    group: "health",
+    trade: "care-support",
+  },
+  {
+    id: "ndis-support",
+    file: "ndis",
+    href: tradeHref("ndis-support"),
+    alt: "A doctor and a nurse talking with a wheelchair user during a community disability support visit",
+    group: "health",
+    trade: "ndis-support",
+  },
+  {
+    id: "ndis-coordination",
+    file: "ndis-coordination",
+    href: tradeHref("ndis-coordination"),
+    alt: "A support coordinator meeting with a participant",
+    group: "health",
+    trade: "ndis-coordination",
+  },
+  {
+    id: "ndis-plan-management",
+    file: "ndis-plan",
+    href: tradeHref("ndis-plan-management"),
+    alt: "A plan manager reviewing documents with a client",
+    group: "health",
+    trade: "ndis-plan-management",
+  },
+  {
+    id: "ndis-allied-health",
+    file: "ndis-allied",
+    href: tradeHref("ndis-allied-health"),
+    alt: "An allied health session supporting mobility and recovery",
+    group: "health",
+    trade: "ndis-allied-health",
+  },
+];
+
+export const HOME_FEATURED_SLIDE_IDS = [
+  "cleaning",
+  "electrical",
+  "plumbing",
+  "carpentry",
+  "building",
+  "gardener",
+  "lawn-mowing",
+  "landscaping-pools",
+  "nursing",
+  "ndis-support",
+  "care-support",
+  "legal-services",
+  "accounting",
+] as const;
+
+export function orderedHomeSlides(slides: readonly HomeSlide[] = HOME_SLIDES) {
+  const featured = HOME_FEATURED_SLIDE_IDS.map((id) => slides.find((slide) => slide.id === id)).filter(
+    (slide): slide is HomeSlide => Boolean(slide),
+  );
+  const featuredIds = new Set(featured.map((slide) => slide.id));
+  return [...featured, ...slides.filter((slide) => !featuredIds.has(slide.id))];
+}
+
+export function homeSlideCaptionFallback(slide: HomeSlide) {
+  if (slide.trade) return tradeName(slide.trade);
+  return slide.id;
+}
+
+export function coveredTradeSlugs() {
+  return new Set(HOME_SLIDES.map((slide) => slide.trade).filter((slug): slug is string => Boolean(slug)));
+}
+
+export function missingCatalogTrades() {
+  const covered = coveredTradeSlugs();
+  return TRADES.map((trade) => trade.slug).filter((slug) => !covered.has(slug));
+}

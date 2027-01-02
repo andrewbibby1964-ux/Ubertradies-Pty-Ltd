@@ -92,7 +92,7 @@ export async function bookPaidQuote(paymentId: string, sessionId: string, paymen
       payment.job_id,
       payment.quote_id,
     ]);
-    await query(`update quotes set status = 'accepted' where id = $1`, [payment.quote_id]);
+    await query(`update quotes set status = 'accepted', accepted_at = now() where id = $1`, [payment.quote_id]);
     await query(`update jobs set status = 'Booked', booked_quote_id = $1, updated_at = now() where id = $2`, [
       payment.quote_id,
       payment.job_id,

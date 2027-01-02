@@ -1,41 +1,151 @@
-import { LIVE_MARKETPLACE_NOTICE, MARKETPLACE_DISCLAIMER } from "@/lib/entity";
+import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
+import { T } from "@/components/T";
+import { UponPledgeNotice } from "@/components/UponPledgeNotice";
+import { PricingChoice } from "@/components/PricingChoice";
+import { localeFromPageSearch } from "@/lib/page-locale";
+import { howItWorksFaqJsonLd, pageMetadata } from "@/lib/seo";
+import { getCurrentUser } from "@/lib/auth";
+import { canViewTradiePricing } from "@/lib/tradie-access";
 
-export default function HowItWorksPage() {
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ lang?: string | string[] }>;
+}) {
+  return pageMetadata({
+    title: "How Ubertradies works",
+    description:
+      "Customers can post a job for free. Direct contact requests need a paid credit pack. See hiring, payments, complaints, and licence checks.",
+    path: "/how-it-works",
+    locale: await localeFromPageSearch(searchParams),
+  });
+}
+
+export default async function HowItWorksPage() {
+  const tradieViewer = canViewTradiePricing(await getCurrentUser());
   const steps = [
-    {
-      title: "Tell us what you need",
-      body: "A customer posts a request for lawful work with category, suburb, budget, and timeframe in an opened worldwide market. The automated secretary can draft a job from a short description. No phone line is connected.",
-    },
-    {
-      title: "Find a suitable provider",
-      body: "Browse listed providers by category, region, availability, and rating. Anyone offering lawful work can list a skill, trade, profession, or business. Sample listings stay labelled. Availability depends on the area and the job.",
-    },
-    {
-      title: "Talk through the work",
-      body: "Quote, licences, registrations, insurance, and timing are confirmed with the provider. A live booking is paid with Stripe Checkout in the market currency. Sample jobs are never charged. Provider payouts stay held.",
-    },
-    {
-      title: "Complete the job",
-      body: "A booked job can move through In Progress and Completed, then record a review. Collected booking payments stay with UBERTRADIES PTY LTD while tradie payouts remain held.",
-    },
-  ];
+    { title: "howStep1Title", body: "howStep1Body" },
+    { title: "howStep2Title", body: "howStep2Body" },
+    { title: "howStep3Title", body: "howStep3Body" },
+    { title: "howStep4Title", body: "howStep4Body" },
+  ] as const;
   return (
     <div className="shell py-10">
-      <h1 className="text-4xl">How it works</h1>
-      <p className="muted mt-2 max-w-2xl leading-7">
-        Live path for customers and providers offering lawful skills, trades, professions, and businesses, launched first
-        in NSW and now open worldwide. Quotes use the job market currency.
+      <JsonLd data={howItWorksFaqJsonLd()} />
+      <h1 className="text-4xl">
+        <T k="howItWorksTitle" />
+      </h1>
+      <p className="muted mt-2 max-w-3xl leading-7">
+        <T k="howItWorksLead" />
       </p>
-      <div className="notice mt-6">{LIVE_MARKETPLACE_NOTICE}</div>
-      <p className="muted mt-4 max-w-3xl leading-7">{MARKETPLACE_DISCLAIMER}</p>
-      <div className="grid gap-4 mt-8 md:grid-cols-2">
+      <p className="notice mt-4 max-w-3xl leading-7">
+        <T k="homeCostNote" />
+      </p>
+      <section className="mt-8 grid gap-4">
+        {(
+          [
+            ["plainOperatorTitle", "plainOperatorBody"],
+            ["plainJobsTitle", "plainJobsBody"],
+            ["plainPayTitle", "plainPayBody"],
+            ["plainReviewsTitle", "plainReviewsBody"],
+            ["plainPrivacyTitle", "plainPrivacyBody"],
+          ] as const
+        ).map(([title, body]) => (
+          <article key={title} className="card p-5">
+            <h2 className="text-2xl">
+              <T k={title} />
+            </h2>
+            <p className="muted mt-2 leading-7">
+              <T k={body} />
+            </p>
+          </article>
+        ))}
+        <p className="text-sm">
+          <Link href="/verification">
+            <T k="verificationPageTitle" />
+          </Link>
+          {" · "}
+          <Link href="/complaints">
+            <T k="complaintsTitle" />
+          </Link>
+          {" · "}
+          <Link href="/privacy">
+            <T k="privacyTitle" />
+          </Link>
+        </p>
+      </section>
+      <UponPledgeNotice k="uponHowNote" />
+      {tradieViewer ? (
+        <div className="mt-6">
+          <PricingChoice />
+        </div>
+      ) : null}
+      <section className="mt-8 grid gap-4 md:grid-cols-2">
         {steps.map((step, index) => (
           <div key={step.title} className="card p-6">
-            <p className="text-sm font-semibold text-[var(--copper)]">Step {index + 1}</p>
-            <h2 className="text-2xl mt-2">{step.title}</h2>
-            <p className="muted mt-2 leading-7">{step.body}</p>
+            <p className="text-sm font-semibold text-[var(--forest)]">
+              <T k="stepN" vars={{ n: index + 1 }} />
+            </p>
+            <h2 className="text-2xl mt-2">
+              <T k={step.title} />
+            </h2>
+            <p className="muted mt-2 leading-7">
+              <T k={step.body} />
+            </p>
           </div>
         ))}
+      </section>
+      <section className="mt-8 grid gap-4 md:grid-cols-2">
+        <Link href="/safety" className="card p-5 no-underline">
+          <h2 className="text-2xl">
+            <T k="navSafety" />
+          </h2>
+          <p className="muted mt-2 leading-7">
+            <T k="howTrustSafety" />
+          </p>
+        </Link>
+        <Link href="/complaints" className="card p-5 no-underline">
+          <h2 className="text-2xl">
+            <T k="complaintsTitle" />
+          </h2>
+          <p className="muted mt-2 leading-7">
+            <T k="howTrustComplaints" />
+          </p>
+        </Link>
+        <Link href="/contact" className="card p-5 no-underline">
+          <h2 className="text-2xl">
+            <T k="contactPageTitle" />
+          </h2>
+          <p className="muted mt-2 leading-7">
+            <T k="howTrustSupport" />
+          </p>
+        </Link>
+        <div className="card p-5">
+          <h2 className="text-2xl">
+            <T k="howTrustPaymentsTitle" />
+          </h2>
+          <p className="muted mt-2 leading-7">
+            <T k="howTrustPayments" />
+          </p>
+        </div>
+      </section>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <Link href="/jobs/new" className="btn btn-primary">
+          <T k="postJob" />
+        </Link>
+        <Link href="/tradies" className="btn btn-ghost">
+          <T k="navFindProviders" />
+        </Link>
+        {tradieViewer ? (
+          <Link href="/tradie/jobs" className="btn btn-ghost">
+            <T k="browseOpenJobs" />
+          </Link>
+        ) : (
+          <Link href="/register?role=provider" className="btn btn-forest">
+            <T k="homeRegisterFree" />
+          </Link>
+        )}
       </div>
     </div>
   );

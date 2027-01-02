@@ -14,6 +14,65 @@ export type Pathway = {
 
 export const PATHWAYS: Pathway[] = [
   {
+    id: "australia-start",
+    title: "Australian starting points",
+    audience: "Workers, learners, independent businesses, employers and clients",
+    summary:
+      "National Australian starting points named on the public roadmap: workplace rights, apprenticeships, recognised training, licences and business registration. Users outside Australia should check the equivalent local regulator for the job location. These links are not applications, referrals or eligibility decisions.",
+    links: [
+      {
+        label: "Fair Work Ombudsman",
+        href: "https://www.fairwork.gov.au/",
+        note: "National starting point for workplace rights, pay, awards, and worker classification. Classification depends on the facts.",
+      },
+      {
+        label: "Fair Work Ombudsman — independent contractors",
+        href: "https://www.fairwork.gov.au/find-help-for/independent-contractors",
+        note: "Explains that employment and independent contracting have different rights and obligations. The actual relationship matters.",
+      },
+      {
+        label: "Fair Work Ombudsman — sham contracting",
+        href: "https://www.fairwork.gov.au/find-help-for/independent-contractors/sham-contracting",
+        note: "Starting point if a worker may have been told they are a contractor when the real arrangement is employment.",
+      },
+      {
+        label: "Australian Apprenticeships",
+        href: "https://www.apprenticeships.gov.au/",
+        note: "National starting point for apprenticeships and traineeships. It is not a vacancy, placement, or hiring decision.",
+      },
+      {
+        label: "National Training Register — training.gov.au",
+        href: "https://training.gov.au/",
+        note: "Check the exact registered training organisation, qualification, and approved scope. A listing does not guarantee delivery or a place.",
+      },
+      {
+        label: "business.gov.au — licences and permits",
+        href: "https://business.gov.au/registrations/register-licences-and-permits",
+        note: "Australian Government starting point for business licences and permits. Confirm with the responsible state, territory, or local authority.",
+      },
+      {
+        label: "Australian Business Licence and Information Service",
+        href: "https://ablis.business.gov.au/",
+        note: "National discovery service for licences, approvals, and council requirements. Confirm with the responsible authority.",
+      },
+      {
+        label: "business.gov.au — business starting points",
+        href: "https://business.gov.au/",
+        note: "Official starting points for structure, registration, tax, and operating a business. This is not tax, legal, or licensing advice.",
+      },
+      {
+        label: "Ahpra — register of practitioners",
+        href: "https://www.ahpra.gov.au/Registration/Registers-of-Practitioners.aspx",
+        note: "Australian starting point for checking registered health practitioners, including nurses and doctors. A search is not an Ubertradies verification.",
+      },
+      {
+        label: "Safe Work Australia",
+        href: "https://www.safeworkaustralia.gov.au/",
+        note: "National work health and safety starting point. State and territory regulators administer local duties.",
+      },
+    ],
+  },
+  {
     id: "work",
     title: "Work",
     audience: "Job seekers, apprentices and trainees",
@@ -62,7 +121,7 @@ export const PATHWAYS: Pathway[] = [
       {
         label: "VEVO for organisations — Home Affairs",
         href: "https://immi.homeaffairs.gov.au/visa-conditions-subsite/Pages/vevo-for-organisations.aspx",
-        note: "Official organisation process for checking work rights of a visa holder where relevant. VEVO is limited to visa holders. It is not a universal work-rights check or an Uber Tradies assessment.",
+        note: "Official organisation process for checking work rights of a visa holder where relevant. VEVO is limited to visa holders. It is not a universal work-rights check or an Ubertradies assessment.",
       },
       {
         label: "Hiring someone in Australia — Home Affairs",
@@ -87,7 +146,7 @@ export const PATHWAYS: Pathway[] = [
       {
         label: "WorkSafe New Zealand",
         href: "https://www.worksafe.govt.nz/",
-        note: "New Zealand starting point for workplace health and safety duties. It is not an assessment of a specific worksite and not an Uber Tradies employment decision.",
+        note: "New Zealand starting point for workplace health and safety duties. It is not an assessment of a specific worksite and not an Ubertradies employment decision.",
       },
     ],
   },
@@ -130,7 +189,7 @@ export const PATHWAYS: Pathway[] = [
     title: "Insurance",
     audience: "Worker and employer information",
     summary:
-      "NSW workers compensation information, kept distinct from personal accident, income protection, public liability, and professional indemnity. Uber Tradies does not recommend a policy or decide anyone’s coverage.",
+      "NSW workers compensation information, kept distinct from personal accident, income protection, public liability, and professional indemnity. Ubertradies does not recommend a policy or decide anyone’s coverage.",
     links: [
       {
         label: "How to get workers compensation insurance — SIRA",
@@ -159,7 +218,7 @@ export const PATHWAYS: Pathway[] = [
     title: "Licensing",
     audience: "Australian and New Zealand trade and activity discovery",
     summary:
-      "Official licence discovery for Australia and New Zealand. Australian sources start with national ABLIS and NSW registers from the first launch, then each state and territory regulator. New Zealand sources include Licensed Building Practitioners, the Electrical Workers Registration Board, the Plumbers, Gasfitters and Drainlayers Board, and WorkSafe New Zealand. These sources do not cover every profession, and a search is not a licence application, an eligibility decision, or an Uber Tradies verification.",
+      "Official licence discovery for Australia and New Zealand. Australian sources start with national ABLIS and NSW registers from the first launch, then each state and territory regulator. New Zealand sources include Licensed Building Practitioners, the Electrical Workers Registration Board, the Plumbers, Gasfitters and Drainlayers Board, and WorkSafe New Zealand. These sources do not cover every profession, and a search is not a licence application, an eligibility decision, or an Ubertradies verification.",
     links: [
       {
         label: "Building, trade and specialist licences and registrations — NSW Government",
@@ -183,7 +242,7 @@ export const PATHWAYS: Pathway[] = [
       },
       {
         label: "Building and Plumbing Commission — Victoria",
-        href: "https://www.vba.vic.gov.au/",
+        href: "https://www.bpc.vic.gov.au/",
         note: "Victorian starting point for building and plumbing practitioner information. The Victorian Building Authority now trades as the Building and Plumbing Commission. A search is not a licence decision.",
       },
       {
@@ -194,7 +253,7 @@ export const PATHWAYS: Pathway[] = [
       {
         label: "Building and Energy licence search — Western Australia",
         href: "https://www.wa.gov.au/organisation/building-and-energy/building-and-energy-licence-and-registration-search",
-        note: "Western Australian starting point for building and energy licensing information. It is not an Uber Tradies verification.",
+        note: "Western Australian starting point for building and energy licensing information. It is not an Ubertradies verification.",
       },
       {
         label: "Consumer and Business Services — South Australia",
@@ -214,12 +273,12 @@ export const PATHWAYS: Pathway[] = [
       {
         label: "Building Practitioners Board — Northern Territory",
         href: "https://bpb.nt.gov.au/",
-        note: "Northern Territory starting point for building practitioner registration. It is not a national licence and not an Uber Tradies check.",
+        note: "Northern Territory starting point for building practitioner registration. It is not a national licence and not an Ubertradies check.",
       },
       {
         label: "Licensed Building Practitioners — New Zealand",
         href: "https://www.lbp.govt.nz/",
-        note: "New Zealand starting point for Licensed Building Practitioners. Restricted building work may need an LBP. A search is not a licence decision and not an Uber Tradies verification.",
+        note: "New Zealand starting point for Licensed Building Practitioners. Restricted building work may need an LBP. A search is not a licence decision and not an Ubertradies verification.",
       },
       {
         label: "Find an LBP — public register",
@@ -234,7 +293,7 @@ export const PATHWAYS: Pathway[] = [
       {
         label: "Electrical workers public register",
         href: "https://kete.mbie.govt.nz/ew/ewprsearch/",
-        note: "Official search for New Zealand electrical worker registration and licence history. It is not an Uber Tradies check.",
+        note: "Official search for New Zealand electrical worker registration and licence history. It is not an Ubertradies check.",
       },
       {
         label: "Plumbers, Gasfitters and Drainlayers Board",
@@ -244,7 +303,7 @@ export const PATHWAYS: Pathway[] = [
       {
         label: "Search the PGDB register",
         href: "https://www.pgdb.co.nz/for-consumers/search-the-register",
-        note: "Official New Zealand register search for plumbers, gasfitters, and drainlayers. A listing is not a licence check by Uber Tradies.",
+        note: "Official New Zealand register search for plumbers, gasfitters, and drainlayers. A listing is not a licence check by Ubertradies.",
       },
       {
         label: "WorkSafe New Zealand",
@@ -254,7 +313,7 @@ export const PATHWAYS: Pathway[] = [
       {
         label: "Gas Safe Register",
         href: "https://www.gassaferegister.co.uk/",
-        note: "United Kingdom starting point for gas work registration. Confirm the engineer's current Gas Safe registration before gas work starts. A search is not an Uber Tradies verification.",
+        note: "United Kingdom starting point for gas work registration. Confirm the engineer's current Gas Safe registration before gas work starts. A search is not an Ubertradies verification.",
       },
       {
         label: "Competent person scheme — GOV.UK",
@@ -269,7 +328,7 @@ export const PATHWAYS: Pathway[] = [
       {
         label: "CSCS",
         href: "https://www.cscs.uk.com/",
-        note: "Construction Skills Certification Scheme starting point for site competence cards. A card is not a trade licence and not an Uber Tradies check.",
+        note: "Construction Skills Certification Scheme starting point for site competence cards. A card is not a trade licence and not an Ubertradies check.",
       },
     ],
   },
@@ -278,7 +337,7 @@ export const PATHWAYS: Pathway[] = [
     title: "Finance",
     audience: "NSW business assistance and regulated credit information",
     summary:
-      "Government assistance indexes and consumer credit guidance. Uber Tradies does not provide credit assistance, assess suitability, recommend a broker or product, or decide grant or loan eligibility.",
+      "Government assistance indexes and consumer credit guidance. Ubertradies does not provide credit assistance, assess suitability, recommend a broker or product, or decide grant or loan eligibility.",
     links: [
       {
         label: "Business grants, voucher programs and financial assistance — Service NSW",
@@ -298,7 +357,7 @@ export const PATHWAYS: Pathway[] = [
       {
         label: "Grants and programs — business.gov.au",
         href: "https://business.gov.au/grants-and-programs",
-        note: "Australian Government funding guide. Eligibility is decided by the responsible program, not by Uber Tradies.",
+        note: "Australian Government funding guide. Eligibility is decided by the responsible program, not by Ubertradies.",
       },
     ],
   },

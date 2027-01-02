@@ -16,7 +16,10 @@ export async function GET() {
           status: "degraded",
           service: "uber-tradies",
           operator: "UBERTRADIES PTY LTD",
-          counts,
+          counts: {
+            live: counts.live,
+            note: "live counts are verified marketplace activity from real registrations and posted jobs.",
+          },
           storage,
           payments,
           webhooks,
@@ -29,7 +32,10 @@ export async function GET() {
       status: "ok",
       service: "uber-tradies",
       operator: "UBERTRADIES PTY LTD",
-      counts,
+      counts: {
+        live: counts.live,
+        note: "live counts are verified marketplace activity from real registrations and posted jobs.",
+      },
       storage,
       payments,
       webhooks,

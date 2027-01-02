@@ -1,0 +1,13 @@
+{
+  "git": {
+    "deploymentEnabled": {
+      "claude/forgot-password": false
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/cron/reviews",
+      "schedule": "0 8 * * *"
+    }
+  ]
+}

@@ -1,10 +1,20 @@
 import Link from "next/link";
+import { T } from "@/components/T";
 import { CURRENT_LAUNCH_PHASE, launchSequenceCopy, phaseLabel } from "@/lib/constants";
 import { storageMode } from "@/lib/db";
-import { LIVE_MARKETPLACE_NOTICE, MARKETPLACE_DISCLAIMER, OPERATOR, SAMPLE_DATA_NOTICE } from "@/lib/entity";
+import { OPERATOR } from "@/lib/entity";
 import { stripeConfigured, stripeWebhookConfigured } from "@/lib/stripe";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export const metadata = pageMetadata({
+  title: "Launch status",
+  description:
+    "Operational status for the Ubertradies marketplace operated by UBERTRADIES PTY LTD, including live trading and Checkout connectivity.",
+  path: "/launch-status",
+  index: false,
+});
 
 export default function LaunchStatusPage() {
   const checkoutReady = stripeConfigured();
@@ -13,42 +23,54 @@ export default function LaunchStatusPage() {
 
   return (
     <div className="shell py-10 max-w-3xl">
-      <p className="badge badge-ok">Live public trading</p>
-      <h1 className="text-4xl mt-4">Launch status</h1>
+      <p className="badge badge-ok">
+        <T k="livePublicTrading" />
+      </p>
+      <h1 className="text-4xl mt-4">
+        <T k="launchStatus" />
+      </h1>
       <p className="muted mt-3 leading-7">
-        {OPERATOR.legalName}, ABN {OPERATOR.abn}, ACN {OPERATOR.acn}, operates Uber Tradies as a live marketplace that
-        launched first in New South Wales and is now live worldwide.
+        <T k="launchOperates" vars={{ entity: OPERATOR.legalName, abn: OPERATOR.abn, acn: OPERATOR.acn }} />
       </p>
       <div className="card p-6 mt-6 grid gap-4 leading-7">
-        <p>{LIVE_MARKETPLACE_NOTICE}</p>
-        <p>{SAMPLE_DATA_NOTICE}</p>
-        <p>{MARKETPLACE_DISCLAIMER}</p>
         <p>
-          Marketplace records:{" "}
-          {persistentStorage
-            ? "stored in the persistent database."
-            : "temporary storage only. New accounts, jobs, and quotes may disappear after a restart."}
+          <T k="liveTradingBody" />
         </p>
         <p>
-          Stripe Checkout: {checkoutReady ? "connected. Customers can pay an accepted live quote from the job page in the market currency." : "not connected yet. No charge is taken until Checkout is connected."}
+          <T k="marketplaceDisclaimer" />
         </p>
         <p>
-          Stripe webhooks: {webhookReady ? "connected. Stripe confirms the booking after Checkout." : "not connected yet. After Checkout, the signed-in customer returns to the job page so the booking can be confirmed."}
-        </p>
-        <p>Tradie payouts stay held and are not sent automatically.</p>
-        <p>Roadmap: {launchSequenceCopy()}.</p>
-        <p>
-          Current live phase: {phaseLabel(CURRENT_LAUNCH_PHASE)}. Quotes are charged in the job market currency. Tradie
-          payouts stay held.
+          <T k={persistentStorage ? "recordsPersistent" : "recordsTemporary"} />
         </p>
         <p>
-          <Link href="/jobs/new">Post a job</Link>
+          <T k={checkoutReady ? "checkoutConnected" : "checkoutNotConnected"} />
+        </p>
+        <p>
+          <T k={webhookReady ? "webhookConnectedLaunch" : "webhookNotConnectedLaunch"} />
+        </p>
+        <p>
+          <T k="noJobPayments" />
+        </p>
+        <p>{launchSequenceCopy()}</p>
+        <p>
+          <T k="currentLivePhase" vars={{ phase: phaseLabel(CURRENT_LAUNCH_PHASE) }} />
+        </p>
+        <p>
+          <Link href="/jobs/new">
+            <T k="postJob" />
+          </Link>
           {" · "}
-          <Link href="/register?role=provider">List a skill or business</Link>
+          <Link href="/register?role=provider">
+            <T k="listSkillOrBusiness" />
+          </Link>
           {" · "}
-          <Link href="/terms">Terms of Use</Link>
+          <Link href="/terms">
+            <T k="termsOfUse" />
+          </Link>
           {" · "}
-          <Link href="/privacy">Privacy Policy</Link>
+          <Link href="/privacy">
+            <T k="privacyPolicy" />
+          </Link>
         </p>
       </div>
     </div>

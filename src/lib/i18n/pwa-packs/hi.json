@@ -1,0 +1,10 @@
+{
+  "installAppTitle": "Ubertradies इंस्टॉल करें",
+  "installAppIosHint": "शेयर पर टैप करें, फिर होम स्क्रीन पर जोड़ें चुनें।",
+  "installAppAndroidHint": "इस डिवाइस पर तेज़ पहुँच के लिए इस साइट को ऐप के रूप में इंस्टॉल करें।",
+  "installAppDismiss": "अभी नहीं",
+  "offlineTitle": "आप ऑफ़लाइन हैं",
+  "offlineLead": "लाइव लिस्टिंग, साइन-इन और भुगतान के लिए Ubertradies को इंटरनेट चाहिए। फिर से कनेक्ट करें और दोबारा कोशिश करें।",
+  "offlineRetry": "फिर कोशिश करें",
+  "offlineHome": "होम पर वापस जाएँ"
+}

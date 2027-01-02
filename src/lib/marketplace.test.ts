@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import {
   AUSTRALIAN_REGIONS,
@@ -15,9 +16,25 @@ import {
   regionsForCountry,
   stripeCurrencyForRegion,
 } from "./constants.ts";
-import { LICENSING_CAVEAT, LIVE_MARKETPLACE_NOTICE, OPERATOR } from "./entity.ts";
+import {
+  LICENSING_CAVEAT,
+  LIVE_MARKETPLACE_NOTICE,
+  OPERATOR,
+  SECRETARY,
+  WORLDWIDE_LISTING_MODELS_NOTICE,
+  secretaryPronoun,
+} from "./entity.ts";
 import { PATHWAYS } from "./pathways.ts";
+import { answerSecretary } from "./dennis-cue.ts";
+import { isUuid } from "./validate.ts";
 import { CLARITY_CARDS, READINESS_CHECKS, READINESS_PILLARS, completedReadinessCount, emptyReadinessState } from "./readiness.ts";
+import {
+  FOUR_STEP_ROUTE,
+  OCCUPATION_FAMILIES,
+  PLATFORM_LIMITS,
+  SKILL_STAGES,
+  STARTING_POINTS,
+} from "./roadmap.ts";
 
 describe("Worldwide launch", () => {
   it("opens live trading through the worldwide phase", () => {
@@ -70,6 +87,9 @@ describe("Worldwide launch", () => {
       assert.equal(LIVE_REGIONS.includes(region), true);
     }
     assert.equal(LIVE_COUNTRIES.includes("Australia"), true);
+    assert.match(WORLDWIDE_LISTING_MODELS_NOTICE, /including Australia/);
+    assert.match(WORLDWIDE_LISTING_MODELS_NOTICE, /every region worldwide/);
+    assert.match(LICENSING_CAVEAT, /In Australia/);
     assert.equal(LIVE_COUNTRIES.includes("United Kingdom"), true);
     assert.equal(LIVE_COUNTRIES.includes("Worldwide"), true);
     assert.equal(regionsForCountry("New Zealand").includes("Auckland"), true);
@@ -80,9 +100,9 @@ describe("Worldwide launch", () => {
   });
 
   it("publishes the worldwide roadmap", () => {
-    assert.match(launchSequenceCopy(), /Live: Australia & New Zealand/);
-    assert.match(launchSequenceCopy(), /Live: United Kingdom/);
-    assert.match(launchSequenceCopy(), /Live now: worldwide/);
+    assert.match(launchSequenceCopy(), /Local and international live trading/);
+    assert.match(launchSequenceCopy(), /any country/);
+    assert.doesNotMatch(launchSequenceCopy(), /UK next/);
     assert.equal(PUBLIC_ROADMAP.every((step) => step.status === "live"), true);
     assert.doesNotMatch(launchSequenceCopy(), /Next: United Kingdom/);
   });
@@ -103,11 +123,21 @@ describe("Worldwide launch", () => {
 });
 
 describe("Readiness hub", () => {
-  it("keeps eight pillars, eight checks, and four safety cards", () => {
-    assert.equal(READINESS_PILLARS.length, 8);
+  it("keeps nine occupation families, eight checks, and four safety cards", () => {
+    assert.equal(READINESS_PILLARS.length, 9);
+    assert.equal(OCCUPATION_FAMILIES.length, 9);
     assert.equal(READINESS_CHECKS.length, 8);
     assert.equal(CLARITY_CARDS.length, 4);
+    assert.equal(SKILL_STAGES.length, 8);
+    assert.equal(STARTING_POINTS.length, 6);
+    assert.deepEqual(
+      FOUR_STEP_ROUTE.map((step) => step.title),
+      ["Explore", "Prepare", "Check", "Connect"],
+    );
     assert.equal(completedReadinessCount(emptyReadinessState()), 0);
+    assert.match(PLATFORM_LIMITS, /does not automatically verify licences or credentials/);
+    assert.match(PLATFORM_LIMITS, /does not employ people/);
+    assert.match(PLATFORM_LIMITS, /does not guarantee work/);
   });
 
   it("points New Zealand users at the responsible authorities", () => {
@@ -126,6 +156,16 @@ describe("Readiness hub", () => {
     assert.match(LICENSING_CAVEAT, /Gas Safe Register/);
     assert.match(LICENSING_CAVEAT, /not a regulator, insurer, employer, or licensing authority/);
   });
+
+  it("lists official Australian starting points with a local-regulator caveat", () => {
+    const start = PATHWAYS.find((pathway) => pathway.id === "australia-start");
+    assert.ok(start);
+    const labels = start.links.map((link) => `${link.label} ${link.href}`).join(" ");
+    assert.match(labels, /Fair Work Ombudsman/);
+    assert.match(labels, /Australian Apprenticeships/);
+    assert.match(labels, /training.gov.au/);
+    assert.match(labels, /business.gov.au/);
+  });
 });
 
 describe("Public operator copy", () => {
@@ -133,14 +173,89 @@ describe("Public operator copy", () => {
     assert.equal(OPERATOR.legalName, "UBERTRADIES PTY LTD");
     assert.equal(OPERATOR.abn, "72 702 459 256");
     assert.equal(OPERATOR.acn, "702 459 256");
-    assert.equal(OPERATOR.contactEmail, "ubertradies@gmail.com");
+    assert.equal(OPERATOR.contactEmail, "enquiries@ubertradies.org");
+    assert.equal(OPERATOR.emails.enquiries, "enquiries@ubertradies.org");
+    assert.equal(OPERATOR.emails.help, "help@ubertradies.org");
+    assert.equal(OPERATOR.emails.support, "support@ubertradies.org");
+    assert.equal(OPERATOR.emails.operations, "operations@ubertradies.org");
+    assert.equal(OPERATOR.emails.admin, "admin@ubertradies.org");
+    assert.equal(OPERATOR.emails.owner, "andybibby@ubertradies.org");
+    assert.equal(OPERATOR.phone, "+61 420 112 731");
+    assert.equal(OPERATOR.phoneTel, "+61420112731");
+    assert.equal(OPERATOR.abrUrl, "https://abr.business.gov.au/ABN/View?abn=72702459256");
     assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /81 849 194 804/);
     assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /59 633 765 992/);
     assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /structural1964@gmail.com/);
     assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /Structural Landscaping/);
-    assert.match(LIVE_MARKETPLACE_NOTICE, /worldwide/);
-    assert.match(LIVE_MARKETPLACE_NOTICE, /United Kingdom/);
-    assert.match(LIVE_MARKETPLACE_NOTICE, /market currency/);
+    assert.match(LIVE_MARKETPLACE_NOTICE, /worldwide live trading/);
+    assert.match(LIVE_MARKETPLACE_NOTICE, /local and international marketplace/);
+    assert.match(LIVE_MARKETPLACE_NOTICE, /every city and region/);
+    assert.match(LIVE_MARKETPLACE_NOTICE, /any country/);
+    assert.match(LIVE_MARKETPLACE_NOTICE, /any currency supported by Stripe/);
+    assert.match(LIVE_MARKETPLACE_NOTICE, /daily exchange rates/);
+    assert.match(LIVE_MARKETPLACE_NOTICE, /directly between the parties/);
     assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /once payments are connected/);
+    assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /payouts stay held/);
+    assert.doesNotMatch(LIVE_MARKETPLACE_NOTICE, /booking payments/);
+  });
+
+  it("gates operator tools to the Ubertradies contact email", () => {
+    const operatorSource = readFileSync(new URL("./operator.ts", import.meta.url), "utf8");
+    assert.match(operatorSource, /OPERATOR\.emails\.admin/);
+    assert.match(operatorSource, /OPERATOR\.emails\.operations/);
+    assert.match(operatorSource, /OPERATOR\.emails\.owner/);
+    assert.doesNotMatch(operatorSource, /structural1964@gmail\.com/);
+    assert.equal(OPERATOR.emails.operations, "operations@ubertradies.org");
+  });
+});
+
+describe("Live-site guards", () => {
+  it("rejects invalid listing and job ids before they hit the database", () => {
+    assert.equal(isUuid("1"), false);
+    assert.equal(isUuid("not-a-real-id"), false);
+    assert.equal(isUuid("00000000-0000-4000-8000-000000000209"), true);
+  });
+
+  it("answers how to post a job without drafting a fake job", () => {
+    const reply = answerSecretary("How do I post a job?");
+    assert.match(reply.answer, /free/i);
+    assert.match(reply.answer, /\/jobs\/new|\/how-it-works|\/post-a-job/);
+    assert.equal(reply.job, undefined);
+    assert.equal(reply.draft, undefined);
+  });
+
+  it("gives the secretary Administration phone and legal identification path", () => {
+    assert.equal(SECRETARY.name, "Dennis");
+    assert.equal(SECRETARY.shortName, "Q");
+    assert.equal(SECRETARY.alias, "Cue");
+    assert.equal(SECRETARY.displayName, "Dennis Cue");
+    assert.equal("email" in SECRETARY, false);
+    assert.equal(SECRETARY.phone, "+61 420 112 731");
+    assert.equal(SECRETARY.phoneTel, "+61420112731");
+    assert.equal(secretaryPronoun("her").object, "her");
+    assert.equal(secretaryPronoun("him").object, "him");
+    const email = answerSecretary("What is the secretary email?");
+    assert.match(email.answer, /support@ubertradies\.org|enquiries@ubertradies\.org/);
+    assert.match(email.answer, /Administration/);
+    assert.doesNotMatch(email.answer, /dennis603@bot\.cue\.im/);
+    const named = answerSecretary("What is your name?");
+    assert.match(named.answer, /Dennis Cue/);
+    assert.match(named.answer, /AI/);
+    assert.match(named.answer, /\+61 420 112 731/);
+    const legal = answerSecretary("Who is the legal operator?");
+    assert.match(legal.answer, /UBERTRADIES PTY LTD/);
+    const contract = answerSecretary("Do I need a building contract?");
+    assert.match(contract.answer, /cannot give legal advice/i);
+    const insurance = answerSecretary("I need public liability insurance");
+    assert.match(insurance.answer, /independent broker or insurer/);
+    const finance = answerSecretary("I need finance for a home improvement");
+    assert.match(finance.answer, /cannot give financial advice/i);
+    const monthly = answerSecretary("Can I buy a Starter monthly plan?");
+    assert.match(monthly.answer, /no longer available for new purchases|closed to new purchases/i);
+    assert.match(monthly.answer, /Existing monthly subscribers|existing monthly/i);
+    assert.doesNotMatch(monthly.answer, /A\$49/);
+    const pay = answerSecretary("How do providers pay for leads?");
+    assert.match(pay.answer, /pay per lead|yearly lead pack|Annual Unlimited/i);
+    assert.match(pay.answer, /closed to new purchases|no longer available/i);
   });
 });

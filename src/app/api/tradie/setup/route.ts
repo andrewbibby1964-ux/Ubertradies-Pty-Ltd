@@ -1,0 +1,63 @@
+import { withRole, readJson } from "@/lib/api";
+import { isActiveRegion, isTradeSlug } from "@/lib/constants";
+import { sql, sqlOne } from "@/lib/db";
+import { getTradieByUserId } from "@/lib/queries";
+import { listingExceedsPlanLimits } from "@/lib/subscription-plans";
+import { planLimitsForUser } from "@/lib/subscriptions";
+import { cleanBusinessName, cleanText, jsonError, jsonOk } from "@/lib/validate";
+
+export async function POST(request: Request) {
+  return withRole(["tradie"], async (user) => {
+    const body = await readJson(request);
+    if (!body) return jsonError("Invalid request");
+    const businessName = cleanBusinessName(body.businessName, 80);
+    const trade = typeof body.trade === "string" && isTradeSlug(body.trade) ? body.trade : "";
+    const region = typeof body.region === "string" && isActiveRegion(body.region.trim()) ? body.region.trim() : "";
+    const suburb = cleanText(body.suburb, 80) || null;
+    const abn = cleanText(body.abn, 40) || null;
+    const phone = cleanText(body.phone, 30) || null;
+    if (!businessName || !trade || !region) {
+      return jsonError("Business name, trade, and service area are required to save this step.");
+    }
+    const limits = await planLimitsForUser(user.id);
+    const limitError = listingExceedsPlanLimits(limits, [trade], [region]);
+    if (limitError) return jsonError(limitError);
+    const existing = await getTradieByUserId(user.id);
+    const profileId = existing
+      ? existing.id
+      : (
+          await sqlOne<{ id: string }>(
+            `insert into tradie_profiles (user_id, business_name, bio, abn, listing_status, setup_pending)
+             values ($1, $2, '', $3, 'hidden', true)
+             returning id`,
+            [user.id, businessName, abn],
+          )
+        )?.id;
+    if (!profileId) return jsonError("Could not save setup.", 500);
+    if (existing) {
+      await sql(`update tradie_profiles set business_name = $2, abn = coalesce($3, abn) where id = $1`, [
+        profileId,
+        businessName,
+        abn,
+      ]);
+    }
+    await sql(`delete from tradie_trades where tradie_id = $1`, [profileId]);
+    await sql(`insert into tradie_trades (tradie_id, trade_slug) values ($1, $2)`, [profileId, trade]);
+    await sql(`delete from tradie_service_areas where tradie_id = $1`, [profileId]);
+    await sql(`insert into tradie_service_areas (tradie_id, region, suburb) values ($1, $2, $3)`, [
+      profileId,
+      region,
+      suburb,
+    ]);
+    if (phone) {
+      await sql(
+        `update users
+         set phone = $2,
+             phone_verified_at = case when phone is distinct from $2 then null else phone_verified_at end
+         where id = $1`,
+        [user.id, phone],
+      );
+    }
+    return jsonOk({ ok: true, listingStatus: existing?.listing_status ?? "hidden" });
+  });
+}

@@ -33,6 +33,7 @@ export function AdminTradieReview({ tradies }: { tradies: TradieCard[] }) {
             <SampleBadge show={tradie.is_sample} />
             <VerificationBadge status={tradie.verification_status} />
             <span className="badge badge-muted">{tradie.listing_status}</span>
+            {tradie.founding_tradie ? <span className="badge badge-ok">Founding tradie</span> : null}
           </div>
           <h2 className="text-xl mt-2">{tradie.business_name}</h2>
           <p className="muted text-sm mt-1">{tradie.regions.join(" · ")}</p>

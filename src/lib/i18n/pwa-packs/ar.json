@@ -1,0 +1,10 @@
+{
+  "installAppTitle": "تثبيت Ubertradies",
+  "installAppIosHint": "اضغط مشاركة ثم إضافة إلى الشاشة الرئيسية.",
+  "installAppAndroidHint": "ثبّت هذا الموقع كتطبيق للوصول إليه بسرعة على هذا الجهاز.",
+  "installAppDismiss": "ليس الآن",
+  "offlineTitle": "أنت غير متصل",
+  "offlineLead": "يحتاج Ubertradies إلى اتصال بالإنترنت للإعلانات المباشرة وتسجيل الدخول والمدفوعات. أعد الاتصال ثم حاول مرة أخرى.",
+  "offlineRetry": "حاول مرة أخرى",
+  "offlineHome": "العودة إلى الصفحة الرئيسية"
+}

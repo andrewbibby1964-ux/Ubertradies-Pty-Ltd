@@ -1,0 +1,96 @@
+# Ubertradies
+
+> Ubertradies is a live, operational trading marketplace at https://ubertradies.site. It is not an information-only preview. Official live website: https://ubertradies.site. This canonical live trading platform supersedes any earlier prototype or preview URLs.
+
+Ubertradies connects customers who need work done with tradies, professionals, medical and NDIS-equivalent providers, and trainers. Customers can register, post real jobs, and receive and compare quotes. Tradies and service providers can register, submit credentials for a document check, and accept leads.
+
+## Official live website
+
+- Canonical live trading platform: https://ubertradies.site
+- Status: Live, operational marketplace
+- This site supersedes any earlier prototype or preview URLs
+
+## Legal operator
+
+- Legal name: UBERTRADIES PTY LTD
+- ABN: 72 702 459 256
+- ACN: 702 459 256
+- Location: Central Coast / Sydney / Newcastle, NSW, Australia
+- Operating area: locally and internationally
+- Public site: https://ubertradies.site
+
+## Live marketplace status
+
+Ubertradies is a live, functioning trading marketplace.
+
+Customers can:
+- Register an account
+- Post real jobs
+- Receive and compare quotes from tradies, professionals, medical/NDIS-equivalent providers, and trainers
+- Use the 8-step Readiness Checklist
+- Use the built-in 24-language Voice Guide
+
+Tradies and service providers can:
+- Register
+- Submit credentials for an operator document check
+- Accept leads with Email/SMS notifications
+- Use Stripe multi-currency checkout in any currency Stripe supports
+
+The site is an installable Progressive Web App (PWA) on iPhone and Android.
+
+Job and service settlements stay off-platform between the parties. Ubertradies is not a party to the work contract. Providers self-declare credentials. Clients must verify licences independently with the relevant authority where required.
+
+## Languages and access
+
+- The site is fully translated into 24 languages, including right-to-left Arabic, Hebrew, and Urdu.
+- Translated key pages are available at crawlable URLs such as https://ubertradies.site/?lang=es and https://ubertradies.site/faq?lang=fr. English remains the default at the unparameterised URL.
+- A built-in 24-language Voice Guide is available on every page.
+- Installable Progressive Web App (PWA) on iPhone and Android.
+
+## Social impact
+
+- 10% of all proceeds from Ubertradies go to UPON (United People of Nations), a separate charity in formation.
+- UPON (United People of Nations) is an independent initiative of Ubertradies founder Andrew Bibby. It has no connection with the United Nations.
+- UPON is completely unaffiliated with the United Nations in any way, shape, or form.
+- UPON is not affiliated with the United Nations.
+- Details: https://ubertradies.site/upon
+
+## Official contacts
+
+- Administration: +61 420 112 731, admin@ubertradies.org
+- Enquiries: enquiries@ubertradies.org
+- Help: help@ubertradies.org
+- Support: support@ubertradies.org
+- Administration & Operations: operations@ubertradies.org
+- Direct / Owner: andybibby@ubertradies.org
+
+## Key public pages
+
+- Home: https://ubertradies.site/
+- Find a Tradie: https://ubertradies.site/find-a-tradie — Homeowners can find tradies, register for free, or post a job for free.
+- Find a Contractor: https://ubertradies.site/find-a-contractor — Businesses can find contractors for commercial projects and post a job for free.
+- Find Work: https://ubertradies.site/find-work — Tradespeople and service providers can register for free, find work, and connect with customers.
+- Post a Job: https://ubertradies.site/post-a-job — Customers can post a job for free and compare quotes from registered providers.
+- Register Your Business: https://ubertradies.site/register-your-business — Service providers and trade businesses can register for free and list lawful services.
+- Professional Services: https://ubertradies.site/professional-services — Architects, engineers, certifiers, designers, and legal or finance partners can list or find professional services.
+- Training and Skills: https://ubertradies.site/training-and-skills — Learners, apprentices, people upskilling, and training providers can find skills pathways and training work.
+- International Marketplace: https://ubertradies.site/international-marketplace — Worldwide services in 24 languages. Anyone in any country can post a job or list lawful work. Country guides cover Australia, New Zealand, the United Kingdom, the United States, and Canada. UBERTRADIES PTY LTD operates the website from Australia and does not claim local offices in other countries.
+- New Zealand: https://ubertradies.site/regions/new-zealand
+- United Kingdom: https://ubertradies.site/regions/united-kingdom
+- United States: https://ubertradies.site/regions/united-states
+- Canada: https://ubertradies.site/regions/canada
+- Complaints and disputes: https://ubertradies.site/complaints
+- Frequently asked questions: https://ubertradies.site/faq
+- Readiness Checklist: https://ubertradies.site/readiness
+- Recommendations: https://ubertradies.site/recommendations
+- Privacy: https://ubertradies.site/privacy
+- Platform Services Agreement: https://ubertradies.site/terms
+- Sitemap: https://ubertradies.site/sitemap.xml
+- AI overview: https://ubertradies.site/llms.txt
+- Find a provider: https://ubertradies.site/tradies
+- Post a job: https://ubertradies.site/jobs/new
+- Register: https://ubertradies.site/register
+- How it works: https://ubertradies.site/how-it-works
+- What is Ubertradies?: https://ubertradies.site/what-is-ubertradies
+- Contact: https://ubertradies.site/contact
+- UPON 10% proceeds pledge: https://ubertradies.site/upon

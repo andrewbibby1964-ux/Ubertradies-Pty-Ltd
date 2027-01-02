@@ -36,9 +36,9 @@ export async function buildOperatorBriefing(): Promise<OperatorBriefing> {
     actions.push(`${urgent} open job${urgent === 1 ? "" : "s"} marked urgent. Review the job thread.`);
   }
 
-  actions.push("Sample jobs are never charged. Live bookings use Stripe Checkout in the market currency when payments are connected. Tradie payouts stay held.");
-  actions.push("Live trading launched first in NSW and is now open worldwide. Terms of Use and the Privacy Policy are live.");
-  actions.push("No phone line is connected. Website intake stays on the secretary page.");
+  actions.push("Sample jobs are never charged. Anyone can register their skills and services for free, and posting any job is free. Live users can spend platform credits to unlock leads. Job settlements stay off-platform.");
+  actions.push("Worldwide live trading is open. The Platform Services Agreement and the Privacy Policy are live.");
+  actions.push("Dennis Cue answers the site phone on +61 420 112 731. Website intake stays on the secretary page.");
 
   const jobLine =
     openJobs.length === 0
@@ -46,7 +46,7 @@ export async function buildOperatorBriefing(): Promise<OperatorBriefing> {
       : `Open jobs include ${openJobs.map((job) => `${job.title} (${job.region})`).join("; ")}.`;
 
   return {
-    summary: `Automated operator briefing for UBERTRADIES PTY LTD. ${counts.tradies} listed tradies, ${counts.openJobs} open jobs, ${counts.activeQuotes} active quotes, and ${counts.bookings} bookings. ${jobLine}`,
+    summary: `Automated operator briefing for UBERTRADIES PTY LTD. Verified live activity: ${counts.live.tradies} listed tradies, ${counts.live.openJobs} open jobs, ${counts.live.activeQuotes} active quotes, and ${counts.live.bookings} bookings. Sample / Demo records (illustrative seed data, not live activity): ${counts.sample.tradies} providers, ${counts.sample.openJobs} open jobs, ${counts.sample.activeQuotes} quotes, and ${counts.sample.bookings} bookings. ${jobLine}`,
     actions,
   };
 }

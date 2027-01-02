@@ -1,3 +1,4 @@
+import { T } from "@/components/T";
 import {
   AUSTRALIAN_STATES,
   CANADA_REGIONS,
@@ -26,14 +27,16 @@ const GROUPS = [
 
 export function RegionOptions({
   includeAll = false,
-  allLabel = "All live markets",
 }: {
   includeAll?: boolean;
-  allLabel?: string;
 }) {
   return (
     <>
-      {includeAll ? <option value="">{allLabel}</option> : null}
+      {includeAll ? (
+        <option value="">
+          <T k="searchAllRegions" />
+        </option>
+      ) : null}
       {GROUPS.map((group) => (
         <optgroup key={group.label} label={isLivePhase(group.phase) ? group.label : `${group.label} — held`}>
           {group.regions.map((region) => (

@@ -21,7 +21,9 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
 
     await sqlOne(
       `update tradie_profiles
-       set verification_status = $2, listing_status = $3, compliance_notes = $4, updated_at = now()
+       set verification_status = $2, listing_status = $3, compliance_notes = $4,
+           setup_pending = case when $3 = 'hidden' then false else setup_pending end,
+           updated_at = now()
        where id = $1
        returning id`,
       [id, status, listing, notes],

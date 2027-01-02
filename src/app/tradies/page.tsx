@@ -1,20 +1,76 @@
+import Link from "next/link";
+import { BenchmarksCta } from "@/components/BenchmarksCta";
 import { CategoryOptions } from "@/components/CategoryOptions";
 import { RegionOptions } from "@/components/RegionOptions";
+import { PublicJsonLd } from "@/components/PublicJsonLd";
+import { ShareUberTradies } from "@/components/ShareUberTradies";
+import { T } from "@/components/T";
 import { TradieCard } from "@/components/TradieCard";
+import { FoundingTradiesEmpty } from "@/components/FoundingEmptyState";
+import { ComplianceCheckNotice } from "@/components/ComplianceCheckNotice";
+import { VerifyScopeSummary } from "@/components/VerifyScopeNotice";
 import {
   AUSTRALIAN_STATES,
   AVAILABILITY,
   LIVE_COUNTRIES,
-  LIVE_REGIONS,
   isActiveRegion,
   isAustralianStateCode,
   isLiveCountry,
+  isRegion,
+  isTradeSlug,
   marketForRegion,
-  regionsForCountry,
   regionsForState,
   stateName,
+  tradeName,
 } from "@/lib/constants";
+import { resolveQuickSearchLocation } from "@/lib/home-quick-search";
 import { listTradies } from "@/lib/queries";
+import { pageMetadata, tradiesDirectoryCopy, tradiesDirectoryPath } from "@/lib/seo";
+import { SEO_REGION_LANDINGS, SEO_TRADE_LANDINGS, seoRegionPath, seoTradePath } from "@/lib/seo-landings";
+import type { Metadata } from "next";
+
+function directoryFilters(params: Record<string, string | string[] | undefined>) {
+  const trade = typeof params.trade === "string" && isTradeSlug(params.trade) ? params.trade : "";
+  const region = typeof params.region === "string" && isRegion(params.region) ? params.region : "";
+  const country = typeof params.country === "string" && isLiveCountry(params.country) ? params.country : "";
+  const state = typeof params.state === "string" && isAustralianStateCode(params.state) ? params.state : "";
+  return {
+    trade,
+    tradeName: trade ? tradeName(trade) : "",
+    country,
+    state,
+    stateName: state ? stateName(state) : "",
+    region,
+    q: typeof params.q === "string" ? params.q.trim() : "",
+  };
+}
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}): Promise<Metadata> {
+  const filters = directoryFilters(await searchParams);
+  const filtered = Boolean(filters.trade || filters.country || filters.state || filters.region);
+  // Keep the main directory indexed, but not filtered pages with nobody listed.
+  const hasResults =
+    !filtered ||
+    (await listTradies({
+      trade: filters.trade || undefined,
+      region: filters.region || undefined,
+      regions: !filters.region && !filters.country && isAustralianStateCode(filters.state) ? regionsForState(filters.state) : undefined,
+      country: filters.country || undefined,
+    })
+      .then((tradies) => tradies.length > 0)
+      .catch(() => true));
+  const copy = tradiesDirectoryCopy(filters);
+  return pageMetadata({
+    title: copy.title,
+    description: copy.description,
+    path: tradiesDirectoryPath(filters),
+    index: filters.q === "" && hasResults,
+  });
+}
 
 export default async function TradiesPage({
   searchParams,
@@ -29,75 +85,108 @@ export default async function TradiesPage({
   const availability = typeof params.availability === "string" ? params.availability : "";
   const minRating = typeof params.minRating === "string" ? Number(params.minRating) : 0;
   const q = typeof params.q === "string" ? params.q : "";
-  const market = region ? marketForRegion(region) : undefined;
+  const suburb = typeof params.suburb === "string" ? params.suburb.trim() : "";
+  const resolvedLocation = resolveQuickSearchLocation(suburb);
+  const language = typeof params.language === "string" ? params.language : "";
+  const workMode = typeof params.workMode === "string" ? params.workMode : "";
+  const regionFilter = region || resolvedLocation.region;
+  const countryFilter = country || resolvedLocation.country;
+  const suburbFilter = (resolvedLocation.region || resolvedLocation.country) && !resolvedLocation.suburb ? "" : suburb;
+  const market = regionFilter ? marketForRegion(regionFilter) : undefined;
   const stateRegions = state ? regionsForState(state) : [];
-  const countryRegions = country ? regionsForCountry(country) : [];
-  const defaultRegions =
-    country && country !== "Australia"
-      ? countryRegions
-      : stateRegions.length > 0
-        ? stateRegions
-        : countryRegions.length > 0
-          ? countryRegions
-          : [...LIVE_REGIONS];
   const tradies = await listTradies({
     trade: trade || undefined,
-    region: region || undefined,
-    regions: region ? undefined : defaultRegions,
+    region: regionFilter || undefined,
+    regions: regionFilter || countryFilter ? undefined : stateRegions.length > 0 ? stateRegions : undefined,
+    country: countryFilter || undefined,
+    language: language || undefined,
+    workMode: workMode || undefined,
     availability: availability || undefined,
     minRating: Number.isFinite(minRating) ? minRating : 0,
     q: q || undefined,
+    suburb: suburbFilter || undefined,
   });
 
   return (
     <div className="shell py-10">
-      <h1 className="text-4xl">Find a provider</h1>
+      <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Find providers", path: "/tradies" }]} />
+      <h1 className="text-4xl">
+        <T k="findProvider" />
+      </h1>
       <p className="muted mt-2 max-w-2xl leading-7">
-        Default discovery covers live worldwide listings. Australia includes NSW, VIC, QLD, WA, SA, TAS, ACT, and NT,
-        with strong Sydney, Central Coast, and Newcastle coverage. New Zealand, the United Kingdom, Canada, the United
-        States, and listed world markets are also open. Filter listings by category, country, state, region,
-        availability, and rating. Anyone offering lawful work can list a skill, trade, profession, or business,
-        including nurses, doctors, engineers, insurance brokers, money brokers, lenders, NDIS providers, trainers,
-        teachers, and tradespeople. Legal NDIS work can be listed for Australia. Sample listings stay labelled.
+        <T k="findProviderLead" />
       </p>
-      {region && market ? (
+      <BenchmarksCta />
+      <div className="mt-4">
+        <ComplianceCheckNotice />
+        <VerifyScopeSummary />
+      </div>
+      <div className="mt-4 flex flex-wrap gap-2">
+        {SEO_TRADE_LANDINGS.slice(0, 8).map((landing) => (
+          <Link key={landing.slug} href={seoTradePath(landing.slug)} className="btn btn-ghost tap-target text-sm">
+            {landing.name}
+          </Link>
+        ))}
+        <Link href="/trades" className="btn btn-ghost tap-target text-sm">
+          <T k="seoTradeGuides" />
+        </Link>
+        {SEO_REGION_LANDINGS.map((landing) => (
+          <Link key={landing.slug} href={seoRegionPath(landing.slug)} className="btn btn-ghost tap-target text-sm">
+            {landing.name}
+          </Link>
+        ))}
+      </div>
+      {regionFilter && market ? (
         <p className="notice mt-4">
-          {region} ({market.country}, {market.currency}) is{" "}
-          {isActiveRegion(region) ? "open for live job requests and quotes" : "held until its launch phase opens"}. Sample
-          listings stay labelled.
+          <T
+            k={isActiveRegion(regionFilter) ? "listingOpenNotice" : "listingHeldNotice"}
+            vars={{ region: regionFilter, country: market.country, currency: market.currency }}
+          />
         </p>
       ) : null}
-      {!region && country ? (
+      {!regionFilter && country ? (
         <p className="notice mt-4">
-          Showing live listings for {country}. Sample listings stay labelled.
-          {country === "New Zealand"
-            ? " Confirm New Zealand licences with LBP, EWRB, PGDB, or WorkSafe New Zealand as the work requires."
-            : ""}
+          <T k="showingCountryListings" vars={{ country }} />
+          {country === "New Zealand" ? <T k="showingNzLicenceNote" /> : null}
           {country === "United Kingdom"
             ? " Confirm United Kingdom requirements with Gas Safe Register, a competent person scheme, HSE, or CSCS as the work requires."
-            : ""}
+            : null}
         </p>
       ) : null}
-      {!region && (!country || country === "Australia") && state ? (
+      {!regionFilter && (!country || country === "Australia") && state ? (
         <p className="notice mt-4">
-          Showing live listings for {stateName(state)} ({state}). Sample listings stay labelled.
+          <T k="showingStateListings" vars={{ state: stateName(state), code: state }} />
         </p>
       ) : null}
-      <form className="card mt-6 p-4 grid gap-3 md:grid-cols-3 lg:grid-cols-4">
+      <form className="card mt-6 p-4 grid gap-3 md:grid-cols-3 lg:grid-cols-4" aria-label="Filter listings">
         <label className="field">
-          <span>Search</span>
-          <input className="input" name="q" defaultValue={q} placeholder="Business or keyword" />
+          <span>
+            <T k="searchKeyword" />
+          </span>
+          <input className="input" name="q" defaultValue={q} />
         </label>
         <label className="field">
-          <span>Category</span>
+          <span>
+            <T k="quickSearchLocationLabel" />
+          </span>
+          <input className="input" name="suburb" defaultValue={suburb} placeholder="" />
+        </label>
+        <label className="field">
+          <span>
+            <T k="searchCategory" />
+          </span>
           <select className="input" name="trade" defaultValue={trade}>
             <CategoryOptions includeAll />
           </select>
         </label>
         <label className="field">
-          <span>Country</span>
+          <span>
+            <T k="searchCountry" />
+          </span>
           <select className="input" name="country" defaultValue={country}>
-            <option value="">All live markets</option>
+            <option value="">
+              <T k="searchAllCountries" />
+            </option>
             {LIVE_COUNTRIES.map((item) => (
               <option key={item} value={item}>
                 {item}
@@ -105,61 +194,121 @@ export default async function TradiesPage({
             ))}
           </select>
         </label>
-        <label className="field">
-          <span>State or territory</span>
-          <select className="input" name="state" defaultValue={state}>
-            <option value="">Australian states only</option>
-            {AUSTRALIAN_STATES.map((item) => (
-              <option key={item.code} value={item.code}>
-                {item.code} · {item.name}
+        {!country || country === "Australia" ? (
+          <label className="field">
+            <span>
+              <T k="australianState" />
+            </span>
+            <select className="input" name="state" defaultValue={state}>
+              <option value="">
+                <T k="allAustralianStates" />
               </option>
-            ))}
-          </select>
-        </label>
+              {AUSTRALIAN_STATES.map((item) => (
+                <option key={item.code} value={item.code}>
+                  {item.code} · {item.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
         <label className="field">
-          <span>Region</span>
-          <select className="input" name="region" defaultValue={region}>
+          <span>
+            <T k="region" />
+          </span>
+          <select className="input" name="region" defaultValue={regionFilter}>
             <RegionOptions includeAll />
           </select>
         </label>
         <label className="field">
-          <span>Availability</span>
+          <span>
+            <T k="availability" />
+          </span>
           <select className="input" name="availability" defaultValue={availability}>
-            <option value="">Any</option>
+            <option value="">
+              <T k="any" />
+            </option>
             {AVAILABILITY.map((item) => (
               <option key={item.value} value={item.value}>
-                {item.label}
+                <T k={item.value === "limited" ? "limited" : item.value === "booked" ? "bookedOut" : "available"} />
               </option>
             ))}
           </select>
         </label>
         <label className="field">
-          <span>Minimum rating</span>
+          <span>
+            <T k="languageFilter" />
+          </span>
+          <input className="input" name="language" defaultValue={language} />
+        </label>
+        <label className="field">
+          <span>
+            <T k="workModeFilter" />
+          </span>
+          <select className="input" name="workMode" defaultValue={workMode}>
+            <option value="">
+              <T k="any" />
+            </option>
+            <option value="onsite">
+              <T k="onsite" />
+            </option>
+            <option value="remote">
+              <T k="remote" />
+            </option>
+            <option value="hybrid">
+              <T k="hybrid" />
+            </option>
+            <option value="cross_border">
+              <T k="crossBorder" />
+            </option>
+            <option value="international">
+              <T k="international" />
+            </option>
+          </select>
+        </label>
+        <label className="field">
+          <span>
+            <T k="minRating" />
+          </span>
           <select className="input" name="minRating" defaultValue={String(minRating || "")}>
-            <option value="">Any</option>
+            <option value="">
+              <T k="any" />
+            </option>
             <option value="4">4.0+</option>
             <option value="4.5">4.5+</option>
           </select>
         </label>
         <div className="md:col-span-3 lg:col-span-4">
           <button className="btn btn-primary" type="submit">
-            Apply filters
+            <T k="applyFilters" />
           </button>
         </div>
       </form>
-      <p className="mt-6 text-sm muted">
-        {tradies.length} {tradies.length === 1 ? "listing" : "listings"}
-      </p>
-      <div className="grid-cards mt-4">
-        {tradies.length === 0 ? (
-          <p className="notice">
-            No listings match these filters. Anyone offering lawful work can register and publish a profile, and
-            customers can post a job request.
+      {tradies.length > 0 ? (
+        <p className="mt-6 text-sm muted">
+          <T
+            k={tradies.length === 1 ? "listingCountLive" : "listingCountLivePlural"}
+            vars={{ count: tradies.length }}
+          />
+        </p>
+      ) : null}
+      {tradies.length === 0 ? (
+        <div className="mt-4 grid gap-3">
+          <FoundingTradiesEmpty />
+          <p className="leading-7">
+            <Link href="/founding-tradies" className="font-semibold">
+              <T k="foundingCampaignCta" />
+            </Link>
           </p>
-        ) : null}
-        {tradies.map((tradie) => (
-          <TradieCard key={tradie.id} tradie={tradie} />
-        ))}
+        </div>
+      ) : (
+        <div className="grid-cards mt-4">
+          {tradies.map((tradie) => (
+            <TradieCard key={tradie.id} tradie={tradie} />
+          ))}
+        </div>
+      )}
+      <div className="mt-8">
+        <ShareUberTradies />
       </div>
     </div>
   );

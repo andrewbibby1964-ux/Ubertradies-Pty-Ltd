@@ -1,19 +1,65 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { PWA_INSTALL_DISMISS_KEY } from "@/lib/pwa";
+import { useI18n } from "./I18nProvider";
 
 type InstallPrompt = Event & {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 };
 
+function isStandaloneDisplay() {
+  const media = window.matchMedia("(display-mode: standalone)").matches;
+  const iosStandalone = "standalone" in navigator && Boolean((navigator as Navigator & { standalone?: boolean }).standalone);
+  return media || iosStandalone;
+}
+
+function isIosDevice() {
+  const ua = window.navigator.userAgent;
+  const iOS = /iPad|iPhone|iPod/.test(ua);
+  const iPadOs = window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1;
+  return iOS || iPadOs;
+}
+
+function isIosSafari() {
+  if (!isIosDevice()) return false;
+  return !/CriOS|FxiOS|EdgiOS|OPiOS/.test(window.navigator.userAgent);
+}
+
+function readDismissed() {
+  try {
+    return window.localStorage.getItem(PWA_INSTALL_DISMISS_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function saveDismissed() {
+  try {
+    window.localStorage.setItem(PWA_INSTALL_DISMISS_KEY, "1");
+  } catch {
+    // Ignore private-mode storage failures.
+  }
+}
+
 export function InstallApp() {
+  const { t } = useI18n();
   const [prompt, setPrompt] = useState<InstallPrompt | null>(null);
-  const [installed, setInstalled] = useState(false);
+  const [installed, setInstalled] = useState(true);
+  const [dismissed, setDismissed] = useState(true);
+  const [iosHint, setIosHint] = useState(false);
+  const [privacyPending, setPrivacyPending] = useState(true);
 
   useEffect(() => {
-    const standalone = window.matchMedia("(display-mode: standalone)").matches;
-    setInstalled(standalone);
+    setInstalled(isStandaloneDisplay());
+    setDismissed(readDismissed());
+    setIosHint(isIosSafari() && !isStandaloneDisplay());
+    const syncPrivacy = () => setPrivacyPending(document.body.classList.contains("has-privacy-notice"));
+    syncPrivacy();
+    const observer = new MutationObserver(syncPrivacy);
+    observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+
     function onPrompt(event: Event) {
       event.preventDefault();
       setPrompt(event as InstallPrompt);
@@ -25,29 +71,47 @@ export function InstallApp() {
     window.addEventListener("beforeinstallprompt", onPrompt);
     window.addEventListener("appinstalled", onInstalled);
     return () => {
+      observer.disconnect();
       window.removeEventListener("beforeinstallprompt", onPrompt);
       window.removeEventListener("appinstalled", onInstalled);
     };
   }, []);
 
-  if (installed) return null;
+  if (installed || dismissed || privacyPending) return null;
+  if (!prompt && !iosHint) return null;
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      {prompt ? (
+    <aside className="install-app-banner" role="region" aria-label={t("installAppTitle")}>
+      <div className="install-app-copy">
+        <p className="install-app-title">{t("installAppTitle")}</p>
+        <p className="install-app-hint">{iosHint && !prompt ? t("installAppIosHint") : t("installAppAndroidHint")}</p>
+      </div>
+      <div className="install-app-actions">
+        {prompt ? (
+          <button
+            className="btn btn-primary"
+            type="button"
+            onClick={async () => {
+              await prompt.prompt();
+              const choice = await prompt.userChoice;
+              setPrompt(null);
+              if (choice.outcome === "accepted") setInstalled(true);
+            }}
+          >
+            {t("installApp")}
+          </button>
+        ) : null}
         <button
-          className="btn btn-ghost !py-1.5 !px-3 text-sm"
+          className="btn btn-ghost"
           type="button"
-          onClick={async () => {
-            await prompt.prompt();
-            setPrompt(null);
+          onClick={() => {
+            saveDismissed();
+            setDismissed(true);
           }}
         >
-          Install app
+          {t("installAppDismiss")}
         </button>
-      ) : (
-        <p className="text-xs muted">Use this site in the browser, or install it as an app from your browser menu.</p>
-      )}
-    </div>
+      </div>
+    </aside>
   );
 }

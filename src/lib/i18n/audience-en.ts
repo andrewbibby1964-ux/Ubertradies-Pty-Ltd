@@ -1,0 +1,140 @@
+export const audienceEn = {
+  homePositioningLine:
+    "The Worldwide Marketplace for Trades, Skills and Services — Starting in Australia, connecting the world",
+  homeValueTitle: "Three ways to start",
+  homeValueRegister: "Register for free",
+  homeValueRegisterBody: "Create an account at no cost and list a lawful skill, trade, profession, or business.",
+  homeValuePost: "Post a job for free",
+  homeValuePostBody: "Describe the work you need. Customers can post a job for free.",
+  homeValueFind: "Find work and connect with customers",
+  homeValueFindBody: "Tradespeople and service providers can find real jobs and connect with customers.",
+  homeAudienceTitle: "Guides for every audience",
+  homeAudienceLead:
+    "Open a dedicated page for homeowners, businesses, tradespeople, training, professional services, or the international marketplace.",
+  audienceFindTradie: "Find a Tradie",
+  audienceFindContractor: "Find a Contractor",
+  audienceFindWork: "Find Work",
+  audiencePostJob: "Post a Job",
+  audienceRegisterBusiness: "Register Your Business",
+  audienceProfessional: "Professional Services",
+  audienceTraining: "Training and Skills",
+  audienceInternational: "International Marketplace",
+  audienceFindTradieCard: "Homeowners can find tradies for household work and compare quotes.",
+  audienceFindContractorCard: "Businesses can find contractors for commercial projects and site work.",
+  audienceFindWorkCard: "Tradespeople and service providers can find work and connect with customers.",
+  audiencePostJobCard: "Customers can post a job for free and compare quotes from registered providers.",
+  audienceRegisterBusinessCard: "Service providers and trade businesses can register for free and list lawful services.",
+  audienceProfessionalCard: "Architects, engineers, certifiers, designers, and legal or finance partners can list services.",
+  audienceTrainingCard: "Learners, apprentices, and training providers can find skills pathways and training work.",
+  audienceInternationalCard:
+    "Worldwide services in 24 languages, starting in Australia, with a transparent expansion roadmap.",
+  audienceOverviewTitle: "Overview",
+  audienceRelatedTitle: "Related audience guides",
+  audienceRegisterCta: "Register",
+  audienceLocationTitle: "Where work can be posted",
+  audienceLocationBody:
+    "Ubertradies is open worldwide. Local work can be posted in every city and region. Public listings show real registered providers only.",
+  audienceVerifyNote:
+    "Providers self-declare credentials. Clients must verify licences, insurance, and registrations independently before engaging.",
+  tradeLocationNote:
+    "Local work can be posted in every city and region. International and cross-border jobs can also be posted. Ubertradies is open worldwide.",
+  findTradieTitle: "Find a Tradie",
+  findTradieLead:
+    "Homeowners can find tradies for repairs, maintenance, and renovations. Check licences and insurance before you hire.",
+  findTradieOverview:
+    "Use Ubertradies to browse real registered tradies, post the household job you need done, and compare quotes. Registration is free. Posting a job is free. Providers self-declare credentials, and you should verify licences independently.",
+  findTradiePoint1: "Browse listed plumbers, electricians, carpenters, painters, and other household trades.",
+  findTradiePoint2: "Post a job for free with the location, timing, and work details.",
+  findTradiePoint3: "Register for free if you want to keep job updates in your account.",
+  findTradiePrimaryCta: "Browse tradies",
+  findTradieSecondaryCta: "Post a job for free",
+  findTradieRegisterHint: "Register for free as a customer to post jobs and manage replies.",
+  findContractorTitle: "Find a Contractor",
+  findContractorLead:
+    "Businesses and commercial project teams can find contractors for fit-outs, maintenance, and site work.",
+  findContractorOverview:
+    "Ubertradies helps businesses find listed contractors and specialist providers for commercial work. Post a job for free, compare quotes, and keep job payments between the parties. Public listings show real registered providers only.",
+  findContractorPoint1: "Search listed contractors and specialist trades for commercial and project work.",
+  findContractorPoint2: "Post a commercial job for free and invite registered providers to quote.",
+  findContractorPoint3: "Register for free to manage project requests from your account.",
+  findContractorPrimaryCta: "Browse contractors",
+  findContractorSecondaryCta: "Post a commercial job",
+  findContractorRegisterHint: "Register for free as a customer to post commercial jobs.",
+  findWorkTitle: "Find tradie jobs in Australia",
+  findWorkLead: "Tradespeople and service providers can find work and connect with customers.",
+  findWorkOverview:
+    "Register for free, list a lawful trade or service, and view open jobs after you sign in. Customers post real jobs. Public pages never show seeded or demo listings as live work.",
+  findWorkPoint1: "Register your skills for free and complete your provider profile.",
+  findWorkPoint2: "Sign in to view open jobs that match your trade, region, and availability.",
+  findWorkPoint3: "Connect with customers after you accept a lead through the live marketplace.",
+  findWorkPrimaryCta: "Register for work",
+  findWorkSecondaryCta: "View open jobs",
+  findWorkRegisterHint: "Register for free as a provider to list your trade or service.",
+  postAJobTitle: "Post a Job",
+  postAJobLead: "Customers can post a job for free and receive quotes from registered providers.",
+  postAJobOverview:
+    "Describe the work, location, and timing. Posting a job is free. Registered providers can then quote. Ubertradies does not employ the provider, and job payments stay between the parties.",
+  postAJobPoint1: "Post household, commercial, training, or professional service jobs for free.",
+  postAJobPoint2: "Add photos and details so providers can quote the real work.",
+  postAJobPoint3: "Compare quotes and keep the work contract between you and the provider.",
+  postAJobPrimaryCta: "Post a job for free",
+  postAJobSecondaryCta: "Find a tradie",
+  postAJobRegisterHint: "Register for free as a customer before or while you post a job.",
+  registerBusinessTitle: "Register as a tradie in Australia",
+  registerBusinessLead:
+    "Service providers and trade businesses can register for free and list lawful skills and services.",
+  registerBusinessOverview:
+    "Create a provider account, add your business details, and list the lawful work you offer. Registration is free. Public listings show real registered providers only. You remain responsible for licences, insurance, and local compliance.",
+  registerBusinessPoint1: "Register for free as a provider, sole operator, or trade business.",
+  registerBusinessPoint2: "List your categories, service regions, and availability.",
+  registerBusinessPoint3: "Sign in to view leads and connect with customers.",
+  registerBusinessPrimaryCta: "Register your business",
+  registerBusinessSecondaryCta: "Find work",
+  registerBusinessRegisterHint: "Use the provider registration flow to list your business.",
+  professionalTitle: "Professional Services",
+  professionalLead:
+    "Ubertradies is expanding beyond trades to architects, engineers, certifiers, designers, and legal or finance partners.",
+  professionalOverview:
+    "Customers can find listed professional services, and professionals can register a lawful practice. Credentials are self-declared. Clients must verify registrations with the responsible authority before engaging.",
+  professionalPoint1: "Browse listed architects, engineers, designers, certifiers, and related professionals.",
+  professionalPoint2: "Post a professional services job for free.",
+  professionalPoint3: "Register a professional practice for free.",
+  professionalPrimaryCta: "Browse professional services",
+  professionalSecondaryCta: "Post a professional job",
+  professionalRegisterHint: "Register for free as a professional provider.",
+  trainingTitle: "Training and Skills",
+  trainingLead:
+    "Learners, apprentices, people upskilling, and training providers can use Ubertradies to find skills pathways and training work.",
+  trainingOverview:
+    "Browse listed trainers and educators, post a training request for free, or register as a training provider. Ubertradies is a marketplace and a guide. It does not issue trade licences or training qualifications.",
+  trainingPoint1: "Find listed trainers, RTOs, and skills providers.",
+  trainingPoint2: "Post a training or upskilling request for free.",
+  trainingPoint3: "Register for free as a trainer, educator, or apprentice seeking experience.",
+  trainingPrimaryCta: "Browse training providers",
+  trainingSecondaryCta: "Post a training request",
+  trainingRegisterHint: "Register for free to list training services or seek skills pathways.",
+  internationalTitle: "International Marketplace",
+  internationalLead:
+    "Ubertradies offers worldwide services in 24 languages. Anyone in any country can post a job or list lawful work.",
+  internationalOverview:
+    "Anyone can use the site in 24 languages. Customers can post lawful jobs from any country, and providers can view and quote. Country guides cover Australia, New Zealand, the United Kingdom, the United States, and Canada. UBERTRADIES PTY LTD operates the website from Australia and does not claim local offices in other countries.",
+  internationalPoint1: "Use the marketplace in 24 languages, including right-to-left Arabic, Hebrew, and Urdu.",
+  internationalPoint2: "Post local work in every city and region, including Australia, New Zealand, the United Kingdom, the United States, and Canada.",
+  internationalPoint3: "Keep the site open worldwide for remote, cross-border, and international work.",
+  internationalPrimaryCta: "Browse live markets",
+  internationalSecondaryCta: "Post a job for free",
+  internationalRegisterHint: "Register for free to post work or list a lawful service.",
+  internationalLiveTitle: "Open worldwide",
+  internationalLiveBody:
+    "The live marketplace is open worldwide. Public listings show real registered providers only.",
+  internationalProposedTitle: "Country guides",
+  internationalProposedBody:
+    "Use the country guides for local licensing checks and how to post a job. These pages do not claim a local Ubertradies office.",
+  internationalProposedNz: "New Zealand country guide",
+  internationalProposedUk: "United Kingdom country guide",
+  internationalProposedUs: "United States country guide",
+  internationalNoOffices:
+    "UBERTRADIES PTY LTD operates the live website from Australia. This page does not claim local offices in other countries.",
+} as const;
+
+export type AudienceMessageKey = keyof typeof audienceEn;

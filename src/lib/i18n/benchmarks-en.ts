@@ -1,0 +1,103 @@
+export const benchmarksEn = {
+  navBenchmarks: "Benchmarks",
+  benchmarksPageTitle: "Australian Tradie Rates & Lead-Cost Benchmarks 2026",
+  benchmarksPageLead:
+    "Look up 2026 Australian trade hourly rates, call-out fees, major-city rates, after-hours multipliers, and typical lead costs. Figures are published third-party benchmarks in AUD, with sources shown on this page.",
+  benchmarksBadge: "2026 Australian market reference",
+  benchmarksSearchLabel: "Find a trade",
+  benchmarksSearchPlaceholder: "Search electrician, plumber, painter…",
+  benchmarksCityLabel: "Major city",
+  benchmarksAllCities: "All major cities",
+  benchmarksNoResults: "No matching trade benchmarks. Try another trade name.",
+  benchmarksHourlyRate: "Hourly rate",
+  benchmarksTypical: "Typical",
+  benchmarksCallOut: "Call-out fee",
+  benchmarksDayRate: "Day rate",
+  benchmarksAwardMin: "Award minimum",
+  benchmarksMinCharge: "Minimum charge",
+  benchmarksQuoteBasis: "Quote basis",
+  benchmarksCityRate: "City rate",
+  benchmarksLeadCost: "Typical lead cost",
+  benchmarksSharedLead: "Shared",
+  benchmarksExclusiveLead: "Exclusive",
+  benchmarksPostTradeJob: "Post {article} {trade} job",
+  benchmarksJoinTrade: "Join as {article} {trade}",
+  benchmarksCtaBanner: "Not sure what a job costs? View 2026 Australian Trade Rate Benchmarks →",
+  benchmarksRateIndexTitle: "Australian Trade Hourly Rates & Call-Out Fee Index (2026)",
+  benchmarksRateIndexLead:
+    "National hourly ranges, typical rates, call-out fees, day rates, and Fair Work award minimums for common Australian trades.",
+  benchmarksCityTitle: "Major-city hourly breakdown",
+  benchmarksCityLead:
+    "Published 2026 hourly figures for Sydney, Melbourne, Brisbane, Perth, and Adelaide. Starting rates and averages are labelled as published.",
+  benchmarksCityStarting: "Starting rate",
+  benchmarksCityAverage: "Average",
+  benchmarksCityHourlyRange: "Hourly range",
+  benchmarksPricingTitle: "Tradie Pricing & After-Hours Benchmarks (2026)",
+  benchmarksPricingLead:
+    "Residential entry, market, and premium ranges in AUD, plus standard call-out and after-hours multipliers.",
+  benchmarksEntry: "Entry",
+  benchmarksMarket: "Market",
+  benchmarksPremium: "Premium",
+  benchmarksAfterHoursTitle: "Call-out and after-hours multipliers",
+  benchmarksStandardCallOut: "Standard call-out fee",
+  benchmarksAfterHours: "After hours (6pm–10pm)",
+  benchmarksEmergency: "Emergency (midnight+)",
+  benchmarksPublicHoliday: "Public holidays",
+  benchmarksBestPractice:
+    "Best practice: communicate emergency rates upfront before dispatch.",
+  benchmarksLeadCostTitle: "Australian Tradie Lead-Cost & Platform Comparison (2026)",
+  benchmarksLeadCostLead:
+    "Typical Australian lead costs by job value, plus a factual comparison of traditional shared-lead platforms and published Ubertradies pricing.",
+  benchmarksJobValue: "Job value / category",
+  benchmarksPlatformTitle: "Platform comparison",
+  benchmarksTraditionalPlatforms: "Typical traditional shared-lead subscription platforms",
+  benchmarksUberTradiesPricing: "Ubertradies published pricing",
+  benchmarksDisclaimer:
+    "Indicative third-party market benchmarks for reference only; actual quotes and competitor plans vary and should be verified directly.",
+  benchmarksSourceWebBlend:
+    "Source: Web Blend — Australian Trade Rates and Call-Out Fee Index 2026 (updated Oct 2026; Award minimums effective 1 July 2026 from Fair Work Ombudsman)",
+  benchmarksSourceTradieScaler: "Source: Tradie Scaler — Australian Tradie Pricing Benchmarks (May 2026)",
+  benchmarksSourceClickSmith:
+    "Source: ClickSmith — 2026 Australian Tradie Lead-Cost Benchmarks (updated Nov 2026) & published marketplace models",
+  benchmarksFaqTitle: "Australian trade rate FAQs",
+  benchmarksFaq1Q: "What is a typical electrician hourly rate in Australia in 2026?",
+  benchmarksFaq1A:
+    "Web Blend’s 2026 Australian Trade Rates and Call-Out Fee Index lists electricians at $80–$150/hr, with a typical rate of $115/hr, a typical call-out of $90, and an award minimum of $32.19/hr from 1 July 2026.",
+  benchmarksFaq2Q: "How much do after-hours and emergency tradie call-outs cost?",
+  benchmarksFaq2A:
+    "Tradie Scaler’s May 2026 Australian Tradie Pricing Benchmarks list a standard call-out fee of $85–$150, after-hours work from 6pm–10pm at 1.5× the standard rate, emergency work from midnight at 2×, and public holidays at 2–2.5×. Best practice is to communicate emergency rates upfront before dispatch.",
+  benchmarksFaq3Q: "What do Australian tradie leads typically cost in 2026?",
+  benchmarksFaq3A:
+    "ClickSmith’s November 2026 Australian Tradie Lead-Cost Benchmarks list shared leads from about $5–$30 for cleaning, gardening, and pest work up to about $60–$150 for bathroom or kitchen renovations and full builds, with exclusive leads higher. Traditional shared-lead subscription platforms are listed at $139–$649/month + GST plus about $30–$80 per shared connection.",
+  benchmarksFaq4Q: "How does Ubertradies pricing compare with shared-lead marketplaces?",
+  benchmarksFaq4A:
+    "Ubertradies publishes yearly lead credit packs from A$30 + GST/year up to A$600 + GST/year (Lite, 55 credits to Platinum, 850 credits) with unlimited postcodes, an Annual Unlimited Lead Pack at A$1,200 + GST for 12 months, and pay-per-lead with 10% off published category prices plus a 30-minute priority window for lead-pack buyers. These figures are published Ubertradies prices, not a quote for any job.",
+  benchmarksOperatorNote:
+    "This benchmark hub is published by {entity}, ABN {abn}, ACN {acn}. Administration: +61 420 112 731. Rates stay in Australian dollars (AUD).",
+  benchmarksUponNote:
+    "10% of all proceeds go to UPON (United People of Nations, unaffiliated with the United Nations). UPON (United People of Nations) is an independent initiative of Ubertradies founder Andrew Bibby. It has no connection with the United Nations.",
+  benchmarksTradeElectrician: "Electrician",
+  benchmarksTradePlumber: "Plumber",
+  benchmarksTradeCarpenter: "Carpenter",
+  benchmarksTradePainter: "Painter",
+  benchmarksTradeHandyman: "Handyman",
+  benchmarksTradeCleaner: "Cleaner",
+  benchmarksTradeGardenerLandscaper: "Gardener / Landscaper",
+  benchmarksTradeTiler: "Tiler",
+  benchmarksTradeConcreter: "Concreter",
+  benchmarksTradePlasterer: "Plasterer",
+  benchmarksTradeLocksmith: "Locksmith",
+  benchmarksTradeFencer: "Fencer",
+  benchmarksTradeBricklayer: "Bricklayer",
+  benchmarksTradeRoofer: "Roofer",
+  benchmarksTradeGasFitter: "Gas Fitter",
+  benchmarksTradeBuilderCarpenter: "Builder / Carpenter",
+  benchmarksTradeHvac: "HVAC Technician",
+  benchmarksTradePlastererRenderer: "Plasterer / Renderer",
+  benchmarksTradeArborist: "Arborist",
+  benchmarksTradeLandscaper: "Landscaper",
+  benchmarksTradeSolar: "Solar Installer",
+  benchmarksTradePestControl: "Pest Control",
+} as const;
+
+export type BenchmarksMessageKey = keyof typeof benchmarksEn;

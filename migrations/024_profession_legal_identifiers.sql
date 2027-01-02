@@ -1,0 +1,10 @@
+alter table tradie_profiles add column if not exists white_card_number text;
+alter table tradie_profiles add column if not exists arc_licence_number text;
+alter table tradie_profiles add column if not exists practising_certificate_number text;
+alter table tradie_profiles add column if not exists tpb_registration_number text;
+alter table tradie_profiles add column if not exists afsl_number text;
+alter table tradie_profiles add column if not exists credit_licence_number text;
+alter table tradie_profiles add column if not exists rto_number text;
+alter table tradie_profiles add column if not exists food_registration_number text;
+alter table tradie_profiles add column if not exists workers_comp_insurer text;
+alter table tradie_profiles add column if not exists workers_comp_policy text;

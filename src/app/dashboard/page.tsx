@@ -4,14 +4,32 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SampleBadge, StatusBadge } from "@/components/Badges";
+import { GetMoreQuotesButton } from "@/components/GetMoreQuotesButton";
+import { CustomerContactDetails } from "@/components/CustomerContactDetails";
+import { DemoCustomerHub } from "@/components/DemoCustomerHub";
+import { useI18n } from "@/components/I18nProvider";
+import { canOfferMoreQuotes } from "@/lib/contact";
 import { tradeName } from "@/lib/constants";
 import { moneyRange } from "@/lib/format";
+import { jobCanBeClosed } from "@/lib/job-owner";
 import type { Job, TradieProfile } from "@/lib/types";
+import { InvitePanel } from "@/components/InvitePanel";
+import { ManagePlanPanel } from "@/components/ManagePlanPanel";
 
-type Me = { id: string; role: string; name: string };
+type Me = {
+  id: string;
+  role: string;
+  name: string;
+  email?: string;
+  phone?: string | null;
+  isDemo?: boolean;
+  emailVerified?: boolean;
+  phoneVerified?: boolean;
+};
 type Counts = { tradies: number; openJobs: number; activeQuotes: number; bookings: number };
 
 export default function DashboardPage() {
+  const { t } = useI18n();
   const router = useRouter();
   const [me, setMe] = useState<Me | null>(null);
   const [operator, setOperator] = useState(false);
@@ -76,8 +94,8 @@ export default function DashboardPage() {
   if (!ready) {
     return (
       <div className="shell py-10">
-        <h1 className="text-4xl">Dashboard</h1>
-        <p className="muted mt-2">Loading your marketplace records…</p>
+        <h1 className="text-4xl">{t("dashboard")}</h1>
+        <p className="muted mt-2">{t("loadingRecords")}</p>
       </div>
     );
   }
@@ -85,7 +103,7 @@ export default function DashboardPage() {
   if (error) {
     return (
       <div className="shell py-10">
-        <h1 className="text-4xl">Dashboard</h1>
+        <h1 className="text-4xl">{t("dashboard")}</h1>
         <p className="notice mt-6">{error}</p>
       </div>
     );
@@ -94,20 +112,20 @@ export default function DashboardPage() {
   if (operator && (!me || me.role === "admin") && counts) {
     return (
       <div className="shell py-10">
-        <h1 className="text-4xl">Operator dashboard</h1>
-        <p className="muted mt-2">Signed in as the administrator for UBERTRADIES PTY LTD. Sample records are synthetic.</p>
+        <h1 className="text-4xl">{t("operatorDashboard")}</h1>
+        <p className="muted mt-2">{t("operatorSignedIn")}</p>
         <div className="grid-cards mt-6">
-          <Metric label="Open jobs" value={counts.openJobs} />
-          <Metric label="Active quotes" value={counts.activeQuotes} />
-          <Metric label="Bookings" value={counts.bookings} />
-          <Metric label="Listed providers" value={counts.tradies} />
+          <Metric label={t("openJobs")} value={counts.openJobs} />
+          <Metric label={t("activeQuotes")} value={counts.activeQuotes} />
+          <Metric label={t("bookings")} value={counts.bookings} />
+          <Metric label={t("listedProviders")} value={counts.tradies} />
         </div>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link href="/admin" className="btn btn-primary">
-            Marketplace metrics
+            {t("marketplaceMetrics")}
           </Link>
           <Link href="/admin/tradies" className="btn btn-forest">
-            Review tradie compliance
+            {t("reviewCompliance")}
           </Link>
         </div>
       </div>
@@ -119,13 +137,10 @@ export default function DashboardPage() {
   if (me.role === "tradie") {
     return (
       <div className="shell py-10">
-        <h1 className="text-4xl">Provider dashboard</h1>
-        <p className="muted mt-2">
-          Signed in as {me.name}. Providers offering a lawful skill, trade, profession, or business can quote matching
-          live jobs from this dashboard. Sample jobs stay labelled.
-        </p>
+        <h1 className="text-4xl">{t("providerDashboard")}</h1>
+        <p className="muted mt-2">{t("signedInAs", { name: me.name })}</p>
         {!profile ? (
-          <div className="notice mt-6">Create your provider profile before quoting on jobs.</div>
+          <div className="notice mt-6">{t("createProviderProfile")}</div>
         ) : (
           <p className="mt-3">
             {profile.business_name} · {profile.verification_status}
@@ -133,28 +148,106 @@ export default function DashboardPage() {
         )}
         <div className="mt-5 flex flex-wrap gap-3">
           <Link href="/tradie/profile" className="btn btn-primary">
-            Edit profile & compliance
+            {t("editProfile")}
           </Link>
+          {profile ? (
+            <Link href={`/tradies/${profile.id}`} className="btn btn-ghost">
+              {t("viewPublicInfo")}
+            </Link>
+          ) : null}
           <Link href="/tradie/jobs" className="btn btn-ghost">
-            Browse matching jobs
+            {t("browseMatchingJobs")}
+          </Link>
+          <Link href="/insurance" className="btn btn-ghost">
+            {t("footerInsurance")}
+          </Link>
+          <Link href="/finance" className="btn btn-ghost">
+            {t("footerFinance")}
           </Link>
         </div>
-        <JobList title="Matching open jobs" jobs={jobs} />
-        <JobList title="Your quoted and booked jobs" jobs={quotedJobs} />
+        <ManagePlanPanel demo={Boolean(me.isDemo)} />
+        {me.isDemo ? (
+          <>
+            <p className="notice mt-6 leading-7">
+              <SampleBadge show /> {t("demoDashboardNotice")} {t("demoTradieFeedLead")}
+            </p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Link href="/demo/tradies" className="btn btn-ghost">
+                {t("demoProvidersTitle")}
+              </Link>
+              <Link href="/readiness" className="btn btn-ghost">
+                {t("demoOpenReadiness")}
+              </Link>
+            </div>
+          </>
+        ) : null}
+        <JobList
+          title={me.isDemo ? t("demoTradieFeedTitle") : t("matchingOpenJobs")}
+          jobs={jobs}
+          empty={t("nothingHere")}
+          quotesLabel={(count) => t("quotesCount", { count })}
+          demo={Boolean(me.isDemo)}
+        />
+        <JobList title={t("quotedBookedJobs")} jobs={quotedJobs} empty={t("nothingHere")} quotesLabel={(count) => t("quotesCount", { count })} />
+        <InvitePanel />
       </div>
     );
   }
 
   return (
     <div className="shell py-10">
-      <h1 className="text-4xl">Customer dashboard</h1>
-      <p className="muted mt-2">
-        Signed in as {me.name}. Seeded sample jobs are labelled and never charged. Live bookings are paid with Stripe Checkout.
-      </p>
-      <Link href="/jobs/new" className="btn btn-primary mt-5">
-        Post a job
-      </Link>
-      <JobList title="Your jobs" jobs={jobs} />
+      <h1 className="text-4xl">{t("customerDashboard")}</h1>
+      <p className="muted mt-2">{t("signedInAs", { name: me.name })}</p>
+      {!me.isDemo && !me.emailVerified && !me.phoneVerified ? (
+        <div className="notice mt-4">
+          Confirm your email before job posts can send SMS alerts. Email alerts still go out.{" "}
+          <button
+            className="btn btn-ghost"
+            type="button"
+            onClick={() => {
+              void fetch("/api/auth/verify-email", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+            }}
+          >
+            Resend confirmation email
+          </button>
+        </div>
+      ) : null}
+      <CustomerContactDetails
+        email={me.email}
+        phone={me.phone}
+        onPhoneSaved={(phone) => setMe((current) => (current ? { ...current, phone } : current))}
+      />
+      <div className="mt-5 flex flex-wrap gap-3">
+        <Link href="/jobs/new" className="btn btn-primary">
+          {t("postJob")}
+        </Link>
+        <Link href="/customer/profile" className="btn btn-ghost">
+          {t("editClientProfile")}
+        </Link>
+        <Link href={`/clients/${me.id}`} className="btn btn-ghost">
+          {t("viewClientInfo")}
+        </Link>
+        <Link href="/insurance" className="btn btn-ghost">
+          {t("footerInsurance")}
+        </Link>
+        <Link href="/finance" className="btn btn-ghost">
+          {t("footerFinance")}
+        </Link>
+      </div>
+      {me.isDemo ? (
+        <DemoCustomerHub jobs={jobs} />
+      ) : (
+        <JobList
+          title={t("yourJobs")}
+          jobs={jobs}
+          empty={t("nothingHere")}
+          quotesLabel={(count) => t("quotesCount", { count })}
+          ownerId={me.id}
+          onClosed={(jobId) => setJobs((current) => current.map((job) => (job.id === jobId ? { ...job, status: "Cancelled" } : job)))}
+          onMoreQuotes={(job) => setJobs((current) => current.map((item) => (item.id === job.id ? { ...item, ...job } : item)))}
+        />
+      )}
+      <InvitePanel />
     </div>
   );
 }
@@ -168,28 +261,137 @@ function Metric({ label, value }: { label: string; value: number }) {
   );
 }
 
-function JobList({ title, jobs }: { title: string; jobs: Job[] }) {
+function JobList({
+  title,
+  jobs,
+  empty,
+  quotesLabel,
+  demo = false,
+  ownerId,
+  onClosed,
+  onMoreQuotes,
+}: {
+  title: string;
+  jobs: Job[];
+  empty: string;
+  quotesLabel: (count: number) => string;
+  demo?: boolean;
+  ownerId?: string;
+  onClosed?: (jobId: string) => void;
+  onMoreQuotes?: (job: Job) => void;
+}) {
   return (
     <section className="mt-8">
       <h2 className="text-2xl">{title}</h2>
       <div className="grid gap-3 mt-4">
-        {jobs.length === 0 ? <p className="muted">Nothing here yet.</p> : null}
+        {jobs.length === 0 ? <p className="muted">{empty}</p> : null}
         {jobs.map((job) => (
-          <Link key={job.id} href={`/jobs/${job.id}`} className="card p-4 no-underline flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div className="flex gap-2 mb-1">
-                <SampleBadge show={job.is_sample} />
-                <StatusBadge status={job.status} />
-              </div>
-              <p className="font-semibold">{job.title}</p>
-              <p className="muted text-sm">
-                {tradeName(job.trade_slug)} · {job.suburb}, {job.region} · {moneyRange(job.budget_min, job.budget_max, job.region)}
-              </p>
-            </div>
-            {job.quote_count == null ? null : <span className="text-sm muted">{job.quote_count} quotes</span>}
-          </Link>
+          <JobListItem
+            key={job.id}
+            job={job}
+            demo={demo}
+            quotesLabel={quotesLabel}
+            canClose={Boolean(ownerId && job.customer_id === ownerId && jobCanBeClosed(job.status))}
+            canRequestMoreQuotes={
+              Boolean(ownerId && job.customer_id === ownerId) &&
+              canOfferMoreQuotes({ status: job.status, maxQuotes: job.max_quotes, quoteCount: job.quote_count })
+            }
+            onClosed={onClosed}
+            onMoreQuotes={onMoreQuotes}
+          />
         ))}
       </div>
     </section>
+  );
+}
+
+function JobListItem({
+  job,
+  demo,
+  quotesLabel,
+  canClose,
+  canRequestMoreQuotes,
+  onClosed,
+  onMoreQuotes,
+}: {
+  job: Job;
+  demo: boolean;
+  quotesLabel: (count: number) => string;
+  canClose: boolean;
+  canRequestMoreQuotes: boolean;
+  onClosed?: (jobId: string) => void;
+  onMoreQuotes?: (job: Job) => void;
+}) {
+  const [confirmClose, setConfirmClose] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  async function closeJob() {
+    setBusy(true);
+    setError("");
+    const res = await fetch(`/api/jobs/${job.id}`, {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ action: "close" }),
+    });
+    const data = await res.json();
+    setBusy(false);
+    if (!res.ok) {
+      setError(data.error || "Could not close this job");
+      return;
+    }
+    setConfirmClose(false);
+    onClosed?.(job.id);
+  }
+
+  return (
+    <div className="card p-4 flex flex-wrap items-center justify-between gap-3">
+      <Link href={demo ? `/demo/jobs/${job.id}` : `/jobs/${job.id}`} className="no-underline flex-1">
+        <div className="flex gap-2 mb-1">
+          <SampleBadge show={job.is_sample} />
+          <StatusBadge status={job.status} />
+        </div>
+        <p className="font-semibold">{job.title}</p>
+        <p className="muted text-sm">
+          {tradeName(job.trade_slug)} · {job.suburb}, {job.region} · {moneyRange(job.budget_min, job.budget_max, job.region)}
+          {job.payment_schedule === "stages" ? " · Stage payments" : ""}
+        </p>
+      </Link>
+      <div className="flex flex-wrap items-center gap-2">
+        {job.quote_count == null ? null : <span className="text-sm muted">{quotesLabel(job.quote_count)}</span>}
+        {canRequestMoreQuotes ? (
+          <GetMoreQuotesButton
+            jobId={job.id}
+            onUpdated={() => {
+              void fetch(`/api/jobs/${job.id}`, { cache: "no-store" })
+                .then((res) => res.json())
+                .then((data) => {
+                  if (data.job) onMoreQuotes?.(data.job as Job);
+                })
+                .catch(() => undefined);
+            }}
+          />
+        ) : null}
+        {canClose && !confirmClose ? (
+          <button className="btn btn-ghost" type="button" disabled={busy} onClick={() => setConfirmClose(true)}>
+            Close job
+          </button>
+        ) : null}
+      </div>
+      {canClose && confirmClose ? (
+        <div className="notice w-full">
+          <p>Close this job? Providers will stop seeing it as an open lead.</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button className="btn btn-primary" type="button" disabled={busy} onClick={() => void closeJob()}>
+              Confirm close
+            </button>
+            <button className="btn btn-ghost" type="button" disabled={busy} onClick={() => setConfirmClose(false)}>
+              Keep job open
+            </button>
+          </div>
+          {error ? <p className="mt-2">{error}</p> : null}
+        </div>
+      ) : null}
+    </div>
   );
 }

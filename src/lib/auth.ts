@@ -3,13 +3,15 @@ import { cookies, headers } from "next/headers";
 import bcrypt from "bcryptjs";
 import { getIdentity, type IdentityRequest } from "../../cursor/identity";
 import { sql, sqlOne } from "./db";
+import { insertSession } from "./session-store";
 import type { Role } from "./constants";
 import type { User } from "./types";
 
 const COOKIE = "ut_session";
 const SESSION_DAYS = 14;
 
-const USER_FIELDS = "id, email, name, role, phone, suburb, region, is_demo, identity_sub";
+const USER_FIELDS =
+  "id, email, name, role, phone, suburb, region, country, timezone, locale, client_type, bio, website_url, is_demo, identity_sub, lead_delivery_channel, email_verified_at, phone_verified_at";
 
 export type ViewerPerson = {
   sub: string;
@@ -79,16 +81,23 @@ function sessionCookieSecure(): boolean {
   return process.env.NODE_ENV === "production" || vercelHost();
 }
 
-export async function createSession(userId: string, source?: IdentityRequest): Promise<string> {
+/** Pass the password hash that was just checked, so a password reset in between refuses this sign-in. */
+export async function createSession(
+  userId: string,
+  source?: IdentityRequest,
+  checkedPasswordHash?: string,
+): Promise<string> {
   const viewer = await resolveSessionViewer(source);
   const id = randomBytes(32).toString("hex");
   const expires = new Date(Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000);
-  await sql("insert into sessions (id, user_id, expires_at, identity_sub) values ($1, $2, $3, $4)", [
+  const created = await insertSession(sql, {
     id,
     userId,
-    expires.toISOString(),
-    viewer?.sub ?? null,
-  ]);
+    expiresAt: expires.toISOString(),
+    identitySub: viewer?.sub ?? null,
+    checkedPasswordHash,
+  });
+  if (!created) throw new AuthError("Email or password is incorrect.", 401);
   const jar = await cookies();
   jar.set(COOKIE, id, {
     httpOnly: true,
@@ -121,7 +130,7 @@ export async function getCurrentUser(source?: IdentityRequest): Promise<User | n
   if (!token || token.length < 32) return null;
   if (viewer) {
     return sqlOne<User>(
-      `select u.id, u.email, u.name, u.role, u.phone, u.suburb, u.region, u.is_demo
+      `select u.id, u.email, u.name, u.role, u.phone, u.suburb, u.region, u.country, u.timezone, u.locale, u.client_type, u.is_demo, u.lead_delivery_channel, u.email_verified_at, u.phone_verified_at
        from sessions s
        join users u on u.id = s.user_id
        where s.id = $1 and s.expires_at > now() and s.identity_sub = $2`,
@@ -129,7 +138,7 @@ export async function getCurrentUser(source?: IdentityRequest): Promise<User | n
     );
   }
   return sqlOne<User>(
-    `select u.id, u.email, u.name, u.role, u.phone, u.suburb, u.region, u.is_demo
+    `select u.id, u.email, u.name, u.role, u.phone, u.suburb, u.region, u.country, u.timezone, u.locale, u.client_type, u.is_demo, u.lead_delivery_channel, u.email_verified_at, u.phone_verified_at
      from sessions s
      join users u on u.id = s.user_id
      where s.id = $1 and s.expires_at > now() and s.identity_sub is null`,
@@ -168,17 +177,6 @@ export async function findUserByEmail(email: string): Promise<(User & { password
   );
 }
 
-export async function bindUserIdentity(userId: string, identitySub: string): Promise<boolean> {
-  const row = await sqlOne<{ id: string }>(
-    `update users
-     set identity_sub = $2
-     where id = $1 and (identity_sub is null or identity_sub = $2)
-     returning id`,
-    [userId, identitySub],
-  );
-  return Boolean(row);
-}
-
 export async function findDemoUser(role: Role): Promise<User | null> {
   return sqlOne<User>(
     `select ${USER_FIELDS} from users where is_demo = true and role = $1 order by created_at asc limit 1`,
@@ -195,6 +193,15 @@ export function publicUser(user: User) {
     phone: user.phone,
     suburb: user.suburb,
     region: user.region,
+    country: user.country ?? null,
+    timezone: user.timezone ?? null,
+    locale: user.locale ?? null,
+    clientType: user.client_type ?? null,
+    bio: user.bio ?? "",
+    websiteUrl: user.website_url ?? null,
     isDemo: user.is_demo,
+    leadDeliveryChannel: user.lead_delivery_channel ?? "email",
+    emailVerified: Boolean(user.email_verified_at),
+    phoneVerified: Boolean(user.phone_verified_at),
   };
 }

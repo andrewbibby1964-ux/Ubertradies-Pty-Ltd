@@ -1,36 +1,85 @@
+import { BenchmarksCta } from "@/components/BenchmarksCta";
+import { CreditsHub } from "@/components/CreditsHub";
+import { PublicJsonLd } from "@/components/PublicJsonLd";
+import { T } from "@/components/T";
+import { UponPledgeNotice } from "@/components/UponPledgeNotice";
+import { PricingChoice } from "@/components/PricingChoice";
+import { SubscriptionReturnConfirm } from "@/components/SubscriptionReturnConfirm";
+import { ComplianceCheckNotice } from "@/components/ComplianceCheckNotice";
+import { TradiePricingPrompt } from "@/components/TradiePricingPrompt";
 import { OPERATOR } from "@/lib/entity";
 import { stripeConfigured, stripeWebhookConfigured } from "@/lib/stripe";
+import { pageMetadata } from "@/lib/seo";
+import { getCurrentUser } from "@/lib/auth";
+import { canViewTradiePricing } from "@/lib/tradie-access";
 
-export default function PaymentsPage() {
+export const metadata = pageMetadata({
+  title: "Fees and credits",
+  description:
+    "Sign in to manage Ubertradies platform credits. Tradie pricing and lead packs are available after you sign in as a tradie. Operated by UBERTRADIES PTY LTD.",
+  path: "/payments",
+});
+
+export default async function PaymentsPage() {
+  const user = await getCurrentUser();
+  const tradieViewer = canViewTradiePricing(user);
+  const customerViewer = user?.role === "customer";
   const ready = stripeConfigured();
   const webhookReady = stripeWebhookConfigured();
-  return (
-    <div className="shell py-10 max-w-3xl">
-      <h1 className="text-4xl">Payments</h1>
-      <p className="muted mt-3 leading-7">
-        Booking payments for live jobs are collected by Stripe Checkout for {OPERATOR.legalName}, ABN {OPERATOR.abn}, ACN{" "}
-        {OPERATOR.acn}. Sample jobs, sample quotes, and demo accounts are never charged.
-      </p>
-      <div className="card p-6 mt-6 grid gap-4 leading-7">
-        <p>
-          {ready
-            ? "Stripe is connected. A customer can pay an accepted quote from the job page."
-            : "Stripe Checkout is not connected yet. No charge is taken until Checkout is connected."}
+
+  if (!tradieViewer && !customerViewer) {
+    return (
+      <div className="shell py-10 max-w-3xl">
+        <TradiePricingPrompt />
+      </div>
+    );
+  }
+
+  if (customerViewer) {
+    return (
+      <div className="shell py-10 max-w-5xl">
+        <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Credits", path: "/payments" }]} />
+        <h1 className="text-4xl">
+          <T k="customerCreditsTitle" />
+        </h1>
+        <p className="muted mt-3 leading-7">
+          <T k="customerCreditsLead" />
         </p>
-        <p>
-          Live quote amounts are charged in the job market currency, including AUD, NZD, GBP, CAD, USD, SGD, AED, and
-          HKD. Amounts are labelled with that currency. Tradie payouts stay held and are not sent automatically.
-        </p>
-        <p>
-          {webhookReady
-            ? "Stripe webhooks are connected. After Checkout, Stripe can confirm the booking, and the signed-in customer can also return to the job page to confirm payment."
-            : "Webhook confirmation is not connected yet. After Checkout, the signed-in customer returns to the job page and the app confirms the payment with Stripe."}
-        </p>
-        <p>
-          See the <a href="/terms">Terms of Use</a> and <a href="/privacy">Privacy Policy</a> for marketplace and payment
-          terms.
+        <UponPledgeNotice k="uponCreditsNote" />
+        <div className="mt-6">
+          <CreditsHub stripeReady={ready} webhookReady={webhookReady} customerOnly />
+        </div>
+        <p className="muted mt-6 leading-7">
+          <T k="seeTermsPrivacy" /> <a href="/terms"><T k="termsOfUse" /></a> · <a href="/privacy"><T k="privacyPolicy" /></a>
         </p>
       </div>
+    );
+  }
+
+  return (
+    <div className="shell py-10 max-w-5xl">
+      <PublicJsonLd items={[{ name: "Home", path: "/" }, { name: "Credits", path: "/payments" }]} />
+      <h1 className="text-4xl">
+        <T k="creditsTitle" />
+      </h1>
+      <p className="muted mt-3 leading-7">
+        <T k="creditsLead" vars={{ entity: OPERATOR.legalName, abn: OPERATOR.abn, acn: OPERATOR.acn }} />
+      </p>
+      <UponPledgeNotice k="uponCreditsNote" />
+      <BenchmarksCta />
+      <div className="mt-6">
+        <PricingChoice compact />
+      </div>
+      <SubscriptionReturnConfirm />
+      <div className="mt-4">
+        <ComplianceCheckNotice />
+      </div>
+      <div className="mt-6">
+        <CreditsHub stripeReady={ready} webhookReady={webhookReady} />
+      </div>
+      <p className="muted mt-6 leading-7">
+        <T k="seeTermsPrivacy" /> <a href="/terms"><T k="termsOfUse" /></a> · <a href="/privacy"><T k="privacyPolicy" /></a>
+      </p>
     </div>
   );
 }

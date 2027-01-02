@@ -1,0 +1,10 @@
+{
+  "installAppTitle": "Instalar Ubertradies",
+  "installAppIosHint": "Toque Compartir y luego Añadir a pantalla de inicio.",
+  "installAppAndroidHint": "Instale este sitio como aplicación para un acceso más rápido en este dispositivo.",
+  "installAppDismiss": "Ahora no",
+  "offlineTitle": "No hay conexión",
+  "offlineLead": "Ubertradies necesita internet para los anuncios en vivo, el inicio de sesión y los pagos. Vuelva a conectarse e inténtelo de nuevo.",
+  "offlineRetry": "Reintentar",
+  "offlineHome": "Volver al inicio"
+}
