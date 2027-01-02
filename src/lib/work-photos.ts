@@ -107,14 +107,10 @@ function redactEmails(value: string): string {
     while (start > i && isEmailLocalChar(value[start - 1] ?? "") && at - start < 64) start -= 1;
     let end = at + 1;
     let sawDot = false;
-    let tld = 0;
     while (end < value.length && isEmailDomainChar(value[end] ?? "") && end - (at + 1) < 190) {
       if (value[end] === ".") {
         sawDot = true;
-        tld = 0;
-      } else if (sawDot && isAsciiLetter(value[end] ?? "")) {
-        tld += 1;
-      } else if (sawDot) {
+      } else if (sawDot && !isAsciiLetter(value[end] ?? "")) {
         break;
       }
       end += 1;
