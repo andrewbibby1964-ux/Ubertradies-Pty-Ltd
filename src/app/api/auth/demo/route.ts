@@ -1,11 +1,11 @@
 import { createSession, findDemoUser, publicUser, resolveSessionViewer } from "@/lib/auth";
-import { handleApiError, rateLimit, readJson } from "@/lib/api";
+import { clientIp, handleApiError, rateLimit, readJson } from "@/lib/api";
 import { jsonError, jsonOk } from "@/lib/validate";
 import type { Role } from "@/lib/constants";
 
 export async function POST(request: Request) {
   try {
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+    const ip = clientIp(request);
     if (!(await rateLimit(`demo:${ip}`, 40))) return jsonError("Too many attempts. Try again later.", 429);
 
     const body = await readJson(request);

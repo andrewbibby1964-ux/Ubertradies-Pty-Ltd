@@ -1,4 +1,4 @@
-import { rateLimit, readJson, withUser } from "@/lib/api";
+import { clientIp, rateLimit, readJson, withUser } from "@/lib/api";
 import { sqlOne } from "@/lib/db";
 import { completionIsAwardable, finalizeTimedOutCompletion, jobPartiesAreLinked } from "@/lib/job-completion";
 import { getJob, getTradieByUserId } from "@/lib/queries";
@@ -7,7 +7,7 @@ import { cleanMultiline, jsonError, jsonOk } from "@/lib/validate";
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
   return withUser(async (user) => {
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+    const ip = clientIp(request);
     if (!(await rateLimit(`review-submit:${user.id}`, 8, 10 * 60 * 1000))) {
       return jsonError("Too many review submissions. Try again later.", 429);
     }

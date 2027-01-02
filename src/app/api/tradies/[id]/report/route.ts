@@ -1,11 +1,11 @@
-import { optionalUser, rateLimit, readJson } from "@/lib/api";
+import { clientIp, optionalUser, rateLimit, readJson } from "@/lib/api";
 import { isReportReason } from "@/lib/account-reports";
 import { sqlOne } from "@/lib/db";
 import { getTradieById } from "@/lib/queries";
 import { cleanEmail, cleanMultiline, cleanText, jsonError, jsonOk } from "@/lib/validate";
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  const ip = clientIp(request);
   if (!(await rateLimit(`report:${ip}`, 6))) return jsonError("Too many reports. Try again later.", 429);
   const { id } = await context.params;
   const tradie = await getTradieById(id);

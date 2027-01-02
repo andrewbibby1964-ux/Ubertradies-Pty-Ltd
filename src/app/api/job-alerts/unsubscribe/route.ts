@@ -1,4 +1,4 @@
-import { handleApiError, rateLimit, readJson, rejectOversizedBody } from "@/lib/api";
+import { clientIp, handleApiError, rateLimit, readJson, rejectOversizedBody } from "@/lib/api";
 import { unsubscribeJobAlertEmails } from "@/lib/job-alerts";
 import { isJobAlertUnsubscribeToken } from "@/lib/job-alert-email";
 import { jsonError, jsonOk } from "@/lib/validate";
@@ -9,7 +9,7 @@ function tokenFromRequest(request: Request): string {
 }
 
 async function limited(request: Request): Promise<boolean> {
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  const ip = clientIp(request);
   return rateLimit(`job-alert-unsub:${ip}`, 20, 10 * 60 * 1000);
 }
 

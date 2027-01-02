@@ -1,4 +1,4 @@
-import { rateLimit, rejectOversizedBody, withRole } from "@/lib/api";
+import { clientIp, rateLimit, rejectOversizedBody, withRole } from "@/lib/api";
 import { sqlOne } from "@/lib/db";
 import { MAX_UPLOAD_PHOTO_BYTES, processUploadedPhoto } from "@/lib/image-process";
 import { MAX_TRADIE_PHOTOS } from "@/lib/photos";
@@ -16,7 +16,7 @@ export async function GET() {
 
 export async function POST(request: Request) {
   return withRole(["tradie"], async (user) => {
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+    const ip = clientIp(request);
     if (!(await rateLimit(`tradie-photo:${user.id}`, 12, 10 * 60 * 1000))) {
       return jsonError("Too many photo uploads. Try again later.", 429);
     }
