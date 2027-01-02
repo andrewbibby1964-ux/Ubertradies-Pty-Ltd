@@ -162,7 +162,7 @@ export async function PUT(request: Request) {
     if (abn && looksLikeAbn(abn) && !isValidAbn(abn) && !existingProfile?.is_sample) {
       return jsonError("Enter a valid ABN, or the local business registration number, or mark ABN N/A.");
     }
-    const missing = missingProfileDetails({
+    const missing = missingProfileDetails(trades, {
       websiteUrl,
       legalName,
       abn,
